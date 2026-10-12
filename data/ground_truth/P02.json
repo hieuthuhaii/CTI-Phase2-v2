@@ -1,0 +1,97 @@
+{
+  "report_id": "P02",
+  "source_file": "P02_3000-youtube-videos-exposed-as-malware__47a7dfe62d.txt",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior; no label from tool/name alone.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Do not freeze chunk numbers here. baseline_eval.py should derive exact chunks with the current rag.split_cti_chunks() and match these verbatim evidence spans."
+  },
+  "note": "Technical malware-distribution report with compromised social-media accounts.",
+  "strict_gt": [
+    {
+      "technique_id": "T1586.001",
+      "name": "Compromise Accounts: Social Media Accounts",
+      "evidence": [
+        {
+          "text": "campaign leverages hacked accounts",
+          "source_lines": [
+            4
+          ]
+        }
+      ],
+      "reason": "Explicit use of compromised social-media accounts."
+    },
+    {
+      "technique_id": "T1204.001",
+      "name": "User Execution: Malicious Link",
+      "evidence": [
+        {
+          "text": "descriptions pointing to malicious links that, when clicked, lead to malware",
+          "source_lines": [
+            6
+          ]
+        }
+      ],
+      "reason": "Explicit user click on malicious link."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1608.001",
+      "name": "Stage Capabilities: Upload Malware",
+      "evidence": [
+        {
+          "text": "links direct users to a wide range of services like MediaFire, Dropbox, or Google Drive",
+          "source_lines": [
+            15
+          ]
+        }
+      ],
+      "reason": "Malware staging on hosting services is strongly implied, but attacker upload is not explicit."
+    },
+    {
+      "technique_id": "T1583.006",
+      "name": "Acquire Infrastructure: Web Services",
+      "evidence": [
+        {
+          "text": "using newly created accounts to publish tutorial-style videos",
+          "source_lines": [
+            6
+          ]
+        }
+      ],
+      "reason": "Account creation/use is discussed generally; campaign-specific acquisition is not firmly established."
+    },
+    {
+      "technique_id": "T1204.002",
+      "name": "User Execution: Malicious File",
+      "evidence": [
+        {
+          "text": "MSI installer that deploys Hijack Loader",
+          "source_lines": [
+            21
+          ]
+        }
+      ],
+      "reason": "Malicious installer exists, but explicit user execution is not stated."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "links to download the supposed software",
+          "source_lines": [
+            15
+          ]
+        }
+      ],
+      "reason": "Initial-delivery download is explicit, but transfer into an already-compromised environment is not established."
+    }
+  ],
+  "title": "YouTube Ghost Network malware distribution",
+  "audit_version": "v2"
+}

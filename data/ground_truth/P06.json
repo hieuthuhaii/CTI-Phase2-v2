@@ -1,0 +1,163 @@
+{
+  "report_id": "P06",
+  "source_file": "P06_black-cat-behind-seo-poisoning-malware__55744ceb33.txt",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior; no label from tool/name alone.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Do not freeze chunk numbers here. baseline_eval.py should derive exact chunks with the current rag.split_cti_chunks() and match these verbatim evidence spans."
+  },
+  "note": "Technical SEO-poisoning and malware-delivery report.",
+  "strict_gt": [
+    {
+      "technique_id": "T1608.006",
+      "name": "Stage Capabilities: SEO Poisoning",
+      "evidence": [
+        {
+          "text": "search engine optimization (SEO) poisoning campaign",
+          "source_lines": [
+            2
+          ]
+        }
+      ],
+      "reason": "Explicit SEO poisoning."
+    },
+    {
+      "technique_id": "T1583.001",
+      "name": "Acquire Infrastructure: Domains",
+      "evidence": [
+        {
+          "text": "Other domains registered by Black Cat include \"cn-obsidian[.]com,\" \"cn-winscp[.]com,\" and \"notepadplusplus[.]cn.\"",
+          "source_lines": [
+            6
+          ]
+        }
+      ],
+      "reason": "Explicit adversary registration of domains."
+    },
+    {
+      "technique_id": "T1204.001",
+      "name": "User Execution: Malicious Link",
+      "evidence": [
+        {
+          "text": "users end up clicking the \"download\" button on the fake website",
+          "source_lines": [
+            8
+          ]
+        }
+      ],
+      "reason": "Explicit user click on malicious download link."
+    },
+    {
+      "technique_id": "T1574.001",
+      "name": "Hijack Execution Flow: DLL",
+      "mapped_from": "T1574.002 (revoked in ATT&CK 18.1, revoked-by T1574.001)",
+      "evidence": [
+        {
+          "text": "The shortcut acts as the entry point for side-loading a malicious DLL",
+          "source_lines": [
+            8
+          ]
+        }
+      ],
+      "reason": "Explicit DLL side-loading."
+    },
+    {
+      "technique_id": "T1056.001",
+      "name": "Input Capture: Keylogging",
+      "evidence": [
+        {
+          "text": "log keystrokes",
+          "source_lines": [
+            9
+          ]
+        }
+      ],
+      "reason": "Explicit keylogging."
+    },
+    {
+      "technique_id": "T1115",
+      "name": "Clipboard Data",
+      "evidence": [
+        {
+          "text": "extract clipboard contents",
+          "source_lines": [
+            9
+          ]
+        }
+      ],
+      "reason": "Explicit clipboard collection."
+    },
+    {
+      "technique_id": "T1005",
+      "name": "Data from Local System",
+      "evidence": [
+        {
+          "text": "steal web browser data",
+          "source_lines": [
+            9
+          ]
+        }
+      ],
+      "reason": "Explicit theft of local browser data."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1204.002",
+      "name": "User Execution: Malicious File",
+      "evidence": [
+        {
+          "text": "installer that creates a shortcut on the user's desktop",
+          "source_lines": [
+            8
+          ]
+        }
+      ],
+      "reason": "Malicious installer is present, but explicit user execution is not stated."
+    },
+    {
+      "technique_id": "T1555.003",
+      "name": "Credentials from Password Stores: Credentials from Web Browsers",
+      "evidence": [
+        {
+          "text": "steal web browser data",
+          "source_lines": [
+            9
+          ]
+        }
+      ],
+      "reason": "Browser data is explicit, but credentials/passwords are not."
+    },
+    {
+      "technique_id": "T1041",
+      "name": "Exfiltration Over C2 Channel",
+      "evidence": [
+        {
+          "text": "establishes contact with a hard-coded remote server (\"sbido[.]com:2869\"), allowing it to steal web browser data",
+          "source_lines": [
+            9
+          ]
+        }
+      ],
+      "reason": "Remote C2 and data theft are both stated, but the report does not explicitly establish that stolen data is exfiltrated over that same channel."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "from where a ZIP archive can be downloaded",
+          "source_lines": [
+            8
+          ]
+        }
+      ],
+      "reason": "ZIP download is part of the initial delivery chain; transfer into an already-compromised environment is not established."
+    }
+  ],
+  "title": "Black Cat SEO poisoning",
+  "audit_version": "v2"
+}

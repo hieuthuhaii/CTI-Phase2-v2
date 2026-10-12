@@ -1,0 +1,207 @@
+{
+  "report_id": "P10",
+  "source_file": "P10_china_apt_india_hong_kong_dedup.txt",
+  "original_source_file": "chinese-hackers-hong-kong-india__3d5e626d08.txt",
+  "preprocessing": [
+    "removed duplicated second half only; no semantic rewriting"
+  ],
+  "ignored_for_gt": [
+    "Android-only capability paragraph remains in source text but is not labeled for Enterprise ATT&CK GT."
+  ],
+  "title": "China APT targeting India / Hong Kong",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "strict_gt": [
+    {
+      "technique_id": "T1566.001",
+      "name": "Spearphishing Attachment",
+      "evidence": [
+        {
+          "text": "The emails come attached with a \"Mail security check.docx\"",
+          "source_lines": [
+            8
+          ]
+        }
+      ],
+      "reason": "Explicit malicious email attachment."
+    },
+    {
+      "technique_id": "T1204.002",
+      "name": "Malicious File",
+      "evidence": [
+        {
+          "text": "Upon opening, it employs template injection",
+          "source_lines": [
+            8
+          ]
+        }
+      ],
+      "reason": "Execution begins when the recipient opens the document."
+    },
+    {
+      "technique_id": "T1221",
+      "name": "Template Injection",
+      "evidence": [
+        {
+          "text": "it employs template injection to download a remote template",
+          "source_lines": [
+            8
+          ]
+        }
+      ],
+      "reason": "Explicit template injection."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "download a remote template and execute a heavily obfuscated variant of Cobalt Strike",
+          "source_lines": [
+            8
+          ]
+        }
+      ],
+      "reason": "Explicit transfer of remote content/payload."
+    },
+    {
+      "technique_id": "T1027",
+      "name": "Obfuscated Files or Information",
+      "evidence": [
+        {
+          "text": "execute a heavily obfuscated variant of Cobalt Strike",
+          "source_lines": [
+            8
+          ]
+        }
+      ],
+      "reason": "Explicit obfuscation."
+    },
+    {
+      "technique_id": "T1559.002",
+      "name": "Dynamic Data Exchange",
+      "evidence": [
+        {
+          "text": "executed using the dynamic data exchange (DDE) protocol",
+          "source_lines": [
+            11
+          ]
+        }
+      ],
+      "reason": "Explicit DDE execution."
+    },
+    {
+      "technique_id": "T1036.005",
+      "name": "Match Legitimate Resource Name or Location",
+      "evidence": [
+        {
+          "text": "The dropped loader (\"ff.exe\") masquerades as a Realtek Audio Manager tool",
+          "source_lines": [
+            12
+          ]
+        }
+      ],
+      "reason": "Explicit masquerading as a legitimate application."
+    },
+    {
+      "technique_id": "T1218.003",
+      "name": "CMSTP",
+      "evidence": [
+        {
+          "text": "the loader escalates its privileges through a CMSTP bypass",
+          "source_lines": [
+            14
+          ]
+        }
+      ],
+      "reason": "Explicit CMSTP abuse."
+    },
+    {
+      "technique_id": "T1622",
+      "name": "Debugger Evasion",
+      "evidence": [
+        {
+          "text": "uses 'GetTickCount' and 'QueryPerformanceCounter' API calls to detect the debugger environment",
+          "source_lines": [
+            16
+          ]
+        }
+      ],
+      "reason": "Explicit debugger detection."
+    },
+    {
+      "technique_id": "T1497.001",
+      "name": "System Checks",
+      "evidence": [
+        {
+          "text": "uses anti-vm detection instructions",
+          "source_lines": [
+            16
+          ]
+        }
+      ],
+      "reason": "Explicit VM-detection checks."
+    },
+    {
+      "technique_id": "T1056.001",
+      "name": "Keylogging",
+      "evidence": [
+        {
+          "text": "it has the ability to capture keystrokes",
+          "source_lines": [
+            18
+          ]
+        }
+      ],
+      "reason": "Explicit keylogging capability."
+    },
+    {
+      "technique_id": "T1113",
+      "name": "Screen Capture",
+      "evidence": [
+        {
+          "text": "it has the ability to capture keystrokes, screenshots",
+          "source_lines": [
+            18
+          ]
+        }
+      ],
+      "reason": "Explicit screenshot capability."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1027.014",
+      "name": "Polymorphic Code",
+      "evidence": [
+        {
+          "text": "the code is self modifying which means it alters its code sections during runtime",
+          "source_lines": [
+            15
+          ]
+        }
+      ],
+      "reason": "Polymorphic mutation across executions is not established."
+    },
+    {
+      "technique_id": "T1027.013",
+      "name": "Encrypted/Encoded File",
+      "evidence": [
+        {
+          "text": "The malicious commands to download and drop the loader — which are encoded within the documents",
+          "source_lines": [
+            11
+          ]
+        }
+      ],
+      "reason": "Exact file-level encoding behavior is not described."
+    }
+  ]
+}

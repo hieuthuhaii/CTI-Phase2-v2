@@ -1,0 +1,97 @@
+{
+  "report_id": "P04",
+  "source_file": "P04_a-look-at-the-20202022-atmpos-malware-landscape--securelist__6fa702ada6.txt",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior; no label from tool/name alone.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Do not freeze chunk numbers here. baseline_eval.py should derive exact chunks with the current rag.split_cti_chunks() and match these verbatim evidence spans."
+  },
+  "note": "Landscape article; only explicit attacker behaviors in technical family sections are strict GT.",
+  "strict_gt": [
+    {
+      "technique_id": "T1656",
+      "name": "Impersonation",
+      "evidence": [
+        {
+          "text": "Cybercriminals presented themselves as an employee of a credit card company on the phone",
+          "source_lines": [
+            71
+          ]
+        }
+      ],
+      "reason": "Explicit impersonation of a trusted organization employee."
+    },
+    {
+      "technique_id": "T1204.002",
+      "name": "User Execution: Malicious File",
+      "evidence": [
+        {
+          "text": "asking employees to access a website and install “an update”, which would trigger an infection",
+          "source_lines": [
+            71
+          ]
+        }
+      ],
+      "reason": "Explicit user installation of malicious update."
+    },
+    {
+      "technique_id": "T1027",
+      "name": "Obfuscated Files or Information",
+      "evidence": [
+        {
+          "text": "features such as anti-analysis, code obfuscation, persistence",
+          "source_lines": [
+            73
+          ]
+        }
+      ],
+      "reason": "Explicit code obfuscation."
+    },
+    {
+      "technique_id": "T1005",
+      "name": "Data from Local System",
+      "evidence": [
+        {
+          "text": "capable of extracting the full magnetic stripe data from volatile memory",
+          "source_lines": [
+            78
+          ]
+        }
+      ],
+      "reason": "Explicit extraction of sensitive data from system memory."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1048",
+      "name": "Exfiltration Over Alternative Protocol",
+      "evidence": [
+        {
+          "text": "a custom protocol for exfiltrating data",
+          "source_lines": [
+            73
+          ]
+        }
+      ],
+      "reason": "Custom exfiltration protocol is explicit, but relationship to the primary C2 channel is unspecified."
+    },
+    {
+      "technique_id": "T1548",
+      "name": "Abuse Elevation Control Mechanism",
+      "evidence": [
+        {
+          "text": "execute privilege escalation to control the ATM and obtain administrative permissions",
+          "source_lines": [
+            76
+          ]
+        }
+      ],
+      "reason": "Privilege escalation is explicit, but the elevation-control mechanism is unspecified."
+    }
+  ],
+  "title": "ATM/PoS malware landscape",
+  "audit_version": "v2"
+}

@@ -1,0 +1,149 @@
+{
+  "report_id": "P03",
+  "source_file": "P03_5000-phishing-pdfs-on-260-domains__2e752cede0.txt",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior; no label from tool/name alone.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Do not freeze chunk numbers here. baseline_eval.py should derive exact chunks with the current rag.split_cti_chunks() and match these verbatim evidence spans."
+  },
+  "note": "Technical phishing/ClickFix/Lumma report.",
+  "strict_gt": [
+    {
+      "technique_id": "T1608.006",
+      "name": "Stage Capabilities: SEO Poisoning",
+      "evidence": [
+        {
+          "text": "attacker uses SEO to trick victims into visiting the pages by clicking on malicious search engine results",
+          "source_lines": [
+            4
+          ]
+        }
+      ],
+      "reason": "Explicit SEO poisoning."
+    },
+    {
+      "technique_id": "T1204.001",
+      "name": "User Execution: Malicious Link",
+      "evidence": [
+        {
+          "text": "when clicked, takes the victim to a malicious site",
+          "source_lines": [
+            9
+          ]
+        }
+      ],
+      "reason": "Explicit user click leading to malicious site."
+    },
+    {
+      "technique_id": "T1218.005",
+      "name": "System Binary Proxy Execution: Mshta",
+      "evidence": [
+        {
+          "text": "running an MSHTA command",
+          "source_lines": [
+            10
+          ]
+        }
+      ],
+      "reason": "Explicit MSHTA execution."
+    },
+    {
+      "technique_id": "T1059.001",
+      "name": "Command and Scripting Interpreter: PowerShell",
+      "evidence": [
+        {
+          "text": "by means of a PowerShell script",
+          "source_lines": [
+            10
+          ]
+        }
+      ],
+      "reason": "Explicit PowerShell execution."
+    },
+    {
+      "technique_id": "T1027.013",
+      "name": "Obfuscated Files or Information: Encrypted/Encoded File",
+      "evidence": [
+        {
+          "text": "uses invisible Unicode characters to represent binary values",
+          "source_lines": [
+            18
+          ]
+        }
+      ],
+      "reason": "Explicit encoding of payload data with Unicode characters."
+    },
+    {
+      "technique_id": "T1622",
+      "name": "Debugger Evasion",
+      "evidence": [
+        {
+          "text": "initial JavaScript would try to invoke a debugger breakpoint if it were being analyzed",
+          "source_lines": [
+            20
+          ]
+        }
+      ],
+      "reason": "Explicit anti-debug behavior."
+    },
+    {
+      "technique_id": "T1497.003",
+      "name": "Virtualization/Sandbox Evasion: Time Based Checks",
+      "evidence": [
+        {
+          "text": "detect a delay, and then abort the attack",
+          "source_lines": [
+            20
+          ]
+        }
+      ],
+      "reason": "Explicit delay-detection/time-based evasion."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1204.004",
+      "name": "User Execution: Malicious Copy and Paste",
+      "evidence": [
+        {
+          "text": "ClickFix technique to deceive the victim into running an MSHTA command",
+          "source_lines": [
+            10
+          ]
+        }
+      ],
+      "reason": "ClickFix is explicit, but copy/paste itself is not."
+    },
+    {
+      "technique_id": "T1586.001",
+      "name": "Compromise Accounts: Social Media Accounts",
+      "evidence": [
+        {
+          "text": "YouTube videos likely uploaded from previously compromised accounts",
+          "source_lines": [
+            11
+          ]
+        }
+      ],
+      "reason": "The source marks the account compromise as likely, not confirmed."
+    },
+    {
+      "technique_id": "T1090.001",
+      "name": "Proxy: Internal Proxy",
+      "evidence": [
+        {
+          "text": "SOCKS5 backconnect feature",
+          "source_lines": [
+            15
+          ]
+        }
+      ],
+      "reason": "A SOCKS5 backconnect is explicit, but internal-proxy topology is not established."
+    }
+  ],
+  "title": "Phishing PDFs / ClickFix / Lumma",
+  "audit_version": "v2"
+}

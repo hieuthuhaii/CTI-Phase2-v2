@@ -1,0 +1,97 @@
+{
+  "report_id": "P01",
+  "source_file": "P01_2500-truesightsys-driver-variants__a9d1fc4b02.txt",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior; no label from tool/name alone.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Do not freeze chunk numbers here. baseline_eval.py should derive exact chunks with the current rag.split_cti_chunks() and match these verbatim evidence spans."
+  },
+  "note": "Technical BYOVD/EDR-killer campaign report.",
+  "strict_gt": [
+    {
+      "technique_id": "T1211",
+      "name": "Exploitation for Defense Evasion",
+      "evidence": [
+        {
+          "text": "BYOVD technique to abuse the susceptible driver for the purpose of terminating processes related to certain security software",
+          "source_lines": [
+            14
+          ]
+        }
+      ],
+      "reason": "Explicit vulnerable-driver exploitation to bypass defenses."
+    },
+    {
+      "technique_id": "T1562.001",
+      "name": "Impair Defenses: Disable or Modify Tools",
+      "evidence": [
+        {
+          "text": "terminating endpoint detection and response (EDR) software",
+          "source_lines": [
+            4
+          ]
+        }
+      ],
+      "reason": "Explicit EDR termination."
+    },
+    {
+      "technique_id": "T1036.008",
+      "name": "Masquerading: Masquerade File Type",
+      "evidence": [
+        {
+          "text": "next-stage payload that mimics common file types, such as PNG, JPG, and GIF",
+          "source_lines": [
+            11
+          ]
+        }
+      ],
+      "reason": "Explicit payload masquerading as benign image file types."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "second-stage malware then proceeds to retrieve another malware",
+          "source_lines": [
+            11
+          ]
+        }
+      ],
+      "reason": "Explicit retrieval of additional malware."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1027.014",
+      "name": "Obfuscated Files or Information: Polymorphic Code",
+      "evidence": [
+        {
+          "text": "generated multiple variants (with different hashes) of the 2.0.2 driver by modifying specific PE parts",
+          "source_lines": [
+            3
+          ]
+        }
+      ],
+      "reason": "Multiple generated variants are explicit, but runtime polymorphic mutation is not."
+    },
+    {
+      "technique_id": "T1518.001",
+      "name": "Software Discovery: Security Software Discovery",
+      "evidence": [
+        {
+          "text": "target and disable processes commonly associated with security solutions",
+          "source_lines": [
+            18
+          ]
+        }
+      ],
+      "reason": "Security processes are targeted, but discovery/enumeration is not explicitly described."
+    }
+  ],
+  "title": "TrueSight BYOVD / EDR-killer campaign",
+  "audit_version": "v2"
+}

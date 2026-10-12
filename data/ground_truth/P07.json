@@ -1,0 +1,161 @@
+{
+  "report_id": "P07",
+  "source_file": "P07_charming-kittens-new-bellaciao-malware__1bd1cb86cd.txt",
+  "title": "Charming Kitten / BellaCiao",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "strict_gt": [
+    {
+      "technique_id": "T1059.001",
+      "name": "PowerShell",
+      "evidence": [
+        {
+          "text": "attempting to disable Microsoft Defender using a PowerShell command",
+          "source_lines": [
+            11
+          ]
+        }
+      ],
+      "reason": "Explicit PowerShell execution."
+    },
+    {
+      "technique_id": "T1562.001",
+      "name": "Disable or Modify Tools",
+      "evidence": [
+        {
+          "text": "attempting to disable Microsoft Defender using a PowerShell command",
+          "source_lines": [
+            11
+          ]
+        }
+      ],
+      "reason": "Explicit attempt to disable endpoint protection."
+    },
+    {
+      "technique_id": "T1543.003",
+      "name": "Windows Service",
+      "evidence": [
+        {
+          "text": "establishing persistence on the host via a service instance",
+          "source_lines": [
+            11
+          ]
+        }
+      ],
+      "reason": "Explicit service-based persistence."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "downloading two Internet Information Services (IIS) modules",
+          "source_lines": [
+            12
+          ]
+        }
+      ],
+      "reason": "Observed post-breach transfer of additional modules."
+    },
+    {
+      "technique_id": "T1071.004",
+      "name": "DNS",
+      "evidence": [
+        {
+          "text": "performing a DNS request every 24 hours to resolve a subdomain to an IP address that's subsequently parsed to extract the commands",
+          "source_lines": [
+            13
+          ]
+        }
+      ],
+      "reason": "Commands are explicitly delivered through DNS behavior."
+    },
+    {
+      "technique_id": "T1505.003",
+      "name": "Web Shell",
+      "evidence": [
+        {
+          "text": "the attack chain leads to the deployment of a web shell",
+          "source_lines": [
+            16
+          ]
+        }
+      ],
+      "reason": "Explicit web-shell deployment."
+    },
+    {
+      "technique_id": "T1572",
+      "name": "Protocol Tunneling",
+      "evidence": [
+        {
+          "text": "designed to establish a reverse proxy connection to a remote server",
+          "source_lines": [
+            17
+          ]
+        }
+      ],
+      "reason": "Plink is explicitly used for a reverse connection/tunnel-like channel."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1190",
+      "name": "Exploit Public-Facing Application",
+      "evidence": [
+        {
+          "text": "it's suspected to entail the exploitation of known vulnerabilities in internet-exposed applications",
+          "source_lines": [
+            10
+          ]
+        }
+      ],
+      "reason": "Initial exploitation is suspected, not confirmed."
+    },
+    {
+      "technique_id": "T1505.004",
+      "name": "Malicious IIS Components",
+      "evidence": [
+        {
+          "text": "downloading two Internet Information Services (IIS) modules capable of processing incoming instructions and exfiltrating credentials",
+          "source_lines": [
+            12
+          ]
+        }
+      ],
+      "reason": "Installation/loading as IIS components is not explicit."
+    },
+    {
+      "technique_id": "T1041",
+      "name": "Exfiltration Over C2 Channel",
+      "evidence": [
+        {
+          "text": "processing incoming instructions and exfiltrating credentials",
+          "source_lines": [
+            12
+          ]
+        }
+      ],
+      "reason": "Use of the same C2 channel for exfiltration is not proven."
+    },
+    {
+      "technique_id": "T1090.002",
+      "name": "External Proxy",
+      "evidence": [
+        {
+          "text": "designed to establish a reverse proxy connection to a remote server",
+          "source_lines": [
+            17
+          ]
+        }
+      ],
+      "reason": "Reverse proxy is explicit, but intermediary external-proxy topology is not fully established."
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "report_id": "P08",
+  "source_file": "P08_china-linked-apt31-launches-stealthy__697e79ab41.txt",
+  "title": "APT31 targeting Russian IT sector",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "strict_gt": [
+    {
+      "technique_id": "T1567.002",
+      "name": "Exfiltration to Cloud Storage",
+      "evidence": [
+        {
+          "text": "exfiltrates data through Yandex's cloud storage",
+          "source_lines": [
+            26
+          ]
+        }
+      ],
+      "reason": "Explicit cloud-storage exfiltration."
+    },
+    {
+      "technique_id": "T1566.001",
+      "name": "Spearphishing Attachment",
+      "evidence": [
+        {
+          "text": "sent a spear-phishing email containing a RAR archive",
+          "source_lines": [
+            8
+          ]
+        }
+      ],
+      "reason": "Explicit spearphishing attachment."
+    },
+    {
+      "technique_id": "T1574.001",
+      "name": "Hijack Execution Flow: DLL",
+      "mapped_from": "T1574.002 (revoked in ATT&CK 18.1, revoked-by T1574.001)",
+      "evidence": [
+        {
+          "text": "launching a Cobalt Strike loader dubbed CloudyLoader via DLL side-loading",
+          "source_lines": [
+            8
+          ]
+        }
+      ],
+      "reason": "Explicit DLL side-loading."
+    },
+    {
+      "technique_id": "T1053.005",
+      "name": "Scheduled Task",
+      "evidence": [
+        {
+          "text": "Persistence is achieved by setting up scheduled tasks",
+          "source_lines": [
+            10
+          ]
+        }
+      ],
+      "reason": "Explicit scheduled-task persistence."
+    },
+    {
+      "technique_id": "T1036.004",
+      "name": "Masquerade Task or Service",
+      "evidence": [
+        {
+          "text": "scheduled tasks that mimic legitimate applications, such as Yandex Disk and Google Chrome",
+          "source_lines": [
+            10
+          ]
+        }
+      ],
+      "reason": "Tasks explicitly mimic legitimate applications."
+    },
+    {
+      "technique_id": "T1555.003",
+      "name": "Credentials from Web Browsers",
+      "evidence": [
+        {
+          "text": "SharpChrome.exe, to extract passwords and cookies from Google Chrome and Microsoft Edge browsers",
+          "source_lines": [
+            12
+          ]
+        }
+      ],
+      "reason": "Explicit browser-password extraction."
+    },
+    {
+      "technique_id": "T1083",
+      "name": "File and Directory Discovery",
+      "evidence": [
+        {
+          "text": "SharpDir, to search files",
+          "source_lines": [
+            13
+          ]
+        }
+      ],
+      "reason": "Explicit file search."
+    },
+    {
+      "technique_id": "T1005",
+      "name": "Data from Local System",
+      "evidence": [
+        {
+          "text": "StickyNotesExtract.exe, to extract data from the Windows Sticky Notes database",
+          "source_lines": [
+            14
+          ]
+        }
+      ],
+      "reason": "Explicit extraction of local application data."
+    },
+    {
+      "technique_id": "T1573",
+      "name": "Encrypted Channel",
+      "evidence": [
+        {
+          "text": "Tailscale VPN, to create an encrypted tunnel",
+          "source_lines": [
+            15
+          ]
+        }
+      ],
+      "reason": "Explicit encrypted tunnel."
+    },
+    {
+      "technique_id": "T1572",
+      "name": "Protocol Tunneling",
+      "evidence": [
+        {
+          "text": "Microsoft dev tunnels, to tunnel traffic",
+          "source_lines": [
+            16
+          ]
+        }
+      ],
+      "reason": "Explicit traffic tunneling."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "delivering additional payloads",
+          "source_lines": [
+            19
+          ]
+        }
+      ],
+      "reason": "Explicit post-compromise delivery capability."
+    },
+    {
+      "technique_id": "T1132.001",
+      "name": "Standard Encoding",
+      "evidence": [
+        {
+          "text": "uses Base64-encoded comments to a text file hosted on VirusTotal as a two-way C2 channel",
+          "source_lines": [
+            20
+          ]
+        }
+      ],
+      "reason": "Base64 is explicitly used for C2 content."
+    },
+    {
+      "technique_id": "T1102.002",
+      "name": "Bidirectional Communication",
+      "evidence": [
+        {
+          "text": "a two-way C2 channel every two hours",
+          "source_lines": [
+            20
+          ]
+        }
+      ],
+      "reason": "Explicit two-way C2 over an external web service."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1102.003",
+      "name": "One-Way Communication",
+      "evidence": [
+        {
+          "text": "staged encrypted commands and payloads in social media profiles",
+          "source_lines": [
+            7
+          ]
+        }
+      ],
+      "reason": "One-way C2 flow is not fully described."
+    },
+    {
+      "technique_id": "T1027.013",
+      "name": "Encrypted/Encoded File",
+      "evidence": [
+        {
+          "text": "staged encrypted commands and payloads in social media profiles",
+          "source_lines": [
+            7
+          ]
+        }
+      ],
+      "reason": "File-level defense-evasion semantics are not stated."
+    },
+    {
+      "technique_id": "T1539",
+      "name": "Steal Web Session Cookie",
+      "evidence": [
+        {
+          "text": "extract passwords and cookies from Google Chrome and Microsoft Edge browsers",
+          "source_lines": [
+            12
+          ]
+        }
+      ],
+      "reason": "Authenticated web-session cookies are not established."
+    }
+  ]
+}

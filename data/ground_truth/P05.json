@@ -1,0 +1,123 @@
+{
+  "report_id": "P05",
+  "source_file": "P05_andoryu-botnet-exploits-critical-ruckus__072f90dd96.txt",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior; no label from tool/name alone.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Do not freeze chunk numbers here. baseline_eval.py should derive exact chunks with the current rag.split_cti_chunks() and match these verbatim evidence spans."
+  },
+  "note": "Technical botnet/exploitation report.",
+  "strict_gt": [
+    {
+      "technique_id": "T1190",
+      "name": "Exploit Public-Facing Application",
+      "evidence": [
+        {
+          "text": "exploit a now-patched critical security flaw in the Ruckus Wireless Admin panel",
+          "source_lines": [
+            2
+          ]
+        }
+      ],
+      "reason": "Explicit exploitation of an externally reachable administration interface."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "a script from a remote server is dropped onto the infected device",
+          "source_lines": [
+            7
+          ]
+        }
+      ],
+      "reason": "Explicit transfer of a remote script to the victim."
+    },
+    {
+      "technique_id": "T1498",
+      "name": "Network Denial of Service",
+      "evidence": [
+        {
+          "text": "launch a DDoS attack against targets of interest using protocols like ICMP, TCP, and UDP",
+          "source_lines": [
+            8
+          ]
+        }
+      ],
+      "reason": "Explicit network DDoS."
+    },
+    {
+      "technique_id": "T1496",
+      "name": "Resource Hijacking",
+      "evidence": [
+        {
+          "text": "incorporate cryptojacking functionality to profit off compromised Intel x64 systems by dropping a Monero crypto miner",
+          "source_lines": [
+            11
+          ]
+        }
+      ],
+      "reason": "Explicit abuse of compromised compute resources for mining."
+    },
+    {
+      "technique_id": "T1110",
+      "name": "Brute Force",
+      "evidence": [
+        {
+          "text": "brute-forcing IoT devices with weak or default SSH or Telnet credentials",
+          "source_lines": [
+            12
+          ]
+        }
+      ],
+      "reason": "Explicit credential brute forcing."
+    },
+    {
+      "technique_id": "T1059.004",
+      "name": "Command and Scripting Interpreter: Unix Shell",
+      "evidence": [
+        {
+          "text": "delivering a Bash shell script",
+          "source_lines": [
+            13
+          ]
+        }
+      ],
+      "reason": "Explicit Bash shell script execution/delivery."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1090",
+      "name": "Proxy",
+      "evidence": [
+        {
+          "text": "communicate with command-and-control (C2) servers using the SOCKS5 protocol",
+          "source_lines": [
+            4
+          ]
+        }
+      ],
+      "reason": "SOCKS5 is explicit, but use of a proxy intermediary/topology is not sufficiently described."
+    },
+    {
+      "technique_id": "T1021.004",
+      "name": "Remote Services: SSH",
+      "evidence": [
+        {
+          "text": "brute-forcing IoT devices with weak or default SSH or Telnet credentials",
+          "source_lines": [
+            12
+          ]
+        }
+      ],
+      "reason": "SSH is explicitly brute-forced, but a successful SSH remote-service session is not established."
+    }
+  ],
+  "title": "Andoryu / RapperBot botnets",
+  "audit_version": "v2"
+}

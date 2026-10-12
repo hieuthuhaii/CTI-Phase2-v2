@@ -1,0 +1,25 @@
+{
+  "_status": "DRAFT - technique set is the authors' own ATT&CK list (Elastic, 2020), mapped to ATT&CK 18.1 via revoked-by; evidence quotes chosen by Claude, need review",
+  "_mapping": "T1193->T1566.001, T1060->T1547.001, T1073->T1574.002->T1574.001, T1107->T1070.004; T1221, T1129, T1055, T1140, T1059 unchanged",
+  "T1566.001": ["the group likely delivered a Microsoft Word document as a phishing lure attachment"],
+  "T1221": [
+    "The lure document downloads the remote template RemoteLoad.dotm",
+    "This technique is known as template injection"
+  ],
+  "T1547.001": ["Persistence via run registry"],
+  "T1574.001": ["is vulnerable to a form of DLL search-order hijacking called side-loading, which automatically searches for and executes LogiMail.dll if found in the same directory"],
+  "T1129": ["winword.exe loads sl1.tmp and sl2.tmp DLLs uses the LoadLibraryA method"],
+  "T1055": ["The decrypted second stage backdoor is mapped into memory and then its original entry point (OEP) is called"],
+  "T1070.004": [
+    "Both DLLs are deleted after execution",
+    "Delete %TEMP%~liseces1.pcs from disk"
+  ],
+  "T1140": [
+    "unpacks and executes two embedded base64-encoded DLLs",
+    "Read and decrypt %TEMP%~liseces1.pcs in memory using the ReadFile and CryptDecrypt functions"
+  ],
+  "T1059": [
+    "Execution via command line",
+    "The RCP function implements the WinExec method to execute commands"
+  ]
+}
