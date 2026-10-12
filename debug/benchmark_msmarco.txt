@@ -1,0 +1,89 @@
+[RAG] Loading embedding model...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 1592.98it/s]
+[RAG] Loading Chroma DB...
+[RAG] Loading original MITRE ATT&CK objects...
+[RAG] Ready.
+[RERANK] Loading cross-encoder: cross-encoder/ms-marco-MiniLM-L-6-v2
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 1572.85it/s]
+[REPORT] P01 2500-truesightsys-driver-variants__a9d1fc4b02.txt  chunks=12 strict=4
+    baseline    cand= 16 pool= 16 omitted=  0 candRec=2/4 aligned=2 matched=2 7.4s
+    rerank_k15  cand= 20 pool= 20 omitted=  0 candRec=1/4 aligned=0 matched=0 29.5s
+    mg_all      cand= 23 pool= 23 omitted=  0 candRec=3/4 aligned=2 matched=2 76.0s
+[REPORT] P02 3000-youtube-videos-exposed-as-malware__47a7dfe62d.txt  chunks=17 strict=2
+    baseline    cand= 31 pool= 31 omitted=  0 candRec=2/2 aligned=0 matched=0 4.4s
+    rerank_k15  cand= 33 pool= 33 omitted=  0 candRec=2/2 aligned=1 matched=0 20.3s
+    mg_all      cand= 37 pool= 39 omitted=  2 candRec=1/2 aligned=0 matched=0 60.1s
+[REPORT] P03 5000-phishing-pdfs-on-260-domains__2e752cede0.txt  chunks=12 strict=7
+    baseline    cand= 17 pool= 17 omitted=  0 candRec=2/7 aligned=1 matched=1 2.8s
+    rerank_k15  cand= 25 pool= 25 omitted=  0 candRec=2/7 aligned=1 matched=1 14.7s
+    mg_all      cand= 30 pool= 30 omitted=  0 candRec=2/7 aligned=1 matched=1 49.2s
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (263 > 256). Running this sequence through the model will result in indexing errors
+[REPORT] P04 a-look-at-the-20202022-atmpos-malware-landscape--securelist__6fa702ada6.txt  chunks=42 strict=4
+    baseline    cand= 38 pool= 59 omitted= 21 candRec=1/4 aligned=0 matched=0 9.8s
+    rerank_k15  cand= 43 pool= 61 omitted= 18 candRec=0/4 aligned=0 matched=0 66.8s
+    mg_all      cand= 45 pool= 72 omitted= 27 candRec=0/4 aligned=0 matched=0 220.4s
+[REPORT] P05 andoryu-botnet-exploits-critical-ruckus__072f90dd96.txt  chunks=9 strict=6
+    baseline    cand= 14 pool= 14 omitted=  0 candRec=2/6 aligned=1 matched=1 3.5s
+    rerank_k15  cand= 20 pool= 20 omitted=  0 candRec=3/6 aligned=1 matched=1 17.9s
+    mg_all      cand= 22 pool= 22 omitted=  0 candRec=4/6 aligned=2 matched=2 54.7s
+[REPORT] P06 black-cat-behind-seo-poisoning-malware__55744ceb33.txt  chunks=8 strict=7
+    baseline    cand= 13 pool= 13 omitted=  0 candRec=3/7 aligned=2 matched=1 3.2s
+    rerank_k15  cand= 16 pool= 16 omitted=  0 candRec=2/7 aligned=1 matched=1 15.2s
+    mg_all      cand= 20 pool= 20 omitted=  0 candRec=5/7 aligned=2 matched=2 48.4s
+[REPORT] P07 charming-kittens-new-bellaciao-malware__1bd1cb86cd.txt  chunks=11 strict=7
+    baseline    cand= 19 pool= 19 omitted=  0 candRec=3/7 aligned=2 matched=1 4.4s
+    rerank_k15  cand= 25 pool= 25 omitted=  0 candRec=4/7 aligned=3 matched=3 20.6s
+    mg_all      cand= 24 pool= 24 omitted=  0 candRec=5/7 aligned=4 matched=2 59.5s
+[REPORT] P08 china-linked-apt31-launches-stealthy__697e79ab41.txt  chunks=18 strict=13
+    baseline    cand= 23 pool= 23 omitted=  0 candRec=6/13 aligned=4 matched=3 7.1s
+    rerank_k15  cand= 37 pool= 37 omitted=  0 candRec=6/13 aligned=4 matched=4 30.4s
+    mg_all      cand= 35 pool= 48 omitted= 13 candRec=8/13 aligned=6 matched=5 90.7s
+[REPORT] P09 chinese-hackers-exploit-trimble__db7f35ae25.txt  chunks=6 strict=7
+    baseline    cand= 11 pool= 11 omitted=  0 candRec=4/7 aligned=2 matched=2 2.4s
+    rerank_k15  cand= 10 pool= 10 omitted=  0 candRec=2/7 aligned=2 matched=1 11.1s
+    mg_all      cand= 14 pool= 14 omitted=  0 candRec=5/7 aligned=4 matched=3 30.6s
+[REPORT] P10 P10_china_apt_india_hong_kong_dedup.txt  chunks=11 strict=12
+    baseline    cand= 22 pool= 22 omitted=  0 candRec=8/12 aligned=7 matched=7 4.3s
+    rerank_k15  cand= 22 pool= 22 omitted=  0 candRec=5/12 aligned=4 matched=4 22.4s
+    mg_all      cand= 30 pool= 30 omitted=  0 candRec=9/12 aligned=6 matched=5 73.8s
+[REPORT] N01 4-steps-to-mature-your-threat-intelligence-program--crowdstrike__99f85d4557.txt  chunks=25 strict=0
+    baseline    cand= 34 pool= 36 omitted=  2 candRec=0/0 aligned=0 matched=0 8.8s
+    rerank_k15  cand= 28 pool= 28 omitted=  0 candRec=0/0 aligned=0 matched=0 39.3s
+    mg_all      cand= 35 pool= 36 omitted=  1 candRec=0/0 aligned=0 matched=0 109.3s
+
+CrossEncoder: cross-encoder/ms-marco-MiniLM-L-6-v2
+Per report: aligned_any / strict GT   (candidates in brackets)
+report       chunks  GT    baseline  rerank_k15      mg_all
+P01              12   4    2/4 (16)    0/4 (20)    2/4 (23)
+P02              17   2    0/2 (31)    1/2 (33)    0/2 (37)
+P03              12   7    1/7 (17)    1/7 (25)    1/7 (30)
+P04              42   4    0/4 (38)    0/4 (43)    0/4 (45)
+P05               9   6    1/6 (14)    1/6 (20)    2/6 (22)
+P06               8   7    2/7 (13)    1/7 (16)    2/7 (20)
+P07              11   7    2/7 (19)    3/7 (25)    4/7 (24)
+P08              18  13   4/13 (23)   4/13 (37)   6/13 (35)
+P09               6   7    2/7 (11)    2/7 (10)    4/7 (14)
+P10              11  12   7/12 (22)   4/12 (22)   6/12 (30)
+N01              25   0      - (34)      - (28)      - (35)
+
+Positive reports scored: 10, strict GT: 69
+Macro Candidate Recall                 49.3%       40.6%       57.1%
+Macro Evidence-Aligned Recall          25.6%       23.1%       33.7%
+Micro Candidate Recall                 47.8%       39.1%       60.9%
+Micro Evidence-Aligned Recall          30.4%       24.6%       39.1%
+Micro matched-chunk aligned            26.1%       21.7%       31.9%
+Micro pool recall (no budget)          47.8%       42.0%       63.8%
+Micro pool aligned (no budget)         30.4%       24.6%       40.6%
+Mean candidates / report                20.4        25.1        28.0
+Total omitted by budget                   21          18          42
+REVIEW techniques retrieved                7           7          14
+Total retrieval seconds                   49         249         763
+N01 candidates (neg. control)             34          28          35
+
+Missed strict techniques (not aligned) per config:
+  [baseline] 48: P01:T1211, P01:T1036.008, P02:T1586.001, P02:T1204.001, P03:T1608.006, P03:T1204.001, P03:T1218.005, P03:T1059.001, P03:T1622, P03:T1497.003, P04:T1656, P04:T1204.002, P04:T1027, P04:T1005, P05:T1105, P05:T1498, P05:T1496, P05:T1110, P05:T1059.004, P06:T1204.001, P06:T1574.001, P06:T1056.001, P06:T1115, P06:T1005, P07:T1059.001, P07:T1105, P07:T1071.004, P07:T1505.003, P07:T1572, P08:T1567.002, P08:T1566.001, P08:T1574.001, P08:T1036.004, P08:T1083, P08:T1005, P08:T1573, P08:T1572, P08:T1105, P09:T1190, P09:T1005, P09:T1074.001, P09:T1059.001, P09:T1105, P10:T1204.002, P10:T1221, P10:T1105, P10:T1027, P10:T1056.001
+  [rerank_k15] 52: P01:T1211, P01:T1562.001, P01:T1036.008, P01:T1105, P02:T1586.001, P03:T1204.001, P03:T1218.005, P03:T1059.001, P03:T1027.013, P03:T1622, P03:T1497.003, P04:T1656, P04:T1204.002, P04:T1027, P04:T1005, P05:T1190, P05:T1105, P05:T1498, P05:T1496, P05:T1110, P06:T1583.001, P06:T1204.001, P06:T1574.001, P06:T1056.001, P06:T1115, P06:T1005, P07:T1543.003, P07:T1105, P07:T1071.004, P07:T1572, P08:T1567.002, P08:T1566.001, P08:T1574.001, P08:T1036.004, P08:T1083, P08:T1573, P08:T1572, P08:T1105, P08:T1102.002, P09:T1505.003, P09:T1005, P09:T1074.001, P09:T1059.001, P09:T1105, P10:T1204.002, P10:T1221, P10:T1105, P10:T1027, P10:T1036.005, P10:T1218.003, P10:T1056.001, P10:T1113
+  [mg_all] 42: P01:T1211, P01:T1562.001, P02:T1586.001, P02:T1204.001, P03:T1608.006, P03:T1204.001, P03:T1218.005, P03:T1059.001, P03:T1027.013, P03:T1497.003, P04:T1656, P04:T1204.002, P04:T1027, P04:T1005, P05:T1105, P05:T1498, P05:T1496, P05:T1110, P06:T1583.001, P06:T1204.001, P06:T1056.001, P06:T1115, P06:T1005, P07:T1543.003, P07:T1105, P07:T1572, P08:T1574.001, P08:T1036.004, P08:T1083, P08:T1005, P08:T1573, P08:T1105, P08:T1132.001, P09:T1005, P09:T1074.001, P09:T1105, P10:T1566.001, P10:T1221, P10:T1105, P10:T1027, P10:T1036.005, P10:T1218.003
+
+[OK] JSON saved: H:\CTI-Phase2-v2\debug\benchmark_msmarco.json
