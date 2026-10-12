@@ -1,112 +1,183 @@
 #!/usr/bin/env python3
 r"""
-multireport_eval.py - run the multigran_eval configurations over many CTI reports.
+multireport_eval.py - ATT&CK candidate benchmark (data\manifest.json, GT v2).
 
-    python .\multireport_eval.py                                  # every data\*.txt
-    python .\multireport_eval.py --configs baseline,mg_all --rerank-model BAAI/bge-reranker-base
-    python .\multireport_eval.py --reports "data\A_*.txt" --gt-dir data\gt
+    python .\multireport_eval.py                                   # baseline,rerank_k15,mg_all
+    python .\multireport_eval.py --configs mg_all --rerank-model BAAI/bge-reranker-base --tag bge
+    python .\multireport_eval.py --dev                             # thesis_report.txt only (dev set)
 
-Per report and configuration it records candidates, pool size, techniques cut by
-the context budget and retrieval time.  When data\gt\<report stem>.json exists,
-it also records found / aligned (on the budgeted context) and pool recall.
+Follows data\README.md:
+  * only strict_gt enters the recall denominator; review is reported apart;
+  * evidence chunks are derived at run time: a strict technique's evidence
+    chunks are the rag.split_cti_chunks() chunks containing one of its
+    verbatim evidence spans (validate_gt.py checks every span is locatable);
+  * Candidate Recall        - technique is in the budgeted LLM context;
+  * Evidence-Aligned Recall - candidate AND at least one retained provenance
+                              chunk (direct field hit or resolving relationship)
+                              is an evidence chunk;
+  * also: matched-chunk alignment (the single chunk whose evidence snippet the
+    LLM is shown), pool recall before the context budget, candidates, runtime;
+  * N01 (negative control) is reported apart and excluded from averages.
 
-GT file format (one per report, technique id -> evidence):
-    {
-      "T1059.001": ["Execute a remote PowerShell payload in memory."],
-      "T1105":     {"chunks": [3, 8]}
-    }
-Evidence quotes are verbatim report passages; they are mapped to the 1-based
-chunk numbers of rag.split_cti_chunks() here, so annotators never need chunk
-numbers.  A quote that cannot be located is an error, not a silent skip.
-
-Lines that only list ATT&CK ids ("- T1193 - Spearphishing Attachment") are
-removed from the report text before retrieval: they would leak the answer.
-
-No LLM is called.  JSON goes to .\debug\multireport_eval.json.
+No LLM is called.  JSON: .\debug\benchmark_<tag>.json
 """
 
 from __future__ import annotations
 
 import argparse
-import glob
 import json
-import re
 import time
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Set
 
 import rag
 import rag_rerank
 import rag_multigran as mg
 import multigran_eval as me
+from rerank_eval import _parse_candidates
+from validate_gt import DATA, GT_DIR, norm, resolve_report
 
-SKIP_FILES = {"haha1.txt", "report1.txt"}
-ATTACK_ID_LINE_RE = re.compile(r"^\s*(?:[-*•]\s*)?T1\d{3}(?:\.\d{3})?\b.*$", re.MULTILINE)
-
-
-def _norm(text: str) -> str:
-    text = text.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
-    return re.sub(r"\s+", " ", text).strip().lower()
+MANIFEST = DATA / "manifest.json"
+DEV_REPORT = DATA / "thesis_report.txt"
+DEV_GT = DATA / "gt" / "thesis_report.json"
 
 
-def load_report(path: Path) -> Tuple[str, int]:
-    """Report text without ATT&CK-id list lines, and how many lines were removed."""
-    text = path.read_text(encoding="utf-8", errors="replace")
-    removed = len(ATTACK_ID_LINE_RE.findall(text))
-    return ATTACK_ID_LINE_RE.sub("", text), removed
+# =====================================
+# GT
+# =====================================
+def evidence_chunks(spans: List[Any], chunks: List[str]) -> List[int]:
+    normalized = [norm(c) for c in chunks]
+    found: Set[int] = set()
+    for span in spans:
+        text = span.get("text", "") if isinstance(span, dict) else str(span)
+        q = norm(text)
+        hits = [i for i, c in enumerate(normalized, start=1) if q and q in c]
+        if not hits:
+            raise ValueError(f"evidence span not found in any chunk (run validate_gt.py): {text[:80]!r}")
+        found.update(hits)
+    return sorted(found)
 
 
-def load_gt(path: Path, chunks: List[str]) -> Dict[str, List[int]]:
-    """GT file -> {technique: [chunk numbers]}; quotes are located in the chunks."""
-    data = json.loads(path.read_text(encoding="utf-8"))
-    normalized = [_norm(c) for c in chunks]
-    gt: Dict[str, List[int]] = {}
-    for tid, value in data.items():
-        if str(tid).startswith("_"):
-            continue  # comments / metadata keys
-        found: List[int] = []
-        if isinstance(value, dict) and "chunks" in value:
-            found = [int(c) for c in value["chunks"]]
-        else:
-            quotes = value.get("evidence", []) if isinstance(value, dict) else value
-            for quote in ([quotes] if isinstance(quotes, str) else quotes):
-                q = _norm(quote)
-                hits = [i for i, c in enumerate(normalized, start=1) if q and q in c]
-                if not hits:
-                    # a quote may straddle two chunks: try every adjacent pair
-                    hits = [i for i in range(1, len(normalized))
-                            if q in f"{normalized[i - 1]} {normalized[i]}"]
-                    hits = [h for i in hits for h in (i, i + 1)]
-                if not hits:
-                    raise ValueError(f"{path.name}: evidence for {tid} not found in report: {quote[:80]!r}")
-                found.extend(hits)
-        gt[str(tid).upper()] = sorted(set(found))
-    return gt
+def load_benchmark(include_dev: bool, dev_only: bool) -> List[Dict[str, Any]]:
+    """[{id, role, path, strict: {tid: spans}, review: {tid: spans}, chunk_gt: {tid: [chunks]} | None}]"""
+    reports: List[Dict[str, Any]] = []
+    if not dev_only:
+        manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+        for entry in manifest["reports"]:
+            rid = entry["report_id"]
+            gt_path = GT_DIR / f"{rid}.json"
+            gt = json.loads(gt_path.read_text(encoding="utf-8")) if gt_path.exists() else {"source_file": entry["source_file"]}
+            path = resolve_report(gt, {"source_file": entry["source_file"]})
+            if path is None:
+                raise FileNotFoundError(f"{rid}: report text not found ({entry['source_file']})")
+            reports.append({
+                "id": rid,
+                "role": entry.get("role", "positive"),
+                "in_recall": bool(entry.get("include_in_enterprise_recall", True)),
+                "path": path,
+                "strict": {t["technique_id"].upper(): t.get("evidence", []) for t in gt.get("strict_gt", [])},
+                "review": {t["technique_id"].upper(): t.get("evidence", []) for t in gt.get("review", [])},
+                "chunk_gt": None,
+            })
+    if include_dev or dev_only:
+        data = json.loads(DEV_GT.read_text(encoding="utf-8"))
+        reports.append({
+            "id": "DEV_thesis",
+            "role": "dev",
+            "in_recall": False,
+            "path": DEV_REPORT,
+            "strict": {},
+            "review": {},
+            "chunk_gt": {k: v["chunks"] for k, v in data.items() if not k.startswith("_")},
+        })
+    return reports
 
 
-def _report_paths(pattern: str) -> List[Path]:
-    paths, seen_text = [], set()
-    for name in sorted(glob.glob(pattern)):
-        path = Path(name)
-        if path.name in SKIP_FILES or not path.is_file() or path.stat().st_size == 0:
+# =====================================
+# ONE RUN
+# =====================================
+def run_report(text: str, gt: Dict[str, List[int]], review: Set[str]) -> Dict[str, Any]:
+    started = time.time()
+    details = rag.retrieve_context_details(text, top_k=rag.DEFAULT_TOP_K)
+    seconds = round(time.time() - started, 1)
+
+    context, info = rag.build_compact_context(details)
+    cands = _parse_candidates(context)
+    full_context, _ = rag.build_compact_context(details, max_chars=10 ** 9)
+    pool = _parse_candidates(full_context)
+
+    provenance: Dict[str, Set[int]] = {}
+    for cand in details["candidates"]:
+        obj = cand.get("original_object")
+        if cand.get("type") != "attack-pattern" or not isinstance(obj, dict):
             continue
-        digest = hash(path.read_bytes())
-        if digest in seen_text:  # exact duplicate of a report already listed
-            print(f"[SKIP] duplicate content: {path.name}")
-            continue
-        seen_text.add(digest)
-        paths.append(path)
-    return paths
+        tid = str(rag.get_external_id(obj) or "").upper()
+        if tid:
+            provenance.setdefault(tid, set()).update(c for c in cand.get("matched_chunks", []) if c is not None)
+
+    rows = {}
+    for tid, expected in gt.items():
+        expected_set = set(expected)
+        item = cands.get(tid)
+        rows[tid] = {
+            "evidence_chunks": expected,
+            "candidate": item is not None,
+            "aligned_any": item is not None and bool(provenance.get(tid, set()) & expected_set),
+            "aligned_matched": item is not None and item.get("matched_chunk") in expected_set,
+            "matched_chunk": item.get("matched_chunk") if item else None,
+            "provenance_chunks": sorted(provenance.get(tid, set())),
+            "in_pool": tid in pool,
+            "pool_aligned_any": tid in pool and bool(provenance.get(tid, set()) & expected_set),
+            "via": (pool.get(tid) or {}).get("via"),
+        }
+    return {
+        "seconds": seconds,
+        "candidates": len(cands),
+        "pool_size": len(pool),
+        "omitted": len(info.get("techniques_omitted") or []),
+        "context_chars": info.get("used_chars"),
+        "candidate_ids": list(cands),
+        "review_candidates": sorted(review & set(cands)),
+        "rows": rows,
+    }
 
 
+def _rate(numerator: int, denominator: int) -> Optional[float]:
+    return None if denominator == 0 else numerator / denominator
+
+
+def summarize(reports: List[Dict[str, Any]], name: str) -> Dict[str, Any]:
+    keys = ("candidate", "aligned_any", "aligned_matched", "in_pool", "pool_aligned_any")
+    scored = [r for r in reports if r["in_recall"] and r["gt"]]
+    micro = {k: _rate(sum(sum(row[k] for row in r["results"][name]["rows"].values()) for r in scored),
+                      sum(len(r["gt"]) for r in scored)) for k in keys}
+    per_report = [{k: _rate(sum(row[k] for row in r["results"][name]["rows"].values()), len(r["gt"])) for k in keys}
+                  for r in scored]
+    macro = {k: (sum(p[k] for p in per_report) / len(per_report)) if per_report else None for k in keys}
+    positives = [r for r in reports if r["in_recall"]]
+    return {
+        "reports_scored": len(scored),
+        "gt_total": sum(len(r["gt"]) for r in scored),
+        "micro": micro,
+        "macro": macro,
+        "candidates_mean": (sum(r["results"][name]["candidates"] for r in positives) / len(positives)) if positives else None,
+        "omitted_total": sum(r["results"][name]["omitted"] for r in positives),
+        "seconds_total": round(sum(r["results"][name]["seconds"] for r in positives), 1),
+        "review_candidates_total": sum(len(r["results"][name]["review_candidates"]) for r in positives),
+        "negative_control": {r["id"]: r["results"][name]["candidates"] for r in reports if r["role"] == "negative_control"},
+    }
+
+
+# =====================================
+# MAIN
+# =====================================
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--reports", default=str(Path("data") / "*.txt"))
-    parser.add_argument("--gt-dir", type=Path, default=Path("data") / "gt")
     parser.add_argument("--configs", default="baseline,rerank_k15,mg_all")
     parser.add_argument("--rerank-model")
-    parser.add_argument("--only-gt", action="store_true", help="skip reports without a GT file")
-    parser.add_argument("--output", type=Path, default=Path("debug") / "multireport_eval.json")
+    parser.add_argument("--tag", default="msmarco", help="suffix of the output JSON")
+    parser.add_argument("--include-dev", action="store_true", help="also run thesis_report.txt (not averaged)")
+    parser.add_argument("--dev", action="store_true", help="run only the dev report")
     args = parser.parse_args()
 
     if args.rerank_model:
@@ -120,75 +191,80 @@ def main() -> int:
     if any(me.CONFIGS[n][0] != "rag" for n in names):
         rag_rerank._predict_logits([("warm up", "warm up")])
 
-    reports: Dict[str, Dict[str, Any]] = {}
-    for path in _report_paths(args.reports):
-        text, removed = load_report(path)
+    reports = load_benchmark(args.include_dev, args.dev)
+    for report in reports:
+        text = report["path"].read_text(encoding="utf-8", errors="replace")
         chunks = rag.split_cti_chunks(text, rag.SENTENCES_PER_CHUNK)
-        gt_path = args.gt_dir / f"{path.stem}.json"
-        gt = load_gt(gt_path, chunks) if gt_path.exists() else {}
-        if args.only_gt and not gt:
-            continue
-        print(f"[REPORT] {path.name}  chunks={len(chunks)}  gt={len(gt)}  id_lines_removed={removed}", flush=True)
-
-        entry: Dict[str, Any] = {"file": path.name, "chunks": len(chunks), "words": len(text.split()),
-                                 "id_lines_removed": removed, "gt": gt, "results": {}}
+        report["chunks"] = len(chunks)
+        report["gt"] = report["chunk_gt"] or {tid: evidence_chunks(spans, chunks) for tid, spans in report["strict"].items()}
+        report["results"] = {}
+        print(f"[REPORT] {report['id']} {report['path'].name}  chunks={len(chunks)} strict={len(report['gt'])}", flush=True)
         for name in names:
             me._activate(name)
-            started = time.time()
-            result = me._run(text, gt)
-            result.pop("pool_order", None)
-            result.pop("retrieval_stats", None)
-            entry["results"][name] = result
+            result = run_report(text, report["gt"], set(report["review"]))
+            report["results"][name] = result
+            rows = result["rows"].values()
             print(f"    {name:<11} cand={result['candidates']:>3} pool={result['pool_size']:>3} "
-                  f"omitted={len(result['techniques_omitted'] or []):>3} "
-                  + (f"aligned={result['aligned']}/{len(gt)} pool_aligned={result['pool_aligned']}/{len(gt)} " if gt else "")
-                  + f"{time.time() - started:.0f}s", flush=True)
+                  f"omitted={result['omitted']:>3} candRec={sum(r['candidate'] for r in rows)}/{len(report['gt'])} "
+                  f"aligned={sum(r['aligned_any'] for r in rows)} matched={sum(r['aligned_matched'] for r in rows)} "
+                  f"{result['seconds']}s", flush=True)
         mg.uninstall()
-        reports[path.stem] = entry
 
-    # ---- summary
+    # ---- tables
     width = 12
     print()
     print(f"CrossEncoder: {rag_rerank.RERANK_MODEL}")
-    print(f"{'report':<44}{'chunks':>7}" + "".join(f"{n[:width - 1]:>{width}}" for n in names))
-    for stem, entry in reports.items():
+    print("Per report: aligned_any / strict GT   (candidates in brackets)")
+    print(f"{'report':<12}{'chunks':>7}{'GT':>4}" + "".join(f"{n[:width - 1]:>{width}}" for n in names))
+    for r in reports:
         cells = []
         for n in names:
-            r = entry["results"][n]
-            cells.append(f"{r['aligned']}/{len(entry['gt'])}" if entry["gt"] else f"c{r['candidates']}")
-        print(f"{stem[:43]:<44}{entry['chunks']:>7}" + "".join(f"{c:>{width}}" for c in cells))
-    print("(cells: aligned/GT when the report has GT, otherwise c<candidates>)")
+            res = r["results"][n]
+            hit = sum(row["aligned_any"] for row in res["rows"].values())
+            cells.append(f"{hit}/{len(r['gt'])} ({res['candidates']})" if r["gt"] else f"- ({res['candidates']})")
+        print(f"{r['id']:<12}{r['chunks']:>7}{len(r['gt']):>4}" + "".join(f"{c:>{width}}" for c in cells))
 
+    summaries = {n: summarize(reports, n) for n in names}
     print()
-    totals = {n: {"gt": 0, "aligned": 0, "pool_aligned": 0, "candidates": 0, "omitted": 0, "seconds": 0.0}
-              for n in names}
-    for entry in reports.values():
-        for n in names:
-            r, t = entry["results"][n], totals[n]
-            t["candidates"] += r["candidates"]
-            t["omitted"] += len(r["techniques_omitted"] or [])
-            t["seconds"] += r["seconds"]
-            if entry["gt"]:
-                t["gt"] += len(entry["gt"])
-                t["aligned"] += r["aligned"]
-                t["pool_aligned"] += r["pool_aligned"]
-    for key, title in (("aligned", "GT aligned (micro)"), ("pool_aligned", "pool GT aligned (micro)"),
-                       ("candidates", "total candidates"), ("omitted", "total omitted by budget"),
-                       ("seconds", "total retrieval seconds")):
-        cells = []
-        for n in names:
-            value = totals[n][key]
-            if key in ("aligned", "pool_aligned"):
-                cells.append(f"{value}/{totals[n]['gt']}")
-            else:
-                cells.append(f"{value:.0f}" if isinstance(value, float) else str(value))
-        print(f"{title:<30}" + "".join(f"{c:>{width}}" for c in cells))
+    print(f"Positive reports scored: {summaries[names[0]]['reports_scored']}, strict GT: {summaries[names[0]]['gt_total']}")
 
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps({"rerank_model": rag_rerank.RERANK_MODEL, "configs": names,
-                                       "totals": totals, "reports": reports},
-                                      ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"\n[OK] JSON saved: {args.output.resolve()}")
+    def pct(value: Optional[float]) -> str:
+        return "-" if value is None else f"{100 * value:.1f}%"
+
+    lines = [
+        ("Macro Candidate Recall", lambda s: pct(s["macro"]["candidate"])),
+        ("Macro Evidence-Aligned Recall", lambda s: pct(s["macro"]["aligned_any"])),
+        ("Micro Candidate Recall", lambda s: pct(s["micro"]["candidate"])),
+        ("Micro Evidence-Aligned Recall", lambda s: pct(s["micro"]["aligned_any"])),
+        ("Micro matched-chunk aligned", lambda s: pct(s["micro"]["aligned_matched"])),
+        ("Micro pool recall (no budget)", lambda s: pct(s["micro"]["in_pool"])),
+        ("Micro pool aligned (no budget)", lambda s: pct(s["micro"]["pool_aligned_any"])),
+        ("Mean candidates / report", lambda s: f"{s['candidates_mean']:.1f}"),
+        ("Total omitted by budget", lambda s: str(s["omitted_total"])),
+        ("REVIEW techniques retrieved", lambda s: str(s["review_candidates_total"])),
+        ("Total retrieval seconds", lambda s: f"{s['seconds_total']:.0f}"),
+        ("N01 candidates (neg. control)", lambda s: ", ".join(str(v) for v in s["negative_control"].values()) or "-"),
+    ]
+    for title, fmt in lines:
+        print(f"{title:<32}" + "".join(f"{fmt(summaries[n]):>{width}}" for n in names))
+
+    print("\nMissed strict techniques (not aligned) per config:")
+    for n in names:
+        missed = [f"{r['id']}:{tid}" for r in reports if r["in_recall"]
+                  for tid, row in r["results"][n]["rows"].items() if not row["aligned_any"]]
+        print(f"  [{n}] {len(missed)}: {', '.join(missed)}")
+
+    output = Path("debug") / f"benchmark_{args.tag}{'_dev' if args.dev else ''}.json"
+    output.parent.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "rerank_model": rag_rerank.RERANK_MODEL,
+        "configs": names,
+        "summaries": summaries,
+        "reports": [{k: (str(v) if isinstance(v, Path) else v) for k, v in r.items() if k not in ("strict", "chunk_gt")}
+                    for r in reports],
+    }
+    output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"\n[OK] JSON saved: {output.resolve()}")
     return 0
 
 
