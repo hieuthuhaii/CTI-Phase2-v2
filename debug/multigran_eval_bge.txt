@@ -1,0 +1,66 @@
+[RAG] Loading embedding model...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 2919.60it/s]
+[RAG] Loading Chroma DB...
+[RAG] Loading original MITRE ATT&CK objects...
+[RAG] Ready.
+[EVAL] warming up CrossEncoder BAAI/bge-reranker-base ...
+[RERANK] Loading cross-encoder: BAAI/bge-reranker-base
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:  25%|██▌       | 51/201 [00:00<00:00, 474.81it/s]Loading weights:  49%|████▉     | 99/201 [00:00<00:00, 347.22it/s]Loading weights:  68%|██████▊   | 136/201 [00:00<00:00, 347.81it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 513.32it/s]
+[EVAL] rerank_k15 ...
+[EVAL] mg_chunk ...
+[EVAL] mg_all ...
+[EVAL] mg_all_t2 ...
+[EVAL] technique-level ranks (all units) ...
+
+CrossEncoder: BAAI/bge-reranker-base   MG_FETCH_K=15   MG_TOP_TECHNIQUES=3   MG_MAX_TECHNIQUES=6
+OK = matched_chunk is an audited evidence chunk, XX = wrong chunk, -- = not a candidate
+Technique   rerank_k15   mg_chunk     mg_all  mg_all_t2  MGrank  best unit
+--------------------------------------------------------------------------
+T1027.013           --         --         --         --      15  c3 sentence logit=-0.501 relationship:description
+T1036.003           --         --         --         --      34  c3 sentence logit=-4.934 attack-pattern:description
+T1218.005        c11OK      c11OK      c11OK      c11OK       1  c3 sentence logit=8.142 relationship:description
+T1053.005        c10OK      c10OK       c4OK       c4OK       1  c4 sentence logit=10.304 relationship:description
+T1518.001           --         --       c5OK       c5OK       2  c5 sentence logit=4.329 relationship:description
+T1059.003         c5OK       c5OK       c5OK       c5OK       3  c5 chunk logit=4.01 relationship:description
+T1091             c7OK       c7OK       c7OK       c7OK       1  c7 sentence logit=8.827 relationship:description
+T1059.001        c12OK      c12OK      c12OK      c12OK       1  c12 chunk logit=6.756 relationship:description
+T1218.011         c9OK       c9OK       c9OK       c9OK       1  c9 sentence logit=7.055 relationship:description
+T1105             c8OK       c8OK       c8OK       c8OK       1  c8 sentence logit=5.532 relationship:description
+T1082               --         --      c10OK         --       3  c10 sentence logit=3.125 relationship:description
+T1027            c13XX      c13XX         --         --       -  
+T1059.007        c14OK      c14OK      c14OK      c14OK       2  c14 clause logit=4.713 relationship:description
+T1055.002        c18XX      c15OK      c15OK      c15OK       3  c15 chunk logit=5.077 relationship:description
+T1562.001           --         --      c20OK      c20OK       3  c20 sentence logit=4.677 relationship:description
+
+GT found (of 15)                   10         10         12         11
+found AND aligned (of 15)           8          9         12         11
+ATT&CK candidates                  30         34         33         33
+retrieval seconds               143.5      129.8      312.4       31.1
+plausible found                     1          1          1          1
+REVIEW found                        1          2          2          2
+REJECTED found                      2          1          2          2
+other (unaudited)                  16         20         16         17
+omitted by budget                   0          4          6         16
+
+Before the context budget (whole candidate pool):
+pool techniques                    30         38         39         49
+pool GT found (of 15)              10         10         12         12
+pool GT aligned (of 15)             8          9         12         12
+aligned@15 (ctx order)              6          6          5          5
+aligned@20 (ctx order)              7          7          7          6
+aligned@25 (ctx order)              8          8          9          9
+aligned@30 (ctx order)              8          9         11         10
+aligned@35 (ctx order)              8          9         12         11
+aligned@15 (score order)            6          6          6          6
+aligned@20 (score order)            6          7          9          8
+aligned@25 (score order)            8          7         10         10
+aligned@30 (score order)            8          9         12         11
+aligned@35 (score order)            8          9         12         12
+
+[rerank_k15] unaudited: T1027.002, T1027.009, T1055, T1055.012, T1059.005, T1059.006, T1104, T1106, T1125, T1543.003, T1566.001, T1569.002, T1574.001, T1584.004, T1587.001, T1588.001
+[mg_chunk] unaudited: T1027.002, T1027.005, T1027.009, T1039, T1055, T1055.001, T1055.012, T1059.006, T1104, T1106, T1125, T1480, T1543.003, T1566.001, T1569.002, T1574.001, T1584.004, T1587.001, T1588.001, T1620
+[mg_all] unaudited: T1007, T1027.009, T1027.010, T1055, T1055.012, T1106, T1125, T1480, T1543.003, T1560.001, T1566.001, T1569.002, T1574.001, T1586, T1587.001, T1588.001
+[mg_all_t2] unaudited: T1027.009, T1027.010, T1055, T1055.001, T1059.006, T1071.001, T1083, T1125, T1480, T1543.003, T1560.001, T1566.001, T1569.002, T1574.001, T1586, T1587.001, T1588.001
+
+[OK] JSON saved: H:\CTI-Phase2-v2\debug\multigran_eval_bge.json

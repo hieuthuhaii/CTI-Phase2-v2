@@ -1,0 +1,49 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[RAG] Loading embedding model...
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 2739.46it/s]
+[RERANK] Loading cross-encoder: cross-encoder/ms-marco-MiniLM-L-6-v2
+[RAG] Loading Chroma DB...
+[RAG] Loading original MITRE ATT&CK objects...
+[RAG] Ready.
+[EVAL] baseline (rag.py) ...
+[EVAL] rerank K=15 ...
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 2414.95it/s]
+[EVAL] rerank K=30 ...
+
+==================================================================
+RERANK EVAL  (OK = matched_chunk is an audited evidence chunk, XX = wrong chunk, -- = not a candidate)
+==================================================================
+Technique       baseline rerank K=15 rerank K=30   CE@15   CE@30
+----------------------------------------------------------------
+T1027.013             --          --          --       -       -
+T1036.003             --          --          --       7      13
+T1218.005          c11OK        c6OK        c6OK       1       1
+T1053.005           c4OK        c4OK        c4OK       1       1
+T1518.001             --          --          --       -       -
+T1059.003          c20XX       c18XX       c20XX       9      13
+T1091               c7OK        c7OK        c7OK       1       1
+T1059.001          c12OK       c12OK          --       2       4
+T1218.011           c9OK        c9OK        c9OK       1       1
+T1105               c1XX        c3OK       c21XX       1       2
+T1082                 --          --          --       -       -
+T1027                 --          --          --       -       -
+T1059.007          c14OK       c14OK          --       3       3
+T1055.002          c19XX       c15OK       c21OK       1       2
+T1562.001             --       c20OK          --       3       4
+
+GT found (of 15)                                     9          10           7
+GT found AND evidence-aligned (of 15)                6           9           5
+ATT&CK candidates                                   29          35          35
+retrieval seconds                                  7.4        42.2        45.4
+plausible found                                      2           2           2
+REVIEW found                                         2           1           0
+REJECTED found                                       1           2           2
+other (unaudited)                                   15          20          24
+
+[baseline] unaudited candidates: T1020, T1027.003, T1036.005, T1055, T1055.001, T1070.004, T1102, T1106, T1125, T1189, T1543.003, T1569.002, T1574.001, T1584, T1584.008
+[rerank K=15] unaudited candidates: T1027.002, T1036.005, T1036.009, T1047, T1055, T1080, T1102, T1106, T1195, T1200, T1543.003, T1546.003, T1547.001, T1547.002, T1560.001, T1574.001, T1584.004, T1584.008, T1592.002, T1620
+[rerank K=15] OMITTED by context budget: ['T1587.001', 'T1205', 'T1189', 'T1125']
+[rerank K=30] unaudited candidates: T1007, T1027.002, T1027.015, T1036.005, T1036.009, T1055, T1080, T1102.001, T1106, T1125, T1189, T1195, T1200, T1497.002, T1543.003, T1546.003, T1560.001, T1574, T1574.001, T1584.008, T1587.001, T1592.002, T1608.001, T1620
+[rerank K=30] OMITTED by context budget: ['T1102']
+
+[OK] JSON saved: H:\CTI-Phase2-v2\debug\rerank_eval_v2_repro.json

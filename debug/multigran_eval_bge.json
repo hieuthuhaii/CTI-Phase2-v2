@@ -1,0 +1,1378 @@
+{
+  "rerank_model": "BAAI/bge-reranker-base",
+  "mg_fetch_k": 15,
+  "configs": {
+    "rerank_k15": {
+      "layer": "rerank",
+      "settings": {
+        "RERANK_FETCH_K": 15
+      }
+    },
+    "mg_chunk": {
+      "layer": "mg",
+      "settings": {
+        "MG_UNITS": [
+          "chunk"
+        ],
+        "MG_MIN_LOGIT": null
+      }
+    },
+    "mg_all": {
+      "layer": "mg",
+      "settings": {
+        "MG_UNITS": [
+          "chunk",
+          "sentence",
+          "clause"
+        ],
+        "MG_MIN_LOGIT": null
+      }
+    },
+    "mg_all_t2": {
+      "layer": "mg",
+      "settings": {
+        "MG_UNITS": [
+          "chunk",
+          "sentence",
+          "clause"
+        ],
+        "MG_MIN_LOGIT": 2.0
+      }
+    }
+  },
+  "results": {
+    "rerank_k15": {
+      "seconds": 143.5,
+      "candidates": 30,
+      "found": 10,
+      "aligned": 8,
+      "pool_size": 30,
+      "pool_found": 10,
+      "pool_aligned": 8,
+      "aligned_at": {
+        "context_order": {
+          "15": 6,
+          "20": 7,
+          "25": 8,
+          "30": 8,
+          "35": 8
+        },
+        "score_order": {
+          "15": 6,
+          "20": 6,
+          "25": 8,
+          "30": 8,
+          "35": 8
+        }
+      },
+      "plausible_found": [
+        "T1070.009"
+      ],
+      "review_found": [
+        "T1204.002"
+      ],
+      "rejected_found": [
+        "T1005",
+        "T1548.002"
+      ],
+      "other": [
+        "T1027.002",
+        "T1027.009",
+        "T1055",
+        "T1055.012",
+        "T1059.005",
+        "T1059.006",
+        "T1104",
+        "T1106",
+        "T1125",
+        "T1543.003",
+        "T1566.001",
+        "T1569.002",
+        "T1574.001",
+        "T1584.004",
+        "T1587.001",
+        "T1588.001"
+      ],
+      "context_chars": 21252,
+      "techniques_omitted": [],
+      "retrieval_stats": {
+        "retrieval_mode": "rerank(typed pools)",
+        "min_field_similarity": null,
+        "raw_hits": 63,
+        "dropped_below_similarity": 0,
+        "chunks_without_hits": 0,
+        "raw_vectors_fetched": 6300,
+        "widened_queries": 0,
+        "exact_fallback_queries": 0,
+        "collapsed_segment_vectors": 0,
+        "rerank_model": "BAAI/bge-reranker-base",
+        "rerank_fetch_k": 15,
+        "rerank_pairs_scored": 630,
+        "rerank_selected_from_beyond_dense_top_k": 40,
+        "rerank_seconds": 143.38
+      },
+      "pool_order": {
+        "context_order": [
+          "T1587.001",
+          "T1588.001",
+          "T1053.005",
+          "T1027.009",
+          "T1218.005",
+          "T1091",
+          "T1548.002",
+          "T1059.001",
+          "T1574.001",
+          "T1218.011",
+          "T1204.002",
+          "T1566.001",
+          "T1055",
+          "T1059.007",
+          "T1543.003",
+          "T1125",
+          "T1569.002",
+          "T1059.003",
+          "T1055.012",
+          "T1106",
+          "T1104",
+          "T1059.006",
+          "T1105",
+          "T1027.002",
+          "T1070.009",
+          "T1584.004",
+          "T1055.002",
+          "T1027",
+          "T1005",
+          "T1059.005"
+        ],
+        "score_order": [
+          "T1091",
+          "T1218.005",
+          "T1059.001",
+          "T1218.011",
+          "T1548.002",
+          "T1574.001",
+          "T1204.002",
+          "T1566.001",
+          "T1055",
+          "T1059.007",
+          "T1543.003",
+          "T1125",
+          "T1569.002",
+          "T1059.003",
+          "T1587.001",
+          "T1588.001",
+          "T1055.012",
+          "T1106",
+          "T1104",
+          "T1059.006",
+          "T1105",
+          "T1053.005",
+          "T1027.002",
+          "T1070.009",
+          "T1584.004",
+          "T1055.002",
+          "T1027",
+          "T1005",
+          "T1059.005",
+          "T1027.009"
+        ]
+      },
+      "rows": {
+        "T1027.013": {
+          "found": false,
+          "matched_chunk": null,
+          "aligned": false,
+          "in_pool": false,
+          "pool_aligned": false,
+          "via": null,
+          "similarity": null
+        },
+        "T1036.003": {
+          "found": false,
+          "matched_chunk": null,
+          "aligned": false,
+          "in_pool": false,
+          "pool_aligned": false,
+          "via": null,
+          "similarity": null
+        },
+        "T1218.005": {
+          "found": true,
+          "matched_chunk": 11,
+          "aligned": true,
+          "in_pool": true,
+          "pool_aligned": true,
+          "via": "relationship",
+          "similarity": 1.0
+        },
+        "T1053.005": {
+          "found": true,
+          "matched_chunk": 10,
+          "aligned": true,
+          "in_pool": true,
+          "pool_aligned": true,
+          "via": "both",
+          "similarity": 0.876
+        },
+        "T1518.001": {
+          "found": false,
+          "matched_chunk": null,
+          "aligned": false,
+          "in_pool": false,
+          "pool_aligned": false,
+          "via": null,
+          "similarity": null
+        },
+        "T1059.003": {
+          "found": true,
+          "matched_chunk": 5,
+          "aligned": true,
+          "in_pool": true,
+          "pool_aligned": true,
+          "via": "relationship",
+          "similarity": 0.982
+        },
+        "T1091": {
+          "found": true,
+          "matched_chunk": 7,
+          "aligned": true,
+          "in_pool": true,
+          "pool_aligned": true,
+          "via": "relationship",
+          "similarity": 1.0
+        },
+        "T1059.001": {
+          "found": true,
+          "matched_chunk": 12,
+          "aligned": true,
+          "in_pool": true,
+          "pool_aligned": true,
+          "via": "relationship",
+          "similarity": 0.999
+        },
+        "T1218.011": {
+          "found": true,
+          "matched_chunk": 9,
+          "aligned": true,
+          "in_pool": true,
+          "pool_aligned": true,
+          "via": "relationship",
+          "similarity": 0.999
+        },
+        "T1105": {
+          "found": true,
+          "matched_chunk": 8,
+          "aligned": true,
+          "in_pool": true,
+          "pool_aligned": true,
+          "via": "relationship",
+          "similarity": 0.893
+        },
+        "T1082": {
+          "found": false,
+          "matched_chunk": null,
+          "aligned": false,
+          "in_pool": false,
+          "pool_aligned": false,
+          "via": null,
+          "similarity": null
+        },
+        "T1027": {
+          "found": true,
+          "matched_chunk": 13,
+          "aligned": false,
+          "in_pool": true,
+          "pool_aligned": false,
+          "via": "relationship",
+          "similarity": 0.206
+        },
+        "T1059.007": {
+          "found": true,
+          "matched_chunk": 14,
+          "aligned": true,
+          "in_pool": true,
+          "pool_aligned": true,
+          "via": "relationship",
+          "similarity": 0.991
+        },
+        "T1055.002": {
+          "found": true,
+          "matched_chunk": 18,
+          "aligned": false,
+          "in_pool": true,
+          "pool_aligned": false,
+          "via": "relationship",
+          "similarity": 0.393
+        },
+        "T1562.001": {
+          "found": false,
+          "matched_chunk": null,
+          "aligned": false,
+          "in_pool": false,
+          "pool_aligned": false,
+          "via": null,
+          "similarity": null
+        }
+      }
+    },
+    "mg_chunk": {
+      "seconds": 129.8,
+      "candidates": 34,
+      "found": 10,
+      "aligned": 9,
+      "pool_size": 38,
+      "pool_found": 10,
+      "pool_aligned": 9,
+      "aligned_at": {
+        "context_order": {
+          "15": 6,
+          "20": 7,
+          "25": 8,
+          "30": 9,
+          "35": 9
+        },
+        "score_order": {
+          "15": 6,
+          "20": 7,
+          "25": 7,
+          "30": 9,
+          "35": 9
+        }
+      },
+      "plausible_found": [
+        "T1070.009"
+      ],
+      "review_found": [
+        "T1204.002",
+        "T1218.007"
+      ],
+      "rejected_found": [
+        "T1548.002"
+      ],
+      "other": [
+        "T1027.002",
+        "T1027.005",
+        "T1027.009",
+        "T1039",
+        "T1055",
+        "T1055.001",
+        "T1055.012",
+        "T1059.006",
+        "T1104",
+        "T1106",
+        "T1125",
+        "T1480",
+        "T1543.003",
+        "T1566.001",
+        "T1569.002",
+        "T1574.001",
+        "T1584.004",
+        "T1587.001",
+        "T1588.001",
+        "T1620"
+      ],
+      "context_chars": 23855,
+      "techniques_omitted": [
+        "T1070.004",
+        "T1005",
+        "T1078.002",
+        "T1059.005"
+      ],
+      "retrieval_stats": {
+        "retrieval_mode": "multigran(chunk)",
+        "min_field_similarity": null,
+        "raw_hits": 63,
+        "dropped_below_similarity": 0,
+        "chunks_without_hits": 0,
+        "raw_vectors_fetched": 6300,
+        "widened_queries": 0,
+        "exact_fallback_queries": 0,
+        "collapsed_segment_vectors": 0,
+        "rerank_model": "BAAI/bge-reranker-base",
+        "mg_fetch_k": 15,
+        "mg_top_techniques": 3,
+        "mg_min_logit": null,
+        "mg_max_techniques": 6,
+        "mg_pairs_scored": 630,
+        "mg_query_units": 87,
+        "mg_extra_by_threshold": 0,
+        "rerank_seconds": 129.82
+      },
+      "pool_order": {
+        "context_order": [
+          "T1587.001",
+          "T1588.001",
+          "T1574.001",
+          "T1053.005",
+          "T1039",
+          "T1027.009",
+          "T1218.005",
+          "T1091",
+          "T1548.002",
+          "T1059.001",
+          "T1218.011",
+          "T1204.002",
+          "T1566.001",
+          "T1055.002",
+          "T1055.001",
+          "T1055",
+          "T1059.007",
+          "T1543.003",
+          "T1125",
+          "T1569.002",
+          "T1480",
+          "T1059.003",
+          "T1620",
+          "T1055.012",
+          "T1106",
+          "T1104",
+          "T1218.007",
+          "T1059.006",
+          "T1105",
+          "T1027.002",
+          "T1027.005",
+          "T1070.009",
+          "T1584.004",
+          "T1027",
+          "T1070.004",
+          "T1005",
+          "T1078.002",
+          "T1059.005"
+        ],
+        "score_order": [
+          "T1091",
+          "T1218.005",
+          "T1059.001",
+          "T1218.011",
+          "T1548.002",
+          "T1204.002",
+          "T1566.001",
+          "T1055.001",
+          "T1055.002",
+          "T1055",
+          "T1059.007",
+          "T1543.003",
+          "T1125",
+          "T1480",
+          "T1569.002",
+          "T1059.003",
+          "T1587.001",
+          "T1588.001",
+          "T1620",
+          "T1055.012",
+          "T1106",
+          "T1104",
+          "T1218.007",
+          "T1059.006",
+          "T1574.001",
+          "T1105",
+          "T1053.005",
+          "T1027.002",
+          "T1027.005",
+          "T1070.009",
+          "T1584.004",
+          "T1039",
+          "T1027",
+          "T1070.004",
+          "T1005",
+          "T1078.002",
+          "T1059.005",
+          "T1027.009"
+        ]
+      },
+      "rows": {
+        "T1027.013": {
+          "found": false,
+          "matched_chunk": null,
+          "aligned": false,
+          "in_pool": false,
+          "pool_aligned": false,
+          "via": null,
+          "similarity": null
+        },
+        "T1036.003": {
+          "found": false,
+          "matched_chunk": null,
+          "aligned": false,
+          "in_pool": false,
+          "pool_aligned": false,
+          "via": null,
+          "similarity": null
+        },
+        "T1218.005": {
+          "found": true,
+          "matched_chunk": 11,
+          "aligned": true,
+          "in_pool": true,
+          "pool_aligned": true,
+          "via": "relationship",
+          "similarity": 1.0
+        },
+        "T1053.005": {
+          "found": true,
+          "matched_chunk": 10,
+          "aligned": true,
+          "in_pool": true,
+          "pool_aligned": true,
+          "via": "both",
+          "similarity": 0.876
+        },
+        "T1518.001": {
+          "found": false,
+          "matched_chunk": null,
+          "aligned": false,
+          "in_pool": false,
+          "pool_aligned": false,
+          "via": null,
+          "similarity": null
+        },
+        "T1059.003": {
+          "found": true,
+          "matched_chunk": 5,
+          "aligned": true,
+          "in_pool": true,
+          "pool_aligned": true,
+          "via": "relationship",
+          "similarity": 0.982
+        },
+        "T1091": {
+          "found": true,
+          "matched_chunk": 7,
+          "aligned": true,
+          "in_pool": true,
+          "pool_aligned": true,
+          "via": "relationship",
+          "similarity": 1.0
+        },
+        "T1059.001": {
+          "found": true,
+          "matched_chunk": 12,
+          "aligned": true,
+          "in_pool": true,
+          "pool_aligned": true,
+          "via": "relationship",
+          "similarity": 0.999
+        },
+        "T1218.011": {
+          "found": true,
+          "matched_chunk": 9,
+          "aligned": true,
+          "in_pool": true,
+          "pool_aligned": true,
+          "via": "relationship",
+          "similarity": 0.999
+        },
+        "T1105": {
+          "found": true,
+          "matched_chunk": 8,
+          "aligned": true,
+          "in_pool": true,
+          "pool_aligned": true,
+          "via": "relationship",
+          "similarity": 0.893
+        },
+        "T1082": {
+          "found": false,
+          "matched_chunk": null,
+          "aligned": false,
+          "in_pool": false,
+          "pool_aligned": false,
+          "via": null,
+          "similarity": null
+        },
+        "T1027": {
+          "found": true,
+          "matched_chunk": 13,
+          "aligned": false,
+          "in_pool": true,
+          "pool_aligned": false,
+          "via": "relationship",
+          "similarity": 0.206
+        },
+        "T1059.007": {
+          "found": true,
+          "matched_chunk": 14,
+          "aligned": true,
+          "in_pool": true,
+          "pool_aligned": true,
+          "via": "relationship",
+          "similarity": 0.991
+        },
+        "T1055.002": {
+          "found": true,
+          "matched_chunk": 15,
+          "aligned": true,
+          "in_pool": true,
+          "pool_aligned": true,
+          "via": "relationship",
+          "similarity": 0.994
+        },
+        "T1562.001": {
+          "found": false,
+          "matched_chunk": null,
+          "aligned": false,
+          "in_pool": false,
+          "pool_aligned": false,
+          "via": null,
+          "similarity": null
+        }
+      }
+    },
+    "mg_all": {
+      "seconds": 312.4,
+      "candidates": 33,
+      "found": 12,
+      "aligned": 12,
+      "pool_size": 39,
+      "pool_found": 12,
+      "pool_aligned": 12,
+      "aligned_at": {
+        "context_order": {
+          "15": 5,
+          "20": 7,
+          "25": 9,
+          "30": 11,
+          "35": 12
+        },
+        "score_order": {
+          "15": 6,
+          "20": 9,
+          "25": 10,
+          "30": 12,
+          "35": 12
+        }
+      },
+      "plausible_found": [
+        "T1070.009"
+      ],
+      "review_found": [
+        "T1204.002",
+        "T1218.007"
+      ],
+      "rejected_found": [
+        "T1005",
+        "T1548.002"
+      ],
+      "other": [
+        "T1007",
+        "T1027.009",
+        "T1027.010",
+        "T1055",
+        "T1055.012",
+        "T1106",
+        "T1125",
+        "T1480",
+        "T1543.003",
+        "T1560.001",
+        "T1566.001",
+        "T1569.002",
+        "T1574.001",
+        "T1586",
+        "T1587.001",
+        "T1588.001"
+      ],
+      "context_chars": 23620,
+      "techniques_omitted": [
+        "T1055.001",
+        "T1059.006",
+        "T1027.002",
+        "T1584.004",
+        "T1588.002",
+        "T1570"
+      ],
+      "retrieval_stats": {
+        "retrieval_mode": "multigran(chunk+sentence+clause)",
+        "min_field_similarity": null,
+        "raw_hits": 63,
+        "dropped_below_similarity": 0,
+        "chunks_without_hits": 0,
+        "raw_vectors_fetched": 26100,
+        "widened_queries": 0,
+        "exact_fallback_queries": 0,
+        "collapsed_segment_vectors": 0,
+        "rerank_model": "BAAI/bge-reranker-base",
+        "mg_fetch_k": 15,
+        "mg_top_techniques": 3,
+        "mg_min_logit": null,
+        "mg_max_techniques": 6,
+        "mg_pairs_scored": 2610,
+        "mg_query_units": 87,
+        "mg_extra_by_threshold": 0,
+        "rerank_seconds": 312.31
+      },
+      "pool_order": {
+        "context_order": [
+          "T1587.001",
+          "T1588.001",
+          "T1586",
+          "T1053.005",
+          "T1218.005",
+          "T1091",
+          "T1027.009",
+          "T1218.011",
+          "T1548.002",
+          "T1569.002",
+          "T1059.001",
+          "T1574.001",
+          "T1204.002",
+          "T1566.001",
+          "T1027.010",
+          "T1105",
+          "T1005",
+          "T1070.009",
+          "T1055",
+          "T1055.002",
+          "T1059.007",
+          "T1562.001",
+          "T1543.003",
+          "T1125",
+          "T1480",
+          "T1518.001",
+          "T1218.007",
+          "T1560.001",
+          "T1059.003",
+          "T1007",
+          "T1082",
+          "T1055.012",
+          "T1106",
+          "T1055.001",
+          "T1059.006",
+          "T1027.002",
+          "T1584.004",
+          "T1588.002",
+          "T1570"
+        ],
+        "score_order": [
+          "T1053.005",
+          "T1091",
+          "T1218.005",
+          "T1027.009",
+          "T1059.001",
+          "T1218.011",
+          "T1548.002",
+          "T1569.002",
+          "T1574.001",
+          "T1204.002",
+          "T1566.001",
+          "T1027.010",
+          "T1005",
+          "T1105",
+          "T1070.009",
+          "T1055",
+          "T1055.002",
+          "T1059.007",
+          "T1543.003",
+          "T1562.001",
+          "T1125",
+          "T1480",
+          "T1518.001",
+          "T1218.007",
+          "T1560.001",
+          "T1059.003",
+          "T1587.001",
+          "T1007",
+          "T1082",
+          "T1055.012",
+          "T1106",
+          "T1055.001",
+          "T1588.001",
+          "T1059.006",
+          "T1586",
+          "T1027.002",
+          "T1584.004",
+          "T1588.002",
+          "T1570"
+        ]
+      },
+      "rows": {
+        "T1027.013": {
+          "found": false,
+          "matched_chunk": null,
+          "aligned": false,
+          "in_pool": false,
+          "pool_aligned": false,
+          "via": null,
+          "similarity": null
+        },
+        "T1036.003": {
+          "found": false,
+          "matched_chunk": null,
+          "aligned": false,
+          "in_pool": false,
+          "pool_aligned": false,
+          "via": null,
+          "similarity": null
+        },
+        "T1218.005": {
+          "found": true,
+          "matched_chunk": 11,
+          "aligned": true,
+          "in_pool": true,
+          "pool_aligned": true,
+          "via": "relationship",
+          "similarity": 1.0
+        },
+        "T1053.005": {
+          "found": true,
+          "matched_chunk": 4,
+          "aligned": true,
+          "in_pool": true,
+          "pool_aligned": true,
+          "via": "relationship",
+          "similarity": 1.0
+        },
+        "T1518.001": {
+          "found": true,
+          "matched_chunk": 5,
+          "aligned": true,
+          "in_pool": true,
+          "pool_aligned": true,
+          "via": "relationship",
+          "similarity": 0.987
+        },
+        "T1059.003": {
+          "found": true,
+          "matched_chunk": 5,
+          "aligned": true,
+          "in_pool": true,
+          "pool_aligned": true,
+          "via": "relationship",
+          "similarity": 0.982
+        },
+        "T1091": {
+          "found": true,
+          "matched_chunk": 7,
+          "aligned": true,
+          "in_pool": true,
+          "pool_aligned": true,
+          "via": "relationship",
+          "similarity": 1.0
+        },
+        "T1059.001": {
+          "found": true,
+          "matched_chunk": 12,
+          "aligned": true,
+          "in_pool": true,
+          "pool_aligned": true,
+          "via": "relationship",
+          "similarity": 0.999
+        },
+        "T1218.011": {
+          "found": true,
+          "matched_chunk": 9,
+          "aligned": true,
+          "in_pool": true,
+          "pool_aligned": true,
+          "via": "relationship",
+          "similarity": 0.999
+        },
+        "T1105": {
+          "found": true,
+          "matched_chunk": 8,
+          "aligned": true,
+          "in_pool": true,
+          "pool_aligned": true,
+          "via": "relationship",
+          "similarity": 0.996
+        },
+        "T1082": {
+          "found": true,
+          "matched_chunk": 10,
+          "aligned": true,
+          "in_pool": true,
+          "pool_aligned": true,
+          "via": "relationship",
+          "similarity": 0.958
+        },
+        "T1027": {
+          "found": false,
+          "matched_chunk": null,
+          "aligned": false,
+          "in_pool": false,
+          "pool_aligned": false,
+          "via": null,
+          "similarity": null
+        },
+        "T1059.007": {
+          "found": true,
+          "matched_chunk": 14,
+          "aligned": true,
+          "in_pool": true,
+          "pool_aligned": true,
+          "via": "relationship",
+          "similarity": 0.991
+        },
+        "T1055.002": {
+          "found": true,
+          "matched_chunk": 15,
+          "aligned": true,
+          "in_pool": true,
+          "pool_aligned": true,
+          "via": "relationship",
+          "similarity": 0.994
+        },
+        "T1562.001": {
+          "found": true,
+          "matched_chunk": 20,
+          "aligned": true,
+          "in_pool": true,
+          "pool_aligned": true,
+          "via": "relationship",
+          "similarity": 0.991
+        }
+      }
+    },
+    "mg_all_t2": {
+      "seconds": 31.1,
+      "candidates": 33,
+      "found": 11,
+      "aligned": 11,
+      "pool_size": 49,
+      "pool_found": 12,
+      "pool_aligned": 12,
+      "aligned_at": {
+        "context_order": {
+          "15": 5,
+          "20": 6,
+          "25": 9,
+          "30": 10,
+          "35": 11
+        },
+        "score_order": {
+          "15": 6,
+          "20": 8,
+          "25": 10,
+          "30": 11,
+          "35": 12
+        }
+      },
+      "plausible_found": [
+        "T1070.009"
+      ],
+      "review_found": [
+        "T1204.002",
+        "T1218.007"
+      ],
+      "rejected_found": [
+        "T1005",
+        "T1548.002"
+      ],
+      "other": [
+        "T1027.009",
+        "T1027.010",
+        "T1055",
+        "T1055.001",
+        "T1059.006",
+        "T1071.001",
+        "T1083",
+        "T1125",
+        "T1480",
+        "T1543.003",
+        "T1560.001",
+        "T1566.001",
+        "T1569.002",
+        "T1574.001",
+        "T1586",
+        "T1587.001",
+        "T1588.001"
+      ],
+      "context_chars": 23862,
+      "techniques_omitted": [
+        "T1007",
+        "T1620",
+        "T1082",
+        "T1055.012",
+        "T1106",
+        "T1104",
+        "T1036",
+        "T1057",
+        "T1547.009",
+        "T1027.005",
+        "T1140",
+        "T1047",
+        "T1027.002",
+        "T1584.004",
+        "T1588.002",
+        "T1570"
+      ],
+      "retrieval_stats": {
+        "retrieval_mode": "multigran(chunk+sentence+clause)",
+        "min_field_similarity": null,
+        "raw_hits": 95,
+        "dropped_below_similarity": 0,
+        "chunks_without_hits": 0,
+        "raw_vectors_fetched": 26100,
+        "widened_queries": 0,
+        "exact_fallback_queries": 0,
+        "collapsed_segment_vectors": 0,
+        "rerank_model": "BAAI/bge-reranker-base",
+        "mg_fetch_k": 15,
+        "mg_top_techniques": 3,
+        "mg_min_logit": 2.0,
+        "mg_max_techniques": 6,
+        "mg_pairs_scored": 2610,
+        "mg_query_units": 87,
+        "mg_extra_by_threshold": 32,
+        "rerank_seconds": 31.11
+      },
+      "pool_order": {
+        "context_order": [
+          "T1587.001",
+          "T1588.001",
+          "T1574.001",
+          "T1586",
+          "T1053.005",
+          "T1218.005",
+          "T1091",
+          "T1027.009",
+          "T1218.011",
+          "T1548.002",
+          "T1569.002",
+          "T1059.001",
+          "T1204.002",
+          "T1566.001",
+          "T1027.010",
+          "T1105",
+          "T1005",
+          "T1070.009",
+          "T1055",
+          "T1059.006",
+          "T1055.002",
+          "T1055.001",
+          "T1059.007",
+          "T1562.001",
+          "T1543.003",
+          "T1125",
+          "T1480",
+          "T1518.001",
+          "T1071.001",
+          "T1218.007",
+          "T1560.001",
+          "T1059.003",
+          "T1083",
+          "T1007",
+          "T1620",
+          "T1082",
+          "T1055.012",
+          "T1106",
+          "T1104",
+          "T1036",
+          "T1057",
+          "T1547.009",
+          "T1027.005",
+          "T1140",
+          "T1047",
+          "T1027.002",
+          "T1584.004",
+          "T1588.002",
+          "T1570"
+        ],
+        "score_order": [
+          "T1053.005",
+          "T1091",
+          "T1218.005",
+          "T1027.009",
+          "T1059.001",
+          "T1218.011",
+          "T1548.002",
+          "T1569.002",
+          "T1204.002",
+          "T1566.001",
+          "T1027.010",
+          "T1005",
+          "T1105",
+          "T1070.009",
+          "T1055",
+          "T1055.001",
+          "T1055.002",
+          "T1059.006",
+          "T1059.007",
+          "T1543.003",
+          "T1562.001",
+          "T1125",
+          "T1480",
+          "T1518.001",
+          "T1587.001",
+          "T1588.001",
+          "T1071.001",
+          "T1218.007",
+          "T1560.001",
+          "T1059.003",
+          "T1083",
+          "T1007",
+          "T1620",
+          "T1082",
+          "T1055.012",
+          "T1106",
+          "T1104",
+          "T1036",
+          "T1057",
+          "T1547.009",
+          "T1574.001",
+          "T1027.005",
+          "T1140",
+          "T1047",
+          "T1586",
+          "T1027.002",
+          "T1584.004",
+          "T1588.002",
+          "T1570"
+        ]
+      },
+      "rows": {
+        "T1027.013": {
+          "found": false,
+          "matched_chunk": null,
+          "aligned": false,
+          "in_pool": false,
+          "pool_aligned": false,
+          "via": null,
+          "similarity": null
+        },
+        "T1036.003": {
+          "found": false,
+          "matched_chunk": null,
+          "aligned": false,
+          "in_pool": false,
+          "pool_aligned": false,
+          "via": null,
+          "similarity": null
+        },
+        "T1218.005": {
+          "found": true,
+          "matched_chunk": 11,
+          "aligned": true,
+          "in_pool": true,
+          "pool_aligned": true,
+          "via": "relationship",
+          "similarity": 1.0
+        },
+        "T1053.005": {
+          "found": true,
+          "matched_chunk": 4,
+          "aligned": true,
+          "in_pool": true,
+          "pool_aligned": true,
+          "via": "relationship",
+          "similarity": 1.0
+        },
+        "T1518.001": {
+          "found": true,
+          "matched_chunk": 5,
+          "aligned": true,
+          "in_pool": true,
+          "pool_aligned": true,
+          "via": "relationship",
+          "similarity": 0.987
+        },
+        "T1059.003": {
+          "found": true,
+          "matched_chunk": 5,
+          "aligned": true,
+          "in_pool": true,
+          "pool_aligned": true,
+          "via": "relationship",
+          "similarity": 0.982
+        },
+        "T1091": {
+          "found": true,
+          "matched_chunk": 7,
+          "aligned": true,
+          "in_pool": true,
+          "pool_aligned": true,
+          "via": "relationship",
+          "similarity": 1.0
+        },
+        "T1059.001": {
+          "found": true,
+          "matched_chunk": 12,
+          "aligned": true,
+          "in_pool": true,
+          "pool_aligned": true,
+          "via": "relationship",
+          "similarity": 0.999
+        },
+        "T1218.011": {
+          "found": true,
+          "matched_chunk": 9,
+          "aligned": true,
+          "in_pool": true,
+          "pool_aligned": true,
+          "via": "relationship",
+          "similarity": 0.999
+        },
+        "T1105": {
+          "found": true,
+          "matched_chunk": 8,
+          "aligned": true,
+          "in_pool": true,
+          "pool_aligned": true,
+          "via": "relationship",
+          "similarity": 0.996
+        },
+        "T1082": {
+          "found": false,
+          "matched_chunk": null,
+          "aligned": false,
+          "in_pool": true,
+          "pool_aligned": true,
+          "via": "relationship",
+          "similarity": 0.958
+        },
+        "T1027": {
+          "found": false,
+          "matched_chunk": null,
+          "aligned": false,
+          "in_pool": false,
+          "pool_aligned": false,
+          "via": null,
+          "similarity": null
+        },
+        "T1059.007": {
+          "found": true,
+          "matched_chunk": 14,
+          "aligned": true,
+          "in_pool": true,
+          "pool_aligned": true,
+          "via": "relationship",
+          "similarity": 0.991
+        },
+        "T1055.002": {
+          "found": true,
+          "matched_chunk": 15,
+          "aligned": true,
+          "in_pool": true,
+          "pool_aligned": true,
+          "via": "relationship",
+          "similarity": 0.994
+        },
+        "T1562.001": {
+          "found": true,
+          "matched_chunk": 20,
+          "aligned": true,
+          "in_pool": true,
+          "pool_aligned": true,
+          "via": "relationship",
+          "similarity": 0.991
+        }
+      }
+    }
+  },
+  "mg_ranks": {
+    "T1027.013": {
+      "rank": 15,
+      "chunk": 3,
+      "logit": -0.501,
+      "unit_kind": "sentence",
+      "unit": "Present within the ZIP file is a renamed legitimate Python interpreter (\"Setup.exe\") that has been configured to execute a malicious command to retrieve CountLoader 3.2 from a remote server using \"mshta.exe.\"",
+      "field": "relationship:description"
+    },
+    "T1036.003": {
+      "rank": 34,
+      "chunk": 3,
+      "logit": -4.934,
+      "unit_kind": "sentence",
+      "unit": "Present within the ZIP file is a renamed legitimate Python interpreter (\"Setup.exe\") that has been configured to execute a malicious command to retrieve CountLoader 3.2 from a remote server using \"mshta.exe.\"",
+      "field": "attack-pattern:description"
+    },
+    "T1218.005": {
+      "rank": 1,
+      "chunk": 3,
+      "logit": 8.142,
+      "unit_kind": "sentence",
+      "unit": "Present within the ZIP file is a renamed legitimate Python interpreter (\"Setup.exe\") that has been configured to execute a malicious command to retrieve CountLoader 3.2 from a remote server using \"mshta.exe.\"",
+      "field": "relationship:description"
+    },
+    "T1053.005": {
+      "rank": 1,
+      "chunk": 4,
+      "logit": 10.304,
+      "unit_kind": "sentence",
+      "unit": "To establish persistence, the malware creates a scheduled task that mimics Google by using the name \"GoogleTaskSystem136.0.7023.12\" along with an identifier-like string.",
+      "field": "relationship:description"
+    },
+    "T1518.001": {
+      "rank": 2,
+      "chunk": 5,
+      "logit": 4.329,
+      "unit_kind": "sentence",
+      "unit": "It also checks if CrowdStrike's Falcon security tool is installed on the host by querying the antivirus list via Windows Management Instrumentation (WMI).",
+      "field": "relationship:description"
+    },
+    "T1059.003": {
+      "rank": 3,
+      "chunk": 5,
+      "logit": 4.01,
+      "unit_kind": "chunk",
+      "unit": "It also checks if CrowdStrike's Falcon security tool is installed on the host by querying the antivirus list via Windows Management Instrumentation (WMI). If the service is detected, the persistence command is tweaked to \"cmd.exe /c start /b mshta.exe <URL>.\"",
+      "field": "relationship:description"
+    },
+    "T1091": {
+      "rank": 1,
+      "chunk": 7,
+      "logit": 8.827,
+      "unit_kind": "sentence",
+      "unit": "The newest version of the malware adds capabilities to propagate via removable USB drives and execute the malware directly in memory via \"mshta.exe\" or PowerShell.",
+      "field": "relationship:description"
+    },
+    "T1059.001": {
+      "rank": 1,
+      "chunk": 12,
+      "logit": 6.756,
+      "unit_kind": "chunk",
+      "unit": "Execute a remote PowerShell payload in memory. In the attack chain observed by Cyderes, the final payload deployed by the CountLoader is an information stealer known as ACR Stealer, which is equipped to harvest sensitive data from infected hosts.",
+      "field": "relationship:description"
+    },
+    "T1218.011": {
+      "rank": 1,
+      "chunk": 9,
+      "logit": 7.055,
+      "unit_kind": "sentence",
+      "unit": "Download a DLL from a provided URL and run it via \"rundll32.exe\".",
+      "field": "relationship:description"
+    },
+    "T1105": {
+      "rank": 1,
+      "chunk": 8,
+      "logit": 5.532,
+      "unit_kind": "sentence",
+      "unit": "Download an executable from a provided URL and execute it.",
+      "field": "relationship:description"
+    },
+    "T1082": {
+      "rank": 3,
+      "chunk": 10,
+      "logit": 3.125,
+      "unit_kind": "sentence",
+      "unit": "Collect and exfiltrate extensive system information.",
+      "field": "relationship:description"
+    },
+    "T1027": {
+      "rank": null
+    },
+    "T1059.007": {
+      "rank": 2,
+      "chunk": 14,
+      "logit": 4.713,
+      "unit_kind": "clause",
+      "unit": "heavily obfuscated JavaScript malware loader dubbed GachiLoader that's written in Node.js.",
+      "field": "relationship:description"
+    },
+    "T1055.002": {
+      "rank": 3,
+      "chunk": 15,
+      "logit": 5.077,
+      "unit_kind": "chunk",
+      "unit": "\"One variant of GachiLoader deploys a second-stage malware, Kidkadi, that implements a novel technique for Portable Executable (PE) injection,\" security researchers Sven Rath and Jaromír Hořejší said. \"This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload.\"",
+      "field": "relationship:description"
+    },
+    "T1562.001": {
+      "rank": 3,
+      "chunk": 20,
+      "logit": 4.677,
+      "unit_kind": "sentence",
+      "unit": "In the last phase, the malware attempts to kill \"SecHealthUI.exe,\" a process associated with Microsoft Defender, and configures Defender exclusions to avoid the security solution from flagging malicious payloads staged in certain folders (e.g., C:\\Users\\, C:\\ProgramData\\, and C:\\Windows\\).",
+      "field": "relationship:description"
+    }
+  }
+}
