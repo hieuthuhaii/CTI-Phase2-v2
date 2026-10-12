@@ -1,0 +1,63 @@
+{
+  "type": "bundle",
+  "id": "bundle--UUID",
+  "spec_version": "2.1",
+  "objects": [
+    {
+      "type": "report",
+      "id": "report--UUID-1",
+      "spec_version": "2.1",
+      "created": "2026-10-01T04:52:07Z",
+      "modified": "2026-10-01T04:52:07Z",
+      "name": "CountLoader and GachiLoader Campaigns",
+      "published": "2026-10-01T04:52:07Z",
+      "report_types": [
+        "threat-report"
+      ],
+      "object_refs": [
+        "malware--UUID-1",
+        "malware--UUID-2",
+        "relationship--UUID-1",
+        "relationship--UUID-2"
+      ]
+    },
+    {
+      "type": "malware",
+      "id": "malware--UUID-1",
+      "spec_version": "2.1",
+      "created": "2026-10-01T04:52:07Z",
+      "modified": "2026-10-01T04:52:07Z",
+      "name": "CountLoader 3.2",
+      "is_family": false
+    },
+    {
+      "type": "malware",
+      "id": "malware--UUID-2",
+      "spec_version": "2.1",
+      "created": "2026-10-01T04:52:07Z",
+      "modified": "2026-10-01T04:52:07Z",
+      "name": "GachiLoader",
+      "is_family": false
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--UUID-1",
+      "spec_version": "2.1",
+      "created": "2026-10-01T04:52:07Z",
+      "modified": "2026-10-01T04:52:07Z",
+      "relationship_type": "uses",
+      "source_ref": "malware--UUID-1",
+      "target_ref": "malware--UUID-2"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--UUID-2",
+      "spec_version": "2.1",
+      "created": "2026-10-01T04:52:07Z",
+      "modified": "2026-10-01T04:52:07Z",
+      "relationship_type": "communicates-with",
+      "source_ref": "malware--UUID-1",
+      "target_ref": "infrastructure--UUID-1"
+    }
+  ]
+}

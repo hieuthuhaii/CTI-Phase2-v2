@@ -1,0 +1,64 @@
+{
+  "type": "bundle",
+  "id": "bundle--ae372d71-4393-4dbc-ae82-835baf27a566",
+  "spec_version": "2.1",
+  "objects": [
+    {
+      "type": "report",
+      "id": "report--39400d6b-772c-4be5-843d-4b7ab129723c",
+      "spec_version": "2.1",
+      "created": "2026-09-29T17:21:29Z",
+      "modified": "2026-09-29T17:21:29Z",
+      "published": "2026-09-29T17:21:29Z",
+      "report_types": [
+        "threat-report"
+      ],
+      "name": "Malware Loader and PowerShell Usage",
+      "object_refs": [
+        "malware--d0413c03-4fb2-411b-b821-65abb00cc3c4",
+        "indicator--028093dc-9fd1-4ac8-a4a8-30a6b04aeab8",
+        "indicator--321f960e-5cfc-4d47-b2e6-7ab78097b9f3",
+        "relationship--67920ff1-4657-488c-b571-a87f0ced1600"
+      ]
+    },
+    {
+      "type": "malware",
+      "id": "malware--d0413c03-4fb2-411b-b821-65abb00cc3c4",
+      "spec_version": "2.1",
+      "created": "2026-09-29T17:21:29Z",
+      "modified": "2026-09-29T17:21:29Z",
+      "name": "malicious.dll",
+      "is_family": false
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--028093dc-9fd1-4ac8-a4a8-30a6b04aeab8",
+      "spec_version": "2.1",
+      "created": "2026-09-29T17:21:29Z",
+      "modified": "2026-09-29T17:21:29Z",
+      "pattern": "[file:hashes.'SHA-256' = '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef']",
+      "pattern_type": "stix",
+      "valid_from": "2026-09-29T17:21:29Z"
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--321f960e-5cfc-4d47-b2e6-7ab78097b9f3",
+      "spec_version": "2.1",
+      "created": "2026-09-29T17:21:29Z",
+      "modified": "2026-09-29T17:21:29Z",
+      "pattern": "[ipv4-addr:value = '185.10.20.30']",
+      "pattern_type": "stix",
+      "valid_from": "2026-09-29T17:21:29Z"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--67920ff1-4657-488c-b571-a87f0ced1600",
+      "spec_version": "2.1",
+      "created": "2026-09-29T17:21:29Z",
+      "modified": "2026-09-29T17:21:29Z",
+      "relationship_type": "communicates-with",
+      "source_ref": "malware--d0413c03-4fb2-411b-b821-65abb00cc3c4",
+      "target_ref": "indicator--321f960e-5cfc-4d47-b2e6-7ab78097b9f3"
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "valid": false,
+  "file": "C:\\CTI-Phase2\\tests\\pipeline_results\\unrepairable\\haha1_normalized.json",
+  "allow_custom": true,
+  "schema_valid": false,
+  "integrity_valid": true,
+  "project_rules_valid": false,
+  "stix2_valid": false,
+  "patterns_valid": false,
+  "object_count": 7,
+  "indicator_count": 3,
+  "relationship_count": 1,
+  "errors": [
+    {
+      "layer": "golden-schema",
+      "severity": "error",
+      "message": "'report' was expected",
+      "path": "$.objects[2].type",
+      "code": "CONST"
+    },
+    {
+      "layer": "golden-schema",
+      "severity": "error",
+      "message": "'published' is a required property",
+      "path": "$.objects[2]",
+      "code": "REQUIRED"
+    },
+    {
+      "layer": "golden-schema",
+      "severity": "error",
+      "message": "'report_types' is a required property",
+      "path": "$.objects[2]",
+      "code": "REQUIRED"
+    },
+    {
+      "layer": "golden-schema",
+      "severity": "error",
+      "message": "'object_refs' is a required property",
+      "path": "$.objects[2]",
+      "code": "REQUIRED"
+    },
+    {
+      "layer": "golden-schema",
+      "severity": "error",
+      "message": "'malware' was expected",
+      "path": "$.objects[2].type",
+      "code": "CONST"
+    },
+    {
+      "layer": "golden-schema",
+      "severity": "error",
+      "message": "'is_family' is a required property",
+      "path": "$.objects[2]",
+      "code": "REQUIRED"
+    },
+    {
+      "layer": "golden-schema",
+      "severity": "error",
+      "message": "'pattern' is a required property",
+      "path": "$.objects[2]",
+      "code": "REQUIRED"
+    },
+    {
+      "layer": "golden-schema",
+      "severity": "error",
+      "message": "'relationship' was expected",
+      "path": "$.objects[2].type",
+      "code": "CONST"
+    },
+    {
+      "layer": "golden-schema",
+      "severity": "error",
+      "message": "'relationship_type' is a required property",
+      "path": "$.objects[2]",
+      "code": "REQUIRED"
+    },
+    {
+      "layer": "golden-schema",
+      "severity": "error",
+      "message": "'source_ref' is a required property",
+      "path": "$.objects[2]",
+      "code": "REQUIRED"
+    },
+    {
+      "layer": "golden-schema",
+      "severity": "error",
+      "message": "'target_ref' is a required property",
+      "path": "$.objects[2]",
+      "code": "REQUIRED"
+    },
+    {
+      "layer": "golden-schema",
+      "severity": "error",
+      "message": "'indicator' is not one of ['threat-actor', 'attack-pattern', 'infrastructure', 'campaign', 'tool']",
+      "path": "$.objects[2].type",
+      "code": "ENUM"
+    },
+    {
+      "layer": "project-rules",
+      "severity": "error",
+      "message": "'indicator' object is missing required field 'pattern' or it is empty.",
+      "path": "$.objects[2].pattern",
+      "code": "MISSING_REQUIRED"
+    },
+    {
+      "layer": "stix2-library",
+      "severity": "error",
+      "message": "InvalidValueError: Invalid value for Bundle 'objects': No values for required properties for Indicator: (pattern).",
+      "path": "$",
+      "code": "STIX2_PARSE"
+    },
+    {
+      "layer": "indicator-pattern",
+      "severity": "error",
+      "message": "Indicator pattern must be a non-empty string.",
+      "path": "$.objects[2].pattern",
+      "code": "MISSING_PATTERN"
+    }
+  ],
+  "warnings": [
+    {
+      "layer": "semantic-lint",
+      "severity": "warning",
+      "message": "Malware name 'malicious.dll' looks like a filename. This can still be syntactically valid STIX, but the source report should be reviewed to confirm that it is truly a named malware object.",
+      "path": "$.objects[1].name",
+      "code": "MALWARE_NAME_LOOKS_LIKE_FILE"
+    }
+  ]
+}

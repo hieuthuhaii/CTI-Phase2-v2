@@ -1,0 +1,63 @@
+{
+  "type": "bundle",
+  "id": "bundle--40b89fb0-4412-4183-80f6-f31779aafd33",
+  "spec_version": "2.1",
+  "objects": [
+    {
+      "type": "report",
+      "id": "report--fc851872-dcd3-4d5e-acee-9b68eb153fd1",
+      "spec_version": "2.1",
+      "created": "2026-10-01T04:52:07Z",
+      "modified": "2026-10-01T04:52:07Z",
+      "name": "CountLoader and GachiLoader Campaigns",
+      "published": "2026-10-01T04:52:07Z",
+      "report_types": [
+        "threat-report"
+      ],
+      "object_refs": [
+        "malware--ca316f2f-38cc-4823-a9d7-5617293b7086",
+        "malware--16d15cc1-ecf7-4c29-8b5a-c19cef862a18",
+        "relationship--3863b821-5cc4-4e91-bc9d-7cb41cb699b8",
+        "relationship--dd11878a-b931-4cce-b96c-fed99efea0b6"
+      ]
+    },
+    {
+      "type": "malware",
+      "id": "malware--ca316f2f-38cc-4823-a9d7-5617293b7086",
+      "spec_version": "2.1",
+      "created": "2026-10-01T04:52:07Z",
+      "modified": "2026-10-01T04:52:07Z",
+      "name": "CountLoader 3.2",
+      "is_family": false
+    },
+    {
+      "type": "malware",
+      "id": "malware--16d15cc1-ecf7-4c29-8b5a-c19cef862a18",
+      "spec_version": "2.1",
+      "created": "2026-10-01T04:52:07Z",
+      "modified": "2026-10-01T04:52:07Z",
+      "name": "GachiLoader",
+      "is_family": false
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--3863b821-5cc4-4e91-bc9d-7cb41cb699b8",
+      "spec_version": "2.1",
+      "created": "2026-10-01T04:52:07Z",
+      "modified": "2026-10-01T04:52:07Z",
+      "relationship_type": "uses",
+      "source_ref": "malware--ca316f2f-38cc-4823-a9d7-5617293b7086",
+      "target_ref": "malware--16d15cc1-ecf7-4c29-8b5a-c19cef862a18"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--dd11878a-b931-4cce-b96c-fed99efea0b6",
+      "spec_version": "2.1",
+      "created": "2026-10-01T04:52:07Z",
+      "modified": "2026-10-01T04:52:07Z",
+      "relationship_type": "communicates-with",
+      "source_ref": "malware--ca316f2f-38cc-4823-a9d7-5617293b7086",
+      "target_ref": "infrastructure--UUID-1"
+    }
+  ]
+}

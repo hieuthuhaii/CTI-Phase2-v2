@@ -1,0 +1,1125 @@
+================ META PROMPT ================
+You are a cyber threat intelligence analyst.
+
+Read the CTI REPORT and extract ONLY report metadata, named threat entities, IOCs,
+and explicit links between named entities.
+
+Return ONE JSON object and nothing else: no markdown and no explanation.
+
+GROUND RULES
+- The CTI REPORT is the only source of facts.
+- IOC CANDIDATES are strings extracted from the report; they are not automatically malicious.
+- Copy names and IOC values exactly as written in the REPORT.
+- Never invent a name, value, relationship, or evidence sentence.
+- Every non-empty evidence value must be ONE verbatim REPORT passage of at most 20 words.
+- Fewer well-supported items are better than many weak items. Empty lists are valid.
+- Do NOT perform MITRE ATT&CK technique mapping in this prompt.
+
+RETURN EXACTLY THIS SHAPE
+{
+  "report_name": "short title, at most 12 words",
+  "malware": [{"name": "exact malware/family/loader name", "is_family": false}],
+  "threat_actors": [{"name": "exact named threat actor"}],
+  "campaigns": [{"name": "exact named campaign"}],
+  "iocs": [
+    {
+      "value": "exact value from IOC CANDIDATES",
+      "belongs_to": "exact malware name or empty",
+      "evidence": "verbatim REPORT passage of at most 20 words containing the IOC"
+    }
+  ],
+  "links": [
+    {
+      "source": "exact named entity",
+      "relationship": "drops | uses | attributed-to",
+      "target": "exact named entity",
+      "evidence": "verbatim REPORT passage of at most 20 words naming both endpoints"
+    }
+  ]
+}
+
+ENTITY RULES
+- malware: only a specifically named malware family, strain, loader, dropper, etc.
+  A file name, "payload", "the loader", or "malware" is not a named malware object.
+- threat_actors / campaigns: only explicitly named actors or campaigns.
+- is_family=true only when the REPORT itself treats that malware name as a family.
+
+IOC RULES
+- Only use values present in IOC CANDIDATES.
+- Only domains, IP addresses, URLs and hashes are accepted.
+- Legitimate utilities, runtimes, filenames and generic hosting/platform domains are not IOCs.
+- The REPORT must tie the value to malicious activity.
+- evidence must contain the exact IOC value.
+- belongs_to is optional. Fill it only when the SAME evidence passage also names the malware.
+
+LINK RULES
+- Create a link only when the REPORT explicitly states the relationship.
+- Two named entities appearing in the same report are not automatically related.
+- The evidence passage must name BOTH source and target.
+- Allowed link meanings:
+  malware -> malware: drops
+  threat actor -> malware: uses
+  campaign -> malware: uses
+  threat actor -> campaign: attributed-to
+
+============================================================
+CTI REPORT
+============================================================
+
+===== EXTRACTED_TEXT =====
+Cybersecurity researchers have disclosed details of a new campaign that has used cracked software distribution sites as a distribution vector for a new version of a modular and stealthy loader known as CountLoader.
+The campaign "uses CountLoader as the initial tool in a multistage attack for access, evasion, and delivery of additional malware families," Cyderes Howler Cell Threat Intelligence team said in an analysis.
+CountLoader was previously documented by both Fortinet and Silent Push, detailing the loader's ability to push payloads like Cobalt Strike, AdaptixC2, PureHVNC RAT, Amatera Stealer, and PureMiner. The loader has been detected in the wild since at least June 2025.
+The latest attack chain begins when unsuspecting users attempt to download cracked versions of legitimate software like Microsoft Word, which causes them to be redirected to a MediaFire link hosting a malicious ZIP archive, which contains an encrypted ZIP file and a Microsoft Word document with the password to open the second archive.
+Present within the ZIP file is a renamed legitimate Python interpreter ("Setup.exe") that has been configured to execute a malicious command to retrieve CountLoader 3.2 from a remote server using "mshta.exe."
+To establish persistence, the malware creates a scheduled task that mimics Google by using the name "GoogleTaskSystem136.0.7023.12" along with an identifier-like string. It's configured to run every 30 minutes for 10 years by invoking "mshta.exe" with a fallback domain.
+It also checks if CrowdStrike's Falcon security tool is installed on the host by querying the antivirus list via Windows Management Instrumentation (WMI). If the service is detected, the persistence command is tweaked to "cmd.exe /c start /b mshta.exe <URL>." Otherwise, it directly reaches out to the URL using "mshta.exe."
+CountLoader is equipped to profile the compromised host and fetch the next-stage payload. The newest version of the malware adds capabilities to propagate via removable USB drives and execute the malware directly in memory via "mshta.exe" or PowerShell. The complete list of supported features is as follows-
+- Download an executable from a provided URL and execute it
+- Download a ZIP archive from a provided URL and executes either a Python-based module or an EXE file present within it
+- Download a DLL from a provided URL and run it via "rundll32.exe"
+- Download an MSI installer package and install it
+- Remove a scheduled task used by the loader
+- Collect and exfiltrate extensive system information
+- Spread via removable media by creating malicious shortcuts (LNK) next to their hidden original counterparts that, when launched, execute the original file and run the malware via "mshta.exe" with a C2 parameter
+- Directly launch "mshta.exe" against a provided URL
+- Execute a remote PowerShell payload in memory
+In the attack chain observed by Cyderes, the final payload deployed by the CountLoader is an information stealer known as ACR Stealer, which is equipped to harvest sensitive data from infected hosts.
+"This campaign highlights CountLoader's ongoing evolution and increased sophistication, reinforcing the need for proactive detection and layered defense strategies," Cyderes said. "Its ability to deliver ACR Stealer through a multi-stage process starting from Python library tampering to in-memory shellcode unpacking highlights a growing trend of signed binary abuse and fileless execution tactics."
+YouTube Ghost Network Delivers GachiLoader
+The disclosure comes as Check Point disclosed details of a new, heavily obfuscated JavaScript malware loader dubbed GachiLoader that's written in Node.js. The malware is distributed by means of the YouTube Ghost Network, a network of compromised YouTube accounts that engage in malware distribution.
+"One variant of GachiLoader deploys a second-stage malware, Kidkadi, that implements a novel technique for Portable Executable (PE) injection," security researchers Sven Rath and Jaromír Hořejší said. "This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload."
+As many as 100 YouTube videos have been flagged as part of the campaign, amassing approximately 220,000 views. These videos were uploaded from 39 compromised accounts, with the first video dating back to December 22, 2024. A majority of these videos have since been taken down by Google.
+In at least one case, GachiLoader has served as a conduit for the Rhadamanthys information stealer malware. Like other loaders, GachiLoader is used to deploy additional payloads to an infected machine, while simultaneously performing a series of anti-analysis checks to fly under the radar.
+It also verifies if it's running in an elevated context by executing the "net session" command. In the event the execution fails, it attempts to start itself with admin privileges, which, in turn, triggers a User Account Control (UAC) prompt. There are high chances that the victim will allow it to continue, as the malware is likely to be distributed through fake installers for popular software, as outlined in the case of CountLoader.
+In the last phase, the malware attempts to kill "SecHealthUI.exe," a process associated with Microsoft Defender, and configures Defender exclusions to avoid the security solution from flagging malicious payloads staged in certain folders (e.g., C:\Users\, C:\ProgramData\, and C:\Windows\).
+GachiLoader then proceeds to either directly fetch the final payload from a remote URL or employ another loader named "kidkadi.node," which then loads the main malware by abusing Vectored Exception Handling.
+"The threat actor behind GachiLoader demonstrated proficiency with Windows internals, coming up with a new variation of a known technique," Check Point said. "This highlights the need for security researchers to stay up-to-date with malware techniques such as PE injections and to proactively look for new ways in which malware authors try to evade detection."
+
+============================================================
+IOC CANDIDATES
+============================================================
+
+{
+ "domains": [],
+ "ips": [],
+ "urls": [],
+ "md5": [],
+ "sha1": [],
+ "sha256": []
+}
+
+Return the JSON object now.
+
+================ ATTACK BATCH 1 ================
+You are a cyber threat intelligence analyst performing MITRE ATT&CK mapping.
+
+Evaluate ONLY the ATT&CK candidates in this batch against the CTI REPORT.
+Return ONE JSON object and nothing else: no markdown and no explanation.
+
+GROUND RULES
+- The REPORT is the only source of facts.
+- ATT&CK candidates are retrieval results, not facts.
+- Evaluate every candidate independently.
+- Each candidate may include retrieval_evidence, via, matched_chunk,
+  matched_field, and similarity from RAG.
+- retrieval_evidence is a LOCATOR HINT only. It points you toward report text
+  that caused this ATT&CK candidate to be retrieved. It is NOT proof that the
+  technique occurred.
+- via=direct means report text matched a field of the technique itself.
+- via=relationship means report text matched an ATT&CK procedure relationship
+  that led to the technique; treat this as weaker contextual retrieval.
+- similarity and matched_chunk are retrieval metadata, not security facts and
+  never prove support.
+- ATT&CK definition text or another candidate being plausible does NOT prove
+  that the REPORT demonstrates the technique.
+- supported=true only when the REPORT itself describes the defining behaviour.
+- Do not stop after finding one supported technique.
+
+BATCH COVERAGE REQUIREMENTS
+- This batch contains exactly 5 candidates.
+- Return exactly 5 technique_decisions.
+- Return exactly ONE decision for EACH expected ID below.
+- Do not omit, duplicate, or add IDs.
+- Prefer the same order as EXPECTED BATCH IDS.
+
+EXPECTED BATCH IDS
+T1218.011, T1053.005, T1218.005, T1548.002, T1218.007
+
+OUTPUT SHAPE
+{
+  "technique_decisions": [
+    {
+      "technique_id": "exact ID from EXPECTED BATCH IDS",
+      "supported": true,
+      "used_by": "exact name from KNOWN NAMED ENTITIES or empty",
+      "evidence": "ONE verbatim REPORT passage of at most 20 words"
+    },
+    {
+      "technique_id": "another expected ID",
+      "supported": false
+    }
+  ]
+}
+
+SUPPORTED=true RULES
+- evidence is REQUIRED.
+- First inspect this candidate's retrieval_evidence to locate the likely report
+  behavior, then independently compare that behavior with THIS candidate's
+  ATT&CK definition.
+- You may use another passage elsewhere in the REPORT if it is stronger or more
+  precise than retrieval_evidence.
+- retrieval_evidence may be shortened or contain "..." from RAG. Never copy
+  truncation ellipses or reconstructed wording as final evidence unless that
+  exact text appears in the REPORT.
+- Final evidence must be copied word for word from the REPORT and contain at
+  most 20 words.
+- Prefer the SHORTEST contiguous verbatim span that still proves the defining
+  behavior, ideally about 8-20 words. Do not return a whole long sentence when a
+  shorter exact span is sufficient.
+- Do not add wrapping quotation marks unless those quotation marks are actually
+  present in the REPORT passage.
+- Final evidence must demonstrate THIS candidate, not merely a related behaviour.
+- Do not reuse one passage for a different technique unless it genuinely shows both.
+- For a technique defined by a specific utility/interpreter/protocol/command/mechanism,
+  the evidence must explicitly show that utility/interpreter/protocol/command/mechanism.
+- Rundll32 requires rundll32/rundll32.exe.
+- Mshta requires mshta/mshta.exe.
+- PowerShell requires PowerShell/powershell.exe.
+- used_by is OPTIONAL. Use an exact name from KNOWN NAMED ENTITIES only when the
+  SAME evidence passage contains that name. Otherwise use "".
+- Empty used_by never makes a grounded technique unsupported.
+- IMPORTANT: a generic artifact or component name is NOT enough by itself.
+  The REPORT must show the behavior that defines the ATT&CK technique.
+  Examples:
+  - T1574.001 (DLL): merely downloading, storing, or executing a DLL is NOT enough.
+    Require DLL hijacking/load-path abuse such as side-loading, search-order hijacking,
+    replacement/phantom DLL behavior, or a legitimate process loading the malicious DLL.
+  - T1053.005 (Scheduled Task/Job): an explicit scheduled task / Task Scheduler /
+    schtasks behavior is direct support.
+  - T1543.003 (Windows Service): a scheduled task is NOT a Windows service.
+    Require service creation/modification/execution behavior.
+  - T1218.011 (Rundll32): explicit rundll32/rundll32.exe execution is direct support
+    when the REPORT shows it being used to execute the payload/content.
+  - T1218.005 (Mshta): explicit mshta/mshta.exe use is direct support when the REPORT
+    shows it executing HTA/script/content.
+  - T1218.007 (Msiexec): requires explicit msiexec/msiexec.exe behavior. LNK,
+    removable-media, mshta, or a generic installer is not enough.
+  - T1102 (Web Service): requires an external/legitimate web service being used
+    for C2, relaying, or communications. A URL, remote server, or ordinary file
+    download is not enough.
+  - T1055.001 (Dynamic-link Library Injection): requires DLL injection/loading
+    into a process. Merely loading, executing, replacing, or mentioning a DLL is
+    not enough.
+- Do not map one behavior to a nearby ATT&CK technique just because both mention the
+  same file type, execution concept, persistence goal, or Windows utility.
+
+SUPPORTED=false RULES
+- Output only technique_id and supported=false, or leave used_by/evidence empty.
+- A relevant-looking retrieval_evidence is NOT a reason to force supported=true.
+- If retrieval_evidence mentions only an artifact/tool but not the defining
+  behavior, return false unless another verbatim REPORT passage proves it.
+- Do not fabricate evidence to avoid returning false.
+
+============================================================
+KNOWN NAMED ENTITIES
+============================================================
+
+{
+ "malware": [],
+ "threat_actors": [],
+ "campaigns": []
+}
+
+============================================================
+ATT&CK CANDIDATES IN THIS BATCH
+============================================================
+
+{"type":"attack-pattern","technique_id":"T1218.011","name":"Rundll32","definition":"Adversaries may abuse rundll32.exe to proxy execution of malicious code.","retrieval_evidence":"Download a DLL from a provided URL and run it via \"rundll32.exe\".","via":"both","matched_chunk":9,"matched_field":"name","similarity":0.586}
+{"type":"attack-pattern","technique_id":"T1053.005","name":"Scheduled Task","definition":"Adversaries may abuse the Windows Task Scheduler to perform task scheduling for initial or recurring execution of malicious code. There are multiple ways to access the Task Scheduler in Windows.","retrieval_evidence":"To establish persistence, the malware creates a scheduled task that mimics Google by using the name \"GoogleTaskSystem136.0.7023.12\" along with an...","via":"relationship","matched_chunk":4,"matched_field":"relationship.description","similarity":0.77}
+{"type":"attack-pattern","technique_id":"T1218.005","name":"Mshta","definition":"Adversaries may abuse mshta.exe to proxy execution of malicious .hta files and Javascript or VBScript through a trusted Windows utility.","retrieval_evidence":"...creating malicious shortcuts (LNK) next to their hidden original counterparts that, when launched, execute the original file and run the malware via \"mshta.exe\"...","via":"relationship","matched_chunk":11,"matched_field":"relationship.description","similarity":0.763}
+{"type":"attack-pattern","technique_id":"T1548.002","name":"Bypass User Account Control","definition":"Adversaries may bypass UAC mechanisms to elevate process privileges on system.","retrieval_evidence":"In the event the execution fails, it attempts to start itself with admin privileges, which, in turn, triggers a User Account Control (UAC) prompt.","via":"relationship","matched_chunk":19,"matched_field":"relationship.description","similarity":0.751}
+{"type":"attack-pattern","technique_id":"T1218.007","name":"Msiexec","definition":"Adversaries may abuse msiexec.exe to proxy execution of malicious payloads.","retrieval_evidence":"Spread via removable media by creating malicious shortcuts (LNK) next to their hidden original counterparts that, when launched, execute the original file and...","via":"relationship","matched_chunk":11,"matched_field":"relationship.description","similarity":0.75}
+
+============================================================
+CTI REPORT
+============================================================
+
+===== EXTRACTED_TEXT =====
+Cybersecurity researchers have disclosed details of a new campaign that has used cracked software distribution sites as a distribution vector for a new version of a modular and stealthy loader known as CountLoader.
+The campaign "uses CountLoader as the initial tool in a multistage attack for access, evasion, and delivery of additional malware families," Cyderes Howler Cell Threat Intelligence team said in an analysis.
+CountLoader was previously documented by both Fortinet and Silent Push, detailing the loader's ability to push payloads like Cobalt Strike, AdaptixC2, PureHVNC RAT, Amatera Stealer, and PureMiner. The loader has been detected in the wild since at least June 2025.
+The latest attack chain begins when unsuspecting users attempt to download cracked versions of legitimate software like Microsoft Word, which causes them to be redirected to a MediaFire link hosting a malicious ZIP archive, which contains an encrypted ZIP file and a Microsoft Word document with the password to open the second archive.
+Present within the ZIP file is a renamed legitimate Python interpreter ("Setup.exe") that has been configured to execute a malicious command to retrieve CountLoader 3.2 from a remote server using "mshta.exe."
+To establish persistence, the malware creates a scheduled task that mimics Google by using the name "GoogleTaskSystem136.0.7023.12" along with an identifier-like string. It's configured to run every 30 minutes for 10 years by invoking "mshta.exe" with a fallback domain.
+It also checks if CrowdStrike's Falcon security tool is installed on the host by querying the antivirus list via Windows Management Instrumentation (WMI). If the service is detected, the persistence command is tweaked to "cmd.exe /c start /b mshta.exe <URL>." Otherwise, it directly reaches out to the URL using "mshta.exe."
+CountLoader is equipped to profile the compromised host and fetch the next-stage payload. The newest version of the malware adds capabilities to propagate via removable USB drives and execute the malware directly in memory via "mshta.exe" or PowerShell. The complete list of supported features is as follows-
+- Download an executable from a provided URL and execute it
+- Download a ZIP archive from a provided URL and executes either a Python-based module or an EXE file present within it
+- Download a DLL from a provided URL and run it via "rundll32.exe"
+- Download an MSI installer package and install it
+- Remove a scheduled task used by the loader
+- Collect and exfiltrate extensive system information
+- Spread via removable media by creating malicious shortcuts (LNK) next to their hidden original counterparts that, when launched, execute the original file and run the malware via "mshta.exe" with a C2 parameter
+- Directly launch "mshta.exe" against a provided URL
+- Execute a remote PowerShell payload in memory
+In the attack chain observed by Cyderes, the final payload deployed by the CountLoader is an information stealer known as ACR Stealer, which is equipped to harvest sensitive data from infected hosts.
+"This campaign highlights CountLoader's ongoing evolution and increased sophistication, reinforcing the need for proactive detection and layered defense strategies," Cyderes said. "Its ability to deliver ACR Stealer through a multi-stage process starting from Python library tampering to in-memory shellcode unpacking highlights a growing trend of signed binary abuse and fileless execution tactics."
+YouTube Ghost Network Delivers GachiLoader
+The disclosure comes as Check Point disclosed details of a new, heavily obfuscated JavaScript malware loader dubbed GachiLoader that's written in Node.js. The malware is distributed by means of the YouTube Ghost Network, a network of compromised YouTube accounts that engage in malware distribution.
+"One variant of GachiLoader deploys a second-stage malware, Kidkadi, that implements a novel technique for Portable Executable (PE) injection," security researchers Sven Rath and Jaromír Hořejší said. "This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload."
+As many as 100 YouTube videos have been flagged as part of the campaign, amassing approximately 220,000 views. These videos were uploaded from 39 compromised accounts, with the first video dating back to December 22, 2024. A majority of these videos have since been taken down by Google.
+In at least one case, GachiLoader has served as a conduit for the Rhadamanthys information stealer malware. Like other loaders, GachiLoader is used to deploy additional payloads to an infected machine, while simultaneously performing a series of anti-analysis checks to fly under the radar.
+It also verifies if it's running in an elevated context by executing the "net session" command. In the event the execution fails, it attempts to start itself with admin privileges, which, in turn, triggers a User Account Control (UAC) prompt. There are high chances that the victim will allow it to continue, as the malware is likely to be distributed through fake installers for popular software, as outlined in the case of CountLoader.
+In the last phase, the malware attempts to kill "SecHealthUI.exe," a process associated with Microsoft Defender, and configures Defender exclusions to avoid the security solution from flagging malicious payloads staged in certain folders (e.g., C:\Users\, C:\ProgramData\, and C:\Windows\).
+GachiLoader then proceeds to either directly fetch the final payload from a remote URL or employ another loader named "kidkadi.node," which then loads the main malware by abusing Vectored Exception Handling.
+"The threat actor behind GachiLoader demonstrated proficiency with Windows internals, coming up with a new variation of a known technique," Check Point said. "This highlights the need for security researchers to stay up-to-date with malware techniques such as PE injections and to proactively look for new ways in which malware authors try to evade detection."
+
+Before returning JSON, verify that technique_decisions contains exactly
+5 unique decisions and covers every EXPECTED BATCH ID exactly once.
+
+Return JSON now.
+
+================ ATTACK BATCH 2 ================
+You are a cyber threat intelligence analyst performing MITRE ATT&CK mapping.
+
+Evaluate ONLY the ATT&CK candidates in this batch against the CTI REPORT.
+Return ONE JSON object and nothing else: no markdown and no explanation.
+
+GROUND RULES
+- The REPORT is the only source of facts.
+- ATT&CK candidates are retrieval results, not facts.
+- Evaluate every candidate independently.
+- Each candidate may include retrieval_evidence, via, matched_chunk,
+  matched_field, and similarity from RAG.
+- retrieval_evidence is a LOCATOR HINT only. It points you toward report text
+  that caused this ATT&CK candidate to be retrieved. It is NOT proof that the
+  technique occurred.
+- via=direct means report text matched a field of the technique itself.
+- via=relationship means report text matched an ATT&CK procedure relationship
+  that led to the technique; treat this as weaker contextual retrieval.
+- similarity and matched_chunk are retrieval metadata, not security facts and
+  never prove support.
+- ATT&CK definition text or another candidate being plausible does NOT prove
+  that the REPORT demonstrates the technique.
+- supported=true only when the REPORT itself describes the defining behaviour.
+- Do not stop after finding one supported technique.
+
+BATCH COVERAGE REQUIREMENTS
+- This batch contains exactly 5 candidates.
+- Return exactly 5 technique_decisions.
+- Return exactly ONE decision for EACH expected ID below.
+- Do not omit, duplicate, or add IDs.
+- Prefer the same order as EXPECTED BATCH IDS.
+
+EXPECTED BATCH IDS
+T1102, T1106, T1091, T1204.002, T1055.002
+
+OUTPUT SHAPE
+{
+  "technique_decisions": [
+    {
+      "technique_id": "exact ID from EXPECTED BATCH IDS",
+      "supported": true,
+      "used_by": "exact name from KNOWN NAMED ENTITIES or empty",
+      "evidence": "ONE verbatim REPORT passage of at most 20 words"
+    },
+    {
+      "technique_id": "another expected ID",
+      "supported": false
+    }
+  ]
+}
+
+SUPPORTED=true RULES
+- evidence is REQUIRED.
+- First inspect this candidate's retrieval_evidence to locate the likely report
+  behavior, then independently compare that behavior with THIS candidate's
+  ATT&CK definition.
+- You may use another passage elsewhere in the REPORT if it is stronger or more
+  precise than retrieval_evidence.
+- retrieval_evidence may be shortened or contain "..." from RAG. Never copy
+  truncation ellipses or reconstructed wording as final evidence unless that
+  exact text appears in the REPORT.
+- Final evidence must be copied word for word from the REPORT and contain at
+  most 20 words.
+- Prefer the SHORTEST contiguous verbatim span that still proves the defining
+  behavior, ideally about 8-20 words. Do not return a whole long sentence when a
+  shorter exact span is sufficient.
+- Do not add wrapping quotation marks unless those quotation marks are actually
+  present in the REPORT passage.
+- Final evidence must demonstrate THIS candidate, not merely a related behaviour.
+- Do not reuse one passage for a different technique unless it genuinely shows both.
+- For a technique defined by a specific utility/interpreter/protocol/command/mechanism,
+  the evidence must explicitly show that utility/interpreter/protocol/command/mechanism.
+- Rundll32 requires rundll32/rundll32.exe.
+- Mshta requires mshta/mshta.exe.
+- PowerShell requires PowerShell/powershell.exe.
+- used_by is OPTIONAL. Use an exact name from KNOWN NAMED ENTITIES only when the
+  SAME evidence passage contains that name. Otherwise use "".
+- Empty used_by never makes a grounded technique unsupported.
+- IMPORTANT: a generic artifact or component name is NOT enough by itself.
+  The REPORT must show the behavior that defines the ATT&CK technique.
+  Examples:
+  - T1574.001 (DLL): merely downloading, storing, or executing a DLL is NOT enough.
+    Require DLL hijacking/load-path abuse such as side-loading, search-order hijacking,
+    replacement/phantom DLL behavior, or a legitimate process loading the malicious DLL.
+  - T1053.005 (Scheduled Task/Job): an explicit scheduled task / Task Scheduler /
+    schtasks behavior is direct support.
+  - T1543.003 (Windows Service): a scheduled task is NOT a Windows service.
+    Require service creation/modification/execution behavior.
+  - T1218.011 (Rundll32): explicit rundll32/rundll32.exe execution is direct support
+    when the REPORT shows it being used to execute the payload/content.
+  - T1218.005 (Mshta): explicit mshta/mshta.exe use is direct support when the REPORT
+    shows it executing HTA/script/content.
+  - T1218.007 (Msiexec): requires explicit msiexec/msiexec.exe behavior. LNK,
+    removable-media, mshta, or a generic installer is not enough.
+  - T1102 (Web Service): requires an external/legitimate web service being used
+    for C2, relaying, or communications. A URL, remote server, or ordinary file
+    download is not enough.
+  - T1055.001 (Dynamic-link Library Injection): requires DLL injection/loading
+    into a process. Merely loading, executing, replacing, or mentioning a DLL is
+    not enough.
+- Do not map one behavior to a nearby ATT&CK technique just because both mention the
+  same file type, execution concept, persistence goal, or Windows utility.
+
+SUPPORTED=false RULES
+- Output only technique_id and supported=false, or leave used_by/evidence empty.
+- A relevant-looking retrieval_evidence is NOT a reason to force supported=true.
+- If retrieval_evidence mentions only an artifact/tool but not the defining
+  behavior, return false unless another verbatim REPORT passage proves it.
+- Do not fabricate evidence to avoid returning false.
+
+============================================================
+KNOWN NAMED ENTITIES
+============================================================
+
+{
+ "malware": [],
+ "threat_actors": [],
+ "campaigns": []
+}
+
+============================================================
+ATT&CK CANDIDATES IN THIS BATCH
+============================================================
+
+{"type":"attack-pattern","technique_id":"T1102","name":"Web Service","definition":"Adversaries may use an existing, legitimate external Web service as a means for relaying data to/from a compromised system.","retrieval_evidence":"The newest version of the malware adds capabilities to propagate via removable USB drives and execute the malware directly in memory via \"mshta.exe\" or...","via":"relationship","matched_chunk":7,"matched_field":"relationship.description","similarity":0.75}
+{"type":"attack-pattern","technique_id":"T1106","name":"Native API","definition":"Adversaries may interact with the native OS application programming interface (API) to execute behaviors.","retrieval_evidence":"Spread via removable media by creating malicious shortcuts (LNK) next to their hidden original counterparts that, when launched, execute the original file and...","via":"relationship","matched_chunk":11,"matched_field":"relationship.description","similarity":0.741}
+{"type":"attack-pattern","technique_id":"T1091","name":"Replication Through Removable Media","definition":"Adversaries may move onto systems, possibly those on disconnected or air-gapped networks, by copying malware to removable media and taking advantage of Autorun features when the media is inserted...","retrieval_evidence":"The newest version of the malware adds capabilities to propagate via removable USB drives and execute the malware directly in memory via \"mshta.exe\" or...","via":"relationship","matched_chunk":7,"matched_field":"relationship.description","similarity":0.741}
+{"type":"attack-pattern","technique_id":"T1204.002","name":"Malicious File","definition":"An adversary may rely upon a user opening a malicious file in order to gain execution. Users may be subjected to social engineering to get them to open a file that will lead to code execution.","retrieval_evidence":"...MediaFire link hosting a malicious ZIP archive, which contains an encrypted ZIP file and a Microsoft Word document with the password to open the second archive.","via":"relationship","matched_chunk":3,"matched_field":"relationship.description","similarity":0.699}
+{"type":"attack-pattern","technique_id":"T1055.002","name":"Portable Executable Injection","definition":"Adversaries may inject portable executables (PE) into processes in order to evade process-based defenses as well as possibly elevate privileges.","retrieval_evidence":"In the event the execution fails, it attempts to start itself with admin privileges, which, in turn, triggers a User Account Control (UAC) prompt.","via":"relationship","matched_chunk":19,"matched_field":"relationship.description","similarity":0.697}
+
+============================================================
+CTI REPORT
+============================================================
+
+===== EXTRACTED_TEXT =====
+Cybersecurity researchers have disclosed details of a new campaign that has used cracked software distribution sites as a distribution vector for a new version of a modular and stealthy loader known as CountLoader.
+The campaign "uses CountLoader as the initial tool in a multistage attack for access, evasion, and delivery of additional malware families," Cyderes Howler Cell Threat Intelligence team said in an analysis.
+CountLoader was previously documented by both Fortinet and Silent Push, detailing the loader's ability to push payloads like Cobalt Strike, AdaptixC2, PureHVNC RAT, Amatera Stealer, and PureMiner. The loader has been detected in the wild since at least June 2025.
+The latest attack chain begins when unsuspecting users attempt to download cracked versions of legitimate software like Microsoft Word, which causes them to be redirected to a MediaFire link hosting a malicious ZIP archive, which contains an encrypted ZIP file and a Microsoft Word document with the password to open the second archive.
+Present within the ZIP file is a renamed legitimate Python interpreter ("Setup.exe") that has been configured to execute a malicious command to retrieve CountLoader 3.2 from a remote server using "mshta.exe."
+To establish persistence, the malware creates a scheduled task that mimics Google by using the name "GoogleTaskSystem136.0.7023.12" along with an identifier-like string. It's configured to run every 30 minutes for 10 years by invoking "mshta.exe" with a fallback domain.
+It also checks if CrowdStrike's Falcon security tool is installed on the host by querying the antivirus list via Windows Management Instrumentation (WMI). If the service is detected, the persistence command is tweaked to "cmd.exe /c start /b mshta.exe <URL>." Otherwise, it directly reaches out to the URL using "mshta.exe."
+CountLoader is equipped to profile the compromised host and fetch the next-stage payload. The newest version of the malware adds capabilities to propagate via removable USB drives and execute the malware directly in memory via "mshta.exe" or PowerShell. The complete list of supported features is as follows-
+- Download an executable from a provided URL and execute it
+- Download a ZIP archive from a provided URL and executes either a Python-based module or an EXE file present within it
+- Download a DLL from a provided URL and run it via "rundll32.exe"
+- Download an MSI installer package and install it
+- Remove a scheduled task used by the loader
+- Collect and exfiltrate extensive system information
+- Spread via removable media by creating malicious shortcuts (LNK) next to their hidden original counterparts that, when launched, execute the original file and run the malware via "mshta.exe" with a C2 parameter
+- Directly launch "mshta.exe" against a provided URL
+- Execute a remote PowerShell payload in memory
+In the attack chain observed by Cyderes, the final payload deployed by the CountLoader is an information stealer known as ACR Stealer, which is equipped to harvest sensitive data from infected hosts.
+"This campaign highlights CountLoader's ongoing evolution and increased sophistication, reinforcing the need for proactive detection and layered defense strategies," Cyderes said. "Its ability to deliver ACR Stealer through a multi-stage process starting from Python library tampering to in-memory shellcode unpacking highlights a growing trend of signed binary abuse and fileless execution tactics."
+YouTube Ghost Network Delivers GachiLoader
+The disclosure comes as Check Point disclosed details of a new, heavily obfuscated JavaScript malware loader dubbed GachiLoader that's written in Node.js. The malware is distributed by means of the YouTube Ghost Network, a network of compromised YouTube accounts that engage in malware distribution.
+"One variant of GachiLoader deploys a second-stage malware, Kidkadi, that implements a novel technique for Portable Executable (PE) injection," security researchers Sven Rath and Jaromír Hořejší said. "This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload."
+As many as 100 YouTube videos have been flagged as part of the campaign, amassing approximately 220,000 views. These videos were uploaded from 39 compromised accounts, with the first video dating back to December 22, 2024. A majority of these videos have since been taken down by Google.
+In at least one case, GachiLoader has served as a conduit for the Rhadamanthys information stealer malware. Like other loaders, GachiLoader is used to deploy additional payloads to an infected machine, while simultaneously performing a series of anti-analysis checks to fly under the radar.
+It also verifies if it's running in an elevated context by executing the "net session" command. In the event the execution fails, it attempts to start itself with admin privileges, which, in turn, triggers a User Account Control (UAC) prompt. There are high chances that the victim will allow it to continue, as the malware is likely to be distributed through fake installers for popular software, as outlined in the case of CountLoader.
+In the last phase, the malware attempts to kill "SecHealthUI.exe," a process associated with Microsoft Defender, and configures Defender exclusions to avoid the security solution from flagging malicious payloads staged in certain folders (e.g., C:\Users\, C:\ProgramData\, and C:\Windows\).
+GachiLoader then proceeds to either directly fetch the final payload from a remote URL or employ another loader named "kidkadi.node," which then loads the main malware by abusing Vectored Exception Handling.
+"The threat actor behind GachiLoader demonstrated proficiency with Windows internals, coming up with a new variation of a known technique," Check Point said. "This highlights the need for security researchers to stay up-to-date with malware techniques such as PE injections and to proactively look for new ways in which malware authors try to evade detection."
+
+Before returning JSON, verify that technique_decisions contains exactly
+5 unique decisions and covers every EXPECTED BATCH ID exactly once.
+
+Return JSON now.
+
+================ ATTACK BATCH 3 ================
+You are a cyber threat intelligence analyst performing MITRE ATT&CK mapping.
+
+Evaluate ONLY the ATT&CK candidates in this batch against the CTI REPORT.
+Return ONE JSON object and nothing else: no markdown and no explanation.
+
+GROUND RULES
+- The REPORT is the only source of facts.
+- ATT&CK candidates are retrieval results, not facts.
+- Evaluate every candidate independently.
+- Each candidate may include retrieval_evidence, via, matched_chunk,
+  matched_field, and similarity from RAG.
+- retrieval_evidence is a LOCATOR HINT only. It points you toward report text
+  that caused this ATT&CK candidate to be retrieved. It is NOT proof that the
+  technique occurred.
+- via=direct means report text matched a field of the technique itself.
+- via=relationship means report text matched an ATT&CK procedure relationship
+  that led to the technique; treat this as weaker contextual retrieval.
+- similarity and matched_chunk are retrieval metadata, not security facts and
+  never prove support.
+- ATT&CK definition text or another candidate being plausible does NOT prove
+  that the REPORT demonstrates the technique.
+- supported=true only when the REPORT itself describes the defining behaviour.
+- Do not stop after finding one supported technique.
+
+BATCH COVERAGE REQUIREMENTS
+- This batch contains exactly 5 candidates.
+- Return exactly 5 technique_decisions.
+- Return exactly ONE decision for EACH expected ID below.
+- Do not omit, duplicate, or add IDs.
+- Prefer the same order as EXPECTED BATCH IDS.
+
+EXPECTED BATCH IDS
+T1036.005, T1055.001, T1569.002, T1059.003, T1574.001
+
+OUTPUT SHAPE
+{
+  "technique_decisions": [
+    {
+      "technique_id": "exact ID from EXPECTED BATCH IDS",
+      "supported": true,
+      "used_by": "exact name from KNOWN NAMED ENTITIES or empty",
+      "evidence": "ONE verbatim REPORT passage of at most 20 words"
+    },
+    {
+      "technique_id": "another expected ID",
+      "supported": false
+    }
+  ]
+}
+
+SUPPORTED=true RULES
+- evidence is REQUIRED.
+- First inspect this candidate's retrieval_evidence to locate the likely report
+  behavior, then independently compare that behavior with THIS candidate's
+  ATT&CK definition.
+- You may use another passage elsewhere in the REPORT if it is stronger or more
+  precise than retrieval_evidence.
+- retrieval_evidence may be shortened or contain "..." from RAG. Never copy
+  truncation ellipses or reconstructed wording as final evidence unless that
+  exact text appears in the REPORT.
+- Final evidence must be copied word for word from the REPORT and contain at
+  most 20 words.
+- Prefer the SHORTEST contiguous verbatim span that still proves the defining
+  behavior, ideally about 8-20 words. Do not return a whole long sentence when a
+  shorter exact span is sufficient.
+- Do not add wrapping quotation marks unless those quotation marks are actually
+  present in the REPORT passage.
+- Final evidence must demonstrate THIS candidate, not merely a related behaviour.
+- Do not reuse one passage for a different technique unless it genuinely shows both.
+- For a technique defined by a specific utility/interpreter/protocol/command/mechanism,
+  the evidence must explicitly show that utility/interpreter/protocol/command/mechanism.
+- Rundll32 requires rundll32/rundll32.exe.
+- Mshta requires mshta/mshta.exe.
+- PowerShell requires PowerShell/powershell.exe.
+- used_by is OPTIONAL. Use an exact name from KNOWN NAMED ENTITIES only when the
+  SAME evidence passage contains that name. Otherwise use "".
+- Empty used_by never makes a grounded technique unsupported.
+- IMPORTANT: a generic artifact or component name is NOT enough by itself.
+  The REPORT must show the behavior that defines the ATT&CK technique.
+  Examples:
+  - T1574.001 (DLL): merely downloading, storing, or executing a DLL is NOT enough.
+    Require DLL hijacking/load-path abuse such as side-loading, search-order hijacking,
+    replacement/phantom DLL behavior, or a legitimate process loading the malicious DLL.
+  - T1053.005 (Scheduled Task/Job): an explicit scheduled task / Task Scheduler /
+    schtasks behavior is direct support.
+  - T1543.003 (Windows Service): a scheduled task is NOT a Windows service.
+    Require service creation/modification/execution behavior.
+  - T1218.011 (Rundll32): explicit rundll32/rundll32.exe execution is direct support
+    when the REPORT shows it being used to execute the payload/content.
+  - T1218.005 (Mshta): explicit mshta/mshta.exe use is direct support when the REPORT
+    shows it executing HTA/script/content.
+  - T1218.007 (Msiexec): requires explicit msiexec/msiexec.exe behavior. LNK,
+    removable-media, mshta, or a generic installer is not enough.
+  - T1102 (Web Service): requires an external/legitimate web service being used
+    for C2, relaying, or communications. A URL, remote server, or ordinary file
+    download is not enough.
+  - T1055.001 (Dynamic-link Library Injection): requires DLL injection/loading
+    into a process. Merely loading, executing, replacing, or mentioning a DLL is
+    not enough.
+- Do not map one behavior to a nearby ATT&CK technique just because both mention the
+  same file type, execution concept, persistence goal, or Windows utility.
+
+SUPPORTED=false RULES
+- Output only technique_id and supported=false, or leave used_by/evidence empty.
+- A relevant-looking retrieval_evidence is NOT a reason to force supported=true.
+- If retrieval_evidence mentions only an artifact/tool but not the defining
+  behavior, return false unless another verbatim REPORT passage proves it.
+- Do not fabricate evidence to avoid returning false.
+
+============================================================
+KNOWN NAMED ENTITIES
+============================================================
+
+{
+ "malware": [],
+ "threat_actors": [],
+ "campaigns": []
+}
+
+============================================================
+ATT&CK CANDIDATES IN THIS BATCH
+============================================================
+
+{"type":"attack-pattern","technique_id":"T1036.005","name":"Match Legitimate Resource Name or Location","definition":"Adversaries may match or approximate the name or location of legitimate files, Registry keys, or other resources when naming/placing them.","retrieval_evidence":"The latest attack chain begins when unsuspecting users attempt to download cracked versions of legitimate software like Microsoft Word, which causes them to be...","via":"relationship","matched_chunk":3,"matched_field":"relationship.description","similarity":0.679}
+{"type":"attack-pattern","technique_id":"T1055.001","name":"Dynamic-link Library Injection","definition":"Adversaries may inject dynamic-link libraries (DLLs) into processes in order to evade process-based defenses as well as possibly elevate privileges.","retrieval_evidence":"\"This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload.\"","via":"relationship","matched_chunk":15,"matched_field":"relationship.description","similarity":0.655}
+{"type":"attack-pattern","technique_id":"T1569.002","name":"Service Execution","definition":"Adversaries may abuse the Windows service control manager to execute malicious commands or payloads.","retrieval_evidence":"In the last phase, the malware attempts to kill \"SecHealthUI.exe,\" a process associated with Microsoft Defender, and configures Defender exclusions to avoid the...","via":"relationship","matched_chunk":20,"matched_field":"relationship.description","similarity":0.653}
+{"type":"attack-pattern","technique_id":"T1059.003","name":"Windows Command Shell","definition":"Adversaries may abuse the Windows command shell for execution. The Windows command shell (cmd) is the primary command prompt on Windows systems.","retrieval_evidence":"...phase, the malware attempts to kill \"SecHealthUI.exe,\" a process associated with Microsoft Defender, and configures Defender exclusions to avoid the security...","via":"relationship","matched_chunk":20,"matched_field":"relationship.description","similarity":0.652}
+{"type":"attack-pattern","technique_id":"T1574.001","name":"DLL","definition":"Adversaries may abuse dynamic-link library files (DLLs) in order to achieve persistence, escalate privileges, and evade defenses.","retrieval_evidence":"\"This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload.\"","via":"relationship","matched_chunk":15,"matched_field":"relationship.description","similarity":0.645}
+
+============================================================
+CTI REPORT
+============================================================
+
+===== EXTRACTED_TEXT =====
+Cybersecurity researchers have disclosed details of a new campaign that has used cracked software distribution sites as a distribution vector for a new version of a modular and stealthy loader known as CountLoader.
+The campaign "uses CountLoader as the initial tool in a multistage attack for access, evasion, and delivery of additional malware families," Cyderes Howler Cell Threat Intelligence team said in an analysis.
+CountLoader was previously documented by both Fortinet and Silent Push, detailing the loader's ability to push payloads like Cobalt Strike, AdaptixC2, PureHVNC RAT, Amatera Stealer, and PureMiner. The loader has been detected in the wild since at least June 2025.
+The latest attack chain begins when unsuspecting users attempt to download cracked versions of legitimate software like Microsoft Word, which causes them to be redirected to a MediaFire link hosting a malicious ZIP archive, which contains an encrypted ZIP file and a Microsoft Word document with the password to open the second archive.
+Present within the ZIP file is a renamed legitimate Python interpreter ("Setup.exe") that has been configured to execute a malicious command to retrieve CountLoader 3.2 from a remote server using "mshta.exe."
+To establish persistence, the malware creates a scheduled task that mimics Google by using the name "GoogleTaskSystem136.0.7023.12" along with an identifier-like string. It's configured to run every 30 minutes for 10 years by invoking "mshta.exe" with a fallback domain.
+It also checks if CrowdStrike's Falcon security tool is installed on the host by querying the antivirus list via Windows Management Instrumentation (WMI). If the service is detected, the persistence command is tweaked to "cmd.exe /c start /b mshta.exe <URL>." Otherwise, it directly reaches out to the URL using "mshta.exe."
+CountLoader is equipped to profile the compromised host and fetch the next-stage payload. The newest version of the malware adds capabilities to propagate via removable USB drives and execute the malware directly in memory via "mshta.exe" or PowerShell. The complete list of supported features is as follows-
+- Download an executable from a provided URL and execute it
+- Download a ZIP archive from a provided URL and executes either a Python-based module or an EXE file present within it
+- Download a DLL from a provided URL and run it via "rundll32.exe"
+- Download an MSI installer package and install it
+- Remove a scheduled task used by the loader
+- Collect and exfiltrate extensive system information
+- Spread via removable media by creating malicious shortcuts (LNK) next to their hidden original counterparts that, when launched, execute the original file and run the malware via "mshta.exe" with a C2 parameter
+- Directly launch "mshta.exe" against a provided URL
+- Execute a remote PowerShell payload in memory
+In the attack chain observed by Cyderes, the final payload deployed by the CountLoader is an information stealer known as ACR Stealer, which is equipped to harvest sensitive data from infected hosts.
+"This campaign highlights CountLoader's ongoing evolution and increased sophistication, reinforcing the need for proactive detection and layered defense strategies," Cyderes said. "Its ability to deliver ACR Stealer through a multi-stage process starting from Python library tampering to in-memory shellcode unpacking highlights a growing trend of signed binary abuse and fileless execution tactics."
+YouTube Ghost Network Delivers GachiLoader
+The disclosure comes as Check Point disclosed details of a new, heavily obfuscated JavaScript malware loader dubbed GachiLoader that's written in Node.js. The malware is distributed by means of the YouTube Ghost Network, a network of compromised YouTube accounts that engage in malware distribution.
+"One variant of GachiLoader deploys a second-stage malware, Kidkadi, that implements a novel technique for Portable Executable (PE) injection," security researchers Sven Rath and Jaromír Hořejší said. "This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload."
+As many as 100 YouTube videos have been flagged as part of the campaign, amassing approximately 220,000 views. These videos were uploaded from 39 compromised accounts, with the first video dating back to December 22, 2024. A majority of these videos have since been taken down by Google.
+In at least one case, GachiLoader has served as a conduit for the Rhadamanthys information stealer malware. Like other loaders, GachiLoader is used to deploy additional payloads to an infected machine, while simultaneously performing a series of anti-analysis checks to fly under the radar.
+It also verifies if it's running in an elevated context by executing the "net session" command. In the event the execution fails, it attempts to start itself with admin privileges, which, in turn, triggers a User Account Control (UAC) prompt. There are high chances that the victim will allow it to continue, as the malware is likely to be distributed through fake installers for popular software, as outlined in the case of CountLoader.
+In the last phase, the malware attempts to kill "SecHealthUI.exe," a process associated with Microsoft Defender, and configures Defender exclusions to avoid the security solution from flagging malicious payloads staged in certain folders (e.g., C:\Users\, C:\ProgramData\, and C:\Windows\).
+GachiLoader then proceeds to either directly fetch the final payload from a remote URL or employ another loader named "kidkadi.node," which then loads the main malware by abusing Vectored Exception Handling.
+"The threat actor behind GachiLoader demonstrated proficiency with Windows internals, coming up with a new variation of a known technique," Check Point said. "This highlights the need for security researchers to stay up-to-date with malware techniques such as PE injections and to proactively look for new ways in which malware authors try to evade detection."
+
+Before returning JSON, verify that technique_decisions contains exactly
+5 unique decisions and covers every EXPECTED BATCH ID exactly once.
+
+Return JSON now.
+
+================ ATTACK BATCH 4 ================
+You are a cyber threat intelligence analyst performing MITRE ATT&CK mapping.
+
+Evaluate ONLY the ATT&CK candidates in this batch against the CTI REPORT.
+Return ONE JSON object and nothing else: no markdown and no explanation.
+
+GROUND RULES
+- The REPORT is the only source of facts.
+- ATT&CK candidates are retrieval results, not facts.
+- Evaluate every candidate independently.
+- Each candidate may include retrieval_evidence, via, matched_chunk,
+  matched_field, and similarity from RAG.
+- retrieval_evidence is a LOCATOR HINT only. It points you toward report text
+  that caused this ATT&CK candidate to be retrieved. It is NOT proof that the
+  technique occurred.
+- via=direct means report text matched a field of the technique itself.
+- via=relationship means report text matched an ATT&CK procedure relationship
+  that led to the technique; treat this as weaker contextual retrieval.
+- similarity and matched_chunk are retrieval metadata, not security facts and
+  never prove support.
+- ATT&CK definition text or another candidate being plausible does NOT prove
+  that the REPORT demonstrates the technique.
+- supported=true only when the REPORT itself describes the defining behaviour.
+- Do not stop after finding one supported technique.
+
+BATCH COVERAGE REQUIREMENTS
+- This batch contains exactly 5 candidates.
+- Return exactly 5 technique_decisions.
+- Return exactly ONE decision for EACH expected ID below.
+- Do not omit, duplicate, or add IDs.
+- Prefer the same order as EXPECTED BATCH IDS.
+
+EXPECTED BATCH IDS
+T1543.003, T1059.001, T1105, T1070.009, T1055
+
+OUTPUT SHAPE
+{
+  "technique_decisions": [
+    {
+      "technique_id": "exact ID from EXPECTED BATCH IDS",
+      "supported": true,
+      "used_by": "exact name from KNOWN NAMED ENTITIES or empty",
+      "evidence": "ONE verbatim REPORT passage of at most 20 words"
+    },
+    {
+      "technique_id": "another expected ID",
+      "supported": false
+    }
+  ]
+}
+
+SUPPORTED=true RULES
+- evidence is REQUIRED.
+- First inspect this candidate's retrieval_evidence to locate the likely report
+  behavior, then independently compare that behavior with THIS candidate's
+  ATT&CK definition.
+- You may use another passage elsewhere in the REPORT if it is stronger or more
+  precise than retrieval_evidence.
+- retrieval_evidence may be shortened or contain "..." from RAG. Never copy
+  truncation ellipses or reconstructed wording as final evidence unless that
+  exact text appears in the REPORT.
+- Final evidence must be copied word for word from the REPORT and contain at
+  most 20 words.
+- Prefer the SHORTEST contiguous verbatim span that still proves the defining
+  behavior, ideally about 8-20 words. Do not return a whole long sentence when a
+  shorter exact span is sufficient.
+- Do not add wrapping quotation marks unless those quotation marks are actually
+  present in the REPORT passage.
+- Final evidence must demonstrate THIS candidate, not merely a related behaviour.
+- Do not reuse one passage for a different technique unless it genuinely shows both.
+- For a technique defined by a specific utility/interpreter/protocol/command/mechanism,
+  the evidence must explicitly show that utility/interpreter/protocol/command/mechanism.
+- Rundll32 requires rundll32/rundll32.exe.
+- Mshta requires mshta/mshta.exe.
+- PowerShell requires PowerShell/powershell.exe.
+- used_by is OPTIONAL. Use an exact name from KNOWN NAMED ENTITIES only when the
+  SAME evidence passage contains that name. Otherwise use "".
+- Empty used_by never makes a grounded technique unsupported.
+- IMPORTANT: a generic artifact or component name is NOT enough by itself.
+  The REPORT must show the behavior that defines the ATT&CK technique.
+  Examples:
+  - T1574.001 (DLL): merely downloading, storing, or executing a DLL is NOT enough.
+    Require DLL hijacking/load-path abuse such as side-loading, search-order hijacking,
+    replacement/phantom DLL behavior, or a legitimate process loading the malicious DLL.
+  - T1053.005 (Scheduled Task/Job): an explicit scheduled task / Task Scheduler /
+    schtasks behavior is direct support.
+  - T1543.003 (Windows Service): a scheduled task is NOT a Windows service.
+    Require service creation/modification/execution behavior.
+  - T1218.011 (Rundll32): explicit rundll32/rundll32.exe execution is direct support
+    when the REPORT shows it being used to execute the payload/content.
+  - T1218.005 (Mshta): explicit mshta/mshta.exe use is direct support when the REPORT
+    shows it executing HTA/script/content.
+  - T1218.007 (Msiexec): requires explicit msiexec/msiexec.exe behavior. LNK,
+    removable-media, mshta, or a generic installer is not enough.
+  - T1102 (Web Service): requires an external/legitimate web service being used
+    for C2, relaying, or communications. A URL, remote server, or ordinary file
+    download is not enough.
+  - T1055.001 (Dynamic-link Library Injection): requires DLL injection/loading
+    into a process. Merely loading, executing, replacing, or mentioning a DLL is
+    not enough.
+- Do not map one behavior to a nearby ATT&CK technique just because both mention the
+  same file type, execution concept, persistence goal, or Windows utility.
+
+SUPPORTED=false RULES
+- Output only technique_id and supported=false, or leave used_by/evidence empty.
+- A relevant-looking retrieval_evidence is NOT a reason to force supported=true.
+- If retrieval_evidence mentions only an artifact/tool but not the defining
+  behavior, return false unless another verbatim REPORT passage proves it.
+- Do not fabricate evidence to avoid returning false.
+
+============================================================
+KNOWN NAMED ENTITIES
+============================================================
+
+{
+ "malware": [],
+ "threat_actors": [],
+ "campaigns": []
+}
+
+============================================================
+ATT&CK CANDIDATES IN THIS BATCH
+============================================================
+
+{"type":"attack-pattern","technique_id":"T1543.003","name":"Windows Service","definition":"Adversaries may create or modify Windows services to repeatedly execute malicious payloads as part of persistence.","retrieval_evidence":"It also checks if CrowdStrike's Falcon security tool is installed on the host by querying the antivirus list via Windows Management Instrumentation (WMI).","via":"relationship","matched_chunk":5,"matched_field":"relationship.description","similarity":0.632}
+{"type":"attack-pattern","technique_id":"T1059.001","name":"PowerShell","definition":"Adversaries may abuse PowerShell commands and scripts for execution. PowerShell is a powerful interactive command-line interface and scripting environment included in the Windows operating system.","retrieval_evidence":"Execute a remote PowerShell payload in memory.","via":"relationship","matched_chunk":12,"matched_field":"relationship.description","similarity":0.63}
+{"type":"attack-pattern","technique_id":"T1105","name":"Ingress Tool Transfer","definition":"Adversaries may transfer tools or other files from an external system into a compromised environment.","retrieval_evidence":"...details of a new campaign that has used cracked software distribution sites as a distribution vector for a new version of a modular and stealthy loader known as...","via":"relationship","matched_chunk":1,"matched_field":"relationship.description","similarity":0.617}
+{"type":"attack-pattern","technique_id":"T1070.009","name":"Clear Persistence","definition":"Adversaries may clear artifacts associated with previously established persistence on a host system to remove evidence of their activity.","retrieval_evidence":"Remove a scheduled task used by the loader.","via":"relationship","matched_chunk":10,"matched_field":"relationship.description","similarity":0.608}
+{"type":"attack-pattern","technique_id":"T1055","name":"Process Injection","definition":"Adversaries may inject code into processes in order to evade process-based defenses as well as possibly elevate privileges.","retrieval_evidence":"Like other loaders, GachiLoader is used to deploy additional payloads to an infected machine, while simultaneously performing a series of anti-analysis checks...","via":"relationship","matched_chunk":18,"matched_field":"relationship.description","similarity":0.604}
+
+============================================================
+CTI REPORT
+============================================================
+
+===== EXTRACTED_TEXT =====
+Cybersecurity researchers have disclosed details of a new campaign that has used cracked software distribution sites as a distribution vector for a new version of a modular and stealthy loader known as CountLoader.
+The campaign "uses CountLoader as the initial tool in a multistage attack for access, evasion, and delivery of additional malware families," Cyderes Howler Cell Threat Intelligence team said in an analysis.
+CountLoader was previously documented by both Fortinet and Silent Push, detailing the loader's ability to push payloads like Cobalt Strike, AdaptixC2, PureHVNC RAT, Amatera Stealer, and PureMiner. The loader has been detected in the wild since at least June 2025.
+The latest attack chain begins when unsuspecting users attempt to download cracked versions of legitimate software like Microsoft Word, which causes them to be redirected to a MediaFire link hosting a malicious ZIP archive, which contains an encrypted ZIP file and a Microsoft Word document with the password to open the second archive.
+Present within the ZIP file is a renamed legitimate Python interpreter ("Setup.exe") that has been configured to execute a malicious command to retrieve CountLoader 3.2 from a remote server using "mshta.exe."
+To establish persistence, the malware creates a scheduled task that mimics Google by using the name "GoogleTaskSystem136.0.7023.12" along with an identifier-like string. It's configured to run every 30 minutes for 10 years by invoking "mshta.exe" with a fallback domain.
+It also checks if CrowdStrike's Falcon security tool is installed on the host by querying the antivirus list via Windows Management Instrumentation (WMI). If the service is detected, the persistence command is tweaked to "cmd.exe /c start /b mshta.exe <URL>." Otherwise, it directly reaches out to the URL using "mshta.exe."
+CountLoader is equipped to profile the compromised host and fetch the next-stage payload. The newest version of the malware adds capabilities to propagate via removable USB drives and execute the malware directly in memory via "mshta.exe" or PowerShell. The complete list of supported features is as follows-
+- Download an executable from a provided URL and execute it
+- Download a ZIP archive from a provided URL and executes either a Python-based module or an EXE file present within it
+- Download a DLL from a provided URL and run it via "rundll32.exe"
+- Download an MSI installer package and install it
+- Remove a scheduled task used by the loader
+- Collect and exfiltrate extensive system information
+- Spread via removable media by creating malicious shortcuts (LNK) next to their hidden original counterparts that, when launched, execute the original file and run the malware via "mshta.exe" with a C2 parameter
+- Directly launch "mshta.exe" against a provided URL
+- Execute a remote PowerShell payload in memory
+In the attack chain observed by Cyderes, the final payload deployed by the CountLoader is an information stealer known as ACR Stealer, which is equipped to harvest sensitive data from infected hosts.
+"This campaign highlights CountLoader's ongoing evolution and increased sophistication, reinforcing the need for proactive detection and layered defense strategies," Cyderes said. "Its ability to deliver ACR Stealer through a multi-stage process starting from Python library tampering to in-memory shellcode unpacking highlights a growing trend of signed binary abuse and fileless execution tactics."
+YouTube Ghost Network Delivers GachiLoader
+The disclosure comes as Check Point disclosed details of a new, heavily obfuscated JavaScript malware loader dubbed GachiLoader that's written in Node.js. The malware is distributed by means of the YouTube Ghost Network, a network of compromised YouTube accounts that engage in malware distribution.
+"One variant of GachiLoader deploys a second-stage malware, Kidkadi, that implements a novel technique for Portable Executable (PE) injection," security researchers Sven Rath and Jaromír Hořejší said. "This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload."
+As many as 100 YouTube videos have been flagged as part of the campaign, amassing approximately 220,000 views. These videos were uploaded from 39 compromised accounts, with the first video dating back to December 22, 2024. A majority of these videos have since been taken down by Google.
+In at least one case, GachiLoader has served as a conduit for the Rhadamanthys information stealer malware. Like other loaders, GachiLoader is used to deploy additional payloads to an infected machine, while simultaneously performing a series of anti-analysis checks to fly under the radar.
+It also verifies if it's running in an elevated context by executing the "net session" command. In the event the execution fails, it attempts to start itself with admin privileges, which, in turn, triggers a User Account Control (UAC) prompt. There are high chances that the victim will allow it to continue, as the malware is likely to be distributed through fake installers for popular software, as outlined in the case of CountLoader.
+In the last phase, the malware attempts to kill "SecHealthUI.exe," a process associated with Microsoft Defender, and configures Defender exclusions to avoid the security solution from flagging malicious payloads staged in certain folders (e.g., C:\Users\, C:\ProgramData\, and C:\Windows\).
+GachiLoader then proceeds to either directly fetch the final payload from a remote URL or employ another loader named "kidkadi.node," which then loads the main malware by abusing Vectored Exception Handling.
+"The threat actor behind GachiLoader demonstrated proficiency with Windows internals, coming up with a new variation of a known technique," Check Point said. "This highlights the need for security researchers to stay up-to-date with malware techniques such as PE injections and to proactively look for new ways in which malware authors try to evade detection."
+
+Before returning JSON, verify that technique_decisions contains exactly
+5 unique decisions and covers every EXPECTED BATCH ID exactly once.
+
+Return JSON now.
+
+================ ATTACK BATCH 5 ================
+You are a cyber threat intelligence analyst performing MITRE ATT&CK mapping.
+
+Evaluate ONLY the ATT&CK candidates in this batch against the CTI REPORT.
+Return ONE JSON object and nothing else: no markdown and no explanation.
+
+GROUND RULES
+- The REPORT is the only source of facts.
+- ATT&CK candidates are retrieval results, not facts.
+- Evaluate every candidate independently.
+- Each candidate may include retrieval_evidence, via, matched_chunk,
+  matched_field, and similarity from RAG.
+- retrieval_evidence is a LOCATOR HINT only. It points you toward report text
+  that caused this ATT&CK candidate to be retrieved. It is NOT proof that the
+  technique occurred.
+- via=direct means report text matched a field of the technique itself.
+- via=relationship means report text matched an ATT&CK procedure relationship
+  that led to the technique; treat this as weaker contextual retrieval.
+- similarity and matched_chunk are retrieval metadata, not security facts and
+  never prove support.
+- ATT&CK definition text or another candidate being plausible does NOT prove
+  that the REPORT demonstrates the technique.
+- supported=true only when the REPORT itself describes the defining behaviour.
+- Do not stop after finding one supported technique.
+
+BATCH COVERAGE REQUIREMENTS
+- This batch contains exactly 5 candidates.
+- Return exactly 5 technique_decisions.
+- Return exactly ONE decision for EACH expected ID below.
+- Do not omit, duplicate, or add IDs.
+- Prefer the same order as EXPECTED BATCH IDS.
+
+EXPECTED BATCH IDS
+T1070.004, T1125, T1140, T1189, T1059.007
+
+OUTPUT SHAPE
+{
+  "technique_decisions": [
+    {
+      "technique_id": "exact ID from EXPECTED BATCH IDS",
+      "supported": true,
+      "used_by": "exact name from KNOWN NAMED ENTITIES or empty",
+      "evidence": "ONE verbatim REPORT passage of at most 20 words"
+    },
+    {
+      "technique_id": "another expected ID",
+      "supported": false
+    }
+  ]
+}
+
+SUPPORTED=true RULES
+- evidence is REQUIRED.
+- First inspect this candidate's retrieval_evidence to locate the likely report
+  behavior, then independently compare that behavior with THIS candidate's
+  ATT&CK definition.
+- You may use another passage elsewhere in the REPORT if it is stronger or more
+  precise than retrieval_evidence.
+- retrieval_evidence may be shortened or contain "..." from RAG. Never copy
+  truncation ellipses or reconstructed wording as final evidence unless that
+  exact text appears in the REPORT.
+- Final evidence must be copied word for word from the REPORT and contain at
+  most 20 words.
+- Prefer the SHORTEST contiguous verbatim span that still proves the defining
+  behavior, ideally about 8-20 words. Do not return a whole long sentence when a
+  shorter exact span is sufficient.
+- Do not add wrapping quotation marks unless those quotation marks are actually
+  present in the REPORT passage.
+- Final evidence must demonstrate THIS candidate, not merely a related behaviour.
+- Do not reuse one passage for a different technique unless it genuinely shows both.
+- For a technique defined by a specific utility/interpreter/protocol/command/mechanism,
+  the evidence must explicitly show that utility/interpreter/protocol/command/mechanism.
+- Rundll32 requires rundll32/rundll32.exe.
+- Mshta requires mshta/mshta.exe.
+- PowerShell requires PowerShell/powershell.exe.
+- used_by is OPTIONAL. Use an exact name from KNOWN NAMED ENTITIES only when the
+  SAME evidence passage contains that name. Otherwise use "".
+- Empty used_by never makes a grounded technique unsupported.
+- IMPORTANT: a generic artifact or component name is NOT enough by itself.
+  The REPORT must show the behavior that defines the ATT&CK technique.
+  Examples:
+  - T1574.001 (DLL): merely downloading, storing, or executing a DLL is NOT enough.
+    Require DLL hijacking/load-path abuse such as side-loading, search-order hijacking,
+    replacement/phantom DLL behavior, or a legitimate process loading the malicious DLL.
+  - T1053.005 (Scheduled Task/Job): an explicit scheduled task / Task Scheduler /
+    schtasks behavior is direct support.
+  - T1543.003 (Windows Service): a scheduled task is NOT a Windows service.
+    Require service creation/modification/execution behavior.
+  - T1218.011 (Rundll32): explicit rundll32/rundll32.exe execution is direct support
+    when the REPORT shows it being used to execute the payload/content.
+  - T1218.005 (Mshta): explicit mshta/mshta.exe use is direct support when the REPORT
+    shows it executing HTA/script/content.
+  - T1218.007 (Msiexec): requires explicit msiexec/msiexec.exe behavior. LNK,
+    removable-media, mshta, or a generic installer is not enough.
+  - T1102 (Web Service): requires an external/legitimate web service being used
+    for C2, relaying, or communications. A URL, remote server, or ordinary file
+    download is not enough.
+  - T1055.001 (Dynamic-link Library Injection): requires DLL injection/loading
+    into a process. Merely loading, executing, replacing, or mentioning a DLL is
+    not enough.
+- Do not map one behavior to a nearby ATT&CK technique just because both mention the
+  same file type, execution concept, persistence goal, or Windows utility.
+
+SUPPORTED=false RULES
+- Output only technique_id and supported=false, or leave used_by/evidence empty.
+- A relevant-looking retrieval_evidence is NOT a reason to force supported=true.
+- If retrieval_evidence mentions only an artifact/tool but not the defining
+  behavior, return false unless another verbatim REPORT passage proves it.
+- Do not fabricate evidence to avoid returning false.
+
+============================================================
+KNOWN NAMED ENTITIES
+============================================================
+
+{
+ "malware": [],
+ "threat_actors": [],
+ "campaigns": []
+}
+
+============================================================
+ATT&CK CANDIDATES IN THIS BATCH
+============================================================
+
+{"type":"attack-pattern","technique_id":"T1070.004","name":"File Deletion","definition":"Adversaries may delete files left behind by the actions of their intrusion activity.","retrieval_evidence":"Download an MSI installer package and install it.","via":"relationship","matched_chunk":9,"matched_field":"relationship.description","similarity":0.599}
+{"type":"attack-pattern","technique_id":"T1125","name":"Video Capture","definition":"An adversary can leverage a computer's peripheral devices (e.g., integrated cameras or webcams) or applications (e.g., video call services) to capture video recordings for the purpose of gathering...","retrieval_evidence":"A majority of these videos have since been taken down by Google.","via":"relationship","matched_chunk":17,"matched_field":"relationship.description","similarity":0.567}
+{"type":"attack-pattern","technique_id":"T1140","name":"Deobfuscate/Decode Files or Information","definition":"Adversaries may use Obfuscated Files or Information to hide artifacts of an intrusion from analysis.","retrieval_evidence":"\"This campaign highlights CountLoader's ongoing evolution and increased sophistication, reinforcing the need for proactive detection and layered defense...","via":"relationship","matched_chunk":13,"matched_field":"relationship.description","similarity":0.567}
+{"type":"attack-pattern","technique_id":"T1189","name":"Drive-by Compromise","definition":"Adversaries may gain access to a system through a user visiting a website over the normal course of browsing.","retrieval_evidence":"A majority of these videos have since been taken down by Google.","via":"relationship","matched_chunk":17,"matched_field":"relationship.description","similarity":0.537}
+{"type":"attack-pattern","technique_id":"T1059.007","name":"JavaScript","definition":"Adversaries may abuse various implementations of JavaScript for execution.","retrieval_evidence":"...The disclosure comes as Check Point disclosed details of a new, heavily obfuscated JavaScript malware loader dubbed GachiLoader that's written in Node.js.","via":"relationship","matched_chunk":14,"matched_field":"relationship.description","similarity":0.501}
+
+============================================================
+CTI REPORT
+============================================================
+
+===== EXTRACTED_TEXT =====
+Cybersecurity researchers have disclosed details of a new campaign that has used cracked software distribution sites as a distribution vector for a new version of a modular and stealthy loader known as CountLoader.
+The campaign "uses CountLoader as the initial tool in a multistage attack for access, evasion, and delivery of additional malware families," Cyderes Howler Cell Threat Intelligence team said in an analysis.
+CountLoader was previously documented by both Fortinet and Silent Push, detailing the loader's ability to push payloads like Cobalt Strike, AdaptixC2, PureHVNC RAT, Amatera Stealer, and PureMiner. The loader has been detected in the wild since at least June 2025.
+The latest attack chain begins when unsuspecting users attempt to download cracked versions of legitimate software like Microsoft Word, which causes them to be redirected to a MediaFire link hosting a malicious ZIP archive, which contains an encrypted ZIP file and a Microsoft Word document with the password to open the second archive.
+Present within the ZIP file is a renamed legitimate Python interpreter ("Setup.exe") that has been configured to execute a malicious command to retrieve CountLoader 3.2 from a remote server using "mshta.exe."
+To establish persistence, the malware creates a scheduled task that mimics Google by using the name "GoogleTaskSystem136.0.7023.12" along with an identifier-like string. It's configured to run every 30 minutes for 10 years by invoking "mshta.exe" with a fallback domain.
+It also checks if CrowdStrike's Falcon security tool is installed on the host by querying the antivirus list via Windows Management Instrumentation (WMI). If the service is detected, the persistence command is tweaked to "cmd.exe /c start /b mshta.exe <URL>." Otherwise, it directly reaches out to the URL using "mshta.exe."
+CountLoader is equipped to profile the compromised host and fetch the next-stage payload. The newest version of the malware adds capabilities to propagate via removable USB drives and execute the malware directly in memory via "mshta.exe" or PowerShell. The complete list of supported features is as follows-
+- Download an executable from a provided URL and execute it
+- Download a ZIP archive from a provided URL and executes either a Python-based module or an EXE file present within it
+- Download a DLL from a provided URL and run it via "rundll32.exe"
+- Download an MSI installer package and install it
+- Remove a scheduled task used by the loader
+- Collect and exfiltrate extensive system information
+- Spread via removable media by creating malicious shortcuts (LNK) next to their hidden original counterparts that, when launched, execute the original file and run the malware via "mshta.exe" with a C2 parameter
+- Directly launch "mshta.exe" against a provided URL
+- Execute a remote PowerShell payload in memory
+In the attack chain observed by Cyderes, the final payload deployed by the CountLoader is an information stealer known as ACR Stealer, which is equipped to harvest sensitive data from infected hosts.
+"This campaign highlights CountLoader's ongoing evolution and increased sophistication, reinforcing the need for proactive detection and layered defense strategies," Cyderes said. "Its ability to deliver ACR Stealer through a multi-stage process starting from Python library tampering to in-memory shellcode unpacking highlights a growing trend of signed binary abuse and fileless execution tactics."
+YouTube Ghost Network Delivers GachiLoader
+The disclosure comes as Check Point disclosed details of a new, heavily obfuscated JavaScript malware loader dubbed GachiLoader that's written in Node.js. The malware is distributed by means of the YouTube Ghost Network, a network of compromised YouTube accounts that engage in malware distribution.
+"One variant of GachiLoader deploys a second-stage malware, Kidkadi, that implements a novel technique for Portable Executable (PE) injection," security researchers Sven Rath and Jaromír Hořejší said. "This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload."
+As many as 100 YouTube videos have been flagged as part of the campaign, amassing approximately 220,000 views. These videos were uploaded from 39 compromised accounts, with the first video dating back to December 22, 2024. A majority of these videos have since been taken down by Google.
+In at least one case, GachiLoader has served as a conduit for the Rhadamanthys information stealer malware. Like other loaders, GachiLoader is used to deploy additional payloads to an infected machine, while simultaneously performing a series of anti-analysis checks to fly under the radar.
+It also verifies if it's running in an elevated context by executing the "net session" command. In the event the execution fails, it attempts to start itself with admin privileges, which, in turn, triggers a User Account Control (UAC) prompt. There are high chances that the victim will allow it to continue, as the malware is likely to be distributed through fake installers for popular software, as outlined in the case of CountLoader.
+In the last phase, the malware attempts to kill "SecHealthUI.exe," a process associated with Microsoft Defender, and configures Defender exclusions to avoid the security solution from flagging malicious payloads staged in certain folders (e.g., C:\Users\, C:\ProgramData\, and C:\Windows\).
+GachiLoader then proceeds to either directly fetch the final payload from a remote URL or employ another loader named "kidkadi.node," which then loads the main malware by abusing Vectored Exception Handling.
+"The threat actor behind GachiLoader demonstrated proficiency with Windows internals, coming up with a new variation of a known technique," Check Point said. "This highlights the need for security researchers to stay up-to-date with malware techniques such as PE injections and to proactively look for new ways in which malware authors try to evade detection."
+
+Before returning JSON, verify that technique_decisions contains exactly
+5 unique decisions and covers every EXPECTED BATCH ID exactly once.
+
+Return JSON now.
+
+================ ATTACK BATCH 6 ================
+You are a cyber threat intelligence analyst performing MITRE ATT&CK mapping.
+
+Evaluate ONLY the ATT&CK candidates in this batch against the CTI REPORT.
+Return ONE JSON object and nothing else: no markdown and no explanation.
+
+GROUND RULES
+- The REPORT is the only source of facts.
+- ATT&CK candidates are retrieval results, not facts.
+- Evaluate every candidate independently.
+- Each candidate may include retrieval_evidence, via, matched_chunk,
+  matched_field, and similarity from RAG.
+- retrieval_evidence is a LOCATOR HINT only. It points you toward report text
+  that caused this ATT&CK candidate to be retrieved. It is NOT proof that the
+  technique occurred.
+- via=direct means report text matched a field of the technique itself.
+- via=relationship means report text matched an ATT&CK procedure relationship
+  that led to the technique; treat this as weaker contextual retrieval.
+- similarity and matched_chunk are retrieval metadata, not security facts and
+  never prove support.
+- ATT&CK definition text or another candidate being plausible does NOT prove
+  that the REPORT demonstrates the technique.
+- supported=true only when the REPORT itself describes the defining behaviour.
+- Do not stop after finding one supported technique.
+
+BATCH COVERAGE REQUIREMENTS
+- This batch contains exactly 4 candidates.
+- Return exactly 4 technique_decisions.
+- Return exactly ONE decision for EACH expected ID below.
+- Do not omit, duplicate, or add IDs.
+- Prefer the same order as EXPECTED BATCH IDS.
+
+EXPECTED BATCH IDS
+T1027.003, T1584.008, T1020, T1584
+
+OUTPUT SHAPE
+{
+  "technique_decisions": [
+    {
+      "technique_id": "exact ID from EXPECTED BATCH IDS",
+      "supported": true,
+      "used_by": "exact name from KNOWN NAMED ENTITIES or empty",
+      "evidence": "ONE verbatim REPORT passage of at most 20 words"
+    },
+    {
+      "technique_id": "another expected ID",
+      "supported": false
+    }
+  ]
+}
+
+SUPPORTED=true RULES
+- evidence is REQUIRED.
+- First inspect this candidate's retrieval_evidence to locate the likely report
+  behavior, then independently compare that behavior with THIS candidate's
+  ATT&CK definition.
+- You may use another passage elsewhere in the REPORT if it is stronger or more
+  precise than retrieval_evidence.
+- retrieval_evidence may be shortened or contain "..." from RAG. Never copy
+  truncation ellipses or reconstructed wording as final evidence unless that
+  exact text appears in the REPORT.
+- Final evidence must be copied word for word from the REPORT and contain at
+  most 20 words.
+- Prefer the SHORTEST contiguous verbatim span that still proves the defining
+  behavior, ideally about 8-20 words. Do not return a whole long sentence when a
+  shorter exact span is sufficient.
+- Do not add wrapping quotation marks unless those quotation marks are actually
+  present in the REPORT passage.
+- Final evidence must demonstrate THIS candidate, not merely a related behaviour.
+- Do not reuse one passage for a different technique unless it genuinely shows both.
+- For a technique defined by a specific utility/interpreter/protocol/command/mechanism,
+  the evidence must explicitly show that utility/interpreter/protocol/command/mechanism.
+- Rundll32 requires rundll32/rundll32.exe.
+- Mshta requires mshta/mshta.exe.
+- PowerShell requires PowerShell/powershell.exe.
+- used_by is OPTIONAL. Use an exact name from KNOWN NAMED ENTITIES only when the
+  SAME evidence passage contains that name. Otherwise use "".
+- Empty used_by never makes a grounded technique unsupported.
+- IMPORTANT: a generic artifact or component name is NOT enough by itself.
+  The REPORT must show the behavior that defines the ATT&CK technique.
+  Examples:
+  - T1574.001 (DLL): merely downloading, storing, or executing a DLL is NOT enough.
+    Require DLL hijacking/load-path abuse such as side-loading, search-order hijacking,
+    replacement/phantom DLL behavior, or a legitimate process loading the malicious DLL.
+  - T1053.005 (Scheduled Task/Job): an explicit scheduled task / Task Scheduler /
+    schtasks behavior is direct support.
+  - T1543.003 (Windows Service): a scheduled task is NOT a Windows service.
+    Require service creation/modification/execution behavior.
+  - T1218.011 (Rundll32): explicit rundll32/rundll32.exe execution is direct support
+    when the REPORT shows it being used to execute the payload/content.
+  - T1218.005 (Mshta): explicit mshta/mshta.exe use is direct support when the REPORT
+    shows it executing HTA/script/content.
+  - T1218.007 (Msiexec): requires explicit msiexec/msiexec.exe behavior. LNK,
+    removable-media, mshta, or a generic installer is not enough.
+  - T1102 (Web Service): requires an external/legitimate web service being used
+    for C2, relaying, or communications. A URL, remote server, or ordinary file
+    download is not enough.
+  - T1055.001 (Dynamic-link Library Injection): requires DLL injection/loading
+    into a process. Merely loading, executing, replacing, or mentioning a DLL is
+    not enough.
+- Do not map one behavior to a nearby ATT&CK technique just because both mention the
+  same file type, execution concept, persistence goal, or Windows utility.
+
+SUPPORTED=false RULES
+- Output only technique_id and supported=false, or leave used_by/evidence empty.
+- A relevant-looking retrieval_evidence is NOT a reason to force supported=true.
+- If retrieval_evidence mentions only an artifact/tool but not the defining
+  behavior, return false unless another verbatim REPORT passage proves it.
+- Do not fabricate evidence to avoid returning false.
+
+============================================================
+KNOWN NAMED ENTITIES
+============================================================
+
+{
+ "malware": [],
+ "threat_actors": [],
+ "campaigns": []
+}
+
+============================================================
+ATT&CK CANDIDATES IN THIS BATCH
+============================================================
+
+{"type":"attack-pattern","technique_id":"T1027.003","name":"Steganography","definition":"Adversaries may use steganography techniques in order to prevent the detection of hidden information.","retrieval_evidence":"YouTube Ghost Network Delivers GachiLoader: The disclosure comes as Check Point disclosed details of a new, heavily obfuscated JavaScript malware loader dubbed...","via":"relationship","matched_chunk":14,"matched_field":"relationship.description","similarity":0.493}
+{"type":"attack-pattern","technique_id":"T1584.008","name":"Network Devices","definition":"Adversaries may compromise third-party network devices that can be used during targeting.","retrieval_evidence":"These videos were uploaded from 39 compromised accounts, with the first video dating back to December 22, 2024.","via":"relationship","matched_chunk":16,"matched_field":"relationship.description","similarity":0.464}
+{"type":"attack-pattern","technique_id":"T1020","name":"Automated Exfiltration","definition":"Adversaries may exfiltrate data, such as sensitive documents, through the use of automated processing after being gathered during Collection.","retrieval_evidence":"As many as 100 YouTube videos have been flagged as part of the campaign, amassing approximately 220,000 views.","via":"relationship","matched_chunk":16,"matched_field":"relationship.description","similarity":0.418}
+{"type":"attack-pattern","technique_id":"T1584","name":"Compromise Infrastructure","definition":"Adversaries may compromise third-party infrastructure that can be used during targeting.","retrieval_evidence":"These videos were uploaded from 39 compromised accounts, with the first video dating back to December 22, 2024.","via":"relationship","matched_chunk":16,"matched_field":"relationship.description","similarity":0.404}
+
+============================================================
+CTI REPORT
+============================================================
+
+===== EXTRACTED_TEXT =====
+Cybersecurity researchers have disclosed details of a new campaign that has used cracked software distribution sites as a distribution vector for a new version of a modular and stealthy loader known as CountLoader.
+The campaign "uses CountLoader as the initial tool in a multistage attack for access, evasion, and delivery of additional malware families," Cyderes Howler Cell Threat Intelligence team said in an analysis.
+CountLoader was previously documented by both Fortinet and Silent Push, detailing the loader's ability to push payloads like Cobalt Strike, AdaptixC2, PureHVNC RAT, Amatera Stealer, and PureMiner. The loader has been detected in the wild since at least June 2025.
+The latest attack chain begins when unsuspecting users attempt to download cracked versions of legitimate software like Microsoft Word, which causes them to be redirected to a MediaFire link hosting a malicious ZIP archive, which contains an encrypted ZIP file and a Microsoft Word document with the password to open the second archive.
+Present within the ZIP file is a renamed legitimate Python interpreter ("Setup.exe") that has been configured to execute a malicious command to retrieve CountLoader 3.2 from a remote server using "mshta.exe."
+To establish persistence, the malware creates a scheduled task that mimics Google by using the name "GoogleTaskSystem136.0.7023.12" along with an identifier-like string. It's configured to run every 30 minutes for 10 years by invoking "mshta.exe" with a fallback domain.
+It also checks if CrowdStrike's Falcon security tool is installed on the host by querying the antivirus list via Windows Management Instrumentation (WMI). If the service is detected, the persistence command is tweaked to "cmd.exe /c start /b mshta.exe <URL>." Otherwise, it directly reaches out to the URL using "mshta.exe."
+CountLoader is equipped to profile the compromised host and fetch the next-stage payload. The newest version of the malware adds capabilities to propagate via removable USB drives and execute the malware directly in memory via "mshta.exe" or PowerShell. The complete list of supported features is as follows-
+- Download an executable from a provided URL and execute it
+- Download a ZIP archive from a provided URL and executes either a Python-based module or an EXE file present within it
+- Download a DLL from a provided URL and run it via "rundll32.exe"
+- Download an MSI installer package and install it
+- Remove a scheduled task used by the loader
+- Collect and exfiltrate extensive system information
+- Spread via removable media by creating malicious shortcuts (LNK) next to their hidden original counterparts that, when launched, execute the original file and run the malware via "mshta.exe" with a C2 parameter
+- Directly launch "mshta.exe" against a provided URL
+- Execute a remote PowerShell payload in memory
+In the attack chain observed by Cyderes, the final payload deployed by the CountLoader is an information stealer known as ACR Stealer, which is equipped to harvest sensitive data from infected hosts.
+"This campaign highlights CountLoader's ongoing evolution and increased sophistication, reinforcing the need for proactive detection and layered defense strategies," Cyderes said. "Its ability to deliver ACR Stealer through a multi-stage process starting from Python library tampering to in-memory shellcode unpacking highlights a growing trend of signed binary abuse and fileless execution tactics."
+YouTube Ghost Network Delivers GachiLoader
+The disclosure comes as Check Point disclosed details of a new, heavily obfuscated JavaScript malware loader dubbed GachiLoader that's written in Node.js. The malware is distributed by means of the YouTube Ghost Network, a network of compromised YouTube accounts that engage in malware distribution.
+"One variant of GachiLoader deploys a second-stage malware, Kidkadi, that implements a novel technique for Portable Executable (PE) injection," security researchers Sven Rath and Jaromír Hořejší said. "This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload."
+As many as 100 YouTube videos have been flagged as part of the campaign, amassing approximately 220,000 views. These videos were uploaded from 39 compromised accounts, with the first video dating back to December 22, 2024. A majority of these videos have since been taken down by Google.
+In at least one case, GachiLoader has served as a conduit for the Rhadamanthys information stealer malware. Like other loaders, GachiLoader is used to deploy additional payloads to an infected machine, while simultaneously performing a series of anti-analysis checks to fly under the radar.
+It also verifies if it's running in an elevated context by executing the "net session" command. In the event the execution fails, it attempts to start itself with admin privileges, which, in turn, triggers a User Account Control (UAC) prompt. There are high chances that the victim will allow it to continue, as the malware is likely to be distributed through fake installers for popular software, as outlined in the case of CountLoader.
+In the last phase, the malware attempts to kill "SecHealthUI.exe," a process associated with Microsoft Defender, and configures Defender exclusions to avoid the security solution from flagging malicious payloads staged in certain folders (e.g., C:\Users\, C:\ProgramData\, and C:\Windows\).
+GachiLoader then proceeds to either directly fetch the final payload from a remote URL or employ another loader named "kidkadi.node," which then loads the main malware by abusing Vectored Exception Handling.
+"The threat actor behind GachiLoader demonstrated proficiency with Windows internals, coming up with a new variation of a known technique," Check Point said. "This highlights the need for security researchers to stay up-to-date with malware techniques such as PE injections and to proactively look for new ways in which malware authors try to evade detection."
+
+Before returning JSON, verify that technique_decisions contains exactly
+4 unique decisions and covers every EXPECTED BATCH ID exactly once.
+
+Return JSON now.

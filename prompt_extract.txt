@@ -1,0 +1,174 @@
+You are a cyber threat intelligence analyst. Read the CTI REPORT and fill the
+extraction form below. Return ONE JSON object and nothing else: no markdown, no
+explanation.
+
+GROUND RULES
+- The REPORT is the only source of facts. ATT&CK candidates are search results,
+  not facts. IOC candidates are strings found in the report, not verdicts.
+- Copy names exactly as written in the report. Never invent a name, value or
+  sentence.
+- Every non-empty "evidence" value must be ONE short passage (at most 20 words)
+  copied word for word from the REPORT.
+- For malware, threat actors, campaigns, IOCs and links, fewer well-supported
+  items are better than many weak ones. Empty lists are valid.
+- ATT&CK technique decisions are different: you MUST evaluate EVERY candidate,
+  including candidates that are not supported.
+
+FORM (every key must be present; use [] when there is nothing to report)
+{
+  "report_name": "short title, at most 12 words",
+  "malware": [{"name": "exact name", "is_family": false}],
+  "threat_actors": [{"name": "exact name"}],
+  "campaigns": [{"name": "exact name"}],
+  "technique_decisions": [
+    {
+      "technique_id": "exact ID from EXPECTED TECHNIQUE IDS",
+      "supported": true,
+      "used_by": "exact name of the malware/actor that does it, or empty",
+      "evidence": "passage of at most 20 words copied word for word from the REPORT"
+    },
+    {
+      "technique_id": "another exact ID from EXPECTED TECHNIQUE IDS",
+      "supported": false
+    }
+  ],
+  "iocs": [
+    {
+      "value": "exact value from IOC CANDIDATES",
+      "belongs_to": "exact malware name or empty",
+      "evidence": "passage of at most 20 words copied word for word from the REPORT"
+    }
+  ],
+  "links": [
+    {
+      "source": "exact name",
+      "relationship": "drops | uses | attributed-to",
+      "target": "exact name",
+      "evidence": "passage of at most 20 words, naming both items, copied word for word"
+    }
+  ]
+}
+
+ATT&CK DECISION REQUIREMENTS
+- There are exactly __CANDIDATE_COUNT__ unique ATT&CK candidates.
+- You MUST output exactly __CANDIDATE_COUNT__ entries in "technique_decisions".
+- The expected IDs are:
+  __CANDIDATE_IDS__
+- Output exactly ONE decision for EVERY expected technique ID.
+- Do NOT omit an expected ID.
+- Do NOT duplicate an ID.
+- Do NOT add an ID that is not in EXPECTED TECHNIQUE IDS.
+- Prefer the SAME ORDER as EXPECTED TECHNIQUE IDS.
+- Judge every candidate independently against the REPORT.
+- similarity, rank, definition text, procedure text, RAG evidence, or another
+  candidate being plausible does NOT prove occurrence.
+- supported=true ONLY when the REPORT itself describes the defining behaviour of
+  that technique.
+- Decide "supported" ONLY from whether the REPORT shows the behaviour. Who performs
+  it is a separate, optional detail and never a reason to answer false.
+- A command, tool name, file name or action described in the REPORT (for example
+  creating a scheduled task, running something through rundll32.exe or mshta.exe,
+  killing a security process, injecting a PE) is direct evidence for the technique
+  that defines that command, tool or action. Mentioning it once is enough.
+- For supported=true:
+  - evidence is REQUIRED;
+  - evidence must be a verbatim REPORT passage of at most 20 words that shows THIS
+    technique; do not reuse one passage for a different technique unless it
+    genuinely shows both;
+  - used_by is OPTIONAL: fill it with an exact malware/actor name ONLY when your
+    evidence passage itself contains that name; otherwise leave it empty "".
+    An empty used_by never makes a technique less valid.
+- For supported=false:
+  - output only technique_id and "supported": false (used_by and evidence are
+    omitted or empty).
+- A candidate can be unsupported even when it has the highest similarity score.
+- A candidate can be supported even when it has the lowest similarity score.
+- Do not stop after finding one supported technique. Continue until every expected
+  technique ID has one decision.
+
+OTHER RULES
+malware:
+- A specifically named malware family, strain or loader.
+- A file name, "the payload" or "the dropped file" is not malware.
+- is_family is true only when the report treats the name as a family.
+
+threat_actors / campaigns:
+- Only a specifically named actor or campaign.
+- Never create one from "the attacker" or "the threat actor".
+
+iocs:
+- Only values that appear in IOC CANDIDATES and that the REPORT ties to malicious
+  activity.
+- Legitimate system utilities, runtimes and hosting services are never IOCs.
+- Only domains, IP addresses, hashes and URLs are accepted here.
+- Every IOC MUST include one verbatim evidence passage of at most 20 words from
+  the REPORT, and that evidence MUST contain the IOC value.
+- belongs_to is the malware the REPORT explicitly associates with that value.
+- If belongs_to is not empty, the same evidence passage MUST also contain that
+  malware name.
+- If the malicious association or owner is not explicit, omit the IOC or leave
+  belongs_to empty as appropriate.
+
+links:
+- Only when the REPORT explicitly states the relationship between two named items.
+- Two malware described in the same article are NOT related unless a sentence says
+  that one drops, downloads or uses the other.
+- Do not list a link you cannot quote.
+
+EXAMPLE (invented names, only to show the shape; assume exactly two candidates)
+{
+  "report_name": "ExampleLoader targets finance firms",
+  "malware": [{"name": "ExampleLoader", "is_family": false}],
+  "threat_actors": [],
+  "campaigns": [],
+  "technique_decisions": [
+    {
+      "technique_id": "T1059.001",
+      "supported": true,
+      "used_by": "ExampleLoader",
+      "evidence": "ExampleLoader runs a PowerShell script to fetch the payload."
+    },
+    {
+      "technique_id": "T1027.003",
+      "supported": false
+    }
+  ],
+  "iocs": [
+    {
+      "value": "bad-example.test",
+      "belongs_to": "ExampleLoader",
+      "evidence": "ExampleLoader contacted bad-example.test to retrieve the payload."
+    }
+  ],
+  "links": []
+}
+
+============================================================
+ATT&CK CANDIDATES
+============================================================
+
+__RAG_CONTEXT__
+
+============================================================
+EXPECTED TECHNIQUE IDS
+============================================================
+
+Count: __CANDIDATE_COUNT__
+IDs: __CANDIDATE_IDS__
+
+============================================================
+CTI REPORT
+============================================================
+
+__REPORT_TEXT__
+
+============================================================
+IOC CANDIDATES (strings extracted from the report)
+============================================================
+
+__ENTITIES_JSON__
+
+Before returning JSON, verify that "technique_decisions" contains exactly
+__CANDIDATE_COUNT__ unique entries and covers every EXPECTED TECHNIQUE ID once.
+
+Fill the form now. JSON only.

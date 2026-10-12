@@ -1,0 +1,23 @@
+{
+  "valid": true,
+  "file": "C:\\CTI-Phase2\\output\\thesis_report_normalized.json",
+  "allow_custom": true,
+  "schema_valid": true,
+  "integrity_valid": true,
+  "project_rules_valid": true,
+  "stix2_valid": true,
+  "patterns_valid": true,
+  "object_count": 4,
+  "indicator_count": 0,
+  "relationship_count": 1,
+  "errors": [],
+  "warnings": [
+    {
+      "layer": "semantic-lint",
+      "severity": "warning",
+      "message": "Project mapping for malware -> malware is 'drops', but output uses 'uses'. Preserved as a semantic warning.",
+      "path": "$.objects[3].relationship_type",
+      "code": "RELATIONSHIP_MAPPING"
+    }
+  ]
+}

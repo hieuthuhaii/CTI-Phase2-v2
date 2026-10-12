@@ -1,0 +1,141 @@
+{
+  "$schema": "http://json-schema.org",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "bundle"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^bundle--[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "spec_version": {
+      "const": "2.1"
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "required": [
+              "type",
+              "id",
+              "spec_version",
+              "created",
+              "modified"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z-]+--[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+              },
+              "spec_version": {
+                "const": "2.1"
+              },
+              "created": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "modified": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          },
+          {
+            "oneOf": [
+              {
+                "properties": {
+                  "type": {
+                    "const": "report"
+                  },
+                  "report_types": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "object_refs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "name",
+                  "published",
+                  "report_types",
+                  "object_refs"
+                ]
+              },
+              {
+                "properties": {
+                  "type": {
+                    "const": "malware"
+                  },
+                  "is_family": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "name",
+                  "is_family"
+                ]
+              },
+              {
+                "properties": {
+                  "type": {
+                    "const": "indicator"
+                  },
+                  "pattern_type": {
+                    "const": "stix"
+                  }
+                },
+                "required": [
+                  "pattern",
+                  "pattern_type",
+                  "valid_from"
+                ]
+              },
+              {
+                "properties": {
+                  "type": {
+                    "const": "relationship"
+                  }
+                },
+                "required": [
+                  "relationship_type",
+                  "source_ref",
+                  "target_ref"
+                ]
+              },
+              {
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "threat-actor",
+                      "attack-pattern",
+                      "infrastructure",
+                      "campaign",
+                      "tool"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "type",
+    "id",
+    "spec_version",
+    "objects"
+  ]
+}

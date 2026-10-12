@@ -1,0 +1,233 @@
+{
+  "valid": false,
+  "repaired": false,
+  "used_llm": false,
+  "llm_attempts": 0,
+  "actions": [],
+  "warnings": [
+    "malware--afe0766a-7552-40b1-a74f-24f5f8562494: malware name 'malicious.dll' looks like a filename. Structurally valid, but semantic review is recommended. The normalizer did not silently reclassify it.",
+    "Required-field issues remain after deterministic normalization:\n- objects[2] (indicator) missing field: pattern",
+    "Deterministic repair was insufficient. LLM repair was not enabled."
+  ],
+  "validation": {
+    "valid": false,
+    "file": null,
+    "allow_custom": true,
+    "schema_valid": false,
+    "integrity_valid": true,
+    "project_rules_valid": false,
+    "stix2_valid": false,
+    "patterns_valid": false,
+    "object_count": 7,
+    "indicator_count": 3,
+    "relationship_count": 1,
+    "errors": [
+      {
+        "layer": "golden-schema",
+        "severity": "error",
+        "message": "'report' was expected",
+        "path": "$.objects[2].type",
+        "code": "CONST"
+      },
+      {
+        "layer": "golden-schema",
+        "severity": "error",
+        "message": "'published' is a required property",
+        "path": "$.objects[2]",
+        "code": "REQUIRED"
+      },
+      {
+        "layer": "golden-schema",
+        "severity": "error",
+        "message": "'report_types' is a required property",
+        "path": "$.objects[2]",
+        "code": "REQUIRED"
+      },
+      {
+        "layer": "golden-schema",
+        "severity": "error",
+        "message": "'object_refs' is a required property",
+        "path": "$.objects[2]",
+        "code": "REQUIRED"
+      },
+      {
+        "layer": "golden-schema",
+        "severity": "error",
+        "message": "'malware' was expected",
+        "path": "$.objects[2].type",
+        "code": "CONST"
+      },
+      {
+        "layer": "golden-schema",
+        "severity": "error",
+        "message": "'is_family' is a required property",
+        "path": "$.objects[2]",
+        "code": "REQUIRED"
+      },
+      {
+        "layer": "golden-schema",
+        "severity": "error",
+        "message": "'pattern' is a required property",
+        "path": "$.objects[2]",
+        "code": "REQUIRED"
+      },
+      {
+        "layer": "golden-schema",
+        "severity": "error",
+        "message": "'relationship' was expected",
+        "path": "$.objects[2].type",
+        "code": "CONST"
+      },
+      {
+        "layer": "golden-schema",
+        "severity": "error",
+        "message": "'relationship_type' is a required property",
+        "path": "$.objects[2]",
+        "code": "REQUIRED"
+      },
+      {
+        "layer": "golden-schema",
+        "severity": "error",
+        "message": "'source_ref' is a required property",
+        "path": "$.objects[2]",
+        "code": "REQUIRED"
+      },
+      {
+        "layer": "golden-schema",
+        "severity": "error",
+        "message": "'target_ref' is a required property",
+        "path": "$.objects[2]",
+        "code": "REQUIRED"
+      },
+      {
+        "layer": "golden-schema",
+        "severity": "error",
+        "message": "'indicator' is not one of ['threat-actor', 'attack-pattern', 'infrastructure', 'campaign', 'tool']",
+        "path": "$.objects[2].type",
+        "code": "ENUM"
+      },
+      {
+        "layer": "project-rules",
+        "severity": "error",
+        "message": "'indicator' object is missing required field 'pattern' or it is empty.",
+        "path": "$.objects[2].pattern",
+        "code": "MISSING_REQUIRED"
+      },
+      {
+        "layer": "stix2-library",
+        "severity": "error",
+        "message": "InvalidValueError: Invalid value for Bundle 'objects': No values for required properties for Indicator: (pattern).",
+        "path": "$",
+        "code": "STIX2_PARSE"
+      },
+      {
+        "layer": "indicator-pattern",
+        "severity": "error",
+        "message": "Indicator pattern must be a non-empty string.",
+        "path": "$.objects[2].pattern",
+        "code": "MISSING_PATTERN"
+      }
+    ],
+    "warnings": [
+      {
+        "layer": "semantic-lint",
+        "severity": "warning",
+        "message": "Malware name 'malicious.dll' looks like a filename. This can still be syntactically valid STIX, but the source report should be reviewed to confirm that it is truly a named malware object.",
+        "path": "$.objects[1].name",
+        "code": "MALWARE_NAME_LOOKS_LIKE_FILE"
+      }
+    ]
+  },
+  "bundle": {
+    "type": "bundle",
+    "id": "bundle--0f7dc579-f61f-4cf5-a941-00efa3ebe273",
+    "spec_version": "2.1",
+    "objects": [
+      {
+        "type": "report",
+        "id": "report--27a8fcc6-1b68-4ae0-8e9e-c09be5273534",
+        "spec_version": "2.1",
+        "created": "2026-09-26T17:02:23Z",
+        "modified": "2026-09-26T17:02:23Z",
+        "name": "Malware Loader and PowerShell Execution",
+        "published": "2026-09-26T17:02:23Z",
+        "report_types": [
+          "threat-report"
+        ],
+        "object_refs": [
+          "malware--afe0766a-7552-40b1-a74f-24f5f8562494",
+          "indicator--21348bbd-dd1a-4664-8f5b-710094444d73",
+          "indicator--a11ae2cb-6b28-47dd-a541-37c43557e60c",
+          "indicator--b245c377-3be2-41c7-a0bc-a094d1f8ec8e",
+          "attack-pattern--921719ff-32f2-4621-a7f3-da8a9fcf0eed",
+          "relationship--42bc52c8-06b4-4c15-8b1c-dc707f7ac8f3"
+        ]
+      },
+      {
+        "type": "malware",
+        "id": "malware--afe0766a-7552-40b1-a74f-24f5f8562494",
+        "spec_version": "2.1",
+        "created": "2026-09-26T17:02:23Z",
+        "modified": "2026-09-26T17:02:23Z",
+        "name": "malicious.dll",
+        "is_family": false
+      },
+      {
+        "type": "indicator",
+        "id": "indicator--21348bbd-dd1a-4664-8f5b-710094444d73",
+        "spec_version": "2.1",
+        "created": "2026-09-26T17:02:23Z",
+        "modified": "2026-09-26T17:02:23Z",
+        "pattern_type": "stix",
+        "valid_from": "2026-09-26T17:02:23Z",
+        "name": "IPv4 Indicator: 185.10.20.30"
+      },
+      {
+        "type": "indicator",
+        "id": "indicator--a11ae2cb-6b28-47dd-a541-37c43557e60c",
+        "spec_version": "2.1",
+        "created": "2026-09-26T17:02:23Z",
+        "modified": "2026-09-26T17:02:23Z",
+        "pattern": "[domain-name:value = 'update-example.com']",
+        "pattern_type": "stix",
+        "valid_from": "2026-09-26T17:02:23Z",
+        "name": "Domain Indicator: update-example.com"
+      },
+      {
+        "type": "indicator",
+        "id": "indicator--b245c377-3be2-41c7-a0bc-a094d1f8ec8e",
+        "spec_version": "2.1",
+        "created": "2026-09-26T17:02:23Z",
+        "modified": "2026-09-26T17:02:23Z",
+        "pattern": "[file:hashes.'SHA-256' = '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef']",
+        "pattern_type": "stix",
+        "valid_from": "2026-09-26T17:02:23Z",
+        "name": "SHA-256 Indicator: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+      },
+      {
+        "type": "attack-pattern",
+        "id": "attack-pattern--921719ff-32f2-4621-a7f3-da8a9fcf0eed",
+        "spec_version": "2.1",
+        "created": "2026-09-26T17:02:23Z",
+        "modified": "2026-09-26T17:02:23Z",
+        "external_references": [
+          {
+            "source_name": "mitre-attack",
+            "external_id": "T1059.001"
+          }
+        ],
+        "name": "PowerShell"
+      },
+      {
+        "type": "relationship",
+        "id": "relationship--42bc52c8-06b4-4c15-8b1c-dc707f7ac8f3",
+        "spec_version": "2.1",
+        "created": "2026-09-26T17:02:23Z",
+        "modified": "2026-09-26T17:02:23Z",
+        "relationship_type": "uses",
+        "source_ref": "malware--afe0766a-7552-40b1-a74f-24f5f8562494",
+        "target_ref": "attack-pattern--921719ff-32f2-4621-a7f3-da8a9fcf0eed"
+      }
+    ]
+  }
+}

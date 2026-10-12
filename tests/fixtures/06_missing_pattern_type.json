@@ -1,0 +1,92 @@
+{
+    "type":  "bundle",
+    "id":  "bundle--0f7dc579-f61f-4cf5-a941-00efa3ebe273",
+    "spec_version":  "2.1",
+    "objects":  [
+                    {
+                        "type":  "report",
+                        "id":  "report--27a8fcc6-1b68-4ae0-8e9e-c09be5273534",
+                        "spec_version":  "2.1",
+                        "created":  "2026-09-26T17:02:23Z",
+                        "modified":  "2026-09-26T17:02:23Z",
+                        "name":  "Malware Loader and PowerShell Execution",
+                        "published":  "2026-09-26T17:02:23Z",
+                        "report_types":  [
+                                             "threat-report"
+                                         ],
+                        "object_refs":  [
+                                            "malware--afe0766a-7552-40b1-a74f-24f5f8562494",
+                                            "indicator--21348bbd-dd1a-4664-8f5b-710094444d73",
+                                            "indicator--a11ae2cb-6b28-47dd-a541-37c43557e60c",
+                                            "indicator--b245c377-3be2-41c7-a0bc-a094d1f8ec8e",
+                                            "attack-pattern--921719ff-32f2-4621-a7f3-da8a9fcf0eed",
+                                            "relationship--42bc52c8-06b4-4c15-8b1c-dc707f7ac8f3"
+                                        ]
+                    },
+                    {
+                        "type":  "malware",
+                        "id":  "malware--afe0766a-7552-40b1-a74f-24f5f8562494",
+                        "spec_version":  "2.1",
+                        "created":  "2026-09-26T17:02:23Z",
+                        "modified":  "2026-09-26T17:02:23Z",
+                        "name":  "malicious.dll",
+                        "is_family":  false
+                    },
+                    {
+                        "type":  "indicator",
+                        "id":  "indicator--21348bbd-dd1a-4664-8f5b-710094444d73",
+                        "spec_version":  "2.1",
+                        "created":  "2026-09-26T17:02:23Z",
+                        "modified":  "2026-09-26T17:02:23Z",
+                        "pattern":  "[ipv4-addr:value = \u0027185.10.20.30\u0027]",
+                        "valid_from":  "2026-09-26T17:02:23Z",
+                        "name":  "IPv4 Indicator: 185.10.20.30"
+                    },
+                    {
+                        "type":  "indicator",
+                        "id":  "indicator--a11ae2cb-6b28-47dd-a541-37c43557e60c",
+                        "spec_version":  "2.1",
+                        "created":  "2026-09-26T17:02:23Z",
+                        "modified":  "2026-09-26T17:02:23Z",
+                        "pattern":  "[domain-name:value = \u0027update-example.com\u0027]",
+                        "pattern_type":  "stix",
+                        "valid_from":  "2026-09-26T17:02:23Z",
+                        "name":  "Domain Indicator: update-example.com"
+                    },
+                    {
+                        "type":  "indicator",
+                        "id":  "indicator--b245c377-3be2-41c7-a0bc-a094d1f8ec8e",
+                        "spec_version":  "2.1",
+                        "created":  "2026-09-26T17:02:23Z",
+                        "modified":  "2026-09-26T17:02:23Z",
+                        "pattern":  "[file:hashes.\u0027SHA-256\u0027 = \u00270123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\u0027]",
+                        "pattern_type":  "stix",
+                        "valid_from":  "2026-09-26T17:02:23Z",
+                        "name":  "SHA-256 Indicator: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+                    },
+                    {
+                        "type":  "attack-pattern",
+                        "id":  "attack-pattern--921719ff-32f2-4621-a7f3-da8a9fcf0eed",
+                        "spec_version":  "2.1",
+                        "created":  "2026-09-26T17:02:23Z",
+                        "modified":  "2026-09-26T17:02:23Z",
+                        "external_references":  [
+                                                    {
+                                                        "source_name":  "mitre-attack",
+                                                        "external_id":  "T1059.001"
+                                                    }
+                                                ],
+                        "name":  "PowerShell"
+                    },
+                    {
+                        "type":  "relationship",
+                        "id":  "relationship--42bc52c8-06b4-4c15-8b1c-dc707f7ac8f3",
+                        "spec_version":  "2.1",
+                        "created":  "2026-09-26T17:02:23Z",
+                        "modified":  "2026-09-26T17:02:23Z",
+                        "relationship_type":  "uses",
+                        "source_ref":  "malware--afe0766a-7552-40b1-a74f-24f5f8562494",
+                        "target_ref":  "attack-pattern--921719ff-32f2-4621-a7f3-da8a9fcf0eed"
+                    }
+                ]
+}

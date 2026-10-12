@@ -1,0 +1,1728 @@
+"""
+Dynamic-batch CTI extraction -> deterministic STIX draft.
+
+Flow:
+  metadata LLM call
+  -> dynamic ATT&CK batches (default 5 candidates/call)
+  -> strict grounding validation
+  -> deterministic STIX draft
+
+No code path hardcodes 29 candidates. Python never invents ATT&CK evidence.
+If a supported technique lacks grounded evidence, it is rejected.  When the
+model returns an evidence passage that is already verbatim from the report but
+longer than EVIDENCE_MAX_WORDS, Python may shorten it to a contiguous verbatim
+span from that SAME model evidence; it never searches the report to manufacture
+missing ATT&CK evidence.
+
+A small set of conservative negative semantic guards blocks known noun-match or
+neighbor-technique confusions (for example, "download a DLL" is not
+automatically T1574.001).
+
+Each ATT&CK batch also preserves candidate-specific retrieval_evidence and
+retrieval provenance from rag.py.  These fields are locator hints only: the CTI
+report remains the sole source of truth and final evidence must still be a
+verbatim report passage.
+
+If Qwen marks a technique supported=true but paraphrases its evidence, Python may
+fall back to that SAME candidate's retrieval_evidence only under strict
+conditions: the retrieval evidence must itself be an exact report passage, must
+not contain RAG truncation ellipses, must preserve any literal utility/interpreter
+anchor, and must pass all technique-specific semantic guards. This fallback only
+canonicalizes evidence; it never changes supported=false to true and never
+searches the report for a new ATT&CK justification.
+"""
+
+import json
+import os
+import re
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Callable, Dict, Iterable, List, Optional, Tuple
+
+BASE_DIR = Path(__file__).resolve().parent
+
+META_PROMPT_FILE = Path(
+    os.getenv("EXTRACT_META_PROMPT_FILE", str(BASE_DIR / "prompt_extract_meta.txt"))
+)
+ATTACK_PROMPT_FILE = Path(
+    os.getenv("ATTACK_BATCH_PROMPT_FILE", str(BASE_DIR / "prompt_attack_batch.txt"))
+)
+
+ATTACK_BATCH_SIZE = int(os.getenv("ATTACK_BATCH_SIZE", "5"))
+ATTACK_BATCH_RETRIES = int(os.getenv("ATTACK_BATCH_RETRIES", "1"))
+MIN_EVIDENCE_CHARS = int(os.getenv("MIN_EVIDENCE_CHARS", "12"))
+EVIDENCE_MAX_WORDS = int(os.getenv("EVIDENCE_MAX_WORDS", "20"))
+
+# EXPERIMENTAL report passage hints (locator only, never proof).
+# Disabled by default so baseline/RAG-reranking experiments measure retrieval
+# quality without a second candidate-conditioned scan over the whole report.
+# When explicitly enabled, Python lists up to PASSAGE_HINT_LIMIT verbatim report
+# passages lexically/semantically related to each candidate. The model still
+# decides supported=true/false and must still copy grounded evidence.
+PASSAGE_HINTS = os.getenv("ATTACK_PASSAGE_HINTS", "0").lower() not in ("0", "false", "no")
+PASSAGE_HINT_LIMIT = int(os.getenv("ATTACK_PASSAGE_HINT_LIMIT", "2"))
+# EXPERIMENTAL evidence repair. Disabled by default for clean RAG evaluation.
+# When explicitly enabled and Qwen already says supported=true, a failing
+# evidence passage may be replaced only by a grounded, guard-passing passage for
+# THAT candidate. It never changes supported=false to true.
+HINT_EVIDENCE_REPAIR = os.getenv("ATTACK_HINT_EVIDENCE_REPAIR", "0").lower() not in ("0", "false", "no")
+
+DEBUG_DIR = Path(os.getenv("EXTRACT_DEBUG_DIR", str(BASE_DIR / "debug")))
+EXTRACT_DUMP_FILE = os.getenv(
+    "EXTRACT_DUMP_FILE", str(DEBUG_DIR / "last_extraction.json")
+)
+
+GENERIC_NAMES = {
+    "payload", "malware", "loader", "dropper", "downloader", "trojan",
+    "backdoor", "stealer", "ransomware", "botnet", "implant", "attacker",
+    "attackers", "adversary", "threat actor", "the malware", "the payload",
+    "the loader", "the attacker", "virus", "worm", "rat", "campaign",
+    "malicious file", "script",
+}
+FILE_EXTENSIONS = {
+    "exe", "dll", "sys", "bat", "cmd", "ps1", "vbs", "vbe", "js", "jse",
+    "lnk", "msi", "zip", "rar", "7z", "jar", "scr", "hta", "doc", "docx",
+    "xls", "xlsx", "pdf", "iso", "tmp", "dat", "bin", "node",
+}
+BENIGN_DOMAINS = {
+    "google.com", "youtube.com", "microsoft.com", "windows.com", "github.com",
+    "mediafire.com", "dropbox.com", "drive.google.com", "onedrive.live.com",
+}
+ALLOWED_LINKS = {
+    ("malware", "malware"): "drops",
+    ("threat-actor", "malware"): "uses",
+    ("campaign", "malware"): "uses",
+    ("threat-actor", "campaign"): "attributed-to",
+}
+LAST_EXTRACTION: Dict[str, Any] = {}
+
+
+# ============================================================
+# BASIC HELPERS
+# ============================================================
+
+def _validate_config() -> None:
+    if ATTACK_BATCH_SIZE <= 0:
+        raise ValueError("ATTACK_BATCH_SIZE must be > 0")
+    if ATTACK_BATCH_RETRIES < 0:
+        raise ValueError("ATTACK_BATCH_RETRIES must be >= 0")
+
+
+def _norm(text: Any) -> str:
+    text = str(text or "")
+    text = (
+        text.replace("\u201c", '"').replace("\u201d", '"')
+        .replace("\u2018", "'").replace("\u2019", "'")
+        .replace("\u2013", "-").replace("\u2014", "-")
+        .replace("\u00a0", " ")
+    )
+    return re.sub(r"\s+", " ", text).strip().lower()
+
+
+def occurs_in(snippet: str, haystack_norm: str, *, min_chars: int = 1) -> bool:
+    value = _norm(snippet).strip(" .\u2026\"'")
+    value = re.sub(r"^\.{3}|\.{3}$", "", value).strip(" .\"'")
+    return len(value) >= min_chars and value in haystack_norm
+
+
+def evidence_word_count(text: Any) -> int:
+    return len(str(text or "").strip().split())
+
+
+def looks_like_file_name(value: str) -> bool:
+    match = re.search(r"\.([A-Za-z0-9]{1,5})$", value.strip())
+    return bool(match) and match.group(1).lower() in FILE_EXTENSIONS and "/" not in value
+
+
+_VERSION_SUFFIX = re.compile(r"\s+v?\d+(?:\.\d+)*[a-z]?$", re.IGNORECASE)
+
+
+def name_variants(name: Any) -> List[str]:
+    """
+    Spellings under which an entity may legitimately appear in the report.
+    "CountLoader 3.2" is also written "the CountLoader" in the same report.
+    """
+    full = str(name or "").strip()
+    out = [full] if full else []
+    stripped = _VERSION_SUFFIX.sub("", full).strip()
+    if stripped and stripped != full:
+        out.append(stripped)
+    return out
+
+
+def name_in_text(name: Any, text_norm: str) -> bool:
+    return any(_norm(v) in text_norm for v in name_variants(name))
+
+
+def _as_list(value: Any) -> List[Any]:
+    return value if isinstance(value, list) else []
+
+
+def _read_prompt(path: Path, required: Iterable[str]) -> str:
+    if not path.exists():
+        raise FileNotFoundError(f"Prompt file not found: {path}")
+    text = path.read_text(encoding="utf-8").strip()
+    missing = [token for token in required if token not in text]
+    if missing:
+        raise ValueError(f"{path.name} missing placeholders: " + ", ".join(missing))
+    return text
+
+
+def _render(template: str, values: Dict[str, str]) -> str:
+    return re.sub(
+        r"__[A-Z_]+__",
+        lambda m: values.get(m.group(0), m.group(0)),
+        template,
+    )
+
+
+def _save_text(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+
+
+def _save_json(path: Path, obj: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps(obj, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+
+# ============================================================
+# CANDIDATES / BATCHES
+# ============================================================
+
+def parse_candidates(context: str) -> Dict[str, Dict[str, Any]]:
+    """
+    Parse compact ATT&CK candidates emitted by rag.py.
+
+    Keep the ATT&CK identity/definition AND the candidate-specific retrieval
+    provenance produced by RAG.  retrieval_evidence is only a locator into the
+    CTI report; it is never treated by Python as proof that the technique is
+    present.  Final ATT&CK evidence must still come from the model and pass the
+    normal verbatim-report validator.
+    """
+    candidates: Dict[str, Dict[str, Any]] = {}
+
+    for raw in (context or "").splitlines():
+        line = raw.strip()
+        if not line.startswith('{"type":"attack-pattern"'):
+            continue
+
+        try:
+            item = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+
+        technique_id = str(item.get("technique_id") or "").strip().upper()
+        if not technique_id or technique_id in candidates:
+            continue
+
+        similarity = item.get("similarity")
+        try:
+            similarity = float(similarity) if similarity is not None else None
+        except (TypeError, ValueError):
+            similarity = None
+
+        matched_chunk = item.get("matched_chunk")
+        try:
+            matched_chunk = int(matched_chunk) if matched_chunk is not None else None
+        except (TypeError, ValueError):
+            matched_chunk = None
+
+        candidates[technique_id] = {
+            "name": str(item.get("name") or "").strip(),
+            "definition": str(item.get("definition") or "").strip(),
+
+            # Candidate-specific RAG locator/provenance.
+            # Do NOT interpret these fields as proof of ATT&CK support.
+            "retrieval_evidence": str(item.get("evidence") or "").strip(),
+            "via": str(item.get("via") or "").strip(),
+            "matched_chunk": matched_chunk,
+            "matched_field": str(item.get("matched_field") or "").strip(),
+            "similarity": similarity,
+        }
+
+    return candidates
+
+
+def chunk_candidates(
+    candidates: Dict[str, Dict[str, Any]],
+    batch_size: int = ATTACK_BATCH_SIZE,
+) -> List[Dict[str, Dict[str, Any]]]:
+    if batch_size <= 0:
+        raise ValueError("batch_size must be > 0")
+    items = list(candidates.items())
+    return [
+        dict(items[i:i + batch_size])
+        for i in range(0, len(items), batch_size)
+    ]
+
+
+def _batch_context(batch: Dict[str, Dict[str, Any]]) -> str:
+    """
+    Serialize one ATT&CK batch for Qwen.
+
+    retrieval_evidence/matched_chunk/via come from rag.py and are supplied only
+    to help the model locate the relevant report behavior.  They deliberately
+    remain separate from the final `evidence` field the model must return.
+    """
+    rows = []
+
+    for technique_id, item in batch.items():
+        row = {
+            "type": "attack-pattern",
+            "technique_id": technique_id,
+            "name": item.get("name", ""),
+            "definition": item.get("definition", ""),
+
+            # RAG locator/provenance -- NOT proof.
+            "retrieval_evidence": item.get("retrieval_evidence", ""),
+            "via": item.get("via", ""),
+            "matched_chunk": item.get("matched_chunk"),
+            "matched_field": item.get("matched_field", ""),
+            "similarity": item.get("similarity"),
+        }
+        # Report passages related to this technique -- locator, NOT proof.
+        if PASSAGE_HINTS and item.get("report_passages"):
+            row["report_passages"] = list(item["report_passages"])
+        rows.append(json.dumps(row, ensure_ascii=False, separators=(",", ":")))
+
+    return "\n".join(rows)
+
+
+# ============================================================
+# PROMPTS
+# ============================================================
+
+def entities_view(entities: Dict[str, Any]) -> Dict[str, Any]:
+    hashes = entities.get("hashes") or {}
+    return {
+        "domains": list(entities.get("domains") or []),
+        "ips": list(entities.get("ips") or []),
+        "urls": list(entities.get("urls") or []),
+        "md5": list(hashes.get("md5") or []),
+        "sha1": list(hashes.get("sha1") or []),
+        "sha256": list(hashes.get("sha256") or []),
+    }
+
+
+def build_meta_prompt(*, report_text: str, entities: Dict[str, Any]) -> str:
+    template = _read_prompt(
+        META_PROMPT_FILE,
+        ("__REPORT_TEXT__", "__ENTITIES_JSON__"),
+    )
+    return _render(template, {
+        "__REPORT_TEXT__": report_text.strip(),
+        "__ENTITIES_JSON__": json.dumps(
+            entities_view(entities), ensure_ascii=False, indent=1
+        ),
+    })
+
+
+def known_entities_view(validated_meta: Dict[str, Any]) -> Dict[str, List[str]]:
+    return {
+        "malware": [x["name"] for x in validated_meta.get("malware", [])],
+        "threat_actors": [x["name"] for x in validated_meta.get("threat_actors", [])],
+        "campaigns": [x["name"] for x in validated_meta.get("campaigns", [])],
+    }
+
+
+def build_attack_batch_prompt(
+    *,
+    report_text: str,
+    known_entities: Dict[str, List[str]],
+    batch: Dict[str, Dict[str, Any]],
+) -> str:
+    template = _read_prompt(
+        ATTACK_PROMPT_FILE,
+        (
+            "__BATCH_COUNT__", "__BATCH_IDS__", "__KNOWN_ENTITIES_JSON__",
+            "__BATCH_CONTEXT__", "__REPORT_TEXT__",
+        ),
+    )
+    ids = list(batch)
+    return _render(template, {
+        "__BATCH_COUNT__": str(len(ids)),
+        "__BATCH_IDS__": ", ".join(ids),
+        "__KNOWN_ENTITIES_JSON__": json.dumps(
+            known_entities, ensure_ascii=False, indent=1
+        ),
+        "__BATCH_CONTEXT__": _batch_context(batch),
+        "__REPORT_TEXT__": report_text.strip(),
+    })
+
+
+def build_prompt_plan(
+    *,
+    report_text: str,
+    entities: Dict[str, Any],
+    context: str,
+    batch_size: int = ATTACK_BATCH_SIZE,
+) -> Dict[str, Any]:
+    candidates = parse_candidates(context)
+    attach_report_passages(candidates, report_text)
+    batches = chunk_candidates(candidates, batch_size)
+    empty_known = {"malware": [], "threat_actors": [], "campaigns": []}
+    prompts = [
+        build_attack_batch_prompt(
+            report_text=report_text,
+            known_entities=empty_known,
+            batch=batch,
+        )
+        for batch in batches
+    ]
+    return {
+        "candidate_count": len(candidates),
+        "batch_size": batch_size,
+        "batch_count": len(batches),
+        "candidate_ids": list(candidates),
+        "batch_ids": [list(batch) for batch in batches],
+        "meta_prompt": build_meta_prompt(report_text=report_text, entities=entities),
+        "attack_prompts": prompts,
+    }
+
+
+def render_prompt_plan(plan: Dict[str, Any]) -> str:
+    parts = ["================ META PROMPT ================\n", plan["meta_prompt"]]
+    for i, prompt in enumerate(plan.get("attack_prompts", []), 1):
+        parts += [f"\n\n================ ATTACK BATCH {i} ================\n", prompt]
+    return "".join(parts)
+
+
+# ============================================================
+# METADATA VALIDATION
+# ============================================================
+
+def _ioc_index(entities: Dict[str, Any]) -> Dict[str, Tuple[str, str]]:
+    index: Dict[str, Tuple[str, str]] = {}
+    hashes = entities.get("hashes") or {}
+    for value in entities.get("domains") or []:
+        index[str(value).lower()] = ("domain-name:value", str(value))
+    for value in entities.get("ips") or []:
+        kind = "ipv6-addr:value" if ":" in str(value) else "ipv4-addr:value"
+        index[str(value).lower()] = (kind, str(value))
+    for value in entities.get("urls") or []:
+        index[str(value).lower()] = ("url:value", str(value))
+    for key, path in (
+        ("md5", "file:hashes.MD5"),
+        ("sha1", "file:hashes.'SHA-1'"),
+        ("sha256", "file:hashes.'SHA-256'"),
+    ):
+        for value in hashes.get(key) or []:
+            index[str(value).lower()] = (path, str(value))
+    return index
+
+
+def _report_sentences(report_text: str) -> List[str]:
+    parts = re.split(r"(?<=[.!?])\s+|\n+", report_text)
+    return [p.strip() for p in parts if len(p.strip()) >= MIN_EVIDENCE_CHARS]
+
+
+def passage_containing(report_text: str, value: str) -> str:
+    """IOC-only evidence normalization; never used to decide ATT&CK techniques."""
+    needle = _norm(value)
+    for sentence in _report_sentences(report_text):
+        if needle not in _norm(sentence):
+            continue
+        words = sentence.split()
+        if len(words) <= EVIDENCE_MAX_WORDS:
+            return sentence
+        for start in range(0, len(words) - EVIDENCE_MAX_WORDS + 1):
+            window = " ".join(words[start:start + EVIDENCE_MAX_WORDS])
+            if needle in _norm(window):
+                return window
+        return " ".join(words[:EVIDENCE_MAX_WORDS])
+    return ""
+
+
+def _link_evidence_window(
+    evidence: str, source: str, target: str, report_norm: str
+) -> str:
+    """Shortest-context-preserving <=20-word contiguous span naming both ends."""
+    words = evidence.split()
+    size = min(EVIDENCE_MAX_WORDS, len(words))
+    for start in range(0, len(words) - size + 1):
+        window = " ".join(words[start:start + size])
+        norm_w = _norm(window)
+        if (
+            name_in_text(source, norm_w)
+            and name_in_text(target, norm_w)
+            and occurs_in(window, report_norm, min_chars=MIN_EVIDENCE_CHARS)
+        ):
+            return window
+    return ""
+
+
+def validate_metadata(
+    form: Dict[str, Any],
+    report_text: str,
+    entities: Dict[str, Any],
+) -> Tuple[Dict[str, Any], List[Dict[str, str]], List[Dict[str, str]]]:
+    report_norm = _norm(report_text)
+    rejections: List[Dict[str, str]] = []
+    adjustments: List[Dict[str, str]] = []
+
+    def reject(kind: str, item: Any, reason: str) -> None:
+        rejections.append({
+            "kind": kind,
+            "item": json.dumps(item, ensure_ascii=False)[:200],
+            "reason": reason,
+        })
+
+    def adjust(kind: str, item: Any, action: str) -> None:
+        adjustments.append({
+            "kind": kind,
+            "item": json.dumps(item, ensure_ascii=False)[:200],
+            "action": action,
+        })
+
+    out: Dict[str, Any] = {
+        "report_name": "", "malware": [], "threat_actors": [],
+        "campaigns": [], "iocs": [], "links": [],
+    }
+
+    title = str(form.get("report_name") or "").strip()
+    out["report_name"] = " ".join(title.split()[:12])[:140] if title else ""
+
+    known: Dict[str, Tuple[str, str]] = {}
+    for key, stix_type in (
+        ("malware", "malware"),
+        ("threat_actors", "threat-actor"),
+        ("campaigns", "campaign"),
+    ):
+        for raw in _as_list(form.get(key)):
+            item = raw if isinstance(raw, dict) else {"name": raw}
+            name = str(item.get("name") or "").strip()
+            if not name:
+                continue
+            if name.lower() in GENERIC_NAMES or looks_like_file_name(name):
+                reject(key, item, "generic word or file name is not a named threat entity")
+                continue
+            if len(name) < 2 or name not in report_text:
+                reject(key, item, "name does not occur in report with exact spelling")
+                continue
+            if name.lower() in known:
+                continue
+            known[name.lower()] = (stix_type, name)
+            row: Dict[str, Any] = {"name": name}
+            if stix_type == "malware":
+                row["is_family"] = (
+                    bool(item.get("is_family"))
+                    if isinstance(item.get("is_family"), bool)
+                    else False
+                )
+            out[key].append(row)
+
+    malware_names = {
+        name for typ, name in known.values() if typ == "malware"
+    }
+
+    # Register version-less aliases ("CountLoader 3.2" -> "CountLoader") only
+    # after every real entity is known, so an alias never shadows a real name.
+    for typ, name in list(known.values()):
+        for variant in name_variants(name)[1:]:
+            known.setdefault(variant.lower(), (typ, name))
+
+    def resolve(raw: Any) -> str:
+        key = str(raw or "").strip().lower()
+        return known[key][1] if key in known else ""
+
+    ioc_index = _ioc_index(entities)
+    seen_iocs = set()
+
+    for raw in _as_list(form.get("iocs")):
+        item = raw if isinstance(raw, dict) else {"value": raw}
+        value = str(item.get("value") or "").strip()
+        match = ioc_index.get(value.lower())
+        if match is None:
+            reject("iocs", item, "value is not an extracted domain/IP/URL/hash")
+            continue
+
+        path, original = match
+        if path == "domain-name:value" and original.lower().lstrip("www.") in BENIGN_DOMAINS:
+            reject("iocs", item, "generic hosting/platform domain is not accepted as IOC")
+            continue
+
+        evidence = str(item.get("evidence") or "").strip()
+        usable = (
+            evidence
+            and evidence_word_count(evidence) <= EVIDENCE_MAX_WORDS
+            and occurs_in(evidence, report_norm, min_chars=MIN_EVIDENCE_CHARS)
+            and _norm(original) in _norm(evidence)
+        )
+        if not usable:
+            evidence = passage_containing(report_text, original)
+            if not evidence:
+                reject("iocs", item, "IOC has no grounded report passage")
+                continue
+            adjust("iocs", item, "IOC kept; evidence normalized from report")
+
+        raw_owner = str(item.get("belongs_to") or "").strip()
+        owner = resolve(raw_owner)
+        if raw_owner and (not owner or owner not in malware_names):
+            owner = ""
+            adjust("iocs", item, "IOC kept; invalid belongs_to removed")
+        elif owner and not name_in_text(owner, _norm(evidence)):
+            owner = ""
+            adjust("iocs", item, "IOC kept; ungrounded belongs_to removed")
+
+        if original.lower() in seen_iocs:
+            continue
+        seen_iocs.add(original.lower())
+        out["iocs"].append({
+            "path": path, "value": original,
+            "belongs_to": owner, "evidence": evidence,
+        })
+
+    for raw in _as_list(form.get("links")):
+        if not isinstance(raw, dict):
+            continue
+        source, target = resolve(raw.get("source")), resolve(raw.get("target"))
+        rel = str(raw.get("relationship") or "").strip().lower()
+        evidence = str(raw.get("evidence") or "").strip()
+        if not source or not target or source == target:
+            reject("links", raw, "link endpoint missing, unknown, or identical")
+            continue
+        pair = (known[source.lower()][0], known[target.lower()][0])
+        if ALLOWED_LINKS.get(pair) != rel:
+            reject("links", raw, f"'{rel}' not allowed for {pair[0]} -> {pair[1]}")
+            continue
+        evidence = _strip_wrapping_quotes(evidence)
+        if not occurs_in(evidence, report_norm, min_chars=MIN_EVIDENCE_CHARS):
+            reject("links", raw, "evidence is not a verbatim report passage")
+            continue
+        if evidence_word_count(evidence) > EVIDENCE_MAX_WORDS:
+            window = _link_evidence_window(evidence, source, target, report_norm)
+            if not window:
+                reject(
+                    "links", raw,
+                    "evidence exceeds 20 words and no <=20-word verbatim span "
+                    "names both endpoints",
+                )
+                continue
+            adjust("links", raw, "link kept; evidence shortened to a <=20-word verbatim span")
+            evidence = window
+        norm_ev = _norm(evidence)
+        if not name_in_text(source, norm_ev) or not name_in_text(target, norm_ev):
+            reject("links", raw, "evidence does not name both endpoints")
+            continue
+        if any(
+            x["source"] == source and x["target"] == target and x["relationship"] == rel
+            for x in out["links"]
+        ):
+            continue
+        out["links"].append({
+            "source": source, "target": target, "relationship": rel,
+            "evidence": evidence, "source_type": pair[0], "target_type": pair[1],
+        })
+
+    out["_known"] = known
+    return out, rejections, adjustments
+
+
+# ============================================================
+# ATT&CK VALIDATION
+# ============================================================
+
+_ANCHOR_STOP = {
+    "the", "and", "for", "with", "that", "this", "from", "have", "has",
+    "had", "are", "was", "were", "been", "can", "may", "also", "such",
+    "into", "which", "their", "them", "they", "its", "use", "used",
+    "uses", "using", "other", "than", "then", "when", "where", "will",
+    "would", "could", "should", "not", "but", "any", "all", "one", "via",
+    "per", "each", "adversary", "adversaries", "attacker", "attackers",
+    "malicious", "malware", "exe", "dll", "com", "windows", "system",
+    "files", "file", "execution", "execute", "code",
+}
+
+
+def _anchor_tokens(text: Any) -> set:
+    tokens = set()
+    for token in re.findall(
+        r"[a-z0-9]+(?:[._-][a-z0-9]+)*", str(text or "").lower()
+    ):
+        for part in ({token} | set(re.split(r"[._-]", token))):
+            if len(part) > 3 and part.endswith("s") and not part.endswith("ss"):
+                part = part[:-1]
+            if len(part) >= 3 and part not in _ANCHOR_STOP:
+                tokens.add(part)
+    return tokens
+
+
+def technique_literal_anchors(name: str, definition: str) -> set:
+    name_tokens = _anchor_tokens(name)
+    anchors = set()
+    for exe in re.findall(r"\b([a-z0-9_.-]+)\.exe\b", str(definition or "").lower()):
+        anchors.update(_anchor_tokens(exe) & name_tokens)
+    if len(name_tokens) == 1:
+        token = next(iter(name_tokens))
+        if token in _anchor_tokens(definition):
+            anchors.add(token)
+    return anchors
+
+
+
+# Conservative negative guards for techniques whose ATT&CK names/definitions can
+# be satisfied by a superficial noun match. These rules NEVER mark a technique
+# supported and NEVER invent evidence; they only reject supported=true when the
+# model's verbatim evidence does not show the defining behavior.
+#
+# Keep this list small and behavior-oriented. It exists to block known confusions
+# such as "a DLL was downloaded" => T1574.001 or "a scheduled task was created"
+# => T1543.003 Windows Service.
+ATTACK_BEHAVIOR_GUARDS: Dict[str, Dict[str, Any]] = {
+    "T1574.001": {
+        "label": "DLL hijacking / DLL load-path abuse",
+        "required_any": (
+            r"\bhijack(?:ed|ing)?\b",
+            r"\bside[- ]?load(?:ed|ing)?\b",
+            r"\bsearch[- ]?order\b",
+            r"\bphantom\s+dll\b",
+            r"\bdll\s+(?:replacement|planting|preload(?:ing)?)\b",
+            r"\b(?:replace(?:d|ment)?|plant(?:ed|ing)?|preload(?:ed|ing)?)\b.{0,60}\bdll\b",
+            r"\blegitimate\b.{0,80}\b(?:load|loads|loaded|loading)\b.{0,80}\bdll\b",
+            r"\bdll\b.{0,80}\b(?:load|loads|loaded|loading)\b.{0,80}\blegitimate\b",
+        ),
+        "reason": (
+            "T1574.001 requires DLL hijacking/load-path abuse; merely downloading "
+            "or executing a DLL is insufficient"
+        ),
+    },
+    "T1543.003": {
+        "label": "Windows Service",
+        "required_any": (
+            r"\bwindows\s+service\b",
+            r"\bservice\s+(?:create|created|creation|install|installed|installation|"
+            r"modify|modified|modification|start|started|starting|execute|executed)\b",
+            r"\b(?:create|created|install|installed|modify|modified|start|started)\b"
+            r".{0,60}\bservice\b",
+            r"\bsc(?:\.exe)?\b",
+            r"\bservices\.exe\b",
+            r"\bservice\s+control\s+manager\b",
+        ),
+        "reason": (
+            "T1543.003 requires Windows service behavior; scheduled-task evidence "
+            "does not demonstrate a Windows service"
+        ),
+    },
+    "T1204.002": {
+        "label": "User Execution: Malicious File",
+        "required_any": (
+            r"\buser\b.{0,50}\b(?:open|opened|opening|run|ran|execute|executed|"
+            r"launch|launched|click|clicked|double[- ]?click)\w*\b",
+            r"\b(?:victim|recipient)\b.{0,50}\b(?:open|opened|run|execute|executed|"
+            r"launch|launched|click|clicked|double[- ]?click)\w*\b",
+            r"\bdouble[- ]?click(?:ed|ing)?\b",
+            r"\bopened\s+(?:the\s+)?(?:file|attachment|document|installer)\b",
+        ),
+        "reason": (
+            "T1204.002 requires user-driven execution of a malicious file; the "
+            "mere presence or automatic execution of a file is insufficient"
+        ),
+    },
+
+    # T1102 is not simply "downloaded from the web".  Require both an external
+    # web-service concept and communication/C2/relay behavior in the SAME
+    # evidence span.
+    "T1102": {
+        "label": "Web Service",
+        "required_all_groups": (
+            (
+                r"\bweb\s+service\b",
+                r"\b(?:telegram|discord|slack|twitter|x\.com|github|dropbox|"
+                r"google\s+drive|onedrive|pastebin|mediafire)\b",
+                r"\b(?:api|cloud|social\s+media)\s+service\b",
+            ),
+            (
+                r"\b(?:c2|c&c|command[- ]and[- ]control|command\s+and\s+control)\b",
+                r"\b(?:relay|relaying|beacon|beaconing|communicat(?:e|es|ed|ing|ion)|"
+                r"receive\s+commands?|send\s+commands?|exfiltrat(?:e|es|ed|ing|ion))\b",
+            ),
+        ),
+        "reason": (
+            "T1102 requires use of an external web service for C2/relay/"
+            "communications; a URL, remote server, or ordinary download alone "
+            "is insufficient"
+        ),
+    },
+
+    # T1055.001 specifically requires DLL injection into a process.  Loading,
+    # executing, replacing, or mentioning a DLL is not enough.
+    "T1055.001": {
+        "label": "Dynamic-link Library Injection",
+        "required_any": (
+            r"\binject(?:s|ed|ing|ion)?\b.{0,80}\b(?:dll|dynamic[- ]link\s+library)\b",
+            r"\b(?:dll|dynamic[- ]link\s+library)\b.{0,80}\binject(?:s|ed|ing|ion)?\b",
+            r"\bload(?:s|ed|ing)?\b.{0,80}\b(?:dll|dynamic[- ]link\s+library)\b"
+            r".{0,80}\binto\b.{0,40}\bprocess\b",
+            r"\bprocess\b.{0,80}\bload(?:s|ed|ing)?\b.{0,80}"
+            r"\b(?:dll|dynamic[- ]link\s+library)\b",
+        ),
+        "reason": (
+            "T1055.001 requires DLL injection/loading into a process; merely "
+            "loading, executing, replacing, or mentioning a DLL is insufficient"
+        ),
+    },
+
+    # technique_literal_anchors() already catches msiexec in normal cases, but
+    # keep an explicit guard so this neighboring-technique confusion remains
+    # auditable even if candidate metadata changes.
+    "T1218.007": {
+        "label": "Msiexec",
+        "required_any": (
+            r"\bmsiexec(?:\.exe)?\b",
+        ),
+        "reason": (
+            "T1218.007 requires explicit msiexec/msiexec.exe behavior; LNK, "
+            "removable-media, mshta, or generic installer evidence is insufficient"
+        ),
+    },
+
+    # T1105 requires an actual inbound transfer from an external/remote source.
+    # A distribution site, URL mention, or generic deployment statement alone
+    # does not demonstrate Ingress Tool Transfer.
+    "T1105": {
+        "label": "Ingress Tool Transfer",
+        "required_all_groups": (
+            (
+                r"\bdownload(?:s|ed|ing)?\b",
+                r"\bfetch(?:es|ed|ing)?\b",
+                r"\bretriev(?:e|es|ed|ing)\b",
+                r"\btransfer(?:s|red|ring)?\b",
+                r"\bpull(?:s|ed|ing)?\b",
+            ),
+            (
+                r"\bremote\b",
+                r"\bexternal\b",
+                r"\burl\b",
+                r"https?://",
+                r"\bserver\b",
+                r"\bcdn\b",
+                r"\bdomain\b",
+                r"\binternet\b",
+                r"\bnetwork\b",
+            ),
+        ),
+        "reason": (
+            "T1105 requires an inbound file/tool transfer from an external or "
+            "remote source; a distribution site, URL mention, or generic "
+            "deployment statement alone is insufficient"
+        ),
+    },
+
+    # T1584 means compromise/control of third-party infrastructure, not merely
+    # compromised accounts or content posted by those accounts.
+    "T1584": {
+        "label": "Compromise Infrastructure",
+        "required_all_groups": (
+            (
+                r"\bcompromis(?:e|es|ed|ing)\b",
+                r"\bhijack(?:s|ed|ing)?\b",
+                r"\btake(?:s|n)?\s+over\b",
+                r"\bcommandeer(?:s|ed|ing)?\b",
+                r"\bunauthori[sz]ed\s+(?:control|access)\b",
+            ),
+            (
+                r"\binfrastructure\b",
+                r"\bserver(?:s)?\b",
+                r"\bvps\b",
+                r"\bvirtual\s+private\s+server(?:s)?\b",
+                r"\bdomain(?:s)?\b",
+                r"\bdns\b",
+                r"\bcloud\s+(?:host|server|infrastructure|resource|instance)s?\b",
+                r"\bnetwork\s+(?:device|infrastructure|resource)s?\b",
+                r"\brouter(?:s)?\b",
+                r"\b(?:proxy|proxies)\b",
+                r"\bwebsite(?:s)?\b",
+                r"\bweb\s+server(?:s)?\b",
+            ),
+        ),
+        "reason": (
+            "T1584 requires compromise/control of third-party infrastructure; "
+            "compromised accounts or uploaded videos alone are insufficient"
+        ),
+    },
+}
+
+
+def _behavior_guard_failure(technique_id: str, evidence: str) -> str:
+    """
+    Return a rejection reason when evidence fails a conservative technique guard.
+
+    Supported guard forms:
+      required_any:
+        at least one regex must match.
+      required_all_groups:
+        every group must have at least one matching regex.
+
+    Empty string means the guard either does not apply or is satisfied.
+    This function is intentionally one-way: it can reject but can never prove a
+    technique true.
+    """
+    guard = ATTACK_BEHAVIOR_GUARDS.get(str(technique_id or "").upper())
+    if not guard:
+        return ""
+
+    text = _norm(evidence)
+
+    required_any = guard.get("required_any", ())
+    if required_any and not any(
+        re.search(pattern, text, flags=re.IGNORECASE)
+        for pattern in required_any
+    ):
+        return str(
+            guard.get("reason")
+            or "evidence does not show the defining behavior"
+        )
+
+    for group in guard.get("required_all_groups", ()):
+        if not any(
+            re.search(pattern, text, flags=re.IGNORECASE)
+            for pattern in group
+        ):
+            return str(
+                guard.get("reason")
+                or "evidence does not show the defining behavior"
+            )
+
+    return ""
+
+
+def validate_batch_response(
+    form: Dict[str, Any],
+    expected: Dict[str, Dict[str, Any]],
+) -> Tuple[List[Dict[str, Any]], List[str], List[str]]:
+    expected_ids = list(expected)
+    expected_set = set(expected_ids)
+    valid: Dict[str, Dict[str, Any]] = {}
+    issues: List[str] = []
+
+    for index, item in enumerate(_as_list(form.get("technique_decisions"))):
+        if not isinstance(item, dict):
+            issues.append(f"index {index}: not an object")
+            continue
+        tid = str(item.get("technique_id") or "").strip().upper()
+        if tid not in expected_set:
+            issues.append(f"index {index}: unexpected id={tid!r}")
+            continue
+        if tid in valid:
+            issues.append(f"duplicate id={tid}")
+            continue
+        supported = item.get("supported")
+        if not isinstance(supported, bool):
+            issues.append(f"{tid}: supported must be boolean")
+            continue
+        valid[tid] = {
+            "technique_id": tid,
+            "supported": supported,
+            "used_by": str(item.get("used_by") or "").strip(),
+            "evidence": str(item.get("evidence") or "").strip(),
+        }
+
+    missing = [tid for tid in expected_ids if tid not in valid]
+    ordered = [valid[tid] for tid in expected_ids if tid in valid]
+    return ordered, missing, issues
+
+
+
+def _strip_wrapping_quotes(text: str) -> str:
+    """
+    Remove only one pair of model-added wrapping quotes.
+
+    Internal quotation marks are untouched.  This is normalization, not evidence
+    generation.
+    """
+    value = str(text or "").strip()
+    pairs = (('"', '"'), ("'", "'"), ("\u201c", "\u201d"), ("\u2018", "\u2019"))
+    for left, right in pairs:
+        if len(value) >= 2 and value.startswith(left) and value.endswith(right):
+            return value[len(left):len(value) - len(right)].strip()
+    return value
+
+
+def _candidate_window_tokens(candidate: Dict[str, Any]) -> set:
+    """
+    Tokens used only to choose the best <=20-word subspan from evidence that the
+    model already copied verbatim.  These tokens never establish ATT&CK support.
+    """
+    tokens = set()
+    tokens.update(_anchor_tokens(candidate.get("name", "")))
+    tokens.update(_anchor_tokens(candidate.get("definition", "")))
+    tokens.update(_anchor_tokens(candidate.get("retrieval_evidence", "")))
+    return tokens
+
+
+def _trim_verbatim_attack_evidence(
+    evidence: str,
+    report_text: str,
+    report_norm: str,
+    candidate: Dict[str, Any],
+    technique_id: str,
+) -> Tuple[str, str]:
+    """
+    Normalize model ATT&CK evidence without inventing evidence.
+
+    Returns:
+      (normalized_evidence, status)
+
+    status:
+      "model"          -> original evidence already valid and <= max words
+      "model_trimmed"  -> original evidence was verbatim but > max words, and
+                          was shortened to a contiguous <= max-word span from
+                          that SAME model evidence
+      ""               -> evidence is not safely usable
+
+    Important:
+      - This function does NOT search other report passages for replacement
+        evidence.
+      - Paraphrased/non-verbatim model evidence still fails.
+      - Every returned span is checked against the original report again.
+    """
+    raw = _strip_wrapping_quotes(evidence)
+    if not raw:
+        return "", ""
+
+    # The model evidence itself must already be grounded in the report.
+    if not occurs_in(raw, report_norm, min_chars=MIN_EVIDENCE_CHARS):
+        return "", ""
+
+    if evidence_word_count(raw) <= EVIDENCE_MAX_WORDS:
+        return raw, "model"
+
+    words = raw.split()
+    if not words:
+        return "", ""
+
+    # Only contiguous windows from the model-provided verbatim evidence.
+    max_words = min(EVIDENCE_MAX_WORDS, len(words))
+    candidate_tokens = _candidate_window_tokens(candidate)
+    literal_anchors = technique_literal_anchors(
+        candidate.get("name", ""), candidate.get("definition", "")
+    )
+
+    best = None
+    best_key = None
+
+    # Prefer a full-size context window; for the last short tail also permit
+    # smaller windows down to 6 words so a defining behavior near an edge is not
+    # lost.  All spans remain contiguous.
+    min_words = min(6, max_words)
+    for size in range(max_words, min_words - 1, -1):
+        for start in range(0, len(words) - size + 1):
+            window = " ".join(words[start:start + size]).strip()
+            if len(_norm(window)) < MIN_EVIDENCE_CHARS:
+                continue
+            if not occurs_in(window, report_norm, min_chars=MIN_EVIDENCE_CHARS):
+                continue
+
+            window_tokens = _anchor_tokens(window)
+
+            # If the technique has a literal utility/interpreter anchor, the
+            # normalized window must preserve it.
+            if literal_anchors and not (window_tokens & literal_anchors):
+                continue
+
+            # If a semantic negative guard applies, prefer/require a window that
+            # itself contains the defining behavior.
+            if _behavior_guard_failure(technique_id, window):
+                continue
+
+            overlap = len(window_tokens & candidate_tokens)
+            anchor_overlap = len(window_tokens & literal_anchors)
+
+            # Ranking:
+            #   1) preserve literal anchors
+            #   2) maximize candidate/retrieval token overlap
+            #   3) prefer more context, then earlier span for determinism
+            key = (anchor_overlap, overlap, size, -start)
+            if best_key is None or key > best_key:
+                best_key = key
+                best = window
+
+    if not best:
+        return "", ""
+
+    return best, "model_trimmed"
+
+
+
+def _retrieval_evidence_fallback(
+    technique_id: str,
+    candidate: Dict[str, Any],
+    report_norm: str,
+) -> Tuple[str, str]:
+    """
+    Canonicalize evidence from this candidate's own RAG locator only after Qwen
+    has already returned supported=true.
+
+    The fallback is allowed only when retrieval_evidence:
+      - exists and has no RAG truncation ellipsis;
+      - occurs verbatim in the report;
+      - preserves any literal utility/interpreter anchor;
+      - passes all technique-specific semantic guards;
+      - is <= EVIDENCE_MAX_WORDS or can be shortened to a contiguous verbatim
+        span by the existing deterministic trimmer.
+
+    This function never changes supported=false to true and never searches the
+    report for a different ATT&CK justification.
+    """
+    raw = _strip_wrapping_quotes(candidate.get("retrieval_evidence", ""))
+    if not raw:
+        return "", ""
+
+    if "..." in raw or "\u2026" in raw:
+        return "", ""
+
+    if not occurs_in(raw, report_norm, min_chars=MIN_EVIDENCE_CHARS):
+        return "", ""
+
+    anchors = technique_literal_anchors(
+        candidate.get("name", ""), candidate.get("definition", "")
+    )
+    if anchors and not (_anchor_tokens(raw) & anchors):
+        return "", ""
+
+    if _behavior_guard_failure(technique_id, raw):
+        return "", ""
+
+    if evidence_word_count(raw) <= EVIDENCE_MAX_WORDS:
+        return raw, "rag_fallback"
+
+    trimmed, _status = _trim_verbatim_attack_evidence(
+        evidence=raw,
+        report_text="",
+        report_norm=report_norm,
+        candidate=candidate,
+        technique_id=technique_id,
+    )
+    if not trimmed:
+        return "", ""
+
+    return trimmed, "rag_fallback_trimmed"
+
+
+def _definition_aliases(definition: str) -> set:
+    """Short names the ATT&CK definition gives itself: "(cmd)", "msiexec.exe"."""
+    aliases = set()
+    for inner in re.findall(r"\(([A-Za-z0-9 ._-]{3,24})\)", str(definition or "")):
+        aliases.update(t for t in re.findall(r"[a-z0-9]+", inner.lower()) if len(t) >= 3)
+    for exe in re.findall(r"\b([a-z0-9_.-]+)\.exe\b", str(definition or "").lower()):
+        aliases.add(exe)
+    return aliases - _ANCHOR_STOP
+
+
+def locate_report_passages(
+    technique_id: str,
+    candidate: Dict[str, Any],
+    report_text: str,
+    limit: int = PASSAGE_HINT_LIMIT,
+) -> List[str]:
+    """
+    Deterministically list report passages related to ONE candidate.
+
+    Signals: coverage of the technique-name tokens, an alias from the ATT&CK
+    definition (e.g. "cmd"), or satisfying the technique's own behaviour guard.
+    Every returned passage is a contiguous <=20-word verbatim report span.  This
+    is a locator: it never decides support and never replaces a model decision
+    of supported=false.
+    """
+    if limit <= 0:
+        return []
+    report_norm = _norm(report_text)
+    name_tokens = _anchor_tokens(candidate.get("name", ""))
+    aliases = _definition_aliases(candidate.get("definition", ""))
+    guard = ATTACK_BEHAVIOR_GUARDS.get(technique_id)
+    bare = {
+        "name": candidate.get("name", ""),
+        "definition": candidate.get("definition", ""),
+        "retrieval_evidence": "",
+    }
+
+    scored = []
+    for index, sentence in enumerate(_report_sentences(report_text)):
+        tokens = _anchor_tokens(sentence)
+        coverage = len(name_tokens & tokens) / len(name_tokens) if name_tokens else 0.0
+        alias_hit = bool(aliases & tokens)
+        guard_ok = guard is not None and not _behavior_guard_failure(technique_id, sentence)
+        if not (coverage >= 0.67 or alias_hit or guard_ok):
+            continue
+        score = (coverage if coverage >= 0.67 else 0.0) + (1.0 if alias_hit else 0.0) + (1.0 if guard_ok else 0.0)
+        scored.append((-score, index, sentence))
+
+    scored.sort()
+    out: List[str] = []
+    for _score, _index, sentence in scored:
+        passage, status = _trim_verbatim_attack_evidence(
+            evidence=sentence,
+            report_text=report_text,
+            report_norm=report_norm,
+            candidate=bare,
+            technique_id=technique_id,
+        )
+        if not passage or passage in out:
+            continue
+        out.append(passage)
+        if len(out) >= limit:
+            break
+    return out
+
+
+def attach_report_passages(
+    candidates: Dict[str, Dict[str, Any]], report_text: str
+) -> None:
+    for tid, candidate in candidates.items():
+        candidate["report_passages"] = (
+            locate_report_passages(tid, candidate, report_text) if PASSAGE_HINTS else []
+        )
+
+
+def _evidence_failure(tid: str, candidate: Dict[str, Any], evidence: str) -> str:
+    anchors = technique_literal_anchors(
+        candidate.get("name", ""), candidate.get("definition", "")
+    )
+    if anchors and not (_anchor_tokens(evidence) & anchors):
+        return (
+            "evidence does not contain the literal utility/interpreter "
+            f"required by {tid} ({candidate.get('name', '')})"
+        )
+    return _behavior_guard_failure(tid, evidence)
+
+
+def _repair_evidence(
+    tid: str, candidate: Dict[str, Any], report_norm: str
+) -> Tuple[str, str]:
+    """
+    Candidate-specific replacement evidence for a technique Qwen already marked
+    supported=true.  Order: this candidate's retrieval_evidence, then its
+    located report passages.  Every replacement is verbatim, <=20 words and
+    passes the anchor and behaviour guards.
+    """
+    evidence, status = _retrieval_evidence_fallback(tid, candidate, report_norm)
+    if evidence:
+        return evidence, status
+    if not HINT_EVIDENCE_REPAIR:
+        return "", ""
+    for passage in candidate.get("report_passages") or []:
+        if (
+            occurs_in(passage, report_norm, min_chars=MIN_EVIDENCE_CHARS)
+            and evidence_word_count(passage) <= EVIDENCE_MAX_WORDS
+            and not _evidence_failure(tid, candidate, passage)
+        ):
+            return passage, "report_hint_fallback"
+    return "", ""
+
+
+def validate_attack_decisions(
+    decisions: List[Dict[str, Any]],
+    report_text: str,
+    candidates: Dict[str, Dict[str, Any]],
+    validated_meta: Dict[str, Any],
+) -> Tuple[List[Dict[str, Any]], List[Dict[str, str]], List[Dict[str, str]]]:
+    report_norm = _norm(report_text)
+    rejections: List[Dict[str, str]] = []
+    adjustments: List[Dict[str, str]] = []
+    known = validated_meta.get("_known", {})
+
+    def resolve(raw: Any) -> str:
+        key = str(raw or "").strip().lower()
+        return known[key][1] if key in known else ""
+
+    def reject(item: Any, reason: str) -> None:
+        rejections.append({
+            "kind": "technique_decisions",
+            "item": json.dumps(item, ensure_ascii=False)[:220],
+            "reason": reason,
+        })
+
+    accepted: List[Dict[str, Any]] = []
+
+    for item in decisions:
+        tid = item["technique_id"]
+        if not item["supported"]:
+            continue
+
+        evidence = str(item.get("evidence") or "").strip()
+        if not evidence:
+            reject(item, "supported=true requires evidence")
+            continue
+
+        candidate = candidates[tid]
+        original_model_evidence = evidence
+        original_word_count = evidence_word_count(
+            _strip_wrapping_quotes(original_model_evidence)
+        )
+
+        evidence, evidence_status = _trim_verbatim_attack_evidence(
+            evidence=original_model_evidence,
+            report_text=report_text,
+            report_norm=report_norm,
+            candidate=candidate,
+            technique_id=tid,
+        )
+
+        # Strict canonicalization fallback: Qwen already decided supported=true,
+        # but its evidence may be a paraphrase. Use only THIS candidate's exact,
+        # untruncated, guard-passing retrieval_evidence.
+        if not evidence:
+            fallback_evidence, fallback_status = _repair_evidence(
+                tid, candidate, report_norm
+            )
+            if fallback_evidence:
+                evidence = fallback_evidence
+                evidence_status = fallback_status
+                adjustments.append({
+                    "kind": "technique_decisions",
+                    "item": json.dumps(
+                        {
+                            "technique_id": tid,
+                            "model_evidence": original_model_evidence,
+                        },
+                        ensure_ascii=False,
+                    ),
+                    "action": (
+                        "technique kept; non-verbatim model evidence replaced "
+                        "with this candidate's exact grounded retrieval_evidence"
+                    ),
+                })
+
+        if not evidence:
+            if original_word_count > EVIDENCE_MAX_WORDS:
+                reject(
+                    item,
+                    "long/non-verbatim model evidence could not be canonicalized "
+                    "to a grounded <=20-word passage; candidate retrieval_evidence "
+                    "was absent, truncated, non-verbatim, or failed technique guards",
+                )
+            else:
+                reject(
+                    item,
+                    "evidence is not a verbatim report passage and candidate "
+                    "retrieval_evidence was absent, truncated, non-verbatim, or "
+                    "failed technique guards",
+                )
+            continue
+
+        if evidence_status == "model_trimmed":
+            adjustments.append({
+                "kind": "technique_decisions",
+                "item": json.dumps(
+                    {
+                        "technique_id": tid,
+                        "original_evidence_words": original_word_count,
+                    },
+                    ensure_ascii=False,
+                ),
+                "action": (
+                    "technique kept; evidence shortened to a <=20-word contiguous "
+                    "verbatim span from the model-provided report evidence"
+                ),
+            })
+        elif evidence_status == "rag_fallback_trimmed":
+            adjustments.append({
+                "kind": "technique_decisions",
+                "item": json.dumps({"technique_id": tid}, ensure_ascii=False),
+                "action": (
+                    "retrieval_evidence fallback shortened to a <=20-word "
+                    "contiguous verbatim span"
+                ),
+            })
+
+        failure = _evidence_failure(tid, candidate, evidence)
+        if failure and HINT_EVIDENCE_REPAIR:
+            repaired, repaired_status = _repair_evidence(tid, candidate, report_norm)
+            if repaired and repaired != evidence:
+                adjustments.append({
+                    "kind": "technique_decisions",
+                    "item": json.dumps(
+                        {"technique_id": tid, "model_evidence": evidence},
+                        ensure_ascii=False,
+                    ),
+                    "action": (
+                        "technique kept; model evidence failed '" + failure[:80]
+                        + "' -> replaced by this candidate's guard-passing "
+                        + repaired_status + " passage"
+                    ),
+                })
+                evidence, evidence_status = repaired, repaired_status
+                failure = _evidence_failure(tid, candidate, evidence)
+        if failure:
+            reject(item, failure)
+            continue
+
+        raw_owner = str(item.get("used_by") or "").strip()
+        owner = resolve(raw_owner)
+        attribution = "none"
+
+        if raw_owner and not owner:
+            owner = ""
+            attribution = "dropped: used_by is not a validated named entity"
+        elif owner and not name_in_text(owner, _norm(evidence)):
+            attribution = "dropped: evidence does not name " + owner
+            owner = ""
+        elif owner:
+            attribution = "stated"
+
+        if attribution.startswith("dropped"):
+            adjustments.append({
+                "kind": "technique_decisions",
+                "item": json.dumps(
+                    {"technique_id": tid, "used_by": raw_owner},
+                    ensure_ascii=False,
+                ),
+                "action": "technique kept; " + attribution,
+            })
+
+        accepted.append({
+            "technique_id": tid,
+            "name": candidate.get("name", ""),
+            "used_by": owner,
+            "evidence": evidence,
+            "evidence_status": evidence_status,
+            "attribution": attribution,
+        })
+
+    return accepted, rejections, adjustments
+
+
+# ============================================================
+# LLM ORCHESTRATION
+# ============================================================
+
+def _call_json(
+    *,
+    label: str,
+    prompt: str,
+    call_llm: Callable[[str], str],
+    parse_json: Callable[[str], Dict[str, Any]],
+    raw_path: Path,
+) -> Dict[str, Any]:
+    print(f"[LLM] {label} | prompt_chars={len(prompt)}")
+    raw = call_llm(prompt)
+    _save_text(raw_path, raw)
+    parsed = parse_json(raw)
+    if not isinstance(parsed, dict):
+        raise ValueError(f"{label} output must be a JSON object")
+    return parsed
+
+
+def evaluate_attack_batches(
+    *,
+    report_text: str,
+    validated_meta: Dict[str, Any],
+    candidates: Dict[str, Dict[str, Any]],
+    call_llm: Callable[[str], str],
+    parse_json: Callable[[str], Dict[str, Any]],
+) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+    batches = chunk_candidates(candidates, ATTACK_BATCH_SIZE)
+    known_entities = known_entities_view(validated_meta)
+    all_decisions: Dict[str, Dict[str, Any]] = {}
+    batch_stats: List[Dict[str, Any]] = []
+
+    for batch_no, original_batch in enumerate(batches, 1):
+        pending = dict(original_batch)
+        attempts = 0
+        issues_seen: List[str] = []
+
+        while pending and attempts <= ATTACK_BATCH_RETRIES:
+            attempts += 1
+            attempt_batch = dict(pending)
+            prompt = build_attack_batch_prompt(
+                report_text=report_text,
+                known_entities=known_entities,
+                batch=attempt_batch,
+            )
+            form = _call_json(
+                label=(
+                    f"ATT&CK batch {batch_no}/{len(batches)} "
+                    f"attempt {attempts}/{ATTACK_BATCH_RETRIES + 1} "
+                    f"candidates={len(attempt_batch)}"
+                ),
+                prompt=prompt,
+                call_llm=call_llm,
+                parse_json=parse_json,
+                raw_path=DEBUG_DIR / f"attack_batch_{batch_no:02d}_attempt_{attempts}.txt",
+            )
+
+            valid, missing, issues = validate_batch_response(form, attempt_batch)
+            issues_seen.extend(issues)
+
+            for decision in valid:
+                all_decisions[decision["technique_id"]] = decision
+
+            pending = {
+                tid: original_batch[tid]
+                for tid in missing
+            }
+
+            print(
+                f"[ATT&CK] batch {batch_no}/{len(batches)} attempt {attempts}: "
+                f"accepted={len(valid)}/{len(attempt_batch)} | remaining={len(pending)}"
+            )
+
+        if pending:
+            raise ValueError(
+                f"ATT&CK batch {batch_no}/{len(batches)} incomplete after "
+                f"{attempts} attempt(s). Missing: {', '.join(pending)}"
+            )
+
+        batch_stats.append({
+            "batch": batch_no,
+            "candidate_ids": list(original_batch),
+            "attempts": attempts,
+            "issues": issues_seen,
+        })
+
+    missing_global = [tid for tid in candidates if tid not in all_decisions]
+    if missing_global:
+        raise ValueError(
+            "Global ATT&CK coverage incomplete. Missing: " + ", ".join(missing_global)
+        )
+
+    return [all_decisions[tid] for tid in candidates], {
+        "batch_size": ATTACK_BATCH_SIZE,
+        "batch_count": len(batches),
+        "batches": batch_stats,
+    }
+
+
+# ============================================================
+# STIX BUILDER
+# ============================================================
+
+def _utc_now() -> str:
+    return (
+        datetime.now(timezone.utc).replace(microsecond=0)
+        .isoformat().replace("+00:00", "Z")
+    )
+
+
+def _technique_url(tid: str) -> str:
+    return "https://attack.mitre.org/techniques/" + tid.replace(".", "/") + "/"
+
+
+def _stix_string(value: str) -> str:
+    return value.replace("\\", "\\\\").replace("'", "\\'")
+
+
+def build_draft(validated: Dict[str, Any], *, now: Optional[str] = None) -> Dict[str, Any]:
+    now = now or _utc_now()
+    counters: Counter = Counter()
+    objects: List[Dict[str, Any]] = []
+    by_name: Dict[str, str] = {}
+
+    def new_id(stix_type: str) -> str:
+        counters[stix_type] += 1
+        return f"{stix_type}--tmp-{counters[stix_type]}"
+
+    def base(stix_type: str) -> Dict[str, Any]:
+        return {
+            "type": stix_type, "id": new_id(stix_type),
+            "spec_version": "2.1", "created": now, "modified": now,
+        }
+
+    report = base("report")
+    report.update({
+        "name": validated.get("report_name") or "CTI report",
+        "published": now, "report_types": ["threat-report"], "object_refs": [],
+    })
+    objects.append(report)
+
+    for entry in validated.get("malware", []):
+        obj = base("malware")
+        obj.update({"name": entry["name"], "is_family": bool(entry.get("is_family"))})
+        objects.append(obj)
+        by_name[entry["name"].lower()] = obj["id"]
+
+    for entry in validated.get("threat_actors", []):
+        obj = base("threat-actor")
+        obj.update({"name": entry["name"]})
+        objects.append(obj)
+        by_name[entry["name"].lower()] = obj["id"]
+
+    for entry in validated.get("campaigns", []):
+        obj = base("campaign")
+        obj.update({"name": entry["name"]})
+        objects.append(obj)
+        by_name[entry["name"].lower()] = obj["id"]
+
+    attack_ids: Dict[str, str] = {}
+    for entry in validated.get("techniques", []):
+        obj = base("attack-pattern")
+        obj.update({
+            "name": entry["name"],
+            "external_references": [{
+                "source_name": "mitre-attack",
+                "external_id": entry["technique_id"],
+                "url": _technique_url(entry["technique_id"]),
+            }],
+        })
+        objects.append(obj)
+        attack_ids[entry["technique_id"]] = obj["id"]
+
+    indicator_rows = []
+    for entry in validated.get("iocs", []):
+        obj = base("indicator")
+        obj.update({
+            "name": f"{entry['path'].split(':')[0]}: {entry['value']}",
+            "pattern": f"[{entry['path']} = '{_stix_string(entry['value'])}']",
+            "pattern_type": "stix", "valid_from": now,
+            "indicator_types": ["malicious-activity"],
+        })
+        objects.append(obj)
+        indicator_rows.append((obj["id"], entry))
+
+    relationships: List[Tuple[str, str, str]] = []
+
+    def owner_id(name: str) -> Optional[str]:
+        return by_name.get(name.lower()) if name else None
+
+    for entry in validated.get("techniques", []):
+        source = owner_id(entry.get("used_by", ""))
+        if source:
+            relationships.append((source, "uses", attack_ids[entry["technique_id"]]))
+
+    malware_ids = {
+        obj["id"] for obj in objects if obj.get("type") == "malware"
+    }
+    for indicator_id, entry in indicator_rows:
+        target = owner_id(entry.get("belongs_to", ""))
+        if target and target in malware_ids:
+            relationships.append((indicator_id, "indicates", target))
+
+    for link in validated.get("links", []):
+        source = by_name.get(link["source"].lower())
+        target = by_name.get(link["target"].lower())
+        if source and target:
+            relationships.append((source, link["relationship"], target))
+
+    seen = set()
+    for source, rel, target in relationships:
+        if (source, rel, target) in seen:
+            continue
+        seen.add((source, rel, target))
+        obj = base("relationship")
+        obj.update({
+            "relationship_type": rel, "source_ref": source, "target_ref": target,
+        })
+        objects.append(obj)
+
+    return {
+        "type": "bundle", "id": "bundle--tmp-0",
+        "spec_version": "2.1", "objects": objects,
+    }
+
+
+# ============================================================
+# PUBLIC API
+# ============================================================
+
+def get_last_extraction() -> Dict[str, Any]:
+    return dict(LAST_EXTRACTION)
+
+
+def run_extraction(
+    *,
+    report_text: str,
+    entities: Dict[str, Any],
+    context: str,
+    call_llm: Callable[[str], str],
+    parse_json: Callable[[str], Dict[str, Any]],
+) -> str:
+    _validate_config()
+
+    candidates = parse_candidates(context)
+    attach_report_passages(candidates, report_text)
+    batches = chunk_candidates(candidates, ATTACK_BATCH_SIZE)
+
+    print(
+        f"[EXTRACT] ATT&CK candidates={len(candidates)} | "
+        f"batch_size={ATTACK_BATCH_SIZE} | batches={len(batches)}"
+    )
+
+    meta_form = _call_json(
+        label="metadata extraction",
+        prompt=build_meta_prompt(report_text=report_text, entities=entities),
+        call_llm=call_llm,
+        parse_json=parse_json,
+        raw_path=DEBUG_DIR / "meta_output.txt",
+    )
+
+    meta, meta_rejections, meta_adjustments = validate_metadata(
+        meta_form, report_text, entities
+    )
+
+    print(
+        "[META] accepted: "
+        f"malware={len(meta['malware'])} "
+        f"actors={len(meta['threat_actors'])} "
+        f"campaigns={len(meta['campaigns'])} "
+        f"iocs={len(meta['iocs'])} links={len(meta['links'])}"
+    )
+
+    decisions, batch_stats = evaluate_attack_batches(
+        report_text=report_text,
+        validated_meta=meta,
+        candidates=candidates,
+        call_llm=call_llm,
+        parse_json=parse_json,
+    )
+
+    techniques, attack_rejections, attack_adjustments = validate_attack_decisions(
+        decisions, report_text, candidates, meta
+    )
+
+    validated = {
+        "report_name": meta["report_name"],
+        "malware": meta["malware"],
+        "threat_actors": meta["threat_actors"],
+        "campaigns": meta["campaigns"],
+        "iocs": meta["iocs"],
+        "links": meta["links"],
+        "techniques": techniques,
+    }
+
+    draft = build_draft(validated)
+    rejections = meta_rejections + attack_rejections
+    adjustments = meta_adjustments + attack_adjustments
+    raw_supported = sum(1 for d in decisions if d.get("supported") is True)
+
+    LAST_EXTRACTION.clear()
+    LAST_EXTRACTION.update({
+        "meta_form": meta_form,
+        "decisions": decisions,
+        "validated": validated,
+        "rejections": rejections,
+        "adjustments": adjustments,
+        "candidates": len(candidates),
+        "candidate_details": candidates,
+        "raw_supported": raw_supported,
+        "accepted_supported": len(techniques),
+        "batch_stats": batch_stats,
+    })
+
+    if EXTRACT_DUMP_FILE:
+        _save_json(Path(EXTRACT_DUMP_FILE), LAST_EXTRACTION)
+        print(f"[OK] extraction details saved: {EXTRACT_DUMP_FILE}")
+
+    print(
+        f"[EXTRACT] ATT&CK evaluated={len(decisions)}/{len(candidates)} | "
+        f"model_supported={raw_supported} | accepted_supported={len(techniques)}"
+    )
+
+    counts = Counter(
+        obj.get("type") for obj in draft["objects"] if isinstance(obj, dict)
+    )
+    print(
+        "[DRAFT] objects by type: "
+        + ", ".join(f"{k}={v}" for k, v in sorted(counts.items()))
+    )
+
+    for item in adjustments:
+        print(f"[ADJUST] {item['kind']}: {item['action']} | {item['item']}")
+    for item in rejections:
+        print(f"[REJECT] {item['kind']}: {item['reason']} | {item['item']}")
+
+    return json.dumps(draft, ensure_ascii=False, indent=2)

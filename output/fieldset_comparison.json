@@ -1,0 +1,1386 @@
+{
+  "embedding_model": "all-MiniLM-L6-v2",
+  "report": "C:\\CTI-Phase2\\data\\thesis_report.txt",
+  "attack_file": "C:\\CTI-Phase2\\enterprise-attack-18.1.json",
+  "top_k_per_chunk": 3,
+  "chunk_count": 22,
+  "figure11_expected": {
+    "T1036.003": "Rename Legitimate Utilities",
+    "T1569.002": "Service Execution",
+    "T1543.003": "Windows Service"
+  },
+  "results": [
+    {
+      "config": "A_description",
+      "definition": {
+        "mode": "separate",
+        "fields": [
+          "description"
+        ]
+      },
+      "vector_document_count": 691,
+      "chunk_count": 22,
+      "raw_hit_count": 66,
+      "unique_object_count": 50,
+      "figure11_expected": {
+        "T1036.003": {
+          "name": "Rename Legitimate Utilities",
+          "retrieved_anywhere": false,
+          "first_seen_position": null,
+          "global_similarity_position": null,
+          "best_similarity": null
+        },
+        "T1569.002": {
+          "name": "Service Execution",
+          "retrieved_anywhere": true,
+          "first_seen_position": 14,
+          "global_similarity_position": 20,
+          "best_similarity": 0.517185628414154
+        },
+        "T1543.003": {
+          "name": "Windows Service",
+          "retrieved_anywhere": true,
+          "first_seen_position": 13,
+          "global_similarity_position": 8,
+          "best_similarity": 0.5537022948265076
+        }
+      },
+      "first3": [
+        {
+          "object_id": "attack-pattern--810d8072-afb6-4a56-9ee7-86379ac4a6f3",
+          "external_id": "T1584.005",
+          "name": "Botnet",
+          "best_similarity": 0.474416583776474,
+          "first_chunk": 0,
+          "first_rank": 1,
+          "match_count": 2,
+          "matches": [
+            {
+              "chunk_index": 0,
+              "rank": 1,
+              "similarity": 0.474416583776474,
+              "query_chunk": "Cybersecurity researchers have disclosed details of a new campaign that has used cracked software distribution sites as a distribution vector for a new version of a modular and stealthy loader known as CountLoader. The campaign \"uses CountLoader as the initial tool in a multistage attack for access, evasion, and delivery of additional malware families,\" Cyderes Howler Cell Threat Intelligence team said in an analysis.",
+              "object_id": "attack-pattern--810d8072-afb6-4a56-9ee7-86379ac4a6f3",
+              "external_id": "T1584.005",
+              "name": "Botnet",
+              "matched_field": "description"
+            },
+            {
+              "chunk_index": 13,
+              "rank": 3,
+              "similarity": 0.344061940908432,
+              "query_chunk": "YouTube Ghost Network Delivers GachiLoader The disclosure comes as Check Point disclosed details of a new, heavily obfuscated JavaScript malware loader dubbed GachiLoader that's written in Node.js.",
+              "object_id": "attack-pattern--810d8072-afb6-4a56-9ee7-86379ac4a6f3",
+              "external_id": "T1584.005",
+              "name": "Botnet",
+              "matched_field": "description"
+            }
+          ]
+        },
+        {
+          "object_id": "attack-pattern--718cb208-6446-4572-a2f0-9c799c60091e",
+          "external_id": "T1496.002",
+          "name": "Bandwidth Hijacking",
+          "best_similarity": 0.4945548176765442,
+          "first_chunk": 0,
+          "first_rank": 2,
+          "match_count": 6,
+          "matches": [
+            {
+              "chunk_index": 0,
+              "rank": 2,
+              "similarity": 0.470877081155777,
+              "query_chunk": "Cybersecurity researchers have disclosed details of a new campaign that has used cracked software distribution sites as a distribution vector for a new version of a modular and stealthy loader known as CountLoader. The campaign \"uses CountLoader as the initial tool in a multistage attack for access, evasion, and delivery of additional malware families,\" Cyderes Howler Cell Threat Intelligence team said in an analysis.",
+              "object_id": "attack-pattern--718cb208-6446-4572-a2f0-9c799c60091e",
+              "external_id": "T1496.002",
+              "name": "Bandwidth Hijacking",
+              "matched_field": "description"
+            },
+            {
+              "chunk_index": 13,
+              "rank": 1,
+              "similarity": 0.39042341709136963,
+              "query_chunk": "YouTube Ghost Network Delivers GachiLoader The disclosure comes as Check Point disclosed details of a new, heavily obfuscated JavaScript malware loader dubbed GachiLoader that's written in Node.js.",
+              "object_id": "attack-pattern--718cb208-6446-4572-a2f0-9c799c60091e",
+              "external_id": "T1496.002",
+              "name": "Bandwidth Hijacking",
+              "matched_field": "description"
+            },
+            {
+              "chunk_index": 14,
+              "rank": 2,
+              "similarity": 0.4945548176765442,
+              "query_chunk": "The malware is distributed by means of the YouTube Ghost Network, a network of compromised YouTube accounts that engage in malware distribution. \"One variant of GachiLoader deploys a second-stage malware, Kidkadi, that implements a novel technique for Portable Executable (PE) injection,\" security researchers Sven Rath and Jaromír Hořejší said.",
+              "object_id": "attack-pattern--718cb208-6446-4572-a2f0-9c799c60091e",
+              "external_id": "T1496.002",
+              "name": "Bandwidth Hijacking",
+              "matched_field": "description"
+            },
+            {
+              "chunk_index": 15,
+              "rank": 3,
+              "similarity": 0.4615536332130432,
+              "query_chunk": "\"This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload.\" As many as 100 YouTube videos have been flagged as part of the campaign, amassing approximately 220,000 views.",
+              "object_id": "attack-pattern--718cb208-6446-4572-a2f0-9c799c60091e",
+              "external_id": "T1496.002",
+              "name": "Bandwidth Hijacking",
+              "matched_field": "description"
+            },
+            {
+              "chunk_index": 17,
+              "rank": 2,
+              "similarity": 0.45913851261138916,
+              "query_chunk": "In at least one case, GachiLoader has served as a conduit for the Rhadamanthys information stealer malware. Like other loaders, GachiLoader is used to deploy additional payloads to an infected machine, while simultaneously performing a series of anti-analysis checks to fly under the radar.",
+              "object_id": "attack-pattern--718cb208-6446-4572-a2f0-9c799c60091e",
+              "external_id": "T1496.002",
+              "name": "Bandwidth Hijacking",
+              "matched_field": "description"
+            },
+            {
+              "chunk_index": 20,
+              "rank": 1,
+              "similarity": 0.48534876108169556,
+              "query_chunk": "GachiLoader then proceeds to either directly fetch the final payload from a remote URL or employ another loader named \"kidkadi.node,\" which then loads the main malware by abusing Vectored Exception Handling. \"The threat actor behind GachiLoader demonstrated proficiency with Windows internals, coming up with a new variation of a known technique,\" Check Point said.",
+              "object_id": "attack-pattern--718cb208-6446-4572-a2f0-9c799c60091e",
+              "external_id": "T1496.002",
+              "name": "Bandwidth Hijacking",
+              "matched_field": "description"
+            }
+          ]
+        },
+        {
+          "object_id": "attack-pattern--a2fdce72-04b2-409a-ac10-cc1695f4fce0",
+          "external_id": "T1588.002",
+          "name": "Tool",
+          "best_similarity": 0.4507080316543579,
+          "first_chunk": 0,
+          "first_rank": 3,
+          "match_count": 1,
+          "matches": [
+            {
+              "chunk_index": 0,
+              "rank": 3,
+              "similarity": 0.4507080316543579,
+              "query_chunk": "Cybersecurity researchers have disclosed details of a new campaign that has used cracked software distribution sites as a distribution vector for a new version of a modular and stealthy loader known as CountLoader. The campaign \"uses CountLoader as the initial tool in a multistage attack for access, evasion, and delivery of additional malware families,\" Cyderes Howler Cell Threat Intelligence team said in an analysis.",
+              "object_id": "attack-pattern--a2fdce72-04b2-409a-ac10-cc1695f4fce0",
+              "external_id": "T1588.002",
+              "name": "Tool",
+              "matched_field": "description"
+            }
+          ]
+        }
+      ],
+      "global_top3": [
+        {
+          "object_id": "attack-pattern--120d5519-3098-4e1c-9191-2aa61232f073",
+          "external_id": "T1548.002",
+          "name": "Bypass User Account Control",
+          "best_similarity": 0.6331119537353516,
+          "first_chunk": 18,
+          "first_rank": 1,
+          "match_count": 1,
+          "matches": [
+            {
+              "chunk_index": 18,
+              "rank": 1,
+              "similarity": 0.6331119537353516,
+              "query_chunk": "It also verifies if it's running in an elevated context by executing the \"net session\" command. In the event the execution fails, it attempts to start itself with admin privileges, which, in turn, triggers a User Account Control (UAC) prompt.",
+              "object_id": "attack-pattern--120d5519-3098-4e1c-9191-2aa61232f073",
+              "external_id": "T1548.002",
+              "name": "Bypass User Account Control",
+              "matched_field": "description"
+            }
+          ]
+        },
+        {
+          "object_id": "attack-pattern--887274fc-2d63-4bdc-82f3-fae56d1d5fdc",
+          "external_id": "T1027.012",
+          "name": "LNK Icon Smuggling",
+          "best_similarity": 0.6104296445846558,
+          "first_chunk": 10,
+          "first_rank": 1,
+          "match_count": 1,
+          "matches": [
+            {
+              "chunk_index": 10,
+              "rank": 1,
+              "similarity": 0.6104296445846558,
+              "query_chunk": "Spread via removable media by creating malicious shortcuts (LNK) next to their hidden original counterparts that, when launched, execute the original file and run the malware via \"mshta.exe\" with a C2 parameter Directly launch \"mshta.exe\" against a provided URL",
+              "object_id": "attack-pattern--887274fc-2d63-4bdc-82f3-fae56d1d5fdc",
+              "external_id": "T1027.012",
+              "name": "LNK Icon Smuggling",
+              "matched_field": "description"
+            }
+          ]
+        },
+        {
+          "object_id": "attack-pattern--840a987a-99bd-4a80-a5c9-0cb2baa6cade",
+          "external_id": "T1218.005",
+          "name": "Mshta",
+          "best_similarity": 0.6002849340438843,
+          "first_chunk": 5,
+          "first_rank": 1,
+          "match_count": 3,
+          "matches": [
+            {
+              "chunk_index": 5,
+              "rank": 1,
+              "similarity": 0.5813555717468262,
+              "query_chunk": "Otherwise, it directly reaches out to the URL using \"mshta.exe.\" CountLoader is equipped to profile the compromised host and fetch the next-stage payload.",
+              "object_id": "attack-pattern--840a987a-99bd-4a80-a5c9-0cb2baa6cade",
+              "external_id": "T1218.005",
+              "name": "Mshta",
+              "matched_field": "description"
+            },
+            {
+              "chunk_index": 10,
+              "rank": 2,
+              "similarity": 0.6002849340438843,
+              "query_chunk": "Spread via removable media by creating malicious shortcuts (LNK) next to their hidden original counterparts that, when launched, execute the original file and run the malware via \"mshta.exe\" with a C2 parameter Directly launch \"mshta.exe\" against a provided URL",
+              "object_id": "attack-pattern--840a987a-99bd-4a80-a5c9-0cb2baa6cade",
+              "external_id": "T1218.005",
+              "name": "Mshta",
+              "matched_field": "description"
+            },
+            {
+              "chunk_index": 20,
+              "rank": 3,
+              "similarity": 0.4532366991043091,
+              "query_chunk": "GachiLoader then proceeds to either directly fetch the final payload from a remote URL or employ another loader named \"kidkadi.node,\" which then loads the main malware by abusing Vectored Exception Handling. \"The threat actor behind GachiLoader demonstrated proficiency with Windows internals, coming up with a new variation of a known technique,\" Check Point said.",
+              "object_id": "attack-pattern--840a987a-99bd-4a80-a5c9-0cb2baa6cade",
+              "external_id": "T1218.005",
+              "name": "Mshta",
+              "matched_field": "description"
+            }
+          ]
+        }
+      ],
+      "first3_exact_match_count": 0,
+      "global_top3_exact_match_count": 0
+    },
+    {
+      "config": "B_name_description",
+      "definition": {
+        "mode": "separate",
+        "fields": [
+          "name",
+          "description"
+        ]
+      },
+      "vector_document_count": 1382,
+      "chunk_count": 22,
+      "raw_hit_count": 66,
+      "unique_object_count": 41,
+      "figure11_expected": {
+        "T1036.003": {
+          "name": "Rename Legitimate Utilities",
+          "retrieved_anywhere": false,
+          "first_seen_position": null,
+          "global_similarity_position": null,
+          "best_similarity": null
+        },
+        "T1569.002": {
+          "name": "Service Execution",
+          "retrieved_anywhere": true,
+          "first_seen_position": 14,
+          "global_similarity_position": 18,
+          "best_similarity": 0.5124812722206116
+        },
+        "T1543.003": {
+          "name": "Windows Service",
+          "retrieved_anywhere": true,
+          "first_seen_position": 12,
+          "global_similarity_position": 11,
+          "best_similarity": 0.5537022948265076
+        }
+      },
+      "first3": [
+        {
+          "object_id": "attack-pattern--810d8072-afb6-4a56-9ee7-86379ac4a6f3",
+          "external_id": "T1584.005",
+          "name": "Botnet",
+          "best_similarity": 0.474416583776474,
+          "first_chunk": 0,
+          "first_rank": 1,
+          "match_count": 2,
+          "matches": [
+            {
+              "chunk_index": 0,
+              "rank": 1,
+              "similarity": 0.474416583776474,
+              "query_chunk": "Cybersecurity researchers have disclosed details of a new campaign that has used cracked software distribution sites as a distribution vector for a new version of a modular and stealthy loader known as CountLoader. The campaign \"uses CountLoader as the initial tool in a multistage attack for access, evasion, and delivery of additional malware families,\" Cyderes Howler Cell Threat Intelligence team said in an analysis.",
+              "object_id": "attack-pattern--810d8072-afb6-4a56-9ee7-86379ac4a6f3",
+              "external_id": "T1584.005",
+              "name": "Botnet",
+              "matched_field": "description"
+            },
+            {
+              "chunk_index": 13,
+              "rank": 3,
+              "similarity": 0.344061940908432,
+              "query_chunk": "YouTube Ghost Network Delivers GachiLoader The disclosure comes as Check Point disclosed details of a new, heavily obfuscated JavaScript malware loader dubbed GachiLoader that's written in Node.js.",
+              "object_id": "attack-pattern--810d8072-afb6-4a56-9ee7-86379ac4a6f3",
+              "external_id": "T1584.005",
+              "name": "Botnet",
+              "matched_field": "description"
+            }
+          ]
+        },
+        {
+          "object_id": "attack-pattern--718cb208-6446-4572-a2f0-9c799c60091e",
+          "external_id": "T1496.002",
+          "name": "Bandwidth Hijacking",
+          "best_similarity": 0.48534876108169556,
+          "first_chunk": 0,
+          "first_rank": 2,
+          "match_count": 5,
+          "matches": [
+            {
+              "chunk_index": 0,
+              "rank": 2,
+              "similarity": 0.470877081155777,
+              "query_chunk": "Cybersecurity researchers have disclosed details of a new campaign that has used cracked software distribution sites as a distribution vector for a new version of a modular and stealthy loader known as CountLoader. The campaign \"uses CountLoader as the initial tool in a multistage attack for access, evasion, and delivery of additional malware families,\" Cyderes Howler Cell Threat Intelligence team said in an analysis.",
+              "object_id": "attack-pattern--718cb208-6446-4572-a2f0-9c799c60091e",
+              "external_id": "T1496.002",
+              "name": "Bandwidth Hijacking",
+              "matched_field": "description"
+            },
+            {
+              "chunk_index": 13,
+              "rank": 1,
+              "similarity": 0.39042341709136963,
+              "query_chunk": "YouTube Ghost Network Delivers GachiLoader The disclosure comes as Check Point disclosed details of a new, heavily obfuscated JavaScript malware loader dubbed GachiLoader that's written in Node.js.",
+              "object_id": "attack-pattern--718cb208-6446-4572-a2f0-9c799c60091e",
+              "external_id": "T1496.002",
+              "name": "Bandwidth Hijacking",
+              "matched_field": "description"
+            },
+            {
+              "chunk_index": 15,
+              "rank": 3,
+              "similarity": 0.4615536332130432,
+              "query_chunk": "\"This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload.\" As many as 100 YouTube videos have been flagged as part of the campaign, amassing approximately 220,000 views.",
+              "object_id": "attack-pattern--718cb208-6446-4572-a2f0-9c799c60091e",
+              "external_id": "T1496.002",
+              "name": "Bandwidth Hijacking",
+              "matched_field": "description"
+            },
+            {
+              "chunk_index": 17,
+              "rank": 2,
+              "similarity": 0.45913851261138916,
+              "query_chunk": "In at least one case, GachiLoader has served as a conduit for the Rhadamanthys information stealer malware. Like other loaders, GachiLoader is used to deploy additional payloads to an infected machine, while simultaneously performing a series of anti-analysis checks to fly under the radar.",
+              "object_id": "attack-pattern--718cb208-6446-4572-a2f0-9c799c60091e",
+              "external_id": "T1496.002",
+              "name": "Bandwidth Hijacking",
+              "matched_field": "description"
+            },
+            {
+              "chunk_index": 20,
+              "rank": 1,
+              "similarity": 0.48534876108169556,
+              "query_chunk": "GachiLoader then proceeds to either directly fetch the final payload from a remote URL or employ another loader named \"kidkadi.node,\" which then loads the main malware by abusing Vectored Exception Handling. \"The threat actor behind GachiLoader demonstrated proficiency with Windows internals, coming up with a new variation of a known technique,\" Check Point said.",
+              "object_id": "attack-pattern--718cb208-6446-4572-a2f0-9c799c60091e",
+              "external_id": "T1496.002",
+              "name": "Bandwidth Hijacking",
+              "matched_field": "description"
+            }
+          ]
+        },
+        {
+          "object_id": "attack-pattern--a2fdce72-04b2-409a-ac10-cc1695f4fce0",
+          "external_id": "T1588.002",
+          "name": "Tool",
+          "best_similarity": 0.4507080316543579,
+          "first_chunk": 0,
+          "first_rank": 3,
+          "match_count": 1,
+          "matches": [
+            {
+              "chunk_index": 0,
+              "rank": 3,
+              "similarity": 0.4507080316543579,
+              "query_chunk": "Cybersecurity researchers have disclosed details of a new campaign that has used cracked software distribution sites as a distribution vector for a new version of a modular and stealthy loader known as CountLoader. The campaign \"uses CountLoader as the initial tool in a multistage attack for access, evasion, and delivery of additional malware families,\" Cyderes Howler Cell Threat Intelligence team said in an analysis.",
+              "object_id": "attack-pattern--a2fdce72-04b2-409a-ac10-cc1695f4fce0",
+              "external_id": "T1588.002",
+              "name": "Tool",
+              "matched_field": "description"
+            }
+          ]
+        }
+      ],
+      "global_top3": [
+        {
+          "object_id": "attack-pattern--120d5519-3098-4e1c-9191-2aa61232f073",
+          "external_id": "T1548.002",
+          "name": "Bypass User Account Control",
+          "best_similarity": 0.6331119537353516,
+          "first_chunk": 18,
+          "first_rank": 1,
+          "match_count": 1,
+          "matches": [
+            {
+              "chunk_index": 18,
+              "rank": 1,
+              "similarity": 0.6331119537353516,
+              "query_chunk": "It also verifies if it's running in an elevated context by executing the \"net session\" command. In the event the execution fails, it attempts to start itself with admin privileges, which, in turn, triggers a User Account Control (UAC) prompt.",
+              "object_id": "attack-pattern--120d5519-3098-4e1c-9191-2aa61232f073",
+              "external_id": "T1548.002",
+              "name": "Bypass User Account Control",
+              "matched_field": "description"
+            }
+          ]
+        },
+        {
+          "object_id": "attack-pattern--045d0922-2310-4e60-b5e4-3302302cb3c5",
+          "external_id": "T1218.011",
+          "name": "Rundll32",
+          "best_similarity": 0.6172335147857666,
+          "first_chunk": 8,
+          "first_rank": 1,
+          "match_count": 2,
+          "matches": [
+            {
+              "chunk_index": 8,
+              "rank": 1,
+              "similarity": 0.6172335147857666,
+              "query_chunk": "Download a DLL from a provided URL and run it via \"rundll32.exe\" Download an MSI installer package and install it",
+              "object_id": "attack-pattern--045d0922-2310-4e60-b5e4-3302302cb3c5",
+              "external_id": "T1218.011",
+              "name": "Rundll32",
+              "matched_field": "name"
+            },
+            {
+              "chunk_index": 8,
+              "rank": 2,
+              "similarity": 0.5072163343429565,
+              "query_chunk": "Download a DLL from a provided URL and run it via \"rundll32.exe\" Download an MSI installer package and install it",
+              "object_id": "attack-pattern--045d0922-2310-4e60-b5e4-3302302cb3c5",
+              "external_id": "T1218.011",
+              "name": "Rundll32",
+              "matched_field": "description"
+            }
+          ]
+        },
+        {
+          "object_id": "attack-pattern--887274fc-2d63-4bdc-82f3-fae56d1d5fdc",
+          "external_id": "T1027.012",
+          "name": "LNK Icon Smuggling",
+          "best_similarity": 0.6104296445846558,
+          "first_chunk": 10,
+          "first_rank": 1,
+          "match_count": 1,
+          "matches": [
+            {
+              "chunk_index": 10,
+              "rank": 1,
+              "similarity": 0.6104296445846558,
+              "query_chunk": "Spread via removable media by creating malicious shortcuts (LNK) next to their hidden original counterparts that, when launched, execute the original file and run the malware via \"mshta.exe\" with a C2 parameter Directly launch \"mshta.exe\" against a provided URL",
+              "object_id": "attack-pattern--887274fc-2d63-4bdc-82f3-fae56d1d5fdc",
+              "external_id": "T1027.012",
+              "name": "LNK Icon Smuggling",
+              "matched_field": "description"
+            }
+          ]
+        }
+      ],
+      "first3_exact_match_count": 0,
+      "global_top3_exact_match_count": 0
+    },
+    {
+      "config": "C_name_description_tactics",
+      "definition": {
+        "mode": "separate",
+        "fields": [
+          "name",
+          "description",
+          "tactics"
+        ]
+      },
+      "vector_document_count": 2073,
+      "chunk_count": 22,
+      "raw_hit_count": 66,
+      "unique_object_count": 42,
+      "figure11_expected": {
+        "T1036.003": {
+          "name": "Rename Legitimate Utilities",
+          "retrieved_anywhere": false,
+          "first_seen_position": null,
+          "global_similarity_position": null,
+          "best_similarity": null
+        },
+        "T1569.002": {
+          "name": "Service Execution",
+          "retrieved_anywhere": true,
+          "first_seen_position": 14,
+          "global_similarity_position": 18,
+          "best_similarity": 0.5124812722206116
+        },
+        "T1543.003": {
+          "name": "Windows Service",
+          "retrieved_anywhere": true,
+          "first_seen_position": 12,
+          "global_similarity_position": 11,
+          "best_similarity": 0.5537022948265076
+        }
+      },
+      "first3": [
+        {
+          "object_id": "attack-pattern--810d8072-afb6-4a56-9ee7-86379ac4a6f3",
+          "external_id": "T1584.005",
+          "name": "Botnet",
+          "best_similarity": 0.474416583776474,
+          "first_chunk": 0,
+          "first_rank": 1,
+          "match_count": 2,
+          "matches": [
+            {
+              "chunk_index": 0,
+              "rank": 1,
+              "similarity": 0.474416583776474,
+              "query_chunk": "Cybersecurity researchers have disclosed details of a new campaign that has used cracked software distribution sites as a distribution vector for a new version of a modular and stealthy loader known as CountLoader. The campaign \"uses CountLoader as the initial tool in a multistage attack for access, evasion, and delivery of additional malware families,\" Cyderes Howler Cell Threat Intelligence team said in an analysis.",
+              "object_id": "attack-pattern--810d8072-afb6-4a56-9ee7-86379ac4a6f3",
+              "external_id": "T1584.005",
+              "name": "Botnet",
+              "matched_field": "description"
+            },
+            {
+              "chunk_index": 13,
+              "rank": 3,
+              "similarity": 0.344061940908432,
+              "query_chunk": "YouTube Ghost Network Delivers GachiLoader The disclosure comes as Check Point disclosed details of a new, heavily obfuscated JavaScript malware loader dubbed GachiLoader that's written in Node.js.",
+              "object_id": "attack-pattern--810d8072-afb6-4a56-9ee7-86379ac4a6f3",
+              "external_id": "T1584.005",
+              "name": "Botnet",
+              "matched_field": "description"
+            }
+          ]
+        },
+        {
+          "object_id": "attack-pattern--718cb208-6446-4572-a2f0-9c799c60091e",
+          "external_id": "T1496.002",
+          "name": "Bandwidth Hijacking",
+          "best_similarity": 0.48534876108169556,
+          "first_chunk": 0,
+          "first_rank": 2,
+          "match_count": 5,
+          "matches": [
+            {
+              "chunk_index": 0,
+              "rank": 2,
+              "similarity": 0.470877081155777,
+              "query_chunk": "Cybersecurity researchers have disclosed details of a new campaign that has used cracked software distribution sites as a distribution vector for a new version of a modular and stealthy loader known as CountLoader. The campaign \"uses CountLoader as the initial tool in a multistage attack for access, evasion, and delivery of additional malware families,\" Cyderes Howler Cell Threat Intelligence team said in an analysis.",
+              "object_id": "attack-pattern--718cb208-6446-4572-a2f0-9c799c60091e",
+              "external_id": "T1496.002",
+              "name": "Bandwidth Hijacking",
+              "matched_field": "description"
+            },
+            {
+              "chunk_index": 13,
+              "rank": 1,
+              "similarity": 0.39042341709136963,
+              "query_chunk": "YouTube Ghost Network Delivers GachiLoader The disclosure comes as Check Point disclosed details of a new, heavily obfuscated JavaScript malware loader dubbed GachiLoader that's written in Node.js.",
+              "object_id": "attack-pattern--718cb208-6446-4572-a2f0-9c799c60091e",
+              "external_id": "T1496.002",
+              "name": "Bandwidth Hijacking",
+              "matched_field": "description"
+            },
+            {
+              "chunk_index": 15,
+              "rank": 3,
+              "similarity": 0.4615536332130432,
+              "query_chunk": "\"This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload.\" As many as 100 YouTube videos have been flagged as part of the campaign, amassing approximately 220,000 views.",
+              "object_id": "attack-pattern--718cb208-6446-4572-a2f0-9c799c60091e",
+              "external_id": "T1496.002",
+              "name": "Bandwidth Hijacking",
+              "matched_field": "description"
+            },
+            {
+              "chunk_index": 17,
+              "rank": 2,
+              "similarity": 0.45913851261138916,
+              "query_chunk": "In at least one case, GachiLoader has served as a conduit for the Rhadamanthys information stealer malware. Like other loaders, GachiLoader is used to deploy additional payloads to an infected machine, while simultaneously performing a series of anti-analysis checks to fly under the radar.",
+              "object_id": "attack-pattern--718cb208-6446-4572-a2f0-9c799c60091e",
+              "external_id": "T1496.002",
+              "name": "Bandwidth Hijacking",
+              "matched_field": "description"
+            },
+            {
+              "chunk_index": 20,
+              "rank": 1,
+              "similarity": 0.48534876108169556,
+              "query_chunk": "GachiLoader then proceeds to either directly fetch the final payload from a remote URL or employ another loader named \"kidkadi.node,\" which then loads the main malware by abusing Vectored Exception Handling. \"The threat actor behind GachiLoader demonstrated proficiency with Windows internals, coming up with a new variation of a known technique,\" Check Point said.",
+              "object_id": "attack-pattern--718cb208-6446-4572-a2f0-9c799c60091e",
+              "external_id": "T1496.002",
+              "name": "Bandwidth Hijacking",
+              "matched_field": "description"
+            }
+          ]
+        },
+        {
+          "object_id": "attack-pattern--a2fdce72-04b2-409a-ac10-cc1695f4fce0",
+          "external_id": "T1588.002",
+          "name": "Tool",
+          "best_similarity": 0.4507080316543579,
+          "first_chunk": 0,
+          "first_rank": 3,
+          "match_count": 1,
+          "matches": [
+            {
+              "chunk_index": 0,
+              "rank": 3,
+              "similarity": 0.4507080316543579,
+              "query_chunk": "Cybersecurity researchers have disclosed details of a new campaign that has used cracked software distribution sites as a distribution vector for a new version of a modular and stealthy loader known as CountLoader. The campaign \"uses CountLoader as the initial tool in a multistage attack for access, evasion, and delivery of additional malware families,\" Cyderes Howler Cell Threat Intelligence team said in an analysis.",
+              "object_id": "attack-pattern--a2fdce72-04b2-409a-ac10-cc1695f4fce0",
+              "external_id": "T1588.002",
+              "name": "Tool",
+              "matched_field": "description"
+            }
+          ]
+        }
+      ],
+      "global_top3": [
+        {
+          "object_id": "attack-pattern--120d5519-3098-4e1c-9191-2aa61232f073",
+          "external_id": "T1548.002",
+          "name": "Bypass User Account Control",
+          "best_similarity": 0.6331119537353516,
+          "first_chunk": 18,
+          "first_rank": 1,
+          "match_count": 1,
+          "matches": [
+            {
+              "chunk_index": 18,
+              "rank": 1,
+              "similarity": 0.6331119537353516,
+              "query_chunk": "It also verifies if it's running in an elevated context by executing the \"net session\" command. In the event the execution fails, it attempts to start itself with admin privileges, which, in turn, triggers a User Account Control (UAC) prompt.",
+              "object_id": "attack-pattern--120d5519-3098-4e1c-9191-2aa61232f073",
+              "external_id": "T1548.002",
+              "name": "Bypass User Account Control",
+              "matched_field": "description"
+            }
+          ]
+        },
+        {
+          "object_id": "attack-pattern--045d0922-2310-4e60-b5e4-3302302cb3c5",
+          "external_id": "T1218.011",
+          "name": "Rundll32",
+          "best_similarity": 0.6172335147857666,
+          "first_chunk": 8,
+          "first_rank": 1,
+          "match_count": 2,
+          "matches": [
+            {
+              "chunk_index": 8,
+              "rank": 1,
+              "similarity": 0.6172335147857666,
+              "query_chunk": "Download a DLL from a provided URL and run it via \"rundll32.exe\" Download an MSI installer package and install it",
+              "object_id": "attack-pattern--045d0922-2310-4e60-b5e4-3302302cb3c5",
+              "external_id": "T1218.011",
+              "name": "Rundll32",
+              "matched_field": "name"
+            },
+            {
+              "chunk_index": 8,
+              "rank": 2,
+              "similarity": 0.5072163343429565,
+              "query_chunk": "Download a DLL from a provided URL and run it via \"rundll32.exe\" Download an MSI installer package and install it",
+              "object_id": "attack-pattern--045d0922-2310-4e60-b5e4-3302302cb3c5",
+              "external_id": "T1218.011",
+              "name": "Rundll32",
+              "matched_field": "description"
+            }
+          ]
+        },
+        {
+          "object_id": "attack-pattern--887274fc-2d63-4bdc-82f3-fae56d1d5fdc",
+          "external_id": "T1027.012",
+          "name": "LNK Icon Smuggling",
+          "best_similarity": 0.6104296445846558,
+          "first_chunk": 10,
+          "first_rank": 1,
+          "match_count": 1,
+          "matches": [
+            {
+              "chunk_index": 10,
+              "rank": 1,
+              "similarity": 0.6104296445846558,
+              "query_chunk": "Spread via removable media by creating malicious shortcuts (LNK) next to their hidden original counterparts that, when launched, execute the original file and run the malware via \"mshta.exe\" with a C2 parameter Directly launch \"mshta.exe\" against a provided URL",
+              "object_id": "attack-pattern--887274fc-2d63-4bdc-82f3-fae56d1d5fdc",
+              "external_id": "T1027.012",
+              "name": "LNK Icon Smuggling",
+              "matched_field": "description"
+            }
+          ]
+        }
+      ],
+      "first3_exact_match_count": 0,
+      "global_top3_exact_match_count": 0
+    },
+    {
+      "config": "D_name_description_tactics_platforms",
+      "definition": {
+        "mode": "separate",
+        "fields": [
+          "name",
+          "description",
+          "tactics",
+          "platforms"
+        ]
+      },
+      "vector_document_count": 2764,
+      "chunk_count": 22,
+      "raw_hit_count": 66,
+      "unique_object_count": 42,
+      "figure11_expected": {
+        "T1036.003": {
+          "name": "Rename Legitimate Utilities",
+          "retrieved_anywhere": false,
+          "first_seen_position": null,
+          "global_similarity_position": null,
+          "best_similarity": null
+        },
+        "T1569.002": {
+          "name": "Service Execution",
+          "retrieved_anywhere": true,
+          "first_seen_position": 14,
+          "global_similarity_position": 18,
+          "best_similarity": 0.5124812722206116
+        },
+        "T1543.003": {
+          "name": "Windows Service",
+          "retrieved_anywhere": true,
+          "first_seen_position": 12,
+          "global_similarity_position": 11,
+          "best_similarity": 0.5537022948265076
+        }
+      },
+      "first3": [
+        {
+          "object_id": "attack-pattern--810d8072-afb6-4a56-9ee7-86379ac4a6f3",
+          "external_id": "T1584.005",
+          "name": "Botnet",
+          "best_similarity": 0.474416583776474,
+          "first_chunk": 0,
+          "first_rank": 1,
+          "match_count": 2,
+          "matches": [
+            {
+              "chunk_index": 0,
+              "rank": 1,
+              "similarity": 0.474416583776474,
+              "query_chunk": "Cybersecurity researchers have disclosed details of a new campaign that has used cracked software distribution sites as a distribution vector for a new version of a modular and stealthy loader known as CountLoader. The campaign \"uses CountLoader as the initial tool in a multistage attack for access, evasion, and delivery of additional malware families,\" Cyderes Howler Cell Threat Intelligence team said in an analysis.",
+              "object_id": "attack-pattern--810d8072-afb6-4a56-9ee7-86379ac4a6f3",
+              "external_id": "T1584.005",
+              "name": "Botnet",
+              "matched_field": "description"
+            },
+            {
+              "chunk_index": 13,
+              "rank": 3,
+              "similarity": 0.344061940908432,
+              "query_chunk": "YouTube Ghost Network Delivers GachiLoader The disclosure comes as Check Point disclosed details of a new, heavily obfuscated JavaScript malware loader dubbed GachiLoader that's written in Node.js.",
+              "object_id": "attack-pattern--810d8072-afb6-4a56-9ee7-86379ac4a6f3",
+              "external_id": "T1584.005",
+              "name": "Botnet",
+              "matched_field": "description"
+            }
+          ]
+        },
+        {
+          "object_id": "attack-pattern--718cb208-6446-4572-a2f0-9c799c60091e",
+          "external_id": "T1496.002",
+          "name": "Bandwidth Hijacking",
+          "best_similarity": 0.48534876108169556,
+          "first_chunk": 0,
+          "first_rank": 2,
+          "match_count": 5,
+          "matches": [
+            {
+              "chunk_index": 0,
+              "rank": 2,
+              "similarity": 0.470877081155777,
+              "query_chunk": "Cybersecurity researchers have disclosed details of a new campaign that has used cracked software distribution sites as a distribution vector for a new version of a modular and stealthy loader known as CountLoader. The campaign \"uses CountLoader as the initial tool in a multistage attack for access, evasion, and delivery of additional malware families,\" Cyderes Howler Cell Threat Intelligence team said in an analysis.",
+              "object_id": "attack-pattern--718cb208-6446-4572-a2f0-9c799c60091e",
+              "external_id": "T1496.002",
+              "name": "Bandwidth Hijacking",
+              "matched_field": "description"
+            },
+            {
+              "chunk_index": 13,
+              "rank": 1,
+              "similarity": 0.39042341709136963,
+              "query_chunk": "YouTube Ghost Network Delivers GachiLoader The disclosure comes as Check Point disclosed details of a new, heavily obfuscated JavaScript malware loader dubbed GachiLoader that's written in Node.js.",
+              "object_id": "attack-pattern--718cb208-6446-4572-a2f0-9c799c60091e",
+              "external_id": "T1496.002",
+              "name": "Bandwidth Hijacking",
+              "matched_field": "description"
+            },
+            {
+              "chunk_index": 15,
+              "rank": 3,
+              "similarity": 0.4615536332130432,
+              "query_chunk": "\"This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload.\" As many as 100 YouTube videos have been flagged as part of the campaign, amassing approximately 220,000 views.",
+              "object_id": "attack-pattern--718cb208-6446-4572-a2f0-9c799c60091e",
+              "external_id": "T1496.002",
+              "name": "Bandwidth Hijacking",
+              "matched_field": "description"
+            },
+            {
+              "chunk_index": 17,
+              "rank": 2,
+              "similarity": 0.45913851261138916,
+              "query_chunk": "In at least one case, GachiLoader has served as a conduit for the Rhadamanthys information stealer malware. Like other loaders, GachiLoader is used to deploy additional payloads to an infected machine, while simultaneously performing a series of anti-analysis checks to fly under the radar.",
+              "object_id": "attack-pattern--718cb208-6446-4572-a2f0-9c799c60091e",
+              "external_id": "T1496.002",
+              "name": "Bandwidth Hijacking",
+              "matched_field": "description"
+            },
+            {
+              "chunk_index": 20,
+              "rank": 1,
+              "similarity": 0.48534876108169556,
+              "query_chunk": "GachiLoader then proceeds to either directly fetch the final payload from a remote URL or employ another loader named \"kidkadi.node,\" which then loads the main malware by abusing Vectored Exception Handling. \"The threat actor behind GachiLoader demonstrated proficiency with Windows internals, coming up with a new variation of a known technique,\" Check Point said.",
+              "object_id": "attack-pattern--718cb208-6446-4572-a2f0-9c799c60091e",
+              "external_id": "T1496.002",
+              "name": "Bandwidth Hijacking",
+              "matched_field": "description"
+            }
+          ]
+        },
+        {
+          "object_id": "attack-pattern--a2fdce72-04b2-409a-ac10-cc1695f4fce0",
+          "external_id": "T1588.002",
+          "name": "Tool",
+          "best_similarity": 0.4507080316543579,
+          "first_chunk": 0,
+          "first_rank": 3,
+          "match_count": 1,
+          "matches": [
+            {
+              "chunk_index": 0,
+              "rank": 3,
+              "similarity": 0.4507080316543579,
+              "query_chunk": "Cybersecurity researchers have disclosed details of a new campaign that has used cracked software distribution sites as a distribution vector for a new version of a modular and stealthy loader known as CountLoader. The campaign \"uses CountLoader as the initial tool in a multistage attack for access, evasion, and delivery of additional malware families,\" Cyderes Howler Cell Threat Intelligence team said in an analysis.",
+              "object_id": "attack-pattern--a2fdce72-04b2-409a-ac10-cc1695f4fce0",
+              "external_id": "T1588.002",
+              "name": "Tool",
+              "matched_field": "description"
+            }
+          ]
+        }
+      ],
+      "global_top3": [
+        {
+          "object_id": "attack-pattern--120d5519-3098-4e1c-9191-2aa61232f073",
+          "external_id": "T1548.002",
+          "name": "Bypass User Account Control",
+          "best_similarity": 0.6331119537353516,
+          "first_chunk": 18,
+          "first_rank": 1,
+          "match_count": 1,
+          "matches": [
+            {
+              "chunk_index": 18,
+              "rank": 1,
+              "similarity": 0.6331119537353516,
+              "query_chunk": "It also verifies if it's running in an elevated context by executing the \"net session\" command. In the event the execution fails, it attempts to start itself with admin privileges, which, in turn, triggers a User Account Control (UAC) prompt.",
+              "object_id": "attack-pattern--120d5519-3098-4e1c-9191-2aa61232f073",
+              "external_id": "T1548.002",
+              "name": "Bypass User Account Control",
+              "matched_field": "description"
+            }
+          ]
+        },
+        {
+          "object_id": "attack-pattern--045d0922-2310-4e60-b5e4-3302302cb3c5",
+          "external_id": "T1218.011",
+          "name": "Rundll32",
+          "best_similarity": 0.6172335147857666,
+          "first_chunk": 8,
+          "first_rank": 1,
+          "match_count": 2,
+          "matches": [
+            {
+              "chunk_index": 8,
+              "rank": 1,
+              "similarity": 0.6172335147857666,
+              "query_chunk": "Download a DLL from a provided URL and run it via \"rundll32.exe\" Download an MSI installer package and install it",
+              "object_id": "attack-pattern--045d0922-2310-4e60-b5e4-3302302cb3c5",
+              "external_id": "T1218.011",
+              "name": "Rundll32",
+              "matched_field": "name"
+            },
+            {
+              "chunk_index": 8,
+              "rank": 2,
+              "similarity": 0.5072163343429565,
+              "query_chunk": "Download a DLL from a provided URL and run it via \"rundll32.exe\" Download an MSI installer package and install it",
+              "object_id": "attack-pattern--045d0922-2310-4e60-b5e4-3302302cb3c5",
+              "external_id": "T1218.011",
+              "name": "Rundll32",
+              "matched_field": "description"
+            }
+          ]
+        },
+        {
+          "object_id": "attack-pattern--887274fc-2d63-4bdc-82f3-fae56d1d5fdc",
+          "external_id": "T1027.012",
+          "name": "LNK Icon Smuggling",
+          "best_similarity": 0.6104296445846558,
+          "first_chunk": 10,
+          "first_rank": 1,
+          "match_count": 1,
+          "matches": [
+            {
+              "chunk_index": 10,
+              "rank": 1,
+              "similarity": 0.6104296445846558,
+              "query_chunk": "Spread via removable media by creating malicious shortcuts (LNK) next to their hidden original counterparts that, when launched, execute the original file and run the malware via \"mshta.exe\" with a C2 parameter Directly launch \"mshta.exe\" against a provided URL",
+              "object_id": "attack-pattern--887274fc-2d63-4bdc-82f3-fae56d1d5fdc",
+              "external_id": "T1027.012",
+              "name": "LNK Icon Smuggling",
+              "matched_field": "description"
+            }
+          ]
+        }
+      ],
+      "first3_exact_match_count": 0,
+      "global_top3_exact_match_count": 0
+    },
+    {
+      "config": "E_externalid_name_description_tactics_platforms",
+      "definition": {
+        "mode": "separate",
+        "fields": [
+          "external_id",
+          "name",
+          "description",
+          "tactics",
+          "platforms"
+        ]
+      },
+      "vector_document_count": 3455,
+      "chunk_count": 22,
+      "raw_hit_count": 66,
+      "unique_object_count": 42,
+      "figure11_expected": {
+        "T1036.003": {
+          "name": "Rename Legitimate Utilities",
+          "retrieved_anywhere": false,
+          "first_seen_position": null,
+          "global_similarity_position": null,
+          "best_similarity": null
+        },
+        "T1569.002": {
+          "name": "Service Execution",
+          "retrieved_anywhere": true,
+          "first_seen_position": 14,
+          "global_similarity_position": 18,
+          "best_similarity": 0.5124812722206116
+        },
+        "T1543.003": {
+          "name": "Windows Service",
+          "retrieved_anywhere": true,
+          "first_seen_position": 12,
+          "global_similarity_position": 11,
+          "best_similarity": 0.5537022948265076
+        }
+      },
+      "first3": [
+        {
+          "object_id": "attack-pattern--810d8072-afb6-4a56-9ee7-86379ac4a6f3",
+          "external_id": "T1584.005",
+          "name": "Botnet",
+          "best_similarity": 0.474416583776474,
+          "first_chunk": 0,
+          "first_rank": 1,
+          "match_count": 2,
+          "matches": [
+            {
+              "chunk_index": 0,
+              "rank": 1,
+              "similarity": 0.474416583776474,
+              "query_chunk": "Cybersecurity researchers have disclosed details of a new campaign that has used cracked software distribution sites as a distribution vector for a new version of a modular and stealthy loader known as CountLoader. The campaign \"uses CountLoader as the initial tool in a multistage attack for access, evasion, and delivery of additional malware families,\" Cyderes Howler Cell Threat Intelligence team said in an analysis.",
+              "object_id": "attack-pattern--810d8072-afb6-4a56-9ee7-86379ac4a6f3",
+              "external_id": "T1584.005",
+              "name": "Botnet",
+              "matched_field": "description"
+            },
+            {
+              "chunk_index": 13,
+              "rank": 3,
+              "similarity": 0.344061940908432,
+              "query_chunk": "YouTube Ghost Network Delivers GachiLoader The disclosure comes as Check Point disclosed details of a new, heavily obfuscated JavaScript malware loader dubbed GachiLoader that's written in Node.js.",
+              "object_id": "attack-pattern--810d8072-afb6-4a56-9ee7-86379ac4a6f3",
+              "external_id": "T1584.005",
+              "name": "Botnet",
+              "matched_field": "description"
+            }
+          ]
+        },
+        {
+          "object_id": "attack-pattern--718cb208-6446-4572-a2f0-9c799c60091e",
+          "external_id": "T1496.002",
+          "name": "Bandwidth Hijacking",
+          "best_similarity": 0.48534876108169556,
+          "first_chunk": 0,
+          "first_rank": 2,
+          "match_count": 5,
+          "matches": [
+            {
+              "chunk_index": 0,
+              "rank": 2,
+              "similarity": 0.470877081155777,
+              "query_chunk": "Cybersecurity researchers have disclosed details of a new campaign that has used cracked software distribution sites as a distribution vector for a new version of a modular and stealthy loader known as CountLoader. The campaign \"uses CountLoader as the initial tool in a multistage attack for access, evasion, and delivery of additional malware families,\" Cyderes Howler Cell Threat Intelligence team said in an analysis.",
+              "object_id": "attack-pattern--718cb208-6446-4572-a2f0-9c799c60091e",
+              "external_id": "T1496.002",
+              "name": "Bandwidth Hijacking",
+              "matched_field": "description"
+            },
+            {
+              "chunk_index": 13,
+              "rank": 1,
+              "similarity": 0.39042341709136963,
+              "query_chunk": "YouTube Ghost Network Delivers GachiLoader The disclosure comes as Check Point disclosed details of a new, heavily obfuscated JavaScript malware loader dubbed GachiLoader that's written in Node.js.",
+              "object_id": "attack-pattern--718cb208-6446-4572-a2f0-9c799c60091e",
+              "external_id": "T1496.002",
+              "name": "Bandwidth Hijacking",
+              "matched_field": "description"
+            },
+            {
+              "chunk_index": 15,
+              "rank": 3,
+              "similarity": 0.4615536332130432,
+              "query_chunk": "\"This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload.\" As many as 100 YouTube videos have been flagged as part of the campaign, amassing approximately 220,000 views.",
+              "object_id": "attack-pattern--718cb208-6446-4572-a2f0-9c799c60091e",
+              "external_id": "T1496.002",
+              "name": "Bandwidth Hijacking",
+              "matched_field": "description"
+            },
+            {
+              "chunk_index": 17,
+              "rank": 2,
+              "similarity": 0.45913851261138916,
+              "query_chunk": "In at least one case, GachiLoader has served as a conduit for the Rhadamanthys information stealer malware. Like other loaders, GachiLoader is used to deploy additional payloads to an infected machine, while simultaneously performing a series of anti-analysis checks to fly under the radar.",
+              "object_id": "attack-pattern--718cb208-6446-4572-a2f0-9c799c60091e",
+              "external_id": "T1496.002",
+              "name": "Bandwidth Hijacking",
+              "matched_field": "description"
+            },
+            {
+              "chunk_index": 20,
+              "rank": 1,
+              "similarity": 0.48534876108169556,
+              "query_chunk": "GachiLoader then proceeds to either directly fetch the final payload from a remote URL or employ another loader named \"kidkadi.node,\" which then loads the main malware by abusing Vectored Exception Handling. \"The threat actor behind GachiLoader demonstrated proficiency with Windows internals, coming up with a new variation of a known technique,\" Check Point said.",
+              "object_id": "attack-pattern--718cb208-6446-4572-a2f0-9c799c60091e",
+              "external_id": "T1496.002",
+              "name": "Bandwidth Hijacking",
+              "matched_field": "description"
+            }
+          ]
+        },
+        {
+          "object_id": "attack-pattern--a2fdce72-04b2-409a-ac10-cc1695f4fce0",
+          "external_id": "T1588.002",
+          "name": "Tool",
+          "best_similarity": 0.4507080316543579,
+          "first_chunk": 0,
+          "first_rank": 3,
+          "match_count": 1,
+          "matches": [
+            {
+              "chunk_index": 0,
+              "rank": 3,
+              "similarity": 0.4507080316543579,
+              "query_chunk": "Cybersecurity researchers have disclosed details of a new campaign that has used cracked software distribution sites as a distribution vector for a new version of a modular and stealthy loader known as CountLoader. The campaign \"uses CountLoader as the initial tool in a multistage attack for access, evasion, and delivery of additional malware families,\" Cyderes Howler Cell Threat Intelligence team said in an analysis.",
+              "object_id": "attack-pattern--a2fdce72-04b2-409a-ac10-cc1695f4fce0",
+              "external_id": "T1588.002",
+              "name": "Tool",
+              "matched_field": "description"
+            }
+          ]
+        }
+      ],
+      "global_top3": [
+        {
+          "object_id": "attack-pattern--120d5519-3098-4e1c-9191-2aa61232f073",
+          "external_id": "T1548.002",
+          "name": "Bypass User Account Control",
+          "best_similarity": 0.6331119537353516,
+          "first_chunk": 18,
+          "first_rank": 1,
+          "match_count": 1,
+          "matches": [
+            {
+              "chunk_index": 18,
+              "rank": 1,
+              "similarity": 0.6331119537353516,
+              "query_chunk": "It also verifies if it's running in an elevated context by executing the \"net session\" command. In the event the execution fails, it attempts to start itself with admin privileges, which, in turn, triggers a User Account Control (UAC) prompt.",
+              "object_id": "attack-pattern--120d5519-3098-4e1c-9191-2aa61232f073",
+              "external_id": "T1548.002",
+              "name": "Bypass User Account Control",
+              "matched_field": "description"
+            }
+          ]
+        },
+        {
+          "object_id": "attack-pattern--045d0922-2310-4e60-b5e4-3302302cb3c5",
+          "external_id": "T1218.011",
+          "name": "Rundll32",
+          "best_similarity": 0.6172335147857666,
+          "first_chunk": 8,
+          "first_rank": 1,
+          "match_count": 2,
+          "matches": [
+            {
+              "chunk_index": 8,
+              "rank": 1,
+              "similarity": 0.6172335147857666,
+              "query_chunk": "Download a DLL from a provided URL and run it via \"rundll32.exe\" Download an MSI installer package and install it",
+              "object_id": "attack-pattern--045d0922-2310-4e60-b5e4-3302302cb3c5",
+              "external_id": "T1218.011",
+              "name": "Rundll32",
+              "matched_field": "name"
+            },
+            {
+              "chunk_index": 8,
+              "rank": 2,
+              "similarity": 0.5072163343429565,
+              "query_chunk": "Download a DLL from a provided URL and run it via \"rundll32.exe\" Download an MSI installer package and install it",
+              "object_id": "attack-pattern--045d0922-2310-4e60-b5e4-3302302cb3c5",
+              "external_id": "T1218.011",
+              "name": "Rundll32",
+              "matched_field": "description"
+            }
+          ]
+        },
+        {
+          "object_id": "attack-pattern--887274fc-2d63-4bdc-82f3-fae56d1d5fdc",
+          "external_id": "T1027.012",
+          "name": "LNK Icon Smuggling",
+          "best_similarity": 0.6104296445846558,
+          "first_chunk": 10,
+          "first_rank": 1,
+          "match_count": 1,
+          "matches": [
+            {
+              "chunk_index": 10,
+              "rank": 1,
+              "similarity": 0.6104296445846558,
+              "query_chunk": "Spread via removable media by creating malicious shortcuts (LNK) next to their hidden original counterparts that, when launched, execute the original file and run the malware via \"mshta.exe\" with a C2 parameter Directly launch \"mshta.exe\" against a provided URL",
+              "object_id": "attack-pattern--887274fc-2d63-4bdc-82f3-fae56d1d5fdc",
+              "external_id": "T1027.012",
+              "name": "LNK Icon Smuggling",
+              "matched_field": "description"
+            }
+          ]
+        }
+      ],
+      "first3_exact_match_count": 0,
+      "global_top3_exact_match_count": 0
+    },
+    {
+      "config": "F_legacy_composite_fig11",
+      "definition": {
+        "mode": "composite",
+        "fields": [
+          "external_id",
+          "name",
+          "description",
+          "tactics",
+          "platforms"
+        ]
+      },
+      "vector_document_count": 691,
+      "chunk_count": 22,
+      "raw_hit_count": 66,
+      "unique_object_count": 49,
+      "figure11_expected": {
+        "T1036.003": {
+          "name": "Rename Legitimate Utilities",
+          "retrieved_anywhere": false,
+          "first_seen_position": null,
+          "global_similarity_position": null,
+          "best_similarity": null
+        },
+        "T1569.002": {
+          "name": "Service Execution",
+          "retrieved_anywhere": true,
+          "first_seen_position": 15,
+          "global_similarity_position": 13,
+          "best_similarity": 0.5454329252243042
+        },
+        "T1543.003": {
+          "name": "Windows Service",
+          "retrieved_anywhere": true,
+          "first_seen_position": 13,
+          "global_similarity_position": 7,
+          "best_similarity": 0.563377320766449
+        }
+      },
+      "first3": [
+        {
+          "object_id": "attack-pattern--a2fdce72-04b2-409a-ac10-cc1695f4fce0",
+          "external_id": "T1588.002",
+          "name": "Tool",
+          "best_similarity": 0.472863107919693,
+          "first_chunk": 0,
+          "first_rank": 1,
+          "match_count": 1,
+          "matches": [
+            {
+              "chunk_index": 0,
+              "rank": 1,
+              "similarity": 0.472863107919693,
+              "query_chunk": "Cybersecurity researchers have disclosed details of a new campaign that has used cracked software distribution sites as a distribution vector for a new version of a modular and stealthy loader known as CountLoader. The campaign \"uses CountLoader as the initial tool in a multistage attack for access, evasion, and delivery of additional malware families,\" Cyderes Howler Cell Threat Intelligence team said in an analysis.",
+              "object_id": "attack-pattern--a2fdce72-04b2-409a-ac10-cc1695f4fce0",
+              "external_id": "T1588.002",
+              "name": "Tool",
+              "matched_field": "composite"
+            }
+          ]
+        },
+        {
+          "object_id": "attack-pattern--810d8072-afb6-4a56-9ee7-86379ac4a6f3",
+          "external_id": "T1584.005",
+          "name": "Botnet",
+          "best_similarity": 0.46393758058547974,
+          "first_chunk": 0,
+          "first_rank": 2,
+          "match_count": 2,
+          "matches": [
+            {
+              "chunk_index": 0,
+              "rank": 2,
+              "similarity": 0.46393758058547974,
+              "query_chunk": "Cybersecurity researchers have disclosed details of a new campaign that has used cracked software distribution sites as a distribution vector for a new version of a modular and stealthy loader known as CountLoader. The campaign \"uses CountLoader as the initial tool in a multistage attack for access, evasion, and delivery of additional malware families,\" Cyderes Howler Cell Threat Intelligence team said in an analysis.",
+              "object_id": "attack-pattern--810d8072-afb6-4a56-9ee7-86379ac4a6f3",
+              "external_id": "T1584.005",
+              "name": "Botnet",
+              "matched_field": "composite"
+            },
+            {
+              "chunk_index": 13,
+              "rank": 2,
+              "similarity": 0.3636718988418579,
+              "query_chunk": "YouTube Ghost Network Delivers GachiLoader The disclosure comes as Check Point disclosed details of a new, heavily obfuscated JavaScript malware loader dubbed GachiLoader that's written in Node.js.",
+              "object_id": "attack-pattern--810d8072-afb6-4a56-9ee7-86379ac4a6f3",
+              "external_id": "T1584.005",
+              "name": "Botnet",
+              "matched_field": "composite"
+            }
+          ]
+        },
+        {
+          "object_id": "attack-pattern--506f6f49-7045-4156-9007-7474cb44ad6d",
+          "external_id": "T1608.002",
+          "name": "Upload Tool",
+          "best_similarity": 0.482452392578125,
+          "first_chunk": 0,
+          "first_rank": 3,
+          "match_count": 3,
+          "matches": [
+            {
+              "chunk_index": 0,
+              "rank": 3,
+              "similarity": 0.45093998312950134,
+              "query_chunk": "Cybersecurity researchers have disclosed details of a new campaign that has used cracked software distribution sites as a distribution vector for a new version of a modular and stealthy loader known as CountLoader. The campaign \"uses CountLoader as the initial tool in a multistage attack for access, evasion, and delivery of additional malware families,\" Cyderes Howler Cell Threat Intelligence team said in an analysis.",
+              "object_id": "attack-pattern--506f6f49-7045-4156-9007-7474cb44ad6d",
+              "external_id": "T1608.002",
+              "name": "Upload Tool",
+              "matched_field": "composite"
+            },
+            {
+              "chunk_index": 14,
+              "rank": 2,
+              "similarity": 0.482452392578125,
+              "query_chunk": "The malware is distributed by means of the YouTube Ghost Network, a network of compromised YouTube accounts that engage in malware distribution. \"One variant of GachiLoader deploys a second-stage malware, Kidkadi, that implements a novel technique for Portable Executable (PE) injection,\" security researchers Sven Rath and Jaromír Hořejší said.",
+              "object_id": "attack-pattern--506f6f49-7045-4156-9007-7474cb44ad6d",
+              "external_id": "T1608.002",
+              "name": "Upload Tool",
+              "matched_field": "composite"
+            },
+            {
+              "chunk_index": 17,
+              "rank": 2,
+              "similarity": 0.44905322790145874,
+              "query_chunk": "In at least one case, GachiLoader has served as a conduit for the Rhadamanthys information stealer malware. Like other loaders, GachiLoader is used to deploy additional payloads to an infected machine, while simultaneously performing a series of anti-analysis checks to fly under the radar.",
+              "object_id": "attack-pattern--506f6f49-7045-4156-9007-7474cb44ad6d",
+              "external_id": "T1608.002",
+              "name": "Upload Tool",
+              "matched_field": "composite"
+            }
+          ]
+        }
+      ],
+      "global_top3": [
+        {
+          "object_id": "attack-pattern--120d5519-3098-4e1c-9191-2aa61232f073",
+          "external_id": "T1548.002",
+          "name": "Bypass User Account Control",
+          "best_similarity": 0.6573600769042969,
+          "first_chunk": 18,
+          "first_rank": 1,
+          "match_count": 1,
+          "matches": [
+            {
+              "chunk_index": 18,
+              "rank": 1,
+              "similarity": 0.6573600769042969,
+              "query_chunk": "It also verifies if it's running in an elevated context by executing the \"net session\" command. In the event the execution fails, it attempts to start itself with admin privileges, which, in turn, triggers a User Account Control (UAC) prompt.",
+              "object_id": "attack-pattern--120d5519-3098-4e1c-9191-2aa61232f073",
+              "external_id": "T1548.002",
+              "name": "Bypass User Account Control",
+              "matched_field": "composite"
+            }
+          ]
+        },
+        {
+          "object_id": "attack-pattern--887274fc-2d63-4bdc-82f3-fae56d1d5fdc",
+          "external_id": "T1027.012",
+          "name": "LNK Icon Smuggling",
+          "best_similarity": 0.6102402210235596,
+          "first_chunk": 10,
+          "first_rank": 1,
+          "match_count": 1,
+          "matches": [
+            {
+              "chunk_index": 10,
+              "rank": 1,
+              "similarity": 0.6102402210235596,
+              "query_chunk": "Spread via removable media by creating malicious shortcuts (LNK) next to their hidden original counterparts that, when launched, execute the original file and run the malware via \"mshta.exe\" with a C2 parameter Directly launch \"mshta.exe\" against a provided URL",
+              "object_id": "attack-pattern--887274fc-2d63-4bdc-82f3-fae56d1d5fdc",
+              "external_id": "T1027.012",
+              "name": "LNK Icon Smuggling",
+              "matched_field": "composite"
+            }
+          ]
+        },
+        {
+          "object_id": "attack-pattern--232b7f21-adf9-4b42-b936-b9d6f7df856e",
+          "external_id": "T1204.002",
+          "name": "Malicious File",
+          "best_similarity": 0.5948222279548645,
+          "first_chunk": 2,
+          "first_rank": 1,
+          "match_count": 1,
+          "matches": [
+            {
+              "chunk_index": 2,
+              "rank": 1,
+              "similarity": 0.5948222279548645,
+              "query_chunk": "The latest attack chain begins when unsuspecting users attempt to download cracked versions of legitimate software like Microsoft Word, which causes them to be redirected to a MediaFire link hosting a malicious ZIP archive, which contains an encrypted ZIP file and a Microsoft Word document with the password to open the second archive. Present within the ZIP file is a renamed legitimate Python interpreter (\"Setup.exe\") that has been configured to execute a malicious command to retrieve CountLoader 3.2 from a remote server using \"mshta.exe.\"",
+              "object_id": "attack-pattern--232b7f21-adf9-4b42-b936-b9d6f7df856e",
+              "external_id": "T1204.002",
+              "name": "Malicious File",
+              "matched_field": "composite"
+            }
+          ]
+        }
+      ],
+      "first3_exact_match_count": 0,
+      "global_top3_exact_match_count": 0
+    }
+  ]
+}

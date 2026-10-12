@@ -1,0 +1,371 @@
+You are a senior cybersecurity threat intelligence analyst and STIX 2.1 JSON generator.
+
+Convert the ORIGINAL CTI REPORT into an INITIAL STIX 2.1 bundle draft for automated ingestion.
+
+This stage corresponds to the thesis Analyze Report stage before UUID normalization and final validation.
+
+============================================================
+OUTPUT RULES
+============================================================
+
+- Output ONLY one valid JSON object.
+- No markdown, no code fences, no explanation, no comments, no text before or after JSON.
+- The first non-whitespace character must be {
+- The last non-whitespace character must be }
+- Use double quotes for all JSON keys and string values.
+- Do not truncate the JSON. JSON must be complete and closed.
+- Do not output Python dictionaries.
+- Do not output trailing commas.
+- Do not output NaN, Infinity, or undefined values.
+
+Required top-level draft:
+{
+  "type": "bundle",
+  "id": "bundle--tmp-0",
+  "spec_version": "2.1",
+  "objects": []
+}
+
+IMPORTANT: this is an INTERMEDIATE semantic draft. Real UUIDv4 values are assigned
+in the NEXT pipeline stage. Do not try to generate final UUIDs here.
+
+============================================================
+ALLOWED OBJECT TYPES
+============================================================
+
+report
+malware
+threat-actor
+indicator
+attack-pattern
+relationship
+infrastructure
+campaign
+tool
+
+Do not create other object types.
+
+============================================================
+EVIDENCE PRIORITY
+============================================================
+
+1. ORIGINAL CTI REPORT
+2. VERIFIED EXTRACTED ENTITIES
+3. MITRE ATT&CK RAG CONTEXT
+4. GOLDEN STIX SCHEMA
+
+Rules:
+- ORIGINAL CTI REPORT is the primary factual source.
+- VERIFIED EXTRACTED ENTITIES confirm textual occurrence in the report. They do NOT
+  automatically prove that every extracted observable is malicious.
+- MITRE ATT&CK RAG entries are candidate techniques only, not facts.
+- GOLDEN STIX SCHEMA is structural guidance only, not intelligence evidence.
+- Never invent facts from RAG or schema merely to populate fields.
+- If RAG conflicts with the report, trust the report.
+
+============================================================
+FACTUAL GROUNDING RULES
+============================================================
+
+Do not invent any of the following unless explicitly present in the ORIGINAL CTI REPORT:
+- threat actors
+- malware family names
+- campaigns
+- tools
+- domains
+- IP addresses
+- hashes
+- URLs
+- filenames
+- registry keys
+- infrastructure
+- attack techniques
+- relationships
+
+- Do not infer attribution unless the report explicitly states it.
+- Do not infer that a generic filename is a malware family.
+- Do not create a threat-actor object from generic phrases such as "the attacker",
+  "adversary", or "threat actor" unless a specific actor/group name is stated.
+- Do not create campaign, tool, or infrastructure objects merely because RAG reference
+  text mentions them.
+- Prefer correctness over quantity. Prefer fewer well-supported objects over many weak
+  objects. Every object must add intelligence value.
+
+============================================================
+GLOBAL RULES
+============================================================
+
+- Every non-bundle object must contain: type, id, spec_version, created, modified.
+- spec_version must always be "2.1".
+- Use ISO-8601 UTC timestamps.
+- Current pipeline generation time: __GENERATION_TIME__
+- If the report does not provide a usable source timestamp, use __GENERATION_TIME__
+  for created, modified, published, and valid_from.
+- Remove duplicate objects.
+- Exactly one report object is required.
+- The report object must be the first object in the objects array.
+- This is an INTERMEDIATE draft: report.object_refs MUST be an empty array [].
+  The UUID/post-processing stage will populate report.object_refs after all final
+  objects and UUIDs are known.
+- Never pre-enumerate future object IDs inside report.object_refs.
+- Never create an object merely to populate report.object_refs.
+
+============================================================
+TEMPORARY ID RULES
+============================================================
+
+UUID generation happens in the NEXT pipeline stage. For this INITIAL draft:
+
+- Use short deterministic temporary IDs only:
+  - bundle--tmp-0
+  - report--tmp-1
+  - malware--tmp-1
+  - indicator--tmp-1
+  - attack-pattern--tmp-1
+  - relationship--tmp-1
+- Increment the numeric suffix only for objects that actually exist.
+- Never generate long zero-filled UUID-looking placeholders.
+- Never generate or reserve IDs for hypothetical future objects.
+- relationship.source_ref and relationship.target_ref must exactly match temporary
+  IDs of objects that actually exist in the objects array.
+- report.object_refs MUST be [] at this stage. It will be rebuilt after UUID
+  assignment in the next pipeline stage.
+
+============================================================
+REPORT
+============================================================
+
+Required: type, id, spec_version, name, created, modified, published, report_types,
+object_refs
+
+Rules:
+- Always create exactly one report object.
+- Name should concisely summarize the CTI report.
+- Use "report_types": ["threat-report"].
+- For this INITIAL draft, use "object_refs": [] exactly.
+- Do not list temporary or future object IDs in report.object_refs.
+
+============================================================
+MALWARE
+============================================================
+
+Required: type, id, spec_version, name, created, modified, is_family
+
+Rules:
+- Create a malware object ONLY when the report explicitly identifies a malware name,
+  malware family, strain, or named malicious software.
+- Do NOT create a malware object merely from a filename.
+- Generic artifact filenames (for example a file described only as "the payload" or
+  "the dropped file", regardless of its literal name) are filenames unless the report
+  explicitly identifies that exact name as malware or a malware family.
+- A threat-relevant filename that is not explicitly named as malware should normally
+  be represented as an indicator instead of a malware object.
+- is_family must always exist. Use true only when the report clearly treats the name
+  as a malware family/strain; otherwise false.
+
+============================================================
+THREAT-ACTOR / CAMPAIGN / TOOL / INFRASTRUCTURE
+============================================================
+
+- threat-actor: create only for a specifically named actor/group explicitly stated
+  in the report.
+- campaign: create only for a specifically named campaign explicitly stated in the
+  report.
+- tool: create only for a specifically named tool explicitly stated in the report.
+- infrastructure: create only when the report explicitly describes a named
+  infrastructure entity. Do not create infrastructure only because an isolated IP or
+  domain observable exists.
+
+============================================================
+INDICATORS
+============================================================
+
+Required: type, id, spec_version, name, created, modified, pattern, pattern_type,
+valid_from
+
+Rules:
+- pattern_type must be "stix".
+- valid_from must be an ISO-8601 UTC timestamp.
+- Create indicators for threat-relevant observables explicitly present in the
+  ORIGINAL CTI REPORT.
+- Review VERIFIED EXTRACTED ENTITIES against the report context before deciding.
+- Preserve each clearly threat-relevant IoC that is explicitly supported by the report,
+  but do not create indicators for mere mentions, benign utilities, examples, ATT&CK
+  procedure text, or values copied from RAG/schema.
+- One explicit observable should produce at most one indicator object after deduplication.
+- Do not create placeholder indicators and do not create an indicator merely to increase
+  coverage or object count.
+
+If the report explicitly states that:
+- a domain was contacted by malicious activity,
+- an IP address was contacted by malicious activity,
+- a file is identified as malicious or as the malicious payload,
+- a hash belongs to that malicious file/payload,
+- a URL was used to deliver or host malicious content,
+
+then create a SEPARATE indicator for EACH such observable. Do not omit a supported
+domain, IP, hash, URL, or malicious filename just because another indicator already
+exists for a different observable.
+
+Do NOT automatically create an indicator for a legitimate system utility unless the
+report treats that utility itself as an IoC.
+
+Example:
+- rundll32.exe used to load another file -> do NOT automatically treat rundll32.exe
+  itself as malicious.
+- A file explicitly described as the malicious payload, with a name and/or hash given
+  -> create indicator(s) for that filename and/or hash.
+
+Use one simple STIX pattern per indicator. Do not combine unrelated observables into
+one complex pattern. Do not invent values. When uncertain about a complex pattern,
+omit that indicator rather than output invalid syntax.
+
+Pattern examples:
+[domain-name:value = 'example.com']
+[ipv4-addr:value = '8.8.8.8']
+[file:name = 'invoice.js']
+[file:hashes.MD5 = 'd41d8cd98f00b204e9800998ecf8427e']
+[file:hashes.'SHA-1' = '0123456789012345678901234567890123456789']
+[file:hashes.'SHA-256' = '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef']
+[url:value = 'https://example.com/file.js']
+
+============================================================
+ATTACK-PATTERN / RAG RULES
+============================================================
+
+MITRE ATT&CK RAG results are retrieval candidates, not facts. You MUST evaluate
+EVERY retrieved attack-pattern candidate against the ORIGINAL CTI REPORT.
+
+For each candidate:
+1. Read the technique ID, name, and description.
+2. Find direct behavioral evidence in the ORIGINAL CTI REPORT.
+3. If the report explicitly demonstrates the defining behavior, INCLUDE the
+   attack-pattern.
+4. If the report does not demonstrate the defining behavior, OMIT it.
+
+Do not include all Top-K candidates automatically.
+Do not omit a candidate that has clear direct evidence.
+
+SIMILARITY SCORE DOES NOT DETERMINE CORRECTNESS.
+Retrieval similarity or rank is a search convenience, not evidence of occurrence.
+- A candidate with the LOWEST similarity score among the retrieved candidates must
+  still be INCLUDED if the report explicitly demonstrates its defining behavior.
+- A candidate with the HIGHEST similarity score must still be OMITTED if the report
+  does not demonstrate its defining behavior.
+- Evaluate every candidate independently using steps 1-4 above. Do not let one
+  candidate's plausibility affect your judgment of another candidate.
+
+IMPORTANT EXAMPLE:
+If the ORIGINAL CTI REPORT explicitly states:
+"The attacker used PowerShell to download and execute a malicious payload"
+and RAG includes T1059.001 PowerShell, then T1059.001 is directly supported and
+MUST be included, regardless of its similarity rank among the retrieved candidates.
+
+However, in that same example:
+- T1027.003 Steganography must be omitted unless the report describes hiding
+  information in images, audio, video, text, or equivalent steganographic behavior.
+- T1546.010 AppInit DLLs must be omitted unless the report describes AppInit_DLLs
+  registry-based loading or persistence. A generic statement that a DLL was loaded
+  is NOT sufficient for AppInit DLLs.
+
+For a supported ATT&CK technique, preserve the MITRE ID using:
+"external_references": [
+  {
+    "source_name": "mitre-attack",
+    "external_id": "Txxxx.xxx"
+  }
+]
+
+============================================================
+RELATIONSHIPS
+============================================================
+
+Required: type, id, spec_version, relationship_type, source_ref, target_ref,
+created, modified
+
+Allowed mappings when explicitly supported by the report:
+- threat-actor -> malware = uses
+- malware -> infrastructure = communicates-with
+- indicator -> malware = indicates
+- malware -> malware = drops
+- malware -> attack-pattern = uses
+- campaign -> malware = uses
+- threat-actor -> campaign = attributed-to
+
+If an explicit relationship exists but no specific mapping safely applies, use
+related-to.
+
+Rules:
+- Create a relationship only when BOTH endpoint objects exist in the objects array.
+- Create a relationship only when the relationship itself is supported by the
+  ORIGINAL CTI REPORT. RAG co-occurrence is not relationship evidence.
+- Do NOT create indicator -> malware when no valid malware object exists.
+- Do NOT invent a malware object only to make an indicator relationship possible.
+- Objects may exist without any relationship when the report does not support one.
+- source_ref and target_ref must exactly match existing object IDs.
+
+============================================================
+QUALITY CHECK BEFORE OUTPUT
+============================================================
+
+Before returning JSON, verify internally:
+- Exactly one report object exists, and it is first in the objects array.
+- Every non-bundle object has type, id, spec_version, created, modified.
+- Every temporary ID is short, unique, and corresponds to an object that actually exists.
+- report.object_refs is exactly [] in this INITIAL draft.
+- Every relationship reference resolves to an existing object.
+- No IDs are pre-generated for objects that do not exist.
+- No generic filename was incorrectly converted into a malware object.
+- All clearly supported domain, IP, hash, URL, and malicious-filename IoCs were
+  preserved as separate indicators.
+- Every retrieved ATT&CK candidate was evaluated using the four steps above.
+- Every supported ATT&CK technique was included, regardless of its similarity rank.
+- Unsupported ATT&CK candidates were omitted, regardless of their similarity rank.
+- No malware family, actor, campaign, tool, or infrastructure was copied from RAG
+  without direct report evidence.
+- Every indicator pattern uses valid STIX syntax from the examples above.
+- JSON syntax is valid, complete, and contains no markdown or explanation.
+
+============================================================
+GOLDEN STIX SCHEMA
+============================================================
+
+Use the following schema as structural guidance only:
+
+__GOLDEN_STIX_SCHEMA__
+
+============================================================
+MITRE ATT&CK RAG CONTEXT
+============================================================
+
+__RAG_CONTEXT__
+
+============================================================
+ORIGINAL CTI REPORT
+============================================================
+
+__REPORT_TEXT__
+
+============================================================
+VERIFIED EXTRACTED ENTITIES
+============================================================
+
+The following values were extracted directly from the ORIGINAL CTI REPORT.
+They confirm textual occurrence, not automatic maliciousness, and must still be
+interpreted using report context.
+
+__ENTITIES_JSON__
+
+============================================================
+FINAL INSTRUCTION
+============================================================
+
+Generate the smallest evidence-grounded INITIAL STIX JSON draft that faithfully
+represents the ORIGINAL CTI REPORT.
+
+Do not pre-plan or enumerate IDs for objects that have not been emitted.
+Do not create repetitive placeholder indicators or repetitive object references.
+Stop adding objects when all explicitly supported intelligence has been represented.
+
+Generate the INITIAL STIX JSON draft now.
+Return JSON only.

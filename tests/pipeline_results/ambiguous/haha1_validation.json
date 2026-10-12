@@ -1,0 +1,45 @@
+{
+  "valid": false,
+  "file": "C:\\CTI-Phase2\\tests\\pipeline_results\\ambiguous\\haha1_repaired.json",
+  "allow_custom": true,
+  "schema_valid": true,
+  "integrity_valid": false,
+  "project_rules_valid": false,
+  "stix2_valid": true,
+  "patterns_valid": true,
+  "object_count": 7,
+  "indicator_count": 3,
+  "relationship_count": 1,
+  "errors": [
+    {
+      "layer": "id-reference-integrity",
+      "severity": "error",
+      "message": "Duplicate final object ID: indicator--21348bbd-dd1a-4664-8f5b-710094444d73",
+      "path": "$",
+      "code": "ID_OR_REFERENCE"
+    },
+    {
+      "layer": "id-reference-integrity",
+      "severity": "error",
+      "message": "Dangling reference at $.objects[0].object_refs[2]: 'indicator--a11ae2cb-6b28-47dd-a541-37c43557e60c'",
+      "path": "$",
+      "code": "ID_OR_REFERENCE"
+    },
+    {
+      "layer": "project-rules",
+      "severity": "error",
+      "message": "report.object_refs must contain every non-report object ID exactly once: unexpected refs=['indicator--a11ae2cb-6b28-47dd-a541-37c43557e60c']",
+      "path": "$.objects[0].object_refs",
+      "code": "OBJECT_REFS_COVERAGE"
+    }
+  ],
+  "warnings": [
+    {
+      "layer": "semantic-lint",
+      "severity": "warning",
+      "message": "Malware name 'malicious.dll' looks like a filename. This can still be syntactically valid STIX, but the source report should be reviewed to confirm that it is truly a named malware object.",
+      "path": "$.objects[1].name",
+      "code": "MALWARE_NAME_LOOKS_LIKE_FILE"
+    }
+  ]
+}

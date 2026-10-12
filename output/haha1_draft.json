@@ -1,0 +1,108 @@
+{
+  "type": "bundle",
+  "id": "bundle--UUID",
+  "spec_version": "2.1",
+  "objects": [
+    {
+      "type": "report",
+      "id": "report--UUID-1",
+      "spec_version": "2.1",
+      "created": "2026-09-29T17:39:12Z",
+      "modified": "2026-09-29T17:39:12Z",
+      "published": "2026-09-29T17:39:12Z",
+      "report_types": [
+        "threat-report"
+      ],
+      "name": "Malware Loader and PowerShell Execution Report",
+      "object_refs": [
+        "malware--UUID-1",
+        "indicator--UUID-1",
+        "indicator--UUID-2",
+        "indicator--UUID-3",
+        "attack-pattern--UUID-1"
+      ]
+    },
+    {
+      "type": "malware",
+      "id": "malware--UUID-1",
+      "spec_version": "2.1",
+      "created": "2026-09-29T17:39:12Z",
+      "modified": "2026-09-29T17:39:12Z",
+      "name": "malicious.dll",
+      "is_family": false
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--UUID-1",
+      "spec_version": "2.1",
+      "created": "2026-09-29T17:39:12Z",
+      "modified": "2026-09-29T17:39:12Z",
+      "pattern": "[file:hashes.'SHA-256' = '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef']",
+      "pattern_type": "stix",
+      "valid_from": "2026-09-29T17:39:12Z"
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--UUID-2",
+      "spec_version": "2.1",
+      "created": "2026-09-29T17:39:12Z",
+      "modified": "2026-09-29T17:39:12Z",
+      "pattern": "[ipv4-addr:value = '185.10.20.30']",
+      "pattern_type": "stix",
+      "valid_from": "2026-09-29T17:39:12Z"
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--UUID-3",
+      "spec_version": "2.1",
+      "created": "2026-09-29T17:39:12Z",
+      "modified": "2026-09-29T17:39:12Z",
+      "pattern": "[domain-name:value = 'update-example.com']",
+      "pattern_type": "stix",
+      "valid_from": "2026-09-29T17:39:12Z"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--UUID-1",
+      "spec_version": "2.1",
+      "created": "2026-09-29T17:39:12Z",
+      "modified": "2026-09-29T17:39:12Z",
+      "relationship_type": "communicates-with",
+      "source_ref": "malware--UUID-1",
+      "target_ref": "indicator--UUID-2"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--UUID-2",
+      "spec_version": "2.1",
+      "created": "2026-09-29T17:39:12Z",
+      "modified": "2026-09-29T17:39:12Z",
+      "relationship_type": "uses",
+      "source_ref": "malware--UUID-1",
+      "target_ref": "indicator--UUID-3"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--UUID-3",
+      "spec_version": "2.1",
+      "created": "2026-09-29T17:39:12Z",
+      "modified": "2026-09-29T17:39:12Z",
+      "relationship_type": "uses",
+      "source_ref": "malware--UUID-1",
+      "target_ref": "indicator--UUID-1"
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--UUID-1",
+      "spec_version": "2.1",
+      "created": "2026-09-29T17:39:12Z",
+      "modified": "2026-09-29T17:39:12Z",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1059.001"
+        }
+      ]
+    }
+  ]
+}

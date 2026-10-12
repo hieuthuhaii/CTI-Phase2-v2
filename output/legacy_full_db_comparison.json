@@ -1,0 +1,1670 @@
+{
+  "mode": "exact-clean-legacy-full-db-replay",
+  "legacy_semantics": {
+    "sourcebuild": {
+      "object_types": [
+        "attack-pattern",
+        "intrusion-set",
+        "malware",
+        "relationship",
+        "tool"
+      ],
+      "max_description_chars": 1200,
+      "attack_pattern_document": "external_id + name + description + tactics + platforms in one text",
+      "named_object_document": "name + aliases + description + platforms in one text",
+      "relationship_document": "resolved_source_name + relationship_type + resolved_target_name"
+    },
+    "embedding": {
+      "model": "all-MiniLM-L6-v2",
+      "normalize_embeddings": false
+    },
+    "chroma": {
+      "collection": "mitre",
+      "metric_override": false,
+      "query_type_filter": false
+    },
+    "rag": {
+      "sentences_per_chunk": 2,
+      "top_k_full_db_per_chunk": 3,
+      "dedupe": "whole retrieved item via json.dumps(sort_keys=True)",
+      "final_slice": "attack_patterns[:top_k], entities[:top_k], relationships[:top_k]"
+    }
+  },
+  "source_summary": {
+    "input": "C:\\CTI-Phase2\\enterprise-attack-18.1.json",
+    "output": "C:\\CTI-Phase2\\legacy_full_db_replay\\attack_rag_db",
+    "attempted_total_saved": 21695,
+    "attempted_by_type": {
+      "malware": 693,
+      "tool": 91,
+      "attack-pattern": 691,
+      "intrusion-set": 172,
+      "relationship": 20048
+    },
+    "actual_files_after_overwrite": 21670,
+    "actual_files_by_type": {
+      "tool": 91,
+      "attack-pattern": 666,
+      "intrusion-set": 172,
+      "relationship": 20048,
+      "malware": 693
+    },
+    "filename_overwrite_count": 25
+  },
+  "build_info": {
+    "model": "all-MiniLM-L6-v2",
+    "collection": "mitre",
+    "loaded_docs": 21670,
+    "source_files_seen": 21670,
+    "source_files_skipped": 0,
+    "normalized_embeddings": false,
+    "chroma_metric_override": false,
+    "collection_count": 21670
+  },
+  "retrieval": {
+    "chunks": [
+      "===== EXTRACTED_TEXT =====\nCybersecurity researchers have disclosed details of a new campaign that has used cracked software distribution sites as a distribution vector for a new version of a modular and stealthy loader known as CountLoader. The campaign \"uses CountLoader as the initial tool in a multistage attack for access, evasion, and delivery of additional malware families,\" Cyderes Howler Cell Threat Intelligence team said in an analysis.",
+      "CountLoader was previously documented by both Fortinet and Silent Push, detailing the loader's ability to push payloads like Cobalt Strike, AdaptixC2, PureHVNC RAT, Amatera Stealer, and PureMiner. The loader has been detected in the wild since at least June 2025.",
+      "The latest attack chain begins when unsuspecting users attempt to download cracked versions of legitimate software like Microsoft Word, which causes them to be redirected to a MediaFire link hosting a malicious ZIP archive, which contains an encrypted ZIP file and a Microsoft Word document with the password to open the second archive. Present within the ZIP file is a renamed legitimate Python interpreter (\"Setup.exe\") that has been configured to execute a malicious command to retrieve CountLoader 3.2 from a remote server using \"mshta.exe.\"\nTo establish persistence, the malware creates a scheduled task that mimics Google by using the name \"GoogleTaskSystem136.0.7023.12\" along with an identifier-like string.",
+      "It's configured to run every 30 minutes for 10 years by invoking \"mshta.exe\" with a fallback domain. It also checks if CrowdStrike's Falcon security tool is installed on the host by querying the antivirus list via Windows Management Instrumentation (WMI).",
+      "If the service is detected, the persistence command is tweaked to \"cmd.exe /c start /b mshta.exe <URL>.\" Otherwise, it directly reaches out to the URL using \"mshta.exe.\"\nCountLoader is equipped to profile the compromised host and fetch the next-stage payload. The newest version of the malware adds capabilities to propagate via removable USB drives and execute the malware directly in memory via \"mshta.exe\" or PowerShell.",
+      "The complete list of supported features is as follows-\n- Download an executable from a provided URL and execute it\n- Download a ZIP archive from a provided URL and executes either a Python-based module or an EXE file present within it\n- Download a DLL from a provided URL and run it via \"rundll32.exe\"\n- Download an MSI installer package and install it\n- Remove a scheduled task used by the loader\n- Collect and exfiltrate extensive system information\n- Spread via removable media by creating malicious shortcuts (LNK) next to their hidden original counterparts that, when launched, execute the original file and run the malware via \"mshta.exe\" with a C2 parameter\n- Directly launch \"mshta.exe\" against a provided URL\n- Execute a remote PowerShell payload in memory\nIn the attack chain observed by Cyderes, the final payload deployed by the CountLoader is an information stealer known as ACR Stealer, which is equipped to harvest sensitive data from infected hosts. \"This campaign highlights CountLoader's ongoing evolution and increased sophistication, reinforcing the need for proactive detection and layered defense strategies,\" Cyderes said.",
+      "\"Its ability to deliver ACR Stealer through a multi-stage process starting from Python library tampering to in-memory shellcode unpacking highlights a growing trend of signed binary abuse and fileless execution tactics.\"\nYouTube Ghost Network Delivers GachiLoader\nThe disclosure comes as Check Point disclosed details of a new, heavily obfuscated JavaScript malware loader dubbed GachiLoader that's written in Node.js. The malware is distributed by means of the YouTube Ghost Network, a network of compromised YouTube accounts that engage in malware distribution.",
+      "\"One variant of GachiLoader deploys a second-stage malware, Kidkadi, that implements a novel technique for Portable Executable (PE) injection,\" security researchers Sven Rath and Jaromír Hořejší said. \"This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload.\"\nAs many as 100 YouTube videos have been flagged as part of the campaign, amassing approximately 220,000 views.",
+      "These videos were uploaded from 39 compromised accounts, with the first video dating back to December 22, 2024. A majority of these videos have since been taken down by Google.",
+      "In at least one case, GachiLoader has served as a conduit for the Rhadamanthys information stealer malware. Like other loaders, GachiLoader is used to deploy additional payloads to an infected machine, while simultaneously performing a series of anti-analysis checks to fly under the radar.",
+      "It also verifies if it's running in an elevated context by executing the \"net session\" command. In the event the execution fails, it attempts to start itself with admin privileges, which, in turn, triggers a User Account Control (UAC) prompt.",
+      "There are high chances that the victim will allow it to continue, as the malware is likely to be distributed through fake installers for popular software, as outlined in the case of CountLoader. In the last phase, the malware attempts to kill \"SecHealthUI.exe,\" a process associated with Microsoft Defender, and configures Defender exclusions to avoid the security solution from flagging malicious payloads staged in certain folders (e.g., C:\\Users\\, C:\\ProgramData\\, and C:\\Windows\\).",
+      "GachiLoader then proceeds to either directly fetch the final payload from a remote URL or employ another loader named \"kidkadi.node,\" which then loads the main malware by abusing Vectored Exception Handling. \"The threat actor behind GachiLoader demonstrated proficiency with Windows internals, coming up with a new variation of a known technique,\" Check Point said.",
+      "\"This highlights the need for security researchers to stay up-to-date with malware techniques such as PE injections and to proactively look for new ways in which malware authors try to evade detection.\""
+    ],
+    "chunk_results": [
+      {
+        "chunk_index": 0,
+        "chunk": "===== EXTRACTED_TEXT =====\nCybersecurity researchers have disclosed details of a new campaign that has used cracked software distribution sites as a distribution vector for a new version of a modular and stealthy loader known as CountLoader. The campaign \"uses CountLoader as the initial tool in a multistage attack for access, evasion, and delivery of additional malware families,\" Cyderes Howler Cell Threat Intelligence team said in an analysis.",
+        "top_k_full_db": [
+          {
+            "text": "HexEval Loader. Aliases: HexEval Loader. [HexEval Loader]( is a hex-encoded loader that collects host data, decodes follow-on scripts and acts as a downloader for the [BeaverTail]( malware. [HexEval Loader]( was first reported in April 2025. [HexEval Loader]( has previously been leveraged by North Korea-affiliated threat actors identified as [Contagious Interview]( [HexEval Loader]( has been delivered to victims through code repository sites utilizing typosquatting naming conventions of various npm packages. Platforms: Linux, macOS, Windows",
+            "metadata": {
+              "aliases": "HexEval Loader",
+              "id": "malware--3d7048f1-012e-468c-a18b-1bf98037d62c",
+              "source_file": "HexEval_Loader.json",
+              "name": "HexEval Loader",
+              "doc_name": "HexEval Loader",
+              "type": "malware",
+              "platforms": "Linux, macOS, Windows"
+            }
+          },
+          {
+            "text": "Power Loader. Aliases: . [Power Loader]( is modular code sold in the cybercrime market used as a downloader in malware families such as Carberp, Redyms and Gapz. Platforms:",
+            "metadata": {
+              "type": "malware",
+              "id": "malware--0a9c51e0-825d-4b9b-969d-ce86ed8ce3c3",
+              "source_file": "Power_Loader.json",
+              "doc_name": "Power Loader",
+              "name": "Power Loader"
+            }
+          },
+          {
+            "text": "XORIndex Loader. Aliases: XORIndex Loader. [XORIndex Loader]( is a XOR-encoded loader that collects host data, decodes follow-on scripts and acts as a downloader for the [BeaverTail]( malware. [XORIndex Loader]( was first reported in June 2025. [XORIndex Loader]( has been leveraged by North Korea-affiliated threat actors identified as [Contagious Interview]( [XORIndex Loader]( has been delivered to victims through code repository sites utilizing typo squatting naming conventions of various npm packages. Platforms: Windows",
+            "metadata": {
+              "aliases": "XORIndex Loader",
+              "type": "malware",
+              "source_file": "XORIndex_Loader.json",
+              "name": "XORIndex Loader",
+              "id": "malware--fedd9fcd-1f9c-4be0-9d84-f31e88eb6664",
+              "platforms": "Windows",
+              "doc_name": "XORIndex Loader"
+            }
+          }
+        ]
+      },
+      {
+        "chunk_index": 1,
+        "chunk": "CountLoader was previously documented by both Fortinet and Silent Push, detailing the loader's ability to push payloads like Cobalt Strike, AdaptixC2, PureHVNC RAT, Amatera Stealer, and PureMiner. The loader has been detected in the wild since at least June 2025.",
+        "top_k_full_db": [
+          {
+            "text": "Starloader. Aliases: Starloader. [Starloader]( is a loader component that has been observed loading [Felismus]( and associated tools. Platforms: Windows",
+            "metadata": {
+              "aliases": "Starloader",
+              "type": "malware",
+              "source_file": "Starloader.json",
+              "platforms": "Windows",
+              "doc_name": "Starloader",
+              "name": "Starloader",
+              "id": "malware--96566860-9f11-4b6f-964d-1c924e4f24a4"
+            }
+          },
+          {
+            "text": "GuLoader uses System Checks",
+            "metadata": {
+              "type": "relationship",
+              "source_ref": "malware--45c759ac-b490-48bb-80d4-c8eee3431027",
+              "id": "relationship--4cacddfb-d437-4495-bacb-08b316814c1d",
+              "source_file": "relationship--4cacddfb-d437-4495-bacb-08b316814c1d.json",
+              "relationship_type": "uses",
+              "doc_name": "relationship--4cacddfb-d437-4495-bacb-08b316814c1d.json",
+              "target_ref": "attack-pattern--29be378d-262d-4e99-b00d-852d573628e6"
+            }
+          },
+          {
+            "text": "GuLoader uses Spearphishing Link",
+            "metadata": {
+              "source_ref": "malware--45c759ac-b490-48bb-80d4-c8eee3431027",
+              "source_file": "relationship--148f4700-9a24-4729-af76-5ff9eafb997c.json",
+              "relationship_type": "uses",
+              "type": "relationship",
+              "doc_name": "relationship--148f4700-9a24-4729-af76-5ff9eafb997c.json",
+              "target_ref": "attack-pattern--2b742742-28c3-4e1b-bab7-8350d6300fa7",
+              "id": "relationship--148f4700-9a24-4729-af76-5ff9eafb997c"
+            }
+          }
+        ]
+      },
+      {
+        "chunk_index": 2,
+        "chunk": "The latest attack chain begins when unsuspecting users attempt to download cracked versions of legitimate software like Microsoft Word, which causes them to be redirected to a MediaFire link hosting a malicious ZIP archive, which contains an encrypted ZIP file and a Microsoft Word document with the password to open the second archive. Present within the ZIP file is a renamed legitimate Python interpreter (\"Setup.exe\") that has been configured to execute a malicious command to retrieve CountLoader 3.2 from a remote server using \"mshta.exe.\"\nTo establish persistence, the malware creates a scheduled task that mimics Google by using the name \"GoogleTaskSystem136.0.7023.12\" along with an identifier-like string.",
+        "top_k_full_db": [
+          {
+            "text": "T1036.003 Rename Legitimate Utilities. Adversaries may rename legitimate / system utilities to try to evade security mechanisms concerning the usage of those utilities. Security monitoring and control mechanisms may be in place for legitimate utilities adversaries are capable of abusing, including both built-in binaries and tools such as PSExec, AutoHotKey, and IronPython. It may be possible to bypass those security mechanisms by renaming the utility prior to utilization (ex: rename rundll32.exe ). An alternative case occurs when a legitimate utility is copied or moved to a different directory and renamed to avoid detections based on these utilities executing from non-standard paths. Tactics: Defense Evasion. Platforms: Linux, macOS, Windows",
+            "metadata": {
+              "platforms": "Linux, macOS, Windows",
+              "technique_id": "T1036.003",
+              "name": "Rename Legitimate Utilities",
+              "tactics": "Defense Evasion",
+              "type": "attack-pattern",
+              "id": "attack-pattern--bd5b58a4-a52d-4a29-bc0d-3f1d3968eb6b",
+              "source_file": "Rename_Legitimate_Utilities.json",
+              "doc_name": "Rename Legitimate Utilities"
+            }
+          },
+          {
+            "text": "User Execution – Malicious Link (click → suspicious egress → download/write → follow-on activity) detects Malicious Link",
+            "metadata": {
+              "source_ref": "x-mitre-detection-strategy--b977bf63-8fe2-4538-b4f2-0098fe26d67b",
+              "source_file": "relationship--8f834d41-f4f4-4662-88a2-bfe298515b91.json",
+              "target_ref": "attack-pattern--ef67e13e-5598-4adc-bdb2-998225874fa9",
+              "type": "relationship",
+              "id": "relationship--8f834d41-f4f4-4662-88a2-bfe298515b91",
+              "relationship_type": "detects",
+              "doc_name": "relationship--8f834d41-f4f4-4662-88a2-bfe298515b91.json"
+            }
+          },
+          {
+            "text": "User Execution – Malicious File via download/open → spawn chain (T1204.002) detects Malicious File",
+            "metadata": {
+              "target_ref": "attack-pattern--232b7f21-adf9-4b42-b936-b9d6f7df856e",
+              "doc_name": "relationship--407375dd-0cc3-4eb4-9dd5-f92a9040b349.json",
+              "source_file": "relationship--407375dd-0cc3-4eb4-9dd5-f92a9040b349.json",
+              "relationship_type": "detects",
+              "id": "relationship--407375dd-0cc3-4eb4-9dd5-f92a9040b349",
+              "type": "relationship",
+              "source_ref": "x-mitre-detection-strategy--e2023eb5-d813-4a08-985e-e8c998672037"
+            }
+          }
+        ]
+      },
+      {
+        "chunk_index": 3,
+        "chunk": "It's configured to run every 30 minutes for 10 years by invoking \"mshta.exe\" with a fallback domain. It also checks if CrowdStrike's Falcon security tool is installed on the host by querying the antivirus list via Windows Management Instrumentation (WMI).",
+        "top_k_full_db": [
+          {
+            "text": "INC Ransomware uses Windows Management Instrumentation",
+            "metadata": {
+              "relationship_type": "uses",
+              "id": "relationship--5e0bb60b-21e7-4913-862b-61f8831c1732",
+              "type": "relationship",
+              "doc_name": "relationship--5e0bb60b-21e7-4913-862b-61f8831c1732.json",
+              "source_ref": "malware--f25d4207-25b2-4bb0-a17a-403943c670ad",
+              "source_file": "relationship--5e0bb60b-21e7-4913-862b-61f8831c1732.json",
+              "target_ref": "attack-pattern--01a5a209-b94c-450b-b7f9-946497d91055"
+            }
+          },
+          {
+            "text": "Avaddon uses Windows Management Instrumentation",
+            "metadata": {
+              "source_file": "relationship--b26c15f9-0679-402b-bcf5-bdae40921f93.json",
+              "source_ref": "malware--58c5a3a1-928f-4094-9e98-a5a4e56dd5f3",
+              "target_ref": "attack-pattern--01a5a209-b94c-450b-b7f9-946497d91055",
+              "type": "relationship",
+              "doc_name": "relationship--b26c15f9-0679-402b-bcf5-bdae40921f93.json",
+              "relationship_type": "uses",
+              "id": "relationship--b26c15f9-0679-402b-bcf5-bdae40921f93"
+            }
+          },
+          {
+            "text": "Stealth Falcon uses Windows Management Instrumentation",
+            "metadata": {
+              "doc_name": "relationship--94b4648a-4108-468c-be51-cca365fd97ac.json",
+              "target_ref": "attack-pattern--01a5a209-b94c-450b-b7f9-946497d91055",
+              "id": "relationship--94b4648a-4108-468c-be51-cca365fd97ac",
+              "type": "relationship",
+              "relationship_type": "uses",
+              "source_file": "relationship--94b4648a-4108-468c-be51-cca365fd97ac.json",
+              "source_ref": "intrusion-set--894aab42-3371-47b1-8859-a4a074c804c8"
+            }
+          }
+        ]
+      },
+      {
+        "chunk_index": 4,
+        "chunk": "If the service is detected, the persistence command is tweaked to \"cmd.exe /c start /b mshta.exe <URL>.\" Otherwise, it directly reaches out to the URL using \"mshta.exe.\"\nCountLoader is equipped to profile the compromised host and fetch the next-stage payload. The newest version of the malware adds capabilities to propagate via removable USB drives and execute the malware directly in memory via \"mshta.exe\" or PowerShell.",
+        "top_k_full_db": [
+          {
+            "text": "T1569.002 Service Execution. Adversaries may abuse the Windows service control manager to execute malicious commands or payloads. The Windows service control manager ( services.exe ) is an interface to manage and manipulate services. The service control manager is accessible to users via GUI components as well as system utilities such as sc.exe and [Net]( [PsExec]( can also be used to execute commands or payloads via a temporary Windows service created through the service control manager API. Tools such as [PsExec]( and sc.exe can accept remote servers as arguments and may be used to conduct remote execution. Adversaries may leverage these mechanisms to execute malicious content. This can be done by either executing a new or modified service. This technique is the execution used in conjunction with [Windows Service]( during service persistence or privilege escalation. Tactics: Execution. Platforms: Windows",
+            "metadata": {
+              "name": "Service Execution",
+              "platforms": "Windows",
+              "type": "attack-pattern",
+              "tactics": "Execution",
+              "technique_id": "T1569.002",
+              "doc_name": "Service Execution",
+              "source_file": "Service_Execution.json",
+              "id": "attack-pattern--f1951e8a-500e-4a26-8803-76d95c4554b4"
+            }
+          },
+          {
+            "text": "T1543.003 Windows Service. Adversaries may create or modify Windows services to repeatedly execute malicious payloads as part of persistence. When Windows boots up, it starts programs or applications called services that perform background system functions. Windows service configuration information, including the file path to the service's executable or recovery programs/commands, is stored in the Windows Registry. Adversaries may install a new service or modify an existing service to execute at startup in order to persist on a system. Service configurations can be set or modified using system utilities (such as sc.exe), by directly modifying the Registry, or by interacting directly with the Windows API. Adversaries may also use services to install and execute malicious drivers. For example, after dropping a driver file (ex: `.sys`) to disk, the payload can be loaded and registered via [Native API]( functions such as `CreateServiceW()` (or manually via functions such as `ZwLoadDriver()` and `ZwSetValueKey()`), by creating the required service Registry values (i.e. [Modify Registry]( or by using command-line utilities such as `PnPUtil.exe`. Adversaries may leverage these drivers as [Rootkit]( to hide the pres Tactics: Persistence, Privilege Escalation. Platforms: Windows",
+            "metadata": {
+              "type": "attack-pattern",
+              "technique_id": "T1543.003",
+              "id": "attack-pattern--2959d63f-73fd-46a1-abd2-109d7dcede32",
+              "platforms": "Windows",
+              "tactics": "Persistence, Privilege Escalation",
+              "source_file": "Windows_Service.json",
+              "name": "Windows Service",
+              "doc_name": "Windows Service"
+            }
+          },
+          {
+            "text": "ThreatNeedle uses Windows Service",
+            "metadata": {
+              "target_ref": "attack-pattern--2959d63f-73fd-46a1-abd2-109d7dcede32",
+              "type": "relationship",
+              "source_ref": "malware--16040b1c-ed28-4850-9d8f-bb8b81c42092",
+              "doc_name": "relationship--451e231b-a523-4ee9-be5e-1e80cef9c8fa.json",
+              "id": "relationship--451e231b-a523-4ee9-be5e-1e80cef9c8fa",
+              "source_file": "relationship--451e231b-a523-4ee9-be5e-1e80cef9c8fa.json",
+              "relationship_type": "uses"
+            }
+          }
+        ]
+      },
+      {
+        "chunk_index": 5,
+        "chunk": "The complete list of supported features is as follows-\n- Download an executable from a provided URL and execute it\n- Download a ZIP archive from a provided URL and executes either a Python-based module or an EXE file present within it\n- Download a DLL from a provided URL and run it via \"rundll32.exe\"\n- Download an MSI installer package and install it\n- Remove a scheduled task used by the loader\n- Collect and exfiltrate extensive system information\n- Spread via removable media by creating malicious shortcuts (LNK) next to their hidden original counterparts that, when launched, execute the original file and run the malware via \"mshta.exe\" with a C2 parameter\n- Directly launch \"mshta.exe\" against a provided URL\n- Execute a remote PowerShell payload in memory\nIn the attack chain observed by Cyderes, the final payload deployed by the CountLoader is an information stealer known as ACR Stealer, which is equipped to harvest sensitive data from infected hosts. \"This campaign highlights CountLoader's ongoing evolution and increased sophistication, reinforcing the need for proactive detection and layered defense strategies,\" Cyderes said.",
+        "top_k_full_db": [
+          {
+            "text": "T1218.007 Msiexec. Adversaries may abuse msiexec.exe to proxy execution of malicious payloads. Msiexec.exe is the command-line utility for the Windows Installer and is thus commonly associated with executing installation packages (.msi). The Msiexec.exe binary may also be digitally signed by Microsoft. Adversaries may abuse msiexec.exe to launch local or network accessible MSI files. Msiexec.exe can also execute DLLs. Since it may be signed and native on Windows systems, msiexec.exe can be used to bypass application control solutions that do not account for its potential abuse. Msiexec.exe execution may also be elevated to SYSTEM privileges if the AlwaysInstallElevated policy is enabled. Tactics: Defense Evasion. Platforms: Windows",
+            "metadata": {
+              "type": "attack-pattern",
+              "source_file": "Msiexec.json",
+              "name": "Msiexec",
+              "platforms": "Windows",
+              "technique_id": "T1218.007",
+              "tactics": "Defense Evasion",
+              "id": "attack-pattern--365be77f-fc0e-42ee-bac8-4faf806d9336",
+              "doc_name": "Msiexec"
+            }
+          },
+          {
+            "text": "T1218.003 CMSTP. Adversaries may abuse CMSTP to proxy execution of malicious code. The Microsoft Connection Manager Profile Installer (CMSTP.exe) is a command-line program used to install Connection Manager service profiles. CMSTP.exe accepts an installation information file (INF) as a parameter and installs a service profile leveraged for remote access connections. Adversaries may supply CMSTP.exe with INF files infected with malicious commands. Similar to [Regsvr32]( / ”Squiblydoo”, CMSTP.exe may be abused to load and execute DLLs and/or COM scriptlets (SCT) from remote servers. This execution may also bypass AppLocker and other application control defenses since CMSTP.exe is a legitimate binary that may be signed by Microsoft. CMSTP.exe can also be abused to [Bypass User Account Control]( and execute arbitrary commands from a malicious INF through an auto-elevated COM interface. Tactics: Defense Evasion. Platforms: Windows",
+            "metadata": {
+              "technique_id": "T1218.003",
+              "type": "attack-pattern",
+              "name": "CMSTP",
+              "source_file": "CMSTP.json",
+              "id": "attack-pattern--4cbc6a62-9e34-4f94-8a19-5c1a11392a49",
+              "doc_name": "CMSTP",
+              "platforms": "Windows",
+              "tactics": "Defense Evasion"
+            }
+          },
+          {
+            "text": "T1218.002 Control Panel. Adversaries may abuse control.exe to proxy execution of malicious payloads. The Windows Control Panel process binary (control.exe) handles execution of Control Panel items, which are utilities that allow users to view and adjust computer settings. Control Panel items are registered executable (.exe) or Control Panel (.cpl) files, the latter are actually renamed dynamic-link library (.dll) files that export a CPlApplet function. For ease of use, Control Panel items typically include graphical menus available to users after being registered and loaded into the Control Panel. Control Panel items can be executed directly from the command line, programmatically via an application programming interface (API) call, or by simply double-clicking the file. Malicious Control Panel items can be delivered via [Phishing]( campaigns or executed as part of multi-stage malware. Control Panel items, specifically CPL files, may also bypass application and/or file extension allow lists. Adversaries may also rename malicious DLL files (.dll) with Control Panel file extensions (.cpl) and register them to HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Control Panel\\Cpls . Even when these registered DLLs  Tactics: Defense Evasion. Platforms: Windows",
+            "metadata": {
+              "technique_id": "T1218.002",
+              "name": "Control Panel",
+              "platforms": "Windows",
+              "id": "attack-pattern--4ff5d6a8-c062-4c68-a778-36fc5edd564f",
+              "doc_name": "Control Panel",
+              "source_file": "Control_Panel.json",
+              "tactics": "Defense Evasion",
+              "type": "attack-pattern"
+            }
+          }
+        ]
+      },
+      {
+        "chunk_index": 6,
+        "chunk": "\"Its ability to deliver ACR Stealer through a multi-stage process starting from Python library tampering to in-memory shellcode unpacking highlights a growing trend of signed binary abuse and fileless execution tactics.\"\nYouTube Ghost Network Delivers GachiLoader\nThe disclosure comes as Check Point disclosed details of a new, heavily obfuscated JavaScript malware loader dubbed GachiLoader that's written in Node.js. The malware is distributed by means of the YouTube Ghost Network, a network of compromised YouTube accounts that engage in malware distribution.",
+        "top_k_full_db": [
+          {
+            "text": "GuLoader. Aliases: GuLoader. [GuLoader]( is a file downloader that has been used since at least December 2019 to distribute a variety of remote administration tool (RAT) malware, including [NETWIRE]( [Agent Tesla]( [NanoCore]( FormBook, and Parallax RAT. Platforms: Windows",
+            "metadata": {
+              "doc_name": "GuLoader",
+              "aliases": "GuLoader",
+              "platforms": "Windows",
+              "id": "malware--45c759ac-b490-48bb-80d4-c8eee3431027",
+              "name": "GuLoader",
+              "type": "malware",
+              "source_file": "GuLoader.json"
+            }
+          },
+          {
+            "text": "GuLoader uses Malicious Link",
+            "metadata": {
+              "source_ref": "malware--45c759ac-b490-48bb-80d4-c8eee3431027",
+              "type": "relationship",
+              "target_ref": "attack-pattern--ef67e13e-5598-4adc-bdb2-998225874fa9",
+              "id": "relationship--ba79589f-f4e2-497b-b25b-a6a0abf3eedd",
+              "doc_name": "relationship--ba79589f-f4e2-497b-b25b-a6a0abf3eedd.json",
+              "relationship_type": "uses",
+              "source_file": "relationship--ba79589f-f4e2-497b-b25b-a6a0abf3eedd.json"
+            }
+          },
+          {
+            "text": "GuLoader uses Malicious File",
+            "metadata": {
+              "target_ref": "attack-pattern--232b7f21-adf9-4b42-b936-b9d6f7df856e",
+              "source_ref": "malware--45c759ac-b490-48bb-80d4-c8eee3431027",
+              "type": "relationship",
+              "doc_name": "relationship--fa777c92-0431-4916-9527-4077e8b10559.json",
+              "source_file": "relationship--fa777c92-0431-4916-9527-4077e8b10559.json",
+              "relationship_type": "uses",
+              "id": "relationship--fa777c92-0431-4916-9527-4077e8b10559"
+            }
+          }
+        ]
+      },
+      {
+        "chunk_index": 7,
+        "chunk": "\"One variant of GachiLoader deploys a second-stage malware, Kidkadi, that implements a novel technique for Portable Executable (PE) injection,\" security researchers Sven Rath and Jaromír Hořejší said. \"This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload.\"\nAs many as 100 YouTube videos have been flagged as part of the campaign, amassing approximately 220,000 views.",
+        "top_k_full_db": [
+          {
+            "text": "GuLoader uses Malicious File",
+            "metadata": {
+              "id": "relationship--fa777c92-0431-4916-9527-4077e8b10559",
+              "source_file": "relationship--fa777c92-0431-4916-9527-4077e8b10559.json",
+              "source_ref": "malware--45c759ac-b490-48bb-80d4-c8eee3431027",
+              "doc_name": "relationship--fa777c92-0431-4916-9527-4077e8b10559.json",
+              "relationship_type": "uses",
+              "target_ref": "attack-pattern--232b7f21-adf9-4b42-b936-b9d6f7df856e",
+              "type": "relationship"
+            }
+          },
+          {
+            "text": "GuLoader uses Malicious Link",
+            "metadata": {
+              "source_file": "relationship--ba79589f-f4e2-497b-b25b-a6a0abf3eedd.json",
+              "source_ref": "malware--45c759ac-b490-48bb-80d4-c8eee3431027",
+              "relationship_type": "uses",
+              "id": "relationship--ba79589f-f4e2-497b-b25b-a6a0abf3eedd",
+              "doc_name": "relationship--ba79589f-f4e2-497b-b25b-a6a0abf3eedd.json",
+              "type": "relationship",
+              "target_ref": "attack-pattern--ef67e13e-5598-4adc-bdb2-998225874fa9"
+            }
+          },
+          {
+            "text": "Gamaredon Group uses Upload Malware",
+            "metadata": {
+              "doc_name": "relationship--4973197d-b2b7-4da2-ad4f-245beca0b389.json",
+              "source_file": "relationship--4973197d-b2b7-4da2-ad4f-245beca0b389.json",
+              "type": "relationship",
+              "relationship_type": "uses",
+              "source_ref": "intrusion-set--2e290bfe-93b5-48ce-97d6-edcd6d32b7cf",
+              "id": "relationship--4973197d-b2b7-4da2-ad4f-245beca0b389",
+              "target_ref": "attack-pattern--3ee16395-03f0-4690-a32e-69ce9ada0f9e"
+            }
+          }
+        ]
+      },
+      {
+        "chunk_index": 8,
+        "chunk": "These videos were uploaded from 39 compromised accounts, with the first video dating back to December 22, 2024. A majority of these videos have since been taken down by Google.",
+        "top_k_full_db": [
+          {
+            "text": "T1125 Video Capture. An adversary can leverage a computer's peripheral devices (e.g., integrated cameras or webcams) or applications (e.g., video call services) to capture video recordings for the purpose of gathering information. Images may also be captured from devices or applications, potentially in specified intervals, in lieu of video files. Malware or scripts may be used to interact with the devices through an available API provided by the operating system or an application to capture video or images. Video or image files may be written to disk and exfiltrated later. This technique differs from [Screen Capture]( due to use of specific devices or applications for video recording rather than capturing the victim's screen. In macOS, there are a few different malware samples that record the user's webcam such as FruitFly and Proton. Tactics: Collection. Platforms: Windows, macOS, Linux",
+            "metadata": {
+              "platforms": "Windows, macOS, Linux",
+              "doc_name": "Video Capture",
+              "technique_id": "T1125",
+              "tactics": "Collection",
+              "name": "Video Capture",
+              "type": "attack-pattern",
+              "source_file": "Video_Capture.json",
+              "id": "attack-pattern--6faf650d-bf31-4eb4-802d-1000cf38efaf"
+            }
+          },
+          {
+            "text": "Detection of Abused or Compromised Cloud Accounts for Access and Persistence detects Cloud Accounts",
+            "metadata": {
+              "target_ref": "attack-pattern--f232fa7a-025c-4d43-abc7-318e81a73d65",
+              "id": "relationship--c5962368-c8b3-4270-822c-dd3f1afe1d01",
+              "source_file": "relationship--c5962368-c8b3-4270-822c-dd3f1afe1d01.json",
+              "relationship_type": "detects",
+              "source_ref": "x-mitre-detection-strategy--a1a9e316-145a-4744-a594-7decc23c543d",
+              "doc_name": "relationship--c5962368-c8b3-4270-822c-dd3f1afe1d01.json",
+              "type": "relationship"
+            }
+          },
+          {
+            "text": "T1593.001 Social Media. Adversaries may search social media for information about victims that can be used during targeting. Social media sites may contain various information about a victim organization, such as business announcements as well as information about the roles, locations, and interests of staff. Adversaries may search in different social media sites depending on what information they seek to gather. Threat actors may passively harvest data from these sites, as well as use information gathered to create fake profiles/groups to elicit victim’s into revealing specific information (i.e. [Spearphishing Service]( Cyware Social Media) Information from these sources may reveal opportunities for other forms of reconnaissance (ex: [Phishing for Information]( or [Search Open Technical Databases]( establishing operational resources (ex: [Establish Accounts]( or [Compromise Accounts]( and/or initial access (ex: [Spearphishing via Service]( Tactics: Reconnaissance. Platforms: PRE",
+            "metadata": {
+              "id": "attack-pattern--bbe5b322-e2af-4a5e-9625-a4e62bf84ed3",
+              "technique_id": "T1593.001",
+              "doc_name": "Social Media",
+              "source_file": "Social_Media.json",
+              "type": "attack-pattern",
+              "tactics": "Reconnaissance",
+              "name": "Social Media",
+              "platforms": "PRE"
+            }
+          }
+        ]
+      },
+      {
+        "chunk_index": 9,
+        "chunk": "In at least one case, GachiLoader has served as a conduit for the Rhadamanthys information stealer malware. Like other loaders, GachiLoader is used to deploy additional payloads to an infected machine, while simultaneously performing a series of anti-analysis checks to fly under the radar.",
+        "top_k_full_db": [
+          {
+            "text": "GuLoader uses Malicious File",
+            "metadata": {
+              "doc_name": "relationship--fa777c92-0431-4916-9527-4077e8b10559.json",
+              "source_file": "relationship--fa777c92-0431-4916-9527-4077e8b10559.json",
+              "source_ref": "malware--45c759ac-b490-48bb-80d4-c8eee3431027",
+              "type": "relationship",
+              "id": "relationship--fa777c92-0431-4916-9527-4077e8b10559",
+              "target_ref": "attack-pattern--232b7f21-adf9-4b42-b936-b9d6f7df856e",
+              "relationship_type": "uses"
+            }
+          },
+          {
+            "text": "GuLoader. Aliases: GuLoader. [GuLoader]( is a file downloader that has been used since at least December 2019 to distribute a variety of remote administration tool (RAT) malware, including [NETWIRE]( [Agent Tesla]( [NanoCore]( FormBook, and Parallax RAT. Platforms: Windows",
+            "metadata": {
+              "aliases": "GuLoader",
+              "doc_name": "GuLoader",
+              "source_file": "GuLoader.json",
+              "name": "GuLoader",
+              "id": "malware--45c759ac-b490-48bb-80d4-c8eee3431027",
+              "platforms": "Windows",
+              "type": "malware"
+            }
+          },
+          {
+            "text": "GuLoader uses System Checks",
+            "metadata": {
+              "relationship_type": "uses",
+              "type": "relationship",
+              "target_ref": "attack-pattern--29be378d-262d-4e99-b00d-852d573628e6",
+              "id": "relationship--4cacddfb-d437-4495-bacb-08b316814c1d",
+              "source_file": "relationship--4cacddfb-d437-4495-bacb-08b316814c1d.json",
+              "source_ref": "malware--45c759ac-b490-48bb-80d4-c8eee3431027",
+              "doc_name": "relationship--4cacddfb-d437-4495-bacb-08b316814c1d.json"
+            }
+          }
+        ]
+      },
+      {
+        "chunk_index": 10,
+        "chunk": "It also verifies if it's running in an elevated context by executing the \"net session\" command. In the event the execution fails, it attempts to start itself with admin privileges, which, in turn, triggers a User Account Control (UAC) prompt.",
+        "top_k_full_db": [
+          {
+            "text": "T1548.002 Bypass User Account Control. Adversaries may bypass UAC mechanisms to elevate process privileges on system. Windows User Account Control (UAC) allows a program to elevate its privileges (tracked as integrity levels ranging from low to high) to perform a task under administrator-level permissions, possibly by prompting the user for confirmation. The impact to the user ranges from denying the operation under high enforcement to allowing the user to perform the action if they are in the local administrators group and click through the prompt or allowing them to enter an administrator password to complete the action. If the UAC protection level of a computer is set to anything but the highest level, certain Windows programs can elevate privileges or execute some elevated [Component Object Model]( objects without prompting the user through the UAC notification box. An example of this is use of [Rundll32]( to load a specifically crafted DLL which loads an auto-elevated [Component Object Model]( object and performs a file operation in a protected directory which would typically require elevated access. Malicious software may also be injected into a trusted process to gain elevated privileges without prompting a user. Tactics: Privilege Escalation, Defense Evasion. Platforms: Windows",
+            "metadata": {
+              "technique_id": "T1548.002",
+              "tactics": "Privilege Escalation, Defense Evasion",
+              "name": "Bypass User Account Control",
+              "source_file": "Bypass_User_Account_Control.json",
+              "doc_name": "Bypass User Account Control",
+              "platforms": "Windows",
+              "id": "attack-pattern--120d5519-3098-4e1c-9191-2aa61232f073",
+              "type": "attack-pattern"
+            }
+          },
+          {
+            "text": "Execution Prevention mitigates Elevated Execution with Prompt",
+            "metadata": {
+              "source_file": "relationship--362b2f10-f599-4663-9cff-27932e11935a.json",
+              "type": "relationship",
+              "relationship_type": "mitigates",
+              "id": "relationship--362b2f10-f599-4663-9cff-27932e11935a",
+              "doc_name": "relationship--362b2f10-f599-4663-9cff-27932e11935a.json",
+              "source_ref": "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db",
+              "target_ref": "attack-pattern--b84903f0-c7d5-435d-a69e-de47cc3578c0"
+            }
+          },
+          {
+            "text": "T1056.002 GUI Input Capture. Adversaries may mimic common operating system GUI components to prompt users for credentials with a seemingly legitimate prompt. When programs are executed that need additional privileges than are present in the current user context, it is common for the operating system to prompt the user for proper credentials to authorize the elevated privileges for the task (ex: [Bypass User Account Control]( Adversaries may mimic this functionality to prompt users for credentials with a seemingly legitimate prompt for a number of reasons that mimic normal usage, such as a fake installer requiring additional access or a fake malware removal suite. This type of prompt can be used to collect credentials via various languages such as [AppleScript]( LogRhythm Do You Trust Oct 2014) and [PowerShell]( LogRhythm Do You Trust Oct 2014) On Linux systems adversaries may launch dialog boxes prompting users for credentials from malicious shell scripts or the command line (i.e. [Unix Shell]( Spoofing credential dialogs) Adversaries may also mimic common software authentication requests, such as those from browsers or email clients. This may also be paired with user activity monitoring (i.e., [Browser Inform Tactics: Collection, Credential Access. Platforms: macOS, Windows, Linux",
+            "metadata": {
+              "platforms": "macOS, Windows, Linux",
+              "tactics": "Collection, Credential Access",
+              "id": "attack-pattern--a2029942-0a85-4947-b23c-ca434698171d",
+              "doc_name": "GUI Input Capture",
+              "source_file": "GUI_Input_Capture.json",
+              "name": "GUI Input Capture",
+              "technique_id": "T1056.002",
+              "type": "attack-pattern"
+            }
+          }
+        ]
+      },
+      {
+        "chunk_index": 11,
+        "chunk": "There are high chances that the victim will allow it to continue, as the malware is likely to be distributed through fake installers for popular software, as outlined in the case of CountLoader. In the last phase, the malware attempts to kill \"SecHealthUI.exe,\" a process associated with Microsoft Defender, and configures Defender exclusions to avoid the security solution from flagging malicious payloads staged in certain folders (e.g., C:\\Users\\, C:\\ProgramData\\, and C:\\Windows\\).",
+        "top_k_full_db": [
+          {
+            "text": "Threat Group-3390 uses Upload Malware",
+            "metadata": {
+              "source_ref": "intrusion-set--fb366179-766c-4a4a-afa1-52bff1fd601c",
+              "id": "relationship--5beed1ca-321a-47b7-a16c-02905ad96364",
+              "source_file": "relationship--5beed1ca-321a-47b7-a16c-02905ad96364.json",
+              "relationship_type": "uses",
+              "target_ref": "attack-pattern--3ee16395-03f0-4690-a32e-69ce9ada0f9e",
+              "doc_name": "relationship--5beed1ca-321a-47b7-a16c-02905ad96364.json",
+              "type": "relationship"
+            }
+          },
+          {
+            "text": "UNC3886 uses Malware",
+            "metadata": {
+              "relationship_type": "uses",
+              "source_file": "relationship--2f45f81a-c4cf-4091-ac64-caaf5e925861.json",
+              "doc_name": "relationship--2f45f81a-c4cf-4091-ac64-caaf5e925861.json",
+              "id": "relationship--2f45f81a-c4cf-4091-ac64-caaf5e925861",
+              "source_ref": "intrusion-set--461b8e25-8f4a-4ea2-a4a8-e39df7ce6630",
+              "type": "relationship",
+              "target_ref": "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0"
+            }
+          },
+          {
+            "text": "UNC3886 uses Malware",
+            "metadata": {
+              "type": "relationship",
+              "doc_name": "relationship--a4bc3995-bd65-4a40-b7fc-088dcdddde0a.json",
+              "id": "relationship--a4bc3995-bd65-4a40-b7fc-088dcdddde0a",
+              "target_ref": "attack-pattern--7807d3a4-a885-4639-a786-c1ed41484970",
+              "relationship_type": "uses",
+              "source_ref": "intrusion-set--461b8e25-8f4a-4ea2-a4a8-e39df7ce6630",
+              "source_file": "relationship--a4bc3995-bd65-4a40-b7fc-088dcdddde0a.json"
+            }
+          }
+        ]
+      },
+      {
+        "chunk_index": 12,
+        "chunk": "GachiLoader then proceeds to either directly fetch the final payload from a remote URL or employ another loader named \"kidkadi.node,\" which then loads the main malware by abusing Vectored Exception Handling. \"The threat actor behind GachiLoader demonstrated proficiency with Windows internals, coming up with a new variation of a known technique,\" Check Point said.",
+        "top_k_full_db": [
+          {
+            "text": "GuLoader uses Malicious Link",
+            "metadata": {
+              "type": "relationship",
+              "source_ref": "malware--45c759ac-b490-48bb-80d4-c8eee3431027",
+              "relationship_type": "uses",
+              "doc_name": "relationship--ba79589f-f4e2-497b-b25b-a6a0abf3eedd.json",
+              "target_ref": "attack-pattern--ef67e13e-5598-4adc-bdb2-998225874fa9",
+              "id": "relationship--ba79589f-f4e2-497b-b25b-a6a0abf3eedd",
+              "source_file": "relationship--ba79589f-f4e2-497b-b25b-a6a0abf3eedd.json"
+            }
+          },
+          {
+            "text": "GuLoader uses Malicious File",
+            "metadata": {
+              "target_ref": "attack-pattern--232b7f21-adf9-4b42-b936-b9d6f7df856e",
+              "type": "relationship",
+              "relationship_type": "uses",
+              "doc_name": "relationship--fa777c92-0431-4916-9527-4077e8b10559.json",
+              "source_ref": "malware--45c759ac-b490-48bb-80d4-c8eee3431027",
+              "id": "relationship--fa777c92-0431-4916-9527-4077e8b10559",
+              "source_file": "relationship--fa777c92-0431-4916-9527-4077e8b10559.json"
+            }
+          },
+          {
+            "text": "GuLoader. Aliases: GuLoader. [GuLoader]( is a file downloader that has been used since at least December 2019 to distribute a variety of remote administration tool (RAT) malware, including [NETWIRE]( [Agent Tesla]( [NanoCore]( FormBook, and Parallax RAT. Platforms: Windows",
+            "metadata": {
+              "platforms": "Windows",
+              "name": "GuLoader",
+              "source_file": "GuLoader.json",
+              "doc_name": "GuLoader",
+              "type": "malware",
+              "id": "malware--45c759ac-b490-48bb-80d4-c8eee3431027",
+              "aliases": "GuLoader"
+            }
+          }
+        ]
+      },
+      {
+        "chunk_index": 13,
+        "chunk": "\"This highlights the need for security researchers to stay up-to-date with malware techniques such as PE injections and to proactively look for new ways in which malware authors try to evade detection.\"",
+        "top_k_full_db": [
+          {
+            "text": "Pre-compromise mitigates Malware",
+            "metadata": {
+              "doc_name": "relationship--6bf03275-b5bb-4c67-b3a6-5a4642d763e6.json",
+              "relationship_type": "mitigates",
+              "type": "relationship",
+              "id": "relationship--6bf03275-b5bb-4c67-b3a6-5a4642d763e6",
+              "target_ref": "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0",
+              "source_file": "relationship--6bf03275-b5bb-4c67-b3a6-5a4642d763e6.json",
+              "source_ref": "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc"
+            }
+          },
+          {
+            "text": "Pre-compromise mitigates Malware",
+            "metadata": {
+              "source_ref": "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc",
+              "source_file": "relationship--c6d22962-0e39-4339-a574-81e4891694a2.json",
+              "doc_name": "relationship--c6d22962-0e39-4339-a574-81e4891694a2.json",
+              "type": "relationship",
+              "relationship_type": "mitigates",
+              "target_ref": "attack-pattern--7807d3a4-a885-4639-a786-c1ed41484970",
+              "id": "relationship--c6d22962-0e39-4339-a574-81e4891694a2"
+            }
+          },
+          {
+            "text": "Antivirus/Antimalware mitigates Template Injection",
+            "metadata": {
+              "type": "relationship",
+              "id": "relationship--2357634d-3e93-41f3-90d5-91fe4d0deb7e",
+              "relationship_type": "mitigates",
+              "source_file": "relationship--2357634d-3e93-41f3-90d5-91fe4d0deb7e.json",
+              "source_ref": "course-of-action--a6a47a06-08fc-4ec4-bdc3-20373375ebb9",
+              "target_ref": "attack-pattern--dc31fe1e-d722-49da-8f5f-92c7b5aff534",
+              "doc_name": "relationship--2357634d-3e93-41f3-90d5-91fe4d0deb7e.json"
+            }
+          }
+        ]
+      }
+    ],
+    "all_raw_hits_count": 42,
+    "deduped_hits_count": 34,
+    "all_deduped_hits": [
+      {
+        "text": "HexEval Loader. Aliases: HexEval Loader. [HexEval Loader]( is a hex-encoded loader that collects host data, decodes follow-on scripts and acts as a downloader for the [BeaverTail]( malware. [HexEval Loader]( was first reported in April 2025. [HexEval Loader]( has previously been leveraged by North Korea-affiliated threat actors identified as [Contagious Interview]( [HexEval Loader]( has been delivered to victims through code repository sites utilizing typosquatting naming conventions of various npm packages. Platforms: Linux, macOS, Windows",
+        "metadata": {
+          "aliases": "HexEval Loader",
+          "id": "malware--3d7048f1-012e-468c-a18b-1bf98037d62c",
+          "source_file": "HexEval_Loader.json",
+          "name": "HexEval Loader",
+          "doc_name": "HexEval Loader",
+          "type": "malware",
+          "platforms": "Linux, macOS, Windows"
+        }
+      },
+      {
+        "text": "Power Loader. Aliases: . [Power Loader]( is modular code sold in the cybercrime market used as a downloader in malware families such as Carberp, Redyms and Gapz. Platforms:",
+        "metadata": {
+          "type": "malware",
+          "id": "malware--0a9c51e0-825d-4b9b-969d-ce86ed8ce3c3",
+          "source_file": "Power_Loader.json",
+          "doc_name": "Power Loader",
+          "name": "Power Loader"
+        }
+      },
+      {
+        "text": "XORIndex Loader. Aliases: XORIndex Loader. [XORIndex Loader]( is a XOR-encoded loader that collects host data, decodes follow-on scripts and acts as a downloader for the [BeaverTail]( malware. [XORIndex Loader]( was first reported in June 2025. [XORIndex Loader]( has been leveraged by North Korea-affiliated threat actors identified as [Contagious Interview]( [XORIndex Loader]( has been delivered to victims through code repository sites utilizing typo squatting naming conventions of various npm packages. Platforms: Windows",
+        "metadata": {
+          "aliases": "XORIndex Loader",
+          "type": "malware",
+          "source_file": "XORIndex_Loader.json",
+          "name": "XORIndex Loader",
+          "id": "malware--fedd9fcd-1f9c-4be0-9d84-f31e88eb6664",
+          "platforms": "Windows",
+          "doc_name": "XORIndex Loader"
+        }
+      },
+      {
+        "text": "Starloader. Aliases: Starloader. [Starloader]( is a loader component that has been observed loading [Felismus]( and associated tools. Platforms: Windows",
+        "metadata": {
+          "aliases": "Starloader",
+          "type": "malware",
+          "source_file": "Starloader.json",
+          "platforms": "Windows",
+          "doc_name": "Starloader",
+          "name": "Starloader",
+          "id": "malware--96566860-9f11-4b6f-964d-1c924e4f24a4"
+        }
+      },
+      {
+        "text": "GuLoader uses System Checks",
+        "metadata": {
+          "type": "relationship",
+          "source_ref": "malware--45c759ac-b490-48bb-80d4-c8eee3431027",
+          "id": "relationship--4cacddfb-d437-4495-bacb-08b316814c1d",
+          "source_file": "relationship--4cacddfb-d437-4495-bacb-08b316814c1d.json",
+          "relationship_type": "uses",
+          "doc_name": "relationship--4cacddfb-d437-4495-bacb-08b316814c1d.json",
+          "target_ref": "attack-pattern--29be378d-262d-4e99-b00d-852d573628e6"
+        }
+      },
+      {
+        "text": "GuLoader uses Spearphishing Link",
+        "metadata": {
+          "source_ref": "malware--45c759ac-b490-48bb-80d4-c8eee3431027",
+          "source_file": "relationship--148f4700-9a24-4729-af76-5ff9eafb997c.json",
+          "relationship_type": "uses",
+          "type": "relationship",
+          "doc_name": "relationship--148f4700-9a24-4729-af76-5ff9eafb997c.json",
+          "target_ref": "attack-pattern--2b742742-28c3-4e1b-bab7-8350d6300fa7",
+          "id": "relationship--148f4700-9a24-4729-af76-5ff9eafb997c"
+        }
+      },
+      {
+        "text": "T1036.003 Rename Legitimate Utilities. Adversaries may rename legitimate / system utilities to try to evade security mechanisms concerning the usage of those utilities. Security monitoring and control mechanisms may be in place for legitimate utilities adversaries are capable of abusing, including both built-in binaries and tools such as PSExec, AutoHotKey, and IronPython. It may be possible to bypass those security mechanisms by renaming the utility prior to utilization (ex: rename rundll32.exe ). An alternative case occurs when a legitimate utility is copied or moved to a different directory and renamed to avoid detections based on these utilities executing from non-standard paths. Tactics: Defense Evasion. Platforms: Linux, macOS, Windows",
+        "metadata": {
+          "platforms": "Linux, macOS, Windows",
+          "technique_id": "T1036.003",
+          "name": "Rename Legitimate Utilities",
+          "tactics": "Defense Evasion",
+          "type": "attack-pattern",
+          "id": "attack-pattern--bd5b58a4-a52d-4a29-bc0d-3f1d3968eb6b",
+          "source_file": "Rename_Legitimate_Utilities.json",
+          "doc_name": "Rename Legitimate Utilities"
+        }
+      },
+      {
+        "text": "User Execution – Malicious Link (click → suspicious egress → download/write → follow-on activity) detects Malicious Link",
+        "metadata": {
+          "source_ref": "x-mitre-detection-strategy--b977bf63-8fe2-4538-b4f2-0098fe26d67b",
+          "source_file": "relationship--8f834d41-f4f4-4662-88a2-bfe298515b91.json",
+          "target_ref": "attack-pattern--ef67e13e-5598-4adc-bdb2-998225874fa9",
+          "type": "relationship",
+          "id": "relationship--8f834d41-f4f4-4662-88a2-bfe298515b91",
+          "relationship_type": "detects",
+          "doc_name": "relationship--8f834d41-f4f4-4662-88a2-bfe298515b91.json"
+        }
+      },
+      {
+        "text": "User Execution – Malicious File via download/open → spawn chain (T1204.002) detects Malicious File",
+        "metadata": {
+          "target_ref": "attack-pattern--232b7f21-adf9-4b42-b936-b9d6f7df856e",
+          "doc_name": "relationship--407375dd-0cc3-4eb4-9dd5-f92a9040b349.json",
+          "source_file": "relationship--407375dd-0cc3-4eb4-9dd5-f92a9040b349.json",
+          "relationship_type": "detects",
+          "id": "relationship--407375dd-0cc3-4eb4-9dd5-f92a9040b349",
+          "type": "relationship",
+          "source_ref": "x-mitre-detection-strategy--e2023eb5-d813-4a08-985e-e8c998672037"
+        }
+      },
+      {
+        "text": "INC Ransomware uses Windows Management Instrumentation",
+        "metadata": {
+          "relationship_type": "uses",
+          "id": "relationship--5e0bb60b-21e7-4913-862b-61f8831c1732",
+          "type": "relationship",
+          "doc_name": "relationship--5e0bb60b-21e7-4913-862b-61f8831c1732.json",
+          "source_ref": "malware--f25d4207-25b2-4bb0-a17a-403943c670ad",
+          "source_file": "relationship--5e0bb60b-21e7-4913-862b-61f8831c1732.json",
+          "target_ref": "attack-pattern--01a5a209-b94c-450b-b7f9-946497d91055"
+        }
+      },
+      {
+        "text": "Avaddon uses Windows Management Instrumentation",
+        "metadata": {
+          "source_file": "relationship--b26c15f9-0679-402b-bcf5-bdae40921f93.json",
+          "source_ref": "malware--58c5a3a1-928f-4094-9e98-a5a4e56dd5f3",
+          "target_ref": "attack-pattern--01a5a209-b94c-450b-b7f9-946497d91055",
+          "type": "relationship",
+          "doc_name": "relationship--b26c15f9-0679-402b-bcf5-bdae40921f93.json",
+          "relationship_type": "uses",
+          "id": "relationship--b26c15f9-0679-402b-bcf5-bdae40921f93"
+        }
+      },
+      {
+        "text": "Stealth Falcon uses Windows Management Instrumentation",
+        "metadata": {
+          "doc_name": "relationship--94b4648a-4108-468c-be51-cca365fd97ac.json",
+          "target_ref": "attack-pattern--01a5a209-b94c-450b-b7f9-946497d91055",
+          "id": "relationship--94b4648a-4108-468c-be51-cca365fd97ac",
+          "type": "relationship",
+          "relationship_type": "uses",
+          "source_file": "relationship--94b4648a-4108-468c-be51-cca365fd97ac.json",
+          "source_ref": "intrusion-set--894aab42-3371-47b1-8859-a4a074c804c8"
+        }
+      },
+      {
+        "text": "T1569.002 Service Execution. Adversaries may abuse the Windows service control manager to execute malicious commands or payloads. The Windows service control manager ( services.exe ) is an interface to manage and manipulate services. The service control manager is accessible to users via GUI components as well as system utilities such as sc.exe and [Net]( [PsExec]( can also be used to execute commands or payloads via a temporary Windows service created through the service control manager API. Tools such as [PsExec]( and sc.exe can accept remote servers as arguments and may be used to conduct remote execution. Adversaries may leverage these mechanisms to execute malicious content. This can be done by either executing a new or modified service. This technique is the execution used in conjunction with [Windows Service]( during service persistence or privilege escalation. Tactics: Execution. Platforms: Windows",
+        "metadata": {
+          "name": "Service Execution",
+          "platforms": "Windows",
+          "type": "attack-pattern",
+          "tactics": "Execution",
+          "technique_id": "T1569.002",
+          "doc_name": "Service Execution",
+          "source_file": "Service_Execution.json",
+          "id": "attack-pattern--f1951e8a-500e-4a26-8803-76d95c4554b4"
+        }
+      },
+      {
+        "text": "T1543.003 Windows Service. Adversaries may create or modify Windows services to repeatedly execute malicious payloads as part of persistence. When Windows boots up, it starts programs or applications called services that perform background system functions. Windows service configuration information, including the file path to the service's executable or recovery programs/commands, is stored in the Windows Registry. Adversaries may install a new service or modify an existing service to execute at startup in order to persist on a system. Service configurations can be set or modified using system utilities (such as sc.exe), by directly modifying the Registry, or by interacting directly with the Windows API. Adversaries may also use services to install and execute malicious drivers. For example, after dropping a driver file (ex: `.sys`) to disk, the payload can be loaded and registered via [Native API]( functions such as `CreateServiceW()` (or manually via functions such as `ZwLoadDriver()` and `ZwSetValueKey()`), by creating the required service Registry values (i.e. [Modify Registry]( or by using command-line utilities such as `PnPUtil.exe`. Adversaries may leverage these drivers as [Rootkit]( to hide the pres Tactics: Persistence, Privilege Escalation. Platforms: Windows",
+        "metadata": {
+          "type": "attack-pattern",
+          "technique_id": "T1543.003",
+          "id": "attack-pattern--2959d63f-73fd-46a1-abd2-109d7dcede32",
+          "platforms": "Windows",
+          "tactics": "Persistence, Privilege Escalation",
+          "source_file": "Windows_Service.json",
+          "name": "Windows Service",
+          "doc_name": "Windows Service"
+        }
+      },
+      {
+        "text": "ThreatNeedle uses Windows Service",
+        "metadata": {
+          "target_ref": "attack-pattern--2959d63f-73fd-46a1-abd2-109d7dcede32",
+          "type": "relationship",
+          "source_ref": "malware--16040b1c-ed28-4850-9d8f-bb8b81c42092",
+          "doc_name": "relationship--451e231b-a523-4ee9-be5e-1e80cef9c8fa.json",
+          "id": "relationship--451e231b-a523-4ee9-be5e-1e80cef9c8fa",
+          "source_file": "relationship--451e231b-a523-4ee9-be5e-1e80cef9c8fa.json",
+          "relationship_type": "uses"
+        }
+      },
+      {
+        "text": "T1218.007 Msiexec. Adversaries may abuse msiexec.exe to proxy execution of malicious payloads. Msiexec.exe is the command-line utility for the Windows Installer and is thus commonly associated with executing installation packages (.msi). The Msiexec.exe binary may also be digitally signed by Microsoft. Adversaries may abuse msiexec.exe to launch local or network accessible MSI files. Msiexec.exe can also execute DLLs. Since it may be signed and native on Windows systems, msiexec.exe can be used to bypass application control solutions that do not account for its potential abuse. Msiexec.exe execution may also be elevated to SYSTEM privileges if the AlwaysInstallElevated policy is enabled. Tactics: Defense Evasion. Platforms: Windows",
+        "metadata": {
+          "type": "attack-pattern",
+          "source_file": "Msiexec.json",
+          "name": "Msiexec",
+          "platforms": "Windows",
+          "technique_id": "T1218.007",
+          "tactics": "Defense Evasion",
+          "id": "attack-pattern--365be77f-fc0e-42ee-bac8-4faf806d9336",
+          "doc_name": "Msiexec"
+        }
+      },
+      {
+        "text": "T1218.003 CMSTP. Adversaries may abuse CMSTP to proxy execution of malicious code. The Microsoft Connection Manager Profile Installer (CMSTP.exe) is a command-line program used to install Connection Manager service profiles. CMSTP.exe accepts an installation information file (INF) as a parameter and installs a service profile leveraged for remote access connections. Adversaries may supply CMSTP.exe with INF files infected with malicious commands. Similar to [Regsvr32]( / ”Squiblydoo”, CMSTP.exe may be abused to load and execute DLLs and/or COM scriptlets (SCT) from remote servers. This execution may also bypass AppLocker and other application control defenses since CMSTP.exe is a legitimate binary that may be signed by Microsoft. CMSTP.exe can also be abused to [Bypass User Account Control]( and execute arbitrary commands from a malicious INF through an auto-elevated COM interface. Tactics: Defense Evasion. Platforms: Windows",
+        "metadata": {
+          "technique_id": "T1218.003",
+          "type": "attack-pattern",
+          "name": "CMSTP",
+          "source_file": "CMSTP.json",
+          "id": "attack-pattern--4cbc6a62-9e34-4f94-8a19-5c1a11392a49",
+          "doc_name": "CMSTP",
+          "platforms": "Windows",
+          "tactics": "Defense Evasion"
+        }
+      },
+      {
+        "text": "T1218.002 Control Panel. Adversaries may abuse control.exe to proxy execution of malicious payloads. The Windows Control Panel process binary (control.exe) handles execution of Control Panel items, which are utilities that allow users to view and adjust computer settings. Control Panel items are registered executable (.exe) or Control Panel (.cpl) files, the latter are actually renamed dynamic-link library (.dll) files that export a CPlApplet function. For ease of use, Control Panel items typically include graphical menus available to users after being registered and loaded into the Control Panel. Control Panel items can be executed directly from the command line, programmatically via an application programming interface (API) call, or by simply double-clicking the file. Malicious Control Panel items can be delivered via [Phishing]( campaigns or executed as part of multi-stage malware. Control Panel items, specifically CPL files, may also bypass application and/or file extension allow lists. Adversaries may also rename malicious DLL files (.dll) with Control Panel file extensions (.cpl) and register them to HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Control Panel\\Cpls . Even when these registered DLLs  Tactics: Defense Evasion. Platforms: Windows",
+        "metadata": {
+          "technique_id": "T1218.002",
+          "name": "Control Panel",
+          "platforms": "Windows",
+          "id": "attack-pattern--4ff5d6a8-c062-4c68-a778-36fc5edd564f",
+          "doc_name": "Control Panel",
+          "source_file": "Control_Panel.json",
+          "tactics": "Defense Evasion",
+          "type": "attack-pattern"
+        }
+      },
+      {
+        "text": "GuLoader. Aliases: GuLoader. [GuLoader]( is a file downloader that has been used since at least December 2019 to distribute a variety of remote administration tool (RAT) malware, including [NETWIRE]( [Agent Tesla]( [NanoCore]( FormBook, and Parallax RAT. Platforms: Windows",
+        "metadata": {
+          "doc_name": "GuLoader",
+          "aliases": "GuLoader",
+          "platforms": "Windows",
+          "id": "malware--45c759ac-b490-48bb-80d4-c8eee3431027",
+          "name": "GuLoader",
+          "type": "malware",
+          "source_file": "GuLoader.json"
+        }
+      },
+      {
+        "text": "GuLoader uses Malicious Link",
+        "metadata": {
+          "source_ref": "malware--45c759ac-b490-48bb-80d4-c8eee3431027",
+          "type": "relationship",
+          "target_ref": "attack-pattern--ef67e13e-5598-4adc-bdb2-998225874fa9",
+          "id": "relationship--ba79589f-f4e2-497b-b25b-a6a0abf3eedd",
+          "doc_name": "relationship--ba79589f-f4e2-497b-b25b-a6a0abf3eedd.json",
+          "relationship_type": "uses",
+          "source_file": "relationship--ba79589f-f4e2-497b-b25b-a6a0abf3eedd.json"
+        }
+      },
+      {
+        "text": "GuLoader uses Malicious File",
+        "metadata": {
+          "target_ref": "attack-pattern--232b7f21-adf9-4b42-b936-b9d6f7df856e",
+          "source_ref": "malware--45c759ac-b490-48bb-80d4-c8eee3431027",
+          "type": "relationship",
+          "doc_name": "relationship--fa777c92-0431-4916-9527-4077e8b10559.json",
+          "source_file": "relationship--fa777c92-0431-4916-9527-4077e8b10559.json",
+          "relationship_type": "uses",
+          "id": "relationship--fa777c92-0431-4916-9527-4077e8b10559"
+        }
+      },
+      {
+        "text": "Gamaredon Group uses Upload Malware",
+        "metadata": {
+          "doc_name": "relationship--4973197d-b2b7-4da2-ad4f-245beca0b389.json",
+          "source_file": "relationship--4973197d-b2b7-4da2-ad4f-245beca0b389.json",
+          "type": "relationship",
+          "relationship_type": "uses",
+          "source_ref": "intrusion-set--2e290bfe-93b5-48ce-97d6-edcd6d32b7cf",
+          "id": "relationship--4973197d-b2b7-4da2-ad4f-245beca0b389",
+          "target_ref": "attack-pattern--3ee16395-03f0-4690-a32e-69ce9ada0f9e"
+        }
+      },
+      {
+        "text": "T1125 Video Capture. An adversary can leverage a computer's peripheral devices (e.g., integrated cameras or webcams) or applications (e.g., video call services) to capture video recordings for the purpose of gathering information. Images may also be captured from devices or applications, potentially in specified intervals, in lieu of video files. Malware or scripts may be used to interact with the devices through an available API provided by the operating system or an application to capture video or images. Video or image files may be written to disk and exfiltrated later. This technique differs from [Screen Capture]( due to use of specific devices or applications for video recording rather than capturing the victim's screen. In macOS, there are a few different malware samples that record the user's webcam such as FruitFly and Proton. Tactics: Collection. Platforms: Windows, macOS, Linux",
+        "metadata": {
+          "platforms": "Windows, macOS, Linux",
+          "doc_name": "Video Capture",
+          "technique_id": "T1125",
+          "tactics": "Collection",
+          "name": "Video Capture",
+          "type": "attack-pattern",
+          "source_file": "Video_Capture.json",
+          "id": "attack-pattern--6faf650d-bf31-4eb4-802d-1000cf38efaf"
+        }
+      },
+      {
+        "text": "Detection of Abused or Compromised Cloud Accounts for Access and Persistence detects Cloud Accounts",
+        "metadata": {
+          "target_ref": "attack-pattern--f232fa7a-025c-4d43-abc7-318e81a73d65",
+          "id": "relationship--c5962368-c8b3-4270-822c-dd3f1afe1d01",
+          "source_file": "relationship--c5962368-c8b3-4270-822c-dd3f1afe1d01.json",
+          "relationship_type": "detects",
+          "source_ref": "x-mitre-detection-strategy--a1a9e316-145a-4744-a594-7decc23c543d",
+          "doc_name": "relationship--c5962368-c8b3-4270-822c-dd3f1afe1d01.json",
+          "type": "relationship"
+        }
+      },
+      {
+        "text": "T1593.001 Social Media. Adversaries may search social media for information about victims that can be used during targeting. Social media sites may contain various information about a victim organization, such as business announcements as well as information about the roles, locations, and interests of staff. Adversaries may search in different social media sites depending on what information they seek to gather. Threat actors may passively harvest data from these sites, as well as use information gathered to create fake profiles/groups to elicit victim’s into revealing specific information (i.e. [Spearphishing Service]( Cyware Social Media) Information from these sources may reveal opportunities for other forms of reconnaissance (ex: [Phishing for Information]( or [Search Open Technical Databases]( establishing operational resources (ex: [Establish Accounts]( or [Compromise Accounts]( and/or initial access (ex: [Spearphishing via Service]( Tactics: Reconnaissance. Platforms: PRE",
+        "metadata": {
+          "id": "attack-pattern--bbe5b322-e2af-4a5e-9625-a4e62bf84ed3",
+          "technique_id": "T1593.001",
+          "doc_name": "Social Media",
+          "source_file": "Social_Media.json",
+          "type": "attack-pattern",
+          "tactics": "Reconnaissance",
+          "name": "Social Media",
+          "platforms": "PRE"
+        }
+      },
+      {
+        "text": "T1548.002 Bypass User Account Control. Adversaries may bypass UAC mechanisms to elevate process privileges on system. Windows User Account Control (UAC) allows a program to elevate its privileges (tracked as integrity levels ranging from low to high) to perform a task under administrator-level permissions, possibly by prompting the user for confirmation. The impact to the user ranges from denying the operation under high enforcement to allowing the user to perform the action if they are in the local administrators group and click through the prompt or allowing them to enter an administrator password to complete the action. If the UAC protection level of a computer is set to anything but the highest level, certain Windows programs can elevate privileges or execute some elevated [Component Object Model]( objects without prompting the user through the UAC notification box. An example of this is use of [Rundll32]( to load a specifically crafted DLL which loads an auto-elevated [Component Object Model]( object and performs a file operation in a protected directory which would typically require elevated access. Malicious software may also be injected into a trusted process to gain elevated privileges without prompting a user. Tactics: Privilege Escalation, Defense Evasion. Platforms: Windows",
+        "metadata": {
+          "technique_id": "T1548.002",
+          "tactics": "Privilege Escalation, Defense Evasion",
+          "name": "Bypass User Account Control",
+          "source_file": "Bypass_User_Account_Control.json",
+          "doc_name": "Bypass User Account Control",
+          "platforms": "Windows",
+          "id": "attack-pattern--120d5519-3098-4e1c-9191-2aa61232f073",
+          "type": "attack-pattern"
+        }
+      },
+      {
+        "text": "Execution Prevention mitigates Elevated Execution with Prompt",
+        "metadata": {
+          "source_file": "relationship--362b2f10-f599-4663-9cff-27932e11935a.json",
+          "type": "relationship",
+          "relationship_type": "mitigates",
+          "id": "relationship--362b2f10-f599-4663-9cff-27932e11935a",
+          "doc_name": "relationship--362b2f10-f599-4663-9cff-27932e11935a.json",
+          "source_ref": "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db",
+          "target_ref": "attack-pattern--b84903f0-c7d5-435d-a69e-de47cc3578c0"
+        }
+      },
+      {
+        "text": "T1056.002 GUI Input Capture. Adversaries may mimic common operating system GUI components to prompt users for credentials with a seemingly legitimate prompt. When programs are executed that need additional privileges than are present in the current user context, it is common for the operating system to prompt the user for proper credentials to authorize the elevated privileges for the task (ex: [Bypass User Account Control]( Adversaries may mimic this functionality to prompt users for credentials with a seemingly legitimate prompt for a number of reasons that mimic normal usage, such as a fake installer requiring additional access or a fake malware removal suite. This type of prompt can be used to collect credentials via various languages such as [AppleScript]( LogRhythm Do You Trust Oct 2014) and [PowerShell]( LogRhythm Do You Trust Oct 2014) On Linux systems adversaries may launch dialog boxes prompting users for credentials from malicious shell scripts or the command line (i.e. [Unix Shell]( Spoofing credential dialogs) Adversaries may also mimic common software authentication requests, such as those from browsers or email clients. This may also be paired with user activity monitoring (i.e., [Browser Inform Tactics: Collection, Credential Access. Platforms: macOS, Windows, Linux",
+        "metadata": {
+          "platforms": "macOS, Windows, Linux",
+          "tactics": "Collection, Credential Access",
+          "id": "attack-pattern--a2029942-0a85-4947-b23c-ca434698171d",
+          "doc_name": "GUI Input Capture",
+          "source_file": "GUI_Input_Capture.json",
+          "name": "GUI Input Capture",
+          "technique_id": "T1056.002",
+          "type": "attack-pattern"
+        }
+      },
+      {
+        "text": "Threat Group-3390 uses Upload Malware",
+        "metadata": {
+          "source_ref": "intrusion-set--fb366179-766c-4a4a-afa1-52bff1fd601c",
+          "id": "relationship--5beed1ca-321a-47b7-a16c-02905ad96364",
+          "source_file": "relationship--5beed1ca-321a-47b7-a16c-02905ad96364.json",
+          "relationship_type": "uses",
+          "target_ref": "attack-pattern--3ee16395-03f0-4690-a32e-69ce9ada0f9e",
+          "doc_name": "relationship--5beed1ca-321a-47b7-a16c-02905ad96364.json",
+          "type": "relationship"
+        }
+      },
+      {
+        "text": "UNC3886 uses Malware",
+        "metadata": {
+          "relationship_type": "uses",
+          "source_file": "relationship--2f45f81a-c4cf-4091-ac64-caaf5e925861.json",
+          "doc_name": "relationship--2f45f81a-c4cf-4091-ac64-caaf5e925861.json",
+          "id": "relationship--2f45f81a-c4cf-4091-ac64-caaf5e925861",
+          "source_ref": "intrusion-set--461b8e25-8f4a-4ea2-a4a8-e39df7ce6630",
+          "type": "relationship",
+          "target_ref": "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0"
+        }
+      },
+      {
+        "text": "UNC3886 uses Malware",
+        "metadata": {
+          "type": "relationship",
+          "doc_name": "relationship--a4bc3995-bd65-4a40-b7fc-088dcdddde0a.json",
+          "id": "relationship--a4bc3995-bd65-4a40-b7fc-088dcdddde0a",
+          "target_ref": "attack-pattern--7807d3a4-a885-4639-a786-c1ed41484970",
+          "relationship_type": "uses",
+          "source_ref": "intrusion-set--461b8e25-8f4a-4ea2-a4a8-e39df7ce6630",
+          "source_file": "relationship--a4bc3995-bd65-4a40-b7fc-088dcdddde0a.json"
+        }
+      },
+      {
+        "text": "Pre-compromise mitigates Malware",
+        "metadata": {
+          "doc_name": "relationship--6bf03275-b5bb-4c67-b3a6-5a4642d763e6.json",
+          "relationship_type": "mitigates",
+          "type": "relationship",
+          "id": "relationship--6bf03275-b5bb-4c67-b3a6-5a4642d763e6",
+          "target_ref": "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0",
+          "source_file": "relationship--6bf03275-b5bb-4c67-b3a6-5a4642d763e6.json",
+          "source_ref": "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc"
+        }
+      },
+      {
+        "text": "Pre-compromise mitigates Malware",
+        "metadata": {
+          "source_ref": "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc",
+          "source_file": "relationship--c6d22962-0e39-4339-a574-81e4891694a2.json",
+          "doc_name": "relationship--c6d22962-0e39-4339-a574-81e4891694a2.json",
+          "type": "relationship",
+          "relationship_type": "mitigates",
+          "target_ref": "attack-pattern--7807d3a4-a885-4639-a786-c1ed41484970",
+          "id": "relationship--c6d22962-0e39-4339-a574-81e4891694a2"
+        }
+      },
+      {
+        "text": "Antivirus/Antimalware mitigates Template Injection",
+        "metadata": {
+          "type": "relationship",
+          "id": "relationship--2357634d-3e93-41f3-90d5-91fe4d0deb7e",
+          "relationship_type": "mitigates",
+          "source_file": "relationship--2357634d-3e93-41f3-90d5-91fe4d0deb7e.json",
+          "source_ref": "course-of-action--a6a47a06-08fc-4ec4-bdc3-20373375ebb9",
+          "target_ref": "attack-pattern--dc31fe1e-d722-49da-8f5f-92c7b5aff534",
+          "doc_name": "relationship--2357634d-3e93-41f3-90d5-91fe4d0deb7e.json"
+        }
+      }
+    ],
+    "attack_patterns_all": [
+      {
+        "text": "T1036.003 Rename Legitimate Utilities. Adversaries may rename legitimate / system utilities to try to evade security mechanisms concerning the usage of those utilities. Security monitoring and control mechanisms may be in place for legitimate utilities adversaries are capable of abusing, including both built-in binaries and tools such as PSExec, AutoHotKey, and IronPython. It may be possible to bypass those security mechanisms by renaming the utility prior to utilization (ex: rename rundll32.exe ). An alternative case occurs when a legitimate utility is copied or moved to a different directory and renamed to avoid detections based on these utilities executing from non-standard paths. Tactics: Defense Evasion. Platforms: Linux, macOS, Windows",
+        "metadata": {
+          "platforms": "Linux, macOS, Windows",
+          "technique_id": "T1036.003",
+          "name": "Rename Legitimate Utilities",
+          "tactics": "Defense Evasion",
+          "type": "attack-pattern",
+          "id": "attack-pattern--bd5b58a4-a52d-4a29-bc0d-3f1d3968eb6b",
+          "source_file": "Rename_Legitimate_Utilities.json",
+          "doc_name": "Rename Legitimate Utilities"
+        }
+      },
+      {
+        "text": "T1569.002 Service Execution. Adversaries may abuse the Windows service control manager to execute malicious commands or payloads. The Windows service control manager ( services.exe ) is an interface to manage and manipulate services. The service control manager is accessible to users via GUI components as well as system utilities such as sc.exe and [Net]( [PsExec]( can also be used to execute commands or payloads via a temporary Windows service created through the service control manager API. Tools such as [PsExec]( and sc.exe can accept remote servers as arguments and may be used to conduct remote execution. Adversaries may leverage these mechanisms to execute malicious content. This can be done by either executing a new or modified service. This technique is the execution used in conjunction with [Windows Service]( during service persistence or privilege escalation. Tactics: Execution. Platforms: Windows",
+        "metadata": {
+          "name": "Service Execution",
+          "platforms": "Windows",
+          "type": "attack-pattern",
+          "tactics": "Execution",
+          "technique_id": "T1569.002",
+          "doc_name": "Service Execution",
+          "source_file": "Service_Execution.json",
+          "id": "attack-pattern--f1951e8a-500e-4a26-8803-76d95c4554b4"
+        }
+      },
+      {
+        "text": "T1543.003 Windows Service. Adversaries may create or modify Windows services to repeatedly execute malicious payloads as part of persistence. When Windows boots up, it starts programs or applications called services that perform background system functions. Windows service configuration information, including the file path to the service's executable or recovery programs/commands, is stored in the Windows Registry. Adversaries may install a new service or modify an existing service to execute at startup in order to persist on a system. Service configurations can be set or modified using system utilities (such as sc.exe), by directly modifying the Registry, or by interacting directly with the Windows API. Adversaries may also use services to install and execute malicious drivers. For example, after dropping a driver file (ex: `.sys`) to disk, the payload can be loaded and registered via [Native API]( functions such as `CreateServiceW()` (or manually via functions such as `ZwLoadDriver()` and `ZwSetValueKey()`), by creating the required service Registry values (i.e. [Modify Registry]( or by using command-line utilities such as `PnPUtil.exe`. Adversaries may leverage these drivers as [Rootkit]( to hide the pres Tactics: Persistence, Privilege Escalation. Platforms: Windows",
+        "metadata": {
+          "type": "attack-pattern",
+          "technique_id": "T1543.003",
+          "id": "attack-pattern--2959d63f-73fd-46a1-abd2-109d7dcede32",
+          "platforms": "Windows",
+          "tactics": "Persistence, Privilege Escalation",
+          "source_file": "Windows_Service.json",
+          "name": "Windows Service",
+          "doc_name": "Windows Service"
+        }
+      },
+      {
+        "text": "T1218.007 Msiexec. Adversaries may abuse msiexec.exe to proxy execution of malicious payloads. Msiexec.exe is the command-line utility for the Windows Installer and is thus commonly associated with executing installation packages (.msi). The Msiexec.exe binary may also be digitally signed by Microsoft. Adversaries may abuse msiexec.exe to launch local or network accessible MSI files. Msiexec.exe can also execute DLLs. Since it may be signed and native on Windows systems, msiexec.exe can be used to bypass application control solutions that do not account for its potential abuse. Msiexec.exe execution may also be elevated to SYSTEM privileges if the AlwaysInstallElevated policy is enabled. Tactics: Defense Evasion. Platforms: Windows",
+        "metadata": {
+          "type": "attack-pattern",
+          "source_file": "Msiexec.json",
+          "name": "Msiexec",
+          "platforms": "Windows",
+          "technique_id": "T1218.007",
+          "tactics": "Defense Evasion",
+          "id": "attack-pattern--365be77f-fc0e-42ee-bac8-4faf806d9336",
+          "doc_name": "Msiexec"
+        }
+      },
+      {
+        "text": "T1218.003 CMSTP. Adversaries may abuse CMSTP to proxy execution of malicious code. The Microsoft Connection Manager Profile Installer (CMSTP.exe) is a command-line program used to install Connection Manager service profiles. CMSTP.exe accepts an installation information file (INF) as a parameter and installs a service profile leveraged for remote access connections. Adversaries may supply CMSTP.exe with INF files infected with malicious commands. Similar to [Regsvr32]( / ”Squiblydoo”, CMSTP.exe may be abused to load and execute DLLs and/or COM scriptlets (SCT) from remote servers. This execution may also bypass AppLocker and other application control defenses since CMSTP.exe is a legitimate binary that may be signed by Microsoft. CMSTP.exe can also be abused to [Bypass User Account Control]( and execute arbitrary commands from a malicious INF through an auto-elevated COM interface. Tactics: Defense Evasion. Platforms: Windows",
+        "metadata": {
+          "technique_id": "T1218.003",
+          "type": "attack-pattern",
+          "name": "CMSTP",
+          "source_file": "CMSTP.json",
+          "id": "attack-pattern--4cbc6a62-9e34-4f94-8a19-5c1a11392a49",
+          "doc_name": "CMSTP",
+          "platforms": "Windows",
+          "tactics": "Defense Evasion"
+        }
+      },
+      {
+        "text": "T1218.002 Control Panel. Adversaries may abuse control.exe to proxy execution of malicious payloads. The Windows Control Panel process binary (control.exe) handles execution of Control Panel items, which are utilities that allow users to view and adjust computer settings. Control Panel items are registered executable (.exe) or Control Panel (.cpl) files, the latter are actually renamed dynamic-link library (.dll) files that export a CPlApplet function. For ease of use, Control Panel items typically include graphical menus available to users after being registered and loaded into the Control Panel. Control Panel items can be executed directly from the command line, programmatically via an application programming interface (API) call, or by simply double-clicking the file. Malicious Control Panel items can be delivered via [Phishing]( campaigns or executed as part of multi-stage malware. Control Panel items, specifically CPL files, may also bypass application and/or file extension allow lists. Adversaries may also rename malicious DLL files (.dll) with Control Panel file extensions (.cpl) and register them to HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Control Panel\\Cpls . Even when these registered DLLs  Tactics: Defense Evasion. Platforms: Windows",
+        "metadata": {
+          "technique_id": "T1218.002",
+          "name": "Control Panel",
+          "platforms": "Windows",
+          "id": "attack-pattern--4ff5d6a8-c062-4c68-a778-36fc5edd564f",
+          "doc_name": "Control Panel",
+          "source_file": "Control_Panel.json",
+          "tactics": "Defense Evasion",
+          "type": "attack-pattern"
+        }
+      },
+      {
+        "text": "T1125 Video Capture. An adversary can leverage a computer's peripheral devices (e.g., integrated cameras or webcams) or applications (e.g., video call services) to capture video recordings for the purpose of gathering information. Images may also be captured from devices or applications, potentially in specified intervals, in lieu of video files. Malware or scripts may be used to interact with the devices through an available API provided by the operating system or an application to capture video or images. Video or image files may be written to disk and exfiltrated later. This technique differs from [Screen Capture]( due to use of specific devices or applications for video recording rather than capturing the victim's screen. In macOS, there are a few different malware samples that record the user's webcam such as FruitFly and Proton. Tactics: Collection. Platforms: Windows, macOS, Linux",
+        "metadata": {
+          "platforms": "Windows, macOS, Linux",
+          "doc_name": "Video Capture",
+          "technique_id": "T1125",
+          "tactics": "Collection",
+          "name": "Video Capture",
+          "type": "attack-pattern",
+          "source_file": "Video_Capture.json",
+          "id": "attack-pattern--6faf650d-bf31-4eb4-802d-1000cf38efaf"
+        }
+      },
+      {
+        "text": "T1593.001 Social Media. Adversaries may search social media for information about victims that can be used during targeting. Social media sites may contain various information about a victim organization, such as business announcements as well as information about the roles, locations, and interests of staff. Adversaries may search in different social media sites depending on what information they seek to gather. Threat actors may passively harvest data from these sites, as well as use information gathered to create fake profiles/groups to elicit victim’s into revealing specific information (i.e. [Spearphishing Service]( Cyware Social Media) Information from these sources may reveal opportunities for other forms of reconnaissance (ex: [Phishing for Information]( or [Search Open Technical Databases]( establishing operational resources (ex: [Establish Accounts]( or [Compromise Accounts]( and/or initial access (ex: [Spearphishing via Service]( Tactics: Reconnaissance. Platforms: PRE",
+        "metadata": {
+          "id": "attack-pattern--bbe5b322-e2af-4a5e-9625-a4e62bf84ed3",
+          "technique_id": "T1593.001",
+          "doc_name": "Social Media",
+          "source_file": "Social_Media.json",
+          "type": "attack-pattern",
+          "tactics": "Reconnaissance",
+          "name": "Social Media",
+          "platforms": "PRE"
+        }
+      },
+      {
+        "text": "T1548.002 Bypass User Account Control. Adversaries may bypass UAC mechanisms to elevate process privileges on system. Windows User Account Control (UAC) allows a program to elevate its privileges (tracked as integrity levels ranging from low to high) to perform a task under administrator-level permissions, possibly by prompting the user for confirmation. The impact to the user ranges from denying the operation under high enforcement to allowing the user to perform the action if they are in the local administrators group and click through the prompt or allowing them to enter an administrator password to complete the action. If the UAC protection level of a computer is set to anything but the highest level, certain Windows programs can elevate privileges or execute some elevated [Component Object Model]( objects without prompting the user through the UAC notification box. An example of this is use of [Rundll32]( to load a specifically crafted DLL which loads an auto-elevated [Component Object Model]( object and performs a file operation in a protected directory which would typically require elevated access. Malicious software may also be injected into a trusted process to gain elevated privileges without prompting a user. Tactics: Privilege Escalation, Defense Evasion. Platforms: Windows",
+        "metadata": {
+          "technique_id": "T1548.002",
+          "tactics": "Privilege Escalation, Defense Evasion",
+          "name": "Bypass User Account Control",
+          "source_file": "Bypass_User_Account_Control.json",
+          "doc_name": "Bypass User Account Control",
+          "platforms": "Windows",
+          "id": "attack-pattern--120d5519-3098-4e1c-9191-2aa61232f073",
+          "type": "attack-pattern"
+        }
+      },
+      {
+        "text": "T1056.002 GUI Input Capture. Adversaries may mimic common operating system GUI components to prompt users for credentials with a seemingly legitimate prompt. When programs are executed that need additional privileges than are present in the current user context, it is common for the operating system to prompt the user for proper credentials to authorize the elevated privileges for the task (ex: [Bypass User Account Control]( Adversaries may mimic this functionality to prompt users for credentials with a seemingly legitimate prompt for a number of reasons that mimic normal usage, such as a fake installer requiring additional access or a fake malware removal suite. This type of prompt can be used to collect credentials via various languages such as [AppleScript]( LogRhythm Do You Trust Oct 2014) and [PowerShell]( LogRhythm Do You Trust Oct 2014) On Linux systems adversaries may launch dialog boxes prompting users for credentials from malicious shell scripts or the command line (i.e. [Unix Shell]( Spoofing credential dialogs) Adversaries may also mimic common software authentication requests, such as those from browsers or email clients. This may also be paired with user activity monitoring (i.e., [Browser Inform Tactics: Collection, Credential Access. Platforms: macOS, Windows, Linux",
+        "metadata": {
+          "platforms": "macOS, Windows, Linux",
+          "tactics": "Collection, Credential Access",
+          "id": "attack-pattern--a2029942-0a85-4947-b23c-ca434698171d",
+          "doc_name": "GUI Input Capture",
+          "source_file": "GUI_Input_Capture.json",
+          "name": "GUI Input Capture",
+          "technique_id": "T1056.002",
+          "type": "attack-pattern"
+        }
+      }
+    ],
+    "entities_all": [
+      {
+        "text": "HexEval Loader. Aliases: HexEval Loader. [HexEval Loader]( is a hex-encoded loader that collects host data, decodes follow-on scripts and acts as a downloader for the [BeaverTail]( malware. [HexEval Loader]( was first reported in April 2025. [HexEval Loader]( has previously been leveraged by North Korea-affiliated threat actors identified as [Contagious Interview]( [HexEval Loader]( has been delivered to victims through code repository sites utilizing typosquatting naming conventions of various npm packages. Platforms: Linux, macOS, Windows",
+        "metadata": {
+          "aliases": "HexEval Loader",
+          "id": "malware--3d7048f1-012e-468c-a18b-1bf98037d62c",
+          "source_file": "HexEval_Loader.json",
+          "name": "HexEval Loader",
+          "doc_name": "HexEval Loader",
+          "type": "malware",
+          "platforms": "Linux, macOS, Windows"
+        }
+      },
+      {
+        "text": "Power Loader. Aliases: . [Power Loader]( is modular code sold in the cybercrime market used as a downloader in malware families such as Carberp, Redyms and Gapz. Platforms:",
+        "metadata": {
+          "type": "malware",
+          "id": "malware--0a9c51e0-825d-4b9b-969d-ce86ed8ce3c3",
+          "source_file": "Power_Loader.json",
+          "doc_name": "Power Loader",
+          "name": "Power Loader"
+        }
+      },
+      {
+        "text": "XORIndex Loader. Aliases: XORIndex Loader. [XORIndex Loader]( is a XOR-encoded loader that collects host data, decodes follow-on scripts and acts as a downloader for the [BeaverTail]( malware. [XORIndex Loader]( was first reported in June 2025. [XORIndex Loader]( has been leveraged by North Korea-affiliated threat actors identified as [Contagious Interview]( [XORIndex Loader]( has been delivered to victims through code repository sites utilizing typo squatting naming conventions of various npm packages. Platforms: Windows",
+        "metadata": {
+          "aliases": "XORIndex Loader",
+          "type": "malware",
+          "source_file": "XORIndex_Loader.json",
+          "name": "XORIndex Loader",
+          "id": "malware--fedd9fcd-1f9c-4be0-9d84-f31e88eb6664",
+          "platforms": "Windows",
+          "doc_name": "XORIndex Loader"
+        }
+      },
+      {
+        "text": "Starloader. Aliases: Starloader. [Starloader]( is a loader component that has been observed loading [Felismus]( and associated tools. Platforms: Windows",
+        "metadata": {
+          "aliases": "Starloader",
+          "type": "malware",
+          "source_file": "Starloader.json",
+          "platforms": "Windows",
+          "doc_name": "Starloader",
+          "name": "Starloader",
+          "id": "malware--96566860-9f11-4b6f-964d-1c924e4f24a4"
+        }
+      },
+      {
+        "text": "GuLoader. Aliases: GuLoader. [GuLoader]( is a file downloader that has been used since at least December 2019 to distribute a variety of remote administration tool (RAT) malware, including [NETWIRE]( [Agent Tesla]( [NanoCore]( FormBook, and Parallax RAT. Platforms: Windows",
+        "metadata": {
+          "doc_name": "GuLoader",
+          "aliases": "GuLoader",
+          "platforms": "Windows",
+          "id": "malware--45c759ac-b490-48bb-80d4-c8eee3431027",
+          "name": "GuLoader",
+          "type": "malware",
+          "source_file": "GuLoader.json"
+        }
+      }
+    ],
+    "relationships_all": [
+      {
+        "text": "GuLoader uses System Checks",
+        "metadata": {
+          "type": "relationship",
+          "source_ref": "malware--45c759ac-b490-48bb-80d4-c8eee3431027",
+          "id": "relationship--4cacddfb-d437-4495-bacb-08b316814c1d",
+          "source_file": "relationship--4cacddfb-d437-4495-bacb-08b316814c1d.json",
+          "relationship_type": "uses",
+          "doc_name": "relationship--4cacddfb-d437-4495-bacb-08b316814c1d.json",
+          "target_ref": "attack-pattern--29be378d-262d-4e99-b00d-852d573628e6"
+        }
+      },
+      {
+        "text": "GuLoader uses Spearphishing Link",
+        "metadata": {
+          "source_ref": "malware--45c759ac-b490-48bb-80d4-c8eee3431027",
+          "source_file": "relationship--148f4700-9a24-4729-af76-5ff9eafb997c.json",
+          "relationship_type": "uses",
+          "type": "relationship",
+          "doc_name": "relationship--148f4700-9a24-4729-af76-5ff9eafb997c.json",
+          "target_ref": "attack-pattern--2b742742-28c3-4e1b-bab7-8350d6300fa7",
+          "id": "relationship--148f4700-9a24-4729-af76-5ff9eafb997c"
+        }
+      },
+      {
+        "text": "User Execution – Malicious Link (click → suspicious egress → download/write → follow-on activity) detects Malicious Link",
+        "metadata": {
+          "source_ref": "x-mitre-detection-strategy--b977bf63-8fe2-4538-b4f2-0098fe26d67b",
+          "source_file": "relationship--8f834d41-f4f4-4662-88a2-bfe298515b91.json",
+          "target_ref": "attack-pattern--ef67e13e-5598-4adc-bdb2-998225874fa9",
+          "type": "relationship",
+          "id": "relationship--8f834d41-f4f4-4662-88a2-bfe298515b91",
+          "relationship_type": "detects",
+          "doc_name": "relationship--8f834d41-f4f4-4662-88a2-bfe298515b91.json"
+        }
+      },
+      {
+        "text": "User Execution – Malicious File via download/open → spawn chain (T1204.002) detects Malicious File",
+        "metadata": {
+          "target_ref": "attack-pattern--232b7f21-adf9-4b42-b936-b9d6f7df856e",
+          "doc_name": "relationship--407375dd-0cc3-4eb4-9dd5-f92a9040b349.json",
+          "source_file": "relationship--407375dd-0cc3-4eb4-9dd5-f92a9040b349.json",
+          "relationship_type": "detects",
+          "id": "relationship--407375dd-0cc3-4eb4-9dd5-f92a9040b349",
+          "type": "relationship",
+          "source_ref": "x-mitre-detection-strategy--e2023eb5-d813-4a08-985e-e8c998672037"
+        }
+      },
+      {
+        "text": "INC Ransomware uses Windows Management Instrumentation",
+        "metadata": {
+          "relationship_type": "uses",
+          "id": "relationship--5e0bb60b-21e7-4913-862b-61f8831c1732",
+          "type": "relationship",
+          "doc_name": "relationship--5e0bb60b-21e7-4913-862b-61f8831c1732.json",
+          "source_ref": "malware--f25d4207-25b2-4bb0-a17a-403943c670ad",
+          "source_file": "relationship--5e0bb60b-21e7-4913-862b-61f8831c1732.json",
+          "target_ref": "attack-pattern--01a5a209-b94c-450b-b7f9-946497d91055"
+        }
+      },
+      {
+        "text": "Avaddon uses Windows Management Instrumentation",
+        "metadata": {
+          "source_file": "relationship--b26c15f9-0679-402b-bcf5-bdae40921f93.json",
+          "source_ref": "malware--58c5a3a1-928f-4094-9e98-a5a4e56dd5f3",
+          "target_ref": "attack-pattern--01a5a209-b94c-450b-b7f9-946497d91055",
+          "type": "relationship",
+          "doc_name": "relationship--b26c15f9-0679-402b-bcf5-bdae40921f93.json",
+          "relationship_type": "uses",
+          "id": "relationship--b26c15f9-0679-402b-bcf5-bdae40921f93"
+        }
+      },
+      {
+        "text": "Stealth Falcon uses Windows Management Instrumentation",
+        "metadata": {
+          "doc_name": "relationship--94b4648a-4108-468c-be51-cca365fd97ac.json",
+          "target_ref": "attack-pattern--01a5a209-b94c-450b-b7f9-946497d91055",
+          "id": "relationship--94b4648a-4108-468c-be51-cca365fd97ac",
+          "type": "relationship",
+          "relationship_type": "uses",
+          "source_file": "relationship--94b4648a-4108-468c-be51-cca365fd97ac.json",
+          "source_ref": "intrusion-set--894aab42-3371-47b1-8859-a4a074c804c8"
+        }
+      },
+      {
+        "text": "ThreatNeedle uses Windows Service",
+        "metadata": {
+          "target_ref": "attack-pattern--2959d63f-73fd-46a1-abd2-109d7dcede32",
+          "type": "relationship",
+          "source_ref": "malware--16040b1c-ed28-4850-9d8f-bb8b81c42092",
+          "doc_name": "relationship--451e231b-a523-4ee9-be5e-1e80cef9c8fa.json",
+          "id": "relationship--451e231b-a523-4ee9-be5e-1e80cef9c8fa",
+          "source_file": "relationship--451e231b-a523-4ee9-be5e-1e80cef9c8fa.json",
+          "relationship_type": "uses"
+        }
+      },
+      {
+        "text": "GuLoader uses Malicious Link",
+        "metadata": {
+          "source_ref": "malware--45c759ac-b490-48bb-80d4-c8eee3431027",
+          "type": "relationship",
+          "target_ref": "attack-pattern--ef67e13e-5598-4adc-bdb2-998225874fa9",
+          "id": "relationship--ba79589f-f4e2-497b-b25b-a6a0abf3eedd",
+          "doc_name": "relationship--ba79589f-f4e2-497b-b25b-a6a0abf3eedd.json",
+          "relationship_type": "uses",
+          "source_file": "relationship--ba79589f-f4e2-497b-b25b-a6a0abf3eedd.json"
+        }
+      },
+      {
+        "text": "GuLoader uses Malicious File",
+        "metadata": {
+          "target_ref": "attack-pattern--232b7f21-adf9-4b42-b936-b9d6f7df856e",
+          "source_ref": "malware--45c759ac-b490-48bb-80d4-c8eee3431027",
+          "type": "relationship",
+          "doc_name": "relationship--fa777c92-0431-4916-9527-4077e8b10559.json",
+          "source_file": "relationship--fa777c92-0431-4916-9527-4077e8b10559.json",
+          "relationship_type": "uses",
+          "id": "relationship--fa777c92-0431-4916-9527-4077e8b10559"
+        }
+      },
+      {
+        "text": "Gamaredon Group uses Upload Malware",
+        "metadata": {
+          "doc_name": "relationship--4973197d-b2b7-4da2-ad4f-245beca0b389.json",
+          "source_file": "relationship--4973197d-b2b7-4da2-ad4f-245beca0b389.json",
+          "type": "relationship",
+          "relationship_type": "uses",
+          "source_ref": "intrusion-set--2e290bfe-93b5-48ce-97d6-edcd6d32b7cf",
+          "id": "relationship--4973197d-b2b7-4da2-ad4f-245beca0b389",
+          "target_ref": "attack-pattern--3ee16395-03f0-4690-a32e-69ce9ada0f9e"
+        }
+      },
+      {
+        "text": "Detection of Abused or Compromised Cloud Accounts for Access and Persistence detects Cloud Accounts",
+        "metadata": {
+          "target_ref": "attack-pattern--f232fa7a-025c-4d43-abc7-318e81a73d65",
+          "id": "relationship--c5962368-c8b3-4270-822c-dd3f1afe1d01",
+          "source_file": "relationship--c5962368-c8b3-4270-822c-dd3f1afe1d01.json",
+          "relationship_type": "detects",
+          "source_ref": "x-mitre-detection-strategy--a1a9e316-145a-4744-a594-7decc23c543d",
+          "doc_name": "relationship--c5962368-c8b3-4270-822c-dd3f1afe1d01.json",
+          "type": "relationship"
+        }
+      },
+      {
+        "text": "Execution Prevention mitigates Elevated Execution with Prompt",
+        "metadata": {
+          "source_file": "relationship--362b2f10-f599-4663-9cff-27932e11935a.json",
+          "type": "relationship",
+          "relationship_type": "mitigates",
+          "id": "relationship--362b2f10-f599-4663-9cff-27932e11935a",
+          "doc_name": "relationship--362b2f10-f599-4663-9cff-27932e11935a.json",
+          "source_ref": "course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db",
+          "target_ref": "attack-pattern--b84903f0-c7d5-435d-a69e-de47cc3578c0"
+        }
+      },
+      {
+        "text": "Threat Group-3390 uses Upload Malware",
+        "metadata": {
+          "source_ref": "intrusion-set--fb366179-766c-4a4a-afa1-52bff1fd601c",
+          "id": "relationship--5beed1ca-321a-47b7-a16c-02905ad96364",
+          "source_file": "relationship--5beed1ca-321a-47b7-a16c-02905ad96364.json",
+          "relationship_type": "uses",
+          "target_ref": "attack-pattern--3ee16395-03f0-4690-a32e-69ce9ada0f9e",
+          "doc_name": "relationship--5beed1ca-321a-47b7-a16c-02905ad96364.json",
+          "type": "relationship"
+        }
+      },
+      {
+        "text": "UNC3886 uses Malware",
+        "metadata": {
+          "relationship_type": "uses",
+          "source_file": "relationship--2f45f81a-c4cf-4091-ac64-caaf5e925861.json",
+          "doc_name": "relationship--2f45f81a-c4cf-4091-ac64-caaf5e925861.json",
+          "id": "relationship--2f45f81a-c4cf-4091-ac64-caaf5e925861",
+          "source_ref": "intrusion-set--461b8e25-8f4a-4ea2-a4a8-e39df7ce6630",
+          "type": "relationship",
+          "target_ref": "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0"
+        }
+      },
+      {
+        "text": "UNC3886 uses Malware",
+        "metadata": {
+          "type": "relationship",
+          "doc_name": "relationship--a4bc3995-bd65-4a40-b7fc-088dcdddde0a.json",
+          "id": "relationship--a4bc3995-bd65-4a40-b7fc-088dcdddde0a",
+          "target_ref": "attack-pattern--7807d3a4-a885-4639-a786-c1ed41484970",
+          "relationship_type": "uses",
+          "source_ref": "intrusion-set--461b8e25-8f4a-4ea2-a4a8-e39df7ce6630",
+          "source_file": "relationship--a4bc3995-bd65-4a40-b7fc-088dcdddde0a.json"
+        }
+      },
+      {
+        "text": "Pre-compromise mitigates Malware",
+        "metadata": {
+          "doc_name": "relationship--6bf03275-b5bb-4c67-b3a6-5a4642d763e6.json",
+          "relationship_type": "mitigates",
+          "type": "relationship",
+          "id": "relationship--6bf03275-b5bb-4c67-b3a6-5a4642d763e6",
+          "target_ref": "attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0",
+          "source_file": "relationship--6bf03275-b5bb-4c67-b3a6-5a4642d763e6.json",
+          "source_ref": "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc"
+        }
+      },
+      {
+        "text": "Pre-compromise mitigates Malware",
+        "metadata": {
+          "source_ref": "course-of-action--78bb71be-92b4-46de-acd6-5f998fedf1cc",
+          "source_file": "relationship--c6d22962-0e39-4339-a574-81e4891694a2.json",
+          "doc_name": "relationship--c6d22962-0e39-4339-a574-81e4891694a2.json",
+          "type": "relationship",
+          "relationship_type": "mitigates",
+          "target_ref": "attack-pattern--7807d3a4-a885-4639-a786-c1ed41484970",
+          "id": "relationship--c6d22962-0e39-4339-a574-81e4891694a2"
+        }
+      },
+      {
+        "text": "Antivirus/Antimalware mitigates Template Injection",
+        "metadata": {
+          "type": "relationship",
+          "id": "relationship--2357634d-3e93-41f3-90d5-91fe4d0deb7e",
+          "relationship_type": "mitigates",
+          "source_file": "relationship--2357634d-3e93-41f3-90d5-91fe4d0deb7e.json",
+          "source_ref": "course-of-action--a6a47a06-08fc-4ec4-bdc3-20373375ebb9",
+          "target_ref": "attack-pattern--dc31fe1e-d722-49da-8f5f-92c7b5aff534",
+          "doc_name": "relationship--2357634d-3e93-41f3-90d5-91fe4d0deb7e.json"
+        }
+      }
+    ],
+    "attack_patterns_final": [
+      {
+        "text": "T1036.003 Rename Legitimate Utilities. Adversaries may rename legitimate / system utilities to try to evade security mechanisms concerning the usage of those utilities. Security monitoring and control mechanisms may be in place for legitimate utilities adversaries are capable of abusing, including both built-in binaries and tools such as PSExec, AutoHotKey, and IronPython. It may be possible to bypass those security mechanisms by renaming the utility prior to utilization (ex: rename rundll32.exe ). An alternative case occurs when a legitimate utility is copied or moved to a different directory and renamed to avoid detections based on these utilities executing from non-standard paths. Tactics: Defense Evasion. Platforms: Linux, macOS, Windows",
+        "metadata": {
+          "platforms": "Linux, macOS, Windows",
+          "technique_id": "T1036.003",
+          "name": "Rename Legitimate Utilities",
+          "tactics": "Defense Evasion",
+          "type": "attack-pattern",
+          "id": "attack-pattern--bd5b58a4-a52d-4a29-bc0d-3f1d3968eb6b",
+          "source_file": "Rename_Legitimate_Utilities.json",
+          "doc_name": "Rename Legitimate Utilities"
+        }
+      },
+      {
+        "text": "T1569.002 Service Execution. Adversaries may abuse the Windows service control manager to execute malicious commands or payloads. The Windows service control manager ( services.exe ) is an interface to manage and manipulate services. The service control manager is accessible to users via GUI components as well as system utilities such as sc.exe and [Net]( [PsExec]( can also be used to execute commands or payloads via a temporary Windows service created through the service control manager API. Tools such as [PsExec]( and sc.exe can accept remote servers as arguments and may be used to conduct remote execution. Adversaries may leverage these mechanisms to execute malicious content. This can be done by either executing a new or modified service. This technique is the execution used in conjunction with [Windows Service]( during service persistence or privilege escalation. Tactics: Execution. Platforms: Windows",
+        "metadata": {
+          "name": "Service Execution",
+          "platforms": "Windows",
+          "type": "attack-pattern",
+          "tactics": "Execution",
+          "technique_id": "T1569.002",
+          "doc_name": "Service Execution",
+          "source_file": "Service_Execution.json",
+          "id": "attack-pattern--f1951e8a-500e-4a26-8803-76d95c4554b4"
+        }
+      },
+      {
+        "text": "T1543.003 Windows Service. Adversaries may create or modify Windows services to repeatedly execute malicious payloads as part of persistence. When Windows boots up, it starts programs or applications called services that perform background system functions. Windows service configuration information, including the file path to the service's executable or recovery programs/commands, is stored in the Windows Registry. Adversaries may install a new service or modify an existing service to execute at startup in order to persist on a system. Service configurations can be set or modified using system utilities (such as sc.exe), by directly modifying the Registry, or by interacting directly with the Windows API. Adversaries may also use services to install and execute malicious drivers. For example, after dropping a driver file (ex: `.sys`) to disk, the payload can be loaded and registered via [Native API]( functions such as `CreateServiceW()` (or manually via functions such as `ZwLoadDriver()` and `ZwSetValueKey()`), by creating the required service Registry values (i.e. [Modify Registry]( or by using command-line utilities such as `PnPUtil.exe`. Adversaries may leverage these drivers as [Rootkit]( to hide the pres Tactics: Persistence, Privilege Escalation. Platforms: Windows",
+        "metadata": {
+          "type": "attack-pattern",
+          "technique_id": "T1543.003",
+          "id": "attack-pattern--2959d63f-73fd-46a1-abd2-109d7dcede32",
+          "platforms": "Windows",
+          "tactics": "Persistence, Privilege Escalation",
+          "source_file": "Windows_Service.json",
+          "name": "Windows Service",
+          "doc_name": "Windows Service"
+        }
+      }
+    ],
+    "entities_final": [
+      {
+        "text": "HexEval Loader. Aliases: HexEval Loader. [HexEval Loader]( is a hex-encoded loader that collects host data, decodes follow-on scripts and acts as a downloader for the [BeaverTail]( malware. [HexEval Loader]( was first reported in April 2025. [HexEval Loader]( has previously been leveraged by North Korea-affiliated threat actors identified as [Contagious Interview]( [HexEval Loader]( has been delivered to victims through code repository sites utilizing typosquatting naming conventions of various npm packages. Platforms: Linux, macOS, Windows",
+        "metadata": {
+          "aliases": "HexEval Loader",
+          "id": "malware--3d7048f1-012e-468c-a18b-1bf98037d62c",
+          "source_file": "HexEval_Loader.json",
+          "name": "HexEval Loader",
+          "doc_name": "HexEval Loader",
+          "type": "malware",
+          "platforms": "Linux, macOS, Windows"
+        }
+      },
+      {
+        "text": "Power Loader. Aliases: . [Power Loader]( is modular code sold in the cybercrime market used as a downloader in malware families such as Carberp, Redyms and Gapz. Platforms:",
+        "metadata": {
+          "type": "malware",
+          "id": "malware--0a9c51e0-825d-4b9b-969d-ce86ed8ce3c3",
+          "source_file": "Power_Loader.json",
+          "doc_name": "Power Loader",
+          "name": "Power Loader"
+        }
+      },
+      {
+        "text": "XORIndex Loader. Aliases: XORIndex Loader. [XORIndex Loader]( is a XOR-encoded loader that collects host data, decodes follow-on scripts and acts as a downloader for the [BeaverTail]( malware. [XORIndex Loader]( was first reported in June 2025. [XORIndex Loader]( has been leveraged by North Korea-affiliated threat actors identified as [Contagious Interview]( [XORIndex Loader]( has been delivered to victims through code repository sites utilizing typo squatting naming conventions of various npm packages. Platforms: Windows",
+        "metadata": {
+          "aliases": "XORIndex Loader",
+          "type": "malware",
+          "source_file": "XORIndex_Loader.json",
+          "name": "XORIndex Loader",
+          "id": "malware--fedd9fcd-1f9c-4be0-9d84-f31e88eb6664",
+          "platforms": "Windows",
+          "doc_name": "XORIndex Loader"
+        }
+      }
+    ],
+    "relationships_final": [
+      {
+        "text": "GuLoader uses System Checks",
+        "metadata": {
+          "type": "relationship",
+          "source_ref": "malware--45c759ac-b490-48bb-80d4-c8eee3431027",
+          "id": "relationship--4cacddfb-d437-4495-bacb-08b316814c1d",
+          "source_file": "relationship--4cacddfb-d437-4495-bacb-08b316814c1d.json",
+          "relationship_type": "uses",
+          "doc_name": "relationship--4cacddfb-d437-4495-bacb-08b316814c1d.json",
+          "target_ref": "attack-pattern--29be378d-262d-4e99-b00d-852d573628e6"
+        }
+      },
+      {
+        "text": "GuLoader uses Spearphishing Link",
+        "metadata": {
+          "source_ref": "malware--45c759ac-b490-48bb-80d4-c8eee3431027",
+          "source_file": "relationship--148f4700-9a24-4729-af76-5ff9eafb997c.json",
+          "relationship_type": "uses",
+          "type": "relationship",
+          "doc_name": "relationship--148f4700-9a24-4729-af76-5ff9eafb997c.json",
+          "target_ref": "attack-pattern--2b742742-28c3-4e1b-bab7-8350d6300fa7",
+          "id": "relationship--148f4700-9a24-4729-af76-5ff9eafb997c"
+        }
+      },
+      {
+        "text": "User Execution – Malicious Link (click → suspicious egress → download/write → follow-on activity) detects Malicious Link",
+        "metadata": {
+          "source_ref": "x-mitre-detection-strategy--b977bf63-8fe2-4538-b4f2-0098fe26d67b",
+          "source_file": "relationship--8f834d41-f4f4-4662-88a2-bfe298515b91.json",
+          "target_ref": "attack-pattern--ef67e13e-5598-4adc-bdb2-998225874fa9",
+          "type": "relationship",
+          "id": "relationship--8f834d41-f4f4-4662-88a2-bfe298515b91",
+          "relationship_type": "detects",
+          "doc_name": "relationship--8f834d41-f4f4-4662-88a2-bfe298515b91.json"
+        }
+      }
+    ]
+  },
+  "figure11_comparison": {
+    "expected_order": [
+      {
+        "technique_id": "T1036.003",
+        "name": "Rename Legitimate Utilities"
+      },
+      {
+        "technique_id": "T1569.002",
+        "name": "Service Execution"
+      },
+      {
+        "technique_id": "T1543.003",
+        "name": "Windows Service"
+      }
+    ],
+    "actual_order": [
+      {
+        "technique_id": "T1036.003",
+        "name": "Rename Legitimate Utilities"
+      },
+      {
+        "technique_id": "T1569.002",
+        "name": "Service Execution"
+      },
+      {
+        "technique_id": "T1543.003",
+        "name": "Windows Service"
+      }
+    ],
+    "exact_order_match": true,
+    "set_match": true,
+    "matched_count": 3
+  }
+}

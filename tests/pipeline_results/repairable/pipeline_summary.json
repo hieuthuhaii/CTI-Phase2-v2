@@ -1,0 +1,49 @@
+{
+  "total_reports": 1,
+  "valid_direct": 0,
+  "valid_repaired": 1,
+  "valid_repaired_deterministic": 1,
+  "valid_repaired_with_llm": 0,
+  "invalid_final": 0,
+  "pipeline_failed": 0,
+  "successful_outputs": 1,
+  "overall_success_rate_percent": 100.0,
+  "validation_success_rate_percent": 100.0,
+  "results": [
+    {
+      "source_file": "C:\\CTI-Phase2\\data\\haha1.txt",
+      "stem": "haha1",
+      "status": "VALID_REPAIRED",
+      "final_valid": true,
+      "test_mode": true,
+      "injected_draft_file": null,
+      "injected_normalized_file": "C:\\CTI-Phase2\\tests\\fixtures\\01_invalid_pattern.json",
+      "initial_valid": false,
+      "repair_attempted": true,
+      "repair_success": true,
+      "repair_used_llm": false,
+      "repair_llm_attempts": 0,
+      "object_count": 7,
+      "indicator_count": 3,
+      "relationship_count": 1,
+      "entities_file": "C:\\CTI-Phase2\\tests\\pipeline_results\\repairable\\haha1_entities.json",
+      "rag_file": "C:\\CTI-Phase2\\tests\\pipeline_results\\repairable\\haha1_rag.txt",
+      "draft_file": null,
+      "id_map_file": null,
+      "uuid_file": null,
+      "normalized_file": "C:\\CTI-Phase2\\tests\\pipeline_results\\repairable\\haha1_normalized.json",
+      "initial_validation_file": "C:\\CTI-Phase2\\tests\\pipeline_results\\repairable\\haha1_validation_initial.json",
+      "repaired_file": "C:\\CTI-Phase2\\tests\\pipeline_results\\repairable\\haha1_repaired.json",
+      "repair_report_file": "C:\\CTI-Phase2\\tests\\pipeline_results\\repairable\\haha1_repair_report.json",
+      "final_validation_file": "C:\\CTI-Phase2\\tests\\pipeline_results\\repairable\\haha1_validation_final.json",
+      "effective_validation_file": "C:\\CTI-Phase2\\tests\\pipeline_results\\repairable\\haha1_validation.json",
+      "final_file": "C:\\CTI-Phase2\\tests\\pipeline_results\\repairable\\haha1_stix.json",
+      "failure_file": null,
+      "warnings": [
+        "malware--afe0766a-7552-40b1-a74f-24f5f8562494: malware name 'malicious.dll' looks like a filename. Structurally valid, but semantic review is recommended. The normalizer did not silently reclassify it."
+      ],
+      "error_stage": null,
+      "error": null
+    }
+  ]
+}
