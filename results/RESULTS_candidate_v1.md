@@ -56,6 +56,11 @@ contains a strict evidence span (data/README.md).
    (rerank_k15) is not better than the baseline with either model.
 3. A dev-only gain did not transfer: rerank_k15 ms-marco went 6 -> 9 aligned on the dev
    report but is below the baseline on the test set.
-4. Limits: >50% of strict techniques still missed, nearly all never reach the pool
-   (pool aligned 49.3%); no configuration suppresses candidates on N01; retrieval costs
-   ~5 min/report on CPU.
+4. Limits: >50% of strict techniques still missed; no configuration suppresses
+   candidates on N01; retrieval costs ~5 min/report on CPU.
+
+Correction (2026-10-14, `bm25_probe.py`): the "pool aligned (no budget)" metric above is
+measured AFTER the per-chunk Top-3 selection, not on the raw dense pool. The raw mg_all
+dense pool (Top-15 per unit and channel, before the CrossEncoder) already contains
+63/69 = 91.3% of the strict techniques at their evidence chunks. The bottleneck is the
+CrossEncoder ranking / Top-3 selection, not dense recall.

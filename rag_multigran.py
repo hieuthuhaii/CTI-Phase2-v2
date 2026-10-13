@@ -75,6 +75,9 @@ MG_FETCH_K = int(os.getenv("MG_FETCH_K", "15"))          # dense pool depth per 
 MG_TOP_TECHNIQUES = int(os.getenv("MG_TOP_TECHNIQUES", "3"))
 MG_MIN_LOGIT = _env_float("MG_MIN_LOGIT")                  # None = fixed Top-k only
 MG_MAX_TECHNIQUES = int(os.getenv("MG_MAX_TECHNIQUES", "6"))
+# Hybrid: also pool the BM25 Top-MG_FETCH_K fields of every unit and channel
+# (bm25_index.py, same field documents).  Off by default.
+MG_BM25 = _env_flag("MG_BM25", "0")
 
 # Clause splitting applies only to sentences longer than this many words, and a
 # clause shorter than MG_MIN_CLAUSE_WORDS is merged into its neighbour.
@@ -195,6 +198,10 @@ def score_chunk(
     for kind, unit_text in query_units(chunk_text, units):
         for channel in rag.TYPED_RETRIEVAL_TYPES:
             hits = rag.chroma_query(unit_text, top_k=fetch_k, object_type=channel, fetch_stats=fetch_stats)
+            if MG_BM25:
+                from bm25_index import bm25_query
+
+                hits = list(hits) + bm25_query(unit_text, fetch_k, channel)
             for dense_rank, hit in enumerate(hits, start=1):
                 similarity = hit.get("similarity")
                 if floor is not None and similarity is not None and similarity < floor:
