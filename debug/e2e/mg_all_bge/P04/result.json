@@ -1,0 +1,122 @@
+{
+  "report": "P04",
+  "config": "mg_all_bge",
+  "candidates": 50,
+  "candidate_ids": [
+    "T1048.003",
+    "T1587.001",
+    "T1588.001",
+    "T1650",
+    "T1027.009",
+    "T1485",
+    "T1486",
+    "T1110.001",
+    "T1668",
+    "T1657",
+    "T1070.010",
+    "T1542.001",
+    "T1597.002",
+    "T1543.003",
+    "T1591.002",
+    "T1484.001",
+    "T1195",
+    "T1601.002",
+    "T1562.010",
+    "T1586",
+    "T1037.005",
+    "T1584.008",
+    "T1098",
+    "T1498.001",
+    "T1543.001",
+    "T1489",
+    "T1185",
+    "T1005",
+    "T1007",
+    "T1018",
+    "T1041",
+    "T1134",
+    "T1614.001",
+    "T1068",
+    "T1588.002",
+    "T1082",
+    "T1584.004",
+    "T1120",
+    "T1119",
+    "T1027.002",
+    "T1571",
+    "T1518.001",
+    "T1569.002",
+    "T1025",
+    "T1547.006",
+    "T1083",
+    "T1589",
+    "T1057",
+    "T1059.011",
+    "T1219"
+  ],
+  "raw_supported": 8,
+  "techniques": [
+    {
+      "technique_id": "T1587.001",
+      "name": "Malware",
+      "evidence": "HydraPOS combines several pieces of malware, with hundreds of different builds and versions, and a handful of legitimate third-party tools."
+    },
+    {
+      "technique_id": "T1588.001",
+      "name": "Malware",
+      "evidence": "HydraPOS combines several pieces of malware, with hundreds of different builds and versions, and a handful of legitimate third-party tools."
+    },
+    {
+      "technique_id": "T1657",
+      "name": "Financial Theft",
+      "evidence": "By cracking an ATM or PoS terminal, attackers can obtain tens of thousands of dollars overnight."
+    },
+    {
+      "technique_id": "T1070.010",
+      "name": "Relocate Malware",
+      "evidence": "Prilex was recently reported to be sold as malware-as-a-service (MaaS)."
+    },
+    {
+      "technique_id": "T1586",
+      "name": "Compromise Accounts",
+      "evidence": "TOP-5 also includes Ploutus (3%), RawPoS, and Prilex (2% per each), whereas the remaining 61 families and modifications we reviewed"
+    },
+    {
+      "technique_id": "T1041",
+      "name": "Exfiltration Over C2 Channel",
+      "evidence": "HydraPOS combines several pieces of malware, with hundreds of different builds and versions, and a handful of legitimate third-party tools."
+    },
+    {
+      "technique_id": "T1588.002",
+      "name": "Tool",
+      "evidence": "HydraPOS combines several pieces of malware, with hundreds of different builds and versions, and a handful of legitimate third-party tools."
+    },
+    {
+      "technique_id": "T1082",
+      "name": "System Information Discovery",
+      "evidence": "In 2021, the number of devices affected by ATM/PoS malware went up by 39% year on year."
+    }
+  ],
+  "rag_info": {
+    "max_chars": 24000,
+    "used_chars": 23907,
+    "within_budget": true,
+    "techniques_total": 57,
+    "techniques_included": 50,
+    "techniques_omitted": [
+      "T1189",
+      "T1565",
+      "T1071.001",
+      "T1590.004",
+      "T1069.001",
+      "T1566",
+      "T1199"
+    ],
+    "procedures_total": 0,
+    "procedures_included": 0,
+    "attack_pattern_chars": 23289,
+    "relationship_chars": 0
+  },
+  "retrieval_seconds": 1096.5,
+  "llm_seconds": 2794.4
+}

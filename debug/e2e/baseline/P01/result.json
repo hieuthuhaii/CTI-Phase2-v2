@@ -1,0 +1,65 @@
+{
+  "report": "P01",
+  "config": "baseline",
+  "candidates": 16,
+  "candidate_ids": [
+    "T1068",
+    "T1553.002",
+    "T1652",
+    "T1105",
+    "T1562.001",
+    "T1588.001",
+    "T1036.005",
+    "T1072",
+    "T1082",
+    "T1566.003",
+    "T1593.001",
+    "T1585.001",
+    "T1574.010",
+    "T1562",
+    "T1112",
+    "T1543.003"
+  ],
+  "raw_supported": 6,
+  "techniques": [
+    {
+      "technique_id": "T1068",
+      "name": "Exploitation for Privilege Escalation",
+      "evidence": "module employs the BYOVD technique to abuse the susceptible driver for the purpose of terminating processes related to certain security"
+    },
+    {
+      "technique_id": "T1562.001",
+      "name": "Disable or Modify Tools",
+      "evidence": "malicious activity involved thousands of first-stage malicious samples that are used to deploy a program capable of terminating endpoint detection"
+    },
+    {
+      "technique_id": "T1588.001",
+      "name": "Malware",
+      "evidence": "loader called DBatLoader that was found to have utilized the truesight.sys driver to kill security solutions before delivering the Remcos"
+    },
+    {
+      "technique_id": "T1562",
+      "name": "Impair Defenses",
+      "evidence": "The EDR-killer module was first detected and recorded in June 2024."
+    },
+    {
+      "technique_id": "T1112",
+      "name": "Modify Registry",
+      "evidence": "The samples act as a downloader, dropping the legacy version of the Truesight driver, as well as the next-stage payload"
+    }
+  ],
+  "rag_info": {
+    "max_chars": 24000,
+    "used_chars": 8438,
+    "within_budget": true,
+    "techniques_total": 16,
+    "techniques_included": 16,
+    "techniques_omitted": [],
+    "procedures_total": 0,
+    "procedures_included": 0,
+    "attack_pattern_chars": 7938,
+    "relationship_chars": 0
+  },
+  "retrieval_seconds": 4.3,
+  "llm_seconds": 1155.3
+}

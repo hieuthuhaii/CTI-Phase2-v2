@@ -1,0 +1,58 @@
+{
+  "report": "P05",
+  "config": "baseline",
+  "candidates": 14,
+  "candidate_ids": [
+    "T1090.002",
+    "T1090",
+    "T1014",
+    "T1496.001",
+    "T1105",
+    "T1190",
+    "T1041",
+    "T1102.003",
+    "T1095",
+    "T1583.001",
+    "T1027.002",
+    "T1584.002",
+    "T1068",
+    "T1584.001"
+  ],
+  "raw_supported": 4,
+  "techniques": [
+    {
+      "technique_id": "T1090.002",
+      "name": "External Proxy",
+      "evidence": "\"It contains DDoS attack modules for different protocols and communicates with its command-and-control server using SOCKS5 proxies,\" Fortinet FortiGuard Labs..."
+    },
+    {
+      "technique_id": "T1190",
+      "name": "Exploit Public-Facing Application",
+      "evidence": "Andoryu has been found to exploit a now-patched critical security flaw in the Ruckus Wireless Admin panel to break into"
+    },
+    {
+      "technique_id": "T1041",
+      "name": "Exfiltration Over C2 Channel",
+      "evidence": "its part, also establishes contact with a C2 server and awaits further instructions to launch a DDoS attack against targets"
+    },
+    {
+      "technique_id": "T1068",
+      "name": "Exploitation for Privilege Escalation",
+      "evidence": "Andoryu has been found to exploit a now-patched critical security flaw in the Ruckus Wireless Admin panel to break into"
+    }
+  ],
+  "rag_info": {
+    "max_chars": 24000,
+    "used_chars": 7445,
+    "within_budget": true,
+    "techniques_total": 14,
+    "techniques_included": 14,
+    "techniques_omitted": [],
+    "procedures_total": 0,
+    "procedures_included": 0,
+    "attack_pattern_chars": 6945,
+    "relationship_chars": 0
+  },
+  "retrieval_seconds": 4.9,
+  "llm_seconds": 565.6
+}

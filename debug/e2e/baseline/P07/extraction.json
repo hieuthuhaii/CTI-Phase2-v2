@@ -1,0 +1,467 @@
+{
+  "meta_form": {
+    "report_name": "Charming Kitten Targets Multiple Victims with BellaCiao",
+    "malware": [
+      {
+        "name": "BellaCiao",
+        "is_family": false
+      }
+    ],
+    "threat_actors": [
+      {
+        "name": "Charming Kitten"
+      }
+    ],
+    "campaigns": [],
+    "iocs": [],
+    "links": [
+      {
+        "source": "Charming Kitten",
+        "relationship": "uses",
+        "target": "BellaCiao",
+        "evidence": "Charming Kitten is actively targeting multiple victims in the U.S., Europe, the Middle East and India with a novel malware dubbed BellaCiao."
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "technique_id": "T1562",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1497.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1497.003",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1071.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1105",
+      "supported": true,
+      "used_by": "",
+      "evidence": "BellaCiao is notable for performing a DNS request every 24 hours to resolve a subdomain to an IP address that's subsequently parsed to extract the commands to be executed on the compromised system."
+    },
+    {
+      "technique_id": "T1569.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1543.003",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1562.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "A successful breach is followed by the threat actor attempting to disable Microsoft Defender using a PowerShell command and establishing persistence on the host via a service instance."
+    },
+    {
+      "technique_id": "T1053.005",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1140",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1027",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"Custom-developed malware, also known as 'tailored' malware, is generally harder to detect because it is specifically crafted to evade detection and contains unique code,\""
+    },
+    {
+      "technique_id": "T1027.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1190",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1016",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1203",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1059.006",
+      "supported": true,
+      "used_by": "",
+      "evidence": "BellaCiao, for its part, is notable for performing a DNS request every 24 hours to resolve a subdomain to an IP address that's subsequently parsed to extract the commands to be executed on the compromised system."
+    },
+    {
+      "technique_id": "T1528",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1217",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1587.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The prolific Iranian nation-state group known as Charming Kitten is actively targeting multiple victims in the U.S., Europe, the Middle East and India with a novel malware dubbed BellaCiao, adding to its ever-expanding list of custom tools."
+    }
+  ],
+  "validated": {
+    "report_name": "Charming Kitten Targets Multiple Victims with BellaCiao",
+    "malware": [
+      {
+        "name": "BellaCiao",
+        "is_family": false
+      }
+    ],
+    "threat_actors": [
+      {
+        "name": "Charming Kitten"
+      }
+    ],
+    "campaigns": [],
+    "iocs": [],
+    "links": [],
+    "techniques": [
+      {
+        "technique_id": "T1562.001",
+        "name": "Disable or Modify Tools",
+        "used_by": "",
+        "evidence": "successful breach is followed by the threat actor attempting to disable Microsoft Defender using a PowerShell command and establishing persistence",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1027",
+        "name": "Obfuscated Files or Information",
+        "used_by": "",
+        "evidence": "known as 'tailored' malware, is generally harder to detect because it is specifically crafted to evade detection and contains unique",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1587.001",
+        "name": "Malware",
+        "used_by": "",
+        "evidence": "U.S., Europe, the Middle East and India with a novel malware dubbed BellaCiao, adding to its ever-expanding list of custom",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      }
+    ]
+  },
+  "rejections": [
+    {
+      "kind": "links",
+      "item": "{\"source\": \"Charming Kitten\", \"relationship\": \"uses\", \"target\": \"BellaCiao\", \"evidence\": \"Charming Kitten is actively targeting multiple victims in the U.S., Europe, the Middle East and India with a n",
+      "reason": "evidence exceeds 20 words and no <=20-word verbatim span names both endpoints"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1105\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"BellaCiao is notable for performing a DNS request every 24 hours to resolve a subdomain to an IP address that's subsequently parsed to extract the ",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1059.006\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"BellaCiao, for its part, is notable for performing a DNS request every 24 hours to resolve a subdomain to an IP address that's subsequently par",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    }
+  ],
+  "adjustments": [
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1562.001\", \"original_evidence_words\": 28}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1027\", \"original_evidence_words\": 24}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1587.001\", \"original_evidence_words\": 37}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    }
+  ],
+  "candidates": 19,
+  "candidate_details": {
+    "T1562": {
+      "name": "Impair Defenses",
+      "definition": "Adversaries may maliciously modify components of a victim environment in order to hinder or disable defensive mechanisms.",
+      "retrieval_evidence": "The best protection against modern attacks involves implementing a defense-in-depth architecture.\"",
+      "via": "direct",
+      "matched_chunk": 11,
+      "matched_field": "name",
+      "similarity": 0.594,
+      "report_passages": []
+    },
+    "T1497.001": {
+      "name": "System Checks",
+      "definition": "Adversaries may employ various system checks to detect and avoid virtualization and analysis environments.",
+      "retrieval_evidence": "The best protection against modern attacks involves implementing a defense-in-depth architecture.\"",
+      "via": "direct",
+      "matched_chunk": 11,
+      "matched_field": "tactics",
+      "similarity": 0.548,
+      "report_passages": []
+    },
+    "T1497.003": {
+      "name": "Time Based Checks",
+      "definition": "Adversaries may employ various time-based methods to detect virtualization and analysis environments, particularly those that attempt to manipulate time mechanisms to simulate longer elapses of time.",
+      "retrieval_evidence": "The best protection against modern attacks involves implementing a defense-in-depth architecture.\"",
+      "via": "direct",
+      "matched_chunk": 11,
+      "matched_field": "tactics",
+      "similarity": 0.548,
+      "report_passages": []
+    },
+    "T1071.001": {
+      "name": "Web Protocols",
+      "definition": "Adversaries may communicate using application layer protocols associated with web traffic to avoid detection/network filtering by blending in with existing traffic.",
+      "retrieval_evidence": "It communicates \"with an attacker-controlled DNS server that sends malicious hard-coded instructions via a resolved IP address that mimics the target's real IP...",
+      "via": "relationship",
+      "matched_chunk": 8,
+      "matched_field": "relationship.description",
+      "similarity": 0.769,
+      "report_passages": []
+    },
+    "T1105": {
+      "name": "Ingress Tool Transfer",
+      "definition": "Adversaries may transfer tools or other files from an external system into a compromised environment.",
+      "retrieval_evidence": "The result is additional malware dropped via hard-coded instructions rather than traditional download.\"",
+      "via": "relationship",
+      "matched_chunk": 8,
+      "matched_field": "relationship.description",
+      "similarity": 0.726,
+      "report_passages": []
+    },
+    "T1569.002": {
+      "name": "Service Execution",
+      "definition": "Adversaries may abuse the Windows service control manager to execute malicious commands or payloads.",
+      "retrieval_evidence": "Over the years, the group has utilized various means to deploy backdoors in systems belonging to a wide range of industry verticals.",
+      "via": "relationship",
+      "matched_chunk": 3,
+      "matched_field": "relationship.description",
+      "similarity": 0.72,
+      "report_passages": []
+    },
+    "T1543.003": {
+      "name": "Windows Service",
+      "definition": "Adversaries may create or modify Windows services to repeatedly execute malicious payloads as part of persistence.",
+      "retrieval_evidence": "Over the years, the group has utilized various means to deploy backdoors in systems belonging to a wide range of industry verticals.",
+      "via": "relationship",
+      "matched_chunk": 3,
+      "matched_field": "relationship.description",
+      "similarity": 0.713,
+      "report_passages": []
+    },
+    "T1562.001": {
+      "name": "Disable or Modify Tools",
+      "definition": "Adversaries may modify and/or disable security tools to avoid possible detection of their malware/tools and activities.",
+      "retrieval_evidence": "A successful breach is followed by the threat actor attempting to disable Microsoft Defender using a PowerShell command and establishing persistence on the host...",
+      "via": "relationship",
+      "matched_chunk": 6,
+      "matched_field": "relationship.description",
+      "similarity": 0.686,
+      "report_passages": []
+    },
+    "T1053.005": {
+      "name": "Scheduled Task",
+      "definition": "Adversaries may abuse the Windows Task Scheduler to perform task scheduling for initial or recurring execution of malicious code. There are multiple ways to access the Task Scheduler in Windows.",
+      "retrieval_evidence": "Over the years, the group has utilized various means to deploy backdoors in systems belonging to a wide range of industry verticals.",
+      "via": "relationship",
+      "matched_chunk": 3,
+      "matched_field": "relationship.description",
+      "similarity": 0.674,
+      "report_passages": []
+    },
+    "T1140": {
+      "name": "Deobfuscate/Decode Files or Information",
+      "definition": "Adversaries may use Obfuscated Files or Information to hide artifacts of an intrusion from analysis.",
+      "retrieval_evidence": "...malware, also known as 'tailored' malware, is generally harder to detect because it is specifically crafted to evade detection and contains unique code,\"...",
+      "via": "relationship",
+      "matched_chunk": 5,
+      "matched_field": "relationship.description",
+      "similarity": 0.668,
+      "report_passages": []
+    },
+    "T1027": {
+      "name": "Obfuscated Files or Information",
+      "definition": "Adversaries may attempt to make an executable or file difficult to discover or analyze by encrypting, encoding, or otherwise obfuscating its contents on the system or in transit.",
+      "retrieval_evidence": "...malware, also known as 'tailored' malware, is generally harder to detect because it is specifically crafted to evade detection and contains unique code,\"...",
+      "via": "relationship",
+      "matched_chunk": 5,
+      "matched_field": "relationship.description",
+      "similarity": 0.657,
+      "report_passages": []
+    },
+    "T1027.002": {
+      "name": "Software Packing",
+      "definition": "Adversaries may perform software packing or virtual machine software protection to conceal their code. Software packing is a method of compressing or encrypting an executable.",
+      "retrieval_evidence": "...malware, also known as 'tailored' malware, is generally harder to detect because it is specifically crafted to evade detection and contains unique code,\"...",
+      "via": "relationship",
+      "matched_chunk": 5,
+      "matched_field": "relationship.description",
+      "similarity": 0.642,
+      "report_passages": []
+    },
+    "T1190": {
+      "name": "Exploit Public-Facing Application",
+      "definition": "Adversaries may attempt to exploit a weakness in an Internet-facing host or system to initially access a network.",
+      "retrieval_evidence": "The campaign, which has singled out a plethora of industries and company sizes, is assessed to be an outcome of opportunistic attacks, wherein BellaCiao is...",
+      "via": "relationship",
+      "matched_chunk": 10,
+      "matched_field": "relationship.description",
+      "similarity": 0.586,
+      "report_passages": []
+    },
+    "T1016": {
+      "name": "System Network Configuration Discovery",
+      "definition": "Adversaries may look for details about the network configuration and settings, such as IP and/or MAC addresses, of systems they access or through information discovery of remote systems.",
+      "retrieval_evidence": "\"The resolved IP address is like the real public IP address, but with slight modifications that allow BellaCiao to receive further instructions,\" Zugec...",
+      "via": "relationship",
+      "matched_chunk": 7,
+      "matched_field": "relationship.description",
+      "similarity": 0.567,
+      "report_passages": []
+    },
+    "T1203": {
+      "name": "Exploitation for Client Execution",
+      "definition": "Adversaries may exploit software vulnerabilities in client applications to execute code. Vulnerabilities can exist in software due to unsecure coding practices that can lead to unanticipated behavior.",
+      "retrieval_evidence": "\"With increasing popularity of vulnerability exploits and automated attacks, even small companies can become a target for state-affiliated threat actors.",
+      "via": "relationship",
+      "matched_chunk": 10,
+      "matched_field": "relationship.description",
+      "similarity": 0.538,
+      "report_passages": []
+    },
+    "T1059.006": {
+      "name": "Python",
+      "definition": "Adversaries may abuse Python commands and scripts for execution. Python is a very popular scripting/programming language, with capabilities to perform many functions.",
+      "retrieval_evidence": "Then earlier this week, Check Point disclosed Mint Sandstorm's use of an updated version of the PowerLess implant to strike organizations located in Israel...",
+      "via": "relationship",
+      "matched_chunk": 4,
+      "matched_field": "relationship.description",
+      "similarity": 0.525,
+      "report_passages": []
+    },
+    "T1528": {
+      "name": "Steal Application Access Token",
+      "definition": "Adversaries can steal application access tokens as a means of acquiring credentials to access remote systems and resources.",
+      "retrieval_evidence": "...Check Point disclosed Mint Sandstorm's use of an updated version of the PowerLess implant to strike organizations located in Israel using Iraq-themed phishing...",
+      "via": "relationship",
+      "matched_chunk": 4,
+      "matched_field": "relationship.description",
+      "similarity": 0.516,
+      "report_passages": []
+    },
+    "T1217": {
+      "name": "Browser Information Discovery",
+      "definition": "Adversaries may enumerate information about browsers to learn more about compromised environments.",
+      "retrieval_evidence": "Discovered by Bitdefender Labs, BellaCiao is a \"personalized dropper\" that's capable of delivering other malware payloads onto a victim machine based on...",
+      "via": "relationship",
+      "matched_chunk": 1,
+      "matched_field": "relationship.description",
+      "similarity": 0.498,
+      "report_passages": []
+    },
+    "T1587.001": {
+      "name": "Malware",
+      "definition": "Adversaries may develop malware and malware components that can be used during targeting.",
+      "retrieval_evidence": "...targeting multiple victims in the U.S., Europe, the Middle East and India with a novel malware dubbed BellaCiao, adding to its ever-expanding list of custom...",
+      "via": "relationship",
+      "matched_chunk": 1,
+      "matched_field": "relationship.description",
+      "similarity": 0.494,
+      "report_passages": []
+    }
+  },
+  "raw_supported": 5,
+  "accepted_supported": 3,
+  "batch_stats": {
+    "batch_size": 5,
+    "batch_count": 4,
+    "batches": [
+      {
+        "batch": 1,
+        "candidate_ids": [
+          "T1562",
+          "T1497.001",
+          "T1497.003",
+          "T1071.001",
+          "T1105"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 2,
+        "candidate_ids": [
+          "T1569.002",
+          "T1543.003",
+          "T1562.001",
+          "T1053.005",
+          "T1140"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 3,
+        "candidate_ids": [
+          "T1027",
+          "T1027.002",
+          "T1190",
+          "T1016",
+          "T1203"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 4,
+        "candidate_ids": [
+          "T1059.006",
+          "T1528",
+          "T1217",
+          "T1587.001"
+        ],
+        "attempts": 1,
+        "issues": []
+      }
+    ]
+  }
+}

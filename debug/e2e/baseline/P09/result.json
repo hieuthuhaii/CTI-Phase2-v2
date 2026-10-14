@@ -1,0 +1,50 @@
+{
+  "report": "P09",
+  "config": "baseline",
+  "candidates": 11,
+  "candidate_ids": [
+    "T1588.005",
+    "T1190",
+    "T1595.002",
+    "T1083",
+    "T1203",
+    "T1119",
+    "T1105",
+    "T1027",
+    "T1505.003",
+    "T1584.008",
+    "T1090.003"
+  ],
+  "raw_supported": 3,
+  "techniques": [
+    {
+      "technique_id": "T1083",
+      "name": "File and Directory Discovery",
+      "evidence": "UAT-6382 enumerated multiple directories on servers of interest to identify files of interest to them and then staged them in"
+    },
+    {
+      "technique_id": "T1203",
+      "name": "Exploitation for Client Execution",
+      "evidence": "UAT-6382 successfully exploited CVE-2025-0944, conducted reconnaissance, and rapidly deployed a variety of web shells and custom-made malware to maintain..."
+    },
+    {
+      "technique_id": "T1119",
+      "name": "Automated Collection",
+      "evidence": "UAT-6382 enumerated multiple directories on servers of interest to identify files of interest to them and then staged them in"
+    }
+  ],
+  "rag_info": {
+    "max_chars": 24000,
+    "used_chars": 5868,
+    "within_budget": true,
+    "techniques_total": 11,
+    "techniques_included": 11,
+    "techniques_omitted": [],
+    "procedures_total": 0,
+    "procedures_included": 0,
+    "attack_pattern_chars": 5368,
+    "relationship_chars": 0
+  },
+  "retrieval_seconds": 4.6,
+  "llm_seconds": 426.5
+}

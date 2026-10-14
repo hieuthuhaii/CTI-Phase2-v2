@@ -1,0 +1,428 @@
+{
+  "meta_form": {
+    "report_name": "Black Cat SEO Poisoning Campaign",
+    "malware": [
+      {
+        "name": "backdoor Trojan",
+        "is_family": false
+      }
+    ],
+    "threat_actors": [
+      {
+        "name": "Black Cat"
+      }
+    ],
+    "campaigns": [
+      {
+        "name": "SEO poisoning campaign"
+      }
+    ],
+    "iocs": [
+      {
+        "value": "cn-notepadplusplus[.]com",
+        "belongs_to": "backdoor Trojan",
+        "evidence": "Other domains registered by Black Cat include \"cn-notepadplusplus[.]com\""
+      },
+      {
+        "value": "github.zh-cns[.]top",
+        "belongs_to": "",
+        "evidence": "Should unsuspecting users end up clicking the \"download\" button on the fake website, they are redirected to another URL that mimics GitHub (\"github.zh-cns[.]top\") from where a ZIP archive can be downloaded."
+      },
+      {
+        "value": "sbido[.]com:2869",
+        "belongs_to": "backdoor Trojan",
+        "evidence": "The malware establishes contact with a hard-coded remote server (\"sbido[.]com:2869\"), allowing it to steal web browser data, log keystrokes, extract clipboard contents, and other valuable information from the compromised host."
+      }
+    ],
+    "links": [
+      {
+        "source": "Black Cat",
+        "relationship": "uses",
+        "target": "backdoor Trojan",
+        "evidence": "Black Cat is assessed to be active since at least 2022, orchestrating a series of attacks designed for data theft and remote control using malware distributed via SEO poisoning campaigns."
+      },
+      {
+        "source": "Black Cat",
+        "relationship": "attributed-to",
+        "target": "SEO poisoning campaign",
+        "evidence": "A cybercrime gang known as Black Cat has been attributed to a search engine optimization (SEO) poisoning campaign that employs fraudulent sites advertising popular software to trick users into downloading a backdoor capable of stealing sensitive data."
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "technique_id": "T1204.001",
+      "supported": true,
+      "used_by": "Black Cat",
+      "evidence": "\"Once installed, the program implants a backdoor Trojan without the user's knowledge, leading to the theft of sensitive data from the host computer by attackers.\""
+    },
+    {
+      "technique_id": "T1608.006",
+      "supported": true,
+      "used_by": "Black Cat",
+      "evidence": "\"strategically push bogus sites to the top of search results on search engines like Microsoft Bing, specifically targeting users looking for programs like Google Chrome, Notepad++, QQ International, and iTools\""
+    },
+    {
+      "technique_id": "T1189",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"After visiting these high-ranking phishing pages, users are lured by carefully constructed download pages, attempting to download software installation packages bundled with malicious programs\""
+    },
+    {
+      "technique_id": "T1204.002",
+      "supported": true,
+      "used_by": "Black Cat",
+      "evidence": "\"Once installed, the program implants a backdoor Trojan without the user's knowledge, leading to the theft of sensitive data from the host computer by attackers\""
+    },
+    {
+      "technique_id": "T1102.003",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1018",
+      "supported": true,
+      "used_by": "Black Cat",
+      "evidence": "\"sbido[.]com:2869\" allows it to steal web browser data, log keystrokes, extract clipboard contents, and other valuable information from the compromised host."
+    },
+    {
+      "technique_id": "T1566.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1049",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1583.006",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1583.001",
+      "supported": true,
+      "used_by": "Black Cat",
+      "evidence": "\"cn-notepadplusplus[.]com\" and other domains indicate the threat actors are specifically going after Chinese users."
+    },
+    {
+      "technique_id": "T1102",
+      "supported": true,
+      "used_by": "Black Cat",
+      "evidence": "Should unsuspecting users end up clicking the \"download\" button on the fake website, they are redirected to another URL that mimics GitHub..."
+    },
+    {
+      "technique_id": "T1016",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1027.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    }
+  ],
+  "validated": {
+    "report_name": "Black Cat SEO Poisoning Campaign",
+    "malware": [
+      {
+        "name": "backdoor Trojan",
+        "is_family": false
+      }
+    ],
+    "threat_actors": [
+      {
+        "name": "Black Cat"
+      }
+    ],
+    "campaigns": [
+      {
+        "name": "SEO poisoning campaign"
+      }
+    ],
+    "iocs": [],
+    "links": [],
+    "techniques": [
+      {
+        "technique_id": "T1204.001",
+        "name": "Malicious Link",
+        "used_by": "",
+        "evidence": "Once installed, the program implants a backdoor Trojan without the user's knowledge, leading to the theft of sensitive data from",
+        "evidence_status": "model_trimmed",
+        "attribution": "dropped: evidence does not name Black Cat"
+      },
+      {
+        "technique_id": "T1608.006",
+        "name": "SEO Poisoning",
+        "used_by": "",
+        "evidence": "strategically push bogus sites to the top of search results on search engines like Microsoft Bing, specifically targeting users looking",
+        "evidence_status": "model_trimmed",
+        "attribution": "dropped: evidence does not name Black Cat"
+      },
+      {
+        "technique_id": "T1189",
+        "name": "Drive-by Compromise",
+        "used_by": "",
+        "evidence": "After visiting these high-ranking phishing pages, users are lured by carefully constructed download pages, attempting to download software installation packages",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      }
+    ]
+  },
+  "rejections": [
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"cn-notepadplusplus[.]com\", \"belongs_to\": \"backdoor Trojan\", \"evidence\": \"Other domains registered by Black Cat include \\\"cn-notepadplusplus[.]com\\\"\"}",
+      "reason": "value is not an extracted domain/IP/URL/hash"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"github.zh-cns[.]top\", \"belongs_to\": \"\", \"evidence\": \"Should unsuspecting users end up clicking the \\\"download\\\" button on the fake website, they are redirected to another URL that mimics Gi",
+      "reason": "value is not an extracted domain/IP/URL/hash"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"sbido[.]com:2869\", \"belongs_to\": \"backdoor Trojan\", \"evidence\": \"The malware establishes contact with a hard-coded remote server (\\\"sbido[.]com:2869\\\"), allowing it to steal web browser dat",
+      "reason": "value is not an extracted domain/IP/URL/hash"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"Black Cat\", \"relationship\": \"uses\", \"target\": \"backdoor Trojan\", \"evidence\": \"Black Cat is assessed to be active since at least 2022, orchestrating a series of attacks designed for data th",
+      "reason": "evidence exceeds 20 words and no <=20-word verbatim span names both endpoints"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"Black Cat\", \"relationship\": \"attributed-to\", \"target\": \"SEO poisoning campaign\", \"evidence\": \"A cybercrime gang known as Black Cat has been attributed to a search engine optimization (SEO)",
+      "reason": "evidence exceeds 20 words and no <=20-word verbatim span names both endpoints"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1204.002\", \"supported\": true, \"used_by\": \"Black Cat\", \"evidence\": \"\\\"Once installed, the program implants a backdoor Trojan without the user's knowledge, leading to the theft of sensitive data from the",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1018\", \"supported\": true, \"used_by\": \"Black Cat\", \"evidence\": \"\\\"sbido[.]com:2869\\\" allows it to steal web browser data, log keystrokes, extract clipboard contents, and other valuable information from ",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1583.001\", \"supported\": true, \"used_by\": \"Black Cat\", \"evidence\": \"\\\"cn-notepadplusplus[.]com\\\" and other domains indicate the threat actors are specifically going after Chinese users.\"}",
+      "reason": "evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1102\", \"supported\": true, \"used_by\": \"Black Cat\", \"evidence\": \"Should unsuspecting users end up clicking the \\\"download\\\" button on the fake website, they are redirected to another URL that mimics GitH",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    }
+  ],
+  "adjustments": [
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1204.001\", \"original_evidence_words\": 25}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1204.001\", \"used_by\": \"Black Cat\"}",
+      "action": "technique kept; dropped: evidence does not name Black Cat"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1608.006\", \"original_evidence_words\": 30}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1608.006\", \"used_by\": \"Black Cat\"}",
+      "action": "technique kept; dropped: evidence does not name Black Cat"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1189\", \"original_evidence_words\": 24}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    }
+  ],
+  "candidates": 13,
+  "candidate_details": {
+    "T1204.001": {
+      "name": "Malicious Link",
+      "definition": "An adversary may rely upon a user clicking a malicious link in order to gain execution. Users may be subjected to social engineering to get them to click on a link that will lead to code execution.",
+      "retrieval_evidence": "To mitigate the risk, users are advised to refrain from clicking on links from unknown sources and stick to trusted sources for downloading software.",
+      "via": "both",
+      "matched_chunk": 8,
+      "matched_field": "description",
+      "similarity": 0.613,
+      "report_passages": []
+    },
+    "T1608.006": {
+      "name": "SEO Poisoning",
+      "definition": "Adversaries may poison mechanisms that influence search engine optimization (SEO) to further lure staged capabilities towards potential victims.",
+      "retrieval_evidence": "...strategically push bogus sites to the top of search results on search engines like Microsoft Bing, specifically targeting users looking for programs like Google...",
+      "via": "direct",
+      "matched_chunk": 1,
+      "matched_field": "description",
+      "similarity": 0.598,
+      "report_passages": []
+    },
+    "T1189": {
+      "name": "Drive-by Compromise",
+      "definition": "Adversaries may gain access to a system through a user visiting a website over the normal course of browsing.",
+      "retrieval_evidence": "\"After visiting these high-ranking phishing pages, users are lured by carefully constructed download pages, attempting to download software installation...",
+      "via": "relationship",
+      "matched_chunk": 2,
+      "matched_field": "relationship.description",
+      "similarity": 0.704,
+      "report_passages": []
+    },
+    "T1204.002": {
+      "name": "Malicious File",
+      "definition": "An adversary may rely upon a user opening a malicious file in order to gain execution. Users may be subjected to social engineering to get them to open a file that will lead to code execution.",
+      "retrieval_evidence": "\"Once installed, the program implants a backdoor Trojan without the user's knowledge, leading to the theft of sensitive data from the host computer by...",
+      "via": "relationship",
+      "matched_chunk": 2,
+      "matched_field": "relationship.description",
+      "similarity": 0.687,
+      "report_passages": []
+    },
+    "T1102.003": {
+      "name": "One-Way Communication",
+      "definition": "Adversaries may use an existing, legitimate external Web service as a means for sending commands to a compromised system without receiving return output over the Web service channel.",
+      "retrieval_evidence": "Present within the ZIP file is an installer that creates a shortcut on the user's desktop.",
+      "via": "relationship",
+      "matched_chunk": 6,
+      "matched_field": "relationship.description",
+      "similarity": 0.683,
+      "report_passages": []
+    },
+    "T1018": {
+      "name": "Remote System Discovery",
+      "definition": "Adversaries may attempt to get a listing of other systems by IP address, hostname, or other logical identifier on a network that may be used for Lateral Movement from the current system.",
+      "retrieval_evidence": "...(\"sbido[.]com:2869\"), allowing it to steal web browser data, log keystrokes, extract clipboard contents, and other valuable information from the compromised...",
+      "via": "relationship",
+      "matched_chunk": 7,
+      "matched_field": "relationship.description",
+      "similarity": 0.683,
+      "report_passages": []
+    },
+    "T1566.001": {
+      "name": "Spearphishing Attachment",
+      "definition": "Adversaries may send spearphishing emails with a malicious attachment in an attempt to gain access to victim systems. Spearphishing attachment is a specific variant of spearphishing.",
+      "retrieval_evidence": "Present within the ZIP file is an installer that creates a shortcut on the user's desktop.",
+      "via": "relationship",
+      "matched_chunk": 6,
+      "matched_field": "relationship.description",
+      "similarity": 0.67,
+      "report_passages": []
+    },
+    "T1049": {
+      "name": "System Network Connections Discovery",
+      "definition": "Adversaries may attempt to get a listing of network connections to or from the compromised system they are currently accessing or from remote systems by querying for information over the network.",
+      "retrieval_evidence": "...Black Cat cybercrime syndicate has compromised about 277,800 hosts across China between December 7 and 20, 2025, with the highest daily number of compromised...",
+      "via": "relationship",
+      "matched_chunk": 7,
+      "matched_field": "relationship.description",
+      "similarity": 0.658,
+      "report_passages": []
+    },
+    "T1583.006": {
+      "name": "Web Services",
+      "definition": "Adversaries may register for web services that can be used during targeting.",
+      "retrieval_evidence": "Should unsuspecting users end up clicking the \"download\" button on the fake website, they are redirected to another URL that mimics GitHub...",
+      "via": "relationship",
+      "matched_chunk": 5,
+      "matched_field": "relationship.description",
+      "similarity": 0.587,
+      "report_passages": []
+    },
+    "T1583.001": {
+      "name": "Domains",
+      "definition": "Adversaries may acquire domains that can be used during targeting. Domain names are the human readable names used to represent one or more IP addresses.",
+      "retrieval_evidence": "The inclusion of \"cn\" in the domain names indicates that the threat actors are specifically going after Chinese users who may be looking for such tools via...",
+      "via": "relationship",
+      "matched_chunk": 5,
+      "matched_field": "relationship.description",
+      "similarity": 0.571,
+      "report_passages": []
+    },
+    "T1102": {
+      "name": "Web Service",
+      "definition": "Adversaries may use an existing, legitimate external Web service as a means for relaying data to/from a compromised system.",
+      "retrieval_evidence": "Should unsuspecting users end up clicking the \"download\" button on the fake website, they are redirected to another URL that mimics GitHub...",
+      "via": "relationship",
+      "matched_chunk": 5,
+      "matched_field": "relationship.description",
+      "similarity": 0.561,
+      "report_passages": []
+    },
+    "T1016": {
+      "name": "System Network Configuration Discovery",
+      "definition": "Adversaries may look for details about the network configuration and settings, such as IP and/or MAC addresses, of systems they access or through information discovery of remote systems.",
+      "retrieval_evidence": "Other domains registered by Black Cat include \"cn-obsidian[.]com,\" \"cn-winscp[.]com,\" and \"notepadplusplus[.]cn.\"",
+      "via": "relationship",
+      "matched_chunk": 4,
+      "matched_field": "relationship.description",
+      "similarity": 0.54,
+      "report_passages": []
+    },
+    "T1027.002": {
+      "name": "Software Packing",
+      "definition": "Adversaries may perform software packing or virtual machine software protection to conceal their code. Software packing is a method of compressing or encrypting an executable.",
+      "retrieval_evidence": "Black Cat is assessed to be active since at least 2022, orchestrating a series of attacks designed for data theft and remote control using malware distributed...",
+      "via": "relationship",
+      "matched_chunk": 3,
+      "matched_field": "relationship.description",
+      "similarity": 0.467,
+      "report_passages": []
+    }
+  },
+  "raw_supported": 7,
+  "accepted_supported": 3,
+  "batch_stats": {
+    "batch_size": 5,
+    "batch_count": 3,
+    "batches": [
+      {
+        "batch": 1,
+        "candidate_ids": [
+          "T1204.001",
+          "T1608.006",
+          "T1189",
+          "T1204.002",
+          "T1102.003"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 2,
+        "candidate_ids": [
+          "T1018",
+          "T1566.001",
+          "T1049",
+          "T1583.006",
+          "T1583.001"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 3,
+        "candidate_ids": [
+          "T1102",
+          "T1016",
+          "T1027.002"
+        ],
+        "attempts": 1,
+        "issues": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1593.001",
+      "supported": false
+    },
+    {
+      "technique_id": "T1585.001",
+      "supported": false
+    },
+    {
+      "technique_id": "T1574.010",
+      "supported": false
+    },
+    {
+      "technique_id": "T1562",
+      "supported": true,
+      "used_by": "Silver Fox APT",
+      "evidence": "The EDR-killer module was first detected and recorded in June 2024."
+    },
+    {
+      "technique_id": "T1112",
+      "supported": true,
+      "used_by": "Silver Fox APT",
+      "evidence": "The samples act as a downloader, dropping the legacy version of the Truesight driver, as well as the next-stage payload that mimics common file types, such as PNG, JPG, and GIF."
+    }
+  ]
+}

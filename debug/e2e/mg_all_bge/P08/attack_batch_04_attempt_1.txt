@@ -1,0 +1,30 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1204.002",
+      "supported": true,
+      "used_by": "APT31",
+      "evidence": "In December 2024, the threat actors sent a spear-phishing email containing a RAR archive that, in turn, included a Windows Shortcut (LNK) responsible for launching a Cobalt Strike loader dubbed CloudyLoader via DLL side-loading."
+    },
+    {
+      "technique_id": "T1041",
+      "supported": true,
+      "used_by": "APT31",
+      "evidence": "In addition, the grouping exfiltrates data through Yandex's cloud storage."
+    },
+    {
+      "technique_id": "T1530",
+      "supported": false
+    },
+    {
+      "technique_id": "T1588.002",
+      "supported": true,
+      "used_by": "APT31",
+      "evidence": "To facilitate subsequent stages of the attack cycle, APT31 has leveraged an extensive set of publicly available and custom tools."
+    },
+    {
+      "technique_id": "T1027.013",
+      "supported": false
+    }
+  ]
+}

@@ -1,0 +1,1129 @@
+{
+  "meta_form": {
+    "report_name": "ATM/PoS Malware Landscape 2020-2022",
+    "malware": [
+      {
+        "name": "HydraPoS",
+        "is_family": false
+      },
+      {
+        "name": "AbaddonPoS",
+        "is_family": false
+      },
+      {
+        "name": "Ploutus",
+        "is_family": false
+      },
+      {
+        "name": "RawPoS",
+        "is_family": false
+      },
+      {
+        "name": "Prilex",
+        "is_family": false
+      }
+    ],
+    "threat_actors": [],
+    "campaigns": [],
+    "iocs": [],
+    "links": [
+      {
+        "source": "HydraPoS",
+        "relationship": "uses",
+        "target": "KSN",
+        "evidence": "We observed the threat landscape of ATM/PoS malware attacks and how it changed in 2020-2022. Specifically, we looked at the number of affected ATMs and PoS terminals, geography of attacks and threat families used by cybercriminals to target victims."
+      },
+      {
+        "source": "AbaddonPoS",
+        "relationship": "uses",
+        "target": "KSN",
+        "evidence": "We observed the threat landscape of ATM/PoS malware attacks and how it changed in 2020-2022. Specifically, we looked at the number of affected ATMs and PoS terminals, geography of attacks and threat families used by cybercriminals to target victims."
+      },
+      {
+        "source": "Ploutus",
+        "relationship": "uses",
+        "target": "KSN",
+        "evidence": "We observed the threat landscape of ATM/PoS malware attacks and how it changed in 2020-2022. Specifically, we looked at the number of affected ATMs and PoS terminals, geography of attacks and threat families used by cybercriminals to target victims."
+      },
+      {
+        "source": "RawPoS",
+        "relationship": "uses",
+        "target": "KSN",
+        "evidence": "We observed the threat landscape of ATM/PoS malware attacks and how it changed in 2020-2022. Specifically, we looked at the number of affected ATMs and PoS terminals, geography of attacks and threat families used by cybercriminals to target victims."
+      },
+      {
+        "source": "Prilex",
+        "relationship": "uses",
+        "target": "KSN",
+        "evidence": "We observed the threat landscape of ATM/PoS malware attacks and how it changed in 2020-2022. Specifically, we looked at the number of affected ATMs and PoS terminals, geography of attacks and threat families used by cybercriminals to target victims."
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "technique_id": "T1048.003",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1587.001",
+      "supported": true,
+      "used_by": "HydraPoS",
+      "evidence": "HydraPOS combines several pieces of malware, with hundreds of different builds and versions, and a handful of legitimate third-party tools."
+    },
+    {
+      "technique_id": "T1588.001",
+      "supported": true,
+      "used_by": "HydraPoS",
+      "evidence": "HydraPOS combines several pieces of malware, with hundreds of different builds and versions, and a handful of legitimate third-party tools."
+    },
+    {
+      "technique_id": "T1650",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1027.009",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1485",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1486",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1110.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1668",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1657",
+      "supported": true,
+      "used_by": "",
+      "evidence": "By cracking an ATM or PoS terminal, attackers can obtain tens of thousands of dollars overnight."
+    },
+    {
+      "technique_id": "T1070.010",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Prilex was recently reported to be sold as malware-as-a-service (MaaS)."
+    },
+    {
+      "technique_id": "T1542.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1597.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1543.003",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1591.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1484.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1195",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1601.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1562.010",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1586",
+      "supported": true,
+      "used_by": "HydraPoS, AbaddonPoS",
+      "evidence": "HydraPoS and AbaddonPoS account for roughly 71% of all ATM/PoS malware detections[1], with 36% and 35% respectively. The TOP-5 also includes Ploutus (3%), RawPoS, and Prilex (2% per each), whereas the remaining 61 families and modifications we reviewed account for less than 2% per each."
+    },
+    {
+      "technique_id": "T1037.005",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1584.008",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1098",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1498.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1543.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1489",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1185",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1005",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1007",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1018",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1041",
+      "supported": true,
+      "used_by": "",
+      "evidence": "HydraPOS combines several pieces of malware, with hundreds of different builds and versions, and a handful of legitimate third-party tools."
+    },
+    {
+      "technique_id": "T1134",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1614.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1068",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1588.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "HydraPOS combines several pieces of malware, with hundreds of different builds and versions, and a handful of legitimate third-party tools."
+    },
+    {
+      "technique_id": "T1082",
+      "supported": true,
+      "used_by": "",
+      "evidence": "In 2021, the number of devices affected by ATM/PoS malware went up by 39% year on year."
+    },
+    {
+      "technique_id": "T1584.004",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1120",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1119",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1027.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1571",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1518.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1569.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1025",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1547.006",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1083",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1589",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1057",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1059.011",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1219",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    }
+  ],
+  "validated": {
+    "report_name": "ATM/PoS Malware Landscape 2020-2022",
+    "malware": [
+      {
+        "name": "HydraPoS",
+        "is_family": false
+      },
+      {
+        "name": "AbaddonPoS",
+        "is_family": false
+      },
+      {
+        "name": "Ploutus",
+        "is_family": false
+      },
+      {
+        "name": "RawPoS",
+        "is_family": false
+      },
+      {
+        "name": "Prilex",
+        "is_family": false
+      }
+    ],
+    "threat_actors": [],
+    "campaigns": [],
+    "iocs": [],
+    "links": [],
+    "techniques": [
+      {
+        "technique_id": "T1587.001",
+        "name": "Malware",
+        "used_by": "HydraPoS",
+        "evidence": "HydraPOS combines several pieces of malware, with hundreds of different builds and versions, and a handful of legitimate third-party tools.",
+        "evidence_status": "model",
+        "attribution": "stated"
+      },
+      {
+        "technique_id": "T1588.001",
+        "name": "Malware",
+        "used_by": "HydraPoS",
+        "evidence": "HydraPOS combines several pieces of malware, with hundreds of different builds and versions, and a handful of legitimate third-party tools.",
+        "evidence_status": "model",
+        "attribution": "stated"
+      },
+      {
+        "technique_id": "T1657",
+        "name": "Financial Theft",
+        "used_by": "",
+        "evidence": "By cracking an ATM or PoS terminal, attackers can obtain tens of thousands of dollars overnight.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1070.010",
+        "name": "Relocate Malware",
+        "used_by": "",
+        "evidence": "Prilex was recently reported to be sold as malware-as-a-service (MaaS).",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1586",
+        "name": "Compromise Accounts",
+        "used_by": "",
+        "evidence": "TOP-5 also includes Ploutus (3%), RawPoS, and Prilex (2% per each), whereas the remaining 61 families and modifications we reviewed",
+        "evidence_status": "model_trimmed",
+        "attribution": "dropped: used_by is not a validated named entity"
+      },
+      {
+        "technique_id": "T1041",
+        "name": "Exfiltration Over C2 Channel",
+        "used_by": "",
+        "evidence": "HydraPOS combines several pieces of malware, with hundreds of different builds and versions, and a handful of legitimate third-party tools.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1588.002",
+        "name": "Tool",
+        "used_by": "",
+        "evidence": "HydraPOS combines several pieces of malware, with hundreds of different builds and versions, and a handful of legitimate third-party tools.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1082",
+        "name": "System Information Discovery",
+        "used_by": "",
+        "evidence": "In 2021, the number of devices affected by ATM/PoS malware went up by 39% year on year.",
+        "evidence_status": "model",
+        "attribution": "none"
+      }
+    ]
+  },
+  "rejections": [
+    {
+      "kind": "links",
+      "item": "{\"source\": \"HydraPoS\", \"relationship\": \"uses\", \"target\": \"KSN\", \"evidence\": \"We observed the threat landscape of ATM/PoS malware attacks and how it changed in 2020-2022. Specifically, we looked at the",
+      "reason": "link endpoint missing, unknown, or identical"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"AbaddonPoS\", \"relationship\": \"uses\", \"target\": \"KSN\", \"evidence\": \"We observed the threat landscape of ATM/PoS malware attacks and how it changed in 2020-2022. Specifically, we looked at t",
+      "reason": "link endpoint missing, unknown, or identical"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"Ploutus\", \"relationship\": \"uses\", \"target\": \"KSN\", \"evidence\": \"We observed the threat landscape of ATM/PoS malware attacks and how it changed in 2020-2022. Specifically, we looked at the ",
+      "reason": "link endpoint missing, unknown, or identical"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"RawPoS\", \"relationship\": \"uses\", \"target\": \"KSN\", \"evidence\": \"We observed the threat landscape of ATM/PoS malware attacks and how it changed in 2020-2022. Specifically, we looked at the n",
+      "reason": "link endpoint missing, unknown, or identical"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"Prilex\", \"relationship\": \"uses\", \"target\": \"KSN\", \"evidence\": \"We observed the threat landscape of ATM/PoS malware attacks and how it changed in 2020-2022. Specifically, we looked at the n",
+      "reason": "link endpoint missing, unknown, or identical"
+    }
+  ],
+  "adjustments": [
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1586\", \"original_evidence_words\": 45}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1586\", \"used_by\": \"HydraPoS, AbaddonPoS\"}",
+      "action": "technique kept; dropped: used_by is not a validated named entity"
+    }
+  ],
+  "candidates": 50,
+  "candidate_details": {
+    "T1048.003": {
+      "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
+      "definition": "Adversaries may steal data by exfiltrating it over an un-encrypted network protocol other than that of the existing command and control channel.",
+      "retrieval_evidence": "...of PoS malware with features such as anti-analysis, code obfuscation, persistence, location of credit card data, and a custom protocol for exfiltrating data.",
+      "via": "direct",
+      "matched_chunk": 27,
+      "matched_field": "description",
+      "similarity": 0.991,
+      "report_passages": []
+    },
+    "T1587.001": {
+      "name": "Malware",
+      "definition": "Adversaries may develop malware and malware components that can be used during targeting.",
+      "retrieval_evidence": "HydraPOS combines several pieces of malware, with hundreds of different builds and versions, and a handful of legitimate third-party tools.",
+      "via": "both",
+      "matched_chunk": 25,
+      "matched_field": "name",
+      "similarity": 0.988,
+      "report_passages": []
+    },
+    "T1588.001": {
+      "name": "Malware",
+      "definition": "Adversaries may buy, steal, or download malware that can be used during targeting. Malicious software can include payloads, droppers, post-compromise tools, backdoors, packers, and C2 protocols.",
+      "retrieval_evidence": "HydraPOS combines several pieces of malware, with hundreds of different builds and versions, and a handful of legitimate third-party tools.",
+      "via": "both",
+      "matched_chunk": 25,
+      "matched_field": "name",
+      "similarity": 0.988,
+      "report_passages": []
+    },
+    "T1650": {
+      "name": "Acquire Access",
+      "definition": "Adversaries may purchase or otherwise acquire an existing access to a target system or network.",
+      "retrieval_evidence": "Request access online.",
+      "via": "direct",
+      "matched_chunk": 41,
+      "matched_field": "name",
+      "similarity": 0.958,
+      "report_passages": []
+    },
+    "T1027.009": {
+      "name": "Embedded Payloads",
+      "definition": "Adversaries may embed payloads within other files to conceal malicious content from defenses.",
+      "retrieval_evidence": "Embedded systems used in ATMs and PoS terminals are there to help us with that.",
+      "via": "direct",
+      "matched_chunk": 33,
+      "matched_field": "name",
+      "similarity": 0.556,
+      "report_passages": []
+    },
+    "T1485": {
+      "name": "Data Destruction",
+      "definition": "Adversaries may destroy data and files on specific systems or in large numbers on a network to interrupt availability to systems, services, and network resources.",
+      "retrieval_evidence": "Businesses need to be smarter than ever to keep their systems and data safe.",
+      "via": "direct",
+      "matched_chunk": 35,
+      "matched_field": "description",
+      "similarity": 0.226,
+      "report_passages": []
+    },
+    "T1486": {
+      "name": "Data Encrypted for Impact",
+      "definition": "Adversaries may encrypt data on target systems or on large numbers of systems in a network to interrupt availability to system and network resources.",
+      "retrieval_evidence": "Businesses need to be smarter than ever to keep their systems and data safe.",
+      "via": "direct",
+      "matched_chunk": 35,
+      "matched_field": "description",
+      "similarity": 0.126,
+      "report_passages": []
+    },
+    "T1110.001": {
+      "name": "Password Guessing",
+      "definition": "Adversaries with no prior knowledge of legitimate credentials within the system or environment may guess passwords to attempt access to accounts.",
+      "retrieval_evidence": "Request access online.",
+      "via": "direct",
+      "matched_chunk": 41,
+      "matched_field": "tactics",
+      "similarity": 0.119,
+      "report_passages": []
+    },
+    "T1668": {
+      "name": "Exclusive Control",
+      "definition": "Adversaries who successfully compromise a system may attempt to maintain persistence by “closing the door” behind them – in other words, by preventing other threat actors from initially accessing or...",
+      "retrieval_evidence": "Businesses need to be smarter than ever to keep their systems and data safe.",
+      "via": "direct",
+      "matched_chunk": 35,
+      "matched_field": "description",
+      "similarity": 0.056,
+      "report_passages": []
+    },
+    "T1657": {
+      "name": "Financial Theft",
+      "definition": "Adversaries may steal monetary resources from targets through extortion, social engineering, technical theft, or other methods aimed at their own financial gain at the expense of the availability of...",
+      "retrieval_evidence": "By cracking an ATM or PoS terminal, attackers can obtain tens of thousands of dollars overnight.",
+      "via": "direct",
+      "matched_chunk": 2,
+      "matched_field": "description",
+      "similarity": 0.054,
+      "report_passages": []
+    },
+    "T1070.010": {
+      "name": "Relocate Malware",
+      "definition": "Once a payload is delivered, adversaries may reproduce copies of the same malware on the victim system to remove evidence of their presence and/or avoid defenses.",
+      "retrieval_evidence": "Prilex: Prilex was recently reported to be sold as malware-as-a-service (MaaS).",
+      "via": "direct",
+      "matched_chunk": 31,
+      "matched_field": "name",
+      "similarity": 0.046,
+      "report_passages": []
+    },
+    "T1542.001": {
+      "name": "System Firmware",
+      "definition": "Adversaries may modify system firmware to persist on systems.The BIOS (Basic Input/Output System) and The Unified Extensible Firmware Interface (UEFI) or Extensible Firmware Interface (EFI) are...",
+      "retrieval_evidence": "Install a security solution, such as Kaspersky Embedded Systems Security, that protects devices from various attack vectors.",
+      "via": "direct",
+      "matched_chunk": 38,
+      "matched_field": "name",
+      "similarity": 0.019,
+      "report_passages": []
+    },
+    "T1597.002": {
+      "name": "Purchase Technical Data",
+      "definition": "Adversaries may purchase technical information about victims that can be used during targeting.",
+      "retrieval_evidence": "This improvement in infrastructure is generating cash flows, turning the region into an attractive target for cybercriminals.",
+      "via": "direct",
+      "matched_chunk": 20,
+      "matched_field": "description",
+      "similarity": 0.013,
+      "report_passages": []
+    },
+    "T1543.003": {
+      "name": "Windows Service",
+      "definition": "Adversaries may create or modify Windows services to repeatedly execute malicious payloads as part of persistence.",
+      "retrieval_evidence": "Protect older systems with up-to-date security that is optimized to provide the full range of usable features on both older versions of Windows and the latest...",
+      "via": "both",
+      "matched_chunk": 37,
+      "matched_field": "description",
+      "similarity": 0.013,
+      "report_passages": []
+    },
+    "T1591.002": {
+      "name": "Business Relationships",
+      "definition": "Adversaries may gather information about the victim's business relationships that can be used during targeting.",
+      "retrieval_evidence": "The country has strong economic ties with China, which invests and exports manpower to many places in Africa.",
+      "via": "direct",
+      "matched_chunk": 19,
+      "matched_field": "name",
+      "similarity": 0.012,
+      "report_passages": []
+    },
+    "T1484.001": {
+      "name": "Group Policy Modification",
+      "definition": "Adversaries may modify Group Policy Objects (GPOs) to subvert the intended discretionary access controls for a domain, usually with the intention of escalating privileges on the domain.",
+      "retrieval_evidence": "The TOP-5 also includes Ploutus (3%), RawPoS, and Prilex (2% per each), whereas the remaining 61 families and modifications we reviewed account for less than 2%...",
+      "via": "direct",
+      "matched_chunk": 22,
+      "matched_field": "name",
+      "similarity": 0.007,
+      "report_passages": []
+    },
+    "T1195": {
+      "name": "Supply Chain Compromise",
+      "definition": "Adversaries may manipulate products or product delivery mechanisms prior to receipt by a final consumer for the purpose of data or system compromise.",
+      "retrieval_evidence": "The trend could also be linked to consumers spending less during the COVID-19 outbreak in 2020.",
+      "via": "direct",
+      "matched_chunk": 12,
+      "matched_field": "description",
+      "similarity": 0.006,
+      "report_passages": []
+    },
+    "T1601.002": {
+      "name": "Downgrade System Image",
+      "definition": "Adversaries may install an older version of the operating system of a network device to weaken security.",
+      "retrieval_evidence": "Protect older systems with up-to-date security that is optimized to provide the full range of usable features on both older versions of Windows and the latest...",
+      "via": "direct",
+      "matched_chunk": 37,
+      "matched_field": "description",
+      "similarity": 0.006,
+      "report_passages": []
+    },
+    "T1562.010": {
+      "name": "Downgrade Attack",
+      "definition": "Adversaries may downgrade or use a version of system features that may be outdated, vulnerable, and/or does not support updated security controls.",
+      "retrieval_evidence": "Protect older systems with up-to-date security that is optimized to provide the full range of usable features on both older versions of Windows and the latest...",
+      "via": "direct",
+      "matched_chunk": 37,
+      "matched_field": "description",
+      "similarity": 0.005,
+      "report_passages": []
+    },
+    "T1586": {
+      "name": "Compromise Accounts",
+      "definition": "Adversaries may compromise accounts with services that can be used during targeting. For operations incorporating social engineering, the utilization of an online persona may be important.",
+      "retrieval_evidence": "The TOP-5 also includes Ploutus (3%), RawPoS, and Prilex (2% per each), whereas the remaining 61 families and modifications we reviewed account for less than 2%...",
+      "via": "direct",
+      "matched_chunk": 22,
+      "matched_field": "name",
+      "similarity": 0.003,
+      "report_passages": []
+    },
+    "T1037.005": {
+      "name": "Startup Items",
+      "definition": "Adversaries may use startup items automatically executed at boot initialization to establish persistence.",
+      "retrieval_evidence": "The country has strong economic ties with China, which invests and exports manpower to many places in Africa.",
+      "via": "direct",
+      "matched_chunk": 19,
+      "matched_field": "name",
+      "similarity": 0.002,
+      "report_passages": []
+    },
+    "T1584.008": {
+      "name": "Network Devices",
+      "definition": "Adversaries may compromise third-party network devices that can be used during targeting.",
+      "retrieval_evidence": "and 35% respectively.",
+      "via": "direct",
+      "matched_chunk": 22,
+      "matched_field": "platforms",
+      "similarity": 0.002,
+      "report_passages": []
+    },
+    "T1098": {
+      "name": "Account Manipulation",
+      "definition": "Adversaries may manipulate accounts to maintain and/or elevate access to victim systems.",
+      "retrieval_evidence": "According to Central Bank of Ireland statistics, there were fewer purchases with cards and fewer cash withdrawals.",
+      "via": "direct",
+      "matched_chunk": 13,
+      "matched_field": "name",
+      "similarity": 0.002,
+      "report_passages": []
+    },
+    "T1498.001": {
+      "name": "Direct Network Flood",
+      "definition": "Adversaries may attempt to cause a denial of service (DoS) by directly sending a high-volume of network traffic to a target.",
+      "retrieval_evidence": "Consequently, attackers faced a shrinking market.",
+      "via": "direct",
+      "matched_chunk": 12,
+      "matched_field": "description",
+      "similarity": 0.001,
+      "report_passages": []
+    },
+    "T1543.001": {
+      "name": "Launch Agent",
+      "definition": "Adversaries may create or modify launch agents to repeatedly execute malicious payloads as part of persistence.",
+      "retrieval_evidence": "The country has strong economic ties with China, which invests and exports manpower to many places in Africa.",
+      "via": "direct",
+      "matched_chunk": 19,
+      "matched_field": "name",
+      "similarity": 0.0,
+      "report_passages": []
+    },
+    "T1489": {
+      "name": "Service Stop",
+      "definition": "Adversaries may stop or disable services on a system to render those services unavailable to legitimate users.",
+      "retrieval_evidence": "In Latin America, one of the most “restless” regions in terms of ATM/POS malware activity, many devices were turned off during the lockdowns and official...",
+      "via": "relationship",
+      "matched_chunk": 11,
+      "matched_field": "relationship.description",
+      "similarity": 0.997,
+      "report_passages": []
+    },
+    "T1185": {
+      "name": "Browser Session Hijacking",
+      "definition": "Adversaries may take advantage of security vulnerabilities and inherent functionality in browser software to change content, modify user-behaviors, and intercept information as part of various...",
+      "retrieval_evidence": "...visiting stores and withdrawing cash, and the threat of PoS/ATM malware is also making a comeback: the cybercriminals are already implementing new ways to steal...",
+      "via": "relationship",
+      "matched_chunk": 1,
+      "matched_field": "relationship.description",
+      "similarity": 0.99,
+      "report_passages": []
+    },
+    "T1005": {
+      "name": "Data from Local System",
+      "definition": "Adversaries may search local system sources, such as file systems, configuration files, local databases, virtual machine files, or process memory, to find files of interest and sensitive data prior...",
+      "retrieval_evidence": "Specifically, we looked at the number of affected ATMs and PoS terminals, geography of attacks and threat families used by cybercriminals to target victims.",
+      "via": "relationship",
+      "matched_chunk": 6,
+      "matched_field": "relationship.description",
+      "similarity": 0.989,
+      "report_passages": []
+    },
+    "T1007": {
+      "name": "System Service Discovery",
+      "definition": "Adversaries may try to gather information about registered local system services.",
+      "retrieval_evidence": "| № | Family | Share of detections | | 1 | HydraPoS | 36% | | 2 | AbaddonPoS | 35% | | 3 | Ploutus | 3% | | 4 | RawPoS | 2% | | 5 | Prilex | 2% | The TOP-5...",
+      "via": "relationship",
+      "matched_chunk": 23,
+      "matched_field": "relationship.description",
+      "similarity": 0.985,
+      "report_passages": []
+    },
+    "T1018": {
+      "name": "Remote System Discovery",
+      "definition": "Adversaries may attempt to get a listing of other systems by IP address, hostname, or other logical identifier on a network that may be used for Lateral Movement from the current system.",
+      "retrieval_evidence": "During the pandemic, lockdowns forced people to stay at home and do their shopping online, which was mirrored in point-of-sale (PoS) and ATM malware activity,...",
+      "via": "relationship",
+      "matched_chunk": 1,
+      "matched_field": "relationship.description",
+      "similarity": 0.983,
+      "report_passages": []
+    },
+    "T1041": {
+      "name": "Exfiltration Over C2 Channel",
+      "definition": "Adversaries may steal data by exfiltrating it over an existing command and control channel.",
+      "retrieval_evidence": "...of PoS malware with features such as anti-analysis, code obfuscation, persistence, location of credit card data, and a custom protocol for exfiltrating data.",
+      "via": "relationship",
+      "matched_chunk": 27,
+      "matched_field": "relationship.description",
+      "similarity": 0.98,
+      "report_passages": []
+    },
+    "T1134": {
+      "name": "Access Token Manipulation",
+      "definition": "Adversaries may modify access tokens to operate under a different user or system security context to perform actions and bypass access controls.",
+      "retrieval_evidence": "The malware is used to modify legitimate software and execute privilege escalation to control the ATM and obtain administrative permissions, allowing criminals...",
+      "via": "relationship",
+      "matched_chunk": 29,
+      "matched_field": "relationship.description",
+      "similarity": 0.976,
+      "report_passages": []
+    },
+    "T1614.001": {
+      "name": "System Language Discovery",
+      "definition": "Adversaries may attempt to gather information about the system language of a victim in order to infer the geographical location of that host.",
+      "retrieval_evidence": "TOP 10 countries by number of unique devices affected by ATM/PoS malware in 2020—2022 2020 | Country | Devices | | Russia | 952 | | Iran | 891 | | Brazil | 316...",
+      "via": "relationship",
+      "matched_chunk": 21,
+      "matched_field": "relationship.description",
+      "similarity": 0.973,
+      "report_passages": []
+    },
+    "T1068": {
+      "name": "Exploitation for Privilege Escalation",
+      "definition": "Adversaries may exploit software vulnerabilities in an attempt to elevate privileges.",
+      "retrieval_evidence": "The malware is used to modify legitimate software and execute privilege escalation to control the ATM and obtain administrative permissions, allowing criminals...",
+      "via": "relationship",
+      "matched_chunk": 29,
+      "matched_field": "relationship.description",
+      "similarity": 0.971,
+      "report_passages": []
+    },
+    "T1588.002": {
+      "name": "Tool",
+      "definition": "Adversaries may buy, steal, or download software tools that can be used during targeting. Tools can be open or closed source, free or commercial.",
+      "retrieval_evidence": "HydraPOS combines several pieces of malware, with hundreds of different builds and versions, and a handful of legitimate third-party tools.",
+      "via": "relationship",
+      "matched_chunk": 25,
+      "matched_field": "relationship.description",
+      "similarity": 0.968,
+      "report_passages": []
+    },
+    "T1082": {
+      "name": "System Information Discovery",
+      "definition": "An adversary may attempt to get detailed information about the operating system and hardware, including version, patches, hotfixes, service packs, and architecture.",
+      "retrieval_evidence": "For these purposes, we analyzed threat statistics from Kaspersky Security Network (KSN), a system for processing anonymized cyberthreat-related data shared...",
+      "via": "relationship",
+      "matched_chunk": 6,
+      "matched_field": "relationship.description",
+      "similarity": 0.949,
+      "report_passages": []
+    },
+    "T1584.004": {
+      "name": "Server",
+      "definition": "Adversaries may compromise third-party servers that can be used during targeting. Use of servers allows an adversary to stage, launch, and execute an operation.",
+      "retrieval_evidence": "This country maintains a relatively outdated fleet of ATMs, making it a “piece of cake” for perpetrators to hack and a consistent target throughout the period...",
+      "via": "relationship",
+      "matched_chunk": 16,
+      "matched_field": "relationship.description",
+      "similarity": 0.936,
+      "report_passages": []
+    },
+    "T1120": {
+      "name": "Peripheral Device Discovery",
+      "definition": "Adversaries may attempt to gather information about attached peripheral devices and components connected to a computer system.",
+      "retrieval_evidence": "In 2021, the number of devices affected by ATM/PoS malware went up by 39% year on year.",
+      "via": "relationship",
+      "matched_chunk": 14,
+      "matched_field": "relationship.description",
+      "similarity": 0.918,
+      "report_passages": []
+    },
+    "T1119": {
+      "name": "Automated Collection",
+      "definition": "Once established within a system or network, an adversary may use automated techniques for collecting internal data.",
+      "retrieval_evidence": "For these purposes, we analyzed threat statistics from Kaspersky Security Network (KSN), a system for processing anonymized cyberthreat-related data shared...",
+      "via": "relationship",
+      "matched_chunk": 6,
+      "matched_field": "relationship.description",
+      "similarity": 0.913,
+      "report_passages": []
+    },
+    "T1027.002": {
+      "name": "Software Packing",
+      "definition": "Adversaries may perform software packing or virtual machine software protection to conceal their code. Software packing is a method of compressing or encrypting an executable.",
+      "retrieval_evidence": "HydraPoS: HydraPoS has not been seen releasing new versions recently, yet it holds a strong leading position in our rankings of malware families.",
+      "via": "relationship",
+      "matched_chunk": 24,
+      "matched_field": "relationship.description",
+      "similarity": 0.902,
+      "report_passages": []
+    },
+    "T1571": {
+      "name": "Non-Standard Port",
+      "definition": "Adversaries may communicate using a protocol and port pairing that are typically not associated. For example, HTTPS over port 8088 or port 587 as opposed to the traditional port 443.",
+      "retrieval_evidence": "With these tendencies in mind, we expect further growth in ATM/PoS transactions and an associated increase in attacker activity.",
+      "via": "relationship",
+      "matched_chunk": 15,
+      "matched_field": "relationship.description",
+      "similarity": 0.892,
+      "report_passages": []
+    },
+    "T1518.001": {
+      "name": "Security Software Discovery",
+      "definition": "Adversaries may attempt to get a listing of security software, configurations, defensive tools, and sensors that are installed on a system or in a cloud environment.",
+      "retrieval_evidence": "The Kaspersky Threat Intelligence Portal is a single point of access for the company’s TI, providing cyberattack data and insights gathered by Kaspersky over...",
+      "via": "relationship",
+      "matched_chunk": 40,
+      "matched_field": "relationship.description",
+      "similarity": 0.822,
+      "report_passages": []
+    },
+    "T1569.002": {
+      "name": "Service Execution",
+      "definition": "Adversaries may abuse the Windows service control manager to execute malicious commands or payloads.",
+      "retrieval_evidence": "With these tendencies in mind, we expect further growth in ATM/PoS transactions and an associated increase in attacker activity.",
+      "via": "relationship",
+      "matched_chunk": 15,
+      "matched_field": "relationship.description",
+      "similarity": 0.804,
+      "report_passages": []
+    },
+    "T1025": {
+      "name": "Data from Removable Media",
+      "definition": "Adversaries may search connected removable media on computers they have compromised to find files of interest.",
+      "retrieval_evidence": "Initially targeting the hospitality sector, the malware comes in many modifications and is capable of extracting the full magnetic stripe data from volatile...",
+      "via": "relationship",
+      "matched_chunk": 30,
+      "matched_field": "relationship.description",
+      "similarity": 0.693,
+      "report_passages": []
+    },
+    "T1547.006": {
+      "name": "Kernel Modules and Extensions",
+      "definition": "Adversaries may modify the kernel to automatically execute programs on system boot. Loadable Kernel Modules (LKMs) are pieces of code that can be loaded and unloaded into the kernel upon demand.",
+      "retrieval_evidence": "...modules, such as the protection available in our Kaspersky SDK, which aims to prevent malicious code from tampering with transactions managed by those modules.",
+      "via": "relationship",
+      "matched_chunk": 36,
+      "matched_field": "relationship.description",
+      "similarity": 0.58,
+      "report_passages": []
+    },
+    "T1083": {
+      "name": "File and Directory Discovery",
+      "definition": "Adversaries may enumerate files and directories or may search in specific locations of a host or network share for certain information within a file system.",
+      "retrieval_evidence": "...by the kind of fraud discussed in this report, Kaspersky recommends the Threat Attribution Engine to help IR teams with finding and detecting Prilex files in...",
+      "via": "relationship",
+      "matched_chunk": 39,
+      "matched_field": "relationship.description",
+      "similarity": 0.479,
+      "report_passages": []
+    },
+    "T1589": {
+      "name": "Gather Victim Identity Information",
+      "definition": "Adversaries may gather information about the victim's identity that can be used during targeting.",
+      "retrieval_evidence": "HydraPOS has been spotted in attacks that employed social engineering techniques.",
+      "via": "relationship",
+      "matched_chunk": 26,
+      "matched_field": "relationship.description",
+      "similarity": 0.472,
+      "report_passages": []
+    },
+    "T1057": {
+      "name": "Process Discovery",
+      "definition": "Adversaries may attempt to get information about running processes on a system.",
+      "retrieval_evidence": "Embedded systems used in ATMs and PoS terminals are there to help us with that.",
+      "via": "relationship",
+      "matched_chunk": 33,
+      "matched_field": "relationship.description",
+      "similarity": 0.394,
+      "report_passages": []
+    },
+    "T1059.011": {
+      "name": "Lua",
+      "definition": "Adversaries may abuse Lua commands and scripts for execution. Lua is a cross-platform scripting and programming language primarily designed for embedded use in applications.",
+      "retrieval_evidence": "...modules, such as the protection available in our Kaspersky SDK, which aims to prevent malicious code from tampering with transactions managed by those modules.",
+      "via": "relationship",
+      "matched_chunk": 36,
+      "matched_field": "relationship.description",
+      "similarity": 0.386,
+      "report_passages": []
+    },
+    "T1219": {
+      "name": "Remote Access Tools",
+      "definition": "An adversary may use legitimate remote access tools to establish an interactive command and control channel within a network.",
+      "retrieval_evidence": "These devices can be found in almost every store, restaurant, or other type of establishment, but they can be even easier for fraudsters to access.",
+      "via": "relationship",
+      "matched_chunk": 3,
+      "matched_field": "relationship.description",
+      "similarity": 0.315,
+      "report_passages": []
+    }
+  },
+  "raw_supported": 8,
+  "accepted_supported": 8,
+  "batch_stats": {
+    "batch_size": 5,
+    "batch_count": 10,
+    "batches": [
+      {
+        "batch": 1,
+        "candidate_ids": [
+          "T1048.003",
+          "T1587.001",
+          "T1588.001",
+          "T1650",
+          "T1027.009"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 2,
+        "candidate_ids": [
+          "T1485",
+          "T1486",
+          "T1110.001",
+          "T1668",
+          "T1657"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 3,
+        "candidate_ids": [
+          "T1070.010",
+          "T1542.001",
+          "T1597.002",
+          "T1543.003",
+          "T1591.002"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 4,
+        "candidate_ids": [
+          "T1484.001",
+          "T1195",
+          "T1601.002",
+          "T1562.010",
+          "T1586"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 5,
+        "candidate_ids": [
+          "T1037.005",
+          "T1584.008",
+          "T1098",
+          "T1498.001",
+          "T1543.001"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 6,
+        "candidate_ids": [
+          "T1489",
+          "T1185",
+          "T1005",
+          "T1007",
+          "T1018"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 7,
+        "candidate_ids": [
+          "T1041",
+          "T1134",
+          "T1614.001",
+          "T1068",
+          "T1588.002"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 8,
+        "candidate_ids": [
+          "T1082",
+          "T1584.004",
+          "T1120",
+          "T1119",
+          "T1027.002"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 9,
+        "candidate_ids": [
+          "T1571",
+          "T1518.001",
+          "T1569.002",
+          "T1025",
+          "T1547.006"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 10,
+        "candidate_ids": [
+          "T1083",
+          "T1589",
+          "T1057",
+          "T1059.011",
+          "T1219"
+        ],
+        "attempts": 1,
+        "issues": []
+      }
+    ]
+  }
+}

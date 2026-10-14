@@ -1,0 +1,68 @@
+{
+  "report_name": "Adlice Campaign Using Truesight Driver",
+  "malware": [
+    {
+      "name": "Gh0st RAT",
+      "is_family": false
+    },
+    {
+      "name": "Remcos RAT",
+      "is_family": false
+    }
+  ],
+  "threat_actors": [
+    {
+      "name": "Silver Fox APT"
+    }
+  ],
+  "campaigns": [
+    {
+      "name": "Adlice Campaign"
+    }
+  ],
+  "iocs": [
+    {
+      "value": "2.0.2.0",
+      "belongs_to": "RogueKiller Antirootkit Driver",
+      "evidence": "The issue with the Truesight driver, an arbitrary process termination bug affecting all versions below 3.4.0, has been previously weaponized to devise proof-of-concept (PoC) exploits such as Darkside and TrueSightKiller that are publicly available since at least November 2023."
+    }
+  ],
+  "links": [
+    {
+      "source": "Silver Fox APT",
+      "relationship": "attributed-to",
+      "target": "Adlice Campaign",
+      "evidence": "There is some evidence to suggest that the campaign could be the work of a threat actor called the Silver Fox APT due to some level of overlaps in the execution chain and the tradecraft employed, including the " 
+    },
+    {
+      "source": "Adlice Campaign",
+      "relationship": "uses",
+      "target": "Gh0st RAT",
+      "evidence": "The attacks culminated with the deployment of a variant of Gh0st RAT called HiddenGh0st, which is designed to remotely control compromised systems, giving attackers a way to conduct data theft, surveillance, and system manipulation."
+    },
+    {
+      "source": "Adlice Campaign",
+      "relationship": "uses",
+      "target": "Remcos RAT",
+      "evidence": "The second-stage malware then proceeds to retrieve another malware that, in turn, loads the EDR-killer module and the Gh0st RAT malware."
+    },
+    {
+      "source": "Adlice Campaign",
+      "relationship": "uses",
+      "target": "RogueKiller Antirootkit Driver",
+      "evidence": "To further evade detection, the attackers deliberately generated multiple variants (with different hashes) of the 2.0.2 driver by modifying specific PE parts while keeping the signature valid"
+    },
+    {
+      "source": "Adlice Campaign",
+      "relationship": "uses",
+      "target": "EDR-killer module",
+      "evidence": "The EDR-killer module was first detected and recorded in June 2024."
+    },
+    {
+      "source": "Adlice Campaign",
+      "relationship": "drops",
+      "target": "RogueKiller Antirootkit Driver",
+      "evidence": "While the variants of the legacy Truesight driver (version 2.0.2) are typically downloaded and installed by the initial-stage samples, they can also be deployed directly by the EDR/AV killer module if the driver is not already present on the system"
+    }
+  ]
+}

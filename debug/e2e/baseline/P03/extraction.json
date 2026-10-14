@@ -1,0 +1,476 @@
+{
+  "meta_form": {
+    "report_name": "Phishing Campaign Using Fake CAPTCHA PDFs",
+    "malware": [
+      {
+        "name": "Lumma Stealer",
+        "is_family": false
+      }
+    ],
+    "threat_actors": [],
+    "campaigns": [],
+    "iocs": [
+      {
+        "value": "Leaky[.]pro",
+        "belongs_to": "Lumma Stealer",
+        "evidence": "The cybersecurity company further found that Lumma Stealer logs are being shared for free on a relatively new hacking forum called Leaky[.]pro that went operational in late December 2024."
+      }
+    ],
+    "links": [
+      {
+        "source": "Lumma Stealer",
+        "relationship": "uses",
+        "target": "ClickFix",
+        "evidence": "The addition of a SOCKS5 backconnect feature to existing Lumma infections, or any malware for that matter, is highly lucrative for threat actors"
+      },
+      {
+        "source": "Lumma Stealer",
+        "relationship": "uses",
+        "target": "MSHTA",
+        "evidence": "The site masquerades as a fake CAPTCHA verification page that employs the ClickFix technique to deceive the victim into running an MSHTA command that executes the stealer malware by means of a PowerShell script."
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "technique_id": "T1589.001",
+      "supported": true,
+      "used_by": "Lumma Stealer",
+      "evidence": "\"...stealer malware like Vidar and Atomic macOS Stealer (AMOS) are being distributed using the ClickFix method via lures for the DeepSeek artificial intelligence (AI) chatbot.\""
+    },
+    {
+      "technique_id": "T1584.006",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1204.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"Malicious links and infected files are often disguised in [YouTube] videos, comments, or descriptions,\" Silent Push said."
+    },
+    {
+      "technique_id": "T1572",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"The addition of a SOCKS5 backconnect feature to existing Lumma infections, or any malware for that matter, is highly lucrative for threat actors,\" Infrawatch...\""
+    },
+    {
+      "technique_id": "T1090",
+      "supported": true,
+      "used_by": "",
+      "evidence": "In early 2024, the malware operators announced an integration with a Golang-based proxy malware named GhostSocks."
+    },
+    {
+      "technique_id": "T1059.003",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The site masquerades as a fake CAPTCHA verification page that employs the ClickFix technique to deceive the victim into running an MSHTA command that executes the stealer malware by means of a PowerShell script."
+    },
+    {
+      "technique_id": "T1204.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1566.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1036",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1584.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1598.003",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Phishing attacks have also been spotted abusing a JavaScript obfuscation method that uses invisible Unicode characters to represent binary values, a technique..."
+    },
+    {
+      "technique_id": "T1059.011",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1071.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1027.013",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1059.007",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1185",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1027.010",
+      "supported": true,
+      "used_by": "Lumma Stealer",
+      "evidence": "making use of Unicode filler characters, specifically Hangul half-width (U+FFA0) and Hangul full-width (U+3164), to represent the binary values 0 and 1, respectively"
+    }
+  ],
+  "validated": {
+    "report_name": "Phishing Campaign Using Fake CAPTCHA PDFs",
+    "malware": [
+      {
+        "name": "Lumma Stealer",
+        "is_family": false
+      }
+    ],
+    "threat_actors": [],
+    "campaigns": [],
+    "iocs": [],
+    "links": [],
+    "techniques": [
+      {
+        "technique_id": "T1204.001",
+        "name": "Malicious Link",
+        "used_by": "",
+        "evidence": "\"Malicious links and infected files are often disguised in [YouTube] videos, comments, or descriptions,\" Silent Push said.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1572",
+        "name": "Protocol Tunneling",
+        "used_by": "",
+        "evidence": "SOCKS5 backconnect feature to existing Lumma infections, or any malware for that matter, is highly lucrative for threat actors,\" Infrawatch...",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1090",
+        "name": "Proxy",
+        "used_by": "",
+        "evidence": "In early 2024, the malware operators announced an integration with a Golang-based proxy malware named GhostSocks.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1059.003",
+        "name": "Windows Command Shell",
+        "used_by": "",
+        "evidence": "verification page that employs the ClickFix technique to deceive the victim into running an MSHTA command that executes the stealer",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1598.003",
+        "name": "Spearphishing Link",
+        "used_by": "",
+        "evidence": "Phishing attacks have also been spotted abusing a JavaScript obfuscation method that uses invisible Unicode characters to represent binary values,",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1027.010",
+        "name": "Command Obfuscation",
+        "used_by": "",
+        "evidence": "Unicode filler characters, specifically Hangul half-width (U+FFA0) and Hangul full-width (U+3164), to represent the binary values 0 and 1, respectively",
+        "evidence_status": "model_trimmed",
+        "attribution": "dropped: evidence does not name Lumma Stealer"
+      }
+    ]
+  },
+  "rejections": [
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"Leaky[.]pro\", \"belongs_to\": \"Lumma Stealer\", \"evidence\": \"The cybersecurity company further found that Lumma Stealer logs are being shared for free on a relatively new hacking forum called ",
+      "reason": "value is not an extracted domain/IP/URL/hash"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"Lumma Stealer\", \"relationship\": \"uses\", \"target\": \"ClickFix\", \"evidence\": \"The addition of a SOCKS5 backconnect feature to existing Lumma infections, or any malware for that matter, is hig",
+      "reason": "link endpoint missing, unknown, or identical"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"Lumma Stealer\", \"relationship\": \"uses\", \"target\": \"MSHTA\", \"evidence\": \"The site masquerades as a fake CAPTCHA verification page that employs the ClickFix technique to deceive the victim i",
+      "reason": "link endpoint missing, unknown, or identical"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1589.001\", \"supported\": true, \"used_by\": \"Lumma Stealer\", \"evidence\": \"\\\"...stealer malware like Vidar and Atomic macOS Stealer (AMOS) are being distributed using the ClickFix method via lures for the ",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    }
+  ],
+  "adjustments": [
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1572\", \"original_evidence_words\": 24}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1059.003\", \"original_evidence_words\": 34}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1598.003\", \"original_evidence_words\": 22}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1027.010\", \"original_evidence_words\": 23}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1027.010\", \"used_by\": \"Lumma Stealer\"}",
+      "action": "technique kept; dropped: evidence does not name Lumma Stealer"
+    }
+  ],
+  "candidates": 17,
+  "candidate_details": {
+    "T1589.001": {
+      "name": "Credentials",
+      "definition": "Adversaries may gather credentials that can be used during targeting.",
+      "retrieval_evidence": "This capability significantly increases the probability of success for unauthorized access attempts using credentials harvested via infostealer logs, further...",
+      "via": "direct",
+      "matched_chunk": 10,
+      "matched_field": "description",
+      "similarity": 0.675,
+      "report_passages": []
+    },
+    "T1584.006": {
+      "name": "Web Services",
+      "definition": "Adversaries may compromise access to third-party web services that can be used during targeting.",
+      "retrieval_evidence": "\"By leveraging victims' internet connections, attackers can bypass geographic restrictions and IP-based integrity checks, particularly those enforced by...",
+      "via": "direct",
+      "matched_chunk": 10,
+      "matched_field": "description",
+      "similarity": 0.629,
+      "report_passages": []
+    },
+    "T1204.001": {
+      "name": "Malicious Link",
+      "definition": "An adversary may rely upon a user clicking a malicious link in order to gain execution. Users may be subjected to social engineering to get them to click on a link that will lead to code execution.",
+      "retrieval_evidence": "\"Malicious links and infected files are often disguised in [YouTube] videos, comments, or descriptions,\" Silent Push said.",
+      "via": "both",
+      "matched_chunk": 7,
+      "matched_field": "name",
+      "similarity": 0.596,
+      "report_passages": []
+    },
+    "T1572": {
+      "name": "Protocol Tunneling",
+      "definition": "Adversaries may tunnel network communications to and from a victim system within a separate protocol to avoid detection/network filtering and/or enable access to otherwise unreachable systems.",
+      "retrieval_evidence": "\"The addition of a SOCKS5 backconnect feature to existing Lumma infections, or any malware for that matter, is highly lucrative for threat actors,\" Infrawatch...",
+      "via": "relationship",
+      "matched_chunk": 9,
+      "matched_field": "relationship.description",
+      "similarity": 0.712,
+      "report_passages": []
+    },
+    "T1090": {
+      "name": "Proxy",
+      "definition": "Adversaries may use a connection proxy to direct network traffic between systems or act as an intermediary for network communications to a command and control server to avoid direct connections to...",
+      "retrieval_evidence": "In early 2024, the malware operators announced an integration with a Golang-based proxy malware named GhostSocks.",
+      "via": "relationship",
+      "matched_chunk": 9,
+      "matched_field": "relationship.description",
+      "similarity": 0.686,
+      "report_passages": []
+    },
+    "T1059.003": {
+      "name": "Windows Command Shell",
+      "definition": "Adversaries may abuse the Windows command shell for execution. The Windows command shell (cmd) is the primary command prompt on Windows systems.",
+      "retrieval_evidence": "...page that employs the ClickFix technique to deceive the victim into running an MSHTA command that executes the stealer malware by means of a PowerShell script.",
+      "via": "relationship",
+      "matched_chunk": 5,
+      "matched_field": "relationship.description",
+      "similarity": 0.672,
+      "report_passages": []
+    },
+    "T1204.002": {
+      "name": "Malicious File",
+      "definition": "An adversary may rely upon a user opening a malicious file in order to gain execution. Users may be subjected to social engineering to get them to open a file that will lead to code execution.",
+      "retrieval_evidence": "The disclosures come as stealer malware like Vidar and Atomic macOS Stealer (AMOS) are being distributed using the ClickFix method via lures for the DeepSeek...",
+      "via": "relationship",
+      "matched_chunk": 11,
+      "matched_field": "relationship.description",
+      "similarity": 0.666,
+      "report_passages": []
+    },
+    "T1566.001": {
+      "name": "Spearphishing Attachment",
+      "definition": "Adversaries may send spearphishing emails with a malicious attachment in an attempt to gain access to victim systems. Spearphishing attachment is a specific variant of spearphishing.",
+      "retrieval_evidence": "Of the 260 domains identified to host the fake PDFs, a majority of them are related to Webflow, followed by those related to GoDaddy, Strikingly, Wix, and...",
+      "via": "relationship",
+      "matched_chunk": 3,
+      "matched_field": "relationship.description",
+      "similarity": 0.661,
+      "report_passages": []
+    },
+    "T1036": {
+      "name": "Masquerading",
+      "definition": "Adversaries may attempt to manipulate features of their artifacts to make them appear legitimate or benign to users and/or security tools.",
+      "retrieval_evidence": "...of the PDF files to legitimate online libraries and PDF repositories like PDFCOFFEE, PDF4PRO, PDFBean, and Internet Archive, such that users searching for PDF...",
+      "via": "relationship",
+      "matched_chunk": 4,
+      "matched_field": "relationship.description",
+      "similarity": 0.654,
+      "report_passages": []
+    },
+    "T1584.001": {
+      "name": "Domains",
+      "definition": "Adversaries may hijack domains and/or subdomains that can be used during targeting.",
+      "retrieval_evidence": "The phishing campaign is estimated to have affected more than 1,150 organizations and more than 7,000 users since the second half of 2024, with the attacks...",
+      "via": "relationship",
+      "matched_chunk": 3,
+      "matched_field": "relationship.description",
+      "similarity": 0.649,
+      "report_passages": []
+    },
+    "T1598.003": {
+      "name": "Spearphishing Link",
+      "definition": "Adversaries may send spearphishing messages with a malicious link to elicit sensitive information that can be used during targeting.",
+      "retrieval_evidence": "...of the PDF files to legitimate online libraries and PDF repositories like PDFCOFFEE, PDF4PRO, PDFBean, and Internet Archive, such that users searching for PDF...",
+      "via": "relationship",
+      "matched_chunk": 4,
+      "matched_field": "relationship.description",
+      "similarity": 0.637,
+      "report_passages": []
+    },
+    "T1059.011": {
+      "name": "Lua",
+      "definition": "Adversaries may abuse Lua commands and scripts for execution. Lua is a cross-platform scripting and programming language primarily designed for embedded use in applications.",
+      "retrieval_evidence": "...page that employs the ClickFix technique to deceive the victim into running an MSHTA command that executes the stealer malware by means of a PowerShell script.",
+      "via": "relationship",
+      "matched_chunk": 5,
+      "matched_field": "relationship.description",
+      "similarity": 0.633,
+      "report_passages": []
+    },
+    "T1071.001": {
+      "name": "Web Protocols",
+      "definition": "Adversaries may communicate using application layer protocols associated with web traffic to avoid detection/network filtering by blending in with existing traffic.",
+      "retrieval_evidence": "Alternatively, those distributing Lumma Stealer contain images to download the document that, when clicked, takes the victim to a malicious site.",
+      "via": "relationship",
+      "matched_chunk": 5,
+      "matched_field": "relationship.description",
+      "similarity": 0.632,
+      "report_passages": []
+    },
+    "T1027.013": {
+      "name": "Encrypted/Encoded File",
+      "definition": "Adversaries may encrypt or encode files to obfuscate strings, bytes, and other specific patterns to impede detection.",
+      "retrieval_evidence": "The disclosures come as stealer malware like Vidar and Atomic macOS Stealer (AMOS) are being distributed using the ClickFix method via lures for the DeepSeek...",
+      "via": "relationship",
+      "matched_chunk": 11,
+      "matched_field": "relationship.description",
+      "similarity": 0.622,
+      "report_passages": []
+    },
+    "T1059.007": {
+      "name": "JavaScript",
+      "definition": "Adversaries may abuse various implementations of JavaScript for execution.",
+      "retrieval_evidence": "Phishing attacks have also been spotted abusing a JavaScript obfuscation method that uses invisible Unicode characters to represent binary values, a technique...",
+      "via": "relationship",
+      "matched_chunk": 11,
+      "matched_field": "relationship.description",
+      "similarity": 0.621,
+      "report_passages": []
+    },
+    "T1185": {
+      "name": "Browser Session Hijacking",
+      "definition": "Adversaries may take advantage of security vulnerabilities and inherent functionality in browser software to change content, modify user-behaviors, and intercept information as part of various...",
+      "retrieval_evidence": "This capability significantly increases the probability of success for unauthorized access attempts using credentials harvested via infostealer logs, further...",
+      "via": "relationship",
+      "matched_chunk": 10,
+      "matched_field": "relationship.description",
+      "similarity": 0.616,
+      "report_passages": []
+    },
+    "T1027.010": {
+      "name": "Command Obfuscation",
+      "definition": "Adversaries may obfuscate content during command execution to impede detection.",
+      "retrieval_evidence": "...half-width (U+FFA0) and Hangul full-width (U+3164), to represent the binary values 0 and 1, respectively, and converting each ASCII character in the JavaScript...",
+      "via": "relationship",
+      "matched_chunk": 12,
+      "matched_field": "relationship.description",
+      "similarity": 0.523,
+      "report_passages": []
+    }
+  },
+  "raw_supported": 7,
+  "accepted_supported": 6,
+  "batch_stats": {
+    "batch_size": 5,
+    "batch_count": 4,
+    "batches": [
+      {
+        "batch": 1,
+        "candidate_ids": [
+          "T1589.001",
+          "T1584.006",
+          "T1204.001",
+          "T1572",
+          "T1090"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 2,
+        "candidate_ids": [
+          "T1059.003",
+          "T1204.002",
+          "T1566.001",
+          "T1036",
+          "T1584.001"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 3,
+        "candidate_ids": [
+          "T1598.003",
+          "T1059.011",
+          "T1071.001",
+          "T1027.013",
+          "T1059.007"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 4,
+        "candidate_ids": [
+          "T1185",
+          "T1027.010"
+        ],
+        "attempts": 1,
+        "issues": []
+      }
+    ]
+  }
+}

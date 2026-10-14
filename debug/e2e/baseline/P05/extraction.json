@@ -1,0 +1,387 @@
+{
+  "meta_form": {
+    "report_name": "Andoryu Botnet Exploits Ruckus Flaw",
+    "malware": [
+      {
+        "name": "Andoryu",
+        "is_family": false
+      }
+    ],
+    "threat_actors": [],
+    "campaigns": [],
+    "iocs": [
+      {
+        "value": "CVE-2023-25717",
+        "belongs_to": "Andoryu",
+        "evidence": "The flaw, tracked as CVE-2023-25717 (CVSS score: 9.8), stems from improper handling of HTTP requests, leading to unauthenticated remote code execution and a complete compromise of wireless Access Point (AP) equipment."
+      }
+    ],
+    "links": [
+      {
+        "source": "Andoryu",
+        "relationship": "drops",
+        "target": "a script from a remote server",
+        "evidence": "Once the Ruckus flaw is used to gain access to a device, a script from a remote server is dropped onto the infected device for proliferation."
+      },
+      {
+        "source": "Andoryu",
+        "relationship": "communicates with",
+        "target": "its command-and-control server",
+        "evidence": "The malware, for its part, also establishes contact with a C2 server and awaits further instructions to launch a DDoS attack against targets of interest using protocols like ICMP, TCP, and UDP."
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "technique_id": "T1090.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"It contains DDoS attack modules for different protocols and communicates with its command-and-control server using SOCKS5 proxies,\" Fortinet FortiGuard Labs..."
+    },
+    {
+      "technique_id": "T1090",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1014",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1496.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1105",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1190",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Andoryu has been found to exploit a now-patched critical security flaw in the Ruckus Wireless Admin panel to break into vulnerable devices."
+    },
+    {
+      "technique_id": "T1041",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The malware, for its part, also establishes contact with a C2 server and awaits further instructions to launch a DDoS attack against targets of interest using protocols like ICMP, TCP, and UDP."
+    },
+    {
+      "technique_id": "T1102.003",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1095",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1583.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1027.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1584.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1068",
+      "supported": true,
+      "used_by": "Andoryu",
+      "evidence": "Andoryu has been found to exploit a now-patched critical security flaw in the Ruckus Wireless Admin panel to break into vulnerable devices."
+    },
+    {
+      "technique_id": "T1584.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    }
+  ],
+  "validated": {
+    "report_name": "Andoryu Botnet Exploits Ruckus Flaw",
+    "malware": [
+      {
+        "name": "Andoryu",
+        "is_family": false
+      }
+    ],
+    "threat_actors": [],
+    "campaigns": [],
+    "iocs": [],
+    "links": [],
+    "techniques": [
+      {
+        "technique_id": "T1090.002",
+        "name": "External Proxy",
+        "used_by": "",
+        "evidence": "\"It contains DDoS attack modules for different protocols and communicates with its command-and-control server using SOCKS5 proxies,\" Fortinet FortiGuard Labs...",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1190",
+        "name": "Exploit Public-Facing Application",
+        "used_by": "",
+        "evidence": "Andoryu has been found to exploit a now-patched critical security flaw in the Ruckus Wireless Admin panel to break into",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1041",
+        "name": "Exfiltration Over C2 Channel",
+        "used_by": "",
+        "evidence": "its part, also establishes contact with a C2 server and awaits further instructions to launch a DDoS attack against targets",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1068",
+        "name": "Exploitation for Privilege Escalation",
+        "used_by": "Andoryu",
+        "evidence": "Andoryu has been found to exploit a now-patched critical security flaw in the Ruckus Wireless Admin panel to break into",
+        "evidence_status": "model_trimmed",
+        "attribution": "stated"
+      }
+    ]
+  },
+  "rejections": [
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"CVE-2023-25717\", \"belongs_to\": \"Andoryu\", \"evidence\": \"The flaw, tracked as CVE-2023-25717 (CVSS score: 9.8), stems from improper handling of HTTP requests, leading to unauthenticated remot",
+      "reason": "value is not an extracted domain/IP/URL/hash"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"Andoryu\", \"relationship\": \"drops\", \"target\": \"a script from a remote server\", \"evidence\": \"Once the Ruckus flaw is used to gain access to a device, a script from a remote server is dropped",
+      "reason": "link endpoint missing, unknown, or identical"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"Andoryu\", \"relationship\": \"communicates with\", \"target\": \"its command-and-control server\", \"evidence\": \"The malware, for its part, also establishes contact with a C2 server and awaits furt",
+      "reason": "link endpoint missing, unknown, or identical"
+    }
+  ],
+  "adjustments": [
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1190\", \"original_evidence_words\": 22}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1041\", \"original_evidence_words\": 32}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1068\", \"original_evidence_words\": 22}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    }
+  ],
+  "candidates": 14,
+  "candidate_details": {
+    "T1090.002": {
+      "name": "External Proxy",
+      "definition": "Adversaries may use an external proxy to act as an intermediary for network communications to a command and control server to avoid direct connections to their infrastructure.",
+      "retrieval_evidence": "\"It contains DDoS attack modules for different protocols and communicates with its command-and-control server using SOCKS5 proxies,\" Fortinet FortiGuard Labs...",
+      "via": "relationship",
+      "matched_chunk": 3,
+      "matched_field": "relationship.description",
+      "similarity": 0.653,
+      "report_passages": []
+    },
+    "T1090": {
+      "name": "Proxy",
+      "definition": "Adversaries may use a connection proxy to direct network traffic between systems or act as an intermediary for network communications to a command and control server to avoid direct connections to...",
+      "retrieval_evidence": "\"It contains DDoS attack modules for different protocols and communicates with its command-and-control server using SOCKS5 proxies,\" Fortinet FortiGuard Labs...",
+      "via": "relationship",
+      "matched_chunk": 3,
+      "matched_field": "relationship.description",
+      "similarity": 0.635,
+      "report_passages": []
+    },
+    "T1014": {
+      "name": "Rootkit",
+      "definition": "Adversaries may use rootkits to hide the presence of programs, files, network connections, services, drivers, and other system components.",
+      "retrieval_evidence": "RapperBot Botnet Adds Crypto Mining to its List of Capabilities: The alert follows the discovery of new versions of the RapperBot DDoS botnet that incorporate...",
+      "via": "relationship",
+      "matched_chunk": 5,
+      "matched_field": "relationship.description",
+      "similarity": 0.601,
+      "report_passages": []
+    },
+    "T1496.001": {
+      "name": "Compute Hijacking",
+      "definition": "Adversaries may leverage the compute resources of co-opted systems to complete resource-intensive tasks, which may impact system and/or hosted service availability.",
+      "retrieval_evidence": "...RapperBot miner activity in January 2023, with the attacks delivering a Bash shell script that, in turn, is capable of downloading and executing separate XMRig...",
+      "via": "relationship",
+      "matched_chunk": 6,
+      "matched_field": "relationship.description",
+      "similarity": 0.6,
+      "report_passages": []
+    },
+    "T1105": {
+      "name": "Ingress Tool Transfer",
+      "definition": "Adversaries may transfer tools or other files from an external system into a compromised environment.",
+      "retrieval_evidence": "The malware, for its part, also establishes contact with a C2 server and awaits further instructions to launch a DDoS attack against targets of interest using...",
+      "via": "relationship",
+      "matched_chunk": 4,
+      "matched_field": "relationship.description",
+      "similarity": 0.593,
+      "report_passages": []
+    },
+    "T1190": {
+      "name": "Exploit Public-Facing Application",
+      "definition": "Adversaries may attempt to exploit a weakness in an Internet-facing host or system to initially access a network.",
+      "retrieval_evidence": "The flaw, tracked as CVE-2023-25717 (CVSS score: 9.8), stems from improper handling of HTTP requests, leading to unauthenticated remote code execution and a...",
+      "via": "relationship",
+      "matched_chunk": 1,
+      "matched_field": "relationship.description",
+      "similarity": 0.583,
+      "report_passages": []
+    },
+    "T1041": {
+      "name": "Exfiltration Over C2 Channel",
+      "definition": "Adversaries may steal data by exfiltrating it over an existing command and control channel.",
+      "retrieval_evidence": "The malware, for its part, also establishes contact with a C2 server and awaits further instructions to launch a DDoS attack against targets of interest using...",
+      "via": "relationship",
+      "matched_chunk": 4,
+      "matched_field": "relationship.description",
+      "similarity": 0.582,
+      "report_passages": []
+    },
+    "T1102.003": {
+      "name": "One-Way Communication",
+      "definition": "Adversaries may use an existing, legitimate external Web service as a means for sending commands to a compromised system without receiving return output over the Web service channel.",
+      "retrieval_evidence": "While the malware is known to weaponize remote code execution flaws in GitLab (CVE-2021-22205) and Lilin DVR for propagation, the addition of CVE-2023-25717...",
+      "via": "relationship",
+      "matched_chunk": 2,
+      "matched_field": "relationship.description",
+      "similarity": 0.582,
+      "report_passages": []
+    },
+    "T1095": {
+      "name": "Non-Application Layer Protocol",
+      "definition": "Adversaries may use an OSI non-application layer protocol for communication between host and C2 server or among infected hosts within a network. The list of possible protocols is extensive.",
+      "retrieval_evidence": "Andoryu was first documented by Chinese cybersecurity firm QiAnXin earlier this February, detailing its ability to communicate with command-and-control (C2)...",
+      "via": "relationship",
+      "matched_chunk": 2,
+      "matched_field": "relationship.description",
+      "similarity": 0.562,
+      "report_passages": []
+    },
+    "T1583.001": {
+      "name": "Domains",
+      "definition": "Adversaries may acquire domains that can be used during targeting. Domain names are the human readable names used to represent one or more IP addresses.",
+      "retrieval_evidence": "Justice Department announced the seizure of 13 internet domains associated with DDoS-for-hire services.",
+      "via": "relationship",
+      "matched_chunk": 9,
+      "matched_field": "relationship.description",
+      "similarity": 0.554,
+      "report_passages": []
+    },
+    "T1027.002": {
+      "name": "Software Packing",
+      "definition": "Adversaries may perform software packing or virtual machine software protection to conceal their code. Software packing is a method of compressing or encrypting an executable.",
+      "retrieval_evidence": "RapperBot's expansion to cryptojacking is yet another indication that financially motivated threat operators leave no stone unturned to \"extract the maximum...",
+      "via": "relationship",
+      "matched_chunk": 8,
+      "matched_field": "relationship.description",
+      "similarity": 0.554,
+      "report_passages": []
+    },
+    "T1584.002": {
+      "name": "DNS Server",
+      "definition": "Adversaries may compromise third-party DNS servers that can be used during targeting.",
+      "retrieval_evidence": "Justice Department announced the seizure of 13 internet domains associated with DDoS-for-hire services.",
+      "via": "relationship",
+      "matched_chunk": 9,
+      "matched_field": "relationship.description",
+      "similarity": 0.552,
+      "report_passages": []
+    },
+    "T1068": {
+      "name": "Exploitation for Privilege Escalation",
+      "definition": "Adversaries may exploit software vulnerabilities in an attempt to elevate privileges.",
+      "retrieval_evidence": "A nascent botnet called Andoryu has been found to exploit a now-patched critical security flaw in the Ruckus Wireless Admin panel to break into vulnerable...",
+      "via": "relationship",
+      "matched_chunk": 1,
+      "matched_field": "relationship.description",
+      "similarity": 0.552,
+      "report_passages": []
+    },
+    "T1584.001": {
+      "name": "Domains",
+      "definition": "Adversaries may hijack domains and/or subdomains that can be used during targeting.",
+      "retrieval_evidence": "Justice Department announced the seizure of 13 internet domains associated with DDoS-for-hire services.",
+      "via": "relationship",
+      "matched_chunk": 9,
+      "matched_field": "relationship.description",
+      "similarity": 0.55,
+      "report_passages": []
+    }
+  },
+  "raw_supported": 4,
+  "accepted_supported": 4,
+  "batch_stats": {
+    "batch_size": 5,
+    "batch_count": 3,
+    "batches": [
+      {
+        "batch": 1,
+        "candidate_ids": [
+          "T1090.002",
+          "T1090",
+          "T1014",
+          "T1496.001",
+          "T1105"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 2,
+        "candidate_ids": [
+          "T1190",
+          "T1041",
+          "T1102.003",
+          "T1095",
+          "T1583.001"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 3,
+        "candidate_ids": [
+          "T1027.002",
+          "T1584.002",
+          "T1068",
+          "T1584.001"
+        ],
+        "attempts": 1,
+        "issues": []
+      }
+    ]
+  }
+}

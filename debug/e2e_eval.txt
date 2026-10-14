@@ -1,0 +1,1274 @@
+[RAG] Loading embedding model...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 1469.93it/s]
+[RAG] Loading Chroma DB...
+[RAG] Loading original MITRE ATT&CK objects...
+[RAG] Ready.
+[E2E] P01  baseline    cand= 16 final=  5 strict=1/4 aligned=1 review=0 FP=4 lost_by_llm=1 time=1160s
+[E2E] P01  mg_all_bge  cand= 20 final=  8 strict=1/4 aligned=0 review=1 FP=6 lost_by_llm=1 time=1382s
+[E2E] P02  baseline    cand= 31 final=  8 strict=2/2 aligned=0 review=0 FP=6 lost_by_llm=0 time=1607s
+[E2E] P02  mg_all_bge  cand= 31 final= 11 strict=1/2 aligned=0 review=1 FP=9 lost_by_llm=0 time=2078s
+
+[E2E] P03 / baseline ...
+[EXTRACT] ATT&CK candidates=17 | batch_size=5 | batches=4
+[LLM] metadata extraction | prompt_chars=7764
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 7764 characters (~1942 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=727
+[OLLAMA] prompt_tokens=1634 | generated_tokens=286 | done_reason=stop
+[OLLAMA] total=153.5s (model load 25.7s) | prompt 83.9s @ 19 tok/s | generation 43.8s @ 6.5 tok/s
+[OLLAMA] stream_chunks=286 | stream_elapsed=43.67s
+[META] accepted: malware=1 actors=0 campaigns=0 iocs=0 links=0
+[LLM] ATT&CK batch 1/4 attempt 1/2 candidates=5 | prompt_chars=10814
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 10814 characters (~2704 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=335
+[OLLAMA] streaming... elapsed=60s | received_chars=665
+[OLLAMA] streaming... elapsed=90s | received_chars=1014
+[OLLAMA] prompt_tokens=2291 | generated_tokens=320 | done_reason=stop
+[OLLAMA] total=217.1s (model load 0.0s) | prompt 115.5s @ 20 tok/s | generation 101.4s @ 3.2 tok/s
+[OLLAMA] stream_chunks=320 | stream_elapsed=101.39s
+[ATT&CK] batch 1/4 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 2/4 attempt 1/2 candidates=5 | prompt_chars=10976
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 10976 characters (~2745 tokens estimated)
+[OLLAMA] prompt_tokens=2371 | generated_tokens=198 | done_reason=stop
+[OLLAMA] total=50.6s (model load 0.0s) | prompt 21.4s @ 111 tok/s | generation 29.2s @ 6.8 tok/s
+[OLLAMA] stream_chunks=198 | stream_elapsed=29.2s
+[ATT&CK] batch 2/4 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 3/4 attempt 1/2 candidates=5 | prompt_chars=10885
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 10885 characters (~2722 tokens estimated)
+[OLLAMA] prompt_tokens=2319 | generated_tokens=187 | done_reason=stop
+[OLLAMA] total=51.4s (model load 0.0s) | prompt 23.8s @ 97 tok/s | generation 27.4s @ 6.8 tok/s
+[OLLAMA] stream_chunks=187 | stream_elapsed=27.45s
+[ATT&CK] batch 3/4 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 4/4 attempt 1/2 candidates=2 | prompt_chars=9357
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 9357 characters (~2340 tokens estimated)
+[OLLAMA] prompt_tokens=1953 | generated_tokens=126 | done_reason=stop
+[OLLAMA] total=42.4s (model load 0.0s) | prompt 24.5s @ 80 tok/s | generation 17.7s @ 7.1 tok/s
+[OLLAMA] stream_chunks=126 | stream_elapsed=17.72s
+[ATT&CK] batch 4/4 attempt 1: accepted=2/2 | remaining=0
+[OK] extraction details saved: debug\e2e\baseline\P03\extraction.json
+[EXTRACT] ATT&CK evaluated=17/17 | model_supported=7 | accepted_supported=6
+[DRAFT] objects by type: attack-pattern=6, malware=1, report=1
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1572", "original_evidence_words": 24}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1059.003", "original_evidence_words": 34}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1598.003", "original_evidence_words": 22}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1027.010", "original_evidence_words": 23}
+[ADJUST] technique_decisions: technique kept; dropped: evidence does not name Lumma Stealer | {"technique_id": "T1027.010", "used_by": "Lumma Stealer"}
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "Leaky[.]pro", "belongs_to": "Lumma Stealer", "evidence": "The cybersecurity company further found that Lumma Stealer logs are being shared for free on a relatively new hacking forum called 
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "Lumma Stealer", "relationship": "uses", "target": "ClickFix", "evidence": "The addition of a SOCKS5 backconnect feature to existing Lumma infections, or any malware for that matter, is hig
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "Lumma Stealer", "relationship": "uses", "target": "MSHTA", "evidence": "The site masquerades as a fake CAPTCHA verification page that employs the ClickFix technique to deceive the victim i
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1589.001", "supported": true, "used_by": "Lumma Stealer", "evidence": "\"...stealer malware like Vidar and Atomic macOS Stealer (AMOS) are being distributed using the ClickFix method via lures for the 
+[E2E] P03  baseline    cand= 17 final=  6 strict=1/7 aligned=0 review=0 FP=5 lost_by_llm=1 time=534s
+
+[E2E] P03 / mg_all_bge ...
+[RERANK] Loading cross-encoder: BAAI/bge-reranker-base
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:   5%|▍         | 10/201 [00:00<00:02, 89.09it/s]Loading weights:  10%|█         | 21/201 [00:00<00:01, 100.28it/s]Loading weights:  16%|█▌        | 32/201 [00:00<00:01, 102.59it/s]Loading weights:  23%|██▎       | 46/201 [00:00<00:01, 115.80it/s]Loading weights:  30%|██▉       | 60/201 [00:00<00:01, 120.15it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 369.00it/s]
+[EXTRACT] ATT&CK candidates=22 | batch_size=5 | batches=5
+[LLM] metadata extraction | prompt_chars=7764
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 7764 characters (~1942 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=297
+[OLLAMA] streaming... elapsed=60s | received_chars=675
+[OLLAMA] streaming... elapsed=90s | received_chars=1080
+[OLLAMA] prompt_tokens=1634 | generated_tokens=286 | done_reason=stop
+[OLLAMA] total=96.4s (model load 0.1s) | prompt 2.7s @ 613 tok/s | generation 92.2s @ 3.1 tok/s
+[OLLAMA] stream_chunks=286 | stream_elapsed=92.2s
+[META] accepted: malware=1 actors=0 campaigns=0 iocs=0 links=0
+[LLM] ATT&CK batch 1/5 attempt 1/2 candidates=5 | prompt_chars=10775
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 10775 characters (~2694 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=293
+[OLLAMA] streaming... elapsed=60s | received_chars=602
+[OLLAMA] streaming... elapsed=90s | received_chars=975
+[OLLAMA] prompt_tokens=2324 | generated_tokens=305 | done_reason=stop
+[OLLAMA] total=213.0s (model load 0.0s) | prompt 115.7s @ 20 tok/s | generation 97.1s @ 3.1 tok/s
+[OLLAMA] stream_chunks=305 | stream_elapsed=97.17s
+[ATT&CK] batch 1/5 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 2/5 attempt 1/2 candidates=5 | prompt_chars=10915
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 10915 characters (~2729 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=794
+[OLLAMA] prompt_tokens=2304 | generated_tokens=289 | done_reason=stop
+[OLLAMA] total=127.6s (model load 0.0s) | prompt 70.0s @ 33 tok/s | generation 57.4s @ 5.0 tok/s
+[OLLAMA] stream_chunks=289 | stream_elapsed=57.47s
+[ATT&CK] batch 2/5 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 3/5 attempt 1/2 candidates=5 | prompt_chars=10927
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 10927 characters (~2732 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=284
+[OLLAMA] streaming... elapsed=60s | received_chars=674
+[OLLAMA] prompt_tokens=2347 | generated_tokens=256 | done_reason=stop
+[OLLAMA] total=183.8s (model load 0.0s) | prompt 102.7s @ 23 tok/s | generation 80.9s @ 3.2 tok/s
+[OLLAMA] stream_chunks=256 | stream_elapsed=80.97s
+[ATT&CK] batch 3/5 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 4/5 attempt 1/2 candidates=5 | prompt_chars=10817
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 10817 characters (~2705 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=371
+[OLLAMA] streaming... elapsed=60s | received_chars=618
+[OLLAMA] prompt_tokens=2287 | generated_tokens=208 | done_reason=stop
+[OLLAMA] total=169.2s (model load 0.0s) | prompt 102.3s @ 22 tok/s | generation 66.7s @ 3.1 tok/s
+[OLLAMA] stream_chunks=208 | stream_elapsed=66.75s
+[ATT&CK] batch 4/5 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 5/5 attempt 1/2 candidates=2 | prompt_chars=9324
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 9324 characters (~2332 tokens estimated)
+[OLLAMA] prompt_tokens=1954 | generated_tokens=123 | done_reason=stop
+[OLLAMA] total=75.7s (model load 0.0s) | prompt 56.9s @ 34 tok/s | generation 18.6s @ 6.6 tok/s
+[OLLAMA] stream_chunks=123 | stream_elapsed=18.58s
+[ATT&CK] batch 5/5 attempt 1: accepted=2/2 | remaining=0
+[OK] extraction details saved: debug\e2e\mg_all_bge\P03\extraction.json
+[EXTRACT] ATT&CK evaluated=22/22 | model_supported=12 | accepted_supported=8
+[DRAFT] objects by type: attack-pattern=8, malware=1, relationship=1, report=1
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1005", "original_evidence_words": 22}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1059.007", "original_evidence_words": 24}
+[ADJUST] technique_decisions: technique kept; dropped: evidence does not name Lumma Stealer | {"technique_id": "T1059.007", "used_by": "Lumma Stealer"}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1204.001", "original_evidence_words": 22}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1059.001", "original_evidence_words": 34}
+[ADJUST] technique_decisions: technique kept; dropped: evidence does not name Lumma Stealer | {"technique_id": "T1059.001", "used_by": "Lumma Stealer"}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1059.003", "original_evidence_words": 34}
+[ADJUST] technique_decisions: technique kept; dropped: evidence does not name Lumma Stealer | {"technique_id": "T1059.003", "used_by": "Lumma Stealer"}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1132.001", "original_evidence_words": 26}
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "Leaky[.]pro", "belongs_to": "Lumma Stealer", "evidence": "The cybersecurity company further found that Lumma Stealer logs are being shared for free on a relatively new hacking forum called 
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "Lumma Stealer", "relationship": "uses", "target": "ClickFix", "evidence": "The addition of a SOCKS5 backconnect feature to existing Lumma infections, or any malware for that matter, is hig
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "Lumma Stealer", "relationship": "uses", "target": "MSHTA", "evidence": "The site masquerades as a fake CAPTCHA verification page that employs the ClickFix technique to deceive the victim i
+[REJECT] technique_decisions: evidence does not contain the literal utility/interpreter required by T1589.001 (Credentials) | {"technique_id": "T1589.001", "supported": true, "used_by": "", "evidence": "\"Ultimately leading to the Lumma Stealer malware.\""}
+[REJECT] technique_decisions: T1204.002 requires user-driven execution of a malicious file; the mere presence or automatic execution of a file is insufficient | {"technique_id": "T1204.002", "supported": true, "used_by": "", "evidence": "\"Malicious links and infected files are often disguised in [YouTube] videos, comments, or descriptions,\" Silent Push said."}
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1583.001", "supported": true, "used_by": "", "evidence": "The cybersecurity company further found that Lumma Stealer logs are being shared for free on a relatively new hacking forum called Leaky[.]pro 
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1566", "supported": true, "used_by": "", "evidence": "The site masquerades as a fake CAPTCHA verification page that employs the ClickFix technique to deceive the victim into running an MSHTA command th
+[E2E] P03  mg_all_bge  cand= 22 final=  8 strict=2/7 aligned=1 review=0 FP=6 lost_by_llm=0 time=1342s
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (263 > 256). Running this sequence through the model will result in indexing errors
+
+[E2E] P04 / baseline ...
+[EXTRACT] ATT&CK candidates=49 | batch_size=5 | batches=10
+[LLM] metadata extraction | prompt_chars=15329
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 15329 characters (~3833 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=224
+[OLLAMA] streaming... elapsed=60s | received_chars=482
+[OLLAMA] streaming... elapsed=90s | received_chars=848
+[OLLAMA] streaming... elapsed=121s | received_chars=1206
+[OLLAMA] streaming... elapsed=151s | received_chars=1577
+[OLLAMA] streaming... elapsed=181s | received_chars=1939
+[OLLAMA] streaming... elapsed=211s | received_chars=2284
+[OLLAMA] prompt_tokens=3544 | generated_tokens=625 | done_reason=stop
+[OLLAMA] total=284.3s (model load 0.0s) | prompt 72.1s @ 49 tok/s | generation 211.5s @ 3.0 tok/s
+[OLLAMA] stream_chunks=625 | stream_elapsed=211.58s
+[META] accepted: malware=5 actors=0 campaigns=0 iocs=0 links=0
+[LLM] ATT&CK batch 1/10 attempt 1/2 candidates=5 | prompt_chars=18416
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 18416 characters (~4605 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=248
+[OLLAMA] prompt_tokens=4234 | generated_tokens=144 | done_reason=stop
+[OLLAMA] total=267.2s (model load 0.0s) | prompt 218.7s @ 19 tok/s | generation 48.3s @ 3.0 tok/s
+[OLLAMA] stream_chunks=144 | stream_elapsed=48.31s
+[ATT&CK] batch 1/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 2/10 attempt 1/2 candidates=5 | prompt_chars=18360
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 18360 characters (~4591 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=357
+[OLLAMA] streaming... elapsed=60s | received_chars=701
+[OLLAMA] prompt_tokens=4210 | generated_tokens=244 | done_reason=stop
+[OLLAMA] total=281.2s (model load 0.0s) | prompt 204.5s @ 21 tok/s | generation 76.6s @ 3.2 tok/s
+[OLLAMA] stream_chunks=244 | stream_elapsed=76.59s
+[ATT&CK] batch 2/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 3/10 attempt 1/2 candidates=5 | prompt_chars=18320
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 18320 characters (~4581 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=281
+[OLLAMA] prompt_tokens=4207 | generated_tokens=186 | done_reason=stop
+[OLLAMA] total=261.9s (model load 0.0s) | prompt 204.2s @ 21 tok/s | generation 57.5s @ 3.2 tok/s
+[OLLAMA] stream_chunks=186 | stream_elapsed=57.55s
+[ATT&CK] batch 3/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 4/10 attempt 1/2 candidates=5 | prompt_chars=18476
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 18476 characters (~4620 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=277
+[OLLAMA] prompt_tokens=4272 | generated_tokens=144 | done_reason=stop
+[OLLAMA] total=249.0s (model load 0.0s) | prompt 204.4s @ 21 tok/s | generation 44.4s @ 3.2 tok/s
+[OLLAMA] stream_chunks=144 | stream_elapsed=44.45s
+[ATT&CK] batch 4/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 5/10 attempt 1/2 candidates=5 | prompt_chars=18276
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 18276 characters (~4570 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=283
+[OLLAMA] prompt_tokens=4201 | generated_tokens=186 | done_reason=stop
+[OLLAMA] total=262.4s (model load 0.0s) | prompt 204.3s @ 21 tok/s | generation 57.9s @ 3.2 tok/s
+[OLLAMA] stream_chunks=186 | stream_elapsed=57.95s
+[ATT&CK] batch 5/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 6/10 attempt 1/2 candidates=5 | prompt_chars=18543
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 18543 characters (~4636 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=359
+[OLLAMA] prompt_tokens=4260 | generated_tokens=184 | done_reason=stop
+[OLLAMA] total=262.6s (model load 0.0s) | prompt 204.8s @ 21 tok/s | generation 57.6s @ 3.2 tok/s
+[OLLAMA] stream_chunks=184 | stream_elapsed=57.64s
+[ATT&CK] batch 6/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 7/10 attempt 1/2 candidates=5 | prompt_chars=18263
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 18263 characters (~4566 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=357
+[OLLAMA] prompt_tokens=4239 | generated_tokens=171 | done_reason=stop
+[OLLAMA] total=257.2s (model load 0.0s) | prompt 204.0s @ 21 tok/s | generation 53.0s @ 3.2 tok/s
+[OLLAMA] stream_chunks=171 | stream_elapsed=53.08s
+[ATT&CK] batch 7/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 8/10 attempt 1/2 candidates=5 | prompt_chars=18313
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 18313 characters (~4579 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=241
+[OLLAMA] prompt_tokens=4236 | generated_tokens=140 | done_reason=stop
+[OLLAMA] total=252.7s (model load 0.0s) | prompt 204.7s @ 21 tok/s | generation 47.8s @ 2.9 tok/s
+[OLLAMA] stream_chunks=140 | stream_elapsed=47.97s
+[ATT&CK] batch 8/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 9/10 attempt 1/2 candidates=5 | prompt_chars=18377
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 18377 characters (~4595 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=234
+[OLLAMA] streaming... elapsed=60s | received_chars=488
+[OLLAMA] streaming... elapsed=90s | received_chars=783
+[OLLAMA] prompt_tokens=4210 | generated_tokens=238 | done_reason=stop
+[OLLAMA] total=295.5s (model load 0.0s) | prompt 204.8s @ 21 tok/s | generation 90.5s @ 2.6 tok/s
+[OLLAMA] stream_chunks=238 | stream_elapsed=90.56s
+[ATT&CK] batch 9/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 10/10 attempt 1/2 candidates=4 | prompt_chars=17844
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 17844 characters (~4462 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=304
+[OLLAMA] streaming... elapsed=60s | received_chars=508
+[OLLAMA] prompt_tokens=4111 | generated_tokens=182 | done_reason=stop
+[OLLAMA] total=271.3s (model load 0.0s) | prompt 198.3s @ 21 tok/s | generation 72.8s @ 2.5 tok/s
+[OLLAMA] stream_chunks=182 | stream_elapsed=72.88s
+[ATT&CK] batch 10/10 attempt 1: accepted=4/4 | remaining=0
+[OK] extraction details saved: debug\e2e\baseline\P04\extraction.json
+[EXTRACT] ATT&CK evaluated=49/49 | model_supported=11 | accepted_supported=11
+[DRAFT] objects by type: attack-pattern=11, malware=5, report=1
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1681", "original_evidence_words": 24}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1657", "original_evidence_words": 43}
+[ADJUST] technique_decisions: technique kept; dropped: used_by is not a validated named entity | {"technique_id": "T1562.001", "used_by": "HydraPoS, AbaddonPoS"}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1587.001", "original_evidence_words": 27}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1082", "original_evidence_words": 22}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1120", "original_evidence_words": 34}
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "HydraPoS", "relationship": "uses", "target": "KSN", "evidence": "We observed the threat landscape of ATM/PoS malware attacks and how it changed in 2020-2022. Specifically, we looked at the
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "AbaddonPoS", "relationship": "uses", "target": "KSN", "evidence": "We observed the threat landscape of ATM/PoS malware attacks and how it changed in 2020-2022. Specifically, we looked at t
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "Ploutus", "relationship": "uses", "target": "KSN", "evidence": "We observed the threat landscape of ATM/PoS malware attacks and how it changed in 2020-2022. Specifically, we looked at the 
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "RawPoS", "relationship": "uses", "target": "KSN", "evidence": "We observed the threat landscape of ATM/PoS malware attacks and how it changed in 2020-2022. Specifically, we looked at the n
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "Prilex", "relationship": "uses", "target": "KSN", "evidence": "We observed the threat landscape of ATM/PoS malware attacks and how it changed in 2020-2022. Specifically, we looked at the n
+[E2E] P04  baseline    cand= 49 final= 11 strict=0/4 aligned=0 review=0 FP=11 lost_by_llm=1 time=2991s
+
+[E2E] P04 / mg_all_bge ...
+[EXTRACT] ATT&CK candidates=50 | batch_size=5 | batches=10
+[LLM] metadata extraction | prompt_chars=15329
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 15329 characters (~3833 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=239
+[OLLAMA] streaming... elapsed=60s | received_chars=497
+[OLLAMA] streaming... elapsed=90s | received_chars=838
+[OLLAMA] streaming... elapsed=120s | received_chars=1186
+[OLLAMA] streaming... elapsed=150s | received_chars=1528
+[OLLAMA] streaming... elapsed=180s | received_chars=1867
+[OLLAMA] streaming... elapsed=210s | received_chars=2209
+[OLLAMA] prompt_tokens=3544 | generated_tokens=625 | done_reason=stop
+[OLLAMA] total=425.7s (model load 24.9s) | prompt 183.6s @ 19 tok/s | generation 217.0s @ 2.9 tok/s
+[OLLAMA] stream_chunks=625 | stream_elapsed=217.06s
+[META] accepted: malware=5 actors=0 campaigns=0 iocs=0 links=0
+[LLM] ATT&CK batch 1/10 attempt 1/2 candidates=5 | prompt_chars=18092
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 18092 characters (~4524 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=259
+[OLLAMA] streaming... elapsed=60s | received_chars=598
+[OLLAMA] prompt_tokens=4204 | generated_tokens=230 | done_reason=stop
+[OLLAMA] total=306.0s (model load 0.0s) | prompt 221.9s @ 19 tok/s | generation 83.9s @ 2.7 tok/s
+[OLLAMA] stream_chunks=230 | stream_elapsed=83.94s
+[ATT&CK] batch 1/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 2/10 attempt 1/2 candidates=5 | prompt_chars=18145
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 18145 characters (~4537 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=277
+[OLLAMA] prompt_tokens=4167 | generated_tokens=163 | done_reason=stop
+[OLLAMA] total=254.2s (model load 0.1s) | prompt 202.6s @ 21 tok/s | generation 51.0s @ 3.2 tok/s
+[OLLAMA] stream_chunks=163 | stream_elapsed=51.06s
+[ATT&CK] batch 2/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 3/10 attempt 1/2 candidates=5 | prompt_chars=18232
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 18232 characters (~4559 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=299
+[OLLAMA] prompt_tokens=4215 | generated_tokens=179 | done_reason=stop
+[OLLAMA] total=265.5s (model load 0.0s) | prompt 207.8s @ 20 tok/s | generation 57.6s @ 3.1 tok/s
+[OLLAMA] stream_chunks=179 | stream_elapsed=57.64s
+[ATT&CK] batch 3/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 4/10 attempt 1/2 candidates=5 | prompt_chars=18478
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 18478 characters (~4620 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=271
+[OLLAMA] streaming... elapsed=60s | received_chars=529
+[OLLAMA] prompt_tokens=4278 | generated_tokens=247 | done_reason=stop
+[OLLAMA] total=289.8s (model load 0.0s) | prompt 208.3s @ 21 tok/s | generation 81.3s @ 3.0 tok/s
+[OLLAMA] stream_chunks=247 | stream_elapsed=81.38s
+[ATT&CK] batch 4/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 5/10 attempt 1/2 candidates=5 | prompt_chars=17854
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 17854 characters (~4464 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=269
+[OLLAMA] prompt_tokens=4135 | generated_tokens=144 | done_reason=stop
+[OLLAMA] total=247.2s (model load 0.0s) | prompt 200.8s @ 21 tok/s | generation 46.2s @ 3.1 tok/s
+[OLLAMA] stream_chunks=144 | stream_elapsed=46.23s
+[ATT&CK] batch 5/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 6/10 attempt 1/2 candidates=5 | prompt_chars=18614
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 18614 characters (~4654 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=270
+[OLLAMA] prompt_tokens=4299 | generated_tokens=128 | done_reason=stop
+[OLLAMA] total=250.4s (model load 0.0s) | prompt 208.4s @ 21 tok/s | generation 41.9s @ 3.1 tok/s
+[OLLAMA] stream_chunks=128 | stream_elapsed=41.95s
+[ATT&CK] batch 6/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 7/10 attempt 1/2 candidates=5 | prompt_chars=18468
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 18468 characters (~4618 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=351
+[OLLAMA] streaming... elapsed=60s | received_chars=628
+[OLLAMA] prompt_tokens=4252 | generated_tokens=212 | done_reason=stop
+[OLLAMA] total=276.2s (model load 0.0s) | prompt 207.6s @ 20 tok/s | generation 68.4s @ 3.1 tok/s
+[OLLAMA] stream_chunks=212 | stream_elapsed=68.39s
+[ATT&CK] batch 7/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 8/10 attempt 1/2 candidates=5 | prompt_chars=18504
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 18504 characters (~4627 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=286
+[OLLAMA] prompt_tokens=4235 | generated_tokens=176 | done_reason=stop
+[OLLAMA] total=265.5s (model load 0.0s) | prompt 208.0s @ 20 tok/s | generation 57.2s @ 3.1 tok/s
+[OLLAMA] stream_chunks=176 | stream_elapsed=57.28s
+[ATT&CK] batch 8/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 9/10 attempt 1/2 candidates=5 | prompt_chars=18569
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 18569 characters (~4643 tokens estimated)
+[OLLAMA] prompt_tokens=4254 | generated_tokens=140 | done_reason=stop
+[OLLAMA] total=100.5s (model load 0.0s) | prompt 72.3s @ 59 tok/s | generation 28.1s @ 5.0 tok/s
+[OLLAMA] stream_chunks=140 | stream_elapsed=28.16s
+[ATT&CK] batch 9/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 10/10 attempt 1/2 candidates=5 | prompt_chars=18313
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 18313 characters (~4579 tokens estimated)
+[OLLAMA] prompt_tokens=4184 | generated_tokens=132 | done_reason=stop
+[OLLAMA] total=90.1s (model load 0.1s) | prompt 63.2s @ 66 tok/s | generation 26.6s @ 5.0 tok/s
+[OLLAMA] stream_chunks=132 | stream_elapsed=26.61s
+[ATT&CK] batch 10/10 attempt 1: accepted=5/5 | remaining=0
+[OK] extraction details saved: debug\e2e\mg_all_bge\P04\extraction.json
+[EXTRACT] ATT&CK evaluated=50/50 | model_supported=8 | accepted_supported=8
+[DRAFT] objects by type: attack-pattern=8, malware=5, relationship=2, report=1
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1586", "original_evidence_words": 45}
+[ADJUST] technique_decisions: technique kept; dropped: used_by is not a validated named entity | {"technique_id": "T1586", "used_by": "HydraPoS, AbaddonPoS"}
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "HydraPoS", "relationship": "uses", "target": "KSN", "evidence": "We observed the threat landscape of ATM/PoS malware attacks and how it changed in 2020-2022. Specifically, we looked at the
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "AbaddonPoS", "relationship": "uses", "target": "KSN", "evidence": "We observed the threat landscape of ATM/PoS malware attacks and how it changed in 2020-2022. Specifically, we looked at t
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "Ploutus", "relationship": "uses", "target": "KSN", "evidence": "We observed the threat landscape of ATM/PoS malware attacks and how it changed in 2020-2022. Specifically, we looked at the 
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "RawPoS", "relationship": "uses", "target": "KSN", "evidence": "We observed the threat landscape of ATM/PoS malware attacks and how it changed in 2020-2022. Specifically, we looked at the n
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "Prilex", "relationship": "uses", "target": "KSN", "evidence": "We observed the threat landscape of ATM/PoS malware attacks and how it changed in 2020-2022. Specifically, we looked at the n
+[E2E] P04  mg_all_bge  cand= 50 final=  8 strict=0/4 aligned=0 review=0 FP=8 lost_by_llm=1 time=3891s
+
+[E2E] P05 / baseline ...
+[EXTRACT] ATT&CK candidates=14 | batch_size=5 | batches=3
+[LLM] metadata extraction | prompt_chars=6370
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 6370 characters (~1593 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=656
+[OLLAMA] streaming... elapsed=60s | received_chars=1065
+[OLLAMA] prompt_tokens=1389 | generated_tokens=319 | done_reason=stop
+[OLLAMA] total=89.6s (model load 0.0s) | prompt 20.7s @ 67 tok/s | generation 68.7s @ 4.6 tok/s
+[OLLAMA] stream_chunks=319 | stream_elapsed=68.7s
+[META] accepted: malware=1 actors=0 campaigns=0 iocs=0 links=0
+[LLM] ATT&CK batch 1/3 attempt 1/2 candidates=5 | prompt_chars=9591
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 9591 characters (~2398 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=340
+[OLLAMA] prompt_tokens=2080 | generated_tokens=179 | done_reason=stop
+[OLLAMA] total=162.4s (model load 0.0s) | prompt 103.8s @ 20 tok/s | generation 58.5s @ 3.1 tok/s
+[OLLAMA] stream_chunks=179 | stream_elapsed=58.53s
+[ATT&CK] batch 1/3 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 2/3 attempt 1/2 candidates=5 | prompt_chars=9528
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 9528 characters (~2383 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=339
+[OLLAMA] streaming... elapsed=60s | received_chars=686
+[OLLAMA] prompt_tokens=2100 | generated_tokens=229 | done_reason=stop
+[OLLAMA] total=166.4s (model load 0.0s) | prompt 91.1s @ 23 tok/s | generation 75.1s @ 3.0 tok/s
+[OLLAMA] stream_chunks=229 | stream_elapsed=75.16s
+[ATT&CK] batch 2/3 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 3/3 attempt 1/2 candidates=4 | prompt_chars=8762
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 8762 characters (~2191 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=258
+[OLLAMA] prompt_tokens=1905 | generated_tokens=162 | done_reason=stop
+[OLLAMA] total=138.9s (model load 0.0s) | prompt 85.1s @ 22 tok/s | generation 53.7s @ 3.0 tok/s
+[OLLAMA] stream_chunks=162 | stream_elapsed=53.72s
+[ATT&CK] batch 3/3 attempt 1: accepted=4/4 | remaining=0
+[OK] extraction details saved: debug\e2e\baseline\P05\extraction.json
+[EXTRACT] ATT&CK evaluated=14/14 | model_supported=4 | accepted_supported=4
+[DRAFT] objects by type: attack-pattern=4, malware=1, relationship=1, report=1
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1190", "original_evidence_words": 22}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1041", "original_evidence_words": 32}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1068", "original_evidence_words": 22}
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "CVE-2023-25717", "belongs_to": "Andoryu", "evidence": "The flaw, tracked as CVE-2023-25717 (CVSS score: 9.8), stems from improper handling of HTTP requests, leading to unauthenticated remot
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "Andoryu", "relationship": "drops", "target": "a script from a remote server", "evidence": "Once the Ruckus flaw is used to gain access to a device, a script from a remote server is dropped
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "Andoryu", "relationship": "communicates with", "target": "its command-and-control server", "evidence": "The malware, for its part, also establishes contact with a C2 server and awaits furt
+[E2E] P05  baseline    cand= 14 final=  4 strict=1/6 aligned=1 review=0 FP=3 lost_by_llm=1 time=570s
+
+[E2E] P05 / mg_all_bge ...
+[EXTRACT] ATT&CK candidates=20 | batch_size=5 | batches=4
+[LLM] metadata extraction | prompt_chars=6370
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 6370 characters (~1593 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=260
+[OLLAMA] streaming... elapsed=60s | received_chars=613
+[OLLAMA] streaming... elapsed=90s | received_chars=998
+[OLLAMA] prompt_tokens=1389 | generated_tokens=316 | done_reason=stop
+[OLLAMA] total=102.0s (model load 0.0s) | prompt 0.4s @ 3144 tok/s | generation 101.1s @ 3.1 tok/s
+[OLLAMA] stream_chunks=316 | stream_elapsed=101.09s
+[META] accepted: malware=1 actors=0 campaigns=0 iocs=0 links=0
+[LLM] ATT&CK batch 1/4 attempt 1/2 candidates=5 | prompt_chars=9501
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 9501 characters (~2376 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=332
+[OLLAMA] streaming... elapsed=60s | received_chars=645
+[OLLAMA] streaming... elapsed=90s | received_chars=976
+[OLLAMA] prompt_tokens=2088 | generated_tokens=355 | done_reason=stop
+[OLLAMA] total=224.9s (model load 0.0s) | prompt 105.2s @ 20 tok/s | generation 119.6s @ 3.0 tok/s
+[OLLAMA] stream_chunks=355 | stream_elapsed=119.61s
+[ATT&CK] batch 1/4 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 2/4 attempt 1/2 candidates=5 | prompt_chars=9612
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 9612 characters (~2404 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=348
+[OLLAMA] streaming... elapsed=60s | received_chars=607
+[OLLAMA] prompt_tokens=2094 | generated_tokens=259 | done_reason=stop
+[OLLAMA] total=178.5s (model load 0.0s) | prompt 90.9s @ 23 tok/s | generation 87.4s @ 3.0 tok/s
+[OLLAMA] stream_chunks=259 | stream_elapsed=87.44s
+[ATT&CK] batch 2/4 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 3/4 attempt 1/2 candidates=5 | prompt_chars=9513
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 9513 characters (~2379 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=357
+[OLLAMA] streaming... elapsed=60s | received_chars=609
+[OLLAMA] prompt_tokens=2063 | generated_tokens=183 | done_reason=stop
+[OLLAMA] total=151.9s (model load 0.0s) | prompt 90.3s @ 23 tok/s | generation 61.5s @ 3.0 tok/s
+[OLLAMA] stream_chunks=183 | stream_elapsed=61.52s
+[ATT&CK] batch 3/4 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 4/4 attempt 1/2 candidates=5 | prompt_chars=9405
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 9405 characters (~2352 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=338
+[OLLAMA] streaming... elapsed=60s | received_chars=574
+[OLLAMA] prompt_tokens=2048 | generated_tokens=191 | done_reason=stop
+[OLLAMA] total=154.3s (model load 0.0s) | prompt 90.1s @ 23 tok/s | generation 64.1s @ 3.0 tok/s
+[OLLAMA] stream_chunks=191 | stream_elapsed=64.14s
+[ATT&CK] batch 4/4 attempt 1: accepted=5/5 | remaining=0
+[OK] extraction details saved: debug\e2e\mg_all_bge\P05\extraction.json
+[EXTRACT] ATT&CK evaluated=20/20 | model_supported=8 | accepted_supported=6
+[DRAFT] objects by type: attack-pattern=6, malware=1, report=1
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1583.005", "original_evidence_words": 26}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1095", "original_evidence_words": 32}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1071.001", "original_evidence_words": 32}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1203", "original_evidence_words": 31}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1008", "original_evidence_words": 24}
+[ADJUST] technique_decisions: technique kept; dropped: evidence does not name Andoryu | {"technique_id": "T1090.001", "used_by": "Andoryu"}
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "CVE-2023-25717", "belongs_to": "Andoryu", "evidence": "The flaw, tracked as CVE-2023-25717 (CVSS score: 9.8), stems from improper handling of HTTP requests, leading to unauthenticated remot
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "Andoryu", "relationship": "drops", "target": "script from a remote server", "evidence": "Once the Ruckus flaw is used to gain access to a device, a script from a remote server is dropped o
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "Andoryu", "relationship": "communicates with", "target": "C2 server", "evidence": "The malware, for its part, also establishes contact with a C2 server and awaits further instructions to l
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1584.005", "supported": true, "used_by": "", "evidence": "The flaw, tracked as CVE-2023-25717 (CVSS score: 9.8), stems from improper handling of HTTP requests, leading to unauthenticated remote code ex
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1090", "supported": true, "used_by": "", "evidence": "\"It contains DDoS attack modules for different protocols and communicates with its command-and-control (C2) server using the SOCKS5 protocol,\" Fo
+[E2E] P05  mg_all_bge  cand= 20 final=  6 strict=0/6 aligned=0 review=0 FP=6 lost_by_llm=2 time=1098s
+
+[E2E] P06 / baseline ...
+[EXTRACT] ATT&CK candidates=13 | batch_size=5 | batches=3
+[LLM] metadata extraction | prompt_chars=5945
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 5945 characters (~1487 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=323
+[OLLAMA] streaming... elapsed=60s | received_chars=700
+[OLLAMA] streaming... elapsed=90s | received_chars=1067
+[OLLAMA] streaming... elapsed=120s | received_chars=1466
+[OLLAMA] prompt_tokens=1297 | generated_tokens=437 | done_reason=stop
+[OLLAMA] total=180.3s (model load 0.0s) | prompt 38.2s @ 34 tok/s | generation 141.9s @ 3.1 tok/s
+[OLLAMA] stream_chunks=437 | stream_elapsed=141.89s
+[META] accepted: malware=1 actors=1 campaigns=1 iocs=0 links=0
+[LLM] ATT&CK batch 1/3 attempt 1/2 candidates=5 | prompt_chars=9165
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 9165 characters (~2292 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=346
+[OLLAMA] streaming... elapsed=60s | received_chars=695
+[OLLAMA] streaming... elapsed=90s | received_chars=1081
+[OLLAMA] prompt_tokens=1992 | generated_tokens=333 | done_reason=stop
+[OLLAMA] total=214.3s (model load 0.0s) | prompt 102.5s @ 19 tok/s | generation 111.6s @ 3.0 tok/s
+[OLLAMA] stream_chunks=333 | stream_elapsed=111.66s
+[ATT&CK] batch 1/3 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 2/3 attempt 1/2 candidates=5 | prompt_chars=9189
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 9189 characters (~2298 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=335
+[OLLAMA] streaming... elapsed=60s | received_chars=571
+[OLLAMA] prompt_tokens=2012 | generated_tokens=228 | done_reason=stop
+[OLLAMA] total=161.5s (model load 0.0s) | prompt 85.1s @ 24 tok/s | generation 76.2s @ 3.0 tok/s
+[OLLAMA] stream_chunks=228 | stream_elapsed=76.2s
+[ATT&CK] batch 2/3 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 3/3 attempt 1/2 candidates=3 | prompt_chars=8118
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 8118 characters (~2030 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=334
+[OLLAMA] prompt_tokens=1749 | generated_tokens=129 | done_reason=stop
+[OLLAMA] total=120.1s (model load 0.0s) | prompt 76.8s @ 23 tok/s | generation 43.1s @ 3.0 tok/s
+[OLLAMA] stream_chunks=129 | stream_elapsed=43.16s
+[ATT&CK] batch 3/3 attempt 1: accepted=3/3 | remaining=0
+[OK] extraction details saved: debug\e2e\baseline\P06\extraction.json
+[EXTRACT] ATT&CK evaluated=13/13 | model_supported=7 | accepted_supported=3
+[DRAFT] objects by type: attack-pattern=3, campaign=1, malware=1, report=1, threat-actor=1
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1204.001", "original_evidence_words": 25}
+[ADJUST] technique_decisions: technique kept; dropped: evidence does not name Black Cat | {"technique_id": "T1204.001", "used_by": "Black Cat"}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1608.006", "original_evidence_words": 30}
+[ADJUST] technique_decisions: technique kept; dropped: evidence does not name Black Cat | {"technique_id": "T1608.006", "used_by": "Black Cat"}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1189", "original_evidence_words": 24}
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "cn-notepadplusplus[.]com", "belongs_to": "backdoor Trojan", "evidence": "Other domains registered by Black Cat include \"cn-notepadplusplus[.]com\""}
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "github.zh-cns[.]top", "belongs_to": "", "evidence": "Should unsuspecting users end up clicking the \"download\" button on the fake website, they are redirected to another URL that mimics Gi
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "sbido[.]com:2869", "belongs_to": "backdoor Trojan", "evidence": "The malware establishes contact with a hard-coded remote server (\"sbido[.]com:2869\"), allowing it to steal web browser dat
+[REJECT] links: evidence exceeds 20 words and no <=20-word verbatim span names both endpoints | {"source": "Black Cat", "relationship": "uses", "target": "backdoor Trojan", "evidence": "Black Cat is assessed to be active since at least 2022, orchestrating a series of attacks designed for data th
+[REJECT] links: evidence exceeds 20 words and no <=20-word verbatim span names both endpoints | {"source": "Black Cat", "relationship": "attributed-to", "target": "SEO poisoning campaign", "evidence": "A cybercrime gang known as Black Cat has been attributed to a search engine optimization (SEO)
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1204.002", "supported": true, "used_by": "Black Cat", "evidence": "\"Once installed, the program implants a backdoor Trojan without the user's knowledge, leading to the theft of sensitive data from the
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1018", "supported": true, "used_by": "Black Cat", "evidence": "\"sbido[.]com:2869\" allows it to steal web browser data, log keystrokes, extract clipboard contents, and other valuable information from 
+[REJECT] technique_decisions: evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1583.001", "supported": true, "used_by": "Black Cat", "evidence": "\"cn-notepadplusplus[.]com\" and other domains indicate the threat actors are specifically going after Chinese users."}
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1102", "supported": true, "used_by": "Black Cat", "evidence": "Should unsuspecting users end up clicking the \"download\" button on the fake website, they are redirected to another URL that mimics GitH
+[E2E] P06  baseline    cand= 13 final=  3 strict=2/7 aligned=1 review=0 FP=1 lost_by_llm=1 time=688s
+
+[E2E] P06 / mg_all_bge ...
+[EXTRACT] ATT&CK candidates=20 | batch_size=5 | batches=4
+[LLM] metadata extraction | prompt_chars=5945
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 5945 characters (~1487 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=333
+[OLLAMA] streaming... elapsed=60s | received_chars=724
+[OLLAMA] streaming... elapsed=90s | received_chars=1080
+[OLLAMA] streaming... elapsed=120s | received_chars=1483
+[OLLAMA] prompt_tokens=1297 | generated_tokens=437 | done_reason=stop
+[OLLAMA] total=140.3s (model load 0.0s) | prompt 0.4s @ 3266 tok/s | generation 139.8s @ 3.1 tok/s
+[OLLAMA] stream_chunks=437 | stream_elapsed=139.81s
+[META] accepted: malware=1 actors=1 campaigns=1 iocs=0 links=0
+[LLM] ATT&CK batch 1/4 attempt 1/2 candidates=5 | prompt_chars=9075
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 9075 characters (~2269 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=397
+[OLLAMA] streaming... elapsed=60s | received_chars=650
+[OLLAMA] prompt_tokens=1974 | generated_tokens=239 | done_reason=stop
+[OLLAMA] total=182.5s (model load 0.0s) | prompt 102.7s @ 19 tok/s | generation 79.7s @ 3.0 tok/s
+[OLLAMA] stream_chunks=239 | stream_elapsed=79.72s
+[ATT&CK] batch 1/4 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 2/4 attempt 1/2 candidates=5 | prompt_chars=8938
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 8938 characters (~2235 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=380
+[OLLAMA] streaming... elapsed=60s | received_chars=613
+[OLLAMA] prompt_tokens=1967 | generated_tokens=251 | done_reason=stop
+[OLLAMA] total=169.1s (model load 0.0s) | prompt 85.2s @ 23 tok/s | generation 83.8s @ 3.0 tok/s
+[OLLAMA] stream_chunks=251 | stream_elapsed=83.83s
+[ATT&CK] batch 2/4 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 3/4 attempt 1/2 candidates=5 | prompt_chars=8984
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 8984 characters (~2247 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=374
+[OLLAMA] streaming... elapsed=60s | received_chars=753
+[OLLAMA] streaming... elapsed=90s | received_chars=1075
+[OLLAMA] prompt_tokens=1983 | generated_tokens=272 | done_reason=stop
+[OLLAMA] total=176.7s (model load 0.0s) | prompt 84.8s @ 23 tok/s | generation 91.8s @ 3.0 tok/s
+[OLLAMA] stream_chunks=272 | stream_elapsed=91.81s
+[ATT&CK] batch 3/4 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 4/4 attempt 1/2 candidates=5 | prompt_chars=9052
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 9052 characters (~2264 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=400
+[OLLAMA] streaming... elapsed=60s | received_chars=659
+[OLLAMA] prompt_tokens=1970 | generated_tokens=258 | done_reason=stop
+[OLLAMA] total=171.0s (model load 0.0s) | prompt 84.7s @ 23 tok/s | generation 86.1s @ 3.0 tok/s
+[OLLAMA] stream_chunks=258 | stream_elapsed=86.14s
+[ATT&CK] batch 4/4 attempt 1: accepted=5/5 | remaining=0
+[OK] extraction details saved: debug\e2e\mg_all_bge\P06\extraction.json
+[EXTRACT] ATT&CK evaluated=20/20 | model_supported=9 | accepted_supported=7
+[DRAFT] objects by type: attack-pattern=7, campaign=1, malware=1, relationship=5, report=1, threat-actor=1
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1608.006", "original_evidence_words": 37}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1005", "original_evidence_words": 25}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1204.001", "original_evidence_words": 24}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1587.001", "original_evidence_words": 26}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1593.002", "original_evidence_words": 37}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1588.001", "original_evidence_words": 37}
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "cn-notepadplusplus[.]com", "belongs_to": "backdoor Trojan", "evidence": "Other domains registered by Black Cat include \"cn-notepadplusplus[.]com\""}
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "github.zh-cns[.]top", "belongs_to": "", "evidence": "Should unsuspecting users end up clicking the \"download\" button on the fake website, they are redirected to another URL that mimics Gi
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "sbido[.]com:2869", "belongs_to": "backdoor Trojan", "evidence": "The malware establishes contact with a hard-coded remote server (\"sbido[.]com:2869\"), allowing it to steal web browser dat
+[REJECT] links: evidence exceeds 20 words and no <=20-word verbatim span names both endpoints | {"source": "Black Cat", "relationship": "uses", "target": "backdoor Trojan", "evidence": "Black Cat is assessed to be active since at least 2022, orchestrating a series of attacks designed for data th
+[REJECT] links: evidence exceeds 20 words and no <=20-word verbatim span names both endpoints | {"source": "Black Cat", "relationship": "attributed-to", "target": "SEO poisoning campaign", "evidence": "A cybercrime gang known as Black Cat has been attributed to a search engine optimization (SEO)
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1056.001", "supported": true, "used_by": "Black Cat", "evidence": "\"The malware establishes contact with a hard-coded remote server, allowing it to steal web browser data, log keystrokes, extract clip
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1102", "supported": true, "used_by": "", "evidence": "\"After visiting these high-ranking phishing pages, users are lured by carefully constructed download pages, attempting to download software instal
+[E2E] P06  mg_all_bge  cand= 20 final=  7 strict=4/7 aligned=2 review=0 FP=3 lost_by_llm=3 time=1083s
+
+[E2E] P07 / baseline ...
+[EXTRACT] ATT&CK candidates=19 | batch_size=5 | batches=4
+[LLM] metadata extraction | prompt_chars=7265
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 7265 characters (~1817 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=308
+[OLLAMA] prompt_tokens=1503 | generated_tokens=143 | done_reason=stop
+[OLLAMA] total=92.6s (model load 0.0s) | prompt 45.2s @ 33 tok/s | generation 47.1s @ 3.0 tok/s
+[OLLAMA] stream_chunks=143 | stream_elapsed=47.14s
+[META] accepted: malware=1 actors=1 campaigns=0 iocs=0 links=0
+[LLM] ATT&CK batch 1/4 attempt 1/2 candidates=5 | prompt_chars=10133
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 10133 characters (~2534 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=255
+[OLLAMA] streaming... elapsed=60s | received_chars=553
+[OLLAMA] prompt_tokens=2110 | generated_tokens=193 | done_reason=stop
+[OLLAMA] total=171.2s (model load 0.0s) | prompt 105.2s @ 20 tok/s | generation 65.9s @ 2.9 tok/s
+[OLLAMA] stream_chunks=193 | stream_elapsed=65.91s
+[ATT&CK] batch 1/4 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 2/4 attempt 1/2 candidates=5 | prompt_chars=10329
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 10329 characters (~2583 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=246
+[OLLAMA] streaming... elapsed=60s | received_chars=612
+[OLLAMA] prompt_tokens=2159 | generated_tokens=185 | done_reason=stop
+[OLLAMA] total=158.5s (model load 0.0s) | prompt 96.6s @ 22 tok/s | generation 61.8s @ 3.0 tok/s
+[OLLAMA] stream_chunks=185 | stream_elapsed=61.81s
+[ATT&CK] batch 2/4 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 3/4 attempt 1/2 candidates=5 | prompt_chars=10645
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 10645 characters (~2662 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=346
+[OLLAMA] prompt_tokens=2208 | generated_tokens=177 | done_reason=stop
+[OLLAMA] total=156.6s (model load 0.0s) | prompt 97.4s @ 23 tok/s | generation 59.1s @ 3.0 tok/s
+[OLLAMA] stream_chunks=177 | stream_elapsed=59.09s
+[ATT&CK] batch 3/4 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 4/4 attempt 1/2 candidates=4 | prompt_chars=9842
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 9842 characters (~2461 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=339
+[OLLAMA] streaming... elapsed=60s | received_chars=627
+[OLLAMA] prompt_tokens=2045 | generated_tokens=232 | done_reason=stop
+[OLLAMA] total=168.2s (model load 0.0s) | prompt 90.2s @ 23 tok/s | generation 77.9s @ 3.0 tok/s
+[OLLAMA] stream_chunks=232 | stream_elapsed=77.88s
+[ATT&CK] batch 4/4 attempt 1: accepted=4/4 | remaining=0
+[OK] extraction details saved: debug\e2e\baseline\P07\extraction.json
+[EXTRACT] ATT&CK evaluated=19/19 | model_supported=5 | accepted_supported=3
+[DRAFT] objects by type: attack-pattern=3, malware=1, report=1, threat-actor=1
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1562.001", "original_evidence_words": 28}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1027", "original_evidence_words": 24}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1587.001", "original_evidence_words": 37}
+[REJECT] links: evidence exceeds 20 words and no <=20-word verbatim span names both endpoints | {"source": "Charming Kitten", "relationship": "uses", "target": "BellaCiao", "evidence": "Charming Kitten is actively targeting multiple victims in the U.S., Europe, the Middle East and India with a n
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1105", "supported": true, "used_by": "", "evidence": "BellaCiao is notable for performing a DNS request every 24 hours to resolve a subdomain to an IP address that's subsequently parsed to extract the 
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1059.006", "supported": true, "used_by": "", "evidence": "BellaCiao, for its part, is notable for performing a DNS request every 24 hours to resolve a subdomain to an IP address that's subsequently par
+[E2E] P07  baseline    cand= 19 final=  3 strict=1/7 aligned=1 review=0 FP=2 lost_by_llm=2 time=763s
+
+[E2E] P07 / mg_all_bge ...
+[EXTRACT] ATT&CK candidates=26 | batch_size=5 | batches=6
+[LLM] metadata extraction | prompt_chars=7265
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 7265 characters (~1817 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=316
+[OLLAMA] prompt_tokens=1503 | generated_tokens=143 | done_reason=stop
+[OLLAMA] total=47.2s (model load 0.0s) | prompt 0.4s @ 3565 tok/s | generation 46.3s @ 3.1 tok/s
+[OLLAMA] stream_chunks=143 | stream_elapsed=46.3s
+[META] accepted: malware=1 actors=1 campaigns=0 iocs=0 links=0
+[LLM] ATT&CK batch 1/6 attempt 1/2 candidates=5 | prompt_chars=10155
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 10155 characters (~2539 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=326
+[OLLAMA] streaming... elapsed=60s | received_chars=588
+[OLLAMA] prompt_tokens=2180 | generated_tokens=265 | done_reason=stop
+[OLLAMA] total=200.2s (model load 0.0s) | prompt 110.5s @ 20 tok/s | generation 89.6s @ 3.0 tok/s
+[OLLAMA] stream_chunks=265 | stream_elapsed=89.62s
+[ATT&CK] batch 1/6 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 2/6 attempt 1/2 candidates=5 | prompt_chars=10549
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 10549 characters (~2638 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=345
+[OLLAMA] streaming... elapsed=60s | received_chars=580
+[OLLAMA] prompt_tokens=2231 | generated_tokens=190 | done_reason=stop
+[OLLAMA] total=161.2s (model load 0.0s) | prompt 97.3s @ 23 tok/s | generation 63.8s @ 3.0 tok/s
+[OLLAMA] stream_chunks=190 | stream_elapsed=63.77s
+[ATT&CK] batch 2/6 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 3/6 attempt 1/2 candidates=5 | prompt_chars=10568
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 10568 characters (~2643 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=340
+[OLLAMA] streaming... elapsed=60s | received_chars=690
+[OLLAMA] streaming... elapsed=90s | received_chars=1115
+[OLLAMA] prompt_tokens=2190 | generated_tokens=303 | done_reason=stop
+[OLLAMA] total=199.5s (model load 0.0s) | prompt 97.1s @ 23 tok/s | generation 102.2s @ 3.0 tok/s
+[OLLAMA] stream_chunks=303 | stream_elapsed=102.2s
+[ATT&CK] batch 3/6 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 4/6 attempt 1/2 candidates=5 | prompt_chars=10408
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 10408 characters (~2603 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=372
+[OLLAMA] streaming... elapsed=60s | received_chars=604
+[OLLAMA] prompt_tokens=2178 | generated_tokens=248 | done_reason=stop
+[OLLAMA] total=181.0s (model load 0.0s) | prompt 97.2s @ 22 tok/s | generation 83.7s @ 3.0 tok/s
+[OLLAMA] stream_chunks=248 | stream_elapsed=83.73s
+[ATT&CK] batch 4/6 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 5/6 attempt 1/2 candidates=5 | prompt_chars=10410
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 10410 characters (~2603 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=353
+[OLLAMA] streaming... elapsed=60s | received_chars=603
+[OLLAMA] prompt_tokens=2164 | generated_tokens=184 | done_reason=stop
+[OLLAMA] total=159.5s (model load 0.0s) | prompt 97.4s @ 22 tok/s | generation 62.0s @ 3.0 tok/s
+[OLLAMA] stream_chunks=184 | stream_elapsed=62.02s
+[ATT&CK] batch 5/6 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 6/6 attempt 1/2 candidates=1 | prompt_chars=8197
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 8197 characters (~2050 tokens estimated)
+[OLLAMA] prompt_tokens=1672 | generated_tokens=40 | done_reason=stop
+[OLLAMA] total=83.4s (model load 0.0s) | prompt 70.7s @ 24 tok/s | generation 12.6s @ 3.2 tok/s
+[OLLAMA] stream_chunks=40 | stream_elapsed=12.59s
+[ATT&CK] batch 6/6 attempt 1: accepted=1/1 | remaining=0
+[OK] extraction details saved: debug\e2e\mg_all_bge\P07\extraction.json
+[EXTRACT] ATT&CK evaluated=26/26 | model_supported=10 | accepted_supported=7
+[DRAFT] objects by type: attack-pattern=7, malware=1, report=1, threat-actor=1
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1588.001", "original_evidence_words": 36}
+[ADJUST] technique_decisions: technique kept; dropped: evidence does not name Charming Kitten | {"technique_id": "T1588.001", "used_by": "Charming Kitten"}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1005", "original_evidence_words": 23}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1505.003", "original_evidence_words": 26}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1016", "original_evidence_words": 24}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1583.002", "original_evidence_words": 36}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1082", "original_evidence_words": 26}
+[REJECT] links: evidence exceeds 20 words and no <=20-word verbatim span names both endpoints | {"source": "Charming Kitten", "relationship": "uses", "target": "BellaCiao", "evidence": "Charming Kitten is actively targeting multiple victims in the U.S., Europe, the Middle East and India with a n
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1590.005", "supported": true, "used_by": "", "evidence": "BellaCiao, for its part, is notable for performing a DNS request every 24 hours to resolve a subdomain to an IP address that's subsequently par
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1105", "supported": true, "used_by": "", "evidence": "BellaCiao is a \"personalized dropper\" that's capable of delivering other malware payloads onto a victim machine based on commands received from a
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1543.003", "supported": true, "used_by": "Charming Kitten", "evidence": "A successful breach is followed by the threat actor attempting to disable Microsoft Defender using a PowerShell command and esta
+[E2E] P07  mg_all_bge  cand= 26 final=  7 strict=1/7 aligned=1 review=1 FP=5 lost_by_llm=4 time=1345s
+
+[E2E] P08 / baseline ...
+[EXTRACT] ATT&CK candidates=23 | batch_size=5 | batches=5
+[LLM] metadata extraction | prompt_chars=7676
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 7676 characters (~1920 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=327
+[OLLAMA] streaming... elapsed=60s | received_chars=666
+[OLLAMA] streaming... elapsed=90s | received_chars=997
+[OLLAMA] streaming... elapsed=120s | received_chars=1323
+[OLLAMA] streaming... elapsed=150s | received_chars=1764
+[OLLAMA] streaming... elapsed=180s | received_chars=2172
+[OLLAMA] streaming... elapsed=210s | received_chars=2584
+[OLLAMA] streaming... elapsed=240s | received_chars=2996
+[OLLAMA] streaming... elapsed=270s | received_chars=3428
+[OLLAMA] streaming... elapsed=301s | received_chars=3848
+[OLLAMA] streaming... elapsed=331s | received_chars=4275
+[OLLAMA] streaming... elapsed=361s | received_chars=4681
+[OLLAMA] streaming... elapsed=391s | received_chars=5083
+[OLLAMA] streaming... elapsed=422s | received_chars=5452
+[OLLAMA] streaming... elapsed=452s | received_chars=5794
+[OLLAMA] prompt_tokens=1682 | generated_tokens=1502 | done_reason=stop
+[OLLAMA] total=519.9s (model load 0.0s) | prompt 53.4s @ 32 tok/s | generation 466.2s @ 3.2 tok/s
+[OLLAMA] stream_chunks=1502 | stream_elapsed=466.23s
+[META] accepted: malware=13 actors=1 campaigns=0 iocs=0 links=0
+[LLM] ATT&CK batch 1/5 attempt 1/2 candidates=5 | prompt_chars=10904
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 10904 characters (~2727 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=338
+[OLLAMA] streaming... elapsed=60s | received_chars=707
+[OLLAMA] prompt_tokens=2400 | generated_tokens=251 | done_reason=stop
+[OLLAMA] total=192.1s (model load 0.0s) | prompt 123.5s @ 19 tok/s | generation 68.4s @ 3.7 tok/s
+[OLLAMA] stream_chunks=251 | stream_elapsed=68.38s
+[ATT&CK] batch 1/5 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 2/5 attempt 1/2 candidates=5 | prompt_chars=10840
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 10840 characters (~2711 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=834
+[OLLAMA] prompt_tokens=2384 | generated_tokens=234 | done_reason=stop
+[OLLAMA] total=49.8s (model load 0.0s) | prompt 19.6s @ 122 tok/s | generation 30.1s @ 7.8 tok/s
+[OLLAMA] stream_chunks=234 | stream_elapsed=30.16s
+[ATT&CK] batch 2/5 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 3/5 attempt 1/2 candidates=5 | prompt_chars=11130
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 11130 characters (~2783 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=872
+[OLLAMA] prompt_tokens=2487 | generated_tokens=303 | done_reason=stop
+[OLLAMA] total=61.2s (model load 0.0s) | prompt 21.1s @ 118 tok/s | generation 40.0s @ 7.6 tok/s
+[OLLAMA] stream_chunks=303 | stream_elapsed=39.97s
+[ATT&CK] batch 3/5 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 4/5 attempt 1/2 candidates=5 | prompt_chars=10849
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 10849 characters (~2713 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=331
+[OLLAMA] streaming... elapsed=60s | received_chars=1018
+[OLLAMA] prompt_tokens=2404 | generated_tokens=337 | done_reason=stop
+[OLLAMA] total=125.1s (model load 0.0s) | prompt 57.5s @ 42 tok/s | generation 67.4s @ 5.0 tok/s
+[OLLAMA] stream_chunks=337 | stream_elapsed=67.38s
+[ATT&CK] batch 4/5 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 5/5 attempt 1/2 candidates=3 | prompt_chars=9903
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 9903 characters (~2476 tokens estimated)
+[OLLAMA] prompt_tokens=2178 | generated_tokens=223 | done_reason=stop
+[OLLAMA] total=45.5s (model load 0.0s) | prompt 18.1s @ 120 tok/s | generation 27.2s @ 8.2 tok/s
+[OLLAMA] stream_chunks=223 | stream_elapsed=27.27s
+[ATT&CK] batch 5/5 attempt 1: accepted=3/3 | remaining=0
+[OK] extraction details saved: debug\e2e\baseline\P08\extraction.json
+[EXTRACT] ATT&CK evaluated=23/23 | model_supported=16 | accepted_supported=11
+[DRAFT] objects by type: attack-pattern=11, malware=13, relationship=3, report=1, threat-actor=1
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1102.002", "original_evidence_words": 24}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1091", "original_evidence_words": 30}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1583.003", "original_evidence_words": 29}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1560.001", "original_evidence_words": 26}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1572", "original_evidence_words": 21}
+[REJECT] malware: generic word or file name is not a named threat entity | {"name": "SharpChrome.exe", "is_family": false}
+[REJECT] malware: generic word or file name is not a named threat entity | {"name": "StickyNotesExtract.exe", "is_family": false}
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "yandex.cloud", "belongs_to": "", "evidence": "The adversary is also said to have staged encrypted commands and payloads in social media profiles, both domestic and foreign, while also condu
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "onedrive.com", "belongs_to": "", "evidence": "In addition, the grouping exfiltrates data through Yandex's cloud storage. These tools and techniques allowed APT31 to stay unnoticed in the in
+[REJECT] links: evidence exceeds 20 words and no <=20-word verbatim span names both endpoints | {"source": "APT31", "relationship": "uses", "target": "CloudyLoader", "evidence": "In another intrusion detected in December 2024, the threat actors sent a spear-phishing email containing a RAR archiv
+[REJECT] links: evidence is not a verbatim report passage | {"source": "APT31", "relationship": "uses", "target": "SharpADUserIP", "evidence": "Some of the discovered utilities and malware families are listed below - SharpADUserIP, a C# utility for reconnaissa
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "APT31", "relationship": "uses", "target": "SharpChrome.exe", "evidence": "Some of the discovered utilities and malware families are listed below - SharpChrome.exe, to extract passwords and
+[REJECT] links: evidence is not a verbatim report passage | {"source": "APT31", "relationship": "uses", "target": "SharpDir", "evidence": "Some of the discovered utilities and malware families are listed below - SharpDir, to search files"}
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "APT31", "relationship": "uses", "target": "StickyNotesExtract.exe", "evidence": "Some of the discovered utilities and malware families are listed below - StickyNotesExtract.exe, to extract
+[REJECT] links: evidence is not a verbatim report passage | {"source": "APT31", "relationship": "uses", "target": "Tailscale VPN", "evidence": "Some of the discovered utilities and malware families are listed below - Tailscale VPN, to create an encrypted tunne
+[REJECT] links: evidence is not a verbatim report passage | {"source": "APT31", "relationship": "uses", "target": "Microsoft dev tunnels", "evidence": "Some of the discovered utilities and malware families are listed below - Microsoft dev tunnels, to tunnel tr
+[REJECT] links: evidence is not a verbatim report passage | {"source": "APT31", "relationship": "uses", "target": "Owawa", "evidence": "Some of the discovered utilities and malware families are listed below - Owawa, a malicious IIS module for credential theft"
+[REJECT] links: evidence is not a verbatim report passage | {"source": "APT31", "relationship": "uses", "target": "AufTime", "evidence": "Some of the discovered utilities and malware families are listed below - AufTime, a Linux backdoor that uses the wolfSSL l
+[REJECT] links: evidence is not a verbatim report passage | {"source": "APT31", "relationship": "uses", "target": "COFFProxy", "evidence": "Some of the discovered utilities and malware families are listed below - COFFProxy, a Golang backdoor that supports comm
+[REJECT] links: evidence is not a verbatim report passage | {"source": "APT31", "relationship": "uses", "target": "VtChatter", "evidence": "Some of the discovered utilities and malware families are listed below - VtChatter, a tool that uses Base64-encoded comm
+[REJECT] links: evidence is not a verbatim report passage | {"source": "APT31", "relationship": "uses", "target": "OneDriveDoor", "evidence": "Some of the discovered utilities and malware families are listed below - OneDriveDoor, a backdoor that uses Microsoft
+[REJECT] links: evidence is not a verbatim report passage | {"source": "APT31", "relationship": "uses", "target": "LocalPlugX", "evidence": "Some of the discovered utilities and malware families are listed below - LocalPlugX, a variant of PlugX that's used to 
+[REJECT] links: evidence is not a verbatim report passage | {"source": "APT31", "relationship": "uses", "target": "CloudSorcerer", "evidence": "Some of the discovered utilities and malware families are listed below - CloudSorcerer, a backdoor that uses cloud s
+[REJECT] links: evidence is not a verbatim report passage | {"source": "APT31", "relationship": "uses", "target": "YaLeak", "evidence": "Some of the discovered utilities and malware families are listed below - YaLeak, a .NET tool to upload information to Yande
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1105", "supported": true, "used_by": "", "evidence": "At the same time, attackers downloaded files and collected confidential information from devices, including passwords from mailboxes and internal s
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1584", "supported": true, "used_by": "", "evidence": "The attacks aimed at Russia are characterized by the use of legitimate cloud services, mainly those prevalent in the country, like Yandex Cloud, fo
+[REJECT] technique_decisions: evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1518", "supported": true, "used_by": "", "evidence": "Some of the discovered utilities and malware families are listed below - SharpADUserIP, a C# utility for reconnaissance and discovery."}
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1027.015", "supported": true, "used_by": "", "evidence": "The Russian cybersecurity company also said it identified a ZIP archive lure that masqueraded as a report from the Ministry of Foreign Affairs 
+[REJECT] technique_decisions: evidence does not contain the literal utility/interpreter required by T1588.002 (Tool) | {"technique_id": "T1588.002", "supported": true, "used_by": "AufTime, SharpADUserIP, SharpChrome.exe, SharpDir, StickyNotesExtract.exe, Tailscale VPN, Microsoft dev tunnels, Owawa, COFFProxy, VtChatter, OneDriveDoor, Loc
+[E2E] P08  baseline    cand= 23 final= 11 strict=4/13 aligned=2 review=0 FP=7 lost_by_llm=2 time=1015s
+
+[E2E] P08 / mg_all_bge ...
+[EXTRACT] ATT&CK candidates=47 | batch_size=5 | batches=10
+[LLM] metadata extraction | prompt_chars=7676
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 7676 characters (~1920 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=518
+[OLLAMA] streaming... elapsed=60s | received_chars=825
+[OLLAMA] streaming... elapsed=90s | received_chars=1134
+[OLLAMA] streaming... elapsed=120s | received_chars=1528
+[OLLAMA] streaming... elapsed=150s | received_chars=1898
+[OLLAMA] streaming... elapsed=180s | received_chars=2313
+[OLLAMA] streaming... elapsed=210s | received_chars=2738
+[OLLAMA] streaming... elapsed=241s | received_chars=3173
+[OLLAMA] streaming... elapsed=271s | received_chars=3574
+[OLLAMA] streaming... elapsed=301s | received_chars=3980
+[OLLAMA] streaming... elapsed=331s | received_chars=4342
+[OLLAMA] streaming... elapsed=361s | received_chars=4766
+[OLLAMA] streaming... elapsed=392s | received_chars=5145
+[OLLAMA] streaming... elapsed=422s | received_chars=5513
+[OLLAMA] streaming... elapsed=452s | received_chars=5888
+[OLLAMA] prompt_tokens=1682 | generated_tokens=1502 | done_reason=stop
+[OLLAMA] total=462.5s (model load 0.0s) | prompt 2.5s @ 682 tok/s | generation 458.9s @ 3.3 tok/s
+[OLLAMA] stream_chunks=1502 | stream_elapsed=459.09s
+[META] accepted: malware=13 actors=1 campaigns=0 iocs=0 links=0
+[LLM] ATT&CK batch 1/10 attempt 1/2 candidates=5 | prompt_chars=10570
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 10570 characters (~2643 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=663
+[OLLAMA] prompt_tokens=2377 | generated_tokens=266 | done_reason=stop
+[OLLAMA] total=77.9s (model load 0.0s) | prompt 38.7s @ 61 tok/s | generation 39.0s @ 6.8 tok/s
+[OLLAMA] stream_chunks=266 | stream_elapsed=39.31s
+[ATT&CK] batch 1/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 2/10 attempt 1/2 candidates=5 | prompt_chars=10816
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 10816 characters (~2705 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=710
+[OLLAMA] prompt_tokens=2446 | generated_tokens=268 | done_reason=stop
+[OLLAMA] total=58.0s (model load 0.1s) | prompt 22.6s @ 108 tok/s | generation 35.1s @ 7.6 tok/s
+[OLLAMA] stream_chunks=268 | stream_elapsed=35.17s
+[ATT&CK] batch 2/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 3/10 attempt 1/2 candidates=5 | prompt_chars=11124
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 11124 characters (~2782 tokens estimated)
+[OLLAMA] prompt_tokens=2466 | generated_tokens=215 | done_reason=stop
+[OLLAMA] total=50.3s (model load 0.0s) | prompt 23.3s @ 106 tok/s | generation 26.9s @ 8.0 tok/s
+[OLLAMA] stream_chunks=215 | stream_elapsed=26.91s
+[ATT&CK] batch 3/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 4/10 attempt 1/2 candidates=5 | prompt_chars=10965
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 10965 characters (~2742 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=819
+[OLLAMA] prompt_tokens=2454 | generated_tokens=282 | done_reason=stop
+[OLLAMA] total=59.5s (model load 0.1s) | prompt 23.6s @ 104 tok/s | generation 35.8s @ 7.9 tok/s
+[OLLAMA] stream_chunks=282 | stream_elapsed=35.78s
+[ATT&CK] batch 4/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 5/10 attempt 1/2 candidates=5 | prompt_chars=10894
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 10894 characters (~2724 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=842
+[OLLAMA] prompt_tokens=2399 | generated_tokens=291 | done_reason=stop
+[OLLAMA] total=59.8s (model load 0.0s) | prompt 22.9s @ 105 tok/s | generation 36.7s @ 7.9 tok/s
+[OLLAMA] stream_chunks=291 | stream_elapsed=36.67s
+[ATT&CK] batch 5/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 6/10 attempt 1/2 candidates=5 | prompt_chars=10887
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 10887 characters (~2722 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=882
+[OLLAMA] prompt_tokens=2409 | generated_tokens=302 | done_reason=stop
+[OLLAMA] total=63.0s (model load 0.0s) | prompt 23.6s @ 102 tok/s | generation 39.3s @ 7.7 tok/s
+[OLLAMA] stream_chunks=302 | stream_elapsed=39.36s
+[ATT&CK] batch 6/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 7/10 attempt 1/2 candidates=5 | prompt_chars=10884
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 10884 characters (~2722 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=558
+[OLLAMA] prompt_tokens=2416 | generated_tokens=227 | done_reason=stop
+[OLLAMA] total=77.0s (model load 0.0s) | prompt 26.2s @ 92 tok/s | generation 50.6s @ 4.5 tok/s
+[OLLAMA] stream_chunks=227 | stream_elapsed=50.62s
+[ATT&CK] batch 7/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 8/10 attempt 1/2 candidates=5 | prompt_chars=10605
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 10605 characters (~2652 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=299
+[OLLAMA] streaming... elapsed=60s | received_chars=582
+[OLLAMA] prompt_tokens=2346 | generated_tokens=258 | done_reason=stop
+[OLLAMA] total=188.9s (model load 0.0s) | prompt 104.3s @ 22 tok/s | generation 84.5s @ 3.1 tok/s
+[OLLAMA] stream_chunks=258 | stream_elapsed=84.59s
+[ATT&CK] batch 8/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 9/10 attempt 1/2 candidates=5 | prompt_chars=10655
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 10655 characters (~2664 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=787
+[OLLAMA] prompt_tokens=2368 | generated_tokens=325 | done_reason=stop
+[OLLAMA] total=131.8s (model load 0.0s) | prompt 87.9s @ 27 tok/s | generation 43.6s @ 7.5 tok/s
+[OLLAMA] stream_chunks=325 | stream_elapsed=43.76s
+[ATT&CK] batch 9/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 10/10 attempt 1/2 candidates=2 | prompt_chars=9473
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 9473 characters (~2369 tokens estimated)
+[OLLAMA] prompt_tokens=2092 | generated_tokens=125 | done_reason=stop
+[OLLAMA] total=36.6s (model load 0.0s) | prompt 21.3s @ 98 tok/s | generation 15.2s @ 8.2 tok/s
+[OLLAMA] stream_chunks=125 | stream_elapsed=15.22s
+[ATT&CK] batch 10/10 attempt 1: accepted=2/2 | remaining=0
+[OK] extraction details saved: debug\e2e\mg_all_bge\P08\extraction.json
+[EXTRACT] ATT&CK evaluated=47/47 | model_supported=30 | accepted_supported=25
+[DRAFT] objects by type: attack-pattern=25, malware=13, relationship=6, report=1, threat-actor=1
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1597.001", "original_evidence_words": 22}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1566.001", "original_evidence_words": 34}
+[ADJUST] technique_decisions: technique kept; dropped: evidence does not name APT31 | {"technique_id": "T1053.005", "used_by": "APT31"}
+[ADJUST] technique_decisions: technique kept; dropped: evidence does not name APT31 | {"technique_id": "T1041", "used_by": "APT31"}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1005", "original_evidence_words": 21}
+[ADJUST] technique_decisions: technique kept; dropped: evidence does not name APT31 | {"technique_id": "T1005", "used_by": "APT31"}
+[ADJUST] technique_decisions: technique kept; dropped: evidence does not name APT31 | {"technique_id": "T1555", "used_by": "APT31"}
+[ADJUST] technique_decisions: technique kept; dropped: evidence does not name APT31 | {"technique_id": "T1555.003", "used_by": "APT31"}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1560", "original_evidence_words": 29}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1560.001", "original_evidence_words": 29}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1132.002", "original_evidence_words": 22}
+[ADJUST] technique_decisions: technique kept; dropped: used_by is not a validated named entity | {"technique_id": "T1217", "used_by": "SharpChrome.exe"}
+[ADJUST] technique_decisions: technique kept; dropped: used_by is not a validated named entity | {"technique_id": "T1003", "used_by": "CloudyLoader, SharpADUserIP, SharpChrome.exe, SharpDir, StickyNotesExtract.exe, Tailscale VPN, Microsoft dev tunnels, Owawa, AufTime, COFFProxy, VtChatter, OneDriveDoor, LocalPlugX, CloudSorcerer, YaLeak"}
+[REJECT] malware: generic word or file name is not a named threat entity | {"name": "SharpChrome.exe", "is_family": false}
+[REJECT] malware: generic word or file name is not a named threat entity | {"name": "StickyNotesExtract.exe", "is_family": false}
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "yandex.cloud", "belongs_to": "", "evidence": "The adversary is also said to have staged encrypted commands and payloads in social media profiles, both domestic and foreign, while also condu
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "onedrive.com", "belongs_to": "", "evidence": "In addition, the grouping exfiltrates data through Yandex's cloud storage. These tools and techniques allowed APT31 to stay unnoticed in the in
+[REJECT] links: evidence exceeds 20 words and no <=20-word verbatim span names both endpoints | {"source": "APT31", "relationship": "uses", "target": "CloudyLoader", "evidence": "In another intrusion detected in December 2024, the threat actors sent a spear-phishing email containing a RAR archiv
+[REJECT] links: evidence is not a verbatim report passage | {"source": "APT31", "relationship": "uses", "target": "SharpADUserIP", "evidence": "Some of the discovered utilities and malware families are listed below - SharpADUserIP, a C# utility for reconnaissa
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "APT31", "relationship": "uses", "target": "SharpChrome.exe", "evidence": "Some of the discovered utilities and malware families are listed below - SharpChrome.exe, to extract passwords and
+[REJECT] links: evidence is not a verbatim report passage | {"source": "APT31", "relationship": "uses", "target": "SharpDir", "evidence": "Some of the discovered utilities and malware families are listed below - SharpDir, to search files"}
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "APT31", "relationship": "uses", "target": "StickyNotesExtract.exe", "evidence": "Some of the discovered utilities and malware families are listed below - StickyNotesExtract.exe, to extract
+[REJECT] links: evidence is not a verbatim report passage | {"source": "APT31", "relationship": "uses", "target": "Tailscale VPN", "evidence": "Some of the discovered utilities and malware families are listed below - Tailscale VPN, to create an encrypted tunne
+[REJECT] links: evidence is not a verbatim report passage | {"source": "APT31", "relationship": "uses", "target": "Microsoft dev tunnels", "evidence": "Some of the discovered utilities and malware families are listed below - Microsoft dev tunnels, to tunnel tr
+[REJECT] links: evidence is not a verbatim report passage | {"source": "APT31", "relationship": "uses", "target": "Owawa", "evidence": "Some of the discovered utilities and malware families are listed below - Owawa, a malicious IIS module for credential theft"
+[REJECT] links: evidence is not a verbatim report passage | {"source": "APT31", "relationship": "uses", "target": "AufTime", "evidence": "Some of the discovered utilities and malware families are listed below - AufTime, a Linux backdoor that uses the wolfSSL l
+[REJECT] links: evidence is not a verbatim report passage | {"source": "APT31", "relationship": "uses", "target": "COFFProxy", "evidence": "Some of the discovered utilities and malware families are listed below - COFFProxy, a Golang backdoor that supports comm
+[REJECT] links: evidence is not a verbatim report passage | {"source": "APT31", "relationship": "uses", "target": "VtChatter", "evidence": "Some of the discovered utilities and malware families are listed below - VtChatter, a tool that uses Base64-encoded comm
+[REJECT] links: evidence is not a verbatim report passage | {"source": "APT31", "relationship": "uses", "target": "OneDriveDoor", "evidence": "Some of the discovered utilities and malware families are listed below - OneDriveDoor, a backdoor that uses Microsoft
+[REJECT] links: evidence is not a verbatim report passage | {"source": "APT31", "relationship": "uses", "target": "LocalPlugX", "evidence": "Some of the discovered utilities and malware families are listed below - LocalPlugX, a variant of PlugX that's used to 
+[REJECT] links: evidence is not a verbatim report passage | {"source": "APT31", "relationship": "uses", "target": "CloudSorcerer", "evidence": "Some of the discovered utilities and malware families are listed below - CloudSorcerer, a backdoor that uses cloud s
+[REJECT] links: evidence is not a verbatim report passage | {"source": "APT31", "relationship": "uses", "target": "YaLeak", "evidence": "Some of the discovered utilities and malware families are listed below - YaLeak, a .NET tool to upload information to Yande
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1204.002", "supported": true, "used_by": "APT31", "evidence": "In December 2024, the threat actors sent a spear-phishing email containing a RAR archive that, in turn, included a Windows Shortcut (LNK) 
+[REJECT] technique_decisions: evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1518", "supported": true, "used_by": "APT31", "evidence": "Some of the discovered utilities and malware families are listed below - SharpADUserIP, a C# utility for reconnaissance and discovery."}
+[REJECT] technique_decisions: evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1518.001", "supported": true, "used_by": "", "evidence": "\"Some of the discovered utilities and malware families are listed below - SharpADUserIP, a C# utility for reconnaissance and discovery.\""}
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1027.015", "supported": true, "used_by": "", "evidence": "The Russian cybersecurity company also said it identified a ZIP archive lure that masqueraded as a report from the Ministry of Foreign Affairs 
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1583.001", "supported": true, "used_by": "APT31", "evidence": "APT31 is constantly replenishing its arsenal: although they continue to use some of their old tools, as C2, attackers actively use cloud s
+[E2E] P08  mg_all_bge  cand= 47 final= 25 strict=7/13 aligned=6 review=0 FP=18 lost_by_llm=3 time=1587s
+
+[E2E] P09 / baseline ...
+[EXTRACT] ATT&CK candidates=11 | batch_size=5 | batches=3
+[LLM] metadata extraction | prompt_chars=5251
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 5251 characters (~1313 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=256
+[OLLAMA] streaming... elapsed=60s | received_chars=628
+[OLLAMA] streaming... elapsed=90s | received_chars=1022
+[OLLAMA] streaming... elapsed=120s | received_chars=1421
+[OLLAMA] prompt_tokens=1163 | generated_tokens=427 | done_reason=stop
+[OLLAMA] total=191.5s (model load 0.0s) | prompt 58.4s @ 20 tok/s | generation 132.9s @ 3.2 tok/s
+[OLLAMA] stream_chunks=427 | stream_elapsed=132.94s
+[META] accepted: malware=1 actors=1 campaigns=0 iocs=0 links=0
+[LLM] ATT&CK batch 1/3 attempt 1/2 candidates=5 | prompt_chars=8396
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 8396 characters (~2100 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=275
+[OLLAMA] streaming... elapsed=60s | received_chars=600
+[OLLAMA] prompt_tokens=1858 | generated_tokens=250 | done_reason=stop
+[OLLAMA] total=176.3s (model load 0.0s) | prompt 96.7s @ 19 tok/s | generation 79.4s @ 3.1 tok/s
+[OLLAMA] stream_chunks=250 | stream_elapsed=79.53s
+[ATT&CK] batch 1/3 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 2/3 attempt 1/2 candidates=5 | prompt_chars=8275
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 8275 characters (~2069 tokens estimated)
+[OLLAMA] prompt_tokens=1818 | generated_tokens=181 | done_reason=stop
+[OLLAMA] total=35.9s (model load 0.0s) | prompt 14.5s @ 125 tok/s | generation 21.3s @ 8.5 tok/s
+[OLLAMA] stream_chunks=181 | stream_elapsed=21.3s
+[ATT&CK] batch 2/3 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 3/3 attempt 1/2 candidates=1 | prompt_chars=6274
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 6274 characters (~1569 tokens estimated)
+[OLLAMA] prompt_tokens=1358 | generated_tokens=40 | done_reason=stop
+[OLLAMA] total=14.5s (model load 0.0s) | prompt 10.3s @ 132 tok/s | generation 4.1s @ 9.8 tok/s
+[OLLAMA] stream_chunks=40 | stream_elapsed=4.06s
+[ATT&CK] batch 3/3 attempt 1: accepted=1/1 | remaining=0
+[OK] extraction details saved: debug\e2e\baseline\P09\extraction.json
+[EXTRACT] ATT&CK evaluated=11/11 | model_supported=3 | accepted_supported=3
+[DRAFT] objects by type: attack-pattern=3, malware=1, relationship=2, report=1, threat-actor=1
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1083", "original_evidence_words": 24}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1119", "original_evidence_words": 24}
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "CVE-2025-0944", "belongs_to": "", "evidence": "A Chinese-speaking threat actor tracked as UAT-6382 has been linked to the exploitation of a now-patched remote-code-execution vulnerability i
+[REJECT] links: evidence exceeds 20 words and no <=20-word verbatim span names both endpoints | {"source": "UAT-6382", "relationship": "uses", "target": "TetraLoader", "evidence": "\"Cisco Talos, which is tracking the Rust-based loader as TetraLoader, said it's built using MaLoader, a publicly a
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "TetraLoader", "relationship": "drops", "target": "Cobalt Strike", "evidence": "\"Cisco Talos, which is tracking the Rust-based loader as TetraLoader, said it's built using MaLoader, a publ
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "TetraLoader", "relationship": "drops", "target": "VShell", "evidence": "\"Cisco Talos, which is tracking the Rust-based loader as TetraLoader, said it's built using MaLoader, a publicly av
+[E2E] P09  baseline    cand= 11 final=  3 strict=1/7 aligned=1 review=0 FP=2 lost_by_llm=3 time=431s
+
+[E2E] P09 / mg_all_bge ...
+[EXTRACT] ATT&CK candidates=15 | batch_size=5 | batches=3
+[LLM] metadata extraction | prompt_chars=5251
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 5251 characters (~1313 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=266
+[OLLAMA] streaming... elapsed=60s | received_chars=636
+[OLLAMA] streaming... elapsed=90s | received_chars=1262
+[OLLAMA] prompt_tokens=1163 | generated_tokens=427 | done_reason=stop
+[OLLAMA] total=100.9s (model load 0.0s) | prompt 0.5s @ 2321 tok/s | generation 99.7s @ 4.3 tok/s
+[OLLAMA] stream_chunks=427 | stream_elapsed=99.78s
+[META] accepted: malware=1 actors=1 campaigns=0 iocs=0 links=0
+[LLM] ATT&CK batch 1/3 attempt 1/2 candidates=5 | prompt_chars=8257
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 8257 characters (~2065 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=824
+[OLLAMA] prompt_tokens=1819 | generated_tokens=392 | done_reason=stop
+[OLLAMA] total=64.8s (model load 0.0s) | prompt 17.1s @ 107 tok/s | generation 47.6s @ 8.2 tok/s
+[OLLAMA] stream_chunks=392 | stream_elapsed=47.61s
+[ATT&CK] batch 1/3 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 2/3 attempt 1/2 candidates=5 | prompt_chars=8454
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 8454 characters (~2114 tokens estimated)
+[OLLAMA] prompt_tokens=1863 | generated_tokens=208 | done_reason=stop
+[OLLAMA] total=40.5s (model load 0.0s) | prompt 15.9s @ 118 tok/s | generation 24.5s @ 8.5 tok/s
+[OLLAMA] stream_chunks=208 | stream_elapsed=24.53s
+[ATT&CK] batch 2/3 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 3/3 attempt 1/2 candidates=5 | prompt_chars=8404
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 8404 characters (~2102 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=802
+[OLLAMA] prompt_tokens=1841 | generated_tokens=254 | done_reason=stop
+[OLLAMA] total=46.5s (model load 0.0s) | prompt 16.2s @ 113 tok/s | generation 30.2s @ 8.4 tok/s
+[OLLAMA] stream_chunks=254 | stream_elapsed=30.17s
+[ATT&CK] batch 3/3 attempt 1: accepted=5/5 | remaining=0
+[OK] extraction details saved: debug\e2e\mg_all_bge\P09\extraction.json
+[EXTRACT] ATT&CK evaluated=15/15 | model_supported=8 | accepted_supported=7
+[DRAFT] objects by type: attack-pattern=7, malware=1, relationship=2, report=1, threat-actor=1
+[ADJUST] technique_decisions: technique kept; non-verbatim model evidence replaced with this candidate's exact grounded retrieval_evidence | {"technique_id": "T1588.006", "model_evidence": "\"UAT-6382 enumerated multiple directories on servers of interest to identify files of interest to them and then staged them in directories where they had...\""}
+[ADJUST] technique_decisions: technique kept; dropped: evidence does not name UAT-6382 | {"technique_id": "T1588.006", "used_by": "UAT-6382"}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1505.003", "original_evidence_words": 30}
+[ADJUST] technique_decisions: technique kept; dropped: evidence does not name UAT-6382 | {"technique_id": "T1505.003", "used_by": "UAT-6382"}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1083", "original_evidence_words": 30}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1584.004", "original_evidence_words": 41}
+[ADJUST] technique_decisions: technique kept; dropped: evidence does not name UAT-6382 | {"technique_id": "T1584.004", "used_by": "UAT-6382"}
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "CVE-2025-0944", "belongs_to": "", "evidence": "A Chinese-speaking threat actor tracked as UAT-6382 has been linked to the exploitation of a now-patched remote-code-execution vulnerability i
+[REJECT] links: evidence exceeds 20 words and no <=20-word verbatim span names both endpoints | {"source": "UAT-6382", "relationship": "uses", "target": "TetraLoader", "evidence": "\"Cisco Talos, which is tracking the Rust-based loader as TetraLoader, said it's built using MaLoader, a publicly a
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "TetraLoader", "relationship": "drops", "target": "Cobalt Strike", "evidence": "\"Cisco Talos, which is tracking the Rust-based loader as TetraLoader, said it's built using MaLoader, a publ
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "TetraLoader", "relationship": "drops", "target": "VShell", "evidence": "\"Cisco Talos, which is tracking the Rust-based loader as TetraLoader, said it's built using MaLoader, a publicly av
+[REJECT] technique_decisions: evidence does not contain the literal utility/interpreter required by T1588.005 (Exploits) | {"technique_id": "T1588.005", "supported": true, "used_by": "UAT-6382", "evidence": "\"UAT-6382 successfully exploited CVE-2025-0944, conducted reconnaissance, and rapidly deployed a variety of web shells and custom-made
+[E2E] P09  mg_all_bge  cand= 15 final=  7 strict=4/7 aligned=3 review=0 FP=3 lost_by_llm=1 time=393s
+
+[E2E] P10 / baseline ...
+[EXTRACT] ATT&CK candidates=22 | batch_size=5 | batches=5
+[LLM] metadata extraction | prompt_chars=7397
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 7397 characters (~1850 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=923
+[E2E] FAILED P10 / baseline: Ollama returned an API error: prediction aborted, token repeat limit reached
+
+[E2E] P10 / mg_all_bge ...
+[EXTRACT] ATT&CK candidates=29 | batch_size=5 | batches=6
+[LLM] metadata extraction | prompt_chars=7397
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 7397 characters (~1850 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=917
+[E2E] FAILED P10 / mg_all_bge: Ollama returned an API error: prediction aborted, token repeat limit reached
+
+[E2E] N01 / baseline ...
+[EXTRACT] ATT&CK candidates=36 | batch_size=5 | batches=8
+[LLM] metadata extraction | prompt_chars=9685
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 9685 characters (~2422 tokens estimated)
+[OLLAMA] prompt_tokens=1899 | generated_tokens=48 | done_reason=stop
+[OLLAMA] total=17.8s (model load 0.0s) | prompt 12.4s @ 153 tok/s | generation 5.2s @ 9.2 tok/s
+[OLLAMA] stream_chunks=48 | stream_elapsed=5.2s
+[META] accepted: malware=0 actors=0 campaigns=0 iocs=0 links=0
+[LLM] ATT&CK batch 1/8 attempt 1/2 candidates=5 | prompt_chars=12554
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 12554 characters (~3139 tokens estimated)
+[OLLAMA] prompt_tokens=2502 | generated_tokens=128 | done_reason=stop
+[OLLAMA] total=51.3s (model load 0.0s) | prompt 25.5s @ 98 tok/s | generation 25.7s @ 5.0 tok/s
+[OLLAMA] stream_chunks=128 | stream_elapsed=25.75s
+[ATT&CK] batch 1/8 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 2/8 attempt 1/2 candidates=5 | prompt_chars=12799
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 12799 characters (~3200 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=270
+[OLLAMA] prompt_tokens=2563 | generated_tokens=144 | done_reason=stop
+[OLLAMA] total=164.1s (model load 0.0s) | prompt 117.7s @ 22 tok/s | generation 46.2s @ 3.1 tok/s
+[OLLAMA] stream_chunks=144 | stream_elapsed=46.2s
+[ATT&CK] batch 2/8 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 3/8 attempt 1/2 candidates=5 | prompt_chars=12573
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 12573 characters (~3144 tokens estimated)
+[OLLAMA] prompt_tokens=2494 | generated_tokens=136 | done_reason=stop
+[OLLAMA] total=58.9s (model load 0.1s) | prompt 41.7s @ 60 tok/s | generation 17.0s @ 8.0 tok/s
+[OLLAMA] stream_chunks=136 | stream_elapsed=16.99s
+[ATT&CK] batch 3/8 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 4/8 attempt 1/2 candidates=5 | prompt_chars=12772
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 12772 characters (~3194 tokens estimated)
+[OLLAMA] prompt_tokens=2550 | generated_tokens=136 | done_reason=stop
+[OLLAMA] total=39.6s (model load 0.0s) | prompt 21.9s @ 117 tok/s | generation 17.6s @ 7.7 tok/s
+[OLLAMA] stream_chunks=136 | stream_elapsed=17.64s
+[ATT&CK] batch 4/8 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 5/8 attempt 1/2 candidates=5 | prompt_chars=12450
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 12450 characters (~3113 tokens estimated)
+[OLLAMA] prompt_tokens=2516 | generated_tokens=140 | done_reason=stop
+[OLLAMA] total=40.4s (model load 0.0s) | prompt 22.3s @ 113 tok/s | generation 17.9s @ 7.8 tok/s
+[OLLAMA] stream_chunks=140 | stream_elapsed=17.95s
+[ATT&CK] batch 5/8 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 6/8 attempt 1/2 candidates=5 | prompt_chars=12795
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 12795 characters (~3199 tokens estimated)
+[OLLAMA] prompt_tokens=2534 | generated_tokens=132 | done_reason=stop
+[OLLAMA] total=42.3s (model load 0.0s) | prompt 24.8s @ 102 tok/s | generation 17.3s @ 7.6 tok/s
+[OLLAMA] stream_chunks=132 | stream_elapsed=17.31s
+[ATT&CK] batch 6/8 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 7/8 attempt 1/2 candidates=5 | prompt_chars=12297
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 12297 characters (~3075 tokens estimated)
+[OLLAMA] prompt_tokens=2454 | generated_tokens=136 | done_reason=stop
+[OLLAMA] total=41.7s (model load 0.0s) | prompt 24.2s @ 102 tok/s | generation 17.4s @ 7.8 tok/s
+[OLLAMA] stream_chunks=136 | stream_elapsed=17.45s
+[ATT&CK] batch 7/8 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 8/8 attempt 1/2 candidates=1 | prompt_chars=10556
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 10556 characters (~2640 tokens estimated)
+[OLLAMA] prompt_tokens=2048 | generated_tokens=36 | done_reason=stop
+[OLLAMA] total=31.2s (model load 0.0s) | prompt 21.6s @ 95 tok/s | generation 9.1s @ 4.0 tok/s
+[OLLAMA] stream_chunks=36 | stream_elapsed=9.12s
+[ATT&CK] batch 8/8 attempt 1: accepted=1/1 | remaining=0
+[OK] extraction details saved: debug\e2e\baseline\N01\extraction.json
+[EXTRACT] ATT&CK evaluated=36/36 | model_supported=0 | accepted_supported=0
+[DRAFT] objects by type: report=1
+[E2E] N01  baseline    cand= 36 final=  0 strict=0/0 aligned=0 review=0 FP=0 lost_by_llm=0 time=515s
+
+[E2E] N01 / mg_all_bge ...
+[EXTRACT] ATT&CK candidates=41 | batch_size=5 | batches=9
+[LLM] metadata extraction | prompt_chars=9685
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 9685 characters (~2422 tokens estimated)
+[OLLAMA] prompt_tokens=1899 | generated_tokens=48 | done_reason=stop
+[OLLAMA] total=19.7s (model load 0.1s) | prompt 3.5s @ 549 tok/s | generation 15.1s @ 3.2 tok/s
+[OLLAMA] stream_chunks=48 | stream_elapsed=15.12s
+[META] accepted: malware=0 actors=0 campaigns=0 iocs=0 links=0
+[LLM] ATT&CK batch 1/9 attempt 1/2 candidates=5 | prompt_chars=12348
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 12348 characters (~3088 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=317
+[OLLAMA] prompt_tokens=2474 | generated_tokens=180 | done_reason=stop
+[OLLAMA] total=187.0s (model load 0.0s) | prompt 130.6s @ 19 tok/s | generation 56.2s @ 3.2 tok/s
+[OLLAMA] stream_chunks=180 | stream_elapsed=56.27s
+[ATT&CK] batch 1/9 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 2/9 attempt 1/2 candidates=5 | prompt_chars=12422
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 12422 characters (~3106 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=271
+[OLLAMA] prompt_tokens=2495 | generated_tokens=136 | done_reason=stop
+[OLLAMA] total=156.9s (model load 0.0s) | prompt 112.4s @ 22 tok/s | generation 44.3s @ 3.1 tok/s
+[OLLAMA] stream_chunks=136 | stream_elapsed=44.31s
+[ATT&CK] batch 2/9 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 3/9 attempt 1/2 candidates=5 | prompt_chars=12444
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 12444 characters (~3112 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=273
+[OLLAMA] prompt_tokens=2498 | generated_tokens=136 | done_reason=stop
+[OLLAMA] total=155.9s (model load 0.0s) | prompt 112.5s @ 22 tok/s | generation 43.2s @ 3.1 tok/s
+[OLLAMA] stream_chunks=136 | stream_elapsed=43.27s
+[ATT&CK] batch 3/9 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 4/9 attempt 1/2 candidates=5 | prompt_chars=12670
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 12670 characters (~3168 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=303
+[OLLAMA] prompt_tokens=2517 | generated_tokens=140 | done_reason=stop
+[OLLAMA] total=147.0s (model load 0.0s) | prompt 112.5s @ 22 tok/s | generation 34.4s @ 4.1 tok/s
+[OLLAMA] stream_chunks=140 | stream_elapsed=34.52s
+[ATT&CK] batch 4/9 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 5/9 attempt 1/2 candidates=5 | prompt_chars=12652
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 12652 characters (~3164 tokens estimated)
+[OLLAMA] prompt_tokens=2536 | generated_tokens=136 | done_reason=stop
+[OLLAMA] total=39.4s (model load 0.0s) | prompt 21.9s @ 116 tok/s | generation 17.3s @ 7.9 tok/s
+[OLLAMA] stream_chunks=136 | stream_elapsed=17.34s
+[ATT&CK] batch 5/9 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 6/9 attempt 1/2 candidates=5 | prompt_chars=12525
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 12525 characters (~3132 tokens estimated)
+[OLLAMA] prompt_tokens=2500 | generated_tokens=132 | done_reason=stop
+[OLLAMA] total=38.4s (model load 0.0s) | prompt 21.2s @ 118 tok/s | generation 17.1s @ 7.7 tok/s
+[OLLAMA] stream_chunks=132 | stream_elapsed=17.12s
+[ATT&CK] batch 6/9 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 7/9 attempt 1/2 candidates=5 | prompt_chars=12822
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 12822 characters (~3206 tokens estimated)
+[OLLAMA] prompt_tokens=2577 | generated_tokens=140 | done_reason=stop
+[OLLAMA] total=43.1s (model load 0.0s) | prompt 24.6s @ 105 tok/s | generation 18.3s @ 7.6 tok/s
+[OLLAMA] stream_chunks=140 | stream_elapsed=18.33s
+[ATT&CK] batch 7/9 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 8/9 attempt 1/2 candidates=5 | prompt_chars=12587
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 12587 characters (~3147 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=297
+[OLLAMA] prompt_tokens=2499 | generated_tokens=132 | done_reason=stop
+[OLLAMA] total=67.9s (model load 0.0s) | prompt 25.9s @ 96 tok/s | generation 41.8s @ 3.2 tok/s
+[OLLAMA] stream_chunks=132 | stream_elapsed=41.8s
+[ATT&CK] batch 8/9 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 9/9 attempt 1/2 candidates=1 | prompt_chars=10676
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 10676 characters (~2670 tokens estimated)
+[OLLAMA] prompt_tokens=2068 | generated_tokens=36 | done_reason=stop
+[OLLAMA] total=102.6s (model load 0.0s) | prompt 91.5s @ 23 tok/s | generation 10.9s @ 3.3 tok/s
+[OLLAMA] stream_chunks=36 | stream_elapsed=10.97s
+[ATT&CK] batch 9/9 attempt 1: accepted=1/1 | remaining=0
+[OK] extraction details saved: debug\e2e\mg_all_bge\N01\extraction.json
+[EXTRACT] ATT&CK evaluated=41/41 | model_supported=2 | accepted_supported=2
+[DRAFT] objects by type: attack-pattern=2, report=1
+[E2E] N01  mg_all_bge  cand= 41 final=  2 strict=0/0 aligned=0 review=0 FP=2 lost_by_llm=0 time=1422s
+
+Reports complete for all configs: 10 (9 positive)
+metric                                 baseline   mg_all_bge
+candidate recall (micro)          43.9% (25/57)61.4% (35/57)
+FINAL recall (micro)              22.8% (13/57)35.1% (20/57)
+FINAL recall (macro)                      27.1%        31.8%
+FINAL evidence-aligned (micro)     12.3% (7/57)22.8% (13/57)
+FINAL precision strict            24.1% (13/54)23.0% (20/87)
+FINAL precision lenient (+review) 24.1% (13/54)26.4% (23/87)
+final techniques / report                   6.0          9.7
+GT candidates lost by the LLM                12           15
+N01 final techniques (all FP)                 0            2
+time per report (s)                        1027         1562
+
+FINAL strict hits only baseline: 4 ['P02:T1586.001', 'P05:T1190', 'P07:T1562.001', 'P08:T1572']
+FINAL strict hits only mg_all_bge: 11 ['P03:T1059.001', 'P06:T1005', 'P06:T1583.001', 'P07:T1505.003', 'P08:T1005', 'P08:T1083', 'P08:T1566.001', 'P08:T1567.002', 'P09:T1005', 'P09:T1059.001', 'P09:T1505.003']
+exact McNemar p = 0.1185  (over 57 strict techniques)
+
+[OK] JSON saved: H:\CTI-Phase2-v2\debug\e2e\summary.json

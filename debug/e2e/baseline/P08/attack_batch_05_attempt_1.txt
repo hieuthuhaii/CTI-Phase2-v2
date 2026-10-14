@@ -1,0 +1,20 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1588.002",
+      "supported": true,
+      "used_by": "AufTime, SharpADUserIP, SharpChrome.exe, SharpDir, StickyNotesExtract.exe, Tailscale VPN, Microsoft dev tunnels, Owawa, COFFProxy, VtChatter, OneDriveDoor, LocalPlugX, CloudSorcerer, YaLeak",
+      "evidence": "AufTime, a Linux backdoor that uses the wolfSSL library to communicate with C2."
+    },
+    {
+      "technique_id": "T1572",
+      "supported": true,
+      "used_by": "Tailscale VPN",
+      "evidence": "Tailscale VPN, to create an encrypted tunnel and set up a peer-to-peer (P2P) network between the compromised host and their infrastructure."
+    },
+    {
+      "technique_id": "T1090",
+      "supported": false
+    }
+  ]
+}

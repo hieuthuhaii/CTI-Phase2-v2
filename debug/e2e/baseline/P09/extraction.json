@@ -1,0 +1,342 @@
+{
+  "meta_form": {
+    "report_name": "UAT-6382 Exploits Trimble Cityworks for Cobalt Strike and VShell",
+    "malware": [
+      {
+        "name": "TetraLoader",
+        "is_family": false
+      }
+    ],
+    "threat_actors": [
+      {
+        "name": "UAT-6382"
+      }
+    ],
+    "campaigns": [],
+    "iocs": [
+      {
+        "value": "CVE-2025-0944",
+        "belongs_to": "",
+        "evidence": "A Chinese-speaking threat actor tracked as UAT-6382 has been linked to the exploitation of a now-patched remote-code-execution vulnerability in Trimble Cityworks to deliver Cobalt Strike and VShell."
+      }
+    ],
+    "links": [
+      {
+        "source": "UAT-6382",
+        "relationship": "uses",
+        "target": "TetraLoader",
+        "evidence": "\"Cisco Talos, which is tracking the Rust-based loader as TetraLoader, said it's built using MaLoader, a publicly available malware-building framework written in Simplified Chinese that first appeared on GitHub in December 2024.\""
+      },
+      {
+        "source": "TetraLoader",
+        "relationship": "drops",
+        "target": "Cobalt Strike",
+        "evidence": "\"Cisco Talos, which is tracking the Rust-based loader as TetraLoader, said it's built using MaLoader, a publicly available malware-building framework written in Simplified Chinese that first appeared on GitHub in December 2024.\""
+      },
+      {
+        "source": "TetraLoader",
+        "relationship": "drops",
+        "target": "VShell",
+        "evidence": "\"Cisco Talos, which is tracking the Rust-based loader as TetraLoader, said it's built using MaLoader, a publicly available malware-building framework written in Simplified Chinese that first appeared on GitHub in December 2024.\""
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "technique_id": "T1588.005",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1190",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1595.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1083",
+      "supported": true,
+      "used_by": "UAT-6382",
+      "evidence": "\"UAT-6382 enumerated multiple directories on servers of interest to identify files of interest to them and then staged them in directories where they had...\""
+    },
+    {
+      "technique_id": "T1203",
+      "supported": true,
+      "used_by": "UAT-6382",
+      "evidence": "\"UAT-6382 successfully exploited CVE-2025-0944, conducted reconnaissance, and rapidly deployed a variety of web shells and custom-made malware to maintain...\""
+    },
+    {
+      "technique_id": "T1119",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"UAT-6382 enumerated multiple directories on servers of interest to identify files of interest to them and then staged them in directories where they had...\""
+    },
+    {
+      "technique_id": "T1105",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1027",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1505.003",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1584.008",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1090.003",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    }
+  ],
+  "validated": {
+    "report_name": "UAT-6382 Exploits Trimble Cityworks for Cobalt Strike and VShell",
+    "malware": [
+      {
+        "name": "TetraLoader",
+        "is_family": false
+      }
+    ],
+    "threat_actors": [
+      {
+        "name": "UAT-6382"
+      }
+    ],
+    "campaigns": [],
+    "iocs": [],
+    "links": [],
+    "techniques": [
+      {
+        "technique_id": "T1083",
+        "name": "File and Directory Discovery",
+        "used_by": "UAT-6382",
+        "evidence": "UAT-6382 enumerated multiple directories on servers of interest to identify files of interest to them and then staged them in",
+        "evidence_status": "model_trimmed",
+        "attribution": "stated"
+      },
+      {
+        "technique_id": "T1203",
+        "name": "Exploitation for Client Execution",
+        "used_by": "UAT-6382",
+        "evidence": "UAT-6382 successfully exploited CVE-2025-0944, conducted reconnaissance, and rapidly deployed a variety of web shells and custom-made malware to maintain...",
+        "evidence_status": "model",
+        "attribution": "stated"
+      },
+      {
+        "technique_id": "T1119",
+        "name": "Automated Collection",
+        "used_by": "",
+        "evidence": "UAT-6382 enumerated multiple directories on servers of interest to identify files of interest to them and then staged them in",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      }
+    ]
+  },
+  "rejections": [
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"CVE-2025-0944\", \"belongs_to\": \"\", \"evidence\": \"A Chinese-speaking threat actor tracked as UAT-6382 has been linked to the exploitation of a now-patched remote-code-execution vulnerability i",
+      "reason": "value is not an extracted domain/IP/URL/hash"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"UAT-6382\", \"relationship\": \"uses\", \"target\": \"TetraLoader\", \"evidence\": \"\\\"Cisco Talos, which is tracking the Rust-based loader as TetraLoader, said it's built using MaLoader, a publicly a",
+      "reason": "evidence exceeds 20 words and no <=20-word verbatim span names both endpoints"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"TetraLoader\", \"relationship\": \"drops\", \"target\": \"Cobalt Strike\", \"evidence\": \"\\\"Cisco Talos, which is tracking the Rust-based loader as TetraLoader, said it's built using MaLoader, a publ",
+      "reason": "link endpoint missing, unknown, or identical"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"TetraLoader\", \"relationship\": \"drops\", \"target\": \"VShell\", \"evidence\": \"\\\"Cisco Talos, which is tracking the Rust-based loader as TetraLoader, said it's built using MaLoader, a publicly av",
+      "reason": "link endpoint missing, unknown, or identical"
+    }
+  ],
+  "adjustments": [
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1083\", \"original_evidence_words\": 24}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1119\", \"original_evidence_words\": 24}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    }
+  ],
+  "candidates": 11,
+  "candidate_details": {
+    "T1588.005": {
+      "name": "Exploits",
+      "definition": "Adversaries may buy, steal, or download exploits that can be used during targeting.",
+      "retrieval_evidence": "...score: 8.6) refers to the deserialization of untrusted data vulnerability affecting the GIS-centric asset management software that could enable remote code...",
+      "via": "relationship",
+      "matched_chunk": 3,
+      "matched_field": "relationship.description",
+      "similarity": 0.676,
+      "report_passages": []
+    },
+    "T1190": {
+      "name": "Exploit Public-Facing Application",
+      "definition": "Adversaries may attempt to exploit a weakness in an Internet-facing host or system to initially access a network.",
+      "retrieval_evidence": "...8.6) refers to the deserialization of untrusted data vulnerability affecting the GIS-centric asset management software that could enable remote code execution.",
+      "via": "relationship",
+      "matched_chunk": 3,
+      "matched_field": "relationship.description",
+      "similarity": 0.674,
+      "report_passages": []
+    },
+    "T1595.002": {
+      "name": "Vulnerability Scanning",
+      "definition": "Adversaries may scan victims for vulnerabilities that can be used during targeting.",
+      "retrieval_evidence": "CVE-2025-0944 (CVSS score: 8.6) refers to the deserialization of untrusted data vulnerability affecting the GIS-centric asset management software that could...",
+      "via": "relationship",
+      "matched_chunk": 3,
+      "matched_field": "relationship.description",
+      "similarity": 0.66,
+      "report_passages": []
+    },
+    "T1083": {
+      "name": "File and Directory Discovery",
+      "definition": "Adversaries may enumerate files and directories or may search in specific locations of a host or network share for certain information within a file system.",
+      "retrieval_evidence": "\"UAT-6382 enumerated multiple directories on servers of interest to identify files of interest to them and then staged them in directories where they had...",
+      "via": "relationship",
+      "matched_chunk": 6,
+      "matched_field": "relationship.description",
+      "similarity": 0.654,
+      "report_passages": []
+    },
+    "T1203": {
+      "name": "Exploitation for Client Execution",
+      "definition": "Adversaries may exploit software vulnerabilities in client applications to execute code. Vulnerabilities can exist in software due to unsecure coding practices that can lead to unanticipated behavior.",
+      "retrieval_evidence": "\"UAT-6382 successfully exploited CVE-2025-0944, conducted reconnaissance, and rapidly deployed a variety of web shells and custom-made malware to maintain...",
+      "via": "relationship",
+      "matched_chunk": 1,
+      "matched_field": "relationship.description",
+      "similarity": 0.647,
+      "report_passages": []
+    },
+    "T1119": {
+      "name": "Automated Collection",
+      "definition": "Once established within a system or network, an adversary may use automated techniques for collecting internal data.",
+      "retrieval_evidence": "\"UAT-6382 enumerated multiple directories on servers of interest to identify files of interest to them and then staged them in directories where they had...",
+      "via": "relationship",
+      "matched_chunk": 6,
+      "matched_field": "relationship.description",
+      "similarity": 0.631,
+      "report_passages": []
+    },
+    "T1105": {
+      "name": "Ingress Tool Transfer",
+      "definition": "Adversaries may transfer tools or other files from an external system into a compromised environment.",
+      "retrieval_evidence": "...to indicators of compromise (IoCs) released by Trimble, the vulnerability has been exploited to deliver a Rust-based loader that launches Cobalt Strike and a...",
+      "via": "relationship",
+      "matched_chunk": 4,
+      "matched_field": "relationship.description",
+      "similarity": 0.583,
+      "report_passages": []
+    },
+    "T1027": {
+      "name": "Obfuscated Files or Information",
+      "definition": "Adversaries may attempt to make an executable or file difficult to discover or analyze by encrypting, encoding, or otherwise obfuscating its contents on the system or in transit.",
+      "retrieval_evidence": "Cisco Talos, which is tracking the Rust-based loader as TetraLoader, said it's built using MaLoader, a publicly available malware-building framework written in...",
+      "via": "relationship",
+      "matched_chunk": 5,
+      "matched_field": "relationship.description",
+      "similarity": 0.563,
+      "report_passages": []
+    },
+    "T1505.003": {
+      "name": "Web Shell",
+      "definition": "Adversaries may backdoor web servers with web shells to establish persistent access to systems.",
+      "retrieval_evidence": "...Cityworks application results in the threat actors conducting preliminary reconnaissance to identify and fingerprint the server, and then dropping web shells...",
+      "via": "relationship",
+      "matched_chunk": 5,
+      "matched_field": "relationship.description",
+      "similarity": 0.554,
+      "report_passages": []
+    },
+    "T1584.008": {
+      "name": "Network Devices",
+      "definition": "Adversaries may compromise third-party network devices that can be used during targeting.",
+      "retrieval_evidence": "\"Upon gaining access, UAT-6382 expressed a clear interest in pivoting to systems related to utility management.\"",
+      "via": "relationship",
+      "matched_chunk": 2,
+      "matched_field": "relationship.description",
+      "similarity": 0.541,
+      "report_passages": []
+    },
+    "T1090.003": {
+      "name": "Multi-hop Proxy",
+      "definition": "Adversaries may chain together multiple proxies to disguise the source of malicious traffic.",
+      "retrieval_evidence": "Cisco Talos, which is tracking the Rust-based loader as TetraLoader, said it's built using MaLoader, a publicly available malware-building framework written in...",
+      "via": "relationship",
+      "matched_chunk": 5,
+      "matched_field": "relationship.description",
+      "similarity": 0.534,
+      "report_passages": []
+    }
+  },
+  "raw_supported": 3,
+  "accepted_supported": 3,
+  "batch_stats": {
+    "batch_size": 5,
+    "batch_count": 3,
+    "batches": [
+      {
+        "batch": 1,
+        "candidate_ids": [
+          "T1588.005",
+          "T1190",
+          "T1595.002",
+          "T1083",
+          "T1203"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 2,
+        "candidate_ids": [
+          "T1119",
+          "T1105",
+          "T1027",
+          "T1505.003",
+          "T1584.008"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 3,
+        "candidate_ids": [
+          "T1090.003"
+        ],
+        "attempts": 1,
+        "issues": []
+      }
+    ]
+  }
+}

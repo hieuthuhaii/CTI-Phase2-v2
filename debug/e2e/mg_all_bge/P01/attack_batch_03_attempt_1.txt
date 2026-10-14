@@ -1,0 +1,32 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1550.002",
+      "supported": true,
+      "used_by": "Silver Fox APT",
+      "evidence": "\"Exploiting Arbitrary Process Termination vulnerability allowed the EDR/AV killer module to target and disable processes commonly associated with security solutions, further enhancing the campaign’s stealth.\""
+    },
+    {
+      "technique_id": "T1562.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"To further evade detection, the attackers deliberately generated multiple variants (with different hashes) of the 2.0.2 driver by modifying specific PE parts while keeping the signature valid.\""
+    },
+    {
+      "technique_id": "T1082",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"A large-scale malware campaign has been found leveraging a vulnerable Windows driver associated with Adlice's product suite to sidestep detection efforts and deliver the Gh0st RAT malware.\""
+    },
+    {
+      "technique_id": "T1489",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"The module employs the BYOVD technique to abuse the susceptible driver for the purpose of terminating processes related to certain security software.\""
+    },
+    {
+      "technique_id": "T1652",
+      "supported": false
+    }
+  ]
+}

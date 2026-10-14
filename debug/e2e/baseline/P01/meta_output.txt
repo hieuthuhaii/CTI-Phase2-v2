@@ -1,0 +1,56 @@
+{
+  "report_name": "Adlice Campaign Using Truesight Driver",
+  "malware": [
+    {
+      "name": "Gh0st RAT",
+      "is_family": false
+    },
+    {
+      "name": "Remcos RAT",
+      "is_family": false
+    }
+  ],
+  "threat_actors": [
+    {
+      "name": "Silver Fox APT"
+    }
+  ],
+  "campaigns": [
+    {
+      "name": "Adlice Campaign"
+    }
+  ],
+  "iocs": [
+    {
+      "value": "2.0.2.0",
+      "belongs_to": "RogueKiller Antirootkit Driver",
+      "evidence": "The issue with the Truesight driver, an arbitrary process termination bug affecting all versions below 3.4.0, has been previously weaponized to devise proof-of-concept (PoC) exploits such as Darkside and TrueSightKiller that are publicly available since at least November 2023."
+    }
+  ],
+  "links": [
+    {
+      "source": "Silver Fox APT",
+      "relationship": "attributed-to",
+      "target": "Adlice Campaign",
+      "evidence": "There is some evidence to suggest that the campaign could be the work of a threat actor called the Silver Fox APT due to some level of overlaps in the execution chain and the tradecraft employed, including the " 
+    },
+    {
+      "source": "RogueKiller Antirootkit Driver",
+      "relationship": "drops",
+      "target": "EDR-killer module",
+      "evidence": "The module employs the BYOVD technique to abuse the susceptible driver for the purpose of terminating processes related to certain security software."
+    },
+    {
+      "source": "EDR-killer module",
+      "relationship": "drops",
+      "target": "Gh0st RAT",
+      "evidence": "The second-stage malware then proceeds to retrieve another malware that, in turn, loads the EDR-killer module and the Gh0st RAT malware."
+    },
+    {
+      "source": "Remcos RAT",
+      "relationship": "uses",
+      "target": "DBatLoader",
+      "evidence": "In March 2024, SonicWall revealed details of a loader called DBatLoader that was found to have utilized the truesight.sys driver to kill security solutions before delivering the Remcos RAT malware."
+    }
+  ]
+}

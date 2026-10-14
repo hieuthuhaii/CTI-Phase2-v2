@@ -1,0 +1,71 @@
+{
+  "report": "P03",
+  "config": "baseline",
+  "candidates": 17,
+  "candidate_ids": [
+    "T1589.001",
+    "T1584.006",
+    "T1204.001",
+    "T1572",
+    "T1090",
+    "T1059.003",
+    "T1204.002",
+    "T1566.001",
+    "T1036",
+    "T1584.001",
+    "T1598.003",
+    "T1059.011",
+    "T1071.001",
+    "T1027.013",
+    "T1059.007",
+    "T1185",
+    "T1027.010"
+  ],
+  "raw_supported": 7,
+  "techniques": [
+    {
+      "technique_id": "T1204.001",
+      "name": "Malicious Link",
+      "evidence": "\"Malicious links and infected files are often disguised in [YouTube] videos, comments, or descriptions,\" Silent Push said."
+    },
+    {
+      "technique_id": "T1572",
+      "name": "Protocol Tunneling",
+      "evidence": "SOCKS5 backconnect feature to existing Lumma infections, or any malware for that matter, is highly lucrative for threat actors,\" Infrawatch..."
+    },
+    {
+      "technique_id": "T1090",
+      "name": "Proxy",
+      "evidence": "In early 2024, the malware operators announced an integration with a Golang-based proxy malware named GhostSocks."
+    },
+    {
+      "technique_id": "T1059.003",
+      "name": "Windows Command Shell",
+      "evidence": "verification page that employs the ClickFix technique to deceive the victim into running an MSHTA command that executes the stealer"
+    },
+    {
+      "technique_id": "T1598.003",
+      "name": "Spearphishing Link",
+      "evidence": "Phishing attacks have also been spotted abusing a JavaScript obfuscation method that uses invisible Unicode characters to represent binary values,"
+    },
+    {
+      "technique_id": "T1027.010",
+      "name": "Command Obfuscation",
+      "evidence": "Unicode filler characters, specifically Hangul half-width (U+FFA0) and Hangul full-width (U+3164), to represent the binary values 0 and 1, respectively"
+    }
+  ],
+  "rag_info": {
+    "max_chars": 24000,
+    "used_chars": 9031,
+    "within_budget": true,
+    "techniques_total": 17,
+    "techniques_included": 17,
+    "techniques_omitted": [],
+    "procedures_total": 0,
+    "procedures_included": 0,
+    "attack_pattern_chars": 8531,
+    "relationship_chars": 0
+  },
+  "retrieval_seconds": 8.2,
+  "llm_seconds": 525.6
+}

@@ -1,0 +1,52 @@
+{
+  "report": "P06",
+  "config": "baseline",
+  "candidates": 13,
+  "candidate_ids": [
+    "T1204.001",
+    "T1608.006",
+    "T1189",
+    "T1204.002",
+    "T1102.003",
+    "T1018",
+    "T1566.001",
+    "T1049",
+    "T1583.006",
+    "T1583.001",
+    "T1102",
+    "T1016",
+    "T1027.002"
+  ],
+  "raw_supported": 7,
+  "techniques": [
+    {
+      "technique_id": "T1204.001",
+      "name": "Malicious Link",
+      "evidence": "Once installed, the program implants a backdoor Trojan without the user's knowledge, leading to the theft of sensitive data from"
+    },
+    {
+      "technique_id": "T1608.006",
+      "name": "SEO Poisoning",
+      "evidence": "strategically push bogus sites to the top of search results on search engines like Microsoft Bing, specifically targeting users looking"
+    },
+    {
+      "technique_id": "T1189",
+      "name": "Drive-by Compromise",
+      "evidence": "After visiting these high-ranking phishing pages, users are lured by carefully constructed download pages, attempting to download software installation packages"
+    }
+  ],
+  "rag_info": {
+    "max_chars": 24000,
+    "used_chars": 7165,
+    "within_budget": true,
+    "techniques_total": 13,
+    "techniques_included": 13,
+    "techniques_omitted": [],
+    "procedures_total": 0,
+    "procedures_included": 0,
+    "attack_pattern_chars": 6665,
+    "relationship_chars": 0
+  },
+  "retrieval_seconds": 3.6,
+  "llm_seconds": 684.4
+}

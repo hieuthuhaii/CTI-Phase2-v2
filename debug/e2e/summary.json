@@ -1,0 +1,2331 @@
+{
+  "baseline": {
+    "P01": {
+      "report": "P01",
+      "config": "baseline",
+      "candidates": 16,
+      "candidate_ids": [
+        "T1068",
+        "T1553.002",
+        "T1652",
+        "T1105",
+        "T1562.001",
+        "T1588.001",
+        "T1036.005",
+        "T1072",
+        "T1082",
+        "T1566.003",
+        "T1593.001",
+        "T1585.001",
+        "T1574.010",
+        "T1562",
+        "T1112",
+        "T1543.003"
+      ],
+      "raw_supported": 6,
+      "techniques": [
+        {
+          "technique_id": "T1068",
+          "name": "Exploitation for Privilege Escalation",
+          "evidence": "module employs the BYOVD technique to abuse the susceptible driver for the purpose of terminating processes related to certain security"
+        },
+        {
+          "technique_id": "T1562.001",
+          "name": "Disable or Modify Tools",
+          "evidence": "malicious activity involved thousands of first-stage malicious samples that are used to deploy a program capable of terminating endpoint detection"
+        },
+        {
+          "technique_id": "T1588.001",
+          "name": "Malware",
+          "evidence": "loader called DBatLoader that was found to have utilized the truesight.sys driver to kill security solutions before delivering the Remcos"
+        },
+        {
+          "technique_id": "T1562",
+          "name": "Impair Defenses",
+          "evidence": "The EDR-killer module was first detected and recorded in June 2024."
+        },
+        {
+          "technique_id": "T1112",
+          "name": "Modify Registry",
+          "evidence": "The samples act as a downloader, dropping the legacy version of the Truesight driver, as well as the next-stage payload"
+        }
+      ],
+      "rag_info": {
+        "max_chars": 24000,
+        "used_chars": 8438,
+        "within_budget": true,
+        "techniques_total": 16,
+        "techniques_included": 16,
+        "techniques_omitted": [],
+        "procedures_total": 0,
+        "procedures_included": 0,
+        "attack_pattern_chars": 7938,
+        "relationship_chars": 0
+      },
+      "retrieval_seconds": 4.3,
+      "llm_seconds": 1155.3,
+      "score": {
+        "gt": 4,
+        "predicted": 5,
+        "candidates": 16,
+        "candidate_hits": 2,
+        "strict_hits": [
+          "T1562.001"
+        ],
+        "aligned_hits": [
+          "T1562.001"
+        ],
+        "review_hits": [],
+        "false_positives": [
+          "T1068",
+          "T1112",
+          "T1562",
+          "T1588.001"
+        ],
+        "missed": [
+          "T1036.008",
+          "T1105",
+          "T1211"
+        ],
+        "lost_by_llm": [
+          "T1105"
+        ]
+      }
+    },
+    "P02": {
+      "report": "P02",
+      "config": "baseline",
+      "candidates": 31,
+      "candidate_ids": [
+        "T1586.001",
+        "T1098",
+        "T1585.001",
+        "T1566.002",
+        "T1598.003",
+        "T1598.001",
+        "T1199",
+        "T1586",
+        "T1136.001",
+        "T1608.001",
+        "T1204.002",
+        "T1105",
+        "T1087.001",
+        "T1482",
+        "T1021.002",
+        "T1102",
+        "T1574.001",
+        "T1584.001",
+        "T1204.001",
+        "T1587.001",
+        "T1189",
+        "T1102.001",
+        "T1036",
+        "T1583.008",
+        "T1584.008",
+        "T1608.002",
+        "T1583.001",
+        "T1078.002",
+        "T1036.004",
+        "T1125",
+        "T1135"
+      ],
+      "raw_supported": 11,
+      "techniques": [
+        {
+          "technique_id": "T1586.001",
+          "name": "Social Media Accounts",
+          "evidence": "These accounts take advantage of various platform features, such as videos, descriptions, posts (a lesser-known YouTube feature similar to Facebook"
+        },
+        {
+          "technique_id": "T1585.001",
+          "name": "Social Media Accounts",
+          "evidence": "Video-accounts, which upload phishing videos and provide descriptions containing links to download the advertised software (alternatively, the links are shared"
+        },
+        {
+          "technique_id": "T1598.003",
+          "name": "Spearphishing Link",
+          "evidence": "Post-accounts, which are responsible for publishing community messages and posts containing links to external sites."
+        },
+        {
+          "technique_id": "T1598.001",
+          "name": "Spearphishing Service",
+          "evidence": "operation took advantage of trust signals, including views, likes, and comments, to make malicious content seem safe,\" Eli Smadja, security"
+        },
+        {
+          "technique_id": "T1204.001",
+          "name": "Malicious Link",
+          "evidence": "In many of these cases, the links are concealed using URL shorteners to mask the true destination."
+        },
+        {
+          "technique_id": "T1587.001",
+          "name": "Malware",
+          "evidence": "The network appears to be operating as a collective, with different threat actors distributing their malware through those accounts."
+        },
+        {
+          "technique_id": "T1189",
+          "name": "Drive-by Compromise",
+          "evidence": "A malicious network of YouTube accounts has been observed publishing and promoting videos that lead to malware downloads, essentially abusing"
+        },
+        {
+          "technique_id": "T1608.002",
+          "name": "Upload Tool",
+          "evidence": "campaign leverages hacked accounts and replaces their content with \"malicious\" videos that are centred around pirated software and Roblox game"
+        }
+      ],
+      "rag_info": {
+        "max_chars": 24000,
+        "used_chars": 15696,
+        "within_budget": true,
+        "techniques_total": 31,
+        "techniques_included": 31,
+        "techniques_omitted": [],
+        "procedures_total": 0,
+        "procedures_included": 0,
+        "attack_pattern_chars": 15196,
+        "relationship_chars": 0
+      },
+      "retrieval_seconds": 7.8,
+      "llm_seconds": 1599.6,
+      "score": {
+        "gt": 2,
+        "predicted": 8,
+        "candidates": 31,
+        "candidate_hits": 2,
+        "strict_hits": [
+          "T1204.001",
+          "T1586.001"
+        ],
+        "aligned_hits": [],
+        "review_hits": [],
+        "false_positives": [
+          "T1189",
+          "T1585.001",
+          "T1587.001",
+          "T1598.001",
+          "T1598.003",
+          "T1608.002"
+        ],
+        "missed": [],
+        "lost_by_llm": []
+      }
+    },
+    "P03": {
+      "report": "P03",
+      "config": "baseline",
+      "candidates": 17,
+      "candidate_ids": [
+        "T1589.001",
+        "T1584.006",
+        "T1204.001",
+        "T1572",
+        "T1090",
+        "T1059.003",
+        "T1204.002",
+        "T1566.001",
+        "T1036",
+        "T1584.001",
+        "T1598.003",
+        "T1059.011",
+        "T1071.001",
+        "T1027.013",
+        "T1059.007",
+        "T1185",
+        "T1027.010"
+      ],
+      "raw_supported": 7,
+      "techniques": [
+        {
+          "technique_id": "T1204.001",
+          "name": "Malicious Link",
+          "evidence": "\"Malicious links and infected files are often disguised in [YouTube] videos, comments, or descriptions,\" Silent Push said."
+        },
+        {
+          "technique_id": "T1572",
+          "name": "Protocol Tunneling",
+          "evidence": "SOCKS5 backconnect feature to existing Lumma infections, or any malware for that matter, is highly lucrative for threat actors,\" Infrawatch..."
+        },
+        {
+          "technique_id": "T1090",
+          "name": "Proxy",
+          "evidence": "In early 2024, the malware operators announced an integration with a Golang-based proxy malware named GhostSocks."
+        },
+        {
+          "technique_id": "T1059.003",
+          "name": "Windows Command Shell",
+          "evidence": "verification page that employs the ClickFix technique to deceive the victim into running an MSHTA command that executes the stealer"
+        },
+        {
+          "technique_id": "T1598.003",
+          "name": "Spearphishing Link",
+          "evidence": "Phishing attacks have also been spotted abusing a JavaScript obfuscation method that uses invisible Unicode characters to represent binary values,"
+        },
+        {
+          "technique_id": "T1027.010",
+          "name": "Command Obfuscation",
+          "evidence": "Unicode filler characters, specifically Hangul half-width (U+FFA0) and Hangul full-width (U+3164), to represent the binary values 0 and 1, respectively"
+        }
+      ],
+      "rag_info": {
+        "max_chars": 24000,
+        "used_chars": 9031,
+        "within_budget": true,
+        "techniques_total": 17,
+        "techniques_included": 17,
+        "techniques_omitted": [],
+        "procedures_total": 0,
+        "procedures_included": 0,
+        "attack_pattern_chars": 8531,
+        "relationship_chars": 0
+      },
+      "retrieval_seconds": 8.2,
+      "llm_seconds": 525.6,
+      "score": {
+        "gt": 7,
+        "predicted": 6,
+        "candidates": 17,
+        "candidate_hits": 2,
+        "strict_hits": [
+          "T1204.001"
+        ],
+        "aligned_hits": [],
+        "review_hits": [],
+        "false_positives": [
+          "T1027.010",
+          "T1059.003",
+          "T1090",
+          "T1572",
+          "T1598.003"
+        ],
+        "missed": [
+          "T1027.013",
+          "T1059.001",
+          "T1218.005",
+          "T1497.003",
+          "T1608.006",
+          "T1622"
+        ],
+        "lost_by_llm": [
+          "T1027.013"
+        ]
+      }
+    },
+    "P04": {
+      "report": "P04",
+      "config": "baseline",
+      "candidates": 49,
+      "candidate_ids": [
+        "T1562.010",
+        "T1542.002",
+        "T1601.002",
+        "T1127",
+        "T1600.002",
+        "T1681",
+        "T1584",
+        "T1498.001",
+        "T1200",
+        "T1657",
+        "T1195.003",
+        "T1668",
+        "T1110.002",
+        "T1110",
+        "T1535",
+        "T1059.003",
+        "T1558.002",
+        "T1563.002",
+        "T1018",
+        "T1518.001",
+        "T1562.001",
+        "T1543.003",
+        "T1189",
+        "T1016.001",
+        "T1518",
+        "T1587.001",
+        "T1005",
+        "T1027.013",
+        "T1083",
+        "T1036.005",
+        "T1082",
+        "T1106",
+        "T1614.001",
+        "T1046",
+        "T1105",
+        "T1562.004",
+        "T1078.003",
+        "T1560.001",
+        "T1140",
+        "T1203",
+        "T1068",
+        "T1120",
+        "T1498",
+        "T1027.002",
+        "T1565",
+        "T1190",
+        "T1622",
+        "T1497.001",
+        "T1588.001"
+      ],
+      "raw_supported": 11,
+      "techniques": [
+        {
+          "technique_id": "T1681",
+          "name": "Search Threat Vendor Data",
+          "evidence": "the number of affected ATMs and PoS terminals, geography of attacks and threat families used by cybercriminals to target victims."
+        },
+        {
+          "technique_id": "T1657",
+          "name": "Financial Theft",
+          "evidence": "Successful vaccination programs and the lifting of COVID restrictions have allowed consumers to go back to their familiar lifestyles, and"
+        },
+        {
+          "technique_id": "T1110.002",
+          "name": "Password Cracking",
+          "evidence": "By cracking an ATM or PoS terminal, attackers can obtain tens of thousands of dollars overnight."
+        },
+        {
+          "technique_id": "T1110",
+          "name": "Brute Force",
+          "evidence": "By cracking an ATM or PoS terminal, attackers can obtain tens of thousands of dollars overnight."
+        },
+        {
+          "technique_id": "T1562.001",
+          "name": "Disable or Modify Tools",
+          "evidence": "HydraPoS and AbaddonPoS account for roughly 71% of all ATM/PoS malware detections."
+        },
+        {
+          "technique_id": "T1587.001",
+          "name": "Malware",
+          "evidence": "Despite the drop during the pandemic, attackers have stepped up their activities again in the last two years: attacks and"
+        },
+        {
+          "technique_id": "T1082",
+          "name": "System Information Discovery",
+          "evidence": "HydraPoS has not been seen releasing new versions recently, yet it holds a strong leading position in our rankings of"
+        },
+        {
+          "technique_id": "T1120",
+          "name": "Peripheral Device Discovery",
+          "evidence": "the first eight months of 2022, the number of unique devices affected by ATM/PoS malware grew by 19% as compared"
+        },
+        {
+          "technique_id": "T1027.002",
+          "name": "Software Packing",
+          "evidence": "HydraPOS combines several pieces of malware, with hundreds of different builds and versions, and a handful of legitimate third-party tools."
+        },
+        {
+          "technique_id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "evidence": "HydraPOS combines several pieces of malware, with hundreds of different builds and versions, and a handful of legitimate third-party tools."
+        },
+        {
+          "technique_id": "T1588.001",
+          "name": "Malware",
+          "evidence": "Prilex was recently reported to be sold as malware-as-a-service (MaaS)."
+        }
+      ],
+      "rag_info": {
+        "max_chars": 24000,
+        "used_chars": 23848,
+        "within_budget": true,
+        "techniques_total": 59,
+        "techniques_included": 49,
+        "techniques_omitted": [
+          "T1070.001",
+          "T1584.008",
+          "T1584.005",
+          "T1124",
+          "T1489",
+          "T1219",
+          "T1199",
+          "T1584.004",
+          "T1090.001",
+          "T1583.004"
+        ],
+        "procedures_total": 0,
+        "procedures_included": 0,
+        "attack_pattern_chars": 23229,
+        "relationship_chars": 0
+      },
+      "retrieval_seconds": 21.9,
+      "llm_seconds": 2968.9,
+      "score": {
+        "gt": 4,
+        "predicted": 11,
+        "candidates": 49,
+        "candidate_hits": 1,
+        "strict_hits": [],
+        "aligned_hits": [],
+        "review_hits": [],
+        "false_positives": [
+          "T1027.002",
+          "T1082",
+          "T1110",
+          "T1110.002",
+          "T1120",
+          "T1190",
+          "T1562.001",
+          "T1587.001",
+          "T1588.001",
+          "T1657",
+          "T1681"
+        ],
+        "missed": [
+          "T1005",
+          "T1027",
+          "T1204.002",
+          "T1656"
+        ],
+        "lost_by_llm": [
+          "T1005"
+        ]
+      }
+    },
+    "P05": {
+      "report": "P05",
+      "config": "baseline",
+      "candidates": 14,
+      "candidate_ids": [
+        "T1090.002",
+        "T1090",
+        "T1014",
+        "T1496.001",
+        "T1105",
+        "T1190",
+        "T1041",
+        "T1102.003",
+        "T1095",
+        "T1583.001",
+        "T1027.002",
+        "T1584.002",
+        "T1068",
+        "T1584.001"
+      ],
+      "raw_supported": 4,
+      "techniques": [
+        {
+          "technique_id": "T1090.002",
+          "name": "External Proxy",
+          "evidence": "\"It contains DDoS attack modules for different protocols and communicates with its command-and-control server using SOCKS5 proxies,\" Fortinet FortiGuard Labs..."
+        },
+        {
+          "technique_id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "evidence": "Andoryu has been found to exploit a now-patched critical security flaw in the Ruckus Wireless Admin panel to break into"
+        },
+        {
+          "technique_id": "T1041",
+          "name": "Exfiltration Over C2 Channel",
+          "evidence": "its part, also establishes contact with a C2 server and awaits further instructions to launch a DDoS attack against targets"
+        },
+        {
+          "technique_id": "T1068",
+          "name": "Exploitation for Privilege Escalation",
+          "evidence": "Andoryu has been found to exploit a now-patched critical security flaw in the Ruckus Wireless Admin panel to break into"
+        }
+      ],
+      "rag_info": {
+        "max_chars": 24000,
+        "used_chars": 7445,
+        "within_budget": true,
+        "techniques_total": 14,
+        "techniques_included": 14,
+        "techniques_omitted": [],
+        "procedures_total": 0,
+        "procedures_included": 0,
+        "attack_pattern_chars": 6945,
+        "relationship_chars": 0
+      },
+      "retrieval_seconds": 4.9,
+      "llm_seconds": 565.6,
+      "score": {
+        "gt": 6,
+        "predicted": 4,
+        "candidates": 14,
+        "candidate_hits": 2,
+        "strict_hits": [
+          "T1190"
+        ],
+        "aligned_hits": [
+          "T1190"
+        ],
+        "review_hits": [],
+        "false_positives": [
+          "T1041",
+          "T1068",
+          "T1090.002"
+        ],
+        "missed": [
+          "T1059.004",
+          "T1105",
+          "T1110",
+          "T1496",
+          "T1498"
+        ],
+        "lost_by_llm": [
+          "T1105"
+        ]
+      }
+    },
+    "P06": {
+      "report": "P06",
+      "config": "baseline",
+      "candidates": 13,
+      "candidate_ids": [
+        "T1204.001",
+        "T1608.006",
+        "T1189",
+        "T1204.002",
+        "T1102.003",
+        "T1018",
+        "T1566.001",
+        "T1049",
+        "T1583.006",
+        "T1583.001",
+        "T1102",
+        "T1016",
+        "T1027.002"
+      ],
+      "raw_supported": 7,
+      "techniques": [
+        {
+          "technique_id": "T1204.001",
+          "name": "Malicious Link",
+          "evidence": "Once installed, the program implants a backdoor Trojan without the user's knowledge, leading to the theft of sensitive data from"
+        },
+        {
+          "technique_id": "T1608.006",
+          "name": "SEO Poisoning",
+          "evidence": "strategically push bogus sites to the top of search results on search engines like Microsoft Bing, specifically targeting users looking"
+        },
+        {
+          "technique_id": "T1189",
+          "name": "Drive-by Compromise",
+          "evidence": "After visiting these high-ranking phishing pages, users are lured by carefully constructed download pages, attempting to download software installation packages"
+        }
+      ],
+      "rag_info": {
+        "max_chars": 24000,
+        "used_chars": 7165,
+        "within_budget": true,
+        "techniques_total": 13,
+        "techniques_included": 13,
+        "techniques_omitted": [],
+        "procedures_total": 0,
+        "procedures_included": 0,
+        "attack_pattern_chars": 6665,
+        "relationship_chars": 0
+      },
+      "retrieval_seconds": 3.6,
+      "llm_seconds": 684.4,
+      "score": {
+        "gt": 7,
+        "predicted": 3,
+        "candidates": 13,
+        "candidate_hits": 3,
+        "strict_hits": [
+          "T1204.001",
+          "T1608.006"
+        ],
+        "aligned_hits": [
+          "T1608.006"
+        ],
+        "review_hits": [],
+        "false_positives": [
+          "T1189"
+        ],
+        "missed": [
+          "T1005",
+          "T1056.001",
+          "T1115",
+          "T1574.001",
+          "T1583.001"
+        ],
+        "lost_by_llm": [
+          "T1583.001"
+        ]
+      }
+    },
+    "P07": {
+      "report": "P07",
+      "config": "baseline",
+      "candidates": 19,
+      "candidate_ids": [
+        "T1562",
+        "T1497.001",
+        "T1497.003",
+        "T1071.001",
+        "T1105",
+        "T1569.002",
+        "T1543.003",
+        "T1562.001",
+        "T1053.005",
+        "T1140",
+        "T1027",
+        "T1027.002",
+        "T1190",
+        "T1016",
+        "T1203",
+        "T1059.006",
+        "T1528",
+        "T1217",
+        "T1587.001"
+      ],
+      "raw_supported": 5,
+      "techniques": [
+        {
+          "technique_id": "T1562.001",
+          "name": "Disable or Modify Tools",
+          "evidence": "successful breach is followed by the threat actor attempting to disable Microsoft Defender using a PowerShell command and establishing persistence"
+        },
+        {
+          "technique_id": "T1027",
+          "name": "Obfuscated Files or Information",
+          "evidence": "known as 'tailored' malware, is generally harder to detect because it is specifically crafted to evade detection and contains unique"
+        },
+        {
+          "technique_id": "T1587.001",
+          "name": "Malware",
+          "evidence": "U.S., Europe, the Middle East and India with a novel malware dubbed BellaCiao, adding to its ever-expanding list of custom"
+        }
+      ],
+      "rag_info": {
+        "max_chars": 24000,
+        "used_chars": 9850,
+        "within_budget": true,
+        "techniques_total": 19,
+        "techniques_included": 19,
+        "techniques_omitted": [],
+        "procedures_total": 0,
+        "procedures_included": 0,
+        "attack_pattern_chars": 9350,
+        "relationship_chars": 0
+      },
+      "retrieval_seconds": 5.3,
+      "llm_seconds": 757.4,
+      "score": {
+        "gt": 7,
+        "predicted": 3,
+        "candidates": 19,
+        "candidate_hits": 3,
+        "strict_hits": [
+          "T1562.001"
+        ],
+        "aligned_hits": [
+          "T1562.001"
+        ],
+        "review_hits": [],
+        "false_positives": [
+          "T1027",
+          "T1587.001"
+        ],
+        "missed": [
+          "T1059.001",
+          "T1071.004",
+          "T1105",
+          "T1505.003",
+          "T1543.003",
+          "T1572"
+        ],
+        "lost_by_llm": [
+          "T1105",
+          "T1543.003"
+        ]
+      }
+    },
+    "P08": {
+      "report": "P08",
+      "config": "baseline",
+      "candidates": 23,
+      "candidate_ids": [
+        "T1102.002",
+        "T1102.003",
+        "T1219.001",
+        "T1105",
+        "T1555.003",
+        "T1008",
+        "T1567",
+        "T1053.005",
+        "T1069.002",
+        "T1106",
+        "T1091",
+        "T1584",
+        "T1583.003",
+        "T1132.001",
+        "T1573.001",
+        "T1095",
+        "T1518",
+        "T1560.001",
+        "T1071.001",
+        "T1027.015",
+        "T1588.002",
+        "T1572",
+        "T1090"
+      ],
+      "raw_supported": 16,
+      "techniques": [
+        {
+          "technique_id": "T1102.002",
+          "name": "Bidirectional Communication",
+          "evidence": "also said to have staged encrypted commands and payloads in social media profiles, both domestic and foreign, while also conducting"
+        },
+        {
+          "technique_id": "T1555.003",
+          "name": "Credentials from Web Browsers",
+          "evidence": "SharpChrome.exe, to extract passwords and cookies from Google Chrome and Microsoft Edge browsers."
+        },
+        {
+          "technique_id": "T1008",
+          "name": "Fallback Channels",
+          "evidence": "Many tools are also configured to work in server mode, waiting for attackers to connect to an infected host."
+        },
+        {
+          "technique_id": "T1567",
+          "name": "Exfiltration Over Web Service",
+          "evidence": "In addition, the grouping exfiltrates data through Yandex's cloud storage."
+        },
+        {
+          "technique_id": "T1053.005",
+          "name": "Scheduled Task",
+          "evidence": "Persistence is achieved by setting up scheduled tasks that mimic legitimate applications, such as Yandex Disk and Google Chrome."
+        },
+        {
+          "technique_id": "T1091",
+          "name": "Replication Through Removable Media",
+          "evidence": "attack targeting an IT company, APT31 breached its network as far back as late 2022, before escalating the activity coinciding"
+        },
+        {
+          "technique_id": "T1583.003",
+          "name": "Virtual Private Server",
+          "evidence": "attacks aimed at Russia are characterized by the use of legitimate cloud services, mainly those prevalent in the country, like"
+        },
+        {
+          "technique_id": "T1095",
+          "name": "Non-Application Layer Protocol",
+          "evidence": "LocalPlugX, a variant of PlugX that's used to spread within the local network, rather than to communicate with C2."
+        },
+        {
+          "technique_id": "T1560.001",
+          "name": "Archive via Utility",
+          "evidence": "The Russian cybersecurity company also said it identified a ZIP archive lure that masqueraded as a report from the Ministry"
+        },
+        {
+          "technique_id": "T1071.001",
+          "name": "Web Protocols",
+          "evidence": "AufTime, a Linux backdoor that uses the wolfSSL library to communicate with C2."
+        },
+        {
+          "technique_id": "T1572",
+          "name": "Protocol Tunneling",
+          "evidence": "Tailscale VPN, to create an encrypted tunnel and set up a peer-to-peer (P2P) network between the compromised host and their"
+        }
+      ],
+      "rag_info": {
+        "max_chars": 24000,
+        "used_chars": 11628,
+        "within_budget": true,
+        "techniques_total": 23,
+        "techniques_included": 23,
+        "techniques_omitted": [],
+        "procedures_total": 0,
+        "procedures_included": 0,
+        "attack_pattern_chars": 11128,
+        "relationship_chars": 0
+      },
+      "retrieval_seconds": 9.2,
+      "llm_seconds": 1005.9,
+      "score": {
+        "gt": 13,
+        "predicted": 11,
+        "candidates": 23,
+        "candidate_hits": 6,
+        "strict_hits": [
+          "T1053.005",
+          "T1102.002",
+          "T1555.003",
+          "T1572"
+        ],
+        "aligned_hits": [
+          "T1053.005",
+          "T1555.003"
+        ],
+        "review_hits": [],
+        "false_positives": [
+          "T1008",
+          "T1071.001",
+          "T1091",
+          "T1095",
+          "T1560.001",
+          "T1567",
+          "T1583.003"
+        ],
+        "missed": [
+          "T1005",
+          "T1036.004",
+          "T1083",
+          "T1105",
+          "T1132.001",
+          "T1566.001",
+          "T1567.002",
+          "T1573",
+          "T1574.001"
+        ],
+        "lost_by_llm": [
+          "T1105",
+          "T1132.001"
+        ]
+      }
+    },
+    "P09": {
+      "report": "P09",
+      "config": "baseline",
+      "candidates": 11,
+      "candidate_ids": [
+        "T1588.005",
+        "T1190",
+        "T1595.002",
+        "T1083",
+        "T1203",
+        "T1119",
+        "T1105",
+        "T1027",
+        "T1505.003",
+        "T1584.008",
+        "T1090.003"
+      ],
+      "raw_supported": 3,
+      "techniques": [
+        {
+          "technique_id": "T1083",
+          "name": "File and Directory Discovery",
+          "evidence": "UAT-6382 enumerated multiple directories on servers of interest to identify files of interest to them and then staged them in"
+        },
+        {
+          "technique_id": "T1203",
+          "name": "Exploitation for Client Execution",
+          "evidence": "UAT-6382 successfully exploited CVE-2025-0944, conducted reconnaissance, and rapidly deployed a variety of web shells and custom-made malware to maintain..."
+        },
+        {
+          "technique_id": "T1119",
+          "name": "Automated Collection",
+          "evidence": "UAT-6382 enumerated multiple directories on servers of interest to identify files of interest to them and then staged them in"
+        }
+      ],
+      "rag_info": {
+        "max_chars": 24000,
+        "used_chars": 5868,
+        "within_budget": true,
+        "techniques_total": 11,
+        "techniques_included": 11,
+        "techniques_omitted": [],
+        "procedures_total": 0,
+        "procedures_included": 0,
+        "attack_pattern_chars": 5368,
+        "relationship_chars": 0
+      },
+      "retrieval_seconds": 4.6,
+      "llm_seconds": 426.5,
+      "score": {
+        "gt": 7,
+        "predicted": 3,
+        "candidates": 11,
+        "candidate_hits": 4,
+        "strict_hits": [
+          "T1083"
+        ],
+        "aligned_hits": [
+          "T1083"
+        ],
+        "review_hits": [],
+        "false_positives": [
+          "T1119",
+          "T1203"
+        ],
+        "missed": [
+          "T1005",
+          "T1059.001",
+          "T1074.001",
+          "T1105",
+          "T1190",
+          "T1505.003"
+        ],
+        "lost_by_llm": [
+          "T1105",
+          "T1190",
+          "T1505.003"
+        ]
+      }
+    },
+    "N01": {
+      "report": "N01",
+      "config": "baseline",
+      "candidates": 36,
+      "candidate_ids": [
+        "T1681",
+        "T1566",
+        "T1656",
+        "T1550",
+        "T1528",
+        "T1550.001",
+        "T1566.003",
+        "T1593.001",
+        "T1591",
+        "T1518.001",
+        "T1589",
+        "T1587.001",
+        "T1195",
+        "T1057",
+        "T1584.004",
+        "T1590.006",
+        "T1018",
+        "T1588.002",
+        "T1016",
+        "T1124",
+        "T1005",
+        "T1548.002",
+        "T1074.002",
+        "T1070.006",
+        "T1105",
+        "T1219",
+        "T1588.007",
+        "T1040",
+        "T1082",
+        "T1654",
+        "T1552.008",
+        "T1590.004",
+        "T1027",
+        "T1041",
+        "T1047",
+        "T1140"
+      ],
+      "raw_supported": 0,
+      "techniques": [],
+      "rag_info": {
+        "max_chars": 24000,
+        "used_chars": 17100,
+        "within_budget": true,
+        "techniques_total": 36,
+        "techniques_included": 36,
+        "techniques_omitted": [],
+        "procedures_total": 0,
+        "procedures_included": 0,
+        "attack_pattern_chars": 16600,
+        "relationship_chars": 0
+      },
+      "retrieval_seconds": 8.9,
+      "llm_seconds": 506.0,
+      "score": {
+        "gt": 0,
+        "predicted": 0,
+        "candidates": 36,
+        "candidate_hits": 0,
+        "strict_hits": [],
+        "aligned_hits": [],
+        "review_hits": [],
+        "false_positives": [],
+        "missed": [],
+        "lost_by_llm": []
+      }
+    }
+  },
+  "mg_all_bge": {
+    "P01": {
+      "report": "P01",
+      "config": "mg_all_bge",
+      "candidates": 20,
+      "candidate_ids": [
+        "T1587.001",
+        "T1588.001",
+        "T1543.003",
+        "T1083",
+        "T1068",
+        "T1057",
+        "T1553.002",
+        "T1543",
+        "T1105",
+        "T1588.002",
+        "T1550.002",
+        "T1562.001",
+        "T1082",
+        "T1489",
+        "T1652",
+        "T1518.001",
+        "T1585.001",
+        "T1112",
+        "T1566.003",
+        "T1583.001"
+      ],
+      "raw_supported": 9,
+      "techniques": [
+        {
+          "technique_id": "T1587.001",
+          "name": "Malware",
+          "evidence": "A large-scale malware campaign has been found leveraging a vulnerable Windows driver associated with Adlice's product suite to sidestep detection"
+        },
+        {
+          "technique_id": "T1083",
+          "name": "File and Directory Discovery",
+          "evidence": "downloader, dropping the legacy version of the Truesight driver, as well as the next-stage payload that mimics common file types,"
+        },
+        {
+          "technique_id": "T1068",
+          "name": "Exploitation for Privilege Escalation",
+          "evidence": "Exploiting Arbitrary Process Termination vulnerability allowed the EDR/AV killer module to target and disable processes commonly associated with security solutions,"
+        },
+        {
+          "technique_id": "T1550.002",
+          "name": "Pass the Hash",
+          "evidence": "Exploiting Arbitrary Process Termination vulnerability allowed the EDR/AV killer module to target and disable processes commonly associated with security solutions,"
+        },
+        {
+          "technique_id": "T1562.001",
+          "name": "Disable or Modify Tools",
+          "evidence": "To further evade detection, the attackers deliberately generated multiple variants (with different hashes) of the 2.0.2 driver by modifying specific"
+        },
+        {
+          "technique_id": "T1082",
+          "name": "System Information Discovery",
+          "evidence": "A large-scale malware campaign has been found leveraging a vulnerable Windows driver associated with Adlice's product suite to sidestep detection"
+        },
+        {
+          "technique_id": "T1489",
+          "name": "Service Stop",
+          "evidence": "module employs the BYOVD technique to abuse the susceptible driver for the purpose of terminating processes related to certain security"
+        },
+        {
+          "technique_id": "T1518.001",
+          "name": "Security Software Discovery",
+          "evidence": "The attacks culminated with the deployment of a variant of Gh0st RAT called HiddenGh0st, which is designed to remotely control"
+        }
+      ],
+      "rag_info": {
+        "max_chars": 24000,
+        "used_chars": 10489,
+        "within_budget": true,
+        "techniques_total": 20,
+        "techniques_included": 20,
+        "techniques_omitted": [],
+        "procedures_total": 0,
+        "procedures_included": 0,
+        "attack_pattern_chars": 9989,
+        "relationship_chars": 0
+      },
+      "retrieval_seconds": 403.2,
+      "llm_seconds": 978.8,
+      "score": {
+        "gt": 4,
+        "predicted": 8,
+        "candidates": 20,
+        "candidate_hits": 2,
+        "strict_hits": [
+          "T1562.001"
+        ],
+        "aligned_hits": [],
+        "review_hits": [
+          "T1518.001"
+        ],
+        "false_positives": [
+          "T1068",
+          "T1082",
+          "T1083",
+          "T1489",
+          "T1550.002",
+          "T1587.001"
+        ],
+        "missed": [
+          "T1036.008",
+          "T1105",
+          "T1211"
+        ],
+        "lost_by_llm": [
+          "T1105"
+        ]
+      }
+    },
+    "P02": {
+      "report": "P02",
+      "config": "mg_all_bge",
+      "candidates": 31,
+      "candidate_ids": [
+        "T1566",
+        "T1593.002",
+        "T1587.001",
+        "T1588.001",
+        "T1078.002",
+        "T1087.002",
+        "T1608.005",
+        "T1078.003",
+        "T1608.001",
+        "T1546.005",
+        "T1003.002",
+        "T1484.002",
+        "T1204.001",
+        "T1543.003",
+        "T1102",
+        "T1125",
+        "T1036",
+        "T1135",
+        "T1583.006",
+        "T1584.004",
+        "T1136.001",
+        "T1566.001",
+        "T1105",
+        "T1584.001",
+        "T1498",
+        "T1106",
+        "T1584.008",
+        "T1005",
+        "T1036.004",
+        "T1608.002",
+        "T1102.001"
+      ],
+      "raw_supported": 15,
+      "techniques": [
+        {
+          "technique_id": "T1593.002",
+          "name": "Search Engines",
+          "evidence": "others have capitalized on..."
+        },
+        {
+          "technique_id": "T1587.001",
+          "name": "Malware",
+          "evidence": "The network appears to be operating as a collective, with different threat actors distributing their malware through those accounts"
+        },
+        {
+          "technique_id": "T1588.001",
+          "name": "Malware",
+          "evidence": "The network appears to be operating as a collective, with different threat actors distributing their malware through those accounts"
+        },
+        {
+          "technique_id": "T1087.002",
+          "name": "Domain Account",
+          "evidence": "This role-based structure enables stealthier distribution, as banned accounts can be rapidly replaced without disrupting the overall operation.\""
+        },
+        {
+          "technique_id": "T1608.005",
+          "name": "Link Target",
+          "evidence": "In many of these cases, the links are concealed using URL shorteners to mask the true destination."
+        },
+        {
+          "technique_id": "T1204.001",
+          "name": "Malicious Link",
+          "evidence": "The links direct users to a wide range of services like MediaFire, Dropbox, or Google Drive, or phishing pages hosted"
+        },
+        {
+          "technique_id": "T1125",
+          "name": "Video Capture",
+          "evidence": "A channel named @Sound_Writer (9,690 subscribers), which has been compromised for over a year to upload cryptocurrency software videos to"
+        },
+        {
+          "technique_id": "T1036",
+          "name": "Masquerading",
+          "evidence": "The network appears to be operating as a collective, with different threat actors distributing their malware through those accounts"
+        },
+        {
+          "technique_id": "T1583.006",
+          "name": "Web Services",
+          "evidence": "services like MediaFire, Dropbox, or Google Drive, or phishing pages hosted on Google Sites, Blogger, and Telegraph that, in turn,"
+        },
+        {
+          "technique_id": "T1136.001",
+          "name": "Local Account",
+          "evidence": "network appears to be operating as a collective, with different threat actors distributing their malware through those accounts,\" Check Point"
+        },
+        {
+          "technique_id": "T1608.002",
+          "name": "Upload Tool",
+          "evidence": "channel named @Sound_Writer (9,690 subscribers), which has been compromised for over a year to upload cryptocurrency software videos to deploy"
+        }
+      ],
+      "rag_info": {
+        "max_chars": 24000,
+        "used_chars": 15493,
+        "within_budget": true,
+        "techniques_total": 31,
+        "techniques_included": 31,
+        "techniques_omitted": [],
+        "procedures_total": 0,
+        "procedures_included": 0,
+        "attack_pattern_chars": 14993,
+        "relationship_chars": 0
+      },
+      "retrieval_seconds": 488.9,
+      "llm_seconds": 1588.9,
+      "score": {
+        "gt": 2,
+        "predicted": 11,
+        "candidates": 31,
+        "candidate_hits": 1,
+        "strict_hits": [
+          "T1204.001"
+        ],
+        "aligned_hits": [],
+        "review_hits": [
+          "T1583.006"
+        ],
+        "false_positives": [
+          "T1036",
+          "T1087.002",
+          "T1125",
+          "T1136.001",
+          "T1587.001",
+          "T1588.001",
+          "T1593.002",
+          "T1608.002",
+          "T1608.005"
+        ],
+        "missed": [
+          "T1586.001"
+        ],
+        "lost_by_llm": []
+      }
+    },
+    "P03": {
+      "report": "P03",
+      "config": "mg_all_bge",
+      "candidates": 22,
+      "candidate_ids": [
+        "T1589.001",
+        "T1587.001",
+        "T1588.001",
+        "T1204.002",
+        "T1005",
+        "T1059.007",
+        "T1204.001",
+        "T1059.001",
+        "T1090",
+        "T1584.001",
+        "T1059.011",
+        "T1036",
+        "T1598.003",
+        "T1583.001",
+        "T1566",
+        "T1059.003",
+        "T1078.002",
+        "T1555.003",
+        "T1574.001",
+        "T1136.001",
+        "T1132.001",
+        "T1105"
+      ],
+      "raw_supported": 12,
+      "techniques": [
+        {
+          "technique_id": "T1587.001",
+          "name": "Malware",
+          "evidence": "Lumma Stealer is a fully-featured crimeware solution that's offered for sale under the malware-as-a-service (MaaS) model."
+        },
+        {
+          "technique_id": "T1005",
+          "name": "Data from Local System",
+          "evidence": "Lumma Stealer is a fully-featured crimeware solution that's offered for sale under the malware-as-a-service (MaaS) model, giving a way for"
+        },
+        {
+          "technique_id": "T1059.007",
+          "name": "JavaScript",
+          "evidence": "The attacks were highly personalized, including non-public information, and the initial JavaScript would try to invoke a debugger breakpoint if"
+        },
+        {
+          "technique_id": "T1204.001",
+          "name": "Malicious Link",
+          "evidence": "phishing pages focus on stealing credit card information, some PDF files contain fake CAPTCHAs that trick victims into executing malicious"
+        },
+        {
+          "technique_id": "T1059.001",
+          "name": "PowerShell",
+          "evidence": "to deceive the victim into running an MSHTA command that executes the stealer malware by means of a PowerShell script."
+        },
+        {
+          "technique_id": "T1598.003",
+          "name": "Spearphishing Link",
+          "evidence": "Those distributing Lumma Stealer contain images to download the document that, when clicked, takes the victim to a malicious site."
+        },
+        {
+          "technique_id": "T1059.003",
+          "name": "Windows Command Shell",
+          "evidence": "verification page that employs the ClickFix technique to deceive the victim into running an MSHTA command that executes the stealer"
+        },
+        {
+          "technique_id": "T1132.001",
+          "name": "Standard Encoding",
+          "evidence": "Unicode filler characters, specifically Hangul half-width (U+FFA0) and Hangul full-width (U+3164), to represent the binary values 0 and 1, respectively."
+        }
+      ],
+      "rag_info": {
+        "max_chars": 24000,
+        "used_chars": 11366,
+        "within_budget": true,
+        "techniques_total": 22,
+        "techniques_included": 22,
+        "techniques_omitted": [],
+        "procedures_total": 0,
+        "procedures_included": 0,
+        "attack_pattern_chars": 10866,
+        "relationship_chars": 0
+      },
+      "retrieval_seconds": 463.6,
+      "llm_seconds": 878.4,
+      "score": {
+        "gt": 7,
+        "predicted": 8,
+        "candidates": 22,
+        "candidate_hits": 2,
+        "strict_hits": [
+          "T1059.001",
+          "T1204.001"
+        ],
+        "aligned_hits": [
+          "T1059.001"
+        ],
+        "review_hits": [],
+        "false_positives": [
+          "T1005",
+          "T1059.003",
+          "T1059.007",
+          "T1132.001",
+          "T1587.001",
+          "T1598.003"
+        ],
+        "missed": [
+          "T1027.013",
+          "T1218.005",
+          "T1497.003",
+          "T1608.006",
+          "T1622"
+        ],
+        "lost_by_llm": []
+      }
+    },
+    "P04": {
+      "report": "P04",
+      "config": "mg_all_bge",
+      "candidates": 50,
+      "candidate_ids": [
+        "T1048.003",
+        "T1587.001",
+        "T1588.001",
+        "T1650",
+        "T1027.009",
+        "T1485",
+        "T1486",
+        "T1110.001",
+        "T1668",
+        "T1657",
+        "T1070.010",
+        "T1542.001",
+        "T1597.002",
+        "T1543.003",
+        "T1591.002",
+        "T1484.001",
+        "T1195",
+        "T1601.002",
+        "T1562.010",
+        "T1586",
+        "T1037.005",
+        "T1584.008",
+        "T1098",
+        "T1498.001",
+        "T1543.001",
+        "T1489",
+        "T1185",
+        "T1005",
+        "T1007",
+        "T1018",
+        "T1041",
+        "T1134",
+        "T1614.001",
+        "T1068",
+        "T1588.002",
+        "T1082",
+        "T1584.004",
+        "T1120",
+        "T1119",
+        "T1027.002",
+        "T1571",
+        "T1518.001",
+        "T1569.002",
+        "T1025",
+        "T1547.006",
+        "T1083",
+        "T1589",
+        "T1057",
+        "T1059.011",
+        "T1219"
+      ],
+      "raw_supported": 8,
+      "techniques": [
+        {
+          "technique_id": "T1587.001",
+          "name": "Malware",
+          "evidence": "HydraPOS combines several pieces of malware, with hundreds of different builds and versions, and a handful of legitimate third-party tools."
+        },
+        {
+          "technique_id": "T1588.001",
+          "name": "Malware",
+          "evidence": "HydraPOS combines several pieces of malware, with hundreds of different builds and versions, and a handful of legitimate third-party tools."
+        },
+        {
+          "technique_id": "T1657",
+          "name": "Financial Theft",
+          "evidence": "By cracking an ATM or PoS terminal, attackers can obtain tens of thousands of dollars overnight."
+        },
+        {
+          "technique_id": "T1070.010",
+          "name": "Relocate Malware",
+          "evidence": "Prilex was recently reported to be sold as malware-as-a-service (MaaS)."
+        },
+        {
+          "technique_id": "T1586",
+          "name": "Compromise Accounts",
+          "evidence": "TOP-5 also includes Ploutus (3%), RawPoS, and Prilex (2% per each), whereas the remaining 61 families and modifications we reviewed"
+        },
+        {
+          "technique_id": "T1041",
+          "name": "Exfiltration Over C2 Channel",
+          "evidence": "HydraPOS combines several pieces of malware, with hundreds of different builds and versions, and a handful of legitimate third-party tools."
+        },
+        {
+          "technique_id": "T1588.002",
+          "name": "Tool",
+          "evidence": "HydraPOS combines several pieces of malware, with hundreds of different builds and versions, and a handful of legitimate third-party tools."
+        },
+        {
+          "technique_id": "T1082",
+          "name": "System Information Discovery",
+          "evidence": "In 2021, the number of devices affected by ATM/PoS malware went up by 39% year on year."
+        }
+      ],
+      "rag_info": {
+        "max_chars": 24000,
+        "used_chars": 23907,
+        "within_budget": true,
+        "techniques_total": 57,
+        "techniques_included": 50,
+        "techniques_omitted": [
+          "T1189",
+          "T1565",
+          "T1071.001",
+          "T1590.004",
+          "T1069.001",
+          "T1566",
+          "T1199"
+        ],
+        "procedures_total": 0,
+        "procedures_included": 0,
+        "attack_pattern_chars": 23289,
+        "relationship_chars": 0
+      },
+      "retrieval_seconds": 1096.5,
+      "llm_seconds": 2794.4,
+      "score": {
+        "gt": 4,
+        "predicted": 8,
+        "candidates": 50,
+        "candidate_hits": 1,
+        "strict_hits": [],
+        "aligned_hits": [],
+        "review_hits": [],
+        "false_positives": [
+          "T1041",
+          "T1070.010",
+          "T1082",
+          "T1586",
+          "T1587.001",
+          "T1588.001",
+          "T1588.002",
+          "T1657"
+        ],
+        "missed": [
+          "T1005",
+          "T1027",
+          "T1204.002",
+          "T1656"
+        ],
+        "lost_by_llm": [
+          "T1005"
+        ]
+      }
+    },
+    "P05": {
+      "report": "P05",
+      "config": "mg_all_bge",
+      "candidates": 20,
+      "candidate_ids": [
+        "T1583.005",
+        "T1584.005",
+        "T1090",
+        "T1095",
+        "T1059.003",
+        "T1071.001",
+        "T1496.001",
+        "T1110",
+        "T1203",
+        "T1543.003",
+        "T1008",
+        "T1057",
+        "T1588.002",
+        "T1105",
+        "T1090.002",
+        "T1090.001",
+        "T1486",
+        "T1021.002",
+        "T1583.001",
+        "T1087.002"
+      ],
+      "raw_supported": 8,
+      "techniques": [
+        {
+          "technique_id": "T1583.005",
+          "name": "Botnet",
+          "evidence": "nascent botnet called Andoryu has been found to exploit a now-patched critical security flaw in the Ruckus Wireless Admin panel"
+        },
+        {
+          "technique_id": "T1095",
+          "name": "Non-Application Layer Protocol",
+          "evidence": "C2 server and awaits further instructions to launch a DDoS attack against targets of interest using protocols like ICMP, TCP,"
+        },
+        {
+          "technique_id": "T1071.001",
+          "name": "Web Protocols",
+          "evidence": "its part, also establishes contact with a C2 server and awaits further instructions to launch a DDoS attack against targets"
+        },
+        {
+          "technique_id": "T1203",
+          "name": "Exploitation for Client Execution",
+          "evidence": "The flaw, tracked as CVE-2023-25717 (CVSS score: 9.8), stems from improper handling of HTTP requests, leading to unauthenticated remote code"
+        },
+        {
+          "technique_id": "T1008",
+          "name": "Fallback Channels",
+          "evidence": "\"It contains DDoS attack modules for different protocols and communicates with its command-and-control server using SOCKS5 proxies,\" Fortinet FortiGuard Labs"
+        },
+        {
+          "technique_id": "T1090.001",
+          "name": "Internal Proxy",
+          "evidence": "\"It contains DDoS attack modules for different protocols and communicates with its command-and-control server using SOCKS5 proxies,\" Fortinet FortiGuard Labs..."
+        }
+      ],
+      "rag_info": {
+        "max_chars": 24000,
+        "used_chars": 10583,
+        "within_budget": true,
+        "techniques_total": 20,
+        "techniques_included": 20,
+        "techniques_omitted": [],
+        "procedures_total": 0,
+        "procedures_included": 0,
+        "attack_pattern_chars": 10083,
+        "relationship_chars": 0
+      },
+      "retrieval_seconds": 275.6,
+      "llm_seconds": 821.9,
+      "score": {
+        "gt": 6,
+        "predicted": 6,
+        "candidates": 20,
+        "candidate_hits": 2,
+        "strict_hits": [],
+        "aligned_hits": [],
+        "review_hits": [],
+        "false_positives": [
+          "T1008",
+          "T1071.001",
+          "T1090.001",
+          "T1095",
+          "T1203",
+          "T1583.005"
+        ],
+        "missed": [
+          "T1059.004",
+          "T1105",
+          "T1110",
+          "T1190",
+          "T1496",
+          "T1498"
+        ],
+        "lost_by_llm": [
+          "T1105",
+          "T1110"
+        ]
+      }
+    },
+    "P06": {
+      "report": "P06",
+      "config": "mg_all_bge",
+      "candidates": 20,
+      "candidate_ids": [
+        "T1608.006",
+        "T1566.002",
+        "T1115",
+        "T1574.001",
+        "T1005",
+        "T1056.001",
+        "T1583.006",
+        "T1027.002",
+        "T1584.001",
+        "T1583.001",
+        "T1102",
+        "T1204.001",
+        "T1587.001",
+        "T1119",
+        "T1087.002",
+        "T1593.002",
+        "T1129",
+        "T1204.002",
+        "T1588.001",
+        "T1071.001"
+      ],
+      "raw_supported": 9,
+      "techniques": [
+        {
+          "technique_id": "T1608.006",
+          "name": "SEO Poisoning",
+          "evidence": "cybercrime gang known as Black Cat has been attributed to a search engine optimization (SEO) poisoning campaign that employs fraudulent"
+        },
+        {
+          "technique_id": "T1005",
+          "name": "Data from Local System",
+          "evidence": "\"Once installed, the program implants a backdoor Trojan without the user's knowledge, leading to the theft of sensitive data from"
+        },
+        {
+          "technique_id": "T1583.001",
+          "name": "Domains",
+          "evidence": "Other domains registered by Black Cat include \"cn-obsidian[.]com,\" \"cn-winscp[.]com,\" and \"notepadplusplus[.]cn.\""
+        },
+        {
+          "technique_id": "T1204.001",
+          "name": "Malicious Link",
+          "evidence": "After visiting these high-ranking phishing pages, users are lured by carefully constructed download pages, attempting to download software installation packages"
+        },
+        {
+          "technique_id": "T1587.001",
+          "name": "Malware",
+          "evidence": "Black Cat is assessed to be active since at least 2022, orchestrating a series of attacks designed for data theft"
+        },
+        {
+          "technique_id": "T1593.002",
+          "name": "Search Engines",
+          "evidence": "cybercrime gang known as Black Cat has been attributed to a search engine optimization (SEO) poisoning campaign that employs fraudulent"
+        },
+        {
+          "technique_id": "T1588.001",
+          "name": "Malware",
+          "evidence": "cybercrime gang known as Black Cat has been attributed to a search engine optimization (SEO) poisoning campaign that employs fraudulent"
+        }
+      ],
+      "rag_info": {
+        "max_chars": 24000,
+        "used_chars": 10077,
+        "within_budget": true,
+        "techniques_total": 20,
+        "techniques_included": 20,
+        "techniques_omitted": [],
+        "procedures_total": 0,
+        "procedures_included": 0,
+        "attack_pattern_chars": 9577,
+        "relationship_chars": 0
+      },
+      "retrieval_seconds": 233.3,
+      "llm_seconds": 850.1,
+      "score": {
+        "gt": 7,
+        "predicted": 7,
+        "candidates": 20,
+        "candidate_hits": 7,
+        "strict_hits": [
+          "T1005",
+          "T1204.001",
+          "T1583.001",
+          "T1608.006"
+        ],
+        "aligned_hits": [
+          "T1583.001",
+          "T1608.006"
+        ],
+        "review_hits": [],
+        "false_positives": [
+          "T1587.001",
+          "T1588.001",
+          "T1593.002"
+        ],
+        "missed": [
+          "T1056.001",
+          "T1115",
+          "T1574.001"
+        ],
+        "lost_by_llm": [
+          "T1056.001",
+          "T1115",
+          "T1574.001"
+        ]
+      }
+    },
+    "P07": {
+      "report": "P07",
+      "config": "mg_all_bge",
+      "candidates": 26,
+      "candidate_ids": [
+        "T1588.001",
+        "T1587.001",
+        "T1592.002",
+        "T1590.005",
+        "T1562",
+        "T1105",
+        "T1036.005",
+        "T1059.003",
+        "T1027.002",
+        "T1027.016",
+        "T1005",
+        "T1505.004",
+        "T1505.003",
+        "T1016",
+        "T1059.001",
+        "T1543.003",
+        "T1071.001",
+        "T1071.004",
+        "T1190",
+        "T1583.002",
+        "T1082",
+        "T1569.002",
+        "T1203",
+        "T1584.004",
+        "T1588.002",
+        "T1587.004"
+      ],
+      "raw_supported": 10,
+      "techniques": [
+        {
+          "technique_id": "T1588.001",
+          "name": "Malware",
+          "evidence": "BellaCiao, for its part, is notable for performing a DNS request every 24 hours to resolve a subdomain to an"
+        },
+        {
+          "technique_id": "T1005",
+          "name": "Data from Local System",
+          "evidence": "sample collected was tied up to a specific victim and included hard-coded information such as company name, specially crafted subdomains,"
+        },
+        {
+          "technique_id": "T1505.004",
+          "name": "IIS Components",
+          "evidence": "Bitdefender said it also observed Charming Kitten downloading two Internet Information Services (IIS) modules capable of processing incoming instructions and..."
+        },
+        {
+          "technique_id": "T1505.003",
+          "name": "Web Shell",
+          "evidence": "The attack chain leads to the deployment of a web shell that supports the ability to upload and download arbitrary"
+        },
+        {
+          "technique_id": "T1016",
+          "name": "System Network Configuration Discovery",
+          "evidence": "A successful breach is followed by the threat actor attempting to disable Microsoft Defender using a PowerShell command and establishing"
+        },
+        {
+          "technique_id": "T1583.002",
+          "name": "DNS Server",
+          "evidence": "DNS request every 24 hours to resolve a subdomain to an IP address that's subsequently parsed to extract the commands"
+        },
+        {
+          "technique_id": "T1082",
+          "name": "System Information Discovery",
+          "evidence": "sample collected was tied up to a specific victim and included hard-coded information such as company name, specially crafted subdomains,"
+        }
+      ],
+      "rag_info": {
+        "max_chars": 24000,
+        "used_chars": 13415,
+        "within_budget": true,
+        "techniques_total": 26,
+        "techniques_included": 26,
+        "techniques_omitted": [],
+        "procedures_total": 0,
+        "procedures_included": 0,
+        "attack_pattern_chars": 12915,
+        "relationship_chars": 0
+      },
+      "retrieval_seconds": 298.7,
+      "llm_seconds": 1046.6,
+      "score": {
+        "gt": 7,
+        "predicted": 7,
+        "candidates": 26,
+        "candidate_hits": 5,
+        "strict_hits": [
+          "T1505.003"
+        ],
+        "aligned_hits": [
+          "T1505.003"
+        ],
+        "review_hits": [
+          "T1505.004"
+        ],
+        "false_positives": [
+          "T1005",
+          "T1016",
+          "T1082",
+          "T1583.002",
+          "T1588.001"
+        ],
+        "missed": [
+          "T1059.001",
+          "T1071.004",
+          "T1105",
+          "T1543.003",
+          "T1562.001",
+          "T1572"
+        ],
+        "lost_by_llm": [
+          "T1059.001",
+          "T1071.004",
+          "T1105",
+          "T1543.003"
+        ]
+      }
+    },
+    "P08": {
+      "report": "P08",
+      "config": "mg_all_bge",
+      "candidates": 47,
+      "candidate_ids": [
+        "T1567.002",
+        "T1021.007",
+        "T1608.002",
+        "T1505",
+        "T1587.001",
+        "T1597.001",
+        "T1219.001",
+        "T1652",
+        "T1197",
+        "T1566.001",
+        "T1053.005",
+        "T1102.002",
+        "T1204.001",
+        "T1090",
+        "T1132.001",
+        "T1204.002",
+        "T1041",
+        "T1530",
+        "T1588.002",
+        "T1027.013",
+        "T1005",
+        "T1555",
+        "T1555.003",
+        "T1584.004",
+        "T1518",
+        "T1560",
+        "T1518.001",
+        "T1537",
+        "T1560.001",
+        "T1071.001",
+        "T1027.015",
+        "T1572",
+        "T1592.002",
+        "T1105",
+        "T1132.002",
+        "T1095",
+        "T1583.006",
+        "T1584.008",
+        "T1083",
+        "T1217",
+        "T1003",
+        "T1114.002",
+        "T1570",
+        "T1021.001",
+        "T1584.005",
+        "T1021.004",
+        "T1583.001"
+      ],
+      "raw_supported": 30,
+      "techniques": [
+        {
+          "technique_id": "T1567.002",
+          "name": "Exfiltration to Cloud Storage",
+          "evidence": "In addition, the grouping exfiltrates data through Yandex's cloud storage."
+        },
+        {
+          "technique_id": "T1021.007",
+          "name": "Cloud Services",
+          "evidence": "CloudSorcerer, a backdoor that uses cloud services as C2."
+        },
+        {
+          "technique_id": "T1608.002",
+          "name": "Upload Tool",
+          "evidence": "YaLeak, a .NET tool to upload information to Yandex Cloud."
+        },
+        {
+          "technique_id": "T1505",
+          "name": "Server Software Component",
+          "evidence": "Persistence is achieved by setting up scheduled tasks that mimic legitimate applications, such as Yandex Disk and Google Chrome."
+        },
+        {
+          "technique_id": "T1597.001",
+          "name": "Threat Intel Vendors",
+          "evidence": "APT31, also known as Altaire, Bronze Vinewood, Judgement Panda, PerplexedGoblin, RedBravo, Red Keres, and Violet Typhoon (formerly Zirconium), is assessed"
+        },
+        {
+          "technique_id": "T1566.001",
+          "name": "Spearphishing Attachment",
+          "evidence": "December 2024, the threat actors sent a spear-phishing email containing a RAR archive that, in turn, included a Windows Shortcut"
+        },
+        {
+          "technique_id": "T1053.005",
+          "name": "Scheduled Task",
+          "evidence": "Persistence is achieved by setting up scheduled tasks that mimic legitimate applications, such as Yandex Disk and Google Chrome."
+        },
+        {
+          "technique_id": "T1102.002",
+          "name": "Bidirectional Communication",
+          "evidence": "\"As C2, attackers actively use cloud services, in particular, Yandex and Microsoft OneDrive services."
+        },
+        {
+          "technique_id": "T1041",
+          "name": "Exfiltration Over C2 Channel",
+          "evidence": "In addition, the grouping exfiltrates data through Yandex's cloud storage."
+        },
+        {
+          "technique_id": "T1588.002",
+          "name": "Tool",
+          "evidence": "To facilitate subsequent stages of the attack cycle, APT31 has leveraged an extensive set of publicly available and custom tools."
+        },
+        {
+          "technique_id": "T1005",
+          "name": "Data from Local System",
+          "evidence": "Tailscale VPN, to create an encrypted tunnel and set up a peer-to-peer (P2P) network between the compromised host and their"
+        },
+        {
+          "technique_id": "T1555",
+          "name": "Credentials from Password Stores",
+          "evidence": "SharpChrome.exe, to extract passwords and cookies from Google Chrome and Microsoft Edge browsers."
+        },
+        {
+          "technique_id": "T1555.003",
+          "name": "Credentials from Web Browsers",
+          "evidence": "SharpChrome.exe, to extract passwords and cookies from Google Chrome and Microsoft Edge browsers."
+        },
+        {
+          "technique_id": "T1560",
+          "name": "Archive Collected Data",
+          "evidence": "The Russian cybersecurity company also said it identified a ZIP archive lure that masqueraded as a report from the Ministry"
+        },
+        {
+          "technique_id": "T1537",
+          "name": "Transfer Data to Cloud Account",
+          "evidence": "In addition, the grouping exfiltrates data through Yandex's cloud storage."
+        },
+        {
+          "technique_id": "T1560.001",
+          "name": "Archive via Utility",
+          "evidence": "The Russian cybersecurity company also said it identified a ZIP archive lure that masqueraded as a report from the Ministry"
+        },
+        {
+          "technique_id": "T1132.002",
+          "name": "Non-Standard Encoding",
+          "evidence": "VtChatter, a tool that uses Base64-encoded comments to a text file hosted on VirusTotal as a two-way C2 channel every"
+        },
+        {
+          "technique_id": "T1095",
+          "name": "Non-Application Layer Protocol",
+          "evidence": "AufTime, a Linux backdoor that uses the wolfSSL library to communicate with C2."
+        },
+        {
+          "technique_id": "T1583.006",
+          "name": "Web Services",
+          "evidence": "CloudSorcerer, a backdoor that uses cloud services as C2."
+        },
+        {
+          "technique_id": "T1083",
+          "name": "File and Directory Discovery",
+          "evidence": "SharpDir, to search files."
+        },
+        {
+          "technique_id": "T1217",
+          "name": "Browser Information Discovery",
+          "evidence": "SharpChrome.exe, to extract passwords and cookies from Google Chrome and Microsoft Edge browsers."
+        },
+        {
+          "technique_id": "T1003",
+          "name": "OS Credential Dumping",
+          "evidence": "Owawa, a malicious IIS module for credential theft."
+        },
+        {
+          "technique_id": "T1114.002",
+          "name": "Remote Email Collection",
+          "evidence": "attackers downloaded files and collected confidential information from devices, including passwords from mailboxes and internal services of victims."
+        },
+        {
+          "technique_id": "T1570",
+          "name": "Lateral Tool Transfer",
+          "evidence": "YaLeak, a .NET tool to upload information to Yandex Cloud."
+        },
+        {
+          "technique_id": "T1021.001",
+          "name": "Remote Desktop Protocol",
+          "evidence": "Microsoft dev tunnels, to tunnel traffic."
+        }
+      ],
+      "rag_info": {
+        "max_chars": 24000,
+        "used_chars": 22348,
+        "within_budget": true,
+        "techniques_total": 47,
+        "techniques_included": 47,
+        "techniques_omitted": [],
+        "procedures_total": 0,
+        "procedures_included": 0,
+        "attack_pattern_chars": 21848,
+        "relationship_chars": 0
+      },
+      "retrieval_seconds": 299.1,
+      "llm_seconds": 1288.1,
+      "score": {
+        "gt": 13,
+        "predicted": 25,
+        "candidates": 47,
+        "candidate_hits": 10,
+        "strict_hits": [
+          "T1005",
+          "T1053.005",
+          "T1083",
+          "T1102.002",
+          "T1555.003",
+          "T1566.001",
+          "T1567.002"
+        ],
+        "aligned_hits": [
+          "T1005",
+          "T1053.005",
+          "T1083",
+          "T1555.003",
+          "T1566.001",
+          "T1567.002"
+        ],
+        "review_hits": [],
+        "false_positives": [
+          "T1003",
+          "T1021.001",
+          "T1021.007",
+          "T1041",
+          "T1095",
+          "T1114.002",
+          "T1132.002",
+          "T1217",
+          "T1505",
+          "T1537",
+          "T1555",
+          "T1560",
+          "T1560.001",
+          "T1570",
+          "T1583.006",
+          "T1588.002",
+          "T1597.001",
+          "T1608.002"
+        ],
+        "missed": [
+          "T1036.004",
+          "T1105",
+          "T1132.001",
+          "T1572",
+          "T1573",
+          "T1574.001"
+        ],
+        "lost_by_llm": [
+          "T1105",
+          "T1132.001",
+          "T1572"
+        ]
+      }
+    },
+    "P09": {
+      "report": "P09",
+      "config": "mg_all_bge",
+      "candidates": 15,
+      "candidate_ids": [
+        "T1588.006",
+        "T1590.006",
+        "T1505.003",
+        "T1083",
+        "T1584.004",
+        "T1005",
+        "T1588.002",
+        "T1608.001",
+        "T1059.001",
+        "T1204.002",
+        "T1588.005",
+        "T1203",
+        "T1105",
+        "T1210",
+        "T1082"
+      ],
+      "raw_supported": 8,
+      "techniques": [
+        {
+          "technique_id": "T1588.006",
+          "name": "Vulnerabilities",
+          "evidence": "The vulnerability, since patched, was added to the Known Exploited Vulnerabilities (KEV) catalog by the U.S."
+        },
+        {
+          "technique_id": "T1505.003",
+          "name": "Web Shell",
+          "evidence": "interest to identify files of interest to them and then staged them in directories where they had deployed web shells"
+        },
+        {
+          "technique_id": "T1083",
+          "name": "File and Directory Discovery",
+          "evidence": "UAT-6382 enumerated multiple directories on servers of interest to identify files of interest to them and then staged them in"
+        },
+        {
+          "technique_id": "T1584.004",
+          "name": "Server",
+          "evidence": "Cityworks application results in the threat actors conducting preliminary reconnaissance to identify and fingerprint the server, and then dropping web"
+        },
+        {
+          "technique_id": "T1005",
+          "name": "Data from Local System",
+          "evidence": "UAT-6382 downloaded and deployed multiple backdoors on compromised systems via PowerShell."
+        },
+        {
+          "technique_id": "T1059.001",
+          "name": "PowerShell",
+          "evidence": "UAT-6382 downloaded and deployed multiple backdoors on compromised systems via PowerShell."
+        },
+        {
+          "technique_id": "T1203",
+          "name": "Exploitation for Client Execution",
+          "evidence": "UAT-6382 successfully exploited CVE-2025-0944, conducted reconnaissance, and rapidly deployed a variety of web shells and custom-made malware to maintain..."
+        }
+      ],
+      "rag_info": {
+        "max_chars": 24000,
+        "used_chars": 7954,
+        "within_budget": true,
+        "techniques_total": 15,
+        "techniques_included": 15,
+        "techniques_omitted": [],
+        "procedures_total": 0,
+        "procedures_included": 0,
+        "attack_pattern_chars": 7454,
+        "relationship_chars": 0
+      },
+      "retrieval_seconds": 131.8,
+      "llm_seconds": 261.1,
+      "score": {
+        "gt": 7,
+        "predicted": 7,
+        "candidates": 15,
+        "candidate_hits": 5,
+        "strict_hits": [
+          "T1005",
+          "T1059.001",
+          "T1083",
+          "T1505.003"
+        ],
+        "aligned_hits": [
+          "T1005",
+          "T1059.001",
+          "T1083"
+        ],
+        "review_hits": [],
+        "false_positives": [
+          "T1203",
+          "T1584.004",
+          "T1588.006"
+        ],
+        "missed": [
+          "T1074.001",
+          "T1105",
+          "T1190"
+        ],
+        "lost_by_llm": [
+          "T1105"
+        ]
+      }
+    },
+    "N01": {
+      "report": "N01",
+      "config": "mg_all_bge",
+      "candidates": 41,
+      "candidate_ids": [
+        "T1656",
+        "T1210",
+        "T1589.001",
+        "T1190",
+        "T1566",
+        "T1650",
+        "T1651",
+        "T1597.001",
+        "T1588.006",
+        "T1597",
+        "T1619",
+        "T1681",
+        "T1588.007",
+        "T1499.004",
+        "T1195",
+        "T1098",
+        "T1588.002",
+        "T1587.001",
+        "T1518.001",
+        "T1082",
+        "T1053.002",
+        "T1124",
+        "T1018",
+        "T1057",
+        "T1587.004",
+        "T1560",
+        "T1005",
+        "T1007",
+        "T1078.004",
+        "T1598",
+        "T1070.006",
+        "T1584.004",
+        "T1598.003",
+        "T1133",
+        "T1203",
+        "T1219",
+        "T1033",
+        "T1027",
+        "T1589",
+        "T1027.001",
+        "T1078"
+      ],
+      "raw_supported": 2,
+      "techniques": [
+        {
+          "technique_id": "T1656",
+          "name": "Impersonation",
+          "evidence": "Are people impersonating your brand or executives in phishing attacks?"
+        },
+        {
+          "technique_id": "T1566",
+          "name": "Phishing",
+          "evidence": "Are people impersonating your brand or executives in phishing attacks?"
+        }
+      ],
+      "rag_info": {
+        "max_chars": 24000,
+        "used_chars": 19170,
+        "within_budget": true,
+        "techniques_total": 41,
+        "techniques_included": 41,
+        "techniques_omitted": [],
+        "procedures_total": 0,
+        "procedures_included": 0,
+        "attack_pattern_chars": 18670,
+        "relationship_chars": 0
+      },
+      "retrieval_seconds": 442.8,
+      "llm_seconds": 978.8,
+      "score": {
+        "gt": 0,
+        "predicted": 2,
+        "candidates": 41,
+        "candidate_hits": 0,
+        "strict_hits": [],
+        "aligned_hits": [],
+        "review_hits": [],
+        "false_positives": [
+          "T1566",
+          "T1656"
+        ],
+        "missed": [],
+        "lost_by_llm": []
+      }
+    }
+  }
+}

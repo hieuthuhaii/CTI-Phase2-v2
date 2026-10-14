@@ -1,0 +1,99 @@
+{
+  "type": "bundle",
+  "id": "bundle--tmp-0",
+  "spec_version": "2.1",
+  "objects": [
+    {
+      "type": "report",
+      "id": "report--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-14T14:06:23Z",
+      "modified": "2026-10-14T14:06:23Z",
+      "name": "Andoryu Botnet Exploits Ruckus Flaw",
+      "published": "2026-10-14T14:06:23Z",
+      "report_types": [
+        "threat-report"
+      ],
+      "object_refs": []
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-14T14:06:23Z",
+      "modified": "2026-10-14T14:06:23Z",
+      "name": "Andoryu",
+      "is_family": false
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-14T14:06:23Z",
+      "modified": "2026-10-14T14:06:23Z",
+      "name": "External Proxy",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1090.002",
+          "url": "https://attack.mitre.org/techniques/T1090/002/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-2",
+      "spec_version": "2.1",
+      "created": "2026-10-14T14:06:23Z",
+      "modified": "2026-10-14T14:06:23Z",
+      "name": "Exploit Public-Facing Application",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1190",
+          "url": "https://attack.mitre.org/techniques/T1190/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-3",
+      "spec_version": "2.1",
+      "created": "2026-10-14T14:06:23Z",
+      "modified": "2026-10-14T14:06:23Z",
+      "name": "Exfiltration Over C2 Channel",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1041",
+          "url": "https://attack.mitre.org/techniques/T1041/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-4",
+      "spec_version": "2.1",
+      "created": "2026-10-14T14:06:23Z",
+      "modified": "2026-10-14T14:06:23Z",
+      "name": "Exploitation for Privilege Escalation",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1068",
+          "url": "https://attack.mitre.org/techniques/T1068/"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-14T14:06:23Z",
+      "modified": "2026-10-14T14:06:23Z",
+      "relationship_type": "uses",
+      "source_ref": "malware--tmp-1",
+      "target_ref": "attack-pattern--tmp-4"
+    }
+  ]
+}

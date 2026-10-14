@@ -1,0 +1,102 @@
+{
+  "type": "bundle",
+  "id": "bundle--tmp-0",
+  "spec_version": "2.1",
+  "objects": [
+    {
+      "type": "report",
+      "id": "report--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-14T16:19:54Z",
+      "modified": "2026-10-14T16:19:54Z",
+      "name": "UAT-6382 Exploits Trimble Cityworks for Cobalt Strike and VShell",
+      "published": "2026-10-14T16:19:54Z",
+      "report_types": [
+        "threat-report"
+      ],
+      "object_refs": []
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-14T16:19:54Z",
+      "modified": "2026-10-14T16:19:54Z",
+      "name": "TetraLoader",
+      "is_family": false
+    },
+    {
+      "type": "threat-actor",
+      "id": "threat-actor--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-14T16:19:54Z",
+      "modified": "2026-10-14T16:19:54Z",
+      "name": "UAT-6382"
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-14T16:19:54Z",
+      "modified": "2026-10-14T16:19:54Z",
+      "name": "File and Directory Discovery",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1083",
+          "url": "https://attack.mitre.org/techniques/T1083/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-2",
+      "spec_version": "2.1",
+      "created": "2026-10-14T16:19:54Z",
+      "modified": "2026-10-14T16:19:54Z",
+      "name": "Exploitation for Client Execution",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1203",
+          "url": "https://attack.mitre.org/techniques/T1203/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-3",
+      "spec_version": "2.1",
+      "created": "2026-10-14T16:19:54Z",
+      "modified": "2026-10-14T16:19:54Z",
+      "name": "Automated Collection",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1119",
+          "url": "https://attack.mitre.org/techniques/T1119/"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-14T16:19:54Z",
+      "modified": "2026-10-14T16:19:54Z",
+      "relationship_type": "uses",
+      "source_ref": "threat-actor--tmp-1",
+      "target_ref": "attack-pattern--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-2",
+      "spec_version": "2.1",
+      "created": "2026-10-14T16:19:54Z",
+      "modified": "2026-10-14T16:19:54Z",
+      "relationship_type": "uses",
+      "source_ref": "threat-actor--tmp-1",
+      "target_ref": "attack-pattern--tmp-2"
+    }
+  ]
+}

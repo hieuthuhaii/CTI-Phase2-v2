@@ -1,0 +1,920 @@
+{
+  "meta_form": {
+    "report_name": "APT31 Targets Russian IT Sector",
+    "malware": [
+      {
+        "name": "CloudyLoader",
+        "is_family": false
+      },
+      {
+        "name": "SharpADUserIP",
+        "is_family": false
+      },
+      {
+        "name": "SharpChrome.exe",
+        "is_family": false
+      },
+      {
+        "name": "SharpDir",
+        "is_family": false
+      },
+      {
+        "name": "StickyNotesExtract.exe",
+        "is_family": false
+      },
+      {
+        "name": "Tailscale VPN",
+        "is_family": false
+      },
+      {
+        "name": "Microsoft dev tunnels",
+        "is_family": false
+      },
+      {
+        "name": "Owawa",
+        "is_family": false
+      },
+      {
+        "name": "AufTime",
+        "is_family": false
+      },
+      {
+        "name": "COFFProxy",
+        "is_family": false
+      },
+      {
+        "name": "VtChatter",
+        "is_family": false
+      },
+      {
+        "name": "OneDriveDoor",
+        "is_family": false
+      },
+      {
+        "name": "LocalPlugX",
+        "is_family": false
+      },
+      {
+        "name": "CloudSorcerer",
+        "is_family": false
+      },
+      {
+        "name": "YaLeak",
+        "is_family": false
+      }
+    ],
+    "threat_actors": [
+      {
+        "name": "APT31"
+      }
+    ],
+    "campaigns": [],
+    "iocs": [
+      {
+        "value": "yandex.cloud",
+        "belongs_to": "",
+        "evidence": "The adversary is also said to have staged encrypted commands and payloads in social media profiles, both domestic and foreign, while also conducting their attacks during weekends and holidays."
+      },
+      {
+        "value": "onedrive.com",
+        "belongs_to": "",
+        "evidence": "In addition, the grouping exfiltrates data through Yandex's cloud storage. These tools and techniques allowed APT31 to stay unnoticed in the infrastructure of victims for years."
+      }
+    ],
+    "links": [
+      {
+        "source": "APT31",
+        "relationship": "uses",
+        "target": "CloudyLoader",
+        "evidence": "In another intrusion detected in December 2024, the threat actors sent a spear-phishing email containing a RAR archive that, in turn, included a Windows Shortcut (LNK) responsible for launching a Cobalt Strike loader dubbed CloudyLoader via DLL side-loading."
+      },
+      {
+        "source": "APT31",
+        "relationship": "uses",
+        "target": "SharpADUserIP",
+        "evidence": "Some of the discovered utilities and malware families are listed below - SharpADUserIP, a C# utility for reconnaissance and discovery"
+      },
+      {
+        "source": "APT31",
+        "relationship": "uses",
+        "target": "SharpChrome.exe",
+        "evidence": "Some of the discovered utilities and malware families are listed below - SharpChrome.exe, to extract passwords and cookies from Google Chrome and Microsoft Edge browsers"
+      },
+      {
+        "source": "APT31",
+        "relationship": "uses",
+        "target": "SharpDir",
+        "evidence": "Some of the discovered utilities and malware families are listed below - SharpDir, to search files"
+      },
+      {
+        "source": "APT31",
+        "relationship": "uses",
+        "target": "StickyNotesExtract.exe",
+        "evidence": "Some of the discovered utilities and malware families are listed below - StickyNotesExtract.exe, to extract data from the Windows Sticky Notes database"
+      },
+      {
+        "source": "APT31",
+        "relationship": "uses",
+        "target": "Tailscale VPN",
+        "evidence": "Some of the discovered utilities and malware families are listed below - Tailscale VPN, to create an encrypted tunnel and set up a peer-to-peer (P2P) network between the compromised host and their infrastructure"
+      },
+      {
+        "source": "APT31",
+        "relationship": "uses",
+        "target": "Microsoft dev tunnels",
+        "evidence": "Some of the discovered utilities and malware families are listed below - Microsoft dev tunnels, to tunnel traffic"
+      },
+      {
+        "source": "APT31",
+        "relationship": "uses",
+        "target": "Owawa",
+        "evidence": "Some of the discovered utilities and malware families are listed below - Owawa, a malicious IIS module for credential theft"
+      },
+      {
+        "source": "APT31",
+        "relationship": "uses",
+        "target": "AufTime",
+        "evidence": "Some of the discovered utilities and malware families are listed below - AufTime, a Linux backdoor that uses the wolfSSL library to communicate with C2"
+      },
+      {
+        "source": "APT31",
+        "relationship": "uses",
+        "target": "COFFProxy",
+        "evidence": "Some of the discovered utilities and malware families are listed below - COFFProxy, a Golang backdoor that supports commands for tunneling traffic, executing commands, managing files, and delivering additional payloads"
+      },
+      {
+        "source": "APT31",
+        "relationship": "uses",
+        "target": "VtChatter",
+        "evidence": "Some of the discovered utilities and malware families are listed below - VtChatter, a tool that uses Base64-encoded comments to a text file hosted on VirusTotal as a two-way C2 channel every two hours"
+      },
+      {
+        "source": "APT31",
+        "relationship": "uses",
+        "target": "OneDriveDoor",
+        "evidence": "Some of the discovered utilities and malware families are listed below - OneDriveDoor, a backdoor that uses Microsoft OneDrive as C2"
+      },
+      {
+        "source": "APT31",
+        "relationship": "uses",
+        "target": "LocalPlugX",
+        "evidence": "Some of the discovered utilities and malware families are listed below - LocalPlugX, a variant of PlugX that's used to spread within the local network, rather than to communicate with C2"
+      },
+      {
+        "source": "APT31",
+        "relationship": "uses",
+        "target": "CloudSorcerer",
+        "evidence": "Some of the discovered utilities and malware families are listed below - CloudSorcerer, a backdoor that uses cloud services as C2"
+      },
+      {
+        "source": "APT31",
+        "relationship": "uses",
+        "target": "YaLeak",
+        "evidence": "Some of the discovered utilities and malware families are listed below - YaLeak, a .NET tool to upload information to Yandex Cloud"
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "technique_id": "T1102.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The adversary is also said to have staged encrypted commands and payloads in social media profiles, both domestic and foreign, while also conducting their..."
+    },
+    {
+      "technique_id": "T1102.003",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1219.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1105",
+      "supported": true,
+      "used_by": "",
+      "evidence": "At the same time, attackers downloaded files and collected confidential information from devices, including passwords from mailboxes and internal services of victims."
+    },
+    {
+      "technique_id": "T1555.003",
+      "supported": true,
+      "used_by": "",
+      "evidence": "SharpChrome.exe, to extract passwords and cookies from Google Chrome and Microsoft Edge browsers."
+    },
+    {
+      "technique_id": "T1008",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"Many tools are also configured to work in server mode, waiting for attackers to connect to an infected host.\""
+    },
+    {
+      "technique_id": "T1567",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"In addition, the grouping exfiltrates data through Yandex's cloud storage.\""
+    },
+    {
+      "technique_id": "T1053.005",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"Persistence is achieved by setting up scheduled tasks that mimic legitimate applications, such as Yandex Disk and Google Chrome.\""
+    },
+    {
+      "technique_id": "T1069.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1106",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1091",
+      "supported": true,
+      "used_by": "",
+      "evidence": "In at least one attack targeting an IT company, APT31 breached its network as far back as late 2022, before escalating the activity coinciding with the 2023 New Year holidays."
+    },
+    {
+      "technique_id": "T1584",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The attacks aimed at Russia are characterized by the use of legitimate cloud services, mainly those prevalent in the country, like Yandex Cloud, for command-and-control (C2) and data exfiltration."
+    },
+    {
+      "technique_id": "T1583.003",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The attacks aimed at Russia are characterized by the use of legitimate cloud services, mainly those prevalent in the country, like Yandex Cloud, for command-and-control (C2) and data exfiltration."
+    },
+    {
+      "technique_id": "T1132.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1573.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1095",
+      "supported": true,
+      "used_by": "LocalPlugX",
+      "evidence": "LocalPlugX, a variant of PlugX that's used to spread within the local network, rather than to communicate with C2."
+    },
+    {
+      "technique_id": "T1518",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Some of the discovered utilities and malware families are listed below - SharpADUserIP, a C# utility for reconnaissance and discovery."
+    },
+    {
+      "technique_id": "T1560.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The Russian cybersecurity company also said it identified a ZIP archive lure that masqueraded as a report from the Ministry of Foreign Affairs of Peru to..."
+    },
+    {
+      "technique_id": "T1071.001",
+      "supported": true,
+      "used_by": "AufTime",
+      "evidence": "AufTime, a Linux backdoor that uses the wolfSSL library to communicate with C2."
+    },
+    {
+      "technique_id": "T1027.015",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The Russian cybersecurity company also said it identified a ZIP archive lure that masqueraded as a report from the Ministry of Foreign Affairs of Peru to..."
+    },
+    {
+      "technique_id": "T1588.002",
+      "supported": true,
+      "used_by": "AufTime, SharpADUserIP, SharpChrome.exe, SharpDir, StickyNotesExtract.exe, Tailscale VPN, Microsoft dev tunnels, Owawa, COFFProxy, VtChatter, OneDriveDoor, LocalPlugX, CloudSorcerer, YaLeak",
+      "evidence": "AufTime, a Linux backdoor that uses the wolfSSL library to communicate with C2."
+    },
+    {
+      "technique_id": "T1572",
+      "supported": true,
+      "used_by": "Tailscale VPN",
+      "evidence": "Tailscale VPN, to create an encrypted tunnel and set up a peer-to-peer (P2P) network between the compromised host and their infrastructure."
+    },
+    {
+      "technique_id": "T1090",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    }
+  ],
+  "validated": {
+    "report_name": "APT31 Targets Russian IT Sector",
+    "malware": [
+      {
+        "name": "CloudyLoader",
+        "is_family": false
+      },
+      {
+        "name": "SharpADUserIP",
+        "is_family": false
+      },
+      {
+        "name": "SharpDir",
+        "is_family": false
+      },
+      {
+        "name": "Tailscale VPN",
+        "is_family": false
+      },
+      {
+        "name": "Microsoft dev tunnels",
+        "is_family": false
+      },
+      {
+        "name": "Owawa",
+        "is_family": false
+      },
+      {
+        "name": "AufTime",
+        "is_family": false
+      },
+      {
+        "name": "COFFProxy",
+        "is_family": false
+      },
+      {
+        "name": "VtChatter",
+        "is_family": false
+      },
+      {
+        "name": "OneDriveDoor",
+        "is_family": false
+      },
+      {
+        "name": "LocalPlugX",
+        "is_family": false
+      },
+      {
+        "name": "CloudSorcerer",
+        "is_family": false
+      },
+      {
+        "name": "YaLeak",
+        "is_family": false
+      }
+    ],
+    "threat_actors": [
+      {
+        "name": "APT31"
+      }
+    ],
+    "campaigns": [],
+    "iocs": [],
+    "links": [],
+    "techniques": [
+      {
+        "technique_id": "T1102.002",
+        "name": "Bidirectional Communication",
+        "used_by": "",
+        "evidence": "also said to have staged encrypted commands and payloads in social media profiles, both domestic and foreign, while also conducting",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1555.003",
+        "name": "Credentials from Web Browsers",
+        "used_by": "",
+        "evidence": "SharpChrome.exe, to extract passwords and cookies from Google Chrome and Microsoft Edge browsers.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1008",
+        "name": "Fallback Channels",
+        "used_by": "",
+        "evidence": "Many tools are also configured to work in server mode, waiting for attackers to connect to an infected host.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1567",
+        "name": "Exfiltration Over Web Service",
+        "used_by": "",
+        "evidence": "In addition, the grouping exfiltrates data through Yandex's cloud storage.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1053.005",
+        "name": "Scheduled Task",
+        "used_by": "",
+        "evidence": "Persistence is achieved by setting up scheduled tasks that mimic legitimate applications, such as Yandex Disk and Google Chrome.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1091",
+        "name": "Replication Through Removable Media",
+        "used_by": "",
+        "evidence": "attack targeting an IT company, APT31 breached its network as far back as late 2022, before escalating the activity coinciding",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1583.003",
+        "name": "Virtual Private Server",
+        "used_by": "",
+        "evidence": "attacks aimed at Russia are characterized by the use of legitimate cloud services, mainly those prevalent in the country, like",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1095",
+        "name": "Non-Application Layer Protocol",
+        "used_by": "LocalPlugX",
+        "evidence": "LocalPlugX, a variant of PlugX that's used to spread within the local network, rather than to communicate with C2.",
+        "evidence_status": "model",
+        "attribution": "stated"
+      },
+      {
+        "technique_id": "T1560.001",
+        "name": "Archive via Utility",
+        "used_by": "",
+        "evidence": "The Russian cybersecurity company also said it identified a ZIP archive lure that masqueraded as a report from the Ministry",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1071.001",
+        "name": "Web Protocols",
+        "used_by": "AufTime",
+        "evidence": "AufTime, a Linux backdoor that uses the wolfSSL library to communicate with C2.",
+        "evidence_status": "model",
+        "attribution": "stated"
+      },
+      {
+        "technique_id": "T1572",
+        "name": "Protocol Tunneling",
+        "used_by": "Tailscale VPN",
+        "evidence": "Tailscale VPN, to create an encrypted tunnel and set up a peer-to-peer (P2P) network between the compromised host and their",
+        "evidence_status": "model_trimmed",
+        "attribution": "stated"
+      }
+    ]
+  },
+  "rejections": [
+    {
+      "kind": "malware",
+      "item": "{\"name\": \"SharpChrome.exe\", \"is_family\": false}",
+      "reason": "generic word or file name is not a named threat entity"
+    },
+    {
+      "kind": "malware",
+      "item": "{\"name\": \"StickyNotesExtract.exe\", \"is_family\": false}",
+      "reason": "generic word or file name is not a named threat entity"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"yandex.cloud\", \"belongs_to\": \"\", \"evidence\": \"The adversary is also said to have staged encrypted commands and payloads in social media profiles, both domestic and foreign, while also condu",
+      "reason": "value is not an extracted domain/IP/URL/hash"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"onedrive.com\", \"belongs_to\": \"\", \"evidence\": \"In addition, the grouping exfiltrates data through Yandex's cloud storage. These tools and techniques allowed APT31 to stay unnoticed in the in",
+      "reason": "value is not an extracted domain/IP/URL/hash"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"APT31\", \"relationship\": \"uses\", \"target\": \"CloudyLoader\", \"evidence\": \"In another intrusion detected in December 2024, the threat actors sent a spear-phishing email containing a RAR archiv",
+      "reason": "evidence exceeds 20 words and no <=20-word verbatim span names both endpoints"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"APT31\", \"relationship\": \"uses\", \"target\": \"SharpADUserIP\", \"evidence\": \"Some of the discovered utilities and malware families are listed below - SharpADUserIP, a C# utility for reconnaissa",
+      "reason": "evidence is not a verbatim report passage"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"APT31\", \"relationship\": \"uses\", \"target\": \"SharpChrome.exe\", \"evidence\": \"Some of the discovered utilities and malware families are listed below - SharpChrome.exe, to extract passwords and",
+      "reason": "link endpoint missing, unknown, or identical"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"APT31\", \"relationship\": \"uses\", \"target\": \"SharpDir\", \"evidence\": \"Some of the discovered utilities and malware families are listed below - SharpDir, to search files\"}",
+      "reason": "evidence is not a verbatim report passage"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"APT31\", \"relationship\": \"uses\", \"target\": \"StickyNotesExtract.exe\", \"evidence\": \"Some of the discovered utilities and malware families are listed below - StickyNotesExtract.exe, to extract",
+      "reason": "link endpoint missing, unknown, or identical"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"APT31\", \"relationship\": \"uses\", \"target\": \"Tailscale VPN\", \"evidence\": \"Some of the discovered utilities and malware families are listed below - Tailscale VPN, to create an encrypted tunne",
+      "reason": "evidence is not a verbatim report passage"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"APT31\", \"relationship\": \"uses\", \"target\": \"Microsoft dev tunnels\", \"evidence\": \"Some of the discovered utilities and malware families are listed below - Microsoft dev tunnels, to tunnel tr",
+      "reason": "evidence is not a verbatim report passage"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"APT31\", \"relationship\": \"uses\", \"target\": \"Owawa\", \"evidence\": \"Some of the discovered utilities and malware families are listed below - Owawa, a malicious IIS module for credential theft\"",
+      "reason": "evidence is not a verbatim report passage"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"APT31\", \"relationship\": \"uses\", \"target\": \"AufTime\", \"evidence\": \"Some of the discovered utilities and malware families are listed below - AufTime, a Linux backdoor that uses the wolfSSL l",
+      "reason": "evidence is not a verbatim report passage"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"APT31\", \"relationship\": \"uses\", \"target\": \"COFFProxy\", \"evidence\": \"Some of the discovered utilities and malware families are listed below - COFFProxy, a Golang backdoor that supports comm",
+      "reason": "evidence is not a verbatim report passage"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"APT31\", \"relationship\": \"uses\", \"target\": \"VtChatter\", \"evidence\": \"Some of the discovered utilities and malware families are listed below - VtChatter, a tool that uses Base64-encoded comm",
+      "reason": "evidence is not a verbatim report passage"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"APT31\", \"relationship\": \"uses\", \"target\": \"OneDriveDoor\", \"evidence\": \"Some of the discovered utilities and malware families are listed below - OneDriveDoor, a backdoor that uses Microsoft",
+      "reason": "evidence is not a verbatim report passage"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"APT31\", \"relationship\": \"uses\", \"target\": \"LocalPlugX\", \"evidence\": \"Some of the discovered utilities and malware families are listed below - LocalPlugX, a variant of PlugX that's used to ",
+      "reason": "evidence is not a verbatim report passage"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"APT31\", \"relationship\": \"uses\", \"target\": \"CloudSorcerer\", \"evidence\": \"Some of the discovered utilities and malware families are listed below - CloudSorcerer, a backdoor that uses cloud s",
+      "reason": "evidence is not a verbatim report passage"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"APT31\", \"relationship\": \"uses\", \"target\": \"YaLeak\", \"evidence\": \"Some of the discovered utilities and malware families are listed below - YaLeak, a .NET tool to upload information to Yande",
+      "reason": "evidence is not a verbatim report passage"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1105\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"At the same time, attackers downloaded files and collected confidential information from devices, including passwords from mailboxes and internal s",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1584\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"The attacks aimed at Russia are characterized by the use of legitimate cloud services, mainly those prevalent in the country, like Yandex Cloud, fo",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1518\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"Some of the discovered utilities and malware families are listed below - SharpADUserIP, a C# utility for reconnaissance and discovery.\"}",
+      "reason": "evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1027.015\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"The Russian cybersecurity company also said it identified a ZIP archive lure that masqueraded as a report from the Ministry of Foreign Affairs ",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1588.002\", \"supported\": true, \"used_by\": \"AufTime, SharpADUserIP, SharpChrome.exe, SharpDir, StickyNotesExtract.exe, Tailscale VPN, Microsoft dev tunnels, Owawa, COFFProxy, VtChatter, OneDriveDoor, Loc",
+      "reason": "evidence does not contain the literal utility/interpreter required by T1588.002 (Tool)"
+    }
+  ],
+  "adjustments": [
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1102.002\", \"original_evidence_words\": 24}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1091\", \"original_evidence_words\": 30}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1583.003\", \"original_evidence_words\": 29}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1560.001\", \"original_evidence_words\": 26}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1572\", \"original_evidence_words\": 21}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    }
+  ],
+  "candidates": 23,
+  "candidate_details": {
+    "T1102.002": {
+      "name": "Bidirectional Communication",
+      "definition": "Adversaries may use an existing, legitimate external Web service as a means for sending commands to and receiving output from a compromised system over the Web service channel.",
+      "retrieval_evidence": "The adversary is also said to have staged encrypted commands and payloads in social media profiles, both domestic and foreign, while also conducting their...",
+      "via": "both",
+      "matched_chunk": 4,
+      "matched_field": "description",
+      "similarity": 0.584,
+      "report_passages": []
+    },
+    "T1102.003": {
+      "name": "One-Way Communication",
+      "definition": "Adversaries may use an existing, legitimate external Web service as a means for sending commands to a compromised system without receiving return output over the Web service channel.",
+      "retrieval_evidence": "The adversary is also said to have staged encrypted commands and payloads in social media profiles, both domestic and foreign, while also conducting their...",
+      "via": "direct",
+      "matched_chunk": 4,
+      "matched_field": "description",
+      "similarity": 0.58,
+      "report_passages": []
+    },
+    "T1219.001": {
+      "name": "IDE Tunneling",
+      "definition": "Adversaries may abuse Integrated Development Environment (IDE) software with remote development features to establish an interactive command and control channel on target systems within a network.",
+      "retrieval_evidence": "Microsoft dev tunnels, to tunnel traffic.",
+      "via": "direct",
+      "matched_chunk": 11,
+      "matched_field": "description",
+      "similarity": 0.576,
+      "report_passages": []
+    },
+    "T1105": {
+      "name": "Ingress Tool Transfer",
+      "definition": "Adversaries may transfer tools or other files from an external system into a compromised environment.",
+      "retrieval_evidence": "...same time, attackers downloaded files and collected confidential information from devices, including passwords from mailboxes and internal services of victims.\"",
+      "via": "relationship",
+      "matched_chunk": 18,
+      "matched_field": "relationship.description",
+      "similarity": 0.679,
+      "report_passages": []
+    },
+    "T1555.003": {
+      "name": "Credentials from Web Browsers",
+      "definition": "Adversaries may acquire credentials from web browsers by reading files specific to the target browser.",
+      "retrieval_evidence": "SharpChrome.exe, to extract passwords and cookies from Google Chrome and Microsoft Edge browsers.",
+      "via": "relationship",
+      "matched_chunk": 9,
+      "matched_field": "relationship.description",
+      "similarity": 0.678,
+      "report_passages": []
+    },
+    "T1008": {
+      "name": "Fallback Channels",
+      "definition": "Adversaries may use fallback or alternate communication channels if the primary channel is compromised or inaccessible in order to maintain reliable command and control and to avoid data transfer...",
+      "retrieval_evidence": "Many tools are also configured to work in server mode, waiting for attackers to connect to an infected host.\"",
+      "via": "relationship",
+      "matched_chunk": 16,
+      "matched_field": "relationship.description",
+      "similarity": 0.671,
+      "report_passages": []
+    },
+    "T1567": {
+      "name": "Exfiltration Over Web Service",
+      "definition": "Adversaries may use an existing, legitimate external Web service to exfiltrate data rather than their primary command and control channel.",
+      "retrieval_evidence": "\"In addition, the grouping exfiltrates data through Yandex's cloud storage.",
+      "via": "relationship",
+      "matched_chunk": 17,
+      "matched_field": "relationship.description",
+      "similarity": 0.641,
+      "report_passages": []
+    },
+    "T1053.005": {
+      "name": "Scheduled Task",
+      "definition": "Adversaries may abuse the Windows Task Scheduler to perform task scheduling for initial or recurring execution of malicious code. There are multiple ways to access the Task Scheduler in Windows.",
+      "retrieval_evidence": "Persistence is achieved by setting up scheduled tasks that mimic legitimate applications, such as Yandex Disk and Google Chrome.",
+      "via": "relationship",
+      "matched_chunk": 7,
+      "matched_field": "relationship.description",
+      "similarity": 0.631,
+      "report_passages": []
+    },
+    "T1069.002": {
+      "name": "Domain Groups",
+      "definition": "Adversaries may attempt to find domain-level groups and permission settings.",
+      "retrieval_evidence": "Some of the discovered utilities and malware families are listed below - SharpADUserIP, a C# utility for reconnaissance and discovery.",
+      "via": "relationship",
+      "matched_chunk": 8,
+      "matched_field": "relationship.description",
+      "similarity": 0.611,
+      "report_passages": []
+    },
+    "T1106": {
+      "name": "Native API",
+      "definition": "Adversaries may interact with the native OS application programming interface (API) to execute behaviors.",
+      "retrieval_evidence": "Some of the discovered utilities and malware families are listed below - SharpADUserIP, a C# utility for reconnaissance and discovery.",
+      "via": "relationship",
+      "matched_chunk": 8,
+      "matched_field": "relationship.description",
+      "similarity": 0.606,
+      "report_passages": []
+    },
+    "T1091": {
+      "name": "Replication Through Removable Media",
+      "definition": "Adversaries may move onto systems, possibly those on disconnected or air-gapped networks, by copying malware to removable media and taking advantage of Autorun features when the media is inserted...",
+      "retrieval_evidence": "In at least one attack targeting an IT company, APT31 breached its network as far back as late 2022, before escalating the activity coinciding with the 2023 New...",
+      "via": "relationship",
+      "matched_chunk": 5,
+      "matched_field": "relationship.description",
+      "similarity": 0.602,
+      "report_passages": []
+    },
+    "T1584": {
+      "name": "Compromise Infrastructure",
+      "definition": "Adversaries may compromise third-party infrastructure that can be used during targeting.",
+      "retrieval_evidence": "In at least one attack targeting an IT company, APT31 breached its network as far back as late 2022, before escalating the activity coinciding with the 2023 New...",
+      "via": "relationship",
+      "matched_chunk": 5,
+      "matched_field": "relationship.description",
+      "similarity": 0.584,
+      "report_passages": []
+    },
+    "T1583.003": {
+      "name": "Virtual Private Server",
+      "definition": "Adversaries may rent Virtual Private Servers (VPSs) that can be used during targeting. There exist a variety of cloud service providers that will sell virtual machines/containers as a service.",
+      "retrieval_evidence": "The attacks aimed at Russia are characterized by the use of legitimate cloud services, mainly those prevalent in the country, like Yandex Cloud, for...",
+      "via": "relationship",
+      "matched_chunk": 4,
+      "matched_field": "relationship.description",
+      "similarity": 0.583,
+      "report_passages": []
+    },
+    "T1132.001": {
+      "name": "Standard Encoding",
+      "definition": "Adversaries may encode data with a standard data encoding system to make the content of command and control traffic more difficult to detect.",
+      "retrieval_evidence": "VtChatter, a tool that uses Base64-encoded comments to a text file hosted on VirusTotal as a two-way C2 channel every two hours.",
+      "via": "relationship",
+      "matched_chunk": 13,
+      "matched_field": "relationship.description",
+      "similarity": 0.58,
+      "report_passages": []
+    },
+    "T1573.001": {
+      "name": "Symmetric Cryptography",
+      "definition": "Adversaries may employ a known symmetric encryption algorithm to conceal command and control traffic rather than relying on any inherent protections provided by a communication protocol.",
+      "retrieval_evidence": "VtChatter, a tool that uses Base64-encoded comments to a text file hosted on VirusTotal as a two-way C2 channel every two hours.",
+      "via": "relationship",
+      "matched_chunk": 13,
+      "matched_field": "relationship.description",
+      "similarity": 0.579,
+      "report_passages": []
+    },
+    "T1095": {
+      "name": "Non-Application Layer Protocol",
+      "definition": "Adversaries may use an OSI non-application layer protocol for communication between host and C2 server or among infected hosts within a network. The list of possible protocols is extensive.",
+      "retrieval_evidence": "LocalPlugX, a variant of PlugX that's used to spread within the local network, rather than to communicate with C2.",
+      "via": "relationship",
+      "matched_chunk": 14,
+      "matched_field": "relationship.description",
+      "similarity": 0.573,
+      "report_passages": []
+    },
+    "T1518": {
+      "name": "Software Discovery",
+      "definition": "Adversaries may attempt to get a listing of software and software versions that are installed on a system or in a cloud environment.",
+      "retrieval_evidence": "Some of the discovered utilities and malware families are listed below - SharpADUserIP, a C# utility for reconnaissance and discovery.",
+      "via": "relationship",
+      "matched_chunk": 8,
+      "matched_field": "relationship.description",
+      "similarity": 0.568,
+      "report_passages": []
+    },
+    "T1560.001": {
+      "name": "Archive via Utility",
+      "definition": "Adversaries may use utilities to compress and/or encrypt collected data prior to exfiltration.",
+      "retrieval_evidence": "The Russian cybersecurity company also said it identified a ZIP archive lure that masqueraded as a report from the Ministry of Foreign Affairs of Peru to...",
+      "via": "relationship",
+      "matched_chunk": 6,
+      "matched_field": "relationship.description",
+      "similarity": 0.562,
+      "report_passages": []
+    },
+    "T1071.001": {
+      "name": "Web Protocols",
+      "definition": "Adversaries may communicate using application layer protocols associated with web traffic to avoid detection/network filtering by blending in with existing traffic.",
+      "retrieval_evidence": "AufTime, a Linux backdoor that uses the wolfSSL library to communicate with C2.",
+      "via": "relationship",
+      "matched_chunk": 12,
+      "matched_field": "relationship.description",
+      "similarity": 0.56,
+      "report_passages": []
+    },
+    "T1027.015": {
+      "name": "Compression",
+      "definition": "Adversaries may use compression to obfuscate their payloads or files.",
+      "retrieval_evidence": "The Russian cybersecurity company also said it identified a ZIP archive lure that masqueraded as a report from the Ministry of Foreign Affairs of Peru to...",
+      "via": "relationship",
+      "matched_chunk": 6,
+      "matched_field": "relationship.description",
+      "similarity": 0.555,
+      "report_passages": []
+    },
+    "T1588.002": {
+      "name": "Tool",
+      "definition": "Adversaries may buy, steal, or download software tools that can be used during targeting. Tools can be open or closed source, free or commercial.",
+      "retrieval_evidence": "AufTime, a Linux backdoor that uses the wolfSSL library to communicate with C2.",
+      "via": "relationship",
+      "matched_chunk": 12,
+      "matched_field": "relationship.description",
+      "similarity": 0.552,
+      "report_passages": []
+    },
+    "T1572": {
+      "name": "Protocol Tunneling",
+      "definition": "Adversaries may tunnel network communications to and from a victim system within a separate protocol to avoid detection/network filtering and/or enable access to otherwise unreachable systems.",
+      "retrieval_evidence": "Tailscale VPN, to create an encrypted tunnel and set up a peer-to-peer (P2P) network between the compromised host and their infrastructure.",
+      "via": "relationship",
+      "matched_chunk": 10,
+      "matched_field": "relationship.description",
+      "similarity": 0.493,
+      "report_passages": []
+    },
+    "T1090": {
+      "name": "Proxy",
+      "definition": "Adversaries may use a connection proxy to direct network traffic between systems or act as an intermediary for network communications to a command and control server to avoid direct connections to...",
+      "retrieval_evidence": "StickyNotesExtract.exe, to extract data from the Windows Sticky Notes database.",
+      "via": "relationship",
+      "matched_chunk": 10,
+      "matched_field": "relationship.description",
+      "similarity": 0.484,
+      "report_passages": []
+    }
+  },
+  "raw_supported": 16,
+  "accepted_supported": 11,
+  "batch_stats": {
+    "batch_size": 5,
+    "batch_count": 5,
+    "batches": [
+      {
+        "batch": 1,
+        "candidate_ids": [
+          "T1102.002",
+          "T1102.003",
+          "T1219.001",
+          "T1105",
+          "T1555.003"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 2,
+        "candidate_ids": [
+          "T1008",
+          "T1567",
+          "T1053.005",
+          "T1069.002",
+          "T1106"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 3,
+        "candidate_ids": [
+          "T1091",
+          "T1584",
+          "T1583.003",
+          "T1132.001",
+          "T1573.001"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 4,
+        "candidate_ids": [
+          "T1095",
+          "T1518",
+          "T1560.001",
+          "T1071.001",
+          "T1027.015"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 5,
+        "candidate_ids": [
+          "T1588.002",
+          "T1572",
+          "T1090"
+        ],
+        "attempts": 1,
+        "issues": []
+      }
+    ]
+  }
+}

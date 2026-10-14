@@ -1,0 +1,27 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1059.011",
+      "supported": false
+    },
+    {
+      "technique_id": "T1036",
+      "supported": false
+    },
+    {
+      "technique_id": "T1598.003",
+      "supported": true,
+      "evidence": "Those distributing Lumma Stealer contain images to download the document that, when clicked, takes the victim to a malicious site."
+    },
+    {
+      "technique_id": "T1583.001",
+      "supported": true,
+      "evidence": "The cybersecurity company further found that Lumma Stealer logs are being shared for free on a relatively new hacking forum called Leaky[.]pro that went..."
+    },
+    {
+      "technique_id": "T1566",
+      "supported": true,
+      "evidence": "The site masquerades as a fake CAPTCHA verification page that employs the ClickFix technique to deceive the victim into running an MSHTA command that executes the stealer malware by means of a PowerShell script."
+    }
+  ]
+}

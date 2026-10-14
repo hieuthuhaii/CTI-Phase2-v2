@@ -1,0 +1,32 @@
+{
+  "report_name": "Andoryu Botnet Exploits Ruckus Flaw",
+  "malware": [
+    {
+      "name": "Andoryu",
+      "is_family": false
+    }
+  ],
+  "threat_actors": [],
+  "campaigns": [],
+  "iocs": [
+    {
+      "value": "CVE-2023-25717",
+      "belongs_to": "Andoryu",
+      "evidence": "The flaw, tracked as CVE-2023-25717 (CVSS score: 9.8), stems from improper handling of HTTP requests, leading to unauthenticated remote code execution and a complete compromise of wireless Access Point (AP) equipment."
+    }
+  ],
+  "links": [
+    {
+      "source": "Andoryu",
+      "relationship": "drops",
+      "target": "a script from a remote server",
+      "evidence": "Once the Ruckus flaw is used to gain access to a device, a script from a remote server is dropped onto the infected device for proliferation."
+    },
+    {
+      "source": "Andoryu",
+      "relationship": "communicates with",
+      "target": "its command-and-control server",
+      "evidence": "The malware, for its part, also establishes contact with a C2 server and awaits further instructions to launch a DDoS attack against targets of interest using protocols like ICMP, TCP, and UDP."
+    }
+  ]
+}

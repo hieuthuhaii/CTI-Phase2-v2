@@ -1,0 +1,58 @@
+{
+  "report": "P07",
+  "config": "baseline",
+  "candidates": 19,
+  "candidate_ids": [
+    "T1562",
+    "T1497.001",
+    "T1497.003",
+    "T1071.001",
+    "T1105",
+    "T1569.002",
+    "T1543.003",
+    "T1562.001",
+    "T1053.005",
+    "T1140",
+    "T1027",
+    "T1027.002",
+    "T1190",
+    "T1016",
+    "T1203",
+    "T1059.006",
+    "T1528",
+    "T1217",
+    "T1587.001"
+  ],
+  "raw_supported": 5,
+  "techniques": [
+    {
+      "technique_id": "T1562.001",
+      "name": "Disable or Modify Tools",
+      "evidence": "successful breach is followed by the threat actor attempting to disable Microsoft Defender using a PowerShell command and establishing persistence"
+    },
+    {
+      "technique_id": "T1027",
+      "name": "Obfuscated Files or Information",
+      "evidence": "known as 'tailored' malware, is generally harder to detect because it is specifically crafted to evade detection and contains unique"
+    },
+    {
+      "technique_id": "T1587.001",
+      "name": "Malware",
+      "evidence": "U.S., Europe, the Middle East and India with a novel malware dubbed BellaCiao, adding to its ever-expanding list of custom"
+    }
+  ],
+  "rag_info": {
+    "max_chars": 24000,
+    "used_chars": 9850,
+    "within_budget": true,
+    "techniques_total": 19,
+    "techniques_included": 19,
+    "techniques_omitted": [],
+    "procedures_total": 0,
+    "procedures_included": 0,
+    "attack_pattern_chars": 9350,
+    "relationship_chars": 0
+  },
+  "retrieval_seconds": 5.3,
+  "llm_seconds": 757.4
+}

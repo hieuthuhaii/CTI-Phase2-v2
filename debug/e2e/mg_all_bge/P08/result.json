@@ -1,0 +1,196 @@
+{
+  "report": "P08",
+  "config": "mg_all_bge",
+  "candidates": 47,
+  "candidate_ids": [
+    "T1567.002",
+    "T1021.007",
+    "T1608.002",
+    "T1505",
+    "T1587.001",
+    "T1597.001",
+    "T1219.001",
+    "T1652",
+    "T1197",
+    "T1566.001",
+    "T1053.005",
+    "T1102.002",
+    "T1204.001",
+    "T1090",
+    "T1132.001",
+    "T1204.002",
+    "T1041",
+    "T1530",
+    "T1588.002",
+    "T1027.013",
+    "T1005",
+    "T1555",
+    "T1555.003",
+    "T1584.004",
+    "T1518",
+    "T1560",
+    "T1518.001",
+    "T1537",
+    "T1560.001",
+    "T1071.001",
+    "T1027.015",
+    "T1572",
+    "T1592.002",
+    "T1105",
+    "T1132.002",
+    "T1095",
+    "T1583.006",
+    "T1584.008",
+    "T1083",
+    "T1217",
+    "T1003",
+    "T1114.002",
+    "T1570",
+    "T1021.001",
+    "T1584.005",
+    "T1021.004",
+    "T1583.001"
+  ],
+  "raw_supported": 30,
+  "techniques": [
+    {
+      "technique_id": "T1567.002",
+      "name": "Exfiltration to Cloud Storage",
+      "evidence": "In addition, the grouping exfiltrates data through Yandex's cloud storage."
+    },
+    {
+      "technique_id": "T1021.007",
+      "name": "Cloud Services",
+      "evidence": "CloudSorcerer, a backdoor that uses cloud services as C2."
+    },
+    {
+      "technique_id": "T1608.002",
+      "name": "Upload Tool",
+      "evidence": "YaLeak, a .NET tool to upload information to Yandex Cloud."
+    },
+    {
+      "technique_id": "T1505",
+      "name": "Server Software Component",
+      "evidence": "Persistence is achieved by setting up scheduled tasks that mimic legitimate applications, such as Yandex Disk and Google Chrome."
+    },
+    {
+      "technique_id": "T1597.001",
+      "name": "Threat Intel Vendors",
+      "evidence": "APT31, also known as Altaire, Bronze Vinewood, Judgement Panda, PerplexedGoblin, RedBravo, Red Keres, and Violet Typhoon (formerly Zirconium), is assessed"
+    },
+    {
+      "technique_id": "T1566.001",
+      "name": "Spearphishing Attachment",
+      "evidence": "December 2024, the threat actors sent a spear-phishing email containing a RAR archive that, in turn, included a Windows Shortcut"
+    },
+    {
+      "technique_id": "T1053.005",
+      "name": "Scheduled Task",
+      "evidence": "Persistence is achieved by setting up scheduled tasks that mimic legitimate applications, such as Yandex Disk and Google Chrome."
+    },
+    {
+      "technique_id": "T1102.002",
+      "name": "Bidirectional Communication",
+      "evidence": "\"As C2, attackers actively use cloud services, in particular, Yandex and Microsoft OneDrive services."
+    },
+    {
+      "technique_id": "T1041",
+      "name": "Exfiltration Over C2 Channel",
+      "evidence": "In addition, the grouping exfiltrates data through Yandex's cloud storage."
+    },
+    {
+      "technique_id": "T1588.002",
+      "name": "Tool",
+      "evidence": "To facilitate subsequent stages of the attack cycle, APT31 has leveraged an extensive set of publicly available and custom tools."
+    },
+    {
+      "technique_id": "T1005",
+      "name": "Data from Local System",
+      "evidence": "Tailscale VPN, to create an encrypted tunnel and set up a peer-to-peer (P2P) network between the compromised host and their"
+    },
+    {
+      "technique_id": "T1555",
+      "name": "Credentials from Password Stores",
+      "evidence": "SharpChrome.exe, to extract passwords and cookies from Google Chrome and Microsoft Edge browsers."
+    },
+    {
+      "technique_id": "T1555.003",
+      "name": "Credentials from Web Browsers",
+      "evidence": "SharpChrome.exe, to extract passwords and cookies from Google Chrome and Microsoft Edge browsers."
+    },
+    {
+      "technique_id": "T1560",
+      "name": "Archive Collected Data",
+      "evidence": "The Russian cybersecurity company also said it identified a ZIP archive lure that masqueraded as a report from the Ministry"
+    },
+    {
+      "technique_id": "T1537",
+      "name": "Transfer Data to Cloud Account",
+      "evidence": "In addition, the grouping exfiltrates data through Yandex's cloud storage."
+    },
+    {
+      "technique_id": "T1560.001",
+      "name": "Archive via Utility",
+      "evidence": "The Russian cybersecurity company also said it identified a ZIP archive lure that masqueraded as a report from the Ministry"
+    },
+    {
+      "technique_id": "T1132.002",
+      "name": "Non-Standard Encoding",
+      "evidence": "VtChatter, a tool that uses Base64-encoded comments to a text file hosted on VirusTotal as a two-way C2 channel every"
+    },
+    {
+      "technique_id": "T1095",
+      "name": "Non-Application Layer Protocol",
+      "evidence": "AufTime, a Linux backdoor that uses the wolfSSL library to communicate with C2."
+    },
+    {
+      "technique_id": "T1583.006",
+      "name": "Web Services",
+      "evidence": "CloudSorcerer, a backdoor that uses cloud services as C2."
+    },
+    {
+      "technique_id": "T1083",
+      "name": "File and Directory Discovery",
+      "evidence": "SharpDir, to search files."
+    },
+    {
+      "technique_id": "T1217",
+      "name": "Browser Information Discovery",
+      "evidence": "SharpChrome.exe, to extract passwords and cookies from Google Chrome and Microsoft Edge browsers."
+    },
+    {
+      "technique_id": "T1003",
+      "name": "OS Credential Dumping",
+      "evidence": "Owawa, a malicious IIS module for credential theft."
+    },
+    {
+      "technique_id": "T1114.002",
+      "name": "Remote Email Collection",
+      "evidence": "attackers downloaded files and collected confidential information from devices, including passwords from mailboxes and internal services of victims."
+    },
+    {
+      "technique_id": "T1570",
+      "name": "Lateral Tool Transfer",
+      "evidence": "YaLeak, a .NET tool to upload information to Yandex Cloud."
+    },
+    {
+      "technique_id": "T1021.001",
+      "name": "Remote Desktop Protocol",
+      "evidence": "Microsoft dev tunnels, to tunnel traffic."
+    }
+  ],
+  "rag_info": {
+    "max_chars": 24000,
+    "used_chars": 22348,
+    "within_budget": true,
+    "techniques_total": 47,
+    "techniques_included": 47,
+    "techniques_omitted": [],
+    "procedures_total": 0,
+    "procedures_included": 0,
+    "attack_pattern_chars": 21848,
+    "relationship_chars": 0
+  },
+  "retrieval_seconds": 299.1,
+  "llm_seconds": 1288.1
+}

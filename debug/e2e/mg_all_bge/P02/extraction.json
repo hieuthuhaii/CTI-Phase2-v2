@@ -1,0 +1,943 @@
+{
+  "meta_form": {
+    "report_name": "YouTube Ghost Network Malware Campaign",
+    "malware": [
+      {
+        "name": "Lumma Stealer",
+        "is_family": false
+      },
+      {
+        "name": "Rhadamanthys Stealer",
+        "is_family": false
+      },
+      {
+        "name": "StealC Stealer",
+        "is_family": false
+      },
+      {
+        "name": "RedLine Stealer",
+        "is_family": false
+      },
+      {
+        "name": "Phemedrone Stealer",
+        "is_family": false
+      },
+      {
+        "name": "Hijack Loader",
+        "is_family": false
+      }
+    ],
+    "threat_actors": [],
+    "campaigns": [
+      {
+        "name": "YouTube Ghost Network"
+      }
+    ],
+    "iocs": [
+      {
+        "value": "Sound_Writer",
+        "belongs_to": "",
+        "evidence": "A channel named @Sound_Writer (9,690 subscribers), which has been compromised for over a year to upload cryptocurrency software videos to deploy Rhadamanthys"
+      },
+      {
+        "value": "Afonesio1",
+        "belongs_to": "",
+        "evidence": "A channel named @Afonesio1 (129,000 subscribers), which was compromised on December 3, 2024, and January 5, 2025, to upload a video advertising a cracked version of Adobe Photoshop to distribute an MSI installer that deploys Hijack Loader, which then delivers Rhadamanthys"
+      }
+    ],
+    "links": [
+      {
+        "source": "YouTube Ghost Network",
+        "relationship": "uses",
+        "target": "Lumma Stealer",
+        "evidence": "Some of the malware families distributed via the YouTube Ghost Network include Lumma Stealer, Rhadamanthys Stealer, StealC Stealer, RedLine Stealer, Phemedrone Stealer, and other Node.js-based loaders and downloaders"
+      },
+      {
+        "source": "YouTube Ghost Network",
+        "relationship": "uses",
+        "target": "Rhadamanthys Stealer",
+        "evidence": "Some of the malware families distributed via the YouTube Ghost Network include Lumma Stealer, Rhadamanthys Stealer, StealC Stealer, RedLine Stealer, Phemedrone Stealer, and other Node.js-based loaders and downloaders"
+      },
+      {
+        "source": "YouTube Ghost Network",
+        "relationship": "uses",
+        "target": "StealC Stealer",
+        "evidence": "Some of the malware families distributed via the YouTube Ghost Network include Lumma Stealer, Rhadamanthys Stealer, StealC Stealer, RedLine Stealer, Phemedrone Stealer, and other Node.js-based loaders and downloaders"
+      },
+      {
+        "source": "YouTube Ghost Network",
+        "relationship": "uses",
+        "target": "RedLine Stealer",
+        "evidence": "Some of the malware families distributed via the YouTube Ghost Network include Lumma Stealer, Rhadamanthys Stealer, StealC Stealer, RedLine Stealer, Phemedrone Stealer, and other Node.js-based loaders and downloaders"
+      },
+      {
+        "source": "YouTube Ghost Network",
+        "relationship": "uses",
+        "target": "Phemedrone Stealer",
+        "evidence": "Some of the malware families distributed via the YouTube Ghost Network include Lumma Stealer, Rhadamanthys Stealer, StealC Stealer, RedLine Stealer, Phemedrone Stealer, and other Node.js-based loaders and downloaders"
+      },
+      {
+        "source": "YouTube Ghost Network",
+        "relationship": "uses",
+        "target": "Hijack Loader",
+        "evidence": "A channel named @Afonesio1 (129,000 subscribers), which was compromised on December 3, 2024, and January 5, 2025, to upload a video advertising a cracked version of Adobe Photoshop to distribute an MSI installer that deploys Hijack Loader, which then delivers Rhadamanthys"
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "technique_id": "T1566",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"A malicious network of YouTube accounts has been observed publishing and promoting videos that lead to malware downloads\""
+    },
+    {
+      "technique_id": "T1593.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"others have capitalized on...\""
+    },
+    {
+      "technique_id": "T1587.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"The network appears to be operating as a collective, with different threat actors distributing their malware through those accounts\""
+    },
+    {
+      "technique_id": "T1588.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"The network appears to be operating as a collective, with different threat actors distributing their malware through those accounts\""
+    },
+    {
+      "technique_id": "T1078.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1087.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"The role-based structure enables stealthier distribution, as banned accounts can be rapidly replaced without disrupting the overall operation.\""
+    },
+    {
+      "technique_id": "T1608.005",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"In many of these cases, the links are concealed using URL shorteners to mask the true destination.\""
+    },
+    {
+      "technique_id": "T1078.003",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1608.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"A channel named @Afonesio1 (129,000 subscribers), which was compromised on December 3, 2024, and January 5, 2025, to upload a video advertising a cracked version of Adobe Photoshop to distribute an MSI installer that deploys Rhadamanthys\""
+    },
+    {
+      "technique_id": "T1546.005",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1003.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1484.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1204.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The links direct users to a wide range of services like MediaFire, Dropbox, or Google Drive, or phishing pages hosted on Google Sites, Blogger, and Telegraph."
+    },
+    {
+      "technique_id": "T1543.003",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1102",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The links direct users to a wide range of services like MediaFire, Dropbox, or Google Drive, or phishing pages hosted on Google Sites, Blogger, and Telegraph."
+    },
+    {
+      "technique_id": "T1125",
+      "supported": true,
+      "used_by": "",
+      "evidence": "A channel named @Sound_Writer (9,690 subscribers), which has been compromised for over a year to upload cryptocurrency software videos to deploy Rhadamanthys"
+    },
+    {
+      "technique_id": "T1036",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The network appears to be operating as a collective, with different threat actors distributing their malware through those accounts"
+    },
+    {
+      "technique_id": "T1135",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1583.006",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The links direct users to a wide range of services like MediaFire, Dropbox, or Google Drive, or phishing pages hosted on Google Sites, Blogger, and Telegraph that, in turn, incorporate links to download the supposed software"
+    },
+    {
+      "technique_id": "T1584.004",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1136.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"The network appears to be operating as a collective, with different threat actors distributing their malware through those accounts,\" Check Point told The Hacker News."
+    },
+    {
+      "technique_id": "T1566.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1105",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The campaign leverages hacked accounts and replaces their content with 'malicious' videos that are centred around pirated software and Roblox game cheats to infect unsuspecting users searching for them with stealer malware."
+    },
+    {
+      "technique_id": "T1584.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1498",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1106",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1584.008",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1005",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1036.004",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1608.002",
+      "supported": true,
+      "used_by": "Rhadamanthys Stealer",
+      "evidence": "A channel named @Sound_Writer (9,690 subscribers), which has been compromised for over a year to upload cryptocurrency software videos to deploy Rhadamanthys."
+    },
+    {
+      "technique_id": "T1102.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    }
+  ],
+  "validated": {
+    "report_name": "YouTube Ghost Network Malware Campaign",
+    "malware": [
+      {
+        "name": "Lumma Stealer",
+        "is_family": false
+      },
+      {
+        "name": "Rhadamanthys Stealer",
+        "is_family": false
+      },
+      {
+        "name": "StealC Stealer",
+        "is_family": false
+      },
+      {
+        "name": "RedLine Stealer",
+        "is_family": false
+      },
+      {
+        "name": "Phemedrone Stealer",
+        "is_family": false
+      },
+      {
+        "name": "Hijack Loader",
+        "is_family": false
+      }
+    ],
+    "threat_actors": [],
+    "campaigns": [
+      {
+        "name": "YouTube Ghost Network"
+      }
+    ],
+    "iocs": [],
+    "links": [
+      {
+        "source": "YouTube Ghost Network",
+        "target": "Lumma Stealer",
+        "relationship": "uses",
+        "evidence": "Some of the malware families distributed via the YouTube Ghost Network include Lumma Stealer, Rhadamanthys Stealer, StealC Stealer, RedLine Stealer,",
+        "source_type": "campaign",
+        "target_type": "malware"
+      },
+      {
+        "source": "YouTube Ghost Network",
+        "target": "Rhadamanthys Stealer",
+        "relationship": "uses",
+        "evidence": "Some of the malware families distributed via the YouTube Ghost Network include Lumma Stealer, Rhadamanthys Stealer, StealC Stealer, RedLine Stealer,",
+        "source_type": "campaign",
+        "target_type": "malware"
+      },
+      {
+        "source": "YouTube Ghost Network",
+        "target": "StealC Stealer",
+        "relationship": "uses",
+        "evidence": "Some of the malware families distributed via the YouTube Ghost Network include Lumma Stealer, Rhadamanthys Stealer, StealC Stealer, RedLine Stealer,",
+        "source_type": "campaign",
+        "target_type": "malware"
+      },
+      {
+        "source": "YouTube Ghost Network",
+        "target": "RedLine Stealer",
+        "relationship": "uses",
+        "evidence": "Some of the malware families distributed via the YouTube Ghost Network include Lumma Stealer, Rhadamanthys Stealer, StealC Stealer, RedLine Stealer,",
+        "source_type": "campaign",
+        "target_type": "malware"
+      },
+      {
+        "source": "YouTube Ghost Network",
+        "target": "Phemedrone Stealer",
+        "relationship": "uses",
+        "evidence": "the malware families distributed via the YouTube Ghost Network include Lumma Stealer, Rhadamanthys Stealer, StealC Stealer, RedLine Stealer, Phemedrone Stealer,",
+        "source_type": "campaign",
+        "target_type": "malware"
+      }
+    ],
+    "techniques": [
+      {
+        "technique_id": "T1593.002",
+        "name": "Search Engines",
+        "used_by": "",
+        "evidence": "others have capitalized on...",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1587.001",
+        "name": "Malware",
+        "used_by": "",
+        "evidence": "The network appears to be operating as a collective, with different threat actors distributing their malware through those accounts",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1588.001",
+        "name": "Malware",
+        "used_by": "",
+        "evidence": "The network appears to be operating as a collective, with different threat actors distributing their malware through those accounts",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1087.002",
+        "name": "Domain Account",
+        "used_by": "",
+        "evidence": "This role-based structure enables stealthier distribution, as banned accounts can be rapidly replaced without disrupting the overall operation.\"",
+        "evidence_status": "rag_fallback",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1608.005",
+        "name": "Link Target",
+        "used_by": "",
+        "evidence": "In many of these cases, the links are concealed using URL shorteners to mask the true destination.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1204.001",
+        "name": "Malicious Link",
+        "used_by": "",
+        "evidence": "The links direct users to a wide range of services like MediaFire, Dropbox, or Google Drive, or phishing pages hosted",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1125",
+        "name": "Video Capture",
+        "used_by": "",
+        "evidence": "A channel named @Sound_Writer (9,690 subscribers), which has been compromised for over a year to upload cryptocurrency software videos to",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1036",
+        "name": "Masquerading",
+        "used_by": "",
+        "evidence": "The network appears to be operating as a collective, with different threat actors distributing their malware through those accounts",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1583.006",
+        "name": "Web Services",
+        "used_by": "",
+        "evidence": "services like MediaFire, Dropbox, or Google Drive, or phishing pages hosted on Google Sites, Blogger, and Telegraph that, in turn,",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1136.001",
+        "name": "Local Account",
+        "used_by": "",
+        "evidence": "network appears to be operating as a collective, with different threat actors distributing their malware through those accounts,\" Check Point",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1608.002",
+        "name": "Upload Tool",
+        "used_by": "",
+        "evidence": "channel named @Sound_Writer (9,690 subscribers), which has been compromised for over a year to upload cryptocurrency software videos to deploy",
+        "evidence_status": "model_trimmed",
+        "attribution": "dropped: evidence does not name Rhadamanthys Stealer"
+      }
+    ]
+  },
+  "rejections": [
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"Sound_Writer\", \"belongs_to\": \"\", \"evidence\": \"A channel named @Sound_Writer (9,690 subscribers), which has been compromised for over a year to upload cryptocurrency software videos to deplo",
+      "reason": "value is not an extracted domain/IP/URL/hash"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"Afonesio1\", \"belongs_to\": \"\", \"evidence\": \"A channel named @Afonesio1 (129,000 subscribers), which was compromised on December 3, 2024, and January 5, 2025, to upload a video advertising a ",
+      "reason": "value is not an extracted domain/IP/URL/hash"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"YouTube Ghost Network\", \"relationship\": \"uses\", \"target\": \"Hijack Loader\", \"evidence\": \"A channel named @Afonesio1 (129,000 subscribers), which was compromised on December 3, 2024, and Jan",
+      "reason": "evidence exceeds 20 words and no <=20-word verbatim span names both endpoints"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1566\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"\\\"A malicious network of YouTube accounts has been observed publishing and promoting videos that lead to malware downloads\\\"\"}",
+      "reason": "evidence does not contain the literal utility/interpreter required by T1566 (Phishing)"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1608.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"\\\"A channel named @Afonesio1 (129,000 subscribers), which was compromised on December 3, 2024, and January 5, 2025, to upload a video advertisi",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1102\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"The links direct users to a wide range of services like MediaFire, Dropbox, or Google Drive, or phishing pages hosted on Google Sites, Blogger, and",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1105\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"The campaign leverages hacked accounts and replaces their content with 'malicious' videos that are centred around pirated software and Roblox game ",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    }
+  ],
+  "adjustments": [
+    {
+      "kind": "links",
+      "item": "{\"source\": \"YouTube Ghost Network\", \"relationship\": \"uses\", \"target\": \"Lumma Stealer\", \"evidence\": \"Some of the malware families distributed via the YouTube Ghost Network include Lumma Stealer, Rhadam",
+      "action": "link kept; evidence shortened to a <=20-word verbatim span"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"YouTube Ghost Network\", \"relationship\": \"uses\", \"target\": \"Rhadamanthys Stealer\", \"evidence\": \"Some of the malware families distributed via the YouTube Ghost Network include Lumma Stealer,",
+      "action": "link kept; evidence shortened to a <=20-word verbatim span"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"YouTube Ghost Network\", \"relationship\": \"uses\", \"target\": \"StealC Stealer\", \"evidence\": \"Some of the malware families distributed via the YouTube Ghost Network include Lumma Stealer, Rhada",
+      "action": "link kept; evidence shortened to a <=20-word verbatim span"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"YouTube Ghost Network\", \"relationship\": \"uses\", \"target\": \"RedLine Stealer\", \"evidence\": \"Some of the malware families distributed via the YouTube Ghost Network include Lumma Stealer, Rhad",
+      "action": "link kept; evidence shortened to a <=20-word verbatim span"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"YouTube Ghost Network\", \"relationship\": \"uses\", \"target\": \"Phemedrone Stealer\", \"evidence\": \"Some of the malware families distributed via the YouTube Ghost Network include Lumma Stealer, R",
+      "action": "link kept; evidence shortened to a <=20-word verbatim span"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1087.002\", \"model_evidence\": \"\\\"The role-based structure enables stealthier distribution, as banned accounts can be rapidly replaced without disrupting the overall operation.\\\"\"}",
+      "action": "technique kept; non-verbatim model evidence replaced with this candidate's exact grounded retrieval_evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1204.001\", \"original_evidence_words\": 26}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1125\", \"original_evidence_words\": 22}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1583.006\", \"original_evidence_words\": 36}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1136.001\", \"original_evidence_words\": 25}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1608.002\", \"original_evidence_words\": 22}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1608.002\", \"used_by\": \"Rhadamanthys Stealer\"}",
+      "action": "technique kept; dropped: evidence does not name Rhadamanthys Stealer"
+    }
+  ],
+  "candidates": 31,
+  "candidate_details": {
+    "T1566": {
+      "name": "Phishing",
+      "definition": "Adversaries may send phishing messages to gain access to victim systems. All forms of phishing are electronically delivered social engineering. Phishing can be targeted, known as spearphishing.",
+      "retrieval_evidence": "Video-accounts, which upload phishing videos and provide descriptions containing links to download the advertised software (alternatively, the links are shared...",
+      "via": "direct",
+      "matched_chunk": 10,
+      "matched_field": "name",
+      "similarity": 0.993,
+      "report_passages": []
+    },
+    "T1593.002": {
+      "name": "Search Engines",
+      "definition": "Adversaries may use search engines to collect information about victims that can be used during targeting.",
+      "retrieval_evidence": "While some of the campaigns have abused legitimate ad networks, such as those associated with search engines like Google or Bing, others have capitalized on...",
+      "via": "direct",
+      "matched_chunk": 7,
+      "matched_field": "name",
+      "similarity": 0.989,
+      "report_passages": []
+    },
+    "T1587.001": {
+      "name": "Malware",
+      "definition": "Adversaries may develop malware and malware components that can be used during targeting.",
+      "retrieval_evidence": "\"Although all of the videos share similar descriptions and formats, if there are additional threat actors involved, they may have 'copied' or been inspired by...",
+      "via": "both",
+      "matched_chunk": 14,
+      "matched_field": "name",
+      "similarity": 0.984,
+      "report_passages": []
+    },
+    "T1588.001": {
+      "name": "Malware",
+      "definition": "Adversaries may buy, steal, or download malware that can be used during targeting. Malicious software can include payloads, droppers, post-compromise tools, backdoors, packers, and C2 protocols.",
+      "retrieval_evidence": "\"Although all of the videos share similar descriptions and formats, if there are additional threat actors involved, they may have 'copied' or been inspired by...",
+      "via": "direct",
+      "matched_chunk": 14,
+      "matched_field": "name",
+      "similarity": 0.984,
+      "report_passages": []
+    },
+    "T1078.002": {
+      "name": "Domain Accounts",
+      "definition": "Adversaries may obtain and abuse credentials of a domain account as a means of gaining Initial Access, Persistence, Privilege Escalation, or Defense Evasion.",
+      "retrieval_evidence": "This role-based structure enables stealthier distribution, as banned accounts can be rapidly replaced without disrupting the overall operation.\"",
+      "via": "direct",
+      "matched_chunk": 9,
+      "matched_field": "name",
+      "similarity": 0.98,
+      "report_passages": []
+    },
+    "T1087.002": {
+      "name": "Domain Account",
+      "definition": "Adversaries may attempt to get a listing of domain accounts.",
+      "retrieval_evidence": "This role-based structure enables stealthier distribution, as banned accounts can be rapidly replaced without disrupting the overall operation.\"",
+      "via": "direct",
+      "matched_chunk": 9,
+      "matched_field": "name",
+      "similarity": 0.97,
+      "report_passages": []
+    },
+    "T1608.005": {
+      "name": "Link Target",
+      "definition": "Adversaries may put in place resources that are referenced by a link that can be used during targeting.",
+      "retrieval_evidence": "In many of these cases, the links are concealed using URL shorteners to mask the true destination.",
+      "via": "direct",
+      "matched_chunk": 12,
+      "matched_field": "description",
+      "similarity": 0.966,
+      "report_passages": []
+    },
+    "T1078.003": {
+      "name": "Local Accounts",
+      "definition": "Adversaries may obtain and abuse credentials of a local account as a means of gaining Initial Access, Persistence, Privilege Escalation, or Defense Evasion.",
+      "retrieval_evidence": "This role-based structure enables stealthier distribution, as banned accounts can be rapidly replaced without disrupting the overall operation.\"",
+      "via": "direct",
+      "matched_chunk": 9,
+      "matched_field": "name",
+      "similarity": 0.954,
+      "report_passages": []
+    },
+    "T1608.001": {
+      "name": "Upload Malware",
+      "definition": "Adversaries may upload malware to third-party or adversary controlled infrastructure to make it accessible during targeting.",
+      "retrieval_evidence": "Video-accounts, which upload phishing videos and provide descriptions containing links to download the advertised software (alternatively, the links are shared...",
+      "via": "both",
+      "matched_chunk": 10,
+      "matched_field": "name",
+      "similarity": 0.774,
+      "report_passages": []
+    },
+    "T1546.005": {
+      "name": "Trap",
+      "definition": "Adversaries may establish persistence by executing malicious content triggered by an interrupt signal.",
+      "retrieval_evidence": "\"What looks like a helpful tutorial can actually be a polished cyber trap.",
+      "via": "direct",
+      "matched_chunk": 4,
+      "matched_field": "name",
+      "similarity": 0.31,
+      "report_passages": []
+    },
+    "T1003.002": {
+      "name": "Security Account Manager",
+      "definition": "Adversaries may attempt to extract credential material from the Security Account Manager (SAM) database either through in-memory techniques or through the Windows Registry where the SAM database is...",
+      "retrieval_evidence": "...took advantage of trust signals, including views, likes, and comments, to make malicious content seem safe,\" Eli Smadja, security research group manager at...",
+      "via": "direct",
+      "matched_chunk": 4,
+      "matched_field": "name",
+      "similarity": 0.106,
+      "report_passages": []
+    },
+    "T1484.002": {
+      "name": "Trust Modification",
+      "definition": "Adversaries may add new domain trusts, modify the properties of existing domain trusts, or otherwise change the configuration of trust relationships between domains and tenants to evade defenses...",
+      "retrieval_evidence": "\"This operation took advantage of trust signals, including views, likes, and comments, to make malicious content seem safe,\" Eli Smadja, security research group...",
+      "via": "direct",
+      "matched_chunk": 4,
+      "matched_field": "name",
+      "similarity": 0.019,
+      "report_passages": []
+    },
+    "T1204.001": {
+      "name": "Malicious Link",
+      "definition": "An adversary may rely upon a user clicking a malicious link in order to gain execution. Users may be subjected to social engineering to get them to click on a link that will lead to code execution.",
+      "retrieval_evidence": "...have been observed hijacking legitimate channels or using newly created accounts to publish tutorial-style videos with descriptions pointing to malicious links...",
+      "via": "relationship",
+      "matched_chunk": 6,
+      "matched_field": "relationship.description",
+      "similarity": 0.993,
+      "report_passages": []
+    },
+    "T1543.003": {
+      "name": "Windows Service",
+      "definition": "Adversaries may create or modify Windows services to repeatedly execute malicious payloads as part of persistence.",
+      "retrieval_evidence": "\"These networks leverage the trust inherent in legitimate accounts and the engagement mechanisms of popular platforms to orchestrate large-scale, persistent,...",
+      "via": "relationship",
+      "matched_chunk": 17,
+      "matched_field": "relationship.description",
+      "similarity": 0.989,
+      "report_passages": []
+    },
+    "T1102": {
+      "name": "Web Service",
+      "definition": "Adversaries may use an existing, legitimate external Web service as a means for relaying data to/from a compromised system.",
+      "retrieval_evidence": "The links direct users to a wide range of services like MediaFire, Dropbox, or Google Drive, or phishing pages hosted on Google Sites, Blogger, and Telegraph...",
+      "via": "relationship",
+      "matched_chunk": 11,
+      "matched_field": "relationship.description",
+      "similarity": 0.989,
+      "report_passages": []
+    },
+    "T1125": {
+      "name": "Video Capture",
+      "definition": "An adversary can leverage a computer's peripheral devices (e.g., integrated cameras or webcams) or applications (e.g., video call services) to capture video recordings for the purpose of gathering...",
+      "retrieval_evidence": "Video-accounts, which upload phishing videos and provide descriptions containing links to download the advertised software (alternatively, the links are shared...",
+      "via": "relationship",
+      "matched_chunk": 10,
+      "matched_field": "relationship.description",
+      "similarity": 0.978,
+      "report_passages": []
+    },
+    "T1036": {
+      "name": "Masquerading",
+      "definition": "Adversaries may attempt to manipulate features of their artifacts to make them appear legitimate or benign to users and/or security tools.",
+      "retrieval_evidence": "A malicious network of YouTube accounts has been observed publishing and promoting videos that lead to malware downloads, essentially abusing the popularity and...",
+      "via": "relationship",
+      "matched_chunk": 1,
+      "matched_field": "relationship.description",
+      "similarity": 0.975,
+      "report_passages": []
+    },
+    "T1135": {
+      "name": "Network Share Discovery",
+      "definition": "Adversaries may look for folders and drives shared on remote systems as a means of identifying sources of information to gather as a precursor for Collection and to identify potential systems of...",
+      "retrieval_evidence": "\"The network appears to be operating as a collective, with different threat actors distributing their malware through those accounts,\" Check Point told The...",
+      "via": "relationship",
+      "matched_chunk": 13,
+      "matched_field": "relationship.description",
+      "similarity": 0.973,
+      "report_passages": []
+    },
+    "T1583.006": {
+      "name": "Web Services",
+      "definition": "Adversaries may register for web services that can be used during targeting.",
+      "retrieval_evidence": "...services like MediaFire, Dropbox, or Google Drive, or phishing pages hosted on Google Sites, Blogger, and Telegraph that, in turn, incorporate links to download...",
+      "via": "relationship",
+      "matched_chunk": 11,
+      "matched_field": "relationship.description",
+      "similarity": 0.964,
+      "report_passages": []
+    },
+    "T1584.004": {
+      "name": "Server",
+      "definition": "Adversaries may compromise third-party servers that can be used during targeting. Use of servers allows an adversary to stage, launch, and execute an operation.",
+      "retrieval_evidence": "The scale, modularity, and sophistication of this network make it a blueprint for how threat actors now weaponize engagement tools to spread malware.\"",
+      "via": "relationship",
+      "matched_chunk": 5,
+      "matched_field": "relationship.description",
+      "similarity": 0.955,
+      "report_passages": []
+    },
+    "T1136.001": {
+      "name": "Local Account",
+      "definition": "Adversaries may create a local account to maintain access to victim systems.",
+      "retrieval_evidence": "\"The network appears to be operating as a collective, with different threat actors distributing their malware through those accounts,\" Check Point told The...",
+      "via": "relationship",
+      "matched_chunk": 13,
+      "matched_field": "relationship.description",
+      "similarity": 0.92,
+      "report_passages": []
+    },
+    "T1566.001": {
+      "name": "Spearphishing Attachment",
+      "definition": "Adversaries may send spearphishing emails with a malicious attachment in an attempt to gain access to victim systems. Spearphishing attachment is a specific variant of spearphishing.",
+      "retrieval_evidence": "The scale, modularity, and sophistication of this network make it a blueprint for how threat actors now weaponize engagement tools to spread malware.\"",
+      "via": "relationship",
+      "matched_chunk": 5,
+      "matched_field": "relationship.description",
+      "similarity": 0.9,
+      "report_passages": []
+    },
+    "T1105": {
+      "name": "Ingress Tool Transfer",
+      "definition": "Adversaries may transfer tools or other files from an external system into a compromised environment.",
+      "retrieval_evidence": "...the malware families distributed via the YouTube Ghost Network include Lumma Stealer, Rhadamanthys Stealer, StealC Stealer, RedLine Stealer, Phemedrone Stealer,...",
+      "via": "relationship",
+      "matched_chunk": 14,
+      "matched_field": "relationship.description",
+      "similarity": 0.869,
+      "report_passages": []
+    },
+    "T1584.001": {
+      "name": "Domains",
+      "definition": "Adversaries may hijack domains and/or subdomains that can be used during targeting.",
+      "retrieval_evidence": "For years, threat actors have been observed hijacking legitimate channels or using newly created accounts to publish tutorial-style videos with descriptions...",
+      "via": "relationship",
+      "matched_chunk": 6,
+      "matched_field": "relationship.description",
+      "similarity": 0.864,
+      "report_passages": []
+    },
+    "T1498": {
+      "name": "Network Denial of Service",
+      "definition": "Adversaries may perform Network Denial of Service (DoS) attacks to degrade or block the availability of targeted resources to users.",
+      "retrieval_evidence": "\"Adversaries are increasingly shifting toward more sophisticated, platform-based strategies, most notably, the deployment of Ghost Networks.\"",
+      "via": "relationship",
+      "matched_chunk": 16,
+      "matched_field": "relationship.description",
+      "similarity": 0.857,
+      "report_passages": []
+    },
+    "T1106": {
+      "name": "Native API",
+      "definition": "Adversaries may interact with the native OS application programming interface (API) to execute behaviors.",
+      "retrieval_evidence": "...of malware distribution methods demonstrates the remarkable adaptability and resourcefulness of threat actors in bypassing conventional security defenses,\"...",
+      "via": "relationship",
+      "matched_chunk": 16,
+      "matched_field": "relationship.description",
+      "similarity": 0.849,
+      "report_passages": []
+    },
+    "T1584.008": {
+      "name": "Network Devices",
+      "definition": "Adversaries may compromise third-party network devices that can be used during targeting.",
+      "retrieval_evidence": "The campaign leverages hacked accounts and replaces their content with \"malicious\" videos that are centred around pirated software and Roblox game cheats to...",
+      "via": "relationship",
+      "matched_chunk": 3,
+      "matched_field": "relationship.description",
+      "similarity": 0.73,
+      "report_passages": []
+    },
+    "T1005": {
+      "name": "Data from Local System",
+      "definition": "Adversaries may search local system sources, such as file systems, configuration files, local databases, virtual machine files, or process memory, to find files of interest and sensitive data prior...",
+      "retrieval_evidence": "The campaign leverages hacked accounts and replaces their content with \"malicious\" videos that are centred around pirated software and Roblox game cheats to...",
+      "via": "relationship",
+      "matched_chunk": 3,
+      "matched_field": "relationship.description",
+      "similarity": 0.688,
+      "report_passages": []
+    },
+    "T1036.004": {
+      "name": "Masquerade Task or Service",
+      "definition": "Adversaries may attempt to manipulate the name of a task or service to make it appear legitimate or benign.",
+      "retrieval_evidence": "Google has since stepped in to remove a majority of these videos.",
+      "via": "relationship",
+      "matched_chunk": 2,
+      "matched_field": "relationship.description",
+      "similarity": 0.231,
+      "report_passages": []
+    },
+    "T1608.002": {
+      "name": "Upload Tool",
+      "definition": "Adversaries may upload tools to third-party or adversary controlled infrastructure to make it accessible during targeting. Tools can be open or closed source, free or commercial.",
+      "retrieval_evidence": "A channel named @Sound_Writer (9,690 subscribers), which has been compromised for over a year to upload cryptocurrency software videos to deploy Rhadamanthys.",
+      "via": "relationship",
+      "matched_chunk": 15,
+      "matched_field": "relationship.description",
+      "similarity": 0.089,
+      "report_passages": []
+    },
+    "T1102.001": {
+      "name": "Dead Drop Resolver",
+      "definition": "Adversaries may use an existing, legitimate external Web service to host information that points to additional command and control (C2) infrastructure.",
+      "retrieval_evidence": "It has been codenamed the YouTube Ghost Network by Check Point.",
+      "via": "relationship",
+      "matched_chunk": 2,
+      "matched_field": "relationship.description",
+      "similarity": 0.063,
+      "report_passages": []
+    }
+  },
+  "raw_supported": 15,
+  "accepted_supported": 11,
+  "batch_stats": {
+    "batch_size": 5,
+    "batch_count": 7,
+    "batches": [
+      {
+        "batch": 1,
+        "candidate_ids": [
+          "T1566",
+          "T1593.002",
+          "T1587.001",
+          "T1588.001",
+          "T1078.002"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 2,
+        "candidate_ids": [
+          "T1087.002",
+          "T1608.005",
+          "T1078.003",
+          "T1608.001",
+          "T1546.005"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 3,
+        "candidate_ids": [
+          "T1003.002",
+          "T1484.002",
+          "T1204.001",
+          "T1543.003",
+          "T1102"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 4,
+        "candidate_ids": [
+          "T1125",
+          "T1036",
+          "T1135",
+          "T1583.006",
+          "T1584.004"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 5,
+        "candidate_ids": [
+          "T1136.001",
+          "T1566.001",
+          "T1105",
+          "T1584.001",
+          "T1498"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 6,
+        "candidate_ids": [
+          "T1106",
+          "T1584.008",
+          "T1005",
+          "T1036.004",
+          "T1608.002"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 7,
+        "candidate_ids": [
+          "T1102.001"
+        ],
+        "attempts": 1,
+        "issues": []
+      }
+    ]
+  }
+}

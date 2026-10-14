@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "H:\CTI-Phase2-v2\e2e_eval.py", line 171, in main
+    result = run_one(report, text, name, out_dir)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "H:\CTI-Phase2-v2\e2e_eval.py", line 80, in run_one
+    draft = analyze_report.analyze_report_extract(text, entities, context)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "H:\CTI-Phase2-v2\analyze_report.py", line 1262, in analyze_report_extract
+    return extract_report.run_extraction(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "H:\CTI-Phase2-v2\extract_report.py", line 1645, in run_extraction
+    meta_form = _call_json(
+                ^^^^^^^^^^^
+  File "H:\CTI-Phase2-v2\extract_report.py", line 1403, in _call_json
+    raw = call_llm(prompt)
+          ^^^^^^^^^^^^^^^^
+  File "H:\CTI-Phase2-v2\analyze_report.py", line 781, in call_ollama
+    body = _collect_ollama_stream(response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "H:\CTI-Phase2-v2\analyze_report.py", line 626, in _collect_ollama_stream
+    raise RuntimeError(
+RuntimeError: Ollama returned an API error: prediction aborted, token repeat limit reached

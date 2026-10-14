@@ -1,0 +1,102 @@
+{
+  "report": "P08",
+  "config": "baseline",
+  "candidates": 23,
+  "candidate_ids": [
+    "T1102.002",
+    "T1102.003",
+    "T1219.001",
+    "T1105",
+    "T1555.003",
+    "T1008",
+    "T1567",
+    "T1053.005",
+    "T1069.002",
+    "T1106",
+    "T1091",
+    "T1584",
+    "T1583.003",
+    "T1132.001",
+    "T1573.001",
+    "T1095",
+    "T1518",
+    "T1560.001",
+    "T1071.001",
+    "T1027.015",
+    "T1588.002",
+    "T1572",
+    "T1090"
+  ],
+  "raw_supported": 16,
+  "techniques": [
+    {
+      "technique_id": "T1102.002",
+      "name": "Bidirectional Communication",
+      "evidence": "also said to have staged encrypted commands and payloads in social media profiles, both domestic and foreign, while also conducting"
+    },
+    {
+      "technique_id": "T1555.003",
+      "name": "Credentials from Web Browsers",
+      "evidence": "SharpChrome.exe, to extract passwords and cookies from Google Chrome and Microsoft Edge browsers."
+    },
+    {
+      "technique_id": "T1008",
+      "name": "Fallback Channels",
+      "evidence": "Many tools are also configured to work in server mode, waiting for attackers to connect to an infected host."
+    },
+    {
+      "technique_id": "T1567",
+      "name": "Exfiltration Over Web Service",
+      "evidence": "In addition, the grouping exfiltrates data through Yandex's cloud storage."
+    },
+    {
+      "technique_id": "T1053.005",
+      "name": "Scheduled Task",
+      "evidence": "Persistence is achieved by setting up scheduled tasks that mimic legitimate applications, such as Yandex Disk and Google Chrome."
+    },
+    {
+      "technique_id": "T1091",
+      "name": "Replication Through Removable Media",
+      "evidence": "attack targeting an IT company, APT31 breached its network as far back as late 2022, before escalating the activity coinciding"
+    },
+    {
+      "technique_id": "T1583.003",
+      "name": "Virtual Private Server",
+      "evidence": "attacks aimed at Russia are characterized by the use of legitimate cloud services, mainly those prevalent in the country, like"
+    },
+    {
+      "technique_id": "T1095",
+      "name": "Non-Application Layer Protocol",
+      "evidence": "LocalPlugX, a variant of PlugX that's used to spread within the local network, rather than to communicate with C2."
+    },
+    {
+      "technique_id": "T1560.001",
+      "name": "Archive via Utility",
+      "evidence": "The Russian cybersecurity company also said it identified a ZIP archive lure that masqueraded as a report from the Ministry"
+    },
+    {
+      "technique_id": "T1071.001",
+      "name": "Web Protocols",
+      "evidence": "AufTime, a Linux backdoor that uses the wolfSSL library to communicate with C2."
+    },
+    {
+      "technique_id": "T1572",
+      "name": "Protocol Tunneling",
+      "evidence": "Tailscale VPN, to create an encrypted tunnel and set up a peer-to-peer (P2P) network between the compromised host and their"
+    }
+  ],
+  "rag_info": {
+    "max_chars": 24000,
+    "used_chars": 11628,
+    "within_budget": true,
+    "techniques_total": 23,
+    "techniques_included": 23,
+    "techniques_omitted": [],
+    "procedures_total": 0,
+    "procedures_included": 0,
+    "attack_pattern_chars": 11128,
+    "relationship_chars": 0
+  },
+  "retrieval_seconds": 9.2,
+  "llm_seconds": 1005.9
+}
