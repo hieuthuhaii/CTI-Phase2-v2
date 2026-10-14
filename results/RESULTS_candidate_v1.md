@@ -64,3 +64,23 @@ measured AFTER the per-chunk Top-3 selection, not on the raw dense pool. The raw
 dense pool (Top-15 per unit and channel, before the CrossEncoder) already contains
 63/69 = 91.3% of the strict techniques at their evidence chunks. The bottleneck is the
 CrossEncoder ranking / Top-3 selection, not dense recall.
+
+## Supplementary experiment: hybrid BM25 + dense (2026-10-14)
+
+Pre-registered go/no-go (`bm25_probe.py`): raw pool strict recall at evidence chunks
+dense 91.3% -> dense+BM25 97.1% (+5.8 points >= +5 threshold) -> full run.
+Config `mg_all_bm25` (= mg_all + BM25 Top-15 per unit and channel, bge-reranker-base).
+Raw output: `debug/benchmark_bge_bm25.txt|json`.
+
+| metric | mg_all bge | mg_all_bm25 bge |
+|---|---|---|
+| Macro Evidence-Aligned Recall | 44.3% | 48.4% |
+| Micro Evidence-Aligned Recall | 47.8% (33/69) | 52.2% (36/69) |
+| Micro Candidate Recall | 62.3% | 63.8% |
+| Mean candidates / report | 25.9 | 26.1 |
+| N01 candidates | 38 | 36 |
+
+McNemar: mg_all bge vs hybrid 2 vs 5, p = 0.45 (not significant);
+baseline vs hybrid 5 vs 20, p = 0.004. Retrieval time of the hybrid run is not
+comparable (4 threads, shared CPU with the end-to-end run).
+Treated as an exploratory result: second experiment on the same test set.

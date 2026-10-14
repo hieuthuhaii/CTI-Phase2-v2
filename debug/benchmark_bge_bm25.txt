@@ -1,0 +1,65 @@
+[RAG] Loading embedding model...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 1545.62it/s]
+[RAG] Loading Chroma DB...
+[RAG] Loading original MITRE ATT&CK objects...
+[RAG] Ready.
+[RERANK] Loading cross-encoder: BAAI/bge-reranker-base
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:   5%|▍         | 10/201 [00:00<00:01, 95.76it/s]Loading weights:  11%|█▏        | 23/201 [00:00<00:01, 109.66it/s]Loading weights:  21%|██        | 42/201 [00:00<00:01, 137.86it/s]Loading weights:  28%|██▊       | 56/201 [00:00<00:01, 125.34it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 396.62it/s]
+[REPORT] P01 2500-truesightsys-driver-variants__a9d1fc4b02.txt  chunks=12 strict=4
+    mg_all_bm25 cand= 24 pool= 24 omitted=  0 candRec=2/4 aligned=2 matched=1 1277.6s
+[REPORT] P02 3000-youtube-videos-exposed-as-malware__47a7dfe62d.txt  chunks=17 strict=2
+    mg_all_bm25 cand= 32 pool= 32 omitted=  0 candRec=1/2 aligned=1 matched=1 1523.5s
+[REPORT] P03 5000-phishing-pdfs-on-260-domains__2e752cede0.txt  chunks=12 strict=7
+    mg_all_bm25 cand= 26 pool= 26 omitted=  0 candRec=3/7 aligned=2 matched=1 1086.9s
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (263 > 256). Running this sequence through the model will result in indexing errors
+[REPORT] P04 a-look-at-the-20202022-atmpos-malware-landscape--securelist__6fa702ada6.txt  chunks=42 strict=4
+    mg_all_bm25 cand= 39 pool= 63 omitted= 24 candRec=1/4 aligned=0 matched=0 3608.5s
+[REPORT] P05 andoryu-botnet-exploits-critical-ruckus__072f90dd96.txt  chunks=9 strict=6
+    mg_all_bm25 cand= 18 pool= 18 omitted=  0 candRec=3/6 aligned=3 matched=3 693.5s
+[REPORT] P06 black-cat-behind-seo-poisoning-malware__55744ceb33.txt  chunks=8 strict=7
+    mg_all_bm25 cand= 21 pool= 21 omitted=  0 candRec=7/7 aligned=6 matched=4 690.8s
+[REPORT] P07 charming-kittens-new-bellaciao-malware__1bd1cb86cd.txt  chunks=11 strict=7
+    mg_all_bm25 cand= 26 pool= 26 omitted=  0 candRec=6/7 aligned=4 matched=4 993.3s
+[REPORT] P08 china-linked-apt31-launches-stealthy__697e79ab41.txt  chunks=18 strict=13
+    mg_all_bm25 cand= 35 pool= 46 omitted= 11 candRec=9/13 aligned=8 matched=7 1118.1s
+[REPORT] P09 chinese-hackers-exploit-trimble__db7f35ae25.txt  chunks=6 strict=7
+    mg_all_bm25 cand= 12 pool= 12 omitted=  0 candRec=3/7 aligned=3 matched=3 532.6s
+[REPORT] P10 P10_china_apt_india_hong_kong_dedup.txt  chunks=11 strict=12
+    mg_all_bm25 cand= 28 pool= 28 omitted=  0 candRec=9/12 aligned=7 matched=7 1068.0s
+[REPORT] N01 4-steps-to-mature-your-threat-intelligence-program--crowdstrike__99f85d4557.txt  chunks=25 strict=0
+    mg_all_bm25 cand= 36 pool= 36 omitted=  0 candRec=0/0 aligned=0 matched=0 1727.3s
+
+CrossEncoder: BAAI/bge-reranker-base
+Per report: aligned_any / strict GT   (candidates in brackets)
+report       chunks  GT mg_all_bm25
+P01              12   4    2/4 (24)
+P02              17   2    1/2 (32)
+P03              12   7    2/7 (26)
+P04              42   4    0/4 (39)
+P05               9   6    3/6 (18)
+P06               8   7    6/7 (21)
+P07              11   7    4/7 (26)
+P08              18  13   8/13 (35)
+P09               6   7    3/7 (12)
+P10              11  12   7/12 (28)
+N01              25   0      - (36)
+
+Positive reports scored: 10, strict GT: 69
+Macro Candidate Recall                 59.1%
+Macro Evidence-Aligned Recall          48.4%
+Micro Candidate Recall                 63.8%
+Micro Evidence-Aligned Recall          52.2%
+Micro matched-chunk aligned            44.9%
+Micro pool recall (no budget)          65.2%
+Micro pool aligned (no budget)         53.6%
+Mean candidates / report                26.1
+Total omitted by budget                   35
+REVIEW techniques retrieved               13
+Total retrieval seconds                12593
+N01 candidates (neg. control)             36
+
+Missed strict techniques (not aligned) per config:
+  [mg_all_bm25] 33: P01:T1211, P01:T1036.008, P02:T1586.001, P03:T1608.006, P03:T1204.001, P03:T1218.005, P03:T1027.013, P03:T1497.003, P04:T1656, P04:T1204.002, P04:T1027, P04:T1005, P05:T1190, P05:T1498, P05:T1496, P06:T1204.001, P07:T1562.001, P07:T1105, P07:T1572, P08:T1036.004, P08:T1083, P08:T1573, P08:T1572, P08:T1105, P09:T1190, P09:T1074.001, P09:T1059.001, P09:T1105, P10:T1204.002, P10:T1105, P10:T1027, P10:T1036.005, P10:T1113
+
+[OK] JSON saved: H:\CTI-Phase2-v2\debug\benchmark_bge_bm25.json
