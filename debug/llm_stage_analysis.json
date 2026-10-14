@@ -1,0 +1,1306 @@
+{
+  "baseline": {
+    "gt_candidates": {
+      "ACCEPTED": 13,
+      "GUARD_REJECTED": 4,
+      "LLM_FALSE(hint ok)": 3,
+      "LLM_FALSE(hint wrong chunk)": 5
+    },
+    "decisions": {
+      "supported_true": 70,
+      "supported_false": 159
+    },
+    "false_accepts": {
+      "OTHER": 36,
+      "FAMILY": 5
+    },
+    "accepted_evidence_status": {
+      "model_trimmed": 34,
+      "model": 20
+    },
+    "guard_reasons": {
+      "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passag": 3,
+      "evidence is not a verbatim report passage and candidate retrieval_evidence was absent, tru": 1
+    },
+    "lost": [
+      {
+        "report": "P01",
+        "technique": "T1105",
+        "name": "Ingress Tool Transfer",
+        "kind": "GUARD_REJECTED",
+        "matched_chunk": 6,
+        "gt_chunks": [
+          6
+        ],
+        "retrieval_evidence": "The second-stage malware then proceeds to retrieve another malware that, in turn, loads the EDR-killer module and the Gh0st RAT malware.",
+        "model_evidence": "The second-stage malware then proceeds to retrieve another malware that, in turn, loads the EDR-killer module and the Gh0st RAT malware.",
+        "guard_reasons": [
+          "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+        ]
+      },
+      {
+        "report": "P03",
+        "technique": "T1027.013",
+        "name": "Encrypted/Encoded File",
+        "kind": "LLM_FALSE(hint ok)",
+        "matched_chunk": 11,
+        "gt_chunks": [
+          11
+        ],
+        "retrieval_evidence": "The disclosures come as stealer malware like Vidar and Atomic macOS Stealer (AMOS) are being distributed using the ClickFix method via lures for the DeepSeek...",
+        "model_evidence": "",
+        "guard_reasons": []
+      },
+      {
+        "report": "P04",
+        "technique": "T1005",
+        "name": "Data from Local System",
+        "kind": "LLM_FALSE(hint wrong chunk)",
+        "matched_chunk": 3,
+        "gt_chunks": [
+          30
+        ],
+        "retrieval_evidence": "PoS terminals are attacked just as often: few people give a thought to the fact that these machines need protection, as they hold the key to the bank accounts..",
+        "model_evidence": "",
+        "guard_reasons": []
+      },
+      {
+        "report": "P05",
+        "technique": "T1105",
+        "name": "Ingress Tool Transfer",
+        "kind": "LLM_FALSE(hint wrong chunk)",
+        "matched_chunk": 4,
+        "gt_chunks": [
+          3
+        ],
+        "retrieval_evidence": "The malware, for its part, also establishes contact with a C2 server and awaits further instructions to launch a DDoS attack against targets of interest using..",
+        "model_evidence": "",
+        "guard_reasons": []
+      },
+      {
+        "report": "P06",
+        "technique": "T1583.001",
+        "name": "Domains",
+        "kind": "GUARD_REJECTED",
+        "matched_chunk": 5,
+        "gt_chunks": [
+          4
+        ],
+        "retrieval_evidence": "The inclusion of \"cn\" in the domain names indicates that the threat actors are specifically going after Chinese users who may be looking for such tools via...",
+        "model_evidence": "\"cn-notepadplusplus[.]com\" and other domains indicate the threat actors are specifically going after Chinese users.",
+        "guard_reasons": [
+          "evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+        ]
+      },
+      {
+        "report": "P07",
+        "technique": "T1543.003",
+        "name": "Windows Service",
+        "kind": "LLM_FALSE(hint wrong chunk)",
+        "matched_chunk": 3,
+        "gt_chunks": [
+          6
+        ],
+        "retrieval_evidence": "Over the years, the group has utilized various means to deploy backdoors in systems belonging to a wide range of industry verticals.",
+        "model_evidence": "",
+        "guard_reasons": []
+      },
+      {
+        "report": "P07",
+        "technique": "T1105",
+        "name": "Ingress Tool Transfer",
+        "kind": "GUARD_REJECTED",
+        "matched_chunk": 8,
+        "gt_chunks": [
+          6
+        ],
+        "retrieval_evidence": "The result is additional malware dropped via hard-coded instructions rather than traditional download.\"",
+        "model_evidence": "BellaCiao is notable for performing a DNS request every 24 hours to resolve a subdomain to an IP address that's subsequently parsed to extract the commands to b",
+        "guard_reasons": [
+          "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+        ]
+      },
+      {
+        "report": "P08",
+        "technique": "T1105",
+        "name": "Ingress Tool Transfer",
+        "kind": "GUARD_REJECTED",
+        "matched_chunk": 18,
+        "gt_chunks": [
+          12
+        ],
+        "retrieval_evidence": "...same time, attackers downloaded files and collected confidential information from devices, including passwords from mailboxes and internal services of victim",
+        "model_evidence": "At the same time, attackers downloaded files and collected confidential information from devices, including passwords from mailboxes and internal services of vi",
+        "guard_reasons": [
+          "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+        ]
+      },
+      {
+        "report": "P08",
+        "technique": "T1132.001",
+        "name": "Standard Encoding",
+        "kind": "LLM_FALSE(hint ok)",
+        "matched_chunk": 13,
+        "gt_chunks": [
+          13
+        ],
+        "retrieval_evidence": "VtChatter, a tool that uses Base64-encoded comments to a text file hosted on VirusTotal as a two-way C2 channel every two hours.",
+        "model_evidence": "",
+        "guard_reasons": []
+      },
+      {
+        "report": "P09",
+        "technique": "T1190",
+        "name": "Exploit Public-Facing Application",
+        "kind": "LLM_FALSE(hint wrong chunk)",
+        "matched_chunk": 3,
+        "gt_chunks": [
+          1
+        ],
+        "retrieval_evidence": "...8.6) refers to the deserialization of untrusted data vulnerability affecting the GIS-centric asset management software that could enable remote code executio",
+        "model_evidence": "",
+        "guard_reasons": []
+      },
+      {
+        "report": "P09",
+        "technique": "T1505.003",
+        "name": "Web Shell",
+        "kind": "LLM_FALSE(hint ok)",
+        "matched_chunk": 5,
+        "gt_chunks": [
+          5
+        ],
+        "retrieval_evidence": "...Cityworks application results in the threat actors conducting preliminary reconnaissance to identify and fingerprint the server, and then dropping web shells",
+        "model_evidence": "",
+        "guard_reasons": []
+      },
+      {
+        "report": "P09",
+        "technique": "T1105",
+        "name": "Ingress Tool Transfer",
+        "kind": "LLM_FALSE(hint wrong chunk)",
+        "matched_chunk": 4,
+        "gt_chunks": [
+          6
+        ],
+        "retrieval_evidence": "...to indicators of compromise (IoCs) released by Trimble, the vulnerability has been exploited to deliver a Rust-based loader that launches Cobalt Strike and a",
+        "model_evidence": "",
+        "guard_reasons": []
+      }
+    ],
+    "false_accept_rows": [
+      {
+        "report": "P01",
+        "technique": "T1068",
+        "name": "Exploitation for Privilege Escalation",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "module employs the BYOVD technique to abuse the susceptible driver for the purpose of terminating processes related to certain security"
+      },
+      {
+        "report": "P01",
+        "technique": "T1588.001",
+        "name": "Malware",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "loader called DBatLoader that was found to have utilized the truesight.sys driver to kill security solutions before delivering the Remcos"
+      },
+      {
+        "report": "P01",
+        "technique": "T1562",
+        "name": "Impair Defenses",
+        "kind": "FAMILY",
+        "evidence_status": "model",
+        "evidence": "The EDR-killer module was first detected and recorded in June 2024."
+      },
+      {
+        "report": "P01",
+        "technique": "T1112",
+        "name": "Modify Registry",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "The samples act as a downloader, dropping the legacy version of the Truesight driver, as well as the next-stage payload"
+      },
+      {
+        "report": "P02",
+        "technique": "T1585.001",
+        "name": "Social Media Accounts",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "Video-accounts, which upload phishing videos and provide descriptions containing links to download the advertised software (alternatively, the links are shared"
+      },
+      {
+        "report": "P02",
+        "technique": "T1598.003",
+        "name": "Spearphishing Link",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "Post-accounts, which are responsible for publishing community messages and posts containing links to external sites."
+      },
+      {
+        "report": "P02",
+        "technique": "T1598.001",
+        "name": "Spearphishing Service",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "operation took advantage of trust signals, including views, likes, and comments, to make malicious content seem safe,\" Eli Smadja, security"
+      },
+      {
+        "report": "P02",
+        "technique": "T1587.001",
+        "name": "Malware",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "The network appears to be operating as a collective, with different threat actors distributing their malware through those accounts."
+      },
+      {
+        "report": "P02",
+        "technique": "T1189",
+        "name": "Drive-by Compromise",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "A malicious network of YouTube accounts has been observed publishing and promoting videos that lead to malware downloads, essentially abusing"
+      },
+      {
+        "report": "P02",
+        "technique": "T1608.002",
+        "name": "Upload Tool",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "campaign leverages hacked accounts and replaces their content with \"malicious\" videos that are centred around pirated software and Roblox game"
+      },
+      {
+        "report": "P03",
+        "technique": "T1572",
+        "name": "Protocol Tunneling",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "SOCKS5 backconnect feature to existing Lumma infections, or any malware for that matter, is highly lucrative for threat actors,\" Infrawatch..."
+      },
+      {
+        "report": "P03",
+        "technique": "T1090",
+        "name": "Proxy",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "In early 2024, the malware operators announced an integration with a Golang-based proxy malware named GhostSocks."
+      },
+      {
+        "report": "P03",
+        "technique": "T1059.003",
+        "name": "Windows Command Shell",
+        "kind": "FAMILY",
+        "evidence_status": "model_trimmed",
+        "evidence": "verification page that employs the ClickFix technique to deceive the victim into running an MSHTA command that executes the stealer"
+      },
+      {
+        "report": "P03",
+        "technique": "T1598.003",
+        "name": "Spearphishing Link",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "Phishing attacks have also been spotted abusing a JavaScript obfuscation method that uses invisible Unicode characters to represent binary values,"
+      },
+      {
+        "report": "P03",
+        "technique": "T1027.010",
+        "name": "Command Obfuscation",
+        "kind": "FAMILY",
+        "evidence_status": "model_trimmed",
+        "evidence": "Unicode filler characters, specifically Hangul half-width (U+FFA0) and Hangul full-width (U+3164), to represent the binary values 0 and 1, respectively"
+      },
+      {
+        "report": "P04",
+        "technique": "T1681",
+        "name": "Search Threat Vendor Data",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "the number of affected ATMs and PoS terminals, geography of attacks and threat families used by cybercriminals to target victims."
+      },
+      {
+        "report": "P04",
+        "technique": "T1657",
+        "name": "Financial Theft",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "Successful vaccination programs and the lifting of COVID restrictions have allowed consumers to go back to their familiar lifestyles, and"
+      },
+      {
+        "report": "P04",
+        "technique": "T1110.002",
+        "name": "Password Cracking",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "By cracking an ATM or PoS terminal, attackers can obtain tens of thousands of dollars overnight."
+      },
+      {
+        "report": "P04",
+        "technique": "T1110",
+        "name": "Brute Force",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "By cracking an ATM or PoS terminal, attackers can obtain tens of thousands of dollars overnight."
+      },
+      {
+        "report": "P04",
+        "technique": "T1562.001",
+        "name": "Disable or Modify Tools",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "HydraPoS and AbaddonPoS account for roughly 71% of all ATM/PoS malware detections."
+      },
+      {
+        "report": "P04",
+        "technique": "T1587.001",
+        "name": "Malware",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "Despite the drop during the pandemic, attackers have stepped up their activities again in the last two years: attacks and"
+      },
+      {
+        "report": "P04",
+        "technique": "T1082",
+        "name": "System Information Discovery",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "HydraPoS has not been seen releasing new versions recently, yet it holds a strong leading position in our rankings of"
+      },
+      {
+        "report": "P04",
+        "technique": "T1120",
+        "name": "Peripheral Device Discovery",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "the first eight months of 2022, the number of unique devices affected by ATM/PoS malware grew by 19% as compared"
+      },
+      {
+        "report": "P04",
+        "technique": "T1027.002",
+        "name": "Software Packing",
+        "kind": "FAMILY",
+        "evidence_status": "model",
+        "evidence": "HydraPOS combines several pieces of malware, with hundreds of different builds and versions, and a handful of legitimate third-party tools."
+      },
+      {
+        "report": "P04",
+        "technique": "T1190",
+        "name": "Exploit Public-Facing Application",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "HydraPOS combines several pieces of malware, with hundreds of different builds and versions, and a handful of legitimate third-party tools."
+      },
+      {
+        "report": "P04",
+        "technique": "T1588.001",
+        "name": "Malware",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "Prilex was recently reported to be sold as malware-as-a-service (MaaS)."
+      },
+      {
+        "report": "P05",
+        "technique": "T1090.002",
+        "name": "External Proxy",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "\"It contains DDoS attack modules for different protocols and communicates with its command-and-control server using SOCKS5 proxies,\" Fortinet FortiGuard Labs..."
+      },
+      {
+        "report": "P05",
+        "technique": "T1041",
+        "name": "Exfiltration Over C2 Channel",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "its part, also establishes contact with a C2 server and awaits further instructions to launch a DDoS attack against targets"
+      },
+      {
+        "report": "P05",
+        "technique": "T1068",
+        "name": "Exploitation for Privilege Escalation",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "Andoryu has been found to exploit a now-patched critical security flaw in the Ruckus Wireless Admin panel to break into"
+      },
+      {
+        "report": "P06",
+        "technique": "T1189",
+        "name": "Drive-by Compromise",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "After visiting these high-ranking phishing pages, users are lured by carefully constructed download pages, attempting to download software installation packages"
+      },
+      {
+        "report": "P07",
+        "technique": "T1027",
+        "name": "Obfuscated Files or Information",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "known as 'tailored' malware, is generally harder to detect because it is specifically crafted to evade detection and contains unique"
+      },
+      {
+        "report": "P07",
+        "technique": "T1587.001",
+        "name": "Malware",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "U.S., Europe, the Middle East and India with a novel malware dubbed BellaCiao, adding to its ever-expanding list of custom"
+      },
+      {
+        "report": "P08",
+        "technique": "T1008",
+        "name": "Fallback Channels",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "Many tools are also configured to work in server mode, waiting for attackers to connect to an infected host."
+      },
+      {
+        "report": "P08",
+        "technique": "T1567",
+        "name": "Exfiltration Over Web Service",
+        "kind": "FAMILY",
+        "evidence_status": "model",
+        "evidence": "In addition, the grouping exfiltrates data through Yandex's cloud storage."
+      },
+      {
+        "report": "P08",
+        "technique": "T1091",
+        "name": "Replication Through Removable Media",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "attack targeting an IT company, APT31 breached its network as far back as late 2022, before escalating the activity coinciding"
+      },
+      {
+        "report": "P08",
+        "technique": "T1583.003",
+        "name": "Virtual Private Server",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "attacks aimed at Russia are characterized by the use of legitimate cloud services, mainly those prevalent in the country, like"
+      },
+      {
+        "report": "P08",
+        "technique": "T1095",
+        "name": "Non-Application Layer Protocol",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "LocalPlugX, a variant of PlugX that's used to spread within the local network, rather than to communicate with C2."
+      },
+      {
+        "report": "P08",
+        "technique": "T1560.001",
+        "name": "Archive via Utility",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "The Russian cybersecurity company also said it identified a ZIP archive lure that masqueraded as a report from the Ministry"
+      },
+      {
+        "report": "P08",
+        "technique": "T1071.001",
+        "name": "Web Protocols",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "AufTime, a Linux backdoor that uses the wolfSSL library to communicate with C2."
+      },
+      {
+        "report": "P09",
+        "technique": "T1203",
+        "name": "Exploitation for Client Execution",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "UAT-6382 successfully exploited CVE-2025-0944, conducted reconnaissance, and rapidly deployed a variety of web shells and custom-made malware to maintain..."
+      },
+      {
+        "report": "P09",
+        "technique": "T1119",
+        "name": "Automated Collection",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "UAT-6382 enumerated multiple directories on servers of interest to identify files of interest to them and then staged them in"
+      }
+    ]
+  },
+  "mg_all_bge": {
+    "gt_candidates": {
+      "ACCEPTED": 20,
+      "GUARD_REJECTED": 4,
+      "LLM_FALSE(hint wrong chunk)": 6,
+      "LLM_FALSE(hint ok)": 5
+    },
+    "decisions": {
+      "supported_true": 111,
+      "supported_false": 181
+    },
+    "false_accepts": {
+      "OTHER": 62,
+      "REVIEW": 3,
+      "FAMILY": 4
+    },
+    "accepted_evidence_status": {
+      "model_trimmed": 46,
+      "model": 41,
+      "rag_fallback": 2
+    },
+    "guard_reasons": {
+      "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passag": 4
+    },
+    "lost": [
+      {
+        "report": "P01",
+        "technique": "T1105",
+        "name": "Ingress Tool Transfer",
+        "kind": "GUARD_REJECTED",
+        "matched_chunk": 6,
+        "gt_chunks": [
+          6
+        ],
+        "retrieval_evidence": "The second-stage malware then proceeds to retrieve another malware that, in turn, loads the EDR-killer module and the Gh0st RAT malware.",
+        "model_evidence": "The second-stage malware then proceeds to retrieve another malware that, in turn, loads the EDR-killer module and the Gh0st RAT malware.",
+        "guard_reasons": [
+          "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+        ]
+      },
+      {
+        "report": "P04",
+        "technique": "T1005",
+        "name": "Data from Local System",
+        "kind": "LLM_FALSE(hint wrong chunk)",
+        "matched_chunk": 6,
+        "gt_chunks": [
+          30
+        ],
+        "retrieval_evidence": "Specifically, we looked at the number of affected ATMs and PoS terminals, geography of attacks and threat families used by cybercriminals to target victims.",
+        "model_evidence": "",
+        "guard_reasons": []
+      },
+      {
+        "report": "P05",
+        "technique": "T1105",
+        "name": "Ingress Tool Transfer",
+        "kind": "LLM_FALSE(hint wrong chunk)",
+        "matched_chunk": 6,
+        "gt_chunks": [
+          3
+        ],
+        "retrieval_evidence": "Fortinet said it detected the latest iteration of the RapperBot miner activity in January 2023, with the attacks delivering a Bash shell script that, in turn,..",
+        "model_evidence": "",
+        "guard_reasons": []
+      },
+      {
+        "report": "P05",
+        "technique": "T1110",
+        "name": "Brute Force",
+        "kind": "LLM_FALSE(hint ok)",
+        "matched_chunk": 5,
+        "gt_chunks": [
+          5
+        ],
+        "retrieval_evidence": "...have primarily focused on brute-forcing IoT devices with weak or default SSH or Telnet credentials to expand the botnet's footprint for launching DDoS attack",
+        "model_evidence": "",
+        "guard_reasons": []
+      },
+      {
+        "report": "P06",
+        "technique": "T1574.001",
+        "name": "DLL",
+        "kind": "LLM_FALSE(hint ok)",
+        "matched_chunk": 6,
+        "gt_chunks": [
+          6
+        ],
+        "retrieval_evidence": "The shortcut acts as the entry point for side-loading a malicious DLL that, in turn, launches the backdoor.",
+        "model_evidence": "",
+        "guard_reasons": []
+      },
+      {
+        "report": "P06",
+        "technique": "T1056.001",
+        "name": "Keylogging",
+        "kind": "GUARD_REJECTED",
+        "matched_chunk": 7,
+        "gt_chunks": [
+          7
+        ],
+        "retrieval_evidence": "...allowing it to steal web browser data, log keystrokes, extract clipboard contents, and other valuable information from the compromised host.",
+        "model_evidence": "\"The malware establishes contact with a hard-coded remote server, allowing it to steal web browser data, log keystrokes, extract clipboard contents, and other v",
+        "guard_reasons": [
+          "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+        ]
+      },
+      {
+        "report": "P06",
+        "technique": "T1115",
+        "name": "Clipboard Data",
+        "kind": "LLM_FALSE(hint ok)",
+        "matched_chunk": 7,
+        "gt_chunks": [
+          7
+        ],
+        "retrieval_evidence": "...allowing it to steal web browser data, log keystrokes, extract clipboard contents, and other valuable information from the compromised host.",
+        "model_evidence": "",
+        "guard_reasons": []
+      },
+      {
+        "report": "P07",
+        "technique": "T1059.001",
+        "name": "PowerShell",
+        "kind": "LLM_FALSE(hint ok)",
+        "matched_chunk": 6,
+        "gt_chunks": [
+          6
+        ],
+        "retrieval_evidence": "A successful breach is followed by the threat actor attempting to disable Microsoft Defender using a PowerShell command and establishing persistence on the host",
+        "model_evidence": "",
+        "guard_reasons": []
+      },
+      {
+        "report": "P07",
+        "technique": "T1543.003",
+        "name": "Windows Service",
+        "kind": "GUARD_REJECTED",
+        "matched_chunk": 6,
+        "gt_chunks": [
+          6
+        ],
+        "retrieval_evidence": "...is followed by the threat actor attempting to disable Microsoft Defender using a PowerShell command and establishing persistence on the host via a service...",
+        "model_evidence": "A successful breach is followed by the threat actor attempting to disable Microsoft Defender using a PowerShell command and establishing persistence on the host",
+        "guard_reasons": [
+          "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+        ]
+      },
+      {
+        "report": "P07",
+        "technique": "T1105",
+        "name": "Ingress Tool Transfer",
+        "kind": "GUARD_REJECTED",
+        "matched_chunk": 1,
+        "gt_chunks": [
+          6
+        ],
+        "retrieval_evidence": "Discovered by Bitdefender Labs, BellaCiao is a \"personalized dropper\" that's capable of delivering other malware payloads onto a victim machine based on...",
+        "model_evidence": "BellaCiao is a \"personalized dropper\" that's capable of delivering other malware payloads onto a victim machine based on commands received from an actor-control",
+        "guard_reasons": [
+          "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+        ]
+      },
+      {
+        "report": "P07",
+        "technique": "T1071.004",
+        "name": "DNS",
+        "kind": "LLM_FALSE(hint wrong chunk)",
+        "matched_chunk": 8,
+        "gt_chunks": [
+          7
+        ],
+        "retrieval_evidence": "It communicates \"with an attacker-controlled DNS server that sends malicious hard-coded instructions via a resolved IP address that mimics the target's real IP.",
+        "model_evidence": "",
+        "guard_reasons": []
+      },
+      {
+        "report": "P08",
+        "technique": "T1572",
+        "name": "Protocol Tunneling",
+        "kind": "LLM_FALSE(hint wrong chunk)",
+        "matched_chunk": 10,
+        "gt_chunks": [
+          11
+        ],
+        "retrieval_evidence": "Tailscale VPN, to create an encrypted tunnel and set up a peer-to-peer (P2P) network between the compromised host and their infrastructure.",
+        "model_evidence": "",
+        "guard_reasons": []
+      },
+      {
+        "report": "P08",
+        "technique": "T1105",
+        "name": "Ingress Tool Transfer",
+        "kind": "LLM_FALSE(hint wrong chunk)",
+        "matched_chunk": 10,
+        "gt_chunks": [
+          12
+        ],
+        "retrieval_evidence": "Tailscale VPN, to create an encrypted tunnel and set up a peer-to-peer (P2P) network between the compromised host and their infrastructure.",
+        "model_evidence": "",
+        "guard_reasons": []
+      },
+      {
+        "report": "P08",
+        "technique": "T1132.001",
+        "name": "Standard Encoding",
+        "kind": "LLM_FALSE(hint ok)",
+        "matched_chunk": 13,
+        "gt_chunks": [
+          13
+        ],
+        "retrieval_evidence": "VtChatter, a tool that uses Base64-encoded comments to a text file hosted on VirusTotal as a two-way C2 channel every two hours.",
+        "model_evidence": "",
+        "guard_reasons": []
+      },
+      {
+        "report": "P09",
+        "technique": "T1105",
+        "name": "Ingress Tool Transfer",
+        "kind": "LLM_FALSE(hint wrong chunk)",
+        "matched_chunk": 4,
+        "gt_chunks": [
+          6
+        ],
+        "retrieval_evidence": "...to indicators of compromise (IoCs) released by Trimble, the vulnerability has been exploited to deliver a Rust-based loader that launches Cobalt Strike and a",
+        "model_evidence": "",
+        "guard_reasons": []
+      }
+    ],
+    "false_accept_rows": [
+      {
+        "report": "P01",
+        "technique": "T1587.001",
+        "name": "Malware",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "A large-scale malware campaign has been found leveraging a vulnerable Windows driver associated with Adlice's product suite to sidestep detection"
+      },
+      {
+        "report": "P01",
+        "technique": "T1083",
+        "name": "File and Directory Discovery",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "downloader, dropping the legacy version of the Truesight driver, as well as the next-stage payload that mimics common file types,"
+      },
+      {
+        "report": "P01",
+        "technique": "T1068",
+        "name": "Exploitation for Privilege Escalation",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "Exploiting Arbitrary Process Termination vulnerability allowed the EDR/AV killer module to target and disable processes commonly associated with security soluti"
+      },
+      {
+        "report": "P01",
+        "technique": "T1550.002",
+        "name": "Pass the Hash",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "Exploiting Arbitrary Process Termination vulnerability allowed the EDR/AV killer module to target and disable processes commonly associated with security soluti"
+      },
+      {
+        "report": "P01",
+        "technique": "T1082",
+        "name": "System Information Discovery",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "A large-scale malware campaign has been found leveraging a vulnerable Windows driver associated with Adlice's product suite to sidestep detection"
+      },
+      {
+        "report": "P01",
+        "technique": "T1489",
+        "name": "Service Stop",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "module employs the BYOVD technique to abuse the susceptible driver for the purpose of terminating processes related to certain security"
+      },
+      {
+        "report": "P01",
+        "technique": "T1518.001",
+        "name": "Security Software Discovery",
+        "kind": "REVIEW",
+        "evidence_status": "model_trimmed",
+        "evidence": "The attacks culminated with the deployment of a variant of Gh0st RAT called HiddenGh0st, which is designed to remotely control"
+      },
+      {
+        "report": "P02",
+        "technique": "T1593.002",
+        "name": "Search Engines",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "others have capitalized on..."
+      },
+      {
+        "report": "P02",
+        "technique": "T1587.001",
+        "name": "Malware",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "The network appears to be operating as a collective, with different threat actors distributing their malware through those accounts"
+      },
+      {
+        "report": "P02",
+        "technique": "T1588.001",
+        "name": "Malware",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "The network appears to be operating as a collective, with different threat actors distributing their malware through those accounts"
+      },
+      {
+        "report": "P02",
+        "technique": "T1087.002",
+        "name": "Domain Account",
+        "kind": "OTHER",
+        "evidence_status": "rag_fallback",
+        "evidence": "This role-based structure enables stealthier distribution, as banned accounts can be rapidly replaced without disrupting the overall operation.\""
+      },
+      {
+        "report": "P02",
+        "technique": "T1608.005",
+        "name": "Link Target",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "In many of these cases, the links are concealed using URL shorteners to mask the true destination."
+      },
+      {
+        "report": "P02",
+        "technique": "T1125",
+        "name": "Video Capture",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "A channel named @Sound_Writer (9,690 subscribers), which has been compromised for over a year to upload cryptocurrency software videos to"
+      },
+      {
+        "report": "P02",
+        "technique": "T1036",
+        "name": "Masquerading",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "The network appears to be operating as a collective, with different threat actors distributing their malware through those accounts"
+      },
+      {
+        "report": "P02",
+        "technique": "T1583.006",
+        "name": "Web Services",
+        "kind": "REVIEW",
+        "evidence_status": "model_trimmed",
+        "evidence": "services like MediaFire, Dropbox, or Google Drive, or phishing pages hosted on Google Sites, Blogger, and Telegraph that, in turn,"
+      },
+      {
+        "report": "P02",
+        "technique": "T1136.001",
+        "name": "Local Account",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "network appears to be operating as a collective, with different threat actors distributing their malware through those accounts,\" Check Point"
+      },
+      {
+        "report": "P02",
+        "technique": "T1608.002",
+        "name": "Upload Tool",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "channel named @Sound_Writer (9,690 subscribers), which has been compromised for over a year to upload cryptocurrency software videos to deploy"
+      },
+      {
+        "report": "P03",
+        "technique": "T1587.001",
+        "name": "Malware",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "Lumma Stealer is a fully-featured crimeware solution that's offered for sale under the malware-as-a-service (MaaS) model."
+      },
+      {
+        "report": "P03",
+        "technique": "T1005",
+        "name": "Data from Local System",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "Lumma Stealer is a fully-featured crimeware solution that's offered for sale under the malware-as-a-service (MaaS) model, giving a way for"
+      },
+      {
+        "report": "P03",
+        "technique": "T1059.007",
+        "name": "JavaScript",
+        "kind": "FAMILY",
+        "evidence_status": "model_trimmed",
+        "evidence": "The attacks were highly personalized, including non-public information, and the initial JavaScript would try to invoke a debugger breakpoint if"
+      },
+      {
+        "report": "P03",
+        "technique": "T1598.003",
+        "name": "Spearphishing Link",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "Those distributing Lumma Stealer contain images to download the document that, when clicked, takes the victim to a malicious site."
+      },
+      {
+        "report": "P03",
+        "technique": "T1059.003",
+        "name": "Windows Command Shell",
+        "kind": "FAMILY",
+        "evidence_status": "model_trimmed",
+        "evidence": "verification page that employs the ClickFix technique to deceive the victim into running an MSHTA command that executes the stealer"
+      },
+      {
+        "report": "P03",
+        "technique": "T1132.001",
+        "name": "Standard Encoding",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "Unicode filler characters, specifically Hangul half-width (U+FFA0) and Hangul full-width (U+3164), to represent the binary values 0 and 1, respectively."
+      },
+      {
+        "report": "P04",
+        "technique": "T1587.001",
+        "name": "Malware",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "HydraPOS combines several pieces of malware, with hundreds of different builds and versions, and a handful of legitimate third-party tools."
+      },
+      {
+        "report": "P04",
+        "technique": "T1588.001",
+        "name": "Malware",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "HydraPOS combines several pieces of malware, with hundreds of different builds and versions, and a handful of legitimate third-party tools."
+      },
+      {
+        "report": "P04",
+        "technique": "T1657",
+        "name": "Financial Theft",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "By cracking an ATM or PoS terminal, attackers can obtain tens of thousands of dollars overnight."
+      },
+      {
+        "report": "P04",
+        "technique": "T1070.010",
+        "name": "Relocate Malware",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "Prilex was recently reported to be sold as malware-as-a-service (MaaS)."
+      },
+      {
+        "report": "P04",
+        "technique": "T1586",
+        "name": "Compromise Accounts",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "TOP-5 also includes Ploutus (3%), RawPoS, and Prilex (2% per each), whereas the remaining 61 families and modifications we reviewed"
+      },
+      {
+        "report": "P04",
+        "technique": "T1041",
+        "name": "Exfiltration Over C2 Channel",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "HydraPOS combines several pieces of malware, with hundreds of different builds and versions, and a handful of legitimate third-party tools."
+      },
+      {
+        "report": "P04",
+        "technique": "T1588.002",
+        "name": "Tool",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "HydraPOS combines several pieces of malware, with hundreds of different builds and versions, and a handful of legitimate third-party tools."
+      },
+      {
+        "report": "P04",
+        "technique": "T1082",
+        "name": "System Information Discovery",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "In 2021, the number of devices affected by ATM/PoS malware went up by 39% year on year."
+      },
+      {
+        "report": "P05",
+        "technique": "T1583.005",
+        "name": "Botnet",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "nascent botnet called Andoryu has been found to exploit a now-patched critical security flaw in the Ruckus Wireless Admin panel"
+      },
+      {
+        "report": "P05",
+        "technique": "T1095",
+        "name": "Non-Application Layer Protocol",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "C2 server and awaits further instructions to launch a DDoS attack against targets of interest using protocols like ICMP, TCP,"
+      },
+      {
+        "report": "P05",
+        "technique": "T1071.001",
+        "name": "Web Protocols",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "its part, also establishes contact with a C2 server and awaits further instructions to launch a DDoS attack against targets"
+      },
+      {
+        "report": "P05",
+        "technique": "T1203",
+        "name": "Exploitation for Client Execution",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "The flaw, tracked as CVE-2023-25717 (CVSS score: 9.8), stems from improper handling of HTTP requests, leading to unauthenticated remote code"
+      },
+      {
+        "report": "P05",
+        "technique": "T1008",
+        "name": "Fallback Channels",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "\"It contains DDoS attack modules for different protocols and communicates with its command-and-control server using SOCKS5 proxies,\" Fortinet FortiGuard Labs"
+      },
+      {
+        "report": "P05",
+        "technique": "T1090.001",
+        "name": "Internal Proxy",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "\"It contains DDoS attack modules for different protocols and communicates with its command-and-control server using SOCKS5 proxies,\" Fortinet FortiGuard Labs..."
+      },
+      {
+        "report": "P06",
+        "technique": "T1587.001",
+        "name": "Malware",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "Black Cat is assessed to be active since at least 2022, orchestrating a series of attacks designed for data theft"
+      },
+      {
+        "report": "P06",
+        "technique": "T1593.002",
+        "name": "Search Engines",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "cybercrime gang known as Black Cat has been attributed to a search engine optimization (SEO) poisoning campaign that employs fraudulent"
+      },
+      {
+        "report": "P06",
+        "technique": "T1588.001",
+        "name": "Malware",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "cybercrime gang known as Black Cat has been attributed to a search engine optimization (SEO) poisoning campaign that employs fraudulent"
+      },
+      {
+        "report": "P07",
+        "technique": "T1588.001",
+        "name": "Malware",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "BellaCiao, for its part, is notable for performing a DNS request every 24 hours to resolve a subdomain to an"
+      },
+      {
+        "report": "P07",
+        "technique": "T1005",
+        "name": "Data from Local System",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "sample collected was tied up to a specific victim and included hard-coded information such as company name, specially crafted subdomains,"
+      },
+      {
+        "report": "P07",
+        "technique": "T1505.004",
+        "name": "IIS Components",
+        "kind": "REVIEW",
+        "evidence_status": "model",
+        "evidence": "Bitdefender said it also observed Charming Kitten downloading two Internet Information Services (IIS) modules capable of processing incoming instructions and..."
+      },
+      {
+        "report": "P07",
+        "technique": "T1016",
+        "name": "System Network Configuration Discovery",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "A successful breach is followed by the threat actor attempting to disable Microsoft Defender using a PowerShell command and establishing"
+      },
+      {
+        "report": "P07",
+        "technique": "T1583.002",
+        "name": "DNS Server",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "DNS request every 24 hours to resolve a subdomain to an IP address that's subsequently parsed to extract the commands"
+      },
+      {
+        "report": "P07",
+        "technique": "T1082",
+        "name": "System Information Discovery",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "sample collected was tied up to a specific victim and included hard-coded information such as company name, specially crafted subdomains,"
+      },
+      {
+        "report": "P08",
+        "technique": "T1021.007",
+        "name": "Cloud Services",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "CloudSorcerer, a backdoor that uses cloud services as C2."
+      },
+      {
+        "report": "P08",
+        "technique": "T1608.002",
+        "name": "Upload Tool",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "YaLeak, a .NET tool to upload information to Yandex Cloud."
+      },
+      {
+        "report": "P08",
+        "technique": "T1505",
+        "name": "Server Software Component",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "Persistence is achieved by setting up scheduled tasks that mimic legitimate applications, such as Yandex Disk and Google Chrome."
+      },
+      {
+        "report": "P08",
+        "technique": "T1597.001",
+        "name": "Threat Intel Vendors",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "APT31, also known as Altaire, Bronze Vinewood, Judgement Panda, PerplexedGoblin, RedBravo, Red Keres, and Violet Typhoon (formerly Zirconium), is assessed"
+      },
+      {
+        "report": "P08",
+        "technique": "T1041",
+        "name": "Exfiltration Over C2 Channel",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "In addition, the grouping exfiltrates data through Yandex's cloud storage."
+      },
+      {
+        "report": "P08",
+        "technique": "T1588.002",
+        "name": "Tool",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "To facilitate subsequent stages of the attack cycle, APT31 has leveraged an extensive set of publicly available and custom tools."
+      },
+      {
+        "report": "P08",
+        "technique": "T1555",
+        "name": "Credentials from Password Stores",
+        "kind": "FAMILY",
+        "evidence_status": "model",
+        "evidence": "SharpChrome.exe, to extract passwords and cookies from Google Chrome and Microsoft Edge browsers."
+      },
+      {
+        "report": "P08",
+        "technique": "T1560",
+        "name": "Archive Collected Data",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "The Russian cybersecurity company also said it identified a ZIP archive lure that masqueraded as a report from the Ministry"
+      },
+      {
+        "report": "P08",
+        "technique": "T1537",
+        "name": "Transfer Data to Cloud Account",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "In addition, the grouping exfiltrates data through Yandex's cloud storage."
+      },
+      {
+        "report": "P08",
+        "technique": "T1560.001",
+        "name": "Archive via Utility",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "The Russian cybersecurity company also said it identified a ZIP archive lure that masqueraded as a report from the Ministry"
+      },
+      {
+        "report": "P08",
+        "technique": "T1132.002",
+        "name": "Non-Standard Encoding",
+        "kind": "FAMILY",
+        "evidence_status": "model_trimmed",
+        "evidence": "VtChatter, a tool that uses Base64-encoded comments to a text file hosted on VirusTotal as a two-way C2 channel every"
+      },
+      {
+        "report": "P08",
+        "technique": "T1095",
+        "name": "Non-Application Layer Protocol",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "AufTime, a Linux backdoor that uses the wolfSSL library to communicate with C2."
+      },
+      {
+        "report": "P08",
+        "technique": "T1583.006",
+        "name": "Web Services",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "CloudSorcerer, a backdoor that uses cloud services as C2."
+      },
+      {
+        "report": "P08",
+        "technique": "T1217",
+        "name": "Browser Information Discovery",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "SharpChrome.exe, to extract passwords and cookies from Google Chrome and Microsoft Edge browsers."
+      },
+      {
+        "report": "P08",
+        "technique": "T1003",
+        "name": "OS Credential Dumping",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "Owawa, a malicious IIS module for credential theft."
+      },
+      {
+        "report": "P08",
+        "technique": "T1114.002",
+        "name": "Remote Email Collection",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "attackers downloaded files and collected confidential information from devices, including passwords from mailboxes and internal services of victims."
+      },
+      {
+        "report": "P08",
+        "technique": "T1570",
+        "name": "Lateral Tool Transfer",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "YaLeak, a .NET tool to upload information to Yandex Cloud."
+      },
+      {
+        "report": "P08",
+        "technique": "T1021.001",
+        "name": "Remote Desktop Protocol",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "Microsoft dev tunnels, to tunnel traffic."
+      },
+      {
+        "report": "P09",
+        "technique": "T1588.006",
+        "name": "Vulnerabilities",
+        "kind": "OTHER",
+        "evidence_status": "rag_fallback",
+        "evidence": "The vulnerability, since patched, was added to the Known Exploited Vulnerabilities (KEV) catalog by the U.S."
+      },
+      {
+        "report": "P09",
+        "technique": "T1584.004",
+        "name": "Server",
+        "kind": "OTHER",
+        "evidence_status": "model_trimmed",
+        "evidence": "Cityworks application results in the threat actors conducting preliminary reconnaissance to identify and fingerprint the server, and then dropping web"
+      },
+      {
+        "report": "P09",
+        "technique": "T1203",
+        "name": "Exploitation for Client Execution",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "UAT-6382 successfully exploited CVE-2025-0944, conducted reconnaissance, and rapidly deployed a variety of web shells and custom-made malware to maintain..."
+      },
+      {
+        "report": "N01",
+        "technique": "T1656",
+        "name": "Impersonation",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "Are people impersonating your brand or executives in phishing attacks?"
+      },
+      {
+        "report": "N01",
+        "technique": "T1566",
+        "name": "Phishing",
+        "kind": "OTHER",
+        "evidence_status": "model",
+        "evidence": "Are people impersonating your brand or executives in phishing attacks?"
+      }
+    ]
+  }
+}
