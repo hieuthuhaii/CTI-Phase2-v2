@@ -68,6 +68,23 @@ PASSAGE_HINT_LIMIT = int(os.getenv("ATTACK_PASSAGE_HINT_LIMIT", "2"))
 # THAT candidate. It never changes supported=false to true.
 HINT_EVIDENCE_REPAIR = os.getenv("ATTACK_HINT_EVIDENCE_REPAIR", "0").lower() not in ("0", "false", "no")
 
+# Verification fixes from results/RESULTS_llm_stage_analysis.md (on by default;
+# set to 0 to reproduce the e2e v1 behaviour).
+#   EVIDENCE_WINDOW  model evidence that is not verbatim AS A WHOLE may still be
+#                    used through its longest verbatim contiguous window of at
+#                    least EVIDENCE_WINDOW_MIN_WORDS words.  The window is text the
+#                    model wrote and the report contains; nothing is invented.
+#   T1105_VERB_GUARD the T1105 guard requires only an inbound-transfer verb
+#                    ("retrieve another malware" is ingress), not also a
+#                    remote-source word.
+#   RESDEV_GUARD     T1587.001 / T1588.001 / T1588.002 require evidence of
+#                    developing or acquiring the capability; using malware or a
+#                    tool is not evidence of Resource Development.
+EVIDENCE_WINDOW = os.getenv("ATTACK_EVIDENCE_WINDOW", "1").lower() not in ("0", "false", "no")
+EVIDENCE_WINDOW_MIN_WORDS = int(os.getenv("ATTACK_EVIDENCE_WINDOW_MIN_WORDS", "8"))
+T1105_VERB_GUARD = os.getenv("ATTACK_T1105_VERB_GUARD", "1").lower() not in ("0", "false", "no")
+RESDEV_GUARD = os.getenv("ATTACK_RESDEV_GUARD", "1").lower() not in ("0", "false", "no")
+
 DEBUG_DIR = Path(os.getenv("EXTRACT_DEBUG_DIR", str(BASE_DIR / "debug")))
 EXTRACT_DUMP_FILE = os.getenv(
     "EXTRACT_DUMP_FILE", str(DEBUG_DIR / "last_extraction.json")
@@ -847,6 +864,41 @@ ATTACK_BEHAVIOR_GUARDS: Dict[str, Dict[str, Any]] = {
     },
 }
 
+if T1105_VERB_GUARD:
+    # "proceeds to retrieve another malware" is an inbound transfer even when the
+    # sentence does not name the remote source (e2e v1 lost T1105 in 6/9 reports).
+    ATTACK_BEHAVIOR_GUARDS["T1105"]["required_all_groups"] = (
+        ATTACK_BEHAVIOR_GUARDS["T1105"]["required_all_groups"][0],
+    )
+    ATTACK_BEHAVIOR_GUARDS["T1105"]["reason"] = (
+        "T1105 requires an inbound file/tool transfer (download/fetch/retrieve/"
+        "transfer/pull); a distribution site, URL mention, or generic deployment "
+        "statement alone is insufficient"
+    )
+
+if RESDEV_GUARD:
+    # Resource Development is about building or acquiring a capability.  A report
+    # that merely names or uses malware/tools does not show it (e2e v1: these
+    # three were the most frequent wrongly accepted techniques).
+    _RESDEV_CUES = (
+        r"\b(?:develop\w*|built|build\w*|author\w*|creat\w*|cod(?:e|ed|ing))\b",
+        r"\b(?:buy\w*|bought|purchas\w*|acquir\w*|obtain\w*|rent\w*|leas\w*|sold|sell\w*)\b",
+        r"\b(?:maas|as-a-service|underground|forum|marketplace)\b",
+    )
+    for _tid, _label in (
+        ("T1587.001", "Develop Capabilities: Malware"),
+        ("T1588.001", "Obtain Capabilities: Malware"),
+        ("T1588.002", "Obtain Capabilities: Tool"),
+    ):
+        ATTACK_BEHAVIOR_GUARDS[_tid] = {
+            "label": _label,
+            "required_any": _RESDEV_CUES,
+            "reason": (
+                f"{_tid} requires evidence of developing or acquiring the "
+                "capability; naming or using malware/tools is insufficient"
+            ),
+        }
+
 
 def _behavior_guard_failure(technique_id: str, evidence: str) -> str:
     """
@@ -973,23 +1025,29 @@ def _trim_verbatim_attack_evidence(
       "model_trimmed"  -> original evidence was verbatim but > max words, and
                           was shortened to a contiguous <= max-word span from
                           that SAME model evidence
+      "model_window"   -> (EVIDENCE_WINDOW) original evidence was NOT verbatim
+                          as a whole; a contiguous span of at least
+                          EVIDENCE_WINDOW_MIN_WORDS of its words is verbatim
+                          and is used instead
       ""               -> evidence is not safely usable
 
     Important:
       - This function does NOT search other report passages for replacement
         evidence.
-      - Paraphrased/non-verbatim model evidence still fails.
+      - Every returned span consists of the model's own words.
       - Every returned span is checked against the original report again.
     """
     raw = _strip_wrapping_quotes(evidence)
     if not raw:
         return "", ""
 
-    # The model evidence itself must already be grounded in the report.
-    if not occurs_in(raw, report_norm, min_chars=MIN_EVIDENCE_CHARS):
+    # The model evidence itself must already be grounded in the report, unless
+    # EVIDENCE_WINDOW allows a long verbatim part of it.
+    whole_verbatim = occurs_in(raw, report_norm, min_chars=MIN_EVIDENCE_CHARS)
+    if not whole_verbatim and not EVIDENCE_WINDOW:
         return "", ""
 
-    if evidence_word_count(raw) <= EVIDENCE_MAX_WORDS:
+    if whole_verbatim and evidence_word_count(raw) <= EVIDENCE_MAX_WORDS:
         return raw, "model"
 
     words = raw.split()
@@ -1009,7 +1067,7 @@ def _trim_verbatim_attack_evidence(
     # Prefer a full-size context window; for the last short tail also permit
     # smaller windows down to 6 words so a defining behavior near an edge is not
     # lost.  All spans remain contiguous.
-    min_words = min(6, max_words)
+    min_words = min(6, max_words) if whole_verbatim else EVIDENCE_WINDOW_MIN_WORDS
     for size in range(max_words, min_words - 1, -1):
         for start in range(0, len(words) - size + 1):
             window = " ".join(words[start:start + size]).strip()
@@ -1045,7 +1103,7 @@ def _trim_verbatim_attack_evidence(
     if not best:
         return "", ""
 
-    return best, "model_trimmed"
+    return best, ("model_trimmed" if whole_verbatim else "model_window")
 
 
 
@@ -1318,6 +1376,18 @@ def validate_attack_decisions(
                 "action": (
                     "technique kept; evidence shortened to a <=20-word contiguous "
                     "verbatim span from the model-provided report evidence"
+                ),
+            })
+        elif evidence_status == "model_window":
+            adjustments.append({
+                "kind": "technique_decisions",
+                "item": json.dumps(
+                    {"technique_id": tid, "model_evidence": original_model_evidence},
+                    ensure_ascii=False,
+                ),
+                "action": (
+                    "technique kept; model evidence was not verbatim as a whole -> "
+                    "its longest verbatim contiguous window is used"
                 ),
             })
         elif evidence_status == "rag_fallback_trimmed":
@@ -1642,17 +1712,31 @@ def run_extraction(
         f"batch_size={ATTACK_BATCH_SIZE} | batches={len(batches)}"
     )
 
-    meta_form = _call_json(
-        label="metadata extraction",
-        prompt=build_meta_prompt(report_text=report_text, entities=entities),
-        call_llm=call_llm,
-        parse_json=parse_json,
-        raw_path=DEBUG_DIR / "meta_output.txt",
-    )
+    # A failed metadata call must not discard the ATT&CK stage: techniques do not
+    # depend on it (used_by attribution simply stays empty).
+    meta_error = ""
+    try:
+        meta_form = _call_json(
+            label="metadata extraction",
+            prompt=build_meta_prompt(report_text=report_text, entities=entities),
+            call_llm=call_llm,
+            parse_json=parse_json,
+            raw_path=DEBUG_DIR / "meta_output.txt",
+        )
+    except Exception as exc:
+        meta_error = f"{type(exc).__name__}: {exc}"
+        print(f"[WARN] metadata extraction failed ({meta_error}); continuing with ATT&CK only")
+        meta_form = {}
 
     meta, meta_rejections, meta_adjustments = validate_metadata(
         meta_form, report_text, entities
     )
+    if meta_error:
+        meta_rejections.append({
+            "kind": "metadata",
+            "item": "metadata extraction call",
+            "reason": f"LLM call failed, metadata left empty: {meta_error[:180]}",
+        })
 
     print(
         "[META] accepted: "
@@ -1692,6 +1776,7 @@ def run_extraction(
     LAST_EXTRACTION.clear()
     LAST_EXTRACTION.update({
         "meta_form": meta_form,
+        "meta_error": meta_error,
         "decisions": decisions,
         "validated": validated,
         "rejections": rejections,

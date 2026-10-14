@@ -114,6 +114,18 @@ OLLAMA_STREAM = (
     not in {"0", "false", "no", "off"}
 )
 
+# With temperature 0 a generation that falls into a repetition loop is aborted
+# by Ollama ("token repeat limit reached") and fails identically on every rerun
+# (e2e v1: P10 metadata call).  Retry such a call once with a repetition penalty.
+OLLAMA_REPEAT_RETRY = (
+    os.getenv("OLLAMA_REPEAT_RETRY", "1").strip().lower()
+    not in {"0", "false", "no", "off"}
+)
+OLLAMA_REPEAT_RETRY_OPTIONS = {
+    "repeat_penalty": float(os.getenv("OLLAMA_REPEAT_RETRY_PENALTY", "1.15")),
+    "repeat_last_n": int(os.getenv("OLLAMA_REPEAT_RETRY_LAST_N", "256")),
+}
+
 # "stix"    the model WRITES the STIX draft (baseline / thesis-style single generation).
 # "extract" the model fills a small form (techniques, malware, IOCs, links); code
 #           validates it and builds the draft (see extract_report.py). Measured on
@@ -484,6 +496,7 @@ def build_ollama_payload(
     *,
     json_mode: bool,
     stream: bool = OLLAMA_STREAM,
+    extra_options: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """
     Build Ollama /api/generate request.
@@ -500,6 +513,7 @@ def build_ollama_payload(
             "temperature": 0,
             "num_ctx": OLLAMA_NUM_CTX,
             "num_predict": OLLAMA_NUM_PREDICT,
+            **(extra_options or {}),
         },
     }
 
@@ -743,50 +757,63 @@ def call_ollama(
             "OLLAMA_NUM_CTX."
         )
 
-    def do_request(json_mode: bool) -> requests.Response:
+    def do_request(json_mode: bool, extra_options: Optional[Dict[str, Any]]) -> requests.Response:
         payload = build_ollama_payload(
             prompt,
             json_mode=json_mode,
             stream=OLLAMA_STREAM,
+            extra_options=extra_options,
         )
         return _post_ollama(
             payload,
             stream=OLLAMA_STREAM,
         )
 
-    response = do_request(OLLAMA_JSON_MODE)
+    def generate(extra_options: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        response = do_request(OLLAMA_JSON_MODE, extra_options)
 
-    if response.status_code >= 400 and OLLAMA_JSON_MODE:
-        preview = response.text[:1000]
-        print(
-            "[WARN] Ollama JSON-mode request failed "
-            f"(HTTP {response.status_code}). "
-            f"Preview: {preview!r}. "
-            "Retrying once without format='json'..."
-        )
-        response.close()
-        response = do_request(False)
+        if response.status_code >= 400 and OLLAMA_JSON_MODE:
+            preview = response.text[:1000]
+            print(
+                "[WARN] Ollama JSON-mode request failed "
+                f"(HTTP {response.status_code}). "
+                f"Preview: {preview!r}. "
+                "Retrying once without format='json'..."
+            )
+            response.close()
+            response = do_request(False, extra_options)
+
+        try:
+            response.raise_for_status()
+        except requests.HTTPError as exc:
+            preview = response.text[:1500]
+            raise RuntimeError(
+                "Ollama returned an HTTP error: "
+                f"{response.status_code}. "
+                f"Body preview: {preview!r}"
+            ) from exc
+
+        if OLLAMA_STREAM:
+            body = _collect_ollama_stream(response)
+        else:
+            body = _decode_ollama_body(response)
+
+        if body.get("error"):
+            raise RuntimeError(
+                "Ollama returned an API error: "
+                f"{body.get('error')}"
+            )
+        return body
 
     try:
-        response.raise_for_status()
-    except requests.HTTPError as exc:
-        preview = response.text[:1500]
-        raise RuntimeError(
-            "Ollama returned an HTTP error: "
-            f"{response.status_code}. "
-            f"Body preview: {preview!r}"
-        ) from exc
-
-    if OLLAMA_STREAM:
-        body = _collect_ollama_stream(response)
-    else:
-        body = _decode_ollama_body(response)
-
-    if body.get("error"):
-        raise RuntimeError(
-            "Ollama returned an API error: "
-            f"{body.get('error')}"
+        body = generate()
+    except RuntimeError as exc:
+        if not (OLLAMA_REPEAT_RETRY and "repeat" in str(exc).lower()):
+            raise
+        print(
+            f"[WARN] {exc}. Retrying once with {OLLAMA_REPEAT_RETRY_OPTIONS}..."
         )
+        body = generate(OLLAMA_REPEAT_RETRY_OPTIONS)
 
     raw_text = body.get("response", "")
 
