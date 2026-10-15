@@ -135,12 +135,16 @@ def _mcnemar(only_a: int, only_b: int) -> float:
 
 
 def main() -> int:
+    global E2E_DIR
     parser = argparse.ArgumentParser()
     parser.add_argument("--configs", default="baseline,mg_all_bge")
     parser.add_argument("--reports", help="comma list of report ids (default: all in manifest)")
     parser.add_argument("--score-only", action="store_true", help="do not call the LLM; score saved runs")
     parser.add_argument("--rerun", action="store_true", help="ignore saved result.json files")
+    parser.add_argument("--out-dir", type=Path, default=E2E_DIR,
+                        help="run folder (default debug/e2e = v1 runs); use a new one per prompt/fix setting")
     args = parser.parse_args()
+    E2E_DIR = args.out_dir
 
     names = [n.strip() for n in args.configs.split(",") if n.strip()]
     unknown = [n for n in names if n not in CONFIGS]
