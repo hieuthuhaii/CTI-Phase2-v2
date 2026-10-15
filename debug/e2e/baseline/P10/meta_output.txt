@@ -1,0 +1,56 @@
+{
+  "report_name": "New Chinese APT Campaign Targeting India & Hong Kong",
+  "malware": [
+    {
+      "name": "Cobalt Strike",
+      "is_family": false
+    },
+    {
+      "name": "MgBot",
+      "is_family": false
+    }
+  ],
+  "threat_actors": [
+    {
+      "name": "new Chinese APT group"
+    }
+  ],
+  "campaigns": [
+    {
+      "name": "new hacking campaign aimed at government agencies in India and residents of Hong Kong"
+    }
+  ],
+  "iocs": [
+    {
+      "value": "gov.in",
+      "belongs_to": "",
+      "evidence": "\"The first variant, observed on July 2, alerted recipients with the 'gov.in' domain stating some of their email addresses had been leaked and that they are to complete a security check before July 5.\""
+    }
+  ],
+  "links": [
+    {
+      "source": "new Chinese APT group",
+      "relationship": "uses",
+      "target": "Cobalt Strike",
+      "evidence": "\"the operators of the APT group have leveraged at least three different Tactics, Techniques, and Procedures (TTPs), using spear-phishing emails to drop variants of Cobalt Strike\""
+    },
+    {
+      "source": "new Chinese APT group",
+      "relationship": "uses",
+      "target": "MgBot",
+      "evidence": "\"But a day after the aforementioned attack, the operators swapped out the malicious Cobalt Strike payload for an updated version of MgBot malware. \""
+    },
+    {
+      "source": "new Chinese APT group",
+      "relationship": "uses",
+      "target": "ff.exe",
+      "evidence": "\"This, along with the use of DDE and template injection, suggests the campaign could be the handiwork of a China-based threat actor, given the prior history of attacks that took advantage of the same TTPs. \""
+    },
+    {
+      "source": "new Chinese APT group",
+      "relationship": "uses",
+      "target": "pMsrvd.dll",
+      "evidence": "\"Ultimately, it's this final malware executable ('pMsrvd.dll') that's used to conduct the malicious activities, which it does by posing as a 'Video Team Desktop App.'\""
+    }
+  ]
+}

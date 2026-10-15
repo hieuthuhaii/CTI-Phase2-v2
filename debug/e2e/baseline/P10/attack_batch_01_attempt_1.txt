@@ -1,0 +1,30 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1057",
+      "supported": true,
+      "used_by": "",
+      "evidence": "To detect if it is running in a virtual environment, it uses anti-vm detection instructions such as 'sldt' and 'cpid' that can provide information about the processor and also checks Vmware IO ports (VMXH)."
+    },
+    {
+      "technique_id": "T1497.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "To detect if it is running in a virtual environment, it uses anti-vm detection instructions such as 'sldt' and 'cpid' that can provide information about the processor and also checks Vmware IO ports (VMXH)."
+    },
+    {
+      "technique_id": "T1189",
+      "supported": false
+    },
+    {
+      "technique_id": "T1021",
+      "supported": false
+    },
+    {
+      "technique_id": "T1566.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The emails come attached with a 'Mail security check.docx' purportedly from the Indian Government Information Security Center."
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "report": "P10",
+  "config": "mg_all_bge",
+  "candidates": 29,
+  "candidate_ids": [
+    "T1559",
+    "T1587.001",
+    "T1622",
+    "T1221",
+    "T1071.003",
+    "T1559.002",
+    "T1588.001",
+    "T1057",
+    "T1497.001",
+    "T1056.001",
+    "T1583.001",
+    "T1566",
+    "T1566.002",
+    "T1589.002",
+    "T1585.002",
+    "T1574.001",
+    "T1027.002",
+    "T1055",
+    "T1033",
+    "T1566.001",
+    "T1218.003",
+    "T1204.002",
+    "T1005",
+    "T1497.003",
+    "T1095",
+    "T1105",
+    "T1588.002",
+    "T1595.001",
+    "T1119"
+  ],
+  "raw_supported": 22,
+  "techniques": [
+    {
+      "technique_id": "T1587.001",
+      "name": "Malware",
+      "evidence": "at least three different Tactics, Techniques, and Procedures (TTPs), using spear-phishing emails to drop variants of Cobalt Strike and MgBot"
+    },
+    {
+      "technique_id": "T1622",
+      "name": "Debugger Evasion",
+      "evidence": "thwart static analysis, \"the code is self modifying which means it alters its code sections during runtime,\" the researchers said."
+    },
+    {
+      "technique_id": "T1071.003",
+      "name": "Mail Protocols",
+      "evidence": "The emails come attached with a \"Mail security check.docx\" purportedly from the Indian Government Information Security Center."
+    },
+    {
+      "technique_id": "T1559.002",
+      "name": "Dynamic Data Exchange",
+      "evidence": "drop the loader — which are encoded within the documents — are executed using the dynamic data exchange (DDE) protocol,..."
+    },
+    {
+      "technique_id": "T1497.001",
+      "name": "System Checks",
+      "evidence": "sldt' and 'cpid' that can provide information about the processor and also checks..."
+    },
+    {
+      "technique_id": "T1056.001",
+      "name": "Keylogging",
+      "evidence": "it has the ability to capture keystrokes,..."
+    },
+    {
+      "technique_id": "T1566",
+      "name": "Phishing",
+      "evidence": "the APT group have leveraged at least three different Tactics, Techniques, and Procedures (TTPs), using spear-phishing emails to drop variants..."
+    },
+    {
+      "technique_id": "T1566.002",
+      "name": "Spearphishing Link",
+      "evidence": "the APT group have leveraged at least three different Tactics, Techniques, and Procedures (TTPs), using spear-phishing emails to drop variants..."
+    },
+    {
+      "technique_id": "T1589.002",
+      "name": "Email Addresses",
+      "evidence": "The first variant, observed on July 2, alerted recipients with the \"gov.in\" domain stating some of their email addresses had"
+    },
+    {
+      "technique_id": "T1033",
+      "name": "System Owner/User Discovery",
+      "evidence": "The attacks were observed during the first week of July, coinciding the passage of controversial security law in Hong Kong"
+    },
+    {
+      "technique_id": "T1566.001",
+      "name": "Spearphishing Attachment",
+      "evidence": "The emails come attached with a \"Mail security check.docx\" purportedly from the Indian Government Information Security Center."
+    },
+    {
+      "technique_id": "T1218.003",
+      "name": "CMSTP",
+      "evidence": "loader escalates its privileges through a CMSTP bypass before installing the final payload, while also taking steps to avoid detection"
+    },
+    {
+      "technique_id": "T1005",
+      "name": "Data from Local System",
+      "evidence": "first week of July, coinciding the passage of controversial security law in Hong Kong and India's ban of 59 China-made"
+    },
+    {
+      "technique_id": "T1497.003",
+      "name": "Time Based Checks",
+      "evidence": "It uses 'GetTickCount' and 'QueryPerformanceCounter' API calls to detect the debugger environment."
+    }
+  ],
+  "rag_info": {
+    "max_chars": 24000,
+    "used_chars": 15045,
+    "within_budget": true,
+    "techniques_total": 29,
+    "techniques_included": 29,
+    "techniques_omitted": [],
+    "procedures_total": 0,
+    "procedures_included": 0,
+    "attack_pattern_chars": 14545,
+    "relationship_chars": 0
+  },
+  "retrieval_seconds": 361.2,
+  "llm_seconds": 1300.8
+}

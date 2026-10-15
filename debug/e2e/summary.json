@@ -954,6 +954,142 @@
         ]
       }
     },
+    "P10": {
+      "report": "P10",
+      "config": "baseline",
+      "candidates": 22,
+      "candidate_ids": [
+        "T1057",
+        "T1497.001",
+        "T1189",
+        "T1021",
+        "T1566.001",
+        "T1113",
+        "T1622",
+        "T1588.001",
+        "T1598.002",
+        "T1059.003",
+        "T1566.002",
+        "T1055",
+        "T1608.001",
+        "T1620",
+        "T1559.002",
+        "T1105",
+        "T1036.005",
+        "T1218.003",
+        "T1213.004",
+        "T1585.002",
+        "T1140",
+        "T1027.016"
+      ],
+      "raw_supported": 11,
+      "techniques": [
+        {
+          "technique_id": "T1057",
+          "name": "Process Discovery",
+          "evidence": "running in a virtual environment, it uses anti-vm detection instructions such as 'sldt' and 'cpid' that can provide information about"
+        },
+        {
+          "technique_id": "T1497.001",
+          "name": "System Checks",
+          "evidence": "it uses anti-vm detection instructions such as 'sldt' and 'cpid' that can provide information about the processor and also checks"
+        },
+        {
+          "technique_id": "T1566.001",
+          "name": "Spearphishing Attachment",
+          "evidence": "The emails come attached with a \"Mail security check.docx\" purportedly from the Indian Government Information Security Center."
+        },
+        {
+          "technique_id": "T1113",
+          "name": "Screen Capture",
+          "evidence": "It uses 'GetTickCount' and 'QueryPerformanceCounter' API calls to detect the debugger environment."
+        },
+        {
+          "technique_id": "T1622",
+          "name": "Debugger Evasion",
+          "evidence": "To detect if it is running in a virtual environment, it uses anti-vm detection instructions such as 'sldt' and 'cpid'."
+        },
+        {
+          "technique_id": "T1588.001",
+          "name": "Malware",
+          "evidence": "The operators of the APT group have leveraged at least three different Tactics, Techniques, and Procedures (TTPs)"
+        },
+        {
+          "technique_id": "T1598.002",
+          "name": "Spearphishing Attachment",
+          "evidence": "lures used in this campaign indicate that the threat actor may be targeting the Indian government and individuals in Hong"
+        },
+        {
+          "technique_id": "T1566.002",
+          "name": "Spearphishing Link",
+          "evidence": "Hong Kong intending to steal sensitive information, cybersecurity firm Malwarebytes revealed in the latest report shared with The Hacker News."
+        },
+        {
+          "technique_id": "T1559.002",
+          "name": "Dynamic Data Exchange",
+          "evidence": "drop the loader — which are encoded within the documents — are executed using the dynamic data exchange (DDE) protocol,..."
+        },
+        {
+          "technique_id": "T1140",
+          "name": "Deobfuscate/Decode Files or Information",
+          "evidence": "day after the aforementioned attack, the operators swapped out the malicious Cobalt Strike payload for an updated version of MgBot"
+        }
+      ],
+      "rag_info": {
+        "max_chars": 24000,
+        "used_chars": 11459,
+        "within_budget": true,
+        "techniques_total": 22,
+        "techniques_included": 22,
+        "techniques_omitted": [],
+        "procedures_total": 0,
+        "procedures_included": 0,
+        "attack_pattern_chars": 10959,
+        "relationship_chars": 0
+      },
+      "retrieval_seconds": 7.2,
+      "llm_seconds": 747.0,
+      "score": {
+        "gt": 12,
+        "predicted": 10,
+        "candidates": 22,
+        "candidate_hits": 8,
+        "strict_hits": [
+          "T1113",
+          "T1497.001",
+          "T1559.002",
+          "T1566.001",
+          "T1622"
+        ],
+        "aligned_hits": [
+          "T1497.001",
+          "T1559.002",
+          "T1566.001"
+        ],
+        "review_hits": [],
+        "false_positives": [
+          "T1057",
+          "T1140",
+          "T1566.002",
+          "T1588.001",
+          "T1598.002"
+        ],
+        "missed": [
+          "T1027",
+          "T1036.005",
+          "T1056.001",
+          "T1105",
+          "T1204.002",
+          "T1218.003",
+          "T1221"
+        ],
+        "lost_by_llm": [
+          "T1036.005",
+          "T1105",
+          "T1218.003"
+        ]
+      }
+    },
     "N01": {
       "report": "N01",
       "config": "baseline",
@@ -2234,6 +2370,175 @@
         ],
         "lost_by_llm": [
           "T1105"
+        ]
+      }
+    },
+    "P10": {
+      "report": "P10",
+      "config": "mg_all_bge",
+      "candidates": 29,
+      "candidate_ids": [
+        "T1559",
+        "T1587.001",
+        "T1622",
+        "T1221",
+        "T1071.003",
+        "T1559.002",
+        "T1588.001",
+        "T1057",
+        "T1497.001",
+        "T1056.001",
+        "T1583.001",
+        "T1566",
+        "T1566.002",
+        "T1589.002",
+        "T1585.002",
+        "T1574.001",
+        "T1027.002",
+        "T1055",
+        "T1033",
+        "T1566.001",
+        "T1218.003",
+        "T1204.002",
+        "T1005",
+        "T1497.003",
+        "T1095",
+        "T1105",
+        "T1588.002",
+        "T1595.001",
+        "T1119"
+      ],
+      "raw_supported": 22,
+      "techniques": [
+        {
+          "technique_id": "T1587.001",
+          "name": "Malware",
+          "evidence": "at least three different Tactics, Techniques, and Procedures (TTPs), using spear-phishing emails to drop variants of Cobalt Strike and MgBot"
+        },
+        {
+          "technique_id": "T1622",
+          "name": "Debugger Evasion",
+          "evidence": "thwart static analysis, \"the code is self modifying which means it alters its code sections during runtime,\" the researchers said."
+        },
+        {
+          "technique_id": "T1071.003",
+          "name": "Mail Protocols",
+          "evidence": "The emails come attached with a \"Mail security check.docx\" purportedly from the Indian Government Information Security Center."
+        },
+        {
+          "technique_id": "T1559.002",
+          "name": "Dynamic Data Exchange",
+          "evidence": "drop the loader — which are encoded within the documents — are executed using the dynamic data exchange (DDE) protocol,..."
+        },
+        {
+          "technique_id": "T1497.001",
+          "name": "System Checks",
+          "evidence": "sldt' and 'cpid' that can provide information about the processor and also checks..."
+        },
+        {
+          "technique_id": "T1056.001",
+          "name": "Keylogging",
+          "evidence": "it has the ability to capture keystrokes,..."
+        },
+        {
+          "technique_id": "T1566",
+          "name": "Phishing",
+          "evidence": "the APT group have leveraged at least three different Tactics, Techniques, and Procedures (TTPs), using spear-phishing emails to drop variants..."
+        },
+        {
+          "technique_id": "T1566.002",
+          "name": "Spearphishing Link",
+          "evidence": "the APT group have leveraged at least three different Tactics, Techniques, and Procedures (TTPs), using spear-phishing emails to drop variants..."
+        },
+        {
+          "technique_id": "T1589.002",
+          "name": "Email Addresses",
+          "evidence": "The first variant, observed on July 2, alerted recipients with the \"gov.in\" domain stating some of their email addresses had"
+        },
+        {
+          "technique_id": "T1033",
+          "name": "System Owner/User Discovery",
+          "evidence": "The attacks were observed during the first week of July, coinciding the passage of controversial security law in Hong Kong"
+        },
+        {
+          "technique_id": "T1566.001",
+          "name": "Spearphishing Attachment",
+          "evidence": "The emails come attached with a \"Mail security check.docx\" purportedly from the Indian Government Information Security Center."
+        },
+        {
+          "technique_id": "T1218.003",
+          "name": "CMSTP",
+          "evidence": "loader escalates its privileges through a CMSTP bypass before installing the final payload, while also taking steps to avoid detection"
+        },
+        {
+          "technique_id": "T1005",
+          "name": "Data from Local System",
+          "evidence": "first week of July, coinciding the passage of controversial security law in Hong Kong and India's ban of 59 China-made"
+        },
+        {
+          "technique_id": "T1497.003",
+          "name": "Time Based Checks",
+          "evidence": "It uses 'GetTickCount' and 'QueryPerformanceCounter' API calls to detect the debugger environment."
+        }
+      ],
+      "rag_info": {
+        "max_chars": 24000,
+        "used_chars": 15045,
+        "within_budget": true,
+        "techniques_total": 29,
+        "techniques_included": 29,
+        "techniques_omitted": [],
+        "procedures_total": 0,
+        "procedures_included": 0,
+        "attack_pattern_chars": 14545,
+        "relationship_chars": 0
+      },
+      "retrieval_seconds": 361.2,
+      "llm_seconds": 1300.8,
+      "score": {
+        "gt": 12,
+        "predicted": 14,
+        "candidates": 29,
+        "candidate_hits": 9,
+        "strict_hits": [
+          "T1056.001",
+          "T1218.003",
+          "T1497.001",
+          "T1559.002",
+          "T1566.001",
+          "T1622"
+        ],
+        "aligned_hits": [
+          "T1056.001",
+          "T1218.003",
+          "T1497.001",
+          "T1559.002",
+          "T1566.001",
+          "T1622"
+        ],
+        "review_hits": [],
+        "false_positives": [
+          "T1005",
+          "T1033",
+          "T1071.003",
+          "T1497.003",
+          "T1566",
+          "T1566.002",
+          "T1587.001",
+          "T1589.002"
+        ],
+        "missed": [
+          "T1027",
+          "T1036.005",
+          "T1105",
+          "T1113",
+          "T1204.002",
+          "T1221"
+        ],
+        "lost_by_llm": [
+          "T1105",
+          "T1204.002",
+          "T1221"
         ]
       }
     },

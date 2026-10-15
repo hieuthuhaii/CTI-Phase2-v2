@@ -1,0 +1,61 @@
+[RAG] Loading embedding model...
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 2395.00it/s]
+[RAG] Loading Chroma DB...
+[RAG] Loading original MITRE ATT&CK objects...
+[RAG] Ready.
+
+[E2E] P10 / baseline ...
+[EXTRACT] ATT&CK candidates=22 | batch_size=5 | batches=5
+[LLM] metadata extraction | prompt_chars=7397
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 7397 characters (~1850 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=834
+[WARN] Ollama returned an API error: prediction aborted, token repeat limit reached. Retrying once with {'repeat_penalty': 1.15, 'repeat_last_n': 256}...
+[OLLAMA] streaming... elapsed=30s | received_chars=911
+[OLLAMA] streaming... elapsed=60s | received_chars=1932
+[OLLAMA] prompt_tokens=1581 | generated_tokens=512 | done_reason=stop
+[OLLAMA] total=63.0s (model load 0.1s) | prompt 0.2s @ 8237 tok/s | generation 62.7s @ 8.2 tok/s
+[OLLAMA] stream_chunks=512 | stream_elapsed=62.72s
+[META] accepted: malware=2 actors=1 campaigns=1 iocs=0 links=0
+[LLM] ATT&CK batch 1/5 attempt 1/2 candidates=5 | prompt_chars=10633
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 10633 characters (~2659 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=346
+[OLLAMA] streaming... elapsed=60s | received_chars=680
+[OLLAMA] streaming... elapsed=90s | received_chars=981
+[OLLAMA] prompt_tokens=2297 | generated_tokens=297 | done_reason=stop
+[OLLAMA] total=178.9s (model load 0.0s) | prompt 83.8s @ 27 tok/s | generation 94.9s @ 3.1 tok/s
+[OLLAMA] stream_chunks=297 | stream_elapsed=94.94s
+[ATT&CK] batch 1/5 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 2/5 attempt 1/2 candidates=5 | prompt_chars=10726
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 10726 characters (~2682 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=329
+[OLLAMA] streaming... elapsed=60s | received_chars=681
+[OLLAMA] streaming... elapsed=90s | received_chars=1006
+[OLLAMA] prompt_tokens=2308 | generated_tokens=288 | done_reason=stop
+[OLLAMA] total=289.2s (model load 0.0s) | prompt 196.8s @ 12 tok/s | generation 92.2s @ 3.1 tok/s
+[OLLAMA] stream_chunks=288 | stream_elapsed=92.25s
+[ATT&CK] batch 2/5 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 3/5 attempt 1/2 candidates=5 | prompt_chars=10634
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 10634 characters (~2659 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=417
+[OLLAMA] streaming... elapsed=60s | received_chars=678
+[OLLAMA] prompt_tokens=2283 | generated_tokens=243 | done_reason=stop
+[OLLAMA] total=273.6s (model load 0.0s) | prompt 195.9s @ 12 tok/s | generation 77.5s @ 3.1 tok/s
+[OLLAMA] stream_chunks=243 | stream_elapsed=77.5s
+[ATT&CK] batch 3/5 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 4/5 attempt 1/2 candidates=5 | prompt_chars=10522
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 10522 characters (~2631 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=127
+[OLLAMA] streaming... elapsed=60s | received_chars=331
+[OLLAMA] streaming... elapsed=91s | received_chars=437
+[OLLAMA] prompt_tokens=2263 | generated_tokens=186 | done_reason=stop
+[OLLAMA] total=267.0s (model load 0.0s) | prompt 152.0s @ 15 tok/s | generation 114.9s @ 1.6 tok/s
+[OLLAMA] stream_chunks=186 | stream_elapsed=114.95s
+[ATT&CK] batch 4/5 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 5/5 attempt 1/2 candidates=2 | prompt_chars=9140
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 9140 characters (~2286 tokens estimated)
