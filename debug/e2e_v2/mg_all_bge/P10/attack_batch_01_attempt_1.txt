@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1559",
+      "evidence": "The malicious commands to download and drop the loader — which are encoded within the documents — are executed using the dynamic data exchange (DDE) protocol, an interprocess communication system that allows data to be communicated or shared between Windows applications.",
+      "shows": "Adversaries may abuse inter-process communication (IPC) mechanisms for local code or command execution.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1587.001",
+      "evidence": "The operators of the APT group have leveraged at least three different Tactics, Techniques, and Procedures (TTPs), using spear-phishing emails to drop variants of Cobalt Strike and MgBot malware, and bogus Android applications to gather call records, contacts, and SMS messages.",
+      "shows": "Adversaries may develop malware and malware components that can be used during targeting.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1622",
+      "evidence": "To thwart static analysis, \"the code is self modifying which means it alters its code sections during runtime,\" the researchers said.",
+      "shows": "Adversaries may employ various means to detect and avoid debuggers.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1221",
+      "evidence": "The emails come attached with a \"Mail security check.docx\" purportedly from the Indian Government Information Security Center. Upon opening, it employs template injection to download a remote template and execute a heavily obfuscated variant of Cobalt Strike.",
+      "shows": "Adversaries may create or modify references in user document templates to conceal malicious code or force authentication attempts.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1071.003",
+      "evidence": "The emails come attached with a \"Mail security check.docx\" purportedly from the Indian Government Information Security Center.",
+      "shows": "Adversaries may communicate using application layer protocols associated with electronic mail delivery to avoid detection/network filtering by blending in with existing traffic.",
+      "supported": false,
+      "used_by": ""
+    }
+  ]
+}

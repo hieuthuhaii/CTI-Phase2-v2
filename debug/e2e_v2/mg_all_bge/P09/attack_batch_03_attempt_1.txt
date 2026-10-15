@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1588.005",
+      "evidence": "\"A Chinese-speaking threat actor tracked as UAT-6382 has been linked to the exploitation of a now-patched remote-code-execution vulnerability in Trimble...\"",
+      "shows": "buy, steal, or download exploits that can be used during targeting",
+      "supported": true,
+      "used_by": "UAT-6382"
+    },
+    {
+      "technique_id": "T1203",
+      "evidence": "\"UAT-6382 successfully exploited CVE-2025-0944, conducted reconnaissance, and rapidly deployed a variety of web shells and custom-made malware to maintain...\"",
+      "shows": "exploit software vulnerabilities in client applications to execute code",
+      "supported": true,
+      "used_by": "UAT-6382"
+    },
+    {
+      "technique_id": "T1105",
+      "evidence": "\"According to indicators of compromise (IoCs) released by Trimble, the vulnerability has been exploited to deliver a Rust-based loader that launches Cobalt Strike and a Go-based remote access tool named VShell in an attempt to maintain long-term access to infected systems.\"",
+      "shows": "transfer tools or other files from an external system into a compromised environment",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1210",
+      "evidence": "\"The network security company said it observed the attacks targeting enterprise networks of local governing bodies in the United States starting January 2025.\"",
+      "shows": "exploit remote services to gain unauthorized access to internal systems once inside of a network",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1082",
+      "evidence": "\"UAT-6382 enumerated multiple directories on servers of interest to identify and fingerprint the server, and then dropped web shells like AntSword, chinatso/Chopper, and Behinder that are widely put to use by Chinese hacking groups.\"",
+      "shows": "attempt to get detailed information about the operating system and hardware",
+      "supported": true,
+      "used_by": "UAT-6382"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1095",
+      "evidence": "AufTime, a Linux backdoor that uses the wolfSSL library to communicate with C2.",
+      "shows": "uses non-application layer protocol for communication",
+      "supported": true,
+      "used_by": "AufTime"
+    },
+    {
+      "technique_id": "T1583.006",
+      "evidence": "CloudSorcerer, a backdoor that uses cloud services as C2.",
+      "shows": "registers for web services for C2",
+      "supported": true,
+      "used_by": "CloudSorcerer"
+    },
+    {
+      "technique_id": "T1584.008",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1083",
+      "evidence": "SharpDir, to search files.",
+      "shows": "enumerates files and directories",
+      "supported": true,
+      "used_by": "SharpDir"
+    },
+    {
+      "technique_id": "T1217",
+      "evidence": "SharpChrome.exe, to extract passwords and cookies from Google Chrome and Microsoft Edge browsers.",
+      "shows": "enumerates information about browsers",
+      "supported": true,
+      "used_by": "SharpChrome.exe"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "report": "P03",
+  "config": "mg_all_bge",
+  "candidates": 22,
+  "candidate_ids": [
+    "T1589.001",
+    "T1587.001",
+    "T1588.001",
+    "T1204.002",
+    "T1005",
+    "T1059.007",
+    "T1204.001",
+    "T1059.001",
+    "T1090",
+    "T1584.001",
+    "T1059.011",
+    "T1036",
+    "T1598.003",
+    "T1583.001",
+    "T1566",
+    "T1059.003",
+    "T1078.002",
+    "T1555.003",
+    "T1574.001",
+    "T1136.001",
+    "T1132.001",
+    "T1105"
+  ],
+  "raw_supported": 14,
+  "techniques": [
+    {
+      "technique_id": "T1587.001",
+      "name": "Malware",
+      "evidence": "Lumma Stealer logs are being shared for free on a relatively new hacking forum called Leaky[.]pro that went..."
+    },
+    {
+      "technique_id": "T1059.007",
+      "name": "JavaScript",
+      "evidence": "the initial JavaScript would try to invoke a debugger breakpoint if it were being analyzed"
+    },
+    {
+      "technique_id": "T1059.001",
+      "name": "PowerShell",
+      "evidence": "some PDF files contain fake CAPTCHAs that trick victims into executing malicious PowerShell commands"
+    },
+    {
+      "technique_id": "T1090",
+      "name": "Proxy",
+      "evidence": "the malware operators announced an integration with a Golang-based proxy malware named GhostSocks"
+    },
+    {
+      "technique_id": "T1036",
+      "name": "Masquerading",
+      "evidence": "The attacker uses SEO to trick victims into visiting the pages by clicking on malicious search engine results"
+    },
+    {
+      "technique_id": "T1598.003",
+      "name": "Spearphishing Link",
+      "evidence": "The phishing campaign is estimated to have affected more than 1,150 organizations and more than 7,000 users since the second"
+    },
+    {
+      "technique_id": "T1583.001",
+      "name": "Domains",
+      "evidence": "the 260 domains identified to host the fake PDFs, a majority of them are related to Webflow, followed by those"
+    },
+    {
+      "technique_id": "T1059.003",
+      "name": "Windows Command Shell",
+      "evidence": "verification page that employs the ClickFix technique to deceive the victim into running an MSHTA command that executes the stealer"
+    },
+    {
+      "technique_id": "T1132.001",
+      "name": "Standard Encoding",
+      "evidence": "half-width (U+FFA0) and Hangul full-width (U+3164), to represent the binary values 0 and 1, respectively, and converting each ASCII character"
+    }
+  ],
+  "rag_info": {
+    "max_chars": 24000,
+    "used_chars": 11366,
+    "within_budget": true,
+    "techniques_total": 22,
+    "techniques_included": 22,
+    "techniques_omitted": [],
+    "procedures_total": 0,
+    "procedures_included": 0,
+    "attack_pattern_chars": 10866,
+    "relationship_chars": 0
+  },
+  "retrieval_seconds": 296.7,
+  "llm_seconds": 389.9
+}

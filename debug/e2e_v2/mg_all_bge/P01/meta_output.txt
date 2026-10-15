@@ -1,0 +1,56 @@
+{
+  "report_name": "Adlice Campaign Using Truesight Driver",
+  "malware": [
+    {
+      "name": "Gh0st RAT",
+      "is_family": false
+    },
+    {
+      "name": "Remcos RAT",
+      "is_family": false
+    }
+  ],
+  "threat_actors": [
+    {
+      "name": "Silver Fox APT"
+    }
+  ],
+  "campaigns": [
+    {
+      "name": "Adlice Campaign"
+    }
+  ],
+  "iocs": [
+    {
+      "value": "2.0.2.0",
+      "belongs_to": "Gh0st RAT",
+      "evidence": "The legacy version 2.0.2 of the vulnerable RogueKiller Antirootkit Driver, truesight.sys, has been identified on the VirusTotal platform."
+    }
+  ],
+  "links": [
+    {
+      "source": "Silver Fox APT",
+      "relationship": "attributed-to",
+      "target": "Adlice Campaign",
+      "evidence": "There is some evidence to suggest that the campaign could be the work of a threat actor called the Silver Fox APT due to some level of overlaps in the execution chain and the tradecraft employed."
+    },
+    {
+      "source": "Adlice Campaign",
+      "relationship": "uses",
+      "target": "Gh0st RAT",
+      "evidence": "The attacks culminated with the deployment of a variant of Gh0st RAT called HiddenGh0st, which is designed to remotely control compromised systems."
+    },
+    {
+      "source": "Adlice Campaign",
+      "relationship": "uses",
+      "target": "Remcos RAT",
+      "evidence": "The second-stage malware then proceeds to retrieve another malware that, in turn, loads the EDR-killer module and the Gh0st RAT malware."
+    },
+    {
+      "source": "Adlice Campaign",
+      "relationship": "uses",
+      "target": "truesight.sys",
+      "evidence": "The attack sequences involve the distribution of first-stage artifacts that are often disguised as legitimate applications and propagated via deceptive websites offering deals on luxury products and fraudulent channels in popular messaging apps like Telegram."
+    }
+  ]
+}

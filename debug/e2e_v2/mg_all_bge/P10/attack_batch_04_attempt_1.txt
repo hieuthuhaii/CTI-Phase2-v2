@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1574.001",
+      "evidence": "To detect if it is running in a virtual environment, it uses anti-vm detection instructions such as 'sldt' and 'cpid' that can provide information about the...",
+      "shows": "uses anti-vm detection instructions",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1027.002",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1055",
+      "evidence": "The malicious commands to download and drop the loader — which are encoded within the documents — are executed using the dynamic data exchange (DDE) protocol,...",
+      "shows": "executes using the dynamic data exchange (DDE) protocol",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1033",
+      "evidence": "The lures used in this campaign indicate that the threat actor may be targeting the Indian government and individuals in Hong Kong, or at least those who are against the new security law issued by China",
+      "shows": "identifies the primary user",
+      "supported": true,
+      "used_by": "new Chinese APT group"
+    },
+    {
+      "technique_id": "T1566.001",
+      "evidence": "The emails come attached with a \"Mail security check.docx\" purportedly from the Indian Government Information Security Center.",
+      "shows": "sends spearphishing emails with a malicious attachment",
+      "supported": true,
+      "used_by": "new Chinese APT group"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1057",
+      "evidence": "A large-scale malware campaign has been found leveraging a vulnerable Windows driver associated with Adlice's product suite to sidestep detection efforts and deliver the Gh0st RAT malware.",
+      "shows": "get information about running processes on a system",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1553.002",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1543",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1105",
+      "evidence": "The second-stage malware then proceeds to retrieve another malware that, in turn, loads the EDR-killer module and the Gh0st RAT malware.",
+      "shows": "transfer tools or other files from an external system into a compromised environment",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1588.002",
+      "evidence": "The issue with the Truesight driver, an arbitrary process termination bug affecting all versions below 3.4.0, has been previously weaponized to devise proof-of-concept (PoC) exploits such as Darkside and TrueSightKiller that are publicly available since at least November 2023.",
+      "shows": "buy, steal, or download software tools that can be used during targeting",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

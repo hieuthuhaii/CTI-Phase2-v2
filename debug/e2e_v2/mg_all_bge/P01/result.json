@@ -1,0 +1,89 @@
+{
+  "report": "P01",
+  "config": "mg_all_bge",
+  "candidates": 20,
+  "candidate_ids": [
+    "T1587.001",
+    "T1588.001",
+    "T1543.003",
+    "T1083",
+    "T1068",
+    "T1057",
+    "T1553.002",
+    "T1543",
+    "T1105",
+    "T1588.002",
+    "T1550.002",
+    "T1562.001",
+    "T1082",
+    "T1489",
+    "T1652",
+    "T1518.001",
+    "T1585.001",
+    "T1112",
+    "T1566.003",
+    "T1583.001"
+  ],
+  "raw_supported": 13,
+  "techniques": [
+    {
+      "technique_id": "T1083",
+      "name": "File and Directory Discovery",
+      "evidence": "downloader, dropping the legacy version of the Truesight driver, as well as the next-stage payload that mimics common file types,"
+    },
+    {
+      "technique_id": "T1068",
+      "name": "Exploitation for Privilege Escalation",
+      "evidence": "parts of the driver while preserving its digital signature, the attackers bypassed common detection methods, including the latest Microsoft Vulnerable"
+    },
+    {
+      "technique_id": "T1057",
+      "name": "Process Discovery",
+      "evidence": "A large-scale malware campaign has been found leveraging a vulnerable Windows driver associated with Adlice's product suite to sidestep detection"
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": "The second-stage malware then proceeds to retrieve another malware that, in turn, loads the EDR-killer module and the Gh0st RAT"
+    },
+    {
+      "technique_id": "T1550.002",
+      "name": "Pass the Hash",
+      "evidence": "Exploiting Arbitrary Process Termination vulnerability allowed the EDR/AV killer module to target and disable processes commonly associated with security solutions,"
+    },
+    {
+      "technique_id": "T1562.001",
+      "name": "Disable or Modify Tools",
+      "evidence": "Exploiting Arbitrary Process Termination vulnerability allowed the EDR/AV killer module to target and disable processes commonly associated with security solutions,"
+    },
+    {
+      "technique_id": "T1489",
+      "name": "Service Stop",
+      "evidence": "module employs the BYOVD technique to abuse the susceptible driver for the purpose of terminating processes related to certain security"
+    },
+    {
+      "technique_id": "T1518.001",
+      "name": "Security Software Discovery",
+      "evidence": "malicious activity involved thousands of first-stage malicious samples that are used to deploy a program capable of terminating endpoint detection"
+    },
+    {
+      "technique_id": "T1112",
+      "name": "Modify Registry",
+      "evidence": "The attackers deliberately generated multiple variants (with different hashes) of the 2.0.2 driver by modifying specific PE parts while keeping"
+    }
+  ],
+  "rag_info": {
+    "max_chars": 24000,
+    "used_chars": 10489,
+    "within_budget": true,
+    "techniques_total": 20,
+    "techniques_included": 20,
+    "techniques_omitted": [],
+    "procedures_total": 0,
+    "procedures_included": 0,
+    "attack_pattern_chars": 9989,
+    "relationship_chars": 0
+  },
+  "retrieval_seconds": 300.0,
+  "llm_seconds": 388.0
+}

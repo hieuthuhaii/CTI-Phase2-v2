@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1102",
+      "evidence": "\"should end up clicking the 'download' button on the fake website, they are redirected to another URL that mimics GitHub\"",
+      "shows": "relaying data to/from a compromised system via a web service",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1204.001",
+      "evidence": "\"After visiting these high-ranking phishing pages, users are lured by carefully constructed download pages\"",
+      "shows": "clicking a malicious link leading to code execution",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1587.001",
+      "evidence": "\"Black Cat is assessed to be active since at least 2022, orchestrating a series of attacks designed for data theft and remote control using malware distributed...\"",
+      "shows": "developing malware and malware components",
+      "supported": true,
+      "used_by": "Black Cat"
+    },
+    {
+      "technique_id": "T1119",
+      "evidence": "\"The malware establishes contact with a hard-coded remote server, allowing it to steal web browser data, log keystrokes, extract clipboard contents, and other valuable information from the compromised host\"",
+      "shows": "automatically collecting internal data",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1087.002",
+      "evidence": "\"Other domains registered by Black Cat include 'cn-obsidian[.]com', 'cn-winscp[.]com', and 'notepadplusplus[.]cn.'\"",
+      "shows": "registering or compromising infrastructure",
+      "supported": true,
+      "used_by": "Black Cat"
+    }
+  ]
+}

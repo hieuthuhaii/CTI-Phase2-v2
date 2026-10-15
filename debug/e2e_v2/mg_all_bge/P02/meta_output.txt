@@ -1,0 +1,85 @@
+{
+  "report_name": "YouTube Ghost Network Malware Campaign",
+  "malware": [
+    {
+      "name": "Lumma Stealer",
+      "is_family": false
+    },
+    {
+      "name": "Rhadamanthys Stealer",
+      "is_family": false
+    },
+    {
+      "name": "StealC Stealer",
+      "is_family": false
+    },
+    {
+      "name": "RedLine Stealer",
+      "is_family": false
+    },
+    {
+      "name": "Phemedrone Stealer",
+      "is_family": false
+    },
+    {
+      "name": "Hijack Loader",
+      "is_family": false
+    }
+  ],
+  "threat_actors": [],
+  "campaigns": [
+    {
+      "name": "YouTube Ghost Network"
+    }
+  ],
+  "iocs": [
+    {
+      "value": "Sound_Writer",
+      "belongs_to": "",
+      "evidence": "A channel named @Sound_Writer (9,690 subscribers), which has been compromised for over a year to upload cryptocurrency software videos to deploy Rhadamanthys"
+    },
+    {
+      "value": "Afonesio1",
+      "belongs_to": "",
+      "evidence": "A channel named @Afonesio1 (129,000 subscribers), which was compromised on December 3, 2024, and January 5, 2025, to upload a video advertising a cracked version of Adobe Photoshop to distribute an MSI installer that deploys Hijack Loader, which then delivers Rhadamanthys"
+    }
+  ],
+  "links": [
+    {
+      "source": "YouTube Ghost Network",
+      "relationship": "uses",
+      "target": "Lumma Stealer",
+      "evidence": "Some of the malware families distributed via the YouTube Ghost Network include Lumma Stealer, Rhadamanthys Stealer, StealC Stealer, RedLine Stealer, Phemedrone Stealer, and other Node.js-based loaders and downloaders"
+    },
+    {
+      "source": "YouTube Ghost Network",
+      "relationship": "uses",
+      "target": "Rhadamanthys Stealer",
+      "evidence": "Some of the malware families distributed via the YouTube Ghost Network include Lumma Stealer, Rhadamanthys Stealer, StealC Stealer, RedLine Stealer, Phemedrone Stealer, and other Node.js-based loaders and downloaders"
+    },
+    {
+      "source": "YouTube Ghost Network",
+      "relationship": "uses",
+      "target": "StealC Stealer",
+      "evidence": "Some of the malware families distributed via the YouTube Ghost Network include Lumma Stealer, Rhadamanthys Stealer, StealC Stealer, RedLine Stealer, Phemedrone Stealer, and other Node.js-based loaders and downloaders"
+    },
+    {
+      "source": "YouTube Ghost Network",
+      "relationship": "uses",
+      "target": "RedLine Stealer",
+      "evidence": "Some of the malware families distributed via the YouTube Ghost Network include Lumma Stealer, Rhadamanthys Stealer, StealC Stealer, RedLine Stealer, Phemedrone Stealer, and other Node.js-based loaders and downloaders"
+    },
+    {
+      "source": "YouTube Ghost Network",
+      "relationship": "uses",
+      "target": "Phemedrone Stealer",
+      "evidence": "Some of the malware families distributed via the YouTube Ghost Network include Lumma Stealer, Rhadamanthys Stealer, StealC Stealer, RedLine Stealer, Phemedrone Stealer, and other Node.js-based loaders and downloaders"
+    },
+    {
+      "source": "YouTube Ghost Network",
+      "relationship": "uses",
+      "target": "Hijack Loader",
+      "evidence": "A channel named @Afonesio1 (129,000 subscribers), which was compromised on December 3, 2024, and January 5, 2025, to upload a video advertising a cracked version of Adobe Photoshop to distribute an MSI installer that deploys Hijack Loader, which then delivers Rhadamanthys"
+    }
+  ]
+}

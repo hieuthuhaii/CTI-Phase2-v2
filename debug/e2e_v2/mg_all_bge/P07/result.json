@@ -1,0 +1,120 @@
+{
+  "report": "P07",
+  "config": "mg_all_bge",
+  "candidates": 26,
+  "candidate_ids": [
+    "T1588.001",
+    "T1587.001",
+    "T1592.002",
+    "T1590.005",
+    "T1562",
+    "T1105",
+    "T1036.005",
+    "T1059.003",
+    "T1027.002",
+    "T1027.016",
+    "T1005",
+    "T1505.004",
+    "T1505.003",
+    "T1016",
+    "T1059.001",
+    "T1543.003",
+    "T1071.001",
+    "T1071.004",
+    "T1190",
+    "T1583.002",
+    "T1082",
+    "T1569.002",
+    "T1203",
+    "T1584.004",
+    "T1588.002",
+    "T1587.004"
+  ],
+  "raw_supported": 20,
+  "techniques": [
+    {
+      "technique_id": "T1588.001",
+      "name": "Malware",
+      "evidence": "Custom-developed malware, also known as 'tailored' malware, is generally harder to detect because it is specifically crafted to evade detection"
+    },
+    {
+      "technique_id": "T1592.002",
+      "name": "Software",
+      "evidence": "This type of attack is particularly effective against systems that are not well-maintained, have outdated software or..."
+    },
+    {
+      "technique_id": "T1562",
+      "name": "Impair Defenses",
+      "evidence": "A successful breach is followed by the threat actor attempting to disable Microsoft Defender using a PowerShell command and establishing"
+    },
+    {
+      "technique_id": "T1036.005",
+      "name": "Match Legitimate Resource Name or Location",
+      "evidence": "BellaCiao is a \"personalized dropper\" that's capable of delivering other malware payloads onto a victim machine based on..."
+    },
+    {
+      "technique_id": "T1027.016",
+      "name": "Junk Code Insertion",
+      "evidence": "known as 'tailored' malware, is generally harder to detect because it is specifically crafted to evade detection and contains unique"
+    },
+    {
+      "technique_id": "T1005",
+      "name": "Data from Local System",
+      "evidence": "sample collected was tied up to a specific victim and included hard-coded information such as company name, specially crafted subdomains,"
+    },
+    {
+      "technique_id": "T1505.004",
+      "name": "IIS Components",
+      "evidence": "Bitdefender said it also observed Charming Kitten downloading two Internet Information Services (IIS) modules capable of processing incoming instructions and..."
+    },
+    {
+      "technique_id": "T1505.003",
+      "name": "Web Shell",
+      "evidence": "The attack chain leads to the deployment of a web shell that supports the ability to upload and download arbitrary"
+    },
+    {
+      "technique_id": "T1059.001",
+      "name": "PowerShell",
+      "evidence": "successful breach is followed by the threat actor attempting to disable Microsoft Defender using a PowerShell command and establishing persistence"
+    },
+    {
+      "technique_id": "T1071.001",
+      "name": "Web Protocols",
+      "evidence": "communicates \"with an attacker-controlled DNS server that sends malicious hard-coded instructions via a resolved IP address that mimics the target's"
+    },
+    {
+      "technique_id": "T1071.004",
+      "name": "DNS",
+      "evidence": "communicates \"with an attacker-controlled DNS server that sends malicious hard-coded instructions via a resolved IP address that mimics the target's"
+    },
+    {
+      "technique_id": "T1583.002",
+      "name": "DNS Server",
+      "evidence": "DNS request every 24 hours to resolve a subdomain to an IP address that's subsequently parsed to extract the commands"
+    },
+    {
+      "technique_id": "T1082",
+      "name": "System Information Discovery",
+      "evidence": "sample collected was tied up to a specific victim and included hard-coded information such as company name, specially crafted subdomains,"
+    },
+    {
+      "technique_id": "T1203",
+      "name": "Exploitation for Client Execution",
+      "evidence": "initial intrusion is currently undetermined, although it's suspected to entail the exploitation of known vulnerabilities in internet-exposed applications like Microsoft"
+    }
+  ],
+  "rag_info": {
+    "max_chars": 24000,
+    "used_chars": 13415,
+    "within_budget": true,
+    "techniques_total": 26,
+    "techniques_included": 26,
+    "techniques_omitted": [],
+    "procedures_total": 0,
+    "procedures_included": 0,
+    "attack_pattern_chars": 12915,
+    "relationship_chars": 0
+  },
+  "retrieval_seconds": 218.1,
+  "llm_seconds": 422.5
+}

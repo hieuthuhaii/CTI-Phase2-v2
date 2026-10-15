@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1587.001",
+      "evidence": "The samples act as a downloader, dropping the legacy version of the Truesight driver, as well as the next-stage payload that mimics common file types, such as...",
+      "shows": "develop malware and malware components",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1588.001",
+      "evidence": "In March 2024, SonicWall revealed details of a loader called DBatLoader that was found to have utilized the truesight.sys driver to kill security solutions before delivering the Remcos RAT malware.",
+      "shows": "buy, steal, or download malware",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1543.003",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1083",
+      "evidence": "The samples act as a downloader, dropping the legacy version of the Truesight driver, as well as the next-stage payload that mimics common file types, such as...",
+      "shows": "enumerate files and directories",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1068",
+      "evidence": "By modifying specific parts of the driver while preserving its digital signature, the attackers bypassed common detection methods, including the latest Microsoft Vulnerable Driver Blocklist and LOLDrivers detection mechanisms, allowing them to evade detection for months.",
+      "shows": "exploit software vulnerabilities",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

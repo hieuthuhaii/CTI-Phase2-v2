@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1082",
+      "evidence": "\"Each sample collected was tied up to a specific victim and included hard-coded information such as company name, specially crafted subdomains, or associated public IP address,\"",
+      "shows": "An adversary may attempt to get detailed information about the operating system and hardware, including version, patches, hotfixes, service packs, and architecture.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1569.002",
+      "evidence": "\"Bitdefender said it also observed Charming Kitten downloading two Internet Information Services (IIS) modules capable of processing incoming instructions and exfiltrating credentials.\"",
+      "shows": "Adversaries may abuse the Windows service control manager to execute malicious commands or payloads.",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1203",
+      "evidence": "\"The exact modus operandi used to achieve initial intrusion is currently undetermined, although it's suspected to entail the exploitation of known vulnerabilities in internet-exposed applications like Microsoft Exchange Server or Zoho ManageEngine.\"",
+      "shows": "Adversaries may exploit software vulnerabilities in client applications to execute code.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1584.004",
+      "evidence": "\"BellaCiao, for its part, is notable for performing a DNS request every 24 hours to resolve a subdomain to an IP address that's subsequently parsed to extract the commands to be executed on the compromised system.\"",
+      "shows": "Adversaries may compromise third-party servers that can be used during targeting.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1588.002",
+      "evidence": "\"\"",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    }
+  ]
+}

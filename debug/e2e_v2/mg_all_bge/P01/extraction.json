@@ -1,0 +1,646 @@
+{
+  "meta_form": {
+    "report_name": "Adlice Campaign Using Truesight Driver",
+    "malware": [
+      {
+        "name": "Gh0st RAT",
+        "is_family": false
+      },
+      {
+        "name": "Remcos RAT",
+        "is_family": false
+      }
+    ],
+    "threat_actors": [
+      {
+        "name": "Silver Fox APT"
+      }
+    ],
+    "campaigns": [
+      {
+        "name": "Adlice Campaign"
+      }
+    ],
+    "iocs": [
+      {
+        "value": "2.0.2.0",
+        "belongs_to": "Gh0st RAT",
+        "evidence": "The legacy version 2.0.2 of the vulnerable RogueKiller Antirootkit Driver, truesight.sys, has been identified on the VirusTotal platform."
+      }
+    ],
+    "links": [
+      {
+        "source": "Silver Fox APT",
+        "relationship": "attributed-to",
+        "target": "Adlice Campaign",
+        "evidence": "There is some evidence to suggest that the campaign could be the work of a threat actor called the Silver Fox APT due to some level of overlaps in the execution chain and the tradecraft employed."
+      },
+      {
+        "source": "Adlice Campaign",
+        "relationship": "uses",
+        "target": "Gh0st RAT",
+        "evidence": "The attacks culminated with the deployment of a variant of Gh0st RAT called HiddenGh0st, which is designed to remotely control compromised systems."
+      },
+      {
+        "source": "Adlice Campaign",
+        "relationship": "uses",
+        "target": "Remcos RAT",
+        "evidence": "The second-stage malware then proceeds to retrieve another malware that, in turn, loads the EDR-killer module and the Gh0st RAT malware."
+      },
+      {
+        "source": "Adlice Campaign",
+        "relationship": "uses",
+        "target": "truesight.sys",
+        "evidence": "The attack sequences involve the distribution of first-stage artifacts that are often disguised as legitimate applications and propagated via deceptive websites offering deals on luxury products and fraudulent channels in popular messaging apps like Telegram."
+      }
+    ]
+  },
+  "meta_error": "",
+  "decisions": [
+    {
+      "technique_id": "T1587.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The samples act as a downloader, dropping the legacy version of the Truesight driver, as well as the next-stage payload that mimics common file types, such as..."
+    },
+    {
+      "technique_id": "T1588.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "In March 2024, SonicWall revealed details of a loader called DBatLoader that was found to have utilized the truesight.sys driver to kill security solutions before delivering the Remcos RAT malware."
+    },
+    {
+      "technique_id": "T1543.003",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1083",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The samples act as a downloader, dropping the legacy version of the Truesight driver, as well as the next-stage payload that mimics common file types, such as..."
+    },
+    {
+      "technique_id": "T1068",
+      "supported": true,
+      "used_by": "",
+      "evidence": "By modifying specific parts of the driver while preserving its digital signature, the attackers bypassed common detection methods, including the latest Microsoft Vulnerable Driver Blocklist and LOLDrivers detection mechanisms, allowing them to evade detection for months."
+    },
+    {
+      "technique_id": "T1057",
+      "supported": true,
+      "used_by": "",
+      "evidence": "A large-scale malware campaign has been found leveraging a vulnerable Windows driver associated with Adlice's product suite to sidestep detection efforts and deliver the Gh0st RAT malware."
+    },
+    {
+      "technique_id": "T1553.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1543",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1105",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The second-stage malware then proceeds to retrieve another malware that, in turn, loads the EDR-killer module and the Gh0st RAT malware."
+    },
+    {
+      "technique_id": "T1588.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The issue with the Truesight driver, an arbitrary process termination bug affecting all versions below 3.4.0, has been previously weaponized to devise proof-of-concept (PoC) exploits such as Darkside and TrueSightKiller that are publicly available since at least November 2023."
+    },
+    {
+      "technique_id": "T1550.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Exploiting Arbitrary Process Termination vulnerability allowed the EDR/AV killer module to target and disable processes commonly associated with security solutions, further enhancing the campaign’s stealth."
+    },
+    {
+      "technique_id": "T1562.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Exploiting Arbitrary Process Termination vulnerability allowed the EDR/AV killer module to target and disable processes commonly associated with security solutions, further enhancing the campaign’s stealth."
+    },
+    {
+      "technique_id": "T1082",
+      "supported": false,
+      "used_by": "",
+      "evidence": "A large-scale malware campaign has been found leveraging a vulnerable Windows driver associated with Adlice's product suite to sidestep detection efforts and deliver the Gh0st RAT malware."
+    },
+    {
+      "technique_id": "T1489",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The module employs the BYOVD technique to abuse the susceptible driver for the purpose of terminating processes related to certain security software."
+    },
+    {
+      "technique_id": "T1652",
+      "supported": false,
+      "used_by": "",
+      "evidence": "The issue with the Truesight driver, an arbitrary process termination bug affecting all versions below 3.4.0, has been previously weaponized to devise proof-of-concept (PoC) exploits such as Darkside and TrueSightKiller that are publicly available since at least November 2023."
+    },
+    {
+      "technique_id": "T1518.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The malicious activity involved thousands of first-stage malicious samples that are used to deploy a program capable of terminating endpoint detection and response (EDR)."
+    },
+    {
+      "technique_id": "T1585.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1112",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The attackers deliberately generated multiple variants (with different hashes) of the 2.0.2 driver by modifying specific PE parts while keeping the signature valid."
+    },
+    {
+      "technique_id": "T1566.003",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1583.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The attack sequences involve the distribution of first-stage artifacts that are often disguised as legitimate applications and propagated via deceptive websites offering deals on luxury products and fraudulent channels in popular messaging apps like Telegram."
+    }
+  ],
+  "validated": {
+    "report_name": "Adlice Campaign Using Truesight Driver",
+    "malware": [
+      {
+        "name": "Gh0st RAT",
+        "is_family": false
+      },
+      {
+        "name": "Remcos RAT",
+        "is_family": false
+      }
+    ],
+    "threat_actors": [
+      {
+        "name": "Silver Fox APT"
+      }
+    ],
+    "campaigns": [],
+    "iocs": [
+      {
+        "path": "ipv4-addr:value",
+        "value": "2.0.2.0",
+        "belongs_to": "",
+        "evidence": "all versions of the TrueSight.sys driver with the vulnerability to the Microsoft Vulnerable Driver Blocklist, but the TrueSight version 2.0.2.0"
+      }
+    ],
+    "links": [],
+    "techniques": [
+      {
+        "technique_id": "T1083",
+        "name": "File and Directory Discovery",
+        "used_by": "",
+        "evidence": "downloader, dropping the legacy version of the Truesight driver, as well as the next-stage payload that mimics common file types,",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1068",
+        "name": "Exploitation for Privilege Escalation",
+        "used_by": "",
+        "evidence": "parts of the driver while preserving its digital signature, the attackers bypassed common detection methods, including the latest Microsoft Vulnerable",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1057",
+        "name": "Process Discovery",
+        "used_by": "",
+        "evidence": "A large-scale malware campaign has been found leveraging a vulnerable Windows driver associated with Adlice's product suite to sidestep detection",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1105",
+        "name": "Ingress Tool Transfer",
+        "used_by": "",
+        "evidence": "The second-stage malware then proceeds to retrieve another malware that, in turn, loads the EDR-killer module and the Gh0st RAT",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1550.002",
+        "name": "Pass the Hash",
+        "used_by": "",
+        "evidence": "Exploiting Arbitrary Process Termination vulnerability allowed the EDR/AV killer module to target and disable processes commonly associated with security solutions,",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1562.001",
+        "name": "Disable or Modify Tools",
+        "used_by": "",
+        "evidence": "Exploiting Arbitrary Process Termination vulnerability allowed the EDR/AV killer module to target and disable processes commonly associated with security solutions,",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1489",
+        "name": "Service Stop",
+        "used_by": "",
+        "evidence": "module employs the BYOVD technique to abuse the susceptible driver for the purpose of terminating processes related to certain security",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1518.001",
+        "name": "Security Software Discovery",
+        "used_by": "",
+        "evidence": "malicious activity involved thousands of first-stage malicious samples that are used to deploy a program capable of terminating endpoint detection",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1112",
+        "name": "Modify Registry",
+        "used_by": "",
+        "evidence": "The attackers deliberately generated multiple variants (with different hashes) of the 2.0.2 driver by modifying specific PE parts while keeping",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      }
+    ]
+  },
+  "rejections": [
+    {
+      "kind": "campaigns",
+      "item": "{\"name\": \"Adlice Campaign\"}",
+      "reason": "name does not occur in report with exact spelling"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"Silver Fox APT\", \"relationship\": \"attributed-to\", \"target\": \"Adlice Campaign\", \"evidence\": \"There is some evidence to suggest that the campaign could be the work of a threat actor called t",
+      "reason": "link endpoint missing, unknown, or identical"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"Adlice Campaign\", \"relationship\": \"uses\", \"target\": \"Gh0st RAT\", \"evidence\": \"The attacks culminated with the deployment of a variant of Gh0st RAT called HiddenGh0st, which is designed to ",
+      "reason": "link endpoint missing, unknown, or identical"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"Adlice Campaign\", \"relationship\": \"uses\", \"target\": \"Remcos RAT\", \"evidence\": \"The second-stage malware then proceeds to retrieve another malware that, in turn, loads the EDR-killer module",
+      "reason": "link endpoint missing, unknown, or identical"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"Adlice Campaign\", \"relationship\": \"uses\", \"target\": \"truesight.sys\", \"evidence\": \"The attack sequences involve the distribution of first-stage artifacts that are often disguised as legitim",
+      "reason": "link endpoint missing, unknown, or identical"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1587.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"The samples act as a downloader, dropping the legacy version of the Truesight driver, as well as the next-stage payload that mimics common file",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1588.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"In March 2024, SonicWall revealed details of a loader called DBatLoader that was found to have utilized the truesight.sys driver to kill securi",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1588.002\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"The issue with the Truesight driver, an arbitrary process termination bug affecting all versions below 3.4.0, has been previously weaponized to",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1583.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"The attack sequences involve the distribution of first-stage artifacts that are often disguised as legitimate applications and propagated via d",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    }
+  ],
+  "adjustments": [
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"2.0.2.0\", \"belongs_to\": \"Gh0st RAT\", \"evidence\": \"The legacy version 2.0.2 of the vulnerable RogueKiller Antirootkit Driver, truesight.sys, has been identified on the VirusTotal platform.\"}",
+      "action": "IOC kept; evidence normalized from report"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"2.0.2.0\", \"belongs_to\": \"Gh0st RAT\", \"evidence\": \"The legacy version 2.0.2 of the vulnerable RogueKiller Antirootkit Driver, truesight.sys, has been identified on the VirusTotal platform.\"}",
+      "action": "IOC kept; ungrounded belongs_to removed"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1083\", \"original_evidence_words\": 27}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1068\", \"original_evidence_words\": 36}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1057\", \"original_evidence_words\": 27}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1105\", \"original_evidence_words\": 21}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1550.002\", \"original_evidence_words\": 25}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1562.001\", \"original_evidence_words\": 25}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1489\", \"original_evidence_words\": 22}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1518.001\", \"original_evidence_words\": 24}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1112\", \"original_evidence_words\": 23}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    }
+  ],
+  "candidates": 20,
+  "candidate_details": {
+    "T1587.001": {
+      "name": "Malware",
+      "definition": "Adversaries may develop malware and malware components that can be used during targeting.",
+      "retrieval_evidence": "The samples act as a downloader, dropping the legacy version of the Truesight driver, as well as the next-stage payload that mimics common file types, such as...",
+      "via": "direct",
+      "matched_chunk": 6,
+      "matched_field": "name",
+      "similarity": 0.988,
+      "report_passages": []
+    },
+    "T1588.001": {
+      "name": "Malware",
+      "definition": "Adversaries may buy, steal, or download malware that can be used during targeting. Malicious software can include payloads, droppers, post-compromise tools, backdoors, packers, and C2 protocols.",
+      "retrieval_evidence": "...revealed details of a loader called DBatLoader that was found to have utilized the truesight.sys driver to kill security solutions before delivering the Remcos...",
+      "via": "relationship",
+      "matched_chunk": 4,
+      "matched_field": "relationship.description",
+      "similarity": 0.999,
+      "report_passages": []
+    },
+    "T1543.003": {
+      "name": "Windows Service",
+      "definition": "Adversaries may create or modify Windows services to repeatedly execute malicious payloads as part of persistence.",
+      "retrieval_evidence": "A large-scale malware campaign has been found leveraging a vulnerable Windows driver associated with Adlice's product suite to sidestep detection efforts and...",
+      "via": "relationship",
+      "matched_chunk": 1,
+      "matched_field": "relationship.description",
+      "similarity": 0.998,
+      "report_passages": []
+    },
+    "T1083": {
+      "name": "File and Directory Discovery",
+      "definition": "Adversaries may enumerate files and directories or may search in specific locations of a host or network share for certain information within a file system.",
+      "retrieval_evidence": "The samples act as a downloader, dropping the legacy version of the Truesight driver, as well as the next-stage payload that mimics common file types, such as...",
+      "via": "relationship",
+      "matched_chunk": 6,
+      "matched_field": "relationship.description",
+      "similarity": 0.998,
+      "report_passages": []
+    },
+    "T1068": {
+      "name": "Exploitation for Privilege Escalation",
+      "definition": "Adversaries may exploit software vulnerabilities in an attempt to elevate privileges.",
+      "retrieval_evidence": "...to deploy a program capable of terminating endpoint detection and response (EDR) software by means of what's called a bring your own vulnerable driver (BYOVD)...",
+      "via": "relationship",
+      "matched_chunk": 2,
+      "matched_field": "relationship.description",
+      "similarity": 0.998,
+      "report_passages": []
+    },
+    "T1057": {
+      "name": "Process Discovery",
+      "definition": "Adversaries may attempt to get information about running processes on a system.",
+      "retrieval_evidence": "\"Versions of TrueSight.sys 3.4.0 and below contain a vulnerability that allows arbitrary processes to be terminated,\" it said in the report.",
+      "via": "relationship",
+      "matched_chunk": 11,
+      "matched_field": "relationship.description",
+      "similarity": 0.995,
+      "report_passages": []
+    },
+    "T1553.002": {
+      "name": "Code Signing",
+      "definition": "Adversaries may create, acquire, or steal code signing materials to sign their malware or tools.",
+      "retrieval_evidence": "A large-scale malware campaign has been found leveraging a vulnerable Windows driver associated with Adlice's product suite to sidestep detection efforts and...",
+      "via": "relationship",
+      "matched_chunk": 1,
+      "matched_field": "relationship.description",
+      "similarity": 0.994,
+      "report_passages": []
+    },
+    "T1543": {
+      "name": "Create or Modify System Process",
+      "definition": "Adversaries may create or modify system-level processes to repeatedly execute malicious payloads as part of persistence.",
+      "retrieval_evidence": "A large-scale malware campaign has been found leveraging a vulnerable Windows driver associated with Adlice's product suite to sidestep detection efforts and...",
+      "via": "relationship",
+      "matched_chunk": 1,
+      "matched_field": "relationship.description",
+      "similarity": 0.991,
+      "report_passages": []
+    },
+    "T1105": {
+      "name": "Ingress Tool Transfer",
+      "definition": "Adversaries may transfer tools or other files from an external system into a compromised environment.",
+      "retrieval_evidence": "The second-stage malware then proceeds to retrieve another malware that, in turn, loads the EDR-killer module and the Gh0st RAT malware.",
+      "via": "relationship",
+      "matched_chunk": 6,
+      "matched_field": "relationship.description",
+      "similarity": 0.991,
+      "report_passages": []
+    },
+    "T1588.002": {
+      "name": "Tool",
+      "definition": "Adversaries may buy, steal, or download software tools that can be used during targeting. Tools can be open or closed source, free or commercial.",
+      "retrieval_evidence": "...versions below 3.4.0, has been previously weaponized to devise proof-of-concept (PoC) exploits such as Darkside and TrueSightKiller that are publicly available...",
+      "via": "relationship",
+      "matched_chunk": 3,
+      "matched_field": "relationship.description",
+      "similarity": 0.985,
+      "report_passages": []
+    },
+    "T1550.002": {
+      "name": "Pass the Hash",
+      "definition": "Adversaries may “pass the hash” using stolen password hashes to move laterally within an environment, bypassing normal system access controls.",
+      "retrieval_evidence": "In doing so, the attack offers an advantage in that it bypasses the Microsoft Vulnerable Driver Blocklist, a hash value-based Windows mechanism designed to...",
+      "via": "relationship",
+      "matched_chunk": 8,
+      "matched_field": "relationship.description",
+      "similarity": 0.981,
+      "report_passages": []
+    },
+    "T1562.001": {
+      "name": "Disable or Modify Tools",
+      "definition": "Adversaries may modify and/or disable security tools to avoid possible detection of their malware/tools and activities.",
+      "retrieval_evidence": "\"Exploiting Arbitrary Process Termination vulnerability allowed the EDR/AV killer module to target and disable processes commonly associated with security...",
+      "via": "relationship",
+      "matched_chunk": 10,
+      "matched_field": "relationship.description",
+      "similarity": 0.981,
+      "report_passages": []
+    },
+    "T1082": {
+      "name": "System Information Discovery",
+      "definition": "An adversary may attempt to get detailed information about the operating system and hardware, including version, patches, hotfixes, service packs, and architecture.",
+      "retrieval_evidence": "In March 2024, SonicWall revealed details of a loader called DBatLoader that was found to have utilized the truesight.sys driver to kill security solutions...",
+      "via": "relationship",
+      "matched_chunk": 4,
+      "matched_field": "relationship.description",
+      "similarity": 0.98,
+      "report_passages": []
+    },
+    "T1489": {
+      "name": "Service Stop",
+      "definition": "Adversaries may stop or disable services on a system to render those services unavailable to legitimate users.",
+      "retrieval_evidence": "Update: In a follow-up analysis published on March 17, 2025, the AhnLab Security Intelligence Center (ASEC) described the exploitation of the TrueSight.sys...",
+      "via": "relationship",
+      "matched_chunk": 11,
+      "matched_field": "relationship.description",
+      "similarity": 0.962,
+      "report_passages": []
+    },
+    "T1652": {
+      "name": "Device Driver Discovery",
+      "definition": "Adversaries may attempt to enumerate local device drivers on a victim host.",
+      "retrieval_evidence": "As of December 17, 2024, Microsoft has updated the driver blocklist to include the driver in question, effectively blocking the exploitation vector.",
+      "via": "relationship",
+      "matched_chunk": 9,
+      "matched_field": "relationship.description",
+      "similarity": 0.945,
+      "report_passages": []
+    },
+    "T1518.001": {
+      "name": "Security Software Discovery",
+      "definition": "Adversaries may attempt to get a listing of security software, configurations, defensive tools, and sensors that are installed on a system or in a cloud environment.",
+      "retrieval_evidence": "...activity involved thousands of first-stage malicious samples that are used to deploy a program capable of terminating endpoint detection and response (EDR)...",
+      "via": "relationship",
+      "matched_chunk": 2,
+      "matched_field": "relationship.description",
+      "similarity": 0.937,
+      "report_passages": []
+    },
+    "T1585.001": {
+      "name": "Social Media Accounts",
+      "definition": "Adversaries may create and cultivate social media accounts that can be used during targeting. Adversaries can create social media accounts that can be used to build a persona to further operations.",
+      "retrieval_evidence": "...legitimate applications and propagated via deceptive websites offering deals on luxury products and fraudulent channels in popular messaging apps like Telegram.",
+      "via": "relationship",
+      "matched_chunk": 5,
+      "matched_field": "relationship.description",
+      "similarity": 0.863,
+      "report_passages": []
+    },
+    "T1112": {
+      "name": "Modify Registry",
+      "definition": "Adversaries may interact with the Windows Registry as part of a variety of other techniques to aid in defense evasion, persistence, and execution.",
+      "retrieval_evidence": "\"Microsoft has added all versions of the TrueSight.sys driver with the vulnerability to the Microsoft Vulnerable Driver Blocklist, but the TrueSight version...",
+      "via": "relationship",
+      "matched_chunk": 12,
+      "matched_field": "relationship.description",
+      "similarity": 0.768,
+      "report_passages": []
+    },
+    "T1566.003": {
+      "name": "Spearphishing via Service",
+      "definition": "Adversaries may send spearphishing messages via third-party services in an attempt to gain access to victim systems. Spearphishing via service is a specific variant of spearphishing.",
+      "retrieval_evidence": "...legitimate applications and propagated via deceptive websites offering deals on luxury products and fraudulent channels in popular messaging apps like Telegram.",
+      "via": "relationship",
+      "matched_chunk": 5,
+      "matched_field": "relationship.description",
+      "similarity": 0.661,
+      "report_passages": []
+    },
+    "T1583.001": {
+      "name": "Domains",
+      "definition": "Adversaries may acquire domains that can be used during targeting. Domain names are the human readable names used to represent one or more IP addresses.",
+      "retrieval_evidence": "The attack sequences involve the distribution of first-stage artifacts that are often disguised as legitimate applications and propagated via deceptive websites...",
+      "via": "relationship",
+      "matched_chunk": 5,
+      "matched_field": "relationship.description",
+      "similarity": 0.391,
+      "report_passages": []
+    }
+  },
+  "raw_supported": 13,
+  "accepted_supported": 9,
+  "batch_stats": {
+    "batch_size": 5,
+    "batch_count": 4,
+    "batches": [
+      {
+        "batch": 1,
+        "candidate_ids": [
+          "T1587.001",
+          "T1588.001",
+          "T1543.003",
+          "T1083",
+          "T1068"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 2,
+        "candidate_ids": [
+          "T1057",
+          "T1553.002",
+          "T1543",
+          "T1105",
+          "T1588.002"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 3,
+        "candidate_ids": [
+          "T1550.002",
+          "T1562.001",
+          "T1082",
+          "T1489",
+          "T1652"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 4,
+        "candidate_ids": [
+          "T1518.001",
+          "T1585.001",
+          "T1112",
+          "T1566.003",
+          "T1583.001"
+        ],
+        "attempts": 1,
+        "issues": []
+      }
+    ]
+  }
+}

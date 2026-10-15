@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1053.005",
+      "evidence": "Persistence is achieved by setting up scheduled tasks that mimic legitimate applications, such as Yandex Disk and Google Chrome.",
+      "shows": "setting up scheduled tasks to mimic legitimate applications",
+      "supported": true,
+      "used_by": "APT31"
+    },
+    {
+      "technique_id": "T1102.002",
+      "evidence": "\"As C2, attackers actively use cloud services, in particular, Yandex and Microsoft OneDrive services.",
+      "shows": "using cloud services for bidirectional communication",
+      "supported": true,
+      "used_by": "APT31"
+    },
+    {
+      "technique_id": "T1204.001",
+      "evidence": "In another intrusion detected in December 2024, the threat actors sent a spear-phishing email containing a RAR archive that, in turn, included a Windows Shortcut (LNK) responsible for launching a Cobalt Strike loader dubbed CloudyLoader via DLL side-loading.",
+      "shows": "sending a spear-phishing email containing a malicious link",
+      "supported": true,
+      "used_by": "APT31"
+    },
+    {
+      "technique_id": "T1090",
+      "evidence": "COFFProxy, a Golang backdoor that supports commands for tunneling traffic, executing commands, managing files, and delivering additional payloads.",
+      "shows": "using COFFProxy for tunneling traffic",
+      "supported": true,
+      "used_by": "APT31"
+    },
+    {
+      "technique_id": "T1132.001",
+      "evidence": "VtChatter, a tool that uses Base64-encoded comments to a text file hosted on VirusTotal as a two-way C2 channel every two hours.",
+      "shows": "using Base64-encoded comments for C2 communication",
+      "supported": true,
+      "used_by": "APT31"
+    }
+  ]
+}

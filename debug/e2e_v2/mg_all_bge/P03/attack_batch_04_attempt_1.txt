@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1059.003",
+      "evidence": "The site masquerades as a fake CAPTCHA verification page that employs the ClickFix technique to deceive the victim into running an MSHTA command that executes the stealer malware by means of a PowerShell script.",
+      "shows": "adversaries may abuse the Windows command shell for execution",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1078.002",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1555.003",
+      "evidence": "Lumma Stealer logs are being shared for free on a relatively new hacking forum called Leaky[.]pro that went operational in late December 2024.",
+      "shows": "adversaries may acquire credentials from web browsers by reading files specific to the target browser",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1574.001",
+      "evidence": "Lumma Stealer has also been disguised as Roblox games and a cracked version of the Total Commander tool for Windows, highlighting the myriad delivery mechanisms adopted by various threat actors.",
+      "shows": "adversaries may abuse dynamic-link library files (DLLs) in order to achieve persistence, escalate privileges, and evade defenses",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1136.001",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    }
+  ]
+}

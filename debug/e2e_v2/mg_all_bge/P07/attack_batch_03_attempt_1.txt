@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1005",
+      "evidence": "\"Each sample collected was tied up to a specific victim and included hard-coded information such as company name, specially crafted subdomains, or associated...\"",
+      "shows": "search local system sources to find files of interest and sensitive data",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1505.004",
+      "evidence": "\"Bitdefender said it also observed Charming Kitten downloading two Internet Information Services (IIS) modules capable of processing incoming instructions and...\"",
+      "shows": "install malicious components on IIS web servers",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1505.003",
+      "evidence": "\"The attack chain leads to the deployment of a web shell that supports the ability to upload and download arbitrary files as well as run commands.\"",
+      "shows": "backdoor web servers with web shells",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1016",
+      "evidence": "\"A successful breach is followed by the threat actor attempting to disable Microsoft Defender using a PowerShell command and establishing persistence on the host...\"",
+      "shows": "look for details about the network configuration and settings",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1059.001",
+      "evidence": "\"A successful breach is followed by the threat actor attempting to disable Microsoft Defender using a PowerShell command and establishing persistence on the host...\"",
+      "shows": "abuse PowerShell commands and scripts for execution",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

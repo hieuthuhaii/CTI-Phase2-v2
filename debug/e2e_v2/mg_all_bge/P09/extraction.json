@@ -1,0 +1,481 @@
+{
+  "meta_form": {
+    "report_name": "UAT-6382 Exploits Trimble Cityworks for Cobalt Strike and VShell",
+    "malware": [
+      {
+        "name": "TetraLoader",
+        "is_family": false
+      }
+    ],
+    "threat_actors": [
+      {
+        "name": "UAT-6382"
+      }
+    ],
+    "campaigns": [],
+    "iocs": [
+      {
+        "value": "CVE-2025-0944",
+        "belongs_to": "",
+        "evidence": "A Chinese-speaking threat actor tracked as UAT-6382 has been linked to the exploitation of a now-patched remote-code-execution vulnerability in Trimble Cityworks to deliver Cobalt Strike and VShell."
+      }
+    ],
+    "links": [
+      {
+        "source": "UAT-6382",
+        "relationship": "uses",
+        "target": "TetraLoader",
+        "evidence": "\"Cisco Talos, which is tracking the Rust-based loader as TetraLoader, said it's built using MaLoader, a publicly available malware-building framework written in Simplified Chinese that first appeared on GitHub in December 2024.\""
+      },
+      {
+        "source": "TetraLoader",
+        "relationship": "drops",
+        "target": "Cobalt Strike",
+        "evidence": "\"Cisco Talos, which is tracking the Rust-based loader as TetraLoader, said it's built using MaLoader, a publicly available malware-building framework written in Simplified Chinese that first appeared on GitHub in December 2024.\""
+      },
+      {
+        "source": "TetraLoader",
+        "relationship": "drops",
+        "target": "VShell",
+        "evidence": "\"Cisco Talos, which is tracking the Rust-based loader as TetraLoader, said it's built using MaLoader, a publicly available malware-building framework written in Simplified Chinese that first appeared on GitHub in December 2024.\""
+      }
+    ]
+  },
+  "meta_error": "",
+  "decisions": [
+    {
+      "technique_id": "T1588.006",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"UAT-6382 enumerated multiple directories on servers of interest to identify files of interest to them and then staged them in directories where they had...\""
+    },
+    {
+      "technique_id": "T1590.006",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1505.003",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"UAT-6382 enumerated multiple directories on servers of interest to identify files of interest to them and then staged them in directories where they had...\""
+    },
+    {
+      "technique_id": "T1083",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"UAT-6382 enumerated multiple directories on servers of interest to identify files of interest to them and then staged them in directories where they had...\""
+    },
+    {
+      "technique_id": "T1584.004",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"Successful exploitation of the vulnerable Cityworks application results in the threat actors conducting preliminary reconnaissance to identify and fingerprint the server, and then dropping web shells...\""
+    },
+    {
+      "technique_id": "T1005",
+      "supported": true,
+      "used_by": "UAT-6382",
+      "evidence": "\"UAT-6382 downloaded and deployed multiple backdoors on compromised systems via PowerShell.\""
+    },
+    {
+      "technique_id": "T1588.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1608.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1059.001",
+      "supported": true,
+      "used_by": "UAT-6382",
+      "evidence": "\"UAT-6382 downloaded and deployed multiple backdoors on compromised systems via PowerShell.\""
+    },
+    {
+      "technique_id": "T1204.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1588.005",
+      "supported": true,
+      "used_by": "UAT-6382",
+      "evidence": "\"A Chinese-speaking threat actor tracked as UAT-6382 has been linked to the exploitation of a now-patched remote-code-execution vulnerability in Trimble...\""
+    },
+    {
+      "technique_id": "T1203",
+      "supported": true,
+      "used_by": "UAT-6382",
+      "evidence": "\"UAT-6382 successfully exploited CVE-2025-0944, conducted reconnaissance, and rapidly deployed a variety of web shells and custom-made malware to maintain...\""
+    },
+    {
+      "technique_id": "T1105",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"According to indicators of compromise (IoCs) released by Trimble, the vulnerability has been exploited to deliver a Rust-based loader that launches Cobalt Strike and a Go-based remote access tool named VShell in an attempt to maintain long-term access to infected systems.\""
+    },
+    {
+      "technique_id": "T1210",
+      "supported": false,
+      "used_by": "",
+      "evidence": "\"The network security company said it observed the attacks targeting enterprise networks of local governing bodies in the United States starting January 2025.\""
+    },
+    {
+      "technique_id": "T1082",
+      "supported": true,
+      "used_by": "UAT-6382",
+      "evidence": "\"UAT-6382 enumerated multiple directories on servers of interest to identify and fingerprint the server, and then dropped web shells like AntSword, chinatso/Chopper, and Behinder that are widely put to use by Chinese hacking groups.\""
+    }
+  ],
+  "validated": {
+    "report_name": "UAT-6382 Exploits Trimble Cityworks for Cobalt Strike and VShell",
+    "malware": [
+      {
+        "name": "TetraLoader",
+        "is_family": false
+      }
+    ],
+    "threat_actors": [
+      {
+        "name": "UAT-6382"
+      }
+    ],
+    "campaigns": [],
+    "iocs": [],
+    "links": [],
+    "techniques": [
+      {
+        "technique_id": "T1588.006",
+        "name": "Vulnerabilities",
+        "used_by": "",
+        "evidence": "The vulnerability, since patched, was added to the Known Exploited Vulnerabilities (KEV) catalog by the U.S.",
+        "evidence_status": "rag_fallback",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1505.003",
+        "name": "Web Shell",
+        "used_by": "",
+        "evidence": "UAT-6382 enumerated multiple directories on servers of interest to identify files of interest to them and then staged them in",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1083",
+        "name": "File and Directory Discovery",
+        "used_by": "",
+        "evidence": "UAT-6382 enumerated multiple directories on servers of interest to identify files of interest to them and then staged them in",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1584.004",
+        "name": "Server",
+        "used_by": "",
+        "evidence": "Cityworks application results in the threat actors conducting preliminary reconnaissance to identify and fingerprint the server, and then dropping web",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1005",
+        "name": "Data from Local System",
+        "used_by": "UAT-6382",
+        "evidence": "UAT-6382 downloaded and deployed multiple backdoors on compromised systems via PowerShell.",
+        "evidence_status": "model",
+        "attribution": "stated"
+      },
+      {
+        "technique_id": "T1059.001",
+        "name": "PowerShell",
+        "used_by": "UAT-6382",
+        "evidence": "UAT-6382 downloaded and deployed multiple backdoors on compromised systems via PowerShell.",
+        "evidence_status": "model",
+        "attribution": "stated"
+      },
+      {
+        "technique_id": "T1203",
+        "name": "Exploitation for Client Execution",
+        "used_by": "UAT-6382",
+        "evidence": "UAT-6382 successfully exploited CVE-2025-0944, conducted reconnaissance, and rapidly deployed a variety of web shells and custom-made malware to maintain...",
+        "evidence_status": "model",
+        "attribution": "stated"
+      },
+      {
+        "technique_id": "T1082",
+        "name": "System Information Discovery",
+        "used_by": "",
+        "evidence": "web shells like AntSword, chinatso/Chopper, and Behinder that are widely put to use by Chinese hacking groups.",
+        "evidence_status": "model_window",
+        "attribution": "dropped: evidence does not name UAT-6382"
+      }
+    ]
+  },
+  "rejections": [
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"CVE-2025-0944\", \"belongs_to\": \"\", \"evidence\": \"A Chinese-speaking threat actor tracked as UAT-6382 has been linked to the exploitation of a now-patched remote-code-execution vulnerability i",
+      "reason": "value is not an extracted domain/IP/URL/hash"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"UAT-6382\", \"relationship\": \"uses\", \"target\": \"TetraLoader\", \"evidence\": \"\\\"Cisco Talos, which is tracking the Rust-based loader as TetraLoader, said it's built using MaLoader, a publicly a",
+      "reason": "evidence exceeds 20 words and no <=20-word verbatim span names both endpoints"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"TetraLoader\", \"relationship\": \"drops\", \"target\": \"Cobalt Strike\", \"evidence\": \"\\\"Cisco Talos, which is tracking the Rust-based loader as TetraLoader, said it's built using MaLoader, a publ",
+      "reason": "link endpoint missing, unknown, or identical"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"TetraLoader\", \"relationship\": \"drops\", \"target\": \"VShell\", \"evidence\": \"\\\"Cisco Talos, which is tracking the Rust-based loader as TetraLoader, said it's built using MaLoader, a publicly av",
+      "reason": "link endpoint missing, unknown, or identical"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1588.005\", \"supported\": true, \"used_by\": \"UAT-6382\", \"evidence\": \"\\\"A Chinese-speaking threat actor tracked as UAT-6382 has been linked to the exploitation of a now-patched remote-code-execution vulner",
+      "reason": "evidence does not contain the literal utility/interpreter required by T1588.005 (Exploits)"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1105\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"\\\"According to indicators of compromise (IoCs) released by Trimble, the vulnerability has been exploited to deliver a Rust-based loader that launch",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    }
+  ],
+  "adjustments": [
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1588.006\", \"model_evidence\": \"\\\"UAT-6382 enumerated multiple directories on servers of interest to identify files of interest to them and then staged them in directories where they had...\\\"\"}",
+      "action": "technique kept; non-verbatim model evidence replaced with this candidate's exact grounded retrieval_evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1505.003\", \"original_evidence_words\": 24}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1083\", \"original_evidence_words\": 24}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1584.004\", \"original_evidence_words\": 26}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1082\", \"model_evidence\": \"\\\"UAT-6382 enumerated multiple directories on servers of interest to identify and fingerprint the server, and then dropped web shells like AntSword, chinatso/Chopper, and Behinder that are widely put to use by Chinese hacking groups.\\\"\"}",
+      "action": "technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1082\", \"used_by\": \"UAT-6382\"}",
+      "action": "technique kept; dropped: evidence does not name UAT-6382"
+    }
+  ],
+  "candidates": 15,
+  "candidate_details": {
+    "T1588.006": {
+      "name": "Vulnerabilities",
+      "definition": "Adversaries may acquire information about vulnerabilities that can be used during targeting.",
+      "retrieval_evidence": "The vulnerability, since patched, was added to the Known Exploited Vulnerabilities (KEV) catalog by the U.S.",
+      "via": "direct",
+      "matched_chunk": 3,
+      "matched_field": "name",
+      "similarity": 0.749,
+      "report_passages": []
+    },
+    "T1590.006": {
+      "name": "Network Security Appliances",
+      "definition": "Adversaries may gather information about the victim's network security appliances that can be used during targeting.",
+      "retrieval_evidence": "The network security company said it observed the attacks targeting enterprise networks of local governing bodies in the United States starting January 2025.",
+      "via": "direct",
+      "matched_chunk": 2,
+      "matched_field": "name",
+      "similarity": 0.031,
+      "report_passages": []
+    },
+    "T1505.003": {
+      "name": "Web Shell",
+      "definition": "Adversaries may backdoor web servers with web shells to establish persistent access to systems.",
+      "retrieval_evidence": "...Cityworks application results in the threat actors conducting preliminary reconnaissance to identify and fingerprint the server, and then dropping web shells...",
+      "via": "relationship",
+      "matched_chunk": 5,
+      "matched_field": "relationship.description",
+      "similarity": 0.999,
+      "report_passages": []
+    },
+    "T1083": {
+      "name": "File and Directory Discovery",
+      "definition": "Adversaries may enumerate files and directories or may search in specific locations of a host or network share for certain information within a file system.",
+      "retrieval_evidence": "\"UAT-6382 enumerated multiple directories on servers of interest to identify files of interest to them and then staged them in directories where they had...",
+      "via": "relationship",
+      "matched_chunk": 6,
+      "matched_field": "relationship.description",
+      "similarity": 0.997,
+      "report_passages": []
+    },
+    "T1584.004": {
+      "name": "Server",
+      "definition": "Adversaries may compromise third-party servers that can be used during targeting. Use of servers allows an adversary to stage, launch, and execute an operation.",
+      "retrieval_evidence": "...Cityworks application results in the threat actors conducting preliminary reconnaissance to identify and fingerprint the server, and then dropping web shells...",
+      "via": "relationship",
+      "matched_chunk": 5,
+      "matched_field": "relationship.description",
+      "similarity": 0.996,
+      "report_passages": []
+    },
+    "T1005": {
+      "name": "Data from Local System",
+      "definition": "Adversaries may search local system sources, such as file systems, configuration files, local databases, virtual machine files, or process memory, to find files of interest and sensitive data prior...",
+      "retrieval_evidence": "\"UAT-6382 downloaded and deployed multiple backdoors on compromised systems via PowerShell.\"",
+      "via": "relationship",
+      "matched_chunk": 6,
+      "matched_field": "relationship.description",
+      "similarity": 0.995,
+      "report_passages": []
+    },
+    "T1588.002": {
+      "name": "Tool",
+      "definition": "Adversaries may buy, steal, or download software tools that can be used during targeting. Tools can be open or closed source, free or commercial.",
+      "retrieval_evidence": "...to indicators of compromise (IoCs) released by Trimble, the vulnerability has been exploited to deliver a Rust-based loader that launches Cobalt Strike and a...",
+      "via": "relationship",
+      "matched_chunk": 4,
+      "matched_field": "relationship.description",
+      "similarity": 0.99,
+      "report_passages": []
+    },
+    "T1608.001": {
+      "name": "Upload Malware",
+      "definition": "Adversaries may upload malware to third-party or adversary controlled infrastructure to make it accessible during targeting.",
+      "retrieval_evidence": "...Cityworks application results in the threat actors conducting preliminary reconnaissance to identify and fingerprint the server, and then dropping web shells...",
+      "via": "relationship",
+      "matched_chunk": 5,
+      "matched_field": "relationship.description",
+      "similarity": 0.989,
+      "report_passages": []
+    },
+    "T1059.001": {
+      "name": "PowerShell",
+      "definition": "Adversaries may abuse PowerShell commands and scripts for execution. PowerShell is a powerful interactive command-line interface and scripting environment included in the Windows operating system.",
+      "retrieval_evidence": "\"UAT-6382 downloaded and deployed multiple backdoors on compromised systems via PowerShell.\"",
+      "via": "relationship",
+      "matched_chunk": 6,
+      "matched_field": "relationship.description",
+      "similarity": 0.986,
+      "report_passages": []
+    },
+    "T1204.002": {
+      "name": "Malicious File",
+      "definition": "An adversary may rely upon a user opening a malicious file in order to gain execution. Users may be subjected to social engineering to get them to open a file that will lead to code execution.",
+      "retrieval_evidence": "...to indicators of compromise (IoCs) released by Trimble, the vulnerability has been exploited to deliver a Rust-based loader that launches Cobalt Strike and a...",
+      "via": "relationship",
+      "matched_chunk": 4,
+      "matched_field": "relationship.description",
+      "similarity": 0.974,
+      "report_passages": []
+    },
+    "T1588.005": {
+      "name": "Exploits",
+      "definition": "Adversaries may buy, steal, or download exploits that can be used during targeting.",
+      "retrieval_evidence": "A Chinese-speaking threat actor tracked as UAT-6382 has been linked to the exploitation of a now-patched remote-code-execution vulnerability in Trimble...",
+      "via": "relationship",
+      "matched_chunk": 1,
+      "matched_field": "relationship.description",
+      "similarity": 0.966,
+      "report_passages": []
+    },
+    "T1203": {
+      "name": "Exploitation for Client Execution",
+      "definition": "Adversaries may exploit software vulnerabilities in client applications to execute code. Vulnerabilities can exist in software due to unsecure coding practices that can lead to unanticipated behavior.",
+      "retrieval_evidence": "\"UAT-6382 successfully exploited CVE-2025-0944, conducted reconnaissance, and rapidly deployed a variety of web shells and custom-made malware to maintain...",
+      "via": "relationship",
+      "matched_chunk": 1,
+      "matched_field": "relationship.description",
+      "similarity": 0.961,
+      "report_passages": []
+    },
+    "T1105": {
+      "name": "Ingress Tool Transfer",
+      "definition": "Adversaries may transfer tools or other files from an external system into a compromised environment.",
+      "retrieval_evidence": "...to indicators of compromise (IoCs) released by Trimble, the vulnerability has been exploited to deliver a Rust-based loader that launches Cobalt Strike and a...",
+      "via": "relationship",
+      "matched_chunk": 4,
+      "matched_field": "relationship.description",
+      "similarity": 0.932,
+      "report_passages": []
+    },
+    "T1210": {
+      "name": "Exploitation of Remote Services",
+      "definition": "Adversaries may exploit remote services to gain unauthorized access to internal systems once inside of a network.",
+      "retrieval_evidence": "The network security company said it observed the attacks targeting enterprise networks of local governing bodies in the United States starting January 2025.",
+      "via": "relationship",
+      "matched_chunk": 2,
+      "matched_field": "relationship.description",
+      "similarity": 0.214,
+      "report_passages": []
+    },
+    "T1082": {
+      "name": "System Information Discovery",
+      "definition": "An adversary may attempt to get detailed information about the operating system and hardware, including version, patches, hotfixes, service packs, and architecture.",
+      "retrieval_evidence": "The network security company said it observed the attacks targeting enterprise networks of local governing bodies in the United States starting January 2025.",
+      "via": "relationship",
+      "matched_chunk": 2,
+      "matched_field": "relationship.description",
+      "similarity": 0.036,
+      "report_passages": []
+    }
+  },
+  "raw_supported": 10,
+  "accepted_supported": 8,
+  "batch_stats": {
+    "batch_size": 5,
+    "batch_count": 3,
+    "batches": [
+      {
+        "batch": 1,
+        "candidate_ids": [
+          "T1588.006",
+          "T1590.006",
+          "T1505.003",
+          "T1083",
+          "T1584.004"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 2,
+        "candidate_ids": [
+          "T1005",
+          "T1588.002",
+          "T1608.001",
+          "T1059.001",
+          "T1204.002"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 3,
+        "candidate_ids": [
+          "T1588.005",
+          "T1203",
+          "T1105",
+          "T1210",
+          "T1082"
+        ],
+        "attempts": 1,
+        "issues": []
+      }
+    ]
+  }
+}

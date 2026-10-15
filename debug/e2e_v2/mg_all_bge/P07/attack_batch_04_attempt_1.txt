@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1543.003",
+      "evidence": "A successful breach is followed by the threat actor attempting to disable Microsoft Defender using a PowerShell command and establishing persistence on the host via a service instance.",
+      "shows": "create or modify Windows services to repeatedly execute malicious payloads as part of persistence",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1071.001",
+      "evidence": "It communicates \"with an attacker-controlled DNS server that sends malicious hard-coded instructions via a resolved IP address that mimics the target's real IP...",
+      "shows": "communicate using application layer protocols associated with web traffic to avoid detection/network filtering by blending in with existing traffic",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1071.004",
+      "evidence": "It communicates \"with an attacker-controlled DNS server that sends malicious hard-coded instructions via a resolved IP address that mimics the target's real IP...",
+      "shows": "communicate using the Domain Name System (DNS) application layer protocol to avoid detection/network filtering by blending in with existing traffic",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1190",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1583.002",
+      "evidence": "BellaCiao, for its part, is notable for performing a DNS request every 24 hours to resolve a subdomain to an IP address that's subsequently parsed to extract the commands to be executed on the compromised system.",
+      "shows": "set up their own Domain Name System (DNS) servers that can be used during targeting",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

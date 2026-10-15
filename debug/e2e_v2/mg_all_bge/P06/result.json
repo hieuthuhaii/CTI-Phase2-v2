@@ -1,0 +1,109 @@
+{
+  "report": "P06",
+  "config": "mg_all_bge",
+  "candidates": 20,
+  "candidate_ids": [
+    "T1608.006",
+    "T1566.002",
+    "T1115",
+    "T1574.001",
+    "T1005",
+    "T1056.001",
+    "T1583.006",
+    "T1027.002",
+    "T1584.001",
+    "T1583.001",
+    "T1102",
+    "T1204.001",
+    "T1587.001",
+    "T1119",
+    "T1087.002",
+    "T1593.002",
+    "T1129",
+    "T1204.002",
+    "T1588.001",
+    "T1071.001"
+  ],
+  "raw_supported": 17,
+  "techniques": [
+    {
+      "technique_id": "T1608.006",
+      "name": "SEO Poisoning",
+      "evidence": "cybercrime gang known as Black Cat has been attributed to a search engine optimization (SEO) poisoning campaign that employs fraudulent"
+    },
+    {
+      "technique_id": "T1115",
+      "name": "Clipboard Data",
+      "evidence": "the program implants a backdoor Trojan without the user's knowledge, leading to the theft of sensitive data from the host"
+    },
+    {
+      "technique_id": "T1574.001",
+      "name": "DLL",
+      "evidence": "The shortcut acts as the entry point for side-loading a malicious DLL that, in turn, launches the backdoor."
+    },
+    {
+      "technique_id": "T1005",
+      "name": "Data from Local System",
+      "evidence": "Once installed, the program implants a backdoor Trojan without the user's knowledge, leading to the theft of sensitive data from"
+    },
+    {
+      "technique_id": "T1056.001",
+      "name": "Keylogging",
+      "evidence": "allowing it to steal web browser data, log keystrokes, extract clipboard contents, and other valuable information from the compromised host."
+    },
+    {
+      "technique_id": "T1583.006",
+      "name": "Web Services",
+      "evidence": "unsuspecting users end up clicking the \"download\" button on the fake website, they are redirected to another URL that mimics"
+    },
+    {
+      "technique_id": "T1583.001",
+      "name": "Domains",
+      "evidence": "Other domains registered by Black Cat include \"cn-obsidian[.]com,\" \"cn-winscp[.]com,\" and \"notepadplusplus[.]cn.\""
+    },
+    {
+      "technique_id": "T1204.001",
+      "name": "Malicious Link",
+      "evidence": "After visiting these high-ranking phishing pages, users are lured by carefully constructed download pages"
+    },
+    {
+      "technique_id": "T1587.001",
+      "name": "Malware",
+      "evidence": "Black Cat is assessed to be active since at least 2022, orchestrating a series of attacks designed for data theft"
+    },
+    {
+      "technique_id": "T1119",
+      "name": "Automated Collection",
+      "evidence": "allowing it to steal web browser data, log keystrokes, extract clipboard contents, and other valuable information from the compromised host"
+    },
+    {
+      "technique_id": "T1087.002",
+      "name": "Domain Account",
+      "evidence": "Other domains registered by Black Cat include \"cn-obsidian[.]com,\" \"cn-winscp[.]com,\" and \"notepadplusplus[.]cn.\""
+    },
+    {
+      "technique_id": "T1593.002",
+      "name": "Search Engines",
+      "evidence": "cybercrime gang known as Black Cat has been attributed to a search engine optimization (SEO) poisoning campaign that employs fraudulent"
+    },
+    {
+      "technique_id": "T1129",
+      "name": "Shared Modules",
+      "evidence": "The shortcut acts as the entry point for side-loading a malicious DLL that, in turn, launches the backdoor."
+    }
+  ],
+  "rag_info": {
+    "max_chars": 24000,
+    "used_chars": 10077,
+    "within_budget": true,
+    "techniques_total": 20,
+    "techniques_included": 20,
+    "techniques_omitted": [],
+    "procedures_total": 0,
+    "procedures_included": 0,
+    "attack_pattern_chars": 9577,
+    "relationship_chars": 0
+  },
+  "retrieval_seconds": 172.4,
+  "llm_seconds": 343.4
+}
