@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1216.001",
+      "evidence": "Download an AES-encrypted second stage object to %TEMP%~liseces1.pcs",
+      "shows": "PubPrn to proxy execution of malicious remote files",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1007",
+      "evidence": "System and user discovery.",
+      "shows": "Adversaries may try to gather information about registered local system services",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1566.001",
+      "evidence": "To initiate their advanced persistent threat (APT) campaign, the group likely delivered a Microsoft Word document as a phishing lure attachment.",
+      "shows": "Adversaries may send spearphishing emails with a malicious attachment in an attempt to gain access to victim systems",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1573.001",
+      "evidence": "Encrypt C2 traffic using same AES key.",
+      "shows": "Adversaries may employ a known symmetric encryption algorithm to conceal command and control traffic rather than relying on any inherent protections provided by a communication protocol",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1568",
+      "evidence": "Both the payload staging server and the second stage infrastructure use dynamic DNS: This payload supports the following capabilities: Basic anti-debug checks.",
+      "shows": "Adversaries may dynamically establish connections to command and control infrastructure to evade common detections and remediations",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

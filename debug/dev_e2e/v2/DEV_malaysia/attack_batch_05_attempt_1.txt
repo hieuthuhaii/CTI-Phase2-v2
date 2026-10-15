@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1665",
+      "evidence": "This an effective approach used by adversaries to bypass perimeter controls such as email gateways.",
+      "shows": "Adversaries may manipulate network traffic in order to hide and evade detection of their C2 infrastructure.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1674",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1098.005",
+      "evidence": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\ntkd",
+      "shows": "Adversaries may register a device to an adversary-controlled account.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1547.015",
+      "evidence": "/post_login.",
+      "shows": "Adversaries may add login items to execute upon user login to gain persistence or escalate privileges.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1578.005",
+      "evidence": "hxxp://tomema.myddns.me/postlogin",
+      "shows": "Adversaries may modify settings that directly affect the size, locations, and resources available to cloud compute infrastructure in order to evade defenses.",
+      "supported": false,
+      "used_by": ""
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1059.007",
+      "evidence": "In the event the execution fails, it attempts to start itself with admin privileges, which, in turn, triggers a User Account Control (UAC) prompt.",
+      "shows": "execution guardrails",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1562.001",
+      "evidence": "In the last phase, the malware attempts to kill \"SecHealthUI.exe,\" a process associated with Microsoft Defender, and configures Defender exclusions to avoid the...",
+      "shows": "disable or modify tools",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1543.003",
+      "evidence": "It also checks if CrowdStrike's Falcon security tool is installed on the host by querying the antivirus list via Windows Management Instrumentation (WMI).",
+      "shows": "windows service",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1125",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1480",
+      "evidence": "Present within the ZIP file is a renamed legitimate Python interpreter (", "Setup.exe) that has been configured to execute a malicious command to retrieve CountLoader 3.2 from a remote server using ":"",
+      "shows": "execution guardrails",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

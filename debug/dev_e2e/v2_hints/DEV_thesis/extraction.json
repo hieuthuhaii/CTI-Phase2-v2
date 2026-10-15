@@ -1,0 +1,1162 @@
+{
+  "meta_form": {
+    "report_name": "CountLoader and GachiLoader Campaigns",
+    "malware": [
+      {
+        "name": "CountLoader 3.2",
+        "is_family": false
+      },
+      {
+        "name": "ACR Stealer",
+        "is_family": false
+      },
+      {
+        "name": "GachiLoader",
+        "is_family": false
+      },
+      {
+        "name": "Kidkadi",
+        "is_family": false
+      },
+      {
+        "name": "Rhadamanthys",
+        "is_family": false
+      }
+    ],
+    "threat_actors": [],
+    "campaigns": [],
+    "iocs": [
+      {
+        "value": "mshta.exe",
+        "belongs_to": "CountLoader 3.2",
+        "evidence": "The malware creates a scheduled task that mimics Google by using the name \"GoogleTaskSystem136.0.7023.12\" along with an identifier-like string. It's configured to run every 30 minutes for 10 years by invoking \"mshta.exe\" with a fallback domain."
+      },
+      {
+        "value": "cmd.exe /c start /b mshta.exe <URL>",
+        "belongs_to": "CountLoader 3.2",
+        "evidence": "If the service is detected, the persistence command is tweaked to \"cmd.exe /c start /b mshta.exe <URL>\"."
+      },
+      {
+        "value": "Setup.exe",
+        "belongs_to": "CountLoader 3.2",
+        "evidence": "Present within the ZIP file is a renamed legitimate Python interpreter (\"Setup.exe\") that has been configured to execute a malicious command to retrieve CountLoader 3.2 from a remote server using \"mshta.exe.\""
+      }
+    ],
+    "links": [
+      {
+        "source": "CountLoader 3.2",
+        "relationship": "drops",
+        "target": "ACR Stealer",
+        "evidence": "The final payload deployed by the CountLoader is an information stealer known as ACR Stealer, which is equipped to harvest sensitive data from infected hosts."
+      },
+      {
+        "source": "GachiLoader",
+        "relationship": "drops",
+        "target": "Kidkadi",
+        "evidence": "One variant of GachiLoader deploys a second-stage malware, Kidkadi, that implements a novel technique for Portable Executable (PE) injection."
+      },
+      {
+        "source": "GachiLoader",
+        "relationship": "drops",
+        "target": "Rhadamanthys",
+        "evidence": "In at least one case, GachiLoader has served as a conduit for the Rhadamanthys information stealer malware."
+      }
+    ]
+  },
+  "meta_error": "",
+  "decisions": [
+    {
+      "technique_id": "T1587.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "CountLoader is equipped to profile the compromised host and fetch the next-stage payload."
+    },
+    {
+      "technique_id": "T1588.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The latest attack chain begins when unsuspecting users attempt to download cracked versions of legitimate software like Microsoft Word, which causes them to be redirected to a MediaFire link hosting a malicious ZIP archive, which contains an encrypted ZIP file and a Microsoft Word document with the password to open the second archive."
+    },
+    {
+      "technique_id": "T1586",
+      "supported": true,
+      "used_by": "",
+      "evidence": "These videos were uploaded from 39 compromised accounts, with the first video dating back to December 22, 2024."
+    },
+    {
+      "technique_id": "T1053.005",
+      "supported": true,
+      "used_by": "",
+      "evidence": "To establish persistence, the malware creates a scheduled task that mimics Google by using the name \"GoogleTaskSystem136.0.7023.12\" along with an identifier-like string."
+    },
+    {
+      "technique_id": "T1218.005",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1091",
+      "supported": true,
+      "used_by": "",
+      "evidence": "execute the malware directly in memory via \"mshta.exe\" or PowerShell."
+    },
+    {
+      "technique_id": "T1027.009",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload.\""
+    },
+    {
+      "technique_id": "T1218.011",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Download a DLL from a provided URL and run it via \"rundll32.exe\"."
+    },
+    {
+      "technique_id": "T1548.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "it attempts to start itself with admin privileges, which, in turn, triggers a User Account Control (UAC) prompt."
+    },
+    {
+      "technique_id": "T1569.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1059.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"Execute a remote PowerShell payload in memory\""
+    },
+    {
+      "technique_id": "T1574.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload\""
+    },
+    {
+      "technique_id": "T1204.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"malicious ZIP archive, which contains an encrypted ZIP file and a Microsoft Word document\""
+    },
+    {
+      "technique_id": "T1566.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"Word, which causes them to be redirected to a MediaFire link hosting a malicious ZIP archive\""
+    },
+    {
+      "technique_id": "T1027.010",
+      "supported": false,
+      "used_by": "",
+      "evidence": "\"YouTube Ghost Network Delivers GachiLoader: The disclosure comes as Check Point disclosed details of a new, heavily obfuscated JavaScript malware loader dubbed...\""
+    },
+    {
+      "technique_id": "T1105",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Download a ZIP archive from a provided URL and executes either a Python-based module or an EXE file present within it."
+    },
+    {
+      "technique_id": "T1005",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The final payload deployed by the CountLoader is an information stealer known as ACR Stealer, which is equipped to harvest sensitive data from infected hosts."
+    },
+    {
+      "technique_id": "T1070.009",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Remove a scheduled task used by the loader."
+    },
+    {
+      "technique_id": "T1055",
+      "supported": false,
+      "used_by": "",
+      "evidence": "GachiLoader then proceeds to either directly fetch the final payload from a remote URL or employ another loader named \"kidkadi.node,\" which then loads the main..."
+    },
+    {
+      "technique_id": "T1055.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload.\""
+    },
+    {
+      "technique_id": "T1059.007",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The disclosure comes as Check Point disclosed details of a new, heavily obfuscated JavaScript malware loader dubbed GachiLoader that's written in Node.js"
+    },
+    {
+      "technique_id": "T1562.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "In the last phase, the malware attempts to kill \"SecHealthUI.exe,\" a process associated with Microsoft Defender, and configures Defender exclusions to avoid the..."
+    },
+    {
+      "technique_id": "T1543.003",
+      "supported": false,
+      "used_by": "",
+      "evidence": "It also checks if CrowdStrike's Falcon security tool is installed on the host by querying the antivirus list via Windows Management Instrumentation (WMI)."
+    },
+    {
+      "technique_id": "T1125",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1480",
+      "supported": true,
+      "used_by": "",
+      "evidence": "In the event the execution fails, it attempts to start itself with admin privileges, which, in turn, triggers a User Account Control (UAC) prompt."
+    },
+    {
+      "technique_id": "T1518.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "It also checks if CrowdStrike's Falcon security tool is installed on the host by querying the antivirus list via Windows Management Instrumentation (WMI)."
+    },
+    {
+      "technique_id": "T1218.007",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1560.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Download a ZIP archive from a provided URL and executes either a Python-based module or an EXE file present within it."
+    },
+    {
+      "technique_id": "T1059.003",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The persistence command is tweaked to \"cmd.exe /c start /b mshta.exe <URL>.\""
+    },
+    {
+      "technique_id": "T1007",
+      "supported": false,
+      "used_by": "",
+      "evidence": "Collect and exfiltrate extensive system information."
+    },
+    {
+      "technique_id": "T1082",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Collect and exfiltrate extensive system information"
+    },
+    {
+      "technique_id": "T1055.012",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1106",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1055.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Download a DLL from a provided URL and run it via \"rundll32.exe\""
+    },
+    {
+      "technique_id": "T1059.006",
+      "supported": true,
+      "used_by": "",
+      "evidence": "within the ZIP file is a renamed legitimate Python interpreter (\"Setup.exe\") that has been configured to execute a malicious command"
+    },
+    {
+      "technique_id": "T1027.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"renamed legitimate Python interpreter (\"Setup.exe\") that has been configured to execute a malicious command to retrieve CountLoader 3.2 from a remote server using \"mshta.exe.\"\""
+    },
+    {
+      "technique_id": "T1584.004",
+      "supported": false,
+      "used_by": "",
+      "evidence": "\"As many as 100 YouTube videos have been flagged as part of the campaign, amassing approximately 220,000 views.\""
+    },
+    {
+      "technique_id": "T1588.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"CountLoader was previously documented by both Fortinet and Silent Push, detailing the loader's ability to push payloads like Cobalt Strike, AdaptixC2, PureHVNC...\""
+    },
+    {
+      "technique_id": "T1570",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"CountLoader is equipped to profile the compromised host and fetch the next-stage payload.\""
+    }
+  ],
+  "validated": {
+    "report_name": "CountLoader and GachiLoader Campaigns",
+    "malware": [
+      {
+        "name": "CountLoader 3.2",
+        "is_family": false
+      },
+      {
+        "name": "ACR Stealer",
+        "is_family": false
+      },
+      {
+        "name": "GachiLoader",
+        "is_family": false
+      },
+      {
+        "name": "Kidkadi",
+        "is_family": false
+      },
+      {
+        "name": "Rhadamanthys",
+        "is_family": false
+      }
+    ],
+    "threat_actors": [],
+    "campaigns": [],
+    "iocs": [],
+    "links": [
+      {
+        "source": "CountLoader 3.2",
+        "target": "ACR Stealer",
+        "relationship": "drops",
+        "evidence": "The final payload deployed by the CountLoader is an information stealer known as ACR Stealer, which is equipped to harvest",
+        "source_type": "malware",
+        "target_type": "malware"
+      },
+      {
+        "source": "GachiLoader",
+        "target": "Kidkadi",
+        "relationship": "drops",
+        "evidence": "One variant of GachiLoader deploys a second-stage malware, Kidkadi, that implements a novel technique for Portable Executable (PE) injection.",
+        "source_type": "malware",
+        "target_type": "malware"
+      },
+      {
+        "source": "GachiLoader",
+        "target": "Rhadamanthys",
+        "relationship": "drops",
+        "evidence": "In at least one case, GachiLoader has served as a conduit for the Rhadamanthys information stealer malware.",
+        "source_type": "malware",
+        "target_type": "malware"
+      }
+    ],
+    "techniques": [
+      {
+        "technique_id": "T1586",
+        "name": "Compromise Accounts",
+        "used_by": "",
+        "evidence": "These videos were uploaded from 39 compromised accounts, with the first video dating back to December 22, 2024.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1053.005",
+        "name": "Scheduled Task",
+        "used_by": "",
+        "evidence": "To establish persistence, the malware creates a scheduled task that mimics Google by using the name \"GoogleTaskSystem136.0.7023.12\" along with an",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1091",
+        "name": "Replication Through Removable Media",
+        "used_by": "",
+        "evidence": "execute the malware directly in memory via \"mshta.exe\" or PowerShell.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1027.009",
+        "name": "Embedded Payloads",
+        "used_by": "",
+        "evidence": "This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1218.011",
+        "name": "Rundll32",
+        "used_by": "",
+        "evidence": "Download a DLL from a provided URL and run it via \"rundll32.exe\".",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1548.002",
+        "name": "Bypass User Account Control",
+        "used_by": "",
+        "evidence": "it attempts to start itself with admin privileges, which, in turn, triggers a User Account Control (UAC) prompt.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1059.001",
+        "name": "PowerShell",
+        "used_by": "",
+        "evidence": "Execute a remote PowerShell payload in memory",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1566.001",
+        "name": "Spearphishing Attachment",
+        "used_by": "",
+        "evidence": "Word, which causes them to be redirected to a MediaFire link hosting a malicious ZIP archive",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1105",
+        "name": "Ingress Tool Transfer",
+        "used_by": "",
+        "evidence": "Download a ZIP archive from a provided URL and executes either a Python-based module or an EXE file present within",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1005",
+        "name": "Data from Local System",
+        "used_by": "",
+        "evidence": "final payload deployed by the CountLoader is an information stealer known as ACR Stealer, which is equipped to harvest sensitive",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1070.009",
+        "name": "Clear Persistence",
+        "used_by": "",
+        "evidence": "Remove a scheduled task used by the loader.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1055.002",
+        "name": "Portable Executable Injection",
+        "used_by": "",
+        "evidence": "This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1059.007",
+        "name": "JavaScript",
+        "used_by": "",
+        "evidence": "The disclosure comes as Check Point disclosed details of a new, heavily obfuscated JavaScript malware loader dubbed GachiLoader that's written",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1562.001",
+        "name": "Disable or Modify Tools",
+        "used_by": "",
+        "evidence": "last phase, the malware attempts to kill \"SecHealthUI.exe,\" a process associated with Microsoft Defender, and configures Defender exclusions to avoid",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1518.001",
+        "name": "Security Software Discovery",
+        "used_by": "",
+        "evidence": "checks if CrowdStrike's Falcon security tool is installed on the host by querying the antivirus list via Windows Management Instrumentation",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1560.001",
+        "name": "Archive via Utility",
+        "used_by": "",
+        "evidence": "Download a ZIP archive from a provided URL and executes either a Python-based module or an EXE file present within",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1059.003",
+        "name": "Windows Command Shell",
+        "used_by": "",
+        "evidence": "The persistence command is tweaked to \"cmd.exe /c start /b mshta.exe <URL>.\"",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1082",
+        "name": "System Information Discovery",
+        "used_by": "",
+        "evidence": "Collect and exfiltrate extensive system information",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1059.006",
+        "name": "Python",
+        "used_by": "",
+        "evidence": "within the ZIP file is a renamed legitimate Python interpreter (\"Setup.exe\") that has been configured to execute a malicious command",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1027.002",
+        "name": "Software Packing",
+        "used_by": "",
+        "evidence": "renamed legitimate Python interpreter (\"Setup.exe\") that has been configured to execute a malicious command to retrieve CountLoader 3.2 from a",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1570",
+        "name": "Lateral Tool Transfer",
+        "used_by": "",
+        "evidence": "CountLoader is equipped to profile the compromised host and fetch the next-stage payload.",
+        "evidence_status": "model",
+        "attribution": "none"
+      }
+    ]
+  },
+  "rejections": [
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"mshta.exe\", \"belongs_to\": \"CountLoader 3.2\", \"evidence\": \"The malware creates a scheduled task that mimics Google by using the name \\\"GoogleTaskSystem136.0.7023.12\\\" along with an identifie",
+      "reason": "value is not an extracted domain/IP/URL/hash"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"cmd.exe /c start /b mshta.exe <URL>\", \"belongs_to\": \"CountLoader 3.2\", \"evidence\": \"If the service is detected, the persistence command is tweaked to \\\"cmd.exe /c start /b mshta.exe <URL>\\\"",
+      "reason": "value is not an extracted domain/IP/URL/hash"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"Setup.exe\", \"belongs_to\": \"CountLoader 3.2\", \"evidence\": \"Present within the ZIP file is a renamed legitimate Python interpreter (\\\"Setup.exe\\\") that has been configured to execute a malici",
+      "reason": "value is not an extracted domain/IP/URL/hash"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1587.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"CountLoader is equipped to profile the compromised host and fetch the next-stage payload.\"}",
+      "reason": "T1587.001 requires evidence of developing or acquiring the capability; naming or using malware/tools is insufficient"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1588.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"The latest attack chain begins when unsuspecting users attempt to download cracked versions of legitimate software like Microsoft Word, which c",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1574.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"\\\"This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload\\\"\"}",
+      "reason": "T1574.001 requires DLL hijacking/load-path abuse; merely downloading or executing a DLL is insufficient"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1204.002\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"\\\"malicious ZIP archive, which contains an encrypted ZIP file and a Microsoft Word document\\\"\"}",
+      "reason": "T1204.002 requires user-driven execution of a malicious file; the mere presence or automatic execution of a file is insufficient"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1480\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"In the event the execution fails, it attempts to start itself with admin privileges, which, in turn, triggers a User Account Control (UAC) prompt.\"",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1055.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"Download a DLL from a provided URL and run it via \\\"rundll32.exe\\\"\"}",
+      "reason": "T1055.001 requires DLL injection/loading into a process; merely loading, executing, replacing, or mentioning a DLL is insufficient"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1588.002\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"\\\"CountLoader was previously documented by both Fortinet and Silent Push, detailing the loader's ability to push payloads like Cobalt Strike, A",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    }
+  ],
+  "adjustments": [
+    {
+      "kind": "links",
+      "item": "{\"source\": \"CountLoader 3.2\", \"relationship\": \"drops\", \"target\": \"ACR Stealer\", \"evidence\": \"The final payload deployed by the CountLoader is an information stealer known as ACR Stealer, which is equi",
+      "action": "link kept; evidence shortened to a <=20-word verbatim span"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1053.005\", \"original_evidence_words\": 22}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1105\", \"original_evidence_words\": 21}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1005\", \"original_evidence_words\": 25}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1059.007\", \"original_evidence_words\": 22}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1562.001\", \"original_evidence_words\": 23}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1518.001\", \"original_evidence_words\": 23}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1560.001\", \"original_evidence_words\": 21}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1027.002\", \"original_evidence_words\": 24}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    }
+  ],
+  "candidates": 39,
+  "candidate_details": {
+    "T1587.001": {
+      "name": "Malware",
+      "definition": "Adversaries may develop malware and malware components that can be used during targeting.",
+      "retrieval_evidence": "YouTube Ghost Network Delivers GachiLoader: The disclosure comes as Check Point disclosed details of a new, heavily obfuscated JavaScript malware loader dubbed...",
+      "via": "both",
+      "matched_chunk": 14,
+      "matched_field": "name",
+      "similarity": 0.98,
+      "report_passages": [
+        "The loader has been detected in the wild since at least June 2025.",
+        "To establish persistence, the malware creates a scheduled task that mimics Google by using the name \"GoogleTaskSystem136.0.7023.12\" along with an"
+      ]
+    },
+    "T1588.001": {
+      "name": "Malware",
+      "definition": "Adversaries may buy, steal, or download malware that can be used during targeting. Malicious software can include payloads, droppers, post-compromise tools, backdoors, packers, and C2 protocols.",
+      "retrieval_evidence": "To establish persistence, the malware creates a scheduled task that mimics Google by using the name \"GoogleTaskSystem136.0.7023.12\" along with an...",
+      "via": "direct",
+      "matched_chunk": 4,
+      "matched_field": "name",
+      "similarity": 0.938,
+      "report_passages": [
+        "The loader has been detected in the wild since at least June 2025.",
+        "To establish persistence, the malware creates a scheduled task that mimics Google by using the name \"GoogleTaskSystem136.0.7023.12\" along with an"
+      ]
+    },
+    "T1586": {
+      "name": "Compromise Accounts",
+      "definition": "Adversaries may compromise accounts with services that can be used during targeting. For operations incorporating social engineering, the utilization of an online persona may be important.",
+      "retrieval_evidence": "These videos were uploaded from 39 compromised accounts, with the first video dating back to December 22, 2024.",
+      "via": "direct",
+      "matched_chunk": 16,
+      "matched_field": "name",
+      "similarity": 0.88,
+      "report_passages": []
+    },
+    "T1053.005": {
+      "name": "Scheduled Task",
+      "definition": "Adversaries may abuse the Windows Task Scheduler to perform task scheduling for initial or recurring execution of malicious code. There are multiple ways to access the Task Scheduler in Windows.",
+      "retrieval_evidence": "To establish persistence, the malware creates a scheduled task that mimics Google by using the name \"GoogleTaskSystem136.0.7023.12\" along with an...",
+      "via": "relationship",
+      "matched_chunk": 4,
+      "matched_field": "relationship.description",
+      "similarity": 1.0,
+      "report_passages": [
+        "To establish persistence, the malware creates a scheduled task that mimics Google by using the name \"GoogleTaskSystem136.0.7023.12\" along with an",
+        "- Remove a scheduled task used by the loader"
+      ]
+    },
+    "T1218.005": {
+      "name": "Mshta",
+      "definition": "Adversaries may abuse mshta.exe to proxy execution of malicious .hta files and Javascript or VBScript through a trusted Windows utility.",
+      "retrieval_evidence": "...creating malicious shortcuts (LNK) next to their hidden original counterparts that, when launched, execute the original file and run the malware via \"mshta.exe\"...",
+      "via": "relationship",
+      "matched_chunk": 11,
+      "matched_field": "relationship.description",
+      "similarity": 1.0,
+      "report_passages": [
+        "(\"Setup.exe\") that has been configured to execute a malicious command to retrieve CountLoader 3.2 from a remote server using \"mshta.exe.\"",
+        "It's configured to run every 30 minutes for 10 years by invoking \"mshta.exe\" with a fallback domain."
+      ]
+    },
+    "T1091": {
+      "name": "Replication Through Removable Media",
+      "definition": "Adversaries may move onto systems, possibly those on disconnected or air-gapped networks, by copying malware to removable media and taking advantage of Autorun features when the media is inserted...",
+      "retrieval_evidence": "The newest version of the malware adds capabilities to propagate via removable USB drives and execute the malware directly in memory via \"mshta.exe\" or...",
+      "via": "relationship",
+      "matched_chunk": 7,
+      "matched_field": "relationship.description",
+      "similarity": 1.0,
+      "report_passages": []
+    },
+    "T1027.009": {
+      "name": "Embedded Payloads",
+      "definition": "Adversaries may embed payloads within other files to conceal malicious content from defenses.",
+      "retrieval_evidence": "\"This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload.\"",
+      "via": "relationship",
+      "matched_chunk": 15,
+      "matched_field": "relationship.description",
+      "similarity": 0.999,
+      "report_passages": []
+    },
+    "T1218.011": {
+      "name": "Rundll32",
+      "definition": "Adversaries may abuse rundll32.exe to proxy execution of malicious code.",
+      "retrieval_evidence": "Download a DLL from a provided URL and run it via \"rundll32.exe\".",
+      "via": "relationship",
+      "matched_chunk": 9,
+      "matched_field": "relationship.description",
+      "similarity": 0.999,
+      "report_passages": [
+        "- Download a DLL from a provided URL and run it via \"rundll32.exe\""
+      ]
+    },
+    "T1548.002": {
+      "name": "Bypass User Account Control",
+      "definition": "Adversaries may bypass UAC mechanisms to elevate process privileges on system.",
+      "retrieval_evidence": "In the event the execution fails, it attempts to start itself with admin privileges, which, in turn, triggers a User Account Control (UAC) prompt.",
+      "via": "relationship",
+      "matched_chunk": 19,
+      "matched_field": "relationship.description",
+      "similarity": 0.999,
+      "report_passages": [
+        "the execution fails, it attempts to start itself with admin privileges, which, in turn, triggers a User Account Control (UAC)"
+      ]
+    },
+    "T1569.002": {
+      "name": "Service Execution",
+      "definition": "Adversaries may abuse the Windows service control manager to execute malicious commands or payloads.",
+      "retrieval_evidence": "...exclusions to avoid the security solution from flagging malicious payloads staged in certain folders (e.g., C:\\Users\\, C:\\ProgramData\\, and C:\\Windows\\).",
+      "via": "relationship",
+      "matched_chunk": 20,
+      "matched_field": "relationship.description",
+      "similarity": 0.999,
+      "report_passages": [
+        "If the service is detected, the persistence command is tweaked to \"cmd.exe /c start /b mshta.exe <URL>.\" Otherwise, it directly"
+      ]
+    },
+    "T1059.001": {
+      "name": "PowerShell",
+      "definition": "Adversaries may abuse PowerShell commands and scripts for execution. PowerShell is a powerful interactive command-line interface and scripting environment included in the Windows operating system.",
+      "retrieval_evidence": "Execute a remote PowerShell payload in memory.",
+      "via": "relationship",
+      "matched_chunk": 12,
+      "matched_field": "relationship.description",
+      "similarity": 0.999,
+      "report_passages": [
+        "malware adds capabilities to propagate via removable USB drives and execute the malware directly in memory via \"mshta.exe\" or PowerShell.",
+        "- Execute a remote PowerShell payload in memory"
+      ]
+    },
+    "T1574.001": {
+      "name": "DLL",
+      "definition": "Adversaries may abuse dynamic-link library files (DLLs) in order to achieve persistence, escalate privileges, and evade defenses.",
+      "retrieval_evidence": "\"This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload.\"",
+      "via": "relationship",
+      "matched_chunk": 15,
+      "matched_field": "relationship.description",
+      "similarity": 0.999,
+      "report_passages": []
+    },
+    "T1204.002": {
+      "name": "Malicious File",
+      "definition": "An adversary may rely upon a user opening a malicious file in order to gain execution. Users may be subjected to social engineering to get them to open a file that will lead to code execution.",
+      "retrieval_evidence": "...MediaFire link hosting a malicious ZIP archive, which contains an encrypted ZIP file and a Microsoft Word document with the password to open the second archive.",
+      "via": "relationship",
+      "matched_chunk": 3,
+      "matched_field": "relationship.description",
+      "similarity": 0.998,
+      "report_passages": [
+        "This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload."
+      ]
+    },
+    "T1566.001": {
+      "name": "Spearphishing Attachment",
+      "definition": "Adversaries may send spearphishing emails with a malicious attachment in an attempt to gain access to victim systems. Spearphishing attachment is a specific variant of spearphishing.",
+      "retrieval_evidence": "...Word, which causes them to be redirected to a MediaFire link hosting a malicious ZIP archive, which contains an encrypted ZIP file and a Microsoft Word document...",
+      "via": "relationship",
+      "matched_chunk": 3,
+      "matched_field": "relationship.description",
+      "similarity": 0.998,
+      "report_passages": []
+    },
+    "T1027.010": {
+      "name": "Command Obfuscation",
+      "definition": "Adversaries may obfuscate content during command execution to impede detection.",
+      "retrieval_evidence": "YouTube Ghost Network Delivers GachiLoader: The disclosure comes as Check Point disclosed details of a new, heavily obfuscated JavaScript malware loader dubbed...",
+      "via": "relationship",
+      "matched_chunk": 14,
+      "matched_field": "relationship.description",
+      "similarity": 0.997,
+      "report_passages": []
+    },
+    "T1105": {
+      "name": "Ingress Tool Transfer",
+      "definition": "Adversaries may transfer tools or other files from an external system into a compromised environment.",
+      "retrieval_evidence": "Download a ZIP archive from a provided URL and executes either a Python-based module or an EXE file present within it.",
+      "via": "relationship",
+      "matched_chunk": 8,
+      "matched_field": "relationship.description",
+      "similarity": 0.996,
+      "report_passages": [
+        "The latest attack chain begins when unsuspecting users attempt to download cracked versions of legitimate software like Microsoft Word, which",
+        "ZIP file is a renamed legitimate Python interpreter (\"Setup.exe\") that has been configured to execute a malicious command to retrieve"
+      ]
+    },
+    "T1005": {
+      "name": "Data from Local System",
+      "definition": "Adversaries may search local system sources, such as file systems, configuration files, local databases, virtual machine files, or process memory, to find files of interest and sensitive data prior...",
+      "retrieval_evidence": "...the final payload deployed by the CountLoader is an information stealer known as ACR Stealer, which is equipped to harvest sensitive data from infected hosts.",
+      "via": "relationship",
+      "matched_chunk": 12,
+      "matched_field": "relationship.description",
+      "similarity": 0.996,
+      "report_passages": []
+    },
+    "T1070.009": {
+      "name": "Clear Persistence",
+      "definition": "Adversaries may clear artifacts associated with previously established persistence on a host system to remove evidence of their activity.",
+      "retrieval_evidence": "Remove a scheduled task used by the loader.",
+      "via": "relationship",
+      "matched_chunk": 10,
+      "matched_field": "relationship.description",
+      "similarity": 0.995,
+      "report_passages": []
+    },
+    "T1055": {
+      "name": "Process Injection",
+      "definition": "Adversaries may inject code into processes in order to evade process-based defenses as well as possibly elevate privileges.",
+      "retrieval_evidence": "GachiLoader then proceeds to either directly fetch the final payload from a remote URL or employ another loader named \"kidkadi.node,\" which then loads the main...",
+      "via": "relationship",
+      "matched_chunk": 20,
+      "matched_field": "relationship.description",
+      "similarity": 0.994,
+      "report_passages": []
+    },
+    "T1055.002": {
+      "name": "Portable Executable Injection",
+      "definition": "Adversaries may inject portable executables (PE) into processes in order to evade process-based defenses as well as possibly elevate privileges.",
+      "retrieval_evidence": "\"This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload.\"",
+      "via": "relationship",
+      "matched_chunk": 15,
+      "matched_field": "relationship.description",
+      "similarity": 0.994,
+      "report_passages": [
+        "\"One variant of GachiLoader deploys a second-stage malware, Kidkadi, that implements a novel technique for Portable Executable (PE) injection,\" security"
+      ]
+    },
+    "T1059.007": {
+      "name": "JavaScript",
+      "definition": "Adversaries may abuse various implementations of JavaScript for execution.",
+      "retrieval_evidence": "YouTube Ghost Network Delivers GachiLoader: The disclosure comes as Check Point disclosed details of a new, heavily obfuscated JavaScript malware loader dubbed...",
+      "via": "relationship",
+      "matched_chunk": 14,
+      "matched_field": "relationship.description",
+      "similarity": 0.991,
+      "report_passages": [
+        "The disclosure comes as Check Point disclosed details of a new, heavily obfuscated JavaScript malware loader dubbed GachiLoader that's written"
+      ]
+    },
+    "T1562.001": {
+      "name": "Disable or Modify Tools",
+      "definition": "Adversaries may modify and/or disable security tools to avoid possible detection of their malware/tools and activities.",
+      "retrieval_evidence": "In the last phase, the malware attempts to kill \"SecHealthUI.exe,\" a process associated with Microsoft Defender, and configures Defender exclusions to avoid the...",
+      "via": "relationship",
+      "matched_chunk": 20,
+      "matched_field": "relationship.description",
+      "similarity": 0.991,
+      "report_passages": []
+    },
+    "T1543.003": {
+      "name": "Windows Service",
+      "definition": "Adversaries may create or modify Windows services to repeatedly execute malicious payloads as part of persistence.",
+      "retrieval_evidence": "It also checks if CrowdStrike's Falcon security tool is installed on the host by querying the antivirus list via Windows Management Instrumentation (WMI).",
+      "via": "relationship",
+      "matched_chunk": 5,
+      "matched_field": "relationship.description",
+      "similarity": 0.991,
+      "report_passages": []
+    },
+    "T1125": {
+      "name": "Video Capture",
+      "definition": "An adversary can leverage a computer's peripheral devices (e.g., integrated cameras or webcams) or applications (e.g., video call services) to capture video recordings for the purpose of gathering...",
+      "retrieval_evidence": "A majority of these videos have since been taken down by Google.",
+      "via": "relationship",
+      "matched_chunk": 17,
+      "matched_field": "relationship.description",
+      "similarity": 0.99,
+      "report_passages": []
+    },
+    "T1480": {
+      "name": "Execution Guardrails",
+      "definition": "Adversaries may use execution guardrails to constrain execution or actions based on adversary supplied and environment specific conditions that are expected to be present on the target.",
+      "retrieval_evidence": "In the event the execution fails, it attempts to start itself with admin privileges, which, in turn, triggers a User Account Control (UAC) prompt.",
+      "via": "relationship",
+      "matched_chunk": 19,
+      "matched_field": "relationship.description",
+      "similarity": 0.989,
+      "report_passages": []
+    },
+    "T1518.001": {
+      "name": "Security Software Discovery",
+      "definition": "Adversaries may attempt to get a listing of security software, configurations, defensive tools, and sensors that are installed on a system or in a cloud environment.",
+      "retrieval_evidence": "It also checks if CrowdStrike's Falcon security tool is installed on the host by querying the antivirus list via Windows Management Instrumentation (WMI).",
+      "via": "relationship",
+      "matched_chunk": 5,
+      "matched_field": "relationship.description",
+      "similarity": 0.987,
+      "report_passages": []
+    },
+    "T1218.007": {
+      "name": "Msiexec",
+      "definition": "Adversaries may abuse msiexec.exe to proxy execution of malicious payloads.",
+      "retrieval_evidence": "Spread via removable media by creating malicious shortcuts (LNK) next to their hidden original counterparts that, when launched, execute the original file and...",
+      "via": "relationship",
+      "matched_chunk": 11,
+      "matched_field": "relationship.description",
+      "similarity": 0.984,
+      "report_passages": []
+    },
+    "T1560.001": {
+      "name": "Archive via Utility",
+      "definition": "Adversaries may use utilities to compress and/or encrypt collected data prior to exfiltration.",
+      "retrieval_evidence": "Download a ZIP archive from a provided URL and executes either a Python-based module or an EXE file present within it.",
+      "via": "relationship",
+      "matched_chunk": 8,
+      "matched_field": "relationship.description",
+      "similarity": 0.983,
+      "report_passages": []
+    },
+    "T1059.003": {
+      "name": "Windows Command Shell",
+      "definition": "Adversaries may abuse the Windows command shell for execution. The Windows command shell (cmd) is the primary command prompt on Windows systems.",
+      "retrieval_evidence": "If the service is detected, the persistence command is tweaked to \"cmd.exe /c start /b mshta.exe <URL>.\"",
+      "via": "relationship",
+      "matched_chunk": 5,
+      "matched_field": "relationship.description",
+      "similarity": 0.982,
+      "report_passages": [
+        "If the service is detected, the persistence command is tweaked to \"cmd.exe /c start /b mshta.exe <URL>.\" Otherwise, it directly"
+      ]
+    },
+    "T1007": {
+      "name": "System Service Discovery",
+      "definition": "Adversaries may try to gather information about registered local system services.",
+      "retrieval_evidence": "Collect and exfiltrate extensive system information.",
+      "via": "relationship",
+      "matched_chunk": 10,
+      "matched_field": "relationship.description",
+      "similarity": 0.975,
+      "report_passages": []
+    },
+    "T1082": {
+      "name": "System Information Discovery",
+      "definition": "An adversary may attempt to get detailed information about the operating system and hardware, including version, patches, hotfixes, service packs, and architecture.",
+      "retrieval_evidence": "Collect and exfiltrate extensive system information.",
+      "via": "relationship",
+      "matched_chunk": 10,
+      "matched_field": "relationship.description",
+      "similarity": 0.958,
+      "report_passages": []
+    },
+    "T1055.012": {
+      "name": "Process Hollowing",
+      "definition": "Adversaries may inject malicious code into suspended and hollowed processes in order to evade process-based defenses.",
+      "retrieval_evidence": "...to stay up-to-date with malware techniques such as PE injections and to proactively look for new ways in which malware authors try to evade detection.\"",
+      "via": "relationship",
+      "matched_chunk": 21,
+      "matched_field": "relationship.description",
+      "similarity": 0.955,
+      "report_passages": []
+    },
+    "T1106": {
+      "name": "Native API",
+      "definition": "Adversaries may interact with the native OS application programming interface (API) to execute behaviors.",
+      "retrieval_evidence": "\"The threat actor behind GachiLoader demonstrated proficiency with Windows internals, coming up with a new variation of a known technique,\" Check Point said.",
+      "via": "relationship",
+      "matched_chunk": 21,
+      "matched_field": "relationship.description",
+      "similarity": 0.948,
+      "report_passages": []
+    },
+    "T1055.001": {
+      "name": "Dynamic-link Library Injection",
+      "definition": "Adversaries may inject dynamic-link libraries (DLLs) into processes in order to evade process-based defenses as well as possibly elevate privileges.",
+      "retrieval_evidence": "Download a DLL from a provided URL and run it via \"rundll32.exe\".",
+      "via": "relationship",
+      "matched_chunk": 9,
+      "matched_field": "relationship.description",
+      "similarity": 0.946,
+      "report_passages": []
+    },
+    "T1059.006": {
+      "name": "Python",
+      "definition": "Adversaries may abuse Python commands and scripts for execution. Python is a very popular scripting/programming language, with capabilities to perform many functions.",
+      "retrieval_evidence": "Download an executable from a provided URL and execute it.",
+      "via": "relationship",
+      "matched_chunk": 8,
+      "matched_field": "relationship.description",
+      "similarity": 0.925,
+      "report_passages": [
+        "within the ZIP file is a renamed legitimate Python interpreter (\"Setup.exe\") that has been configured to execute a malicious command",
+        "- Download a ZIP archive from a provided URL and executes either a Python-based module or an EXE file present"
+      ]
+    },
+    "T1027.002": {
+      "name": "Software Packing",
+      "definition": "Adversaries may perform software packing or virtual machine software protection to conceal their code. Software packing is a method of compressing or encrypting an executable.",
+      "retrieval_evidence": "\"This campaign highlights CountLoader's ongoing evolution and increased sophistication, reinforcing the need for proactive detection and layered defense...",
+      "via": "relationship",
+      "matched_chunk": 13,
+      "matched_field": "relationship.description",
+      "similarity": 0.765,
+      "report_passages": []
+    },
+    "T1584.004": {
+      "name": "Server",
+      "definition": "Adversaries may compromise third-party servers that can be used during targeting. Use of servers allows an adversary to stage, launch, and execute an operation.",
+      "retrieval_evidence": "As many as 100 YouTube videos have been flagged as part of the campaign, amassing approximately 220,000 views.",
+      "via": "relationship",
+      "matched_chunk": 16,
+      "matched_field": "relationship.description",
+      "similarity": 0.44,
+      "report_passages": [
+        "Python interpreter (\"Setup.exe\") that has been configured to execute a malicious command to retrieve CountLoader 3.2 from a remote server"
+      ]
+    },
+    "T1588.002": {
+      "name": "Tool",
+      "definition": "Adversaries may buy, steal, or download software tools that can be used during targeting. Tools can be open or closed source, free or commercial.",
+      "retrieval_evidence": "CountLoader was previously documented by both Fortinet and Silent Push, detailing the loader's ability to push payloads like Cobalt Strike, AdaptixC2, PureHVNC...",
+      "via": "relationship",
+      "matched_chunk": 2,
+      "matched_field": "relationship.description",
+      "similarity": 0.39,
+      "report_passages": [
+        "The loader has been detected in the wild since at least June 2025.",
+        "In at least one case, GachiLoader has served as a conduit for the Rhadamanthys information stealer malware."
+      ]
+    },
+    "T1570": {
+      "name": "Lateral Tool Transfer",
+      "definition": "Adversaries may transfer tools or other files between systems in a compromised environment.",
+      "retrieval_evidence": "CountLoader is equipped to profile the compromised host and fetch the next-stage payload.",
+      "via": "relationship",
+      "matched_chunk": 6,
+      "matched_field": "relationship.description",
+      "similarity": 0.14,
+      "report_passages": []
+    }
+  },
+  "raw_supported": 28,
+  "accepted_supported": 21,
+  "batch_stats": {
+    "batch_size": 5,
+    "batch_count": 8,
+    "batches": [
+      {
+        "batch": 1,
+        "candidate_ids": [
+          "T1587.001",
+          "T1588.001",
+          "T1586",
+          "T1053.005",
+          "T1218.005"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 2,
+        "candidate_ids": [
+          "T1091",
+          "T1027.009",
+          "T1218.011",
+          "T1548.002",
+          "T1569.002"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 3,
+        "candidate_ids": [
+          "T1059.001",
+          "T1574.001",
+          "T1204.002",
+          "T1566.001",
+          "T1027.010"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 4,
+        "candidate_ids": [
+          "T1105",
+          "T1005",
+          "T1070.009",
+          "T1055",
+          "T1055.002"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 5,
+        "candidate_ids": [
+          "T1059.007",
+          "T1562.001",
+          "T1543.003",
+          "T1125",
+          "T1480"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 6,
+        "candidate_ids": [
+          "T1518.001",
+          "T1218.007",
+          "T1560.001",
+          "T1059.003",
+          "T1007"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 7,
+        "candidate_ids": [
+          "T1082",
+          "T1055.012",
+          "T1106",
+          "T1055.001",
+          "T1059.006"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 8,
+        "candidate_ids": [
+          "T1027.002",
+          "T1584.004",
+          "T1588.002",
+          "T1570"
+        ],
+        "attempts": 1,
+        "issues": []
+      }
+    ]
+  }
+}

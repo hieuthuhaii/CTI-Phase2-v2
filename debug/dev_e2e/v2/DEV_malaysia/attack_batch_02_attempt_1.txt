@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1566",
+      "evidence": "To initiate their advanced persistent threat (APT) campaign, the group likely delivered a Microsoft Word document as a phishing lure attachment.",
+      "shows": "Adversaries may send phishing messages to gain access to victim systems.",
+      "supported": true,
+      "used_by": "APT40"
+    },
+    {
+      "technique_id": "T1497.001",
+      "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — exporting the RCP and RCT functions.",
+      "shows": "Adversaries may employ various system checks to detect and avoid virtualization and analysis environments.",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1070.004",
+      "evidence": "The decrypted second stage backdoor is mapped into memory and then its original entry point (OEP) is called, thus bypassing successful detections based on file system scanning.",
+      "shows": "Adversaries may delete files left behind by the actions of their intrusion activity.",
+      "supported": true,
+      "used_by": "APT40"
+    },
+    {
+      "technique_id": "T1137.001",
+      "evidence": "The remote template executes VBA macro code.",
+      "shows": "Adversaries may abuse Microsoft Office templates to obtain persistence on a compromised system.",
+      "supported": true,
+      "used_by": "APT40"
+    },
+    {
+      "technique_id": "T1071.004",
+      "evidence": "Both the payload staging server and the second stage infrastructure use dynamic DNS: This payload supports the following capabilities: Basic anti-debug checks.",
+      "shows": "Adversaries may communicate using the Domain Name System (DNS) application layer protocol to avoid detection/network filtering by blending in with existing traffic.",
+      "supported": true,
+      "used_by": "APT40"
+    }
+  ]
+}

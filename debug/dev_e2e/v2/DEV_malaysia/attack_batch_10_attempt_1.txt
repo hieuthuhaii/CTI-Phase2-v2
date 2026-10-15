@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1588.005",
+      "evidence": "The Elastic Security Intelligence & Analytics Team researches adversary innovations of many kinds, and has recently focused on an activity group that leveraged remote templates, VBA code evasion, and DLL side-loading techniques.",
+      "shows": "buy, steal, or download exploits",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1005",
+      "evidence": "The lure document downloads the remote template RemoteLoad.dotm",
+      "shows": "search local system sources to find files of interest",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1204.002",
+      "evidence": "To initiate their advanced persistent threat (APT) campaign, the group likely delivered a Microsoft Word document as a phishing lure attachment.",
+      "shows": "rely upon a user opening a malicious file to gain execution",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1620",
+      "evidence": "LogiMail.dll, and the second DLL (sl2.tmp) is used to execute LogiMailApp.exe, which automatically attempts to execute LogiMail.dll due to an inherent DLL...",
+      "shows": "reflectively load code into a process",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1129",
+      "evidence": "The adversary-created binary LogiMail.dll exports the function DllGetClassObject that contains critical logic for the execution flow of this sample",
+      "shows": "execute malicious payloads via loading shared modules",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

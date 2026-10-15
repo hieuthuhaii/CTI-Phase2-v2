@@ -1,0 +1,26 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1569.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Both embedded DLLs (sl1.tmp and sl2.tmp) are used to execute LogiMailApp.exe, which automatically attempts to execute LogiMail.dll due to an inherent DLL search order vulnerability."
+    },
+    {
+      "technique_id": "T1083",
+      "supported": true,
+      "used_by": "",
+      "evidence": "File discovery, upload, and download."
+    },
+    {
+      "technique_id": "T1105",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The lure document downloads the remote template RemoteLoad.dotm"
+    },
+    {
+      "technique_id": "T1059.003",
+      "supported": false
+    }
+  ]
+}

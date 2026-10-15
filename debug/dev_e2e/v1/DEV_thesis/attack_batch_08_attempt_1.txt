@@ -1,0 +1,26 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1027.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"renamed legitimate Python interpreter ('Setup.exe') that has been configured to execute a malicious command to retrieve CountLoader 3.2 from a remote server using 'mshta.exe.'\""
+    },
+    {
+      "technique_id": "T1584.004",
+      "supported": false
+    },
+    {
+      "technique_id": "T1588.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"CountLoader was previously documented by both Fortinet and Silent Push, detailing the loader's ability to push payloads like Cobalt Strike, AdaptixC2, PureHVNC...\""
+    },
+    {
+      "technique_id": "T1570",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"CountLoader is equipped to profile the compromised host and fetch the next-stage payload.\""
+    }
+  ]
+}

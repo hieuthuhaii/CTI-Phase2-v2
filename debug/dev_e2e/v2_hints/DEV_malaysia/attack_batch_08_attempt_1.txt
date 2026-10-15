@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1497.002",
+      "evidence": "The adversary-created binary LogiMail.dll exports the function DllGetClassObject that contains critical logic for the execution flow of this sample",
+      "shows": "Adversaries may employ various user activity checks to detect and avoid virtualization and analysis environments",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1053.007",
+      "evidence": "The lure document downloads the remote template RemoteLoad.dotm",
+      "shows": "Adversaries may abuse task scheduling functionality provided by container orchestration tools such as Kubernetes to schedule deployment of containers configured to execute malicious code",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1568.002",
+      "evidence": "The second stage implant from this lure shares unique strings and URL references and contains similar functionality that correlates with the previous reporting for APT40/Leviathan",
+      "shows": "Adversaries may make use of Domain Generation Algorithms to dynamically identify a destination domain for command and control traffic rather than relying on a list of static IP addresses or...",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1053.002",
+      "evidence": "The lure document downloads the remote template RemoteLoad.dotm",
+      "shows": "Adversaries may abuse the at utility to perform task scheduling for initial or recurring execution of malicious code",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1204.003",
+      "evidence": "The image used in the lure (Figure 2) appears to be crafted from a broadcast announcement shared by a Malaysian blogger (Figure 1)",
+      "shows": "Adversaries may rely on a user running a malicious image to facilitate execution",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

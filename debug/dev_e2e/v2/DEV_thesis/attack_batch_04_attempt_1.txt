@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1105",
+      "evidence": "Download a ZIP archive from a provided URL and executes either a Python-based module or an EXE file present within it.",
+      "shows": "Adversaries may transfer tools or other files from an external system into a compromised environment.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1005",
+      "evidence": "The final payload deployed by the CountLoader is an information stealer known as ACR Stealer, which is equipped to harvest sensitive data from infected hosts.",
+      "shows": "Adversaries may search local system sources to find files of interest and sensitive data.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1070.009",
+      "evidence": "Remove a scheduled task used by the loader.",
+      "shows": "Adversaries may clear artifacts associated with previously established persistence on a host system.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1055",
+      "evidence": "GachiLoader then proceeds to either directly fetch the final payload from a remote URL or employ another loader named \"kidkadi.node,\" which then loads the main...",
+      "shows": "Adversaries may inject code into processes in order to evade process-based defenses as well as possibly elevate privileges.",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1055.002",
+      "evidence": "\"This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload.\"",
+      "shows": "Adversaries may inject portable executables (PE) into processes in order to evade process-based defenses as well as possibly elevate privileges.",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

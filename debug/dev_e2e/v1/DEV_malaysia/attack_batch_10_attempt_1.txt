@@ -1,0 +1,32 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1588.005",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The Elastic Security Intelligence & Analytics Team researches adversary innovations of many kinds, and has recently focused on an activity group that leveraged remote templates, VBA code evasion, and DLL side-loading techniques."
+    },
+    {
+      "technique_id": "T1005",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The lure document downloads the remote template RemoteLoad.dotm, the remote template executes VBA macro code, and the VBA macro code unpacks and executes two embedded base64-encoded DLLs (sl1.tmp and sl2.tmp) to c:\\\\" 
+    },
+    {
+      "technique_id": "T1204.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "To initiate their advanced persistent threat (APT) campaign, the group likely delivered a Microsoft Word document as a phishing lure attachment."
+    },
+    {
+      "technique_id": "T1620",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Both embedded DLLs (sl1.tmp and sl2.tmp) are used to execute LogiMailApp.exe, which automatically attempts to execute LogiMail.dll due to an inherent DLL search order vulnerability."
+    },
+    {
+      "technique_id": "T1129",
+      "supported": false
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1569.002",
+      "evidence": "The RCT function uses the URLDownloadToFileA method to download a file from a specified URL.",
+      "shows": "Service Execution",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1083",
+      "evidence": "The lure document downloads the remote template RemoteLoad.dotm",
+      "shows": "File and Directory Discovery",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1105",
+      "evidence": "The second DLL (sl2.tmp) is used to execute LogiMailApp.exe, which automatically attempts to execute LogiMail.dll",
+      "shows": "Ingress Tool Transfer",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1059.003",
+      "evidence": "The RCT function uses the URLDownloadToFileA method to download a file from a specified URL.",
+      "shows": "Windows Command Shell",
+      "supported": false,
+      "used_by": ""
+    }
+  ]
+}

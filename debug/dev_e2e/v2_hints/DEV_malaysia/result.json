@@ -1,0 +1,524 @@
+{
+  "variant": "v2_hints",
+  "report": "DEV_malaysia",
+  "llm_seconds": 1193.3,
+  "candidates": [
+    "T1033",
+    "T1204",
+    "T1574.008",
+    "T1221",
+    "T1574.001",
+    "T1566",
+    "T1497.001",
+    "T1070.004",
+    "T1137.001",
+    "T1071.004",
+    "T1590.002",
+    "T1547.001",
+    "T1546.009",
+    "T1021",
+    "T1573",
+    "T1219.002",
+    "T1037.001",
+    "T1027.013",
+    "T1566.002",
+    "T1037.002",
+    "T1665",
+    "T1674",
+    "T1098.005",
+    "T1547.015",
+    "T1578.005",
+    "T1569.001",
+    "T1566.004",
+    "T1574.009",
+    "T1078.004",
+    "T1496.001",
+    "T1525",
+    "T1608.002",
+    "T1074.002",
+    "T1071.003",
+    "T1053.006",
+    "T1497.002",
+    "T1053.007",
+    "T1568.002",
+    "T1053.002",
+    "T1204.003",
+    "T1216.001",
+    "T1007",
+    "T1566.001",
+    "T1573.001",
+    "T1568",
+    "T1588.005",
+    "T1005",
+    "T1204.002",
+    "T1620",
+    "T1129",
+    "T1569.002",
+    "T1083",
+    "T1105",
+    "T1059.003"
+  ],
+  "decisions": [
+    {
+      "technique_id": "T1033",
+      "supported": true,
+      "used_by": "",
+      "evidence": "System and user discovery"
+    },
+    {
+      "technique_id": "T1204",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Execution via command line."
+    },
+    {
+      "technique_id": "T1574.008",
+      "supported": true,
+      "used_by": "",
+      "evidence": "sl1.tmp and sl2.tmp are used to execute LogiMail.dll due to an inherent DLL search order vulnerability"
+    },
+    {
+      "technique_id": "T1221",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1574.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "DLL side-loading techniques are used to load a backdoor"
+    },
+    {
+      "technique_id": "T1566",
+      "supported": true,
+      "used_by": "APT40",
+      "evidence": "To initiate their advanced persistent threat (APT) campaign, the group likely delivered a Microsoft Word document as a phishing lure attachment."
+    },
+    {
+      "technique_id": "T1497.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Both the payload staging server and the second stage infrastructure use dynamic DNS: This payload supports the following capabilities: Basic anti-debug checks."
+    },
+    {
+      "technique_id": "T1070.004",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The decrypted second stage backdoor is mapped into memory and then its original entry point (OEP) is called, thus bypassing successful detections based on file system scanning."
+    },
+    {
+      "technique_id": "T1137.001",
+      "supported": true,
+      "used_by": "APT40",
+      "evidence": "The remote template executes VBA macro code."
+    },
+    {
+      "technique_id": "T1071.004",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Both the payload staging server and the second stage infrastructure use dynamic DNS: This payload supports the following capabilities: Basic anti-debug checks."
+    },
+    {
+      "technique_id": "T1590.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Both the payload staging server and the second stage infrastructure use dynamic DNS:"
+    },
+    {
+      "technique_id": "T1547.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Software\\Microsoft\\Windows\\CurrentVersion\\Run\\ntkd"
+    },
+    {
+      "technique_id": "T1546.009",
+      "supported": true,
+      "used_by": "",
+      "evidence": "These DLLs run explicit commands or install a payload from a URL using the CallWindowProcA method, which appears to be exceptionally rare"
+    },
+    {
+      "technique_id": "T1021",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1573",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Encrypt C2 traffic using same AES key."
+    },
+    {
+      "technique_id": "T1219.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The remote template executes VBA macro code"
+    },
+    {
+      "technique_id": "T1037.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "hxxps[:]//armybar[.]hopto[.]org/ntkd: hxxps[:]//armybar[.]hopto[.]org/LogiMail.dll"
+    },
+    {
+      "technique_id": "T1027.013",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1566.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "hxxps[:]//armybar[.]hopto[.]org/Encrypted hxxp[:]//tomema.myddns[.]me/postlogin"
+    },
+    {
+      "technique_id": "T1037.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1665",
+      "supported": true,
+      "used_by": "",
+      "evidence": "This an effective approach used by adversaries to bypass perimeter controls such as email gateways."
+    },
+    {
+      "technique_id": "T1674",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1098.005",
+      "supported": true,
+      "used_by": "",
+      "evidence": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\ntkd"
+    },
+    {
+      "technique_id": "T1547.015",
+      "supported": true,
+      "used_by": "",
+      "evidence": "/post_login."
+    },
+    {
+      "technique_id": "T1578.005",
+      "supported": false,
+      "used_by": "",
+      "evidence": "hxxp://tomema.myddns.me/postlogin"
+    },
+    {
+      "technique_id": "T1569.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The lure document downloads the remote template RemoteLoad.dotm"
+    },
+    {
+      "technique_id": "T1566.004",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1574.009",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The lure document downloads the remote template RemoteLoad.dotm"
+    },
+    {
+      "technique_id": "T1078.004",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The second stage implant from this lure shares unique strings and URL references and contains similar functionality that correlates with the previous reporting for APT40/Leviathan"
+    },
+    {
+      "technique_id": "T1496.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The second stage backdoor is mapped into memory and then its original entry point (OEP) is called, thus bypassing successful detections based on file system scanning"
+    },
+    {
+      "technique_id": "T1525",
+      "supported": true,
+      "used_by": "",
+      "evidence": "/list_direction"
+    },
+    {
+      "technique_id": "T1608.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1074.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1071.003",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1053.006",
+      "supported": true,
+      "used_by": "",
+      "evidence": "ntkd"
+    },
+    {
+      "technique_id": "T1497.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": "The adversary-created binary LogiMail.dll exports the function DllGetClassObject that contains critical logic for the execution flow of this sample"
+    },
+    {
+      "technique_id": "T1053.007",
+      "supported": false,
+      "used_by": "",
+      "evidence": "The lure document downloads the remote template RemoteLoad.dotm"
+    },
+    {
+      "technique_id": "T1568.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": "The second stage implant from this lure shares unique strings and URL references and contains similar functionality that correlates with the previous reporting for APT40/Leviathan"
+    },
+    {
+      "technique_id": "T1053.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": "The lure document downloads the remote template RemoteLoad.dotm"
+    },
+    {
+      "technique_id": "T1204.003",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The image used in the lure (Figure 2) appears to be crafted from a broadcast announcement shared by a Malaysian blogger (Figure 1)"
+    },
+    {
+      "technique_id": "T1216.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Download an AES-encrypted second stage object to %TEMP%~liseces1.pcs"
+    },
+    {
+      "technique_id": "T1007",
+      "supported": true,
+      "used_by": "",
+      "evidence": "System and user discovery."
+    },
+    {
+      "technique_id": "T1566.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "To initiate their advanced persistent threat (APT) campaign, the group likely delivered a Microsoft Word document as a phishing lure attachment."
+    },
+    {
+      "technique_id": "T1573.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Encrypt C2 traffic using same AES key."
+    },
+    {
+      "technique_id": "T1568",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Both the payload staging server and the second stage infrastructure use dynamic DNS: This payload supports the following capabilities: Basic anti-debug checks."
+    },
+    {
+      "technique_id": "T1588.005",
+      "supported": false,
+      "used_by": "",
+      "evidence": "The Elastic Security Intelligence & Analytics Team researches adversary innovations of many kinds, and has recently focused on an activity group that leveraged remote templates, VBA code evasion, and DLL side-loading techniques."
+    },
+    {
+      "technique_id": "T1005",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The lure document downloads the remote template RemoteLoad.dotm and the remote template executes VBA macro code."
+    },
+    {
+      "technique_id": "T1204.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "To initiate their advanced persistent threat (APT) campaign, the group likely delivered a Microsoft Word document as a phishing lure attachment."
+    },
+    {
+      "technique_id": "T1620",
+      "supported": true,
+      "used_by": "",
+      "evidence": "LogiMailApp.exe, which is downloaded by sl1.tmp and executed by sl2.tmp, is vulnerable to a form of DLL search-order hijacking called side-loading, which automatically searches for and executes LogiMail.dll if found in the same directory."
+    },
+    {
+      "technique_id": "T1129",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The adversary-created binary LogiMail.dll exports the function DllGetClassObject that contains critical logic for the execution flow of this sample."
+    },
+    {
+      "technique_id": "T1569.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The RCT function uses the URLDownloadToFileA method to download a file from a specified URL."
+    },
+    {
+      "technique_id": "T1083",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The lure document downloads the remote template RemoteLoad.dotm"
+    },
+    {
+      "technique_id": "T1105",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The first DLL (sl1.tmp) is used to download a benign executable called LogiMailApp.exe and an associated library LogiMail.dll, and the"
+    },
+    {
+      "technique_id": "T1059.003",
+      "supported": false,
+      "used_by": "",
+      "evidence": "hxxps[:]//armybar[.]hopto[.]org/LogiMail.dll"
+    }
+  ],
+  "techniques": [
+    {
+      "technique_id": "T1033",
+      "evidence": "System and user discovery",
+      "evidence_status": "model"
+    },
+    {
+      "technique_id": "T1574.008",
+      "evidence": "to execute LogiMail.dll due to an inherent DLL search order vulnerability",
+      "evidence_status": "model_window"
+    },
+    {
+      "technique_id": "T1566",
+      "evidence": "initiate their advanced persistent threat (APT) campaign, the group likely delivered a Microsoft Word document as a phishing lure attachment.",
+      "evidence_status": "model_trimmed"
+    },
+    {
+      "technique_id": "T1070.004",
+      "evidence": "decrypted second stage backdoor is mapped into memory and then its original entry point (OEP) is called, thus bypassing successful",
+      "evidence_status": "model_trimmed"
+    },
+    {
+      "technique_id": "T1137.001",
+      "evidence": "The remote template executes VBA macro code.",
+      "evidence_status": "model"
+    },
+    {
+      "technique_id": "T1071.004",
+      "evidence": "Both the payload staging server and the second stage infrastructure use dynamic DNS: This payload supports the following capabilities:",
+      "evidence_status": "model_window"
+    },
+    {
+      "technique_id": "T1590.002",
+      "evidence": "Both the payload staging server and the second stage infrastructure use dynamic DNS:",
+      "evidence_status": "model"
+    },
+    {
+      "technique_id": "T1547.001",
+      "evidence": "Software\\Microsoft\\Windows\\CurrentVersion\\Run\\ntkd",
+      "evidence_status": "model"
+    },
+    {
+      "technique_id": "T1573",
+      "evidence": "Encrypt C2 traffic using same AES key.",
+      "evidence_status": "model"
+    },
+    {
+      "technique_id": "T1219.002",
+      "evidence": "The remote template executes VBA macro code",
+      "evidence_status": "model"
+    },
+    {
+      "technique_id": "T1566.002",
+      "evidence": "hxxps[:]//armybar[.]hopto[.]org/Encrypted hxxp[:]//tomema.myddns[.]me/postlogin",
+      "evidence_status": "model"
+    },
+    {
+      "technique_id": "T1665",
+      "evidence": "This an effective approach used by adversaries to bypass perimeter controls such as email gateways.",
+      "evidence_status": "model"
+    },
+    {
+      "technique_id": "T1098.005",
+      "evidence": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\ntkd",
+      "evidence_status": "model"
+    },
+    {
+      "technique_id": "T1574.009",
+      "evidence": "The lure document downloads the remote template RemoteLoad.dotm",
+      "evidence_status": "model"
+    },
+    {
+      "technique_id": "T1078.004",
+      "evidence": "The second stage implant from this lure shares unique strings and URL references and contains similar functionality that correlates with",
+      "evidence_status": "model_trimmed"
+    },
+    {
+      "technique_id": "T1496.001",
+      "evidence": "second stage backdoor is mapped into memory and then its original entry point (OEP) is called, thus bypassing successful detections",
+      "evidence_status": "model_window"
+    },
+    {
+      "technique_id": "T1525",
+      "evidence": "/list_direction",
+      "evidence_status": "model"
+    },
+    {
+      "technique_id": "T1204.003",
+      "evidence": "image used in the lure (Figure 2) appears to be crafted from a broadcast announcement shared by a Malaysian blogger",
+      "evidence_status": "model_trimmed"
+    },
+    {
+      "technique_id": "T1007",
+      "evidence": "System and user discovery.",
+      "evidence_status": "model"
+    },
+    {
+      "technique_id": "T1566.001",
+      "evidence": "initiate their advanced persistent threat (APT) campaign, the group likely delivered a Microsoft Word document as a phishing lure attachment.",
+      "evidence_status": "model_trimmed"
+    },
+    {
+      "technique_id": "T1573.001",
+      "evidence": "Encrypt C2 traffic using same AES key.",
+      "evidence_status": "model"
+    },
+    {
+      "technique_id": "T1568",
+      "evidence": "Both the payload staging server and the second stage infrastructure use dynamic DNS: This payload supports the following capabilities:",
+      "evidence_status": "model_window"
+    },
+    {
+      "technique_id": "T1005",
+      "evidence": "The lure document downloads the remote template RemoteLoad.dotm",
+      "evidence_status": "model_window"
+    },
+    {
+      "technique_id": "T1620",
+      "evidence": "by sl2.tmp, is vulnerable to a form of DLL search-order hijacking called side-loading, which automatically searches for and executes LogiMail.dll",
+      "evidence_status": "model_trimmed"
+    },
+    {
+      "technique_id": "T1129",
+      "evidence": "The adversary-created binary LogiMail.dll exports the function DllGetClassObject that contains critical logic for the execution flow of this sample.",
+      "evidence_status": "model"
+    },
+    {
+      "technique_id": "T1083",
+      "evidence": "The lure document downloads the remote template RemoteLoad.dotm",
+      "evidence_status": "model"
+    },
+    {
+      "technique_id": "T1105",
+      "evidence": "The first DLL (sl1.tmp) is used to download a benign executable called LogiMailApp.exe and an associated library LogiMail.dll, and the",
+      "evidence_status": "model"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "report_name": "CountLoader and GachiLoader Campaigns",
+  "malware": [
+    {"name": "CountLoader 3.2", "is_family": false},
+    {"name": "ACR Stealer", "is_family": false},
+    {"name": "GachiLoader", "is_family": false},
+    {"name": "Kidkadi", "is_family": false},
+    {"name": "Rhadamanthys", "is_family": false}
+  ],
+  "threat_actors": [],
+  "campaigns": [],
+  "iocs": [
+    {
+      "value": "mshta.exe",
+      "belongs_to": "CountLoader 3.2",
+      "evidence": "The malware creates a scheduled task that mimics Google by using the name \"GoogleTaskSystem136.0.7023.12\" along with an identifier-like string. It's configured to run every 30 minutes for 10 years by invoking \"mshta.exe\" with a fallback domain."
+    },
+    {
+      "value": "cmd.exe /c start /b mshta.exe <URL>",
+      "belongs_to": "CountLoader 3.2",
+      "evidence": "If the service is detected, the persistence command is tweaked to \"cmd.exe /c start /b mshta.exe <URL>\"."
+    },
+    {
+      "value": "Setup.exe",
+      "belongs_to": "CountLoader 3.2",
+      "evidence": "Present within the ZIP file is a renamed legitimate Python interpreter (\"Setup.exe\") that has been configured to execute a malicious command to retrieve CountLoader 3.2 from a remote server using \"mshta.exe.\""
+    }
+  ],
+  "links": [
+    {
+      "source": "CountLoader 3.2",
+      "relationship": "drops",
+      "target": "ACR Stealer",
+      "evidence": "The final payload deployed by the CountLoader is an information stealer known as ACR Stealer, which is equipped to harvest sensitive data from infected hosts."
+    },
+    {
+      "source": "GachiLoader",
+      "relationship": "drops",
+      "target": "Kidkadi",
+      "evidence": "One variant of GachiLoader deploys a second-stage malware, Kidkadi, that implements a novel technique for Portable Executable (PE) injection."
+    },
+    {
+      "source": "GachiLoader",
+      "relationship": "drops",
+      "target": "Rhadamanthys",
+      "evidence": "In at least one case, GachiLoader has served as a conduit for the Rhadamanthys information stealer malware."
+    }
+  ]
+}

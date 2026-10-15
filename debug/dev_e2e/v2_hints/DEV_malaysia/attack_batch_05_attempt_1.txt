@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1665",
+      "evidence": "This an effective approach used by adversaries to bypass perimeter controls such as email gateways.",
+      "shows": "Hide Infrastructure",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1674",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1098.005",
+      "evidence": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\ntkd",
+      "shows": "Register a device to an adversary-controlled account",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1547.015",
+      "evidence": "/post_login.",
+      "shows": "Add login items to execute upon user login",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1578.005",
+      "evidence": "hxxp://tomema.myddns.me/postlogin",
+      "shows": "Modify cloud compute configurations to evade defenses",
+      "supported": false,
+      "used_by": ""
+    }
+  ]
+}

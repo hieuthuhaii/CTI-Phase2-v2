@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1082",
+      "evidence": "Collect and exfiltrate extensive system information.",
+      "shows": "An adversary may attempt to get detailed information about the operating system and hardware.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1055.012",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1106",
+      "evidence": "\"The threat actor behind GachiLoader demonstrated proficiency with Windows internals, coming up with a new variation of a known technique,\" Check Point said.",
+      "shows": "Adversaries may interact with the native OS application programming interface (API) to execute behaviors.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1055.001",
+      "evidence": "Download a DLL from a provided URL and run it via \"rundll32.exe\".",
+      "shows": "Adversaries may inject dynamic-link libraries (DLLs) into processes in order to evade process-based defenses as well as possibly elevate privileges.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1059.006",
+      "evidence": "Download an executable from a provided URL and execute it.",
+      "shows": "Adversaries may abuse Python commands and scripts for execution.",
+      "supported": false,
+      "used_by": ""
+    }
+  ]
+}

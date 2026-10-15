@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1518.001",
+      "evidence": "It also checks if CrowdStrike's Falcon security tool is installed on the host by querying the antivirus list via Windows Management Instrumentation (WMI).",
+      "shows": "Adversaries may attempt to get a listing of security software, configurations, defensive tools, and sensors that are installed on a system or in a cloud environment.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1218.007",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1560.001",
+      "evidence": "Download a ZIP archive from a provided URL and executes either a Python-based module or an EXE file present within it.",
+      "shows": "Adversaries may use utilities to compress and/or encrypt collected data prior to exfiltration.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1059.003",
+      "evidence": "The persistence command is tweaked to \"cmd.exe /c start /b mshta.exe <URL>.\"",
+      "shows": "Adversaries may abuse the Windows command shell for execution.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1007",
+      "evidence": "Collect and exfiltrate extensive system information.",
+      "shows": "Adversaries may try to gather information about registered local system services.",
+      "supported": false,
+      "used_by": ""
+    }
+  ]
+}

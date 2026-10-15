@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1082",
+      "evidence": "Collect and exfiltrate extensive system information",
+      "shows": "An adversary may attempt to get detailed information about the operating system and hardware",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1055.012",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1106",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1055.001",
+      "evidence": "Download a DLL from a provided URL and run it via \"rundll32.exe\"",
+      "shows": "Adversaries may inject dynamic-link libraries (DLLs) into processes",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1059.006",
+      "evidence": "within the ZIP file is a renamed legitimate Python interpreter (\"Setup.exe\") that has been configured to execute a malicious command",
+      "shows": "Adversaries may abuse Python commands and scripts for execution",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

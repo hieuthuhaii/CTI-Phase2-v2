@@ -1,0 +1,872 @@
+[RAG] Loading embedding model...
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 1791.21it/s]
+[RAG] Loading Chroma DB...
+[RAG] Loading original MITRE ATT&CK objects...
+[RAG] Ready.
+[RERANK] Loading cross-encoder: BAAI/bge-reranker-base
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 24/201 [00:00<00:00, 222.45it/s]Loading weights:  23%|██▎       | 47/201 [00:00<00:00, 203.62it/s]Loading weights:  34%|███▍      | 68/201 [00:00<00:01, 125.97it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 409.24it/s]
+
+[DEV] DEV_thesis / v1 ...
+[EXTRACT] ATT&CK candidates=39 | batch_size=5 | batches=8
+[LLM] metadata extraction | prompt_chars=9029
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 9029 characters (~2258 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=310
+[OLLAMA] streaming... elapsed=60s | received_chars=619
+[OLLAMA] streaming... elapsed=90s | received_chars=964
+[OLLAMA] streaming... elapsed=120s | received_chars=1329
+[OLLAMA] streaming... elapsed=150s | received_chars=1714
+[OLLAMA] prompt_tokens=1926 | generated_tokens=576 | done_reason=stop
+[OLLAMA] total=302.5s (model load 22.0s) | prompt 101.1s @ 19 tok/s | generation 179.3s @ 3.2 tok/s
+[OLLAMA] stream_chunks=576 | stream_elapsed=179.22s
+[META] accepted: malware=5 actors=0 campaigns=0 iocs=0 links=3
+[LLM] ATT&CK batch 1/8 attempt 1/2 candidates=5 | prompt_chars=12200
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 12200 characters (~3051 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=310
+[OLLAMA] streaming... elapsed=60s | received_chars=672
+[OLLAMA] streaming... elapsed=90s | received_chars=962
+[OLLAMA] prompt_tokens=2671 | generated_tokens=315 | done_reason=stop
+[OLLAMA] total=238.4s (model load 0.0s) | prompt 136.9s @ 20 tok/s | generation 101.3s @ 3.1 tok/s
+[OLLAMA] stream_chunks=315 | stream_elapsed=101.38s
+[ATT&CK] batch 1/8 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 2/8 attempt 1/2 candidates=5 | prompt_chars=11997
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 11997 characters (~3000 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=348
+[OLLAMA] prompt_tokens=2609 | generated_tokens=187 | done_reason=stop
+[OLLAMA] total=176.5s (model load 0.0s) | prompt 117.3s @ 22 tok/s | generation 59.1s @ 3.2 tok/s
+[OLLAMA] stream_chunks=187 | stream_elapsed=59.06s
+[ATT&CK] batch 2/8 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 3/8 attempt 1/2 candidates=5 | prompt_chars=12216
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 12216 characters (~3055 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=285
+[OLLAMA] streaming... elapsed=60s | received_chars=667
+[OLLAMA] streaming... elapsed=90s | received_chars=1022
+[OLLAMA] prompt_tokens=2636 | generated_tokens=306 | done_reason=stop
+[OLLAMA] total=215.2s (model load 0.0s) | prompt 117.6s @ 22 tok/s | generation 97.4s @ 3.1 tok/s
+[OLLAMA] stream_chunks=306 | stream_elapsed=97.5s
+[ATT&CK] batch 3/8 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 4/8 attempt 1/2 candidates=5 | prompt_chars=12105
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 12105 characters (~3027 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=549
+[OLLAMA] prompt_tokens=2594 | generated_tokens=236 | done_reason=stop
+[OLLAMA] total=160.9s (model load 0.0s) | prompt 116.9s @ 22 tok/s | generation 43.7s @ 5.4 tok/s
+[OLLAMA] stream_chunks=236 | stream_elapsed=43.77s
+[ATT&CK] batch 4/8 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 5/8 attempt 1/2 candidates=5 | prompt_chars=12147
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 12147 characters (~3037 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=295
+[OLLAMA] streaming... elapsed=60s | received_chars=597
+[OLLAMA] prompt_tokens=2607 | generated_tokens=206 | done_reason=stop
+[OLLAMA] total=127.6s (model load 0.0s) | prompt 59.0s @ 44 tok/s | generation 68.5s @ 3.0 tok/s
+[OLLAMA] stream_chunks=206 | stream_elapsed=68.52s
+[ATT&CK] batch 5/8 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 6/8 attempt 1/2 candidates=5 | prompt_chars=11939
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 11939 characters (~2985 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=340
+[OLLAMA] prompt_tokens=2585 | generated_tokens=177 | done_reason=stop
+[OLLAMA] total=174.5s (model load 0.0s) | prompt 115.5s @ 22 tok/s | generation 58.9s @ 3.0 tok/s
+[OLLAMA] stream_chunks=177 | stream_elapsed=58.95s
+[ATT&CK] batch 6/8 attempt 1: accepted=3/5 | remaining=2
+[LLM] ATT&CK batch 6/8 attempt 2/2 candidates=2 | prompt_chars=10473
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 10473 characters (~2619 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=305
+[OLLAMA] prompt_tokens=2229 | generated_tokens=103 | done_reason=stop
+[OLLAMA] total=134.2s (model load 0.0s) | prompt 101.4s @ 22 tok/s | generation 32.7s @ 3.1 tok/s
+[OLLAMA] stream_chunks=103 | stream_elapsed=32.77s
+[ATT&CK] batch 6/8 attempt 2: accepted=2/2 | remaining=0
+[LLM] ATT&CK batch 7/8 attempt 1/2 candidates=5 | prompt_chars=11966
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 11966 characters (~2992 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=297
+[OLLAMA] streaming... elapsed=60s | received_chars=571
+[OLLAMA] prompt_tokens=2573 | generated_tokens=193 | done_reason=stop
+[OLLAMA] total=178.8s (model load 0.0s) | prompt 115.4s @ 22 tok/s | generation 63.3s @ 3.0 tok/s
+[OLLAMA] stream_chunks=193 | stream_elapsed=63.3s
+[ATT&CK] batch 7/8 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 8/8 attempt 1/2 candidates=4 | prompt_chars=11608
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 11608 characters (~2903 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=345
+[OLLAMA] streaming... elapsed=60s | received_chars=661
+[OLLAMA] prompt_tokens=2496 | generated_tokens=245 | done_reason=stop
+[OLLAMA] total=195.7s (model load 0.0s) | prompt 115.0s @ 22 tok/s | generation 80.6s @ 3.0 tok/s
+[OLLAMA] stream_chunks=245 | stream_elapsed=80.61s
+[ATT&CK] batch 8/8 attempt 1: accepted=4/4 | remaining=0
+[OK] extraction details saved: debug\dev_e2e\v1\DEV_thesis\extraction.json
+[EXTRACT] ATT&CK evaluated=39/39 | model_supported=23 | accepted_supported=13
+[DRAFT] objects by type: attack-pattern=13, malware=5, relationship=3, report=1
+[ADJUST] links: link kept; evidence shortened to a <=20-word verbatim span | {"source": "CountLoader 3.2", "relationship": "drops", "target": "ACR Stealer", "evidence": "The final payload deployed by the CountLoader is an information stealer known as ACR Stealer, which is equi
+[ADJUST] technique_decisions: technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used | {"technique_id": "T1586", "model_evidence": "CountLoader is used to deploy additional payloads to an infected machine."}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1091", "original_evidence_words": 24}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1566.001", "original_evidence_words": 26}
+[ADJUST] technique_decisions: technique kept; dropped: evidence does not name CountLoader 3.2 | {"technique_id": "T1566.001", "used_by": "CountLoader 3.2"}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1105", "original_evidence_words": 21}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1005", "original_evidence_words": 25}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1518.001", "original_evidence_words": 23}
+[ADJUST] technique_decisions: technique kept; dropped: evidence does not name CountLoader 3.2 | {"technique_id": "T1518.001", "used_by": "CountLoader 3.2"}
+[ADJUST] technique_decisions: technique kept; dropped: evidence does not name CountLoader 3.2 | {"technique_id": "T1560.001", "used_by": "CountLoader 3.2"}
+[ADJUST] technique_decisions: technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used | {"technique_id": "T1027.002", "model_evidence": "\"renamed legitimate Python interpreter ('Setup.exe') that has been configured to execute a malicious command to retrieve CountLoader 3.2 from a remote server using 'mshta.exe.'\""}
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "mshta.exe", "belongs_to": "CountLoader 3.2", "evidence": "The malware creates a scheduled task that mimics Google by using the name \"GoogleTaskSystem136.0.7023.12\" along with an identifie
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "cmd.exe /c start /b mshta.exe <URL>", "belongs_to": "CountLoader 3.2", "evidence": "If the service is detected, the persistence command is tweaked to \"cmd.exe /c start /b mshta.exe <URL>\"
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "Setup.exe", "belongs_to": "CountLoader 3.2", "evidence": "Present within the ZIP file is a renamed legitimate Python interpreter (\"Setup.exe\") that has been configured to execute a malici
+[REJECT] technique_decisions: evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1587.001", "supported": true, "used_by": "CountLoader 3.2", "evidence": "CountLoader is equipped to download an executable from a provided URL and execute it."}
+[REJECT] technique_decisions: evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1588.001", "supported": true, "used_by": "", "evidence": "CountLoader is distributed via a multi-stage process starting from Python library tampering."}
+[REJECT] technique_decisions: evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1218.005", "supported": true, "used_by": "", "evidence": "CountLoader uses \"mshta.exe\" to execute a malicious command to retrieve CountLoader 3.2 from a remote server."}
+[REJECT] technique_decisions: evidence does not contain the literal utility/interpreter required by T1059.001 (PowerShell) | {"technique_id": "T1059.001", "supported": true, "used_by": "CountLoader 3.2", "evidence": "\"mshta.exe\" with a fallback domain."}
+[REJECT] technique_decisions: T1574.001 requires DLL hijacking/load-path abuse; merely downloading or executing a DLL is insufficient | {"technique_id": "T1574.001", "supported": true, "used_by": "GachiLoader", "evidence": "\"abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload.\""}
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1204.002", "supported": true, "used_by": "CountLoader 3.2", "evidence": "MediaFire link hosting a malicious ZIP archive, which contains an encrypted ZIP file and a Microsoft Word document with the pass
+[REJECT] technique_decisions: evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1059.007", "supported": true, "used_by": "GachiLoader", "evidence": "GachiLoader is written in Node.js and deployed through the YouTube Ghost Network."}
+[REJECT] technique_decisions: evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1562.001", "supported": true, "used_by": "GachiLoader", "evidence": "The malware attempts to kill 'SecHealthUI.exe' and configures Defender exclusions."}
+[REJECT] technique_decisions: T1055.001 requires DLL injection/loading into a process; merely loading, executing, replacing, or mentioning a DLL is insufficient | {"technique_id": "T1055.001", "supported": true, "used_by": "", "evidence": "Download a DLL from a provided URL and run it via \"rundll32.exe\""}
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1588.002", "supported": true, "used_by": "", "evidence": "\"CountLoader was previously documented by both Fortinet and Silent Push, detailing the loader's ability to push payloads like Cobalt Strike, A
+[DEV] DEV_thesis    v1        final= 13 strict=6/15 aligned=6 neutral=1 wrong=6 llm_false_on_gt=2 guard=4 (gt in candidates 12) 1925s
+
+[DEV] DEV_thesis / v2 ...
+[EXTRACT] ATT&CK candidates=39 | batch_size=5 | batches=8
+[LLM] metadata extraction | prompt_chars=9029
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 9029 characters (~2258 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=297
+[OLLAMA] streaming... elapsed=60s | received_chars=608
+[OLLAMA] streaming... elapsed=90s | received_chars=939
+[OLLAMA] streaming... elapsed=120s | received_chars=1302
+[OLLAMA] streaming... elapsed=150s | received_chars=1669
+[OLLAMA] streaming... elapsed=180s | received_chars=2028
+[OLLAMA] prompt_tokens=1926 | generated_tokens=576 | done_reason=stop
+[OLLAMA] total=187.2s (model load 0.0s) | prompt 0.4s @ 4898 tok/s | generation 186.1s @ 3.1 tok/s
+[OLLAMA] stream_chunks=576 | stream_elapsed=186.14s
+[META] accepted: malware=5 actors=0 campaigns=0 iocs=0 links=3
+[LLM] ATT&CK batch 1/8 attempt 1/2 candidates=5 | prompt_chars=13694
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 13694 characters (~3424 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=370
+[OLLAMA] streaming... elapsed=60s | received_chars=737
+[OLLAMA] streaming... elapsed=90s | received_chars=1100
+[OLLAMA] streaming... elapsed=120s | received_chars=1472
+[OLLAMA] prompt_tokens=3009 | generated_tokens=464 | done_reason=stop
+[OLLAMA] total=293.6s (model load 0.0s) | prompt 154.3s @ 20 tok/s | generation 139.2s @ 3.3 tok/s
+[OLLAMA] stream_chunks=464 | stream_elapsed=139.22s
+[ATT&CK] batch 1/8 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 2/8 attempt 1/2 candidates=5 | prompt_chars=13491
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 13491 characters (~3373 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=373
+[OLLAMA] streaming... elapsed=60s | received_chars=752
+[OLLAMA] streaming... elapsed=90s | received_chars=1084
+[OLLAMA] streaming... elapsed=120s | received_chars=1436
+[OLLAMA] prompt_tokens=2947 | generated_tokens=425 | done_reason=stop
+[OLLAMA] total=248.5s (model load 0.0s) | prompt 111.6s @ 26 tok/s | generation 136.6s @ 3.1 tok/s
+[OLLAMA] stream_chunks=425 | stream_elapsed=136.62s
+[ATT&CK] batch 2/8 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 3/8 attempt 1/2 candidates=5 | prompt_chars=13710
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 13710 characters (~3428 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=306
+[OLLAMA] streaming... elapsed=60s | received_chars=673
+[OLLAMA] streaming... elapsed=90s | received_chars=1046
+[OLLAMA] streaming... elapsed=120s | received_chars=1427
+[OLLAMA] prompt_tokens=2974 | generated_tokens=390 | done_reason=stop
+[OLLAMA] total=241.7s (model load 0.0s) | prompt 111.8s @ 27 tok/s | generation 129.8s @ 3.0 tok/s
+[OLLAMA] stream_chunks=390 | stream_elapsed=129.8s
+[ATT&CK] batch 3/8 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 4/8 attempt 1/2 candidates=5 | prompt_chars=13599
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 13599 characters (~3400 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=381
+[OLLAMA] streaming... elapsed=60s | received_chars=768
+[OLLAMA] streaming... elapsed=90s | received_chars=1099
+[OLLAMA] streaming... elapsed=120s | received_chars=1488
+[OLLAMA] prompt_tokens=2932 | generated_tokens=443 | done_reason=stop
+[OLLAMA] total=254.8s (model load 0.0s) | prompt 107.3s @ 27 tok/s | generation 147.4s @ 3.0 tok/s
+[OLLAMA] stream_chunks=443 | stream_elapsed=147.36s
+[ATT&CK] batch 4/8 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 5/8 attempt 1/2 candidates=5 | prompt_chars=13641
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 13641 characters (~3411 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=335
+[OLLAMA] streaming... elapsed=60s | received_chars=680
+[OLLAMA] streaming... elapsed=90s | received_chars=1171
+[OLLAMA] prompt_tokens=2945 | generated_tokens=378 | done_reason=stop
+[OLLAMA] total=211.6s (model load 0.0s) | prompt 111.6s @ 26 tok/s | generation 99.8s @ 3.8 tok/s
+[OLLAMA] stream_chunks=378 | stream_elapsed=99.86s
+[ATT&CK] batch 5/8 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 6/8 attempt 1/2 candidates=5 | prompt_chars=13433
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 13433 characters (~3359 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=911
+[OLLAMA] prompt_tokens=2923 | generated_tokens=412 | done_reason=stop
+[OLLAMA] total=74.9s (model load 0.0s) | prompt 20.6s @ 142 tok/s | generation 54.2s @ 7.6 tok/s
+[OLLAMA] stream_chunks=412 | stream_elapsed=54.23s
+[ATT&CK] batch 6/8 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 7/8 attempt 1/2 candidates=5 | prompt_chars=13460
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 13460 characters (~3366 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=893
+[OLLAMA] prompt_tokens=2911 | generated_tokens=367 | done_reason=stop
+[OLLAMA] total=69.2s (model load 0.0s) | prompt 20.5s @ 142 tok/s | generation 48.6s @ 7.5 tok/s
+[OLLAMA] stream_chunks=367 | stream_elapsed=48.66s
+[ATT&CK] batch 7/8 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 8/8 attempt 1/2 candidates=4 | prompt_chars=13102
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 13102 characters (~3276 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=883
+[OLLAMA] prompt_tokens=2834 | generated_tokens=315 | done_reason=stop
+[OLLAMA] total=62.9s (model load 0.0s) | prompt 21.3s @ 133 tok/s | generation 41.5s @ 7.6 tok/s
+[OLLAMA] stream_chunks=315 | stream_elapsed=41.56s
+[ATT&CK] batch 8/8 attempt 1: accepted=4/4 | remaining=0
+[OK] extraction details saved: debug\dev_e2e\v2\DEV_thesis\extraction.json
+[EXTRACT] ATT&CK evaluated=39/39 | model_supported=29 | accepted_supported=21
+[DRAFT] objects by type: attack-pattern=21, malware=5, relationship=3, report=1
+[ADJUST] links: link kept; evidence shortened to a <=20-word verbatim span | {"source": "CountLoader 3.2", "relationship": "drops", "target": "ACR Stealer", "evidence": "The final payload deployed by the CountLoader is an information stealer known as ACR Stealer, which is equi
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1053.005", "original_evidence_words": 22}
+[ADJUST] technique_decisions: technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used | {"technique_id": "T1218.005", "model_evidence": "CountLoader is configured to execute a malicious command to retrieve CountLoader 3.2 from a remote server using \"mshta.exe\"."}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1548.002", "original_evidence_words": 24}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1105", "original_evidence_words": 21}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1005", "original_evidence_words": 25}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1562.001", "original_evidence_words": 23}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1518.001", "original_evidence_words": 23}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1560.001", "original_evidence_words": 21}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1106", "original_evidence_words": 23}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1027.002", "original_evidence_words": 24}
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "mshta.exe", "belongs_to": "CountLoader 3.2", "evidence": "The malware creates a scheduled task that mimics Google by using the name \"GoogleTaskSystem136.0.7023.12\" along with an identifie
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "cmd.exe /c start /b mshta.exe <URL>", "belongs_to": "CountLoader 3.2", "evidence": "If the service is detected, the persistence command is tweaked to \"cmd.exe /c start /b mshta.exe <URL>\"
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "Setup.exe", "belongs_to": "CountLoader 3.2", "evidence": "Present within the ZIP file is a renamed legitimate Python interpreter (\"Setup.exe\") that has been configured to execute a malici
+[REJECT] technique_decisions: evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1587.001", "supported": true, "used_by": "", "evidence": "CountLoader is configured to execute a malicious command to retrieve CountLoader 3.2 from a remote server using \"mshta.exe\"."}
+[REJECT] technique_decisions: T1574.001 requires DLL hijacking/load-path abuse; merely downloading or executing a DLL is insufficient | {"technique_id": "T1574.001", "supported": true, "used_by": "", "evidence": "\"This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload.\""}
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1204.002", "supported": true, "used_by": "", "evidence": "\"...MediaFire link hosting a malicious ZIP archive, which contains an encrypted ZIP file and a Microsoft Word document with the password to op
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1059.007", "supported": true, "used_by": "", "evidence": "In the event the execution fails, it attempts to start itself with admin privileges, which, in turn, triggers a User Account Control (UAC) prom
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1543.003", "supported": true, "used_by": "", "evidence": "It also checks if CrowdStrike's Falcon security tool is installed on the host by querying the antivirus list via Windows Management Instrumenta
+[REJECT] technique_decisions: evidence does not contain the literal utility/interpreter required by T1480 (Execution Guardrails) | {"technique_id": "T1480", "supported": true, "used_by": "", "evidence": "Present within the ZIP file is a renamed legitimate Python interpreter ("}
+[REJECT] technique_decisions: T1055.001 requires DLL injection/loading into a process; merely loading, executing, replacing, or mentioning a DLL is insufficient | {"technique_id": "T1055.001", "supported": true, "used_by": "", "evidence": "Download a DLL from a provided URL and run it via \"rundll32.exe\"."}
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1588.002", "supported": true, "used_by": "", "evidence": "\"CountLoader was previously documented by both Fortinet and Silent Push, detailing the loader's ability to push payloads like Cobalt Strike, A
+[DEV] DEV_thesis    v2        final= 21 strict=11/15 aligned=11 neutral=1 wrong=9 llm_false_on_gt=0 guard=1 (gt in candidates 12) 1663s
+
+[DEV] DEV_thesis / v2_hints ...
+[EXTRACT] ATT&CK candidates=39 | batch_size=5 | batches=8
+[LLM] metadata extraction | prompt_chars=9029
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 9029 characters (~2258 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=807
+[OLLAMA] streaming... elapsed=60s | received_chars=1752
+[OLLAMA] prompt_tokens=1926 | generated_tokens=576 | done_reason=stop
+[OLLAMA] total=71.6s (model load 0.0s) | prompt 0.2s @ 10547 tok/s | generation 71.3s @ 8.1 tok/s
+[OLLAMA] stream_chunks=576 | stream_elapsed=71.28s
+[META] accepted: malware=5 actors=0 campaigns=0 iocs=0 links=3
+[LLM] ATT&CK batch 1/8 attempt 1/2 candidates=5 | prompt_chars=14658
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 14658 characters (~3665 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=949
+[OLLAMA] streaming... elapsed=60s | received_chars=1787
+[OLLAMA] prompt_tokens=3251 | generated_tokens=446 | done_reason=stop
+[OLLAMA] total=81.4s (model load 0.0s) | prompt 20.6s @ 158 tok/s | generation 60.6s @ 7.4 tok/s
+[OLLAMA] stream_chunks=446 | stream_elapsed=60.62s
+[ATT&CK] batch 1/8 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 2/8 attempt 1/2 candidates=5 | prompt_chars=13882
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 13882 characters (~3471 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=422
+[OLLAMA] streaming... elapsed=60s | received_chars=771
+[OLLAMA] streaming... elapsed=90s | received_chars=1113
+[OLLAMA] prompt_tokens=3041 | generated_tokens=363 | done_reason=stop
+[OLLAMA] total=129.5s (model load 0.0s) | prompt 16.1s @ 189 tok/s | generation 113.2s @ 3.2 tok/s
+[OLLAMA] stream_chunks=363 | stream_elapsed=113.24s
+[ATT&CK] batch 2/8 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 3/8 attempt 1/2 candidates=5 | prompt_chars=14072
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 14072 characters (~3519 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=898
+[OLLAMA] prompt_tokens=3041 | generated_tokens=424 | done_reason=stop
+[OLLAMA] total=106.3s (model load 0.0s) | prompt 47.3s @ 64 tok/s | generation 58.6s @ 7.2 tok/s
+[OLLAMA] stream_chunks=424 | stream_elapsed=58.64s
+[ATT&CK] batch 3/8 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 4/8 attempt 1/2 candidates=5 | prompt_chars=14078
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 14078 characters (~3520 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=913
+[OLLAMA] streaming... elapsed=60s | received_chars=1851
+[OLLAMA] prompt_tokens=3023 | generated_tokens=470 | done_reason=stop
+[OLLAMA] total=84.7s (model load 0.0s) | prompt 19.2s @ 158 tok/s | generation 65.3s @ 7.2 tok/s
+[OLLAMA] stream_chunks=470 | stream_elapsed=65.31s
+[ATT&CK] batch 4/8 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 5/8 attempt 1/2 candidates=5 | prompt_chars=13806
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 13806 characters (~3452 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=883
+[OLLAMA] prompt_tokens=2975 | generated_tokens=433 | done_reason=stop
+[OLLAMA] total=78.5s (model load 0.0s) | prompt 19.0s @ 156 tok/s | generation 59.3s @ 7.3 tok/s
+[OLLAMA] stream_chunks=433 | stream_elapsed=59.31s
+[ATT&CK] batch 5/8 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 6/8 attempt 1/2 candidates=5 | prompt_chars=13585
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 13585 characters (~3397 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=880
+[OLLAMA] prompt_tokens=2959 | generated_tokens=390 | done_reason=stop
+[OLLAMA] total=67.5s (model load 0.0s) | prompt 14.7s @ 201 tok/s | generation 52.6s @ 7.4 tok/s
+[OLLAMA] stream_chunks=390 | stream_elapsed=52.58s
+[ATT&CK] batch 6/8 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 7/8 attempt 1/2 candidates=5 | prompt_chars=13729
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 13729 characters (~3433 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=813
+[OLLAMA] prompt_tokens=2964 | generated_tokens=320 | done_reason=stop
+[OLLAMA] total=57.1s (model load 0.0s) | prompt 14.6s @ 204 tok/s | generation 42.4s @ 7.5 tok/s
+[OLLAMA] stream_chunks=320 | stream_elapsed=42.42s
+[ATT&CK] batch 7/8 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 8/8 attempt 1/2 candidates=4 | prompt_chars=13463
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 13463 characters (~3366 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=848
+[OLLAMA] prompt_tokens=2916 | generated_tokens=365 | done_reason=stop
+[OLLAMA] total=65.2s (model load 0.0s) | prompt 16.6s @ 175 tok/s | generation 48.4s @ 7.5 tok/s
+[OLLAMA] stream_chunks=365 | stream_elapsed=48.38s
+[ATT&CK] batch 8/8 attempt 1: accepted=4/4 | remaining=0
+[OK] extraction details saved: debug\dev_e2e\v2_hints\DEV_thesis\extraction.json
+[EXTRACT] ATT&CK evaluated=39/39 | model_supported=28 | accepted_supported=21
+[DRAFT] objects by type: attack-pattern=21, malware=5, relationship=3, report=1
+[ADJUST] links: link kept; evidence shortened to a <=20-word verbatim span | {"source": "CountLoader 3.2", "relationship": "drops", "target": "ACR Stealer", "evidence": "The final payload deployed by the CountLoader is an information stealer known as ACR Stealer, which is equi
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1053.005", "original_evidence_words": 22}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1105", "original_evidence_words": 21}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1005", "original_evidence_words": 25}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1059.007", "original_evidence_words": 22}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1562.001", "original_evidence_words": 23}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1518.001", "original_evidence_words": 23}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1560.001", "original_evidence_words": 21}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1027.002", "original_evidence_words": 24}
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "mshta.exe", "belongs_to": "CountLoader 3.2", "evidence": "The malware creates a scheduled task that mimics Google by using the name \"GoogleTaskSystem136.0.7023.12\" along with an identifie
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "cmd.exe /c start /b mshta.exe <URL>", "belongs_to": "CountLoader 3.2", "evidence": "If the service is detected, the persistence command is tweaked to \"cmd.exe /c start /b mshta.exe <URL>\"
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "Setup.exe", "belongs_to": "CountLoader 3.2", "evidence": "Present within the ZIP file is a renamed legitimate Python interpreter (\"Setup.exe\") that has been configured to execute a malici
+[REJECT] technique_decisions: T1587.001 requires evidence of developing or acquiring the capability; naming or using malware/tools is insufficient | {"technique_id": "T1587.001", "supported": true, "used_by": "", "evidence": "CountLoader is equipped to profile the compromised host and fetch the next-stage payload."}
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1588.001", "supported": true, "used_by": "", "evidence": "The latest attack chain begins when unsuspecting users attempt to download cracked versions of legitimate software like Microsoft Word, which c
+[REJECT] technique_decisions: T1574.001 requires DLL hijacking/load-path abuse; merely downloading or executing a DLL is insufficient | {"technique_id": "T1574.001", "supported": true, "used_by": "", "evidence": "\"This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload\""}
+[REJECT] technique_decisions: T1204.002 requires user-driven execution of a malicious file; the mere presence or automatic execution of a file is insufficient | {"technique_id": "T1204.002", "supported": true, "used_by": "", "evidence": "\"malicious ZIP archive, which contains an encrypted ZIP file and a Microsoft Word document\""}
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1480", "supported": true, "used_by": "", "evidence": "In the event the execution fails, it attempts to start itself with admin privileges, which, in turn, triggers a User Account Control (UAC) prompt."
+[REJECT] technique_decisions: T1055.001 requires DLL injection/loading into a process; merely loading, executing, replacing, or mentioning a DLL is insufficient | {"technique_id": "T1055.001", "supported": true, "used_by": "", "evidence": "Download a DLL from a provided URL and run it via \"rundll32.exe\""}
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1588.002", "supported": true, "used_by": "", "evidence": "\"CountLoader was previously documented by both Fortinet and Silent Push, detailing the loader's ability to push payloads like Cobalt Strike, A
+[DEV] DEV_thesis    v2_hints  final= 21 strict=11/15 aligned=11 neutral=1 wrong=9 llm_false_on_gt=1 guard=0 (gt in candidates 12) 761s
+
+[DEV] DEV_malaysia / v1 ...
+[EXTRACT] ATT&CK candidates=54 | batch_size=5 | batches=11
+[LLM] metadata extraction | prompt_chars=11191
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 11191 characters (~2798 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=716
+[OLLAMA] streaming... elapsed=60s | received_chars=1532
+[OLLAMA] streaming... elapsed=90s | received_chars=2389
+[OLLAMA] streaming... elapsed=120s | received_chars=3170
+[OLLAMA] streaming... elapsed=150s | received_chars=3748
+[OLLAMA] streaming... elapsed=180s | received_chars=4422
+[OLLAMA] streaming... elapsed=210s | received_chars=4980
+[OLLAMA] streaming... elapsed=240s | received_chars=5474
+[OLLAMA] streaming... elapsed=270s | received_chars=6079
+[OLLAMA] streaming... elapsed=300s | received_chars=6672
+[OLLAMA] streaming... elapsed=330s | received_chars=7248
+[OLLAMA] streaming... elapsed=361s | received_chars=8054
+[OLLAMA] streaming... elapsed=391s | received_chars=8784
+[OLLAMA] prompt_tokens=3396 | generated_tokens=2630 | done_reason=stop
+[OLLAMA] total=438.4s (model load 0.1s) | prompt 32.0s @ 106 tok/s | generation 405.3s @ 6.5 tok/s
+[OLLAMA] stream_chunks=2630 | stream_elapsed=405.27s
+[META] accepted: malware=0 actors=2 campaigns=0 iocs=9 links=0
+[LLM] ATT&CK batch 1/11 attempt 1/2 candidates=5 | prompt_chars=13280
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 13280 characters (~3321 tokens estimated)
+[OLLAMA] prompt_tokens=3487 | generated_tokens=219 | done_reason=stop
+[OLLAMA] total=63.9s (model load 0.0s) | prompt 34.3s @ 102 tok/s | generation 29.4s @ 7.4 tok/s
+[OLLAMA] stream_chunks=219 | stream_elapsed=29.47s
+[ATT&CK] batch 1/11 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 2/11 attempt 1/2 candidates=5 | prompt_chars=13425
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 13425 characters (~3357 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=752
+[OLLAMA] prompt_tokens=3514 | generated_tokens=232 | done_reason=stop
+[OLLAMA] total=63.8s (model load 0.0s) | prompt 32.1s @ 110 tok/s | generation 31.6s @ 7.3 tok/s
+[OLLAMA] stream_chunks=232 | stream_elapsed=31.64s
+[ATT&CK] batch 2/11 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 3/11 attempt 1/2 candidates=5 | prompt_chars=13397
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 13397 characters (~3350 tokens estimated)
+[OLLAMA] prompt_tokens=3543 | generated_tokens=199 | done_reason=stop
+[OLLAMA] total=59.1s (model load 0.0s) | prompt 32.1s @ 110 tok/s | generation 26.9s @ 7.4 tok/s
+[OLLAMA] stream_chunks=199 | stream_elapsed=26.89s
+[ATT&CK] batch 3/11 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 4/11 attempt 1/2 candidates=5 | prompt_chars=13251
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 13251 characters (~3313 tokens estimated)
+[OLLAMA] prompt_tokens=3560 | generated_tokens=214 | done_reason=stop
+[OLLAMA] total=61.9s (model load 0.0s) | prompt 32.8s @ 108 tok/s | generation 29.0s @ 7.4 tok/s
+[OLLAMA] stream_chunks=214 | stream_elapsed=29.03s
+[ATT&CK] batch 4/11 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 5/11 attempt 1/2 candidates=5 | prompt_chars=13281
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 13281 characters (~3321 tokens estimated)
+[OLLAMA] prompt_tokens=3742 | generated_tokens=184 | done_reason=stop
+[OLLAMA] total=59.5s (model load 0.0s) | prompt 34.0s @ 110 tok/s | generation 25.4s @ 7.3 tok/s
+[OLLAMA] stream_chunks=184 | stream_elapsed=25.38s
+[ATT&CK] batch 5/11 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 6/11 attempt 1/2 candidates=5 | prompt_chars=13177
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 13177 characters (~3295 tokens estimated)
+[OLLAMA] prompt_tokens=3661 | generated_tokens=148 | done_reason=stop
+[OLLAMA] total=52.9s (model load 0.0s) | prompt 32.8s @ 112 tok/s | generation 20.0s @ 7.4 tok/s
+[OLLAMA] stream_chunks=148 | stream_elapsed=20.03s
+[ATT&CK] batch 6/11 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 7/11 attempt 1/2 candidates=5 | prompt_chars=13344
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 13344 characters (~3337 tokens estimated)
+[OLLAMA] prompt_tokens=3664 | generated_tokens=144 | done_reason=stop
+[OLLAMA] total=52.6s (model load 0.0s) | prompt 32.8s @ 112 tok/s | generation 19.7s @ 7.3 tok/s
+[OLLAMA] stream_chunks=144 | stream_elapsed=19.75s
+[ATT&CK] batch 7/11 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 8/11 attempt 1/2 candidates=5 | prompt_chars=13261
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 13261 characters (~3316 tokens estimated)
+[OLLAMA] prompt_tokens=3658 | generated_tokens=190 | done_reason=stop
+[OLLAMA] total=59.3s (model load 0.0s) | prompt 32.8s @ 111 tok/s | generation 26.4s @ 7.2 tok/s
+[OLLAMA] stream_chunks=190 | stream_elapsed=26.41s
+[ATT&CK] batch 8/11 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 9/11 attempt 1/2 candidates=5 | prompt_chars=13401
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 13401 characters (~3351 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=770
+[OLLAMA] prompt_tokens=3489 | generated_tokens=220 | done_reason=stop
+[OLLAMA] total=62.1s (model load 0.0s) | prompt 31.9s @ 109 tok/s | generation 30.1s @ 7.3 tok/s
+[OLLAMA] stream_chunks=220 | stream_elapsed=30.12s
+[ATT&CK] batch 9/11 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 10/11 attempt 1/2 candidates=5 | prompt_chars=13568
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 13568 characters (~3393 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=819
+[OLLAMA] prompt_tokens=3531 | generated_tokens=344 | done_reason=stop
+[OLLAMA] total=80.8s (model load 0.0s) | prompt 32.4s @ 109 tok/s | generation 48.2s @ 7.1 tok/s
+[OLLAMA] stream_chunks=344 | stream_elapsed=48.25s
+[ATT&CK] batch 10/11 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 11/11 attempt 1/2 candidates=4 | prompt_chars=13056
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 13056 characters (~3265 tokens estimated)
+[OLLAMA] prompt_tokens=3426 | generated_tokens=210 | done_reason=stop
+[OLLAMA] total=60.5s (model load 0.0s) | prompt 31.8s @ 108 tok/s | generation 28.5s @ 7.4 tok/s
+[OLLAMA] stream_chunks=210 | stream_elapsed=28.52s
+[ATT&CK] batch 11/11 attempt 1: accepted=4/4 | remaining=0
+[OK] extraction details saved: debug\dev_e2e\v1\DEV_malaysia\extraction.json
+[EXTRACT] ATT&CK evaluated=54/54 | model_supported=24 | accepted_supported=19
+[DRAFT] objects by type: attack-pattern=19, indicator=9, report=1, threat-actor=2
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "74b5e317527c93539dbaaf84d6a61da92a56012a", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — exporting the RCP and RCT fun
+[ADJUST] iocs: IOC kept; invalid belongs_to removed | {"value": "74b5e317527c93539dbaaf84d6a61da92a56012a", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — exporting the RCP and RCT fun
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "523cbdaf31ddc920e5b6c873f3ab42fb791fb4c9d1f4d9e6a7f174105d4f72a1", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; invalid belongs_to removed | {"value": "523cbdaf31ddc920e5b6c873f3ab42fb791fb4c9d1f4d9e6a7f174105d4f72a1", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "ab541df861c6045a17006969dac074a7d300c0a8edd0a5815c8b871b62ecdda7", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; invalid belongs_to removed | {"value": "ab541df861c6045a17006969dac074a7d300c0a8edd0a5815c8b871b62ecdda7", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "145daf50aefb7beec32556fd011e10c9eaa71e356649edfce4404409c1e8fa30", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; invalid belongs_to removed | {"value": "145daf50aefb7beec32556fd011e10c9eaa71e356649edfce4404409c1e8fa30", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "93810c5fd9a287d85c182d2ad13e7d30f99df76e55bb40e5bc7a486d259810c8", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; invalid belongs_to removed | {"value": "93810c5fd9a287d85c182d2ad13e7d30f99df76e55bb40e5bc7a486d259810c8", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "925f404b0207055f2a524d9825c48aa511199da95120ed7aafa52d3f7594b0c9", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; invalid belongs_to removed | {"value": "925f404b0207055f2a524d9825c48aa511199da95120ed7aafa52d3f7594b0c9", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "feca9ad5058bc8571d89c9d5a1eebce09e709cc82954f8dce1564e8cc6750a77", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; invalid belongs_to removed | {"value": "feca9ad5058bc8571d89c9d5a1eebce09e709cc82954f8dce1564e8cc6750a77", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "06a4246be400ad0347e71b3c4ecd607edda59fbf873791d3772ce001f580c1d3", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; invalid belongs_to removed | {"value": "06a4246be400ad0347e71b3c4ecd607edda59fbf873791d3772ce001f580c1d3", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "77ef350639b767ce0a748f94f723a6a88609c67be485b9d8ff8401729b8003d2", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; invalid belongs_to removed | {"value": "77ef350639b767ce0a748f94f723a6a88609c67be485b9d8ff8401729b8003d2", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] technique_decisions: technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used | {"technique_id": "T1574.008", "model_evidence": "LogiMailApp.exe is vulnerable to a form of DLL search-order hijacking called side-loading."}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1566", "original_evidence_words": 21}
+[ADJUST] technique_decisions: technique kept; dropped: evidence does not name APT40 | {"technique_id": "T1566", "used_by": "APT40"}
+[ADJUST] technique_decisions: technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used | {"technique_id": "T1590.002", "model_evidence": "Both the payload staging server and the second stage infrastructure use dynamic DNS: This payload supports the following capabilities: Basic anti-debug checks."}
+[ADJUST] technique_decisions: technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used | {"technique_id": "T1219.002", "model_evidence": "The lure document downloads the remote template RemoteLoad.dotm and the remote template executes VBA macro code."}
+[ADJUST] technique_decisions: technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used | {"technique_id": "T1566.002", "model_evidence": "The lure document downloads the remote template RemoteLoad.dotm and the remote template executes VBA macro code."}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1204.003", "original_evidence_words": 23}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1566.001", "original_evidence_words": 21}
+[ADJUST] technique_decisions: technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used | {"technique_id": "T1005", "model_evidence": "The lure document downloads the remote template RemoteLoad.dotm, the remote template executes VBA macro code, and the VBA macro code unpacks and executes two embedded base64-encoded DLLs (sl1.tmp and sl2.tmp) to c:\\\\"}
+[ADJUST] technique_decisions: technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used | {"technique_id": "T1620", "model_evidence": "Both embedded DLLs (sl1.tmp and sl2.tmp) are used to execute LogiMailApp.exe, which automatically attempts to execute LogiMail.dll due to an inherent DLL search order vulnerability."}
+[REJECT] malware: generic word or file name is not a named threat entity | {"name": "LogiMailApp.exe", "is_family": false}
+[REJECT] malware: generic word or file name is not a named threat entity | {"name": "LogiMail.dll", "is_family": false}
+[REJECT] malware: generic word or file name is not a named threat entity | {"name": "sl1.tmp", "is_family": false}
+[REJECT] malware: generic word or file name is not a named threat entity | {"name": "sl2.tmp", "is_family": false}
+[REJECT] campaigns: name does not occur in report with exact spelling | {"name": "Malaysian Political Crisis Targeting"}
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "hxxps[:]//armybar[.]hopto[.]org/LogiMail.dll", "belongs_to": "LogiMail.dll", "evidence": "The adversary-created binary LogiMail.dll exports the function DllGetClassObject that contains crit
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "hxxps[:]//armybar[.]hopto[.]org/LogiMailApp[.]exe", "belongs_to": "LogiMailApp.exe", "evidence": "LogiMailApp.exe, which is downloaded by sl1.tmp and executed by sl2.tmp, is vulnerable to a
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "hxxps[:]//armybar[.]hopto[.]org/Encrypted", "belongs_to": "", "evidence": "The decrypted second stage backdoor is mapped into memory and then its original entry point (OEP) is called, thus 
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "hxxp[:]//tomema.myddns[.]me/postlogin", "belongs_to": "", "evidence": "The decrypted second stage backdoor is mapped into memory and then its original entry point (OEP) is called, thus bypa
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "hxxp[:]//tomema[.]myddns[.]me/list_direction", "belongs_to": "", "evidence": "The decrypted second stage backdoor is mapped into memory and then its original entry point (OEP) is called, th
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "hxxp[:]//tomema[.]myddns[.]me/post_document", "belongs_to": "", "evidence": "The decrypted second stage backdoor is mapped into memory and then its original entry point (OEP) is called, thu
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "104[.]248[.]148[.]156", "belongs_to": "", "evidence": "The decrypted second stage backdoor is mapped into memory and then its original entry point (OEP) is called, thus bypassing successful
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "139[.]59[.]31[.]188", "belongs_to": "", "evidence": "The decrypted second stage backdoor is mapped into memory and then its original entry point (OEP) is called, thus bypassing successful d
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "APT40", "relationship": "attributed-to", "target": "Malaysian Political Crisis Targeting", "evidence": "Earlier in the year, the Malaysian Computer Emergency Response Team (MyCERT) issued 
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "Malaysian Political Crisis Targeting", "relationship": "uses", "target": "LogiMailApp.exe", "evidence": "LogiMailApp.exe, which is downloaded by sl1.tmp and executed by sl2.tmp, is vulnera
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "Malaysian Political Crisis Targeting", "relationship": "uses", "target": "LogiMail.dll", "evidence": "LogiMailApp.exe, which is downloaded by sl1.tmp and executed by sl2.tmp, is vulnerable
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "Malaysian Political Crisis Targeting", "relationship": "uses", "target": "sl1.tmp", "evidence": "The lure document downloads the remote template RemoteLoad.dotm - The remote template execu
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "Malaysian Political Crisis Targeting", "relationship": "uses", "target": "sl2.tmp", "evidence": "The lure document downloads the remote template RemoteLoad.dotm - The remote template execu
+[REJECT] technique_decisions: evidence does not contain the literal utility/interpreter required by T1204 (User Execution) | {"technique_id": "T1204", "supported": true, "used_by": "", "evidence": "Execution via command line."}
+[REJECT] technique_decisions: evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1547.015", "supported": true, "used_by": "", "evidence": "/post_login."}
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1588.005", "supported": true, "used_by": "", "evidence": "The Elastic Security Intelligence & Analytics Team researches adversary innovations of many kinds, and has recently focused on an activity grou
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1204.002", "supported": true, "used_by": "", "evidence": "To initiate their advanced persistent threat (APT) campaign, the group likely delivered a Microsoft Word document as a phishing lure attachment
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1569.002", "supported": true, "used_by": "", "evidence": "Both embedded DLLs (sl1.tmp and sl2.tmp) are used to execute LogiMailApp.exe, which automatically attempts to execute LogiMail.dll due to an in
+[DEV] DEV_malaysia  v1        final= 19 strict=2/9 aligned=1 neutral=0 wrong=17 llm_false_on_gt=4 guard=0 (gt in candidates 6) 1140s
+
+[DEV] DEV_malaysia / v2 ...
+[EXTRACT] ATT&CK candidates=54 | batch_size=5 | batches=11
+[LLM] metadata extraction | prompt_chars=11191
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 11191 characters (~2798 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=673
+[OLLAMA] streaming... elapsed=60s | received_chars=1474
+[OLLAMA] streaming... elapsed=90s | received_chars=2304
+[OLLAMA] streaming... elapsed=120s | received_chars=3081
+[OLLAMA] streaming... elapsed=150s | received_chars=3709
+[OLLAMA] streaming... elapsed=180s | received_chars=4296
+[OLLAMA] streaming... elapsed=210s | received_chars=4950
+[OLLAMA] streaming... elapsed=240s | received_chars=5430
+[OLLAMA] streaming... elapsed=270s | received_chars=5973
+[OLLAMA] streaming... elapsed=300s | received_chars=6586
+[OLLAMA] streaming... elapsed=330s | received_chars=7120
+[OLLAMA] streaming... elapsed=360s | received_chars=7887
+[OLLAMA] streaming... elapsed=390s | received_chars=8620
+[OLLAMA] prompt_tokens=3396 | generated_tokens=2630 | done_reason=stop
+[OLLAMA] total=415.8s (model load 0.0s) | prompt 0.2s @ 15939 tok/s | generation 415.1s @ 6.3 tok/s
+[OLLAMA] stream_chunks=2630 | stream_elapsed=415.09s
+[META] accepted: malware=0 actors=2 campaigns=0 iocs=9 links=0
+[LLM] ATT&CK batch 1/11 attempt 1/2 candidates=5 | prompt_chars=14774
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 14774 characters (~3694 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=768
+[OLLAMA] prompt_tokens=3825 | generated_tokens=307 | done_reason=stop
+[OLLAMA] total=76.0s (model load 0.0s) | prompt 31.3s @ 122 tok/s | generation 43.8s @ 7.0 tok/s
+[OLLAMA] stream_chunks=307 | stream_elapsed=43.83s
+[ATT&CK] batch 1/11 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 2/11 attempt 1/2 candidates=5 | prompt_chars=14919
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 14919 characters (~3730 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=836
+[OLLAMA] streaming... elapsed=60s | received_chars=1704
+[OLLAMA] prompt_tokens=3852 | generated_tokens=458 | done_reason=stop
+[OLLAMA] total=98.1s (model load 0.0s) | prompt 31.6s @ 122 tok/s | generation 66.3s @ 6.9 tok/s
+[OLLAMA] stream_chunks=458 | stream_elapsed=66.33s
+[ATT&CK] batch 2/11 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 3/11 attempt 1/2 candidates=5 | prompt_chars=14891
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 14891 characters (~3723 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=768
+[OLLAMA] prompt_tokens=3881 | generated_tokens=414 | done_reason=stop
+[OLLAMA] total=91.9s (model load 0.0s) | prompt 32.0s @ 121 tok/s | generation 59.8s @ 6.9 tok/s
+[OLLAMA] stream_chunks=414 | stream_elapsed=59.84s
+[ATT&CK] batch 3/11 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 4/11 attempt 1/2 candidates=5 | prompt_chars=14745
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 14745 characters (~3687 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=649
+[OLLAMA] prompt_tokens=3898 | generated_tokens=335 | done_reason=stop
+[OLLAMA] total=80.3s (model load 0.0s) | prompt 32.1s @ 121 tok/s | generation 48.1s @ 7.0 tok/s
+[OLLAMA] stream_chunks=335 | stream_elapsed=48.14s
+[ATT&CK] batch 4/11 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 5/11 attempt 1/2 candidates=5 | prompt_chars=14775
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 14775 characters (~3694 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=773
+[OLLAMA] prompt_tokens=4080 | generated_tokens=356 | done_reason=stop
+[OLLAMA] total=88.7s (model load 0.0s) | prompt 34.8s @ 117 tok/s | generation 53.7s @ 6.6 tok/s
+[OLLAMA] stream_chunks=356 | stream_elapsed=53.74s
+[ATT&CK] batch 5/11 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 6/11 attempt 1/2 candidates=5 | prompt_chars=14671
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 14671 characters (~3668 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=718
+[OLLAMA] prompt_tokens=3999 | generated_tokens=344 | done_reason=stop
+[OLLAMA] total=83.8s (model load 0.0s) | prompt 33.5s @ 119 tok/s | generation 50.2s @ 6.9 tok/s
+[OLLAMA] stream_chunks=344 | stream_elapsed=50.19s
+[ATT&CK] batch 6/11 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 7/11 attempt 1/2 candidates=5 | prompt_chars=14838
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 14838 characters (~3710 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=647
+[OLLAMA] prompt_tokens=4002 | generated_tokens=244 | done_reason=stop
+[OLLAMA] total=68.9s (model load 0.0s) | prompt 33.6s @ 119 tok/s | generation 35.2s @ 6.9 tok/s
+[OLLAMA] stream_chunks=244 | stream_elapsed=35.23s
+[ATT&CK] batch 7/11 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 8/11 attempt 1/2 candidates=5 | prompt_chars=14755
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 14755 characters (~3689 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=870
+[OLLAMA] streaming... elapsed=60s | received_chars=1751
+[OLLAMA] prompt_tokens=3996 | generated_tokens=465 | done_reason=stop
+[OLLAMA] total=101.1s (model load 0.0s) | prompt 33.2s @ 120 tok/s | generation 67.8s @ 6.9 tok/s
+[OLLAMA] stream_chunks=465 | stream_elapsed=67.8s
+[ATT&CK] batch 8/11 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 9/11 attempt 1/2 candidates=5 | prompt_chars=14895
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 14895 characters (~3724 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=810
+[OLLAMA] prompt_tokens=3827 | generated_tokens=407 | done_reason=stop
+[OLLAMA] total=91.7s (model load 0.0s) | prompt 32.1s @ 119 tok/s | generation 59.5s @ 6.8 tok/s
+[OLLAMA] stream_chunks=407 | stream_elapsed=59.51s
+[ATT&CK] batch 9/11 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 10/11 attempt 1/2 candidates=5 | prompt_chars=15062
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 15062 characters (~3766 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=862
+[OLLAMA] prompt_tokens=3869 | generated_tokens=413 | done_reason=stop
+[OLLAMA] total=91.5s (model load 0.0s) | prompt 31.5s @ 123 tok/s | generation 59.9s @ 6.9 tok/s
+[OLLAMA] stream_chunks=413 | stream_elapsed=59.91s
+[ATT&CK] batch 10/11 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 11/11 attempt 1/2 candidates=4 | prompt_chars=14550
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 14550 characters (~3638 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=788
+[OLLAMA] prompt_tokens=3764 | generated_tokens=278 | done_reason=stop
+[OLLAMA] total=70.1s (model load 0.0s) | prompt 30.4s @ 124 tok/s | generation 38.8s @ 7.2 tok/s
+[OLLAMA] stream_chunks=278 | stream_elapsed=38.81s
+[ATT&CK] batch 11/11 attempt 1: accepted=4/4 | remaining=0
+[OK] extraction details saved: debug\dev_e2e\v2\DEV_malaysia\extraction.json
+[EXTRACT] ATT&CK evaluated=54/54 | model_supported=36 | accepted_supported=26
+[DRAFT] objects by type: attack-pattern=26, indicator=9, report=1, threat-actor=2
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "74b5e317527c93539dbaaf84d6a61da92a56012a", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — exporting the RCP and RCT fun
+[ADJUST] iocs: IOC kept; invalid belongs_to removed | {"value": "74b5e317527c93539dbaaf84d6a61da92a56012a", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — exporting the RCP and RCT fun
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "523cbdaf31ddc920e5b6c873f3ab42fb791fb4c9d1f4d9e6a7f174105d4f72a1", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; invalid belongs_to removed | {"value": "523cbdaf31ddc920e5b6c873f3ab42fb791fb4c9d1f4d9e6a7f174105d4f72a1", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "ab541df861c6045a17006969dac074a7d300c0a8edd0a5815c8b871b62ecdda7", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; invalid belongs_to removed | {"value": "ab541df861c6045a17006969dac074a7d300c0a8edd0a5815c8b871b62ecdda7", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "145daf50aefb7beec32556fd011e10c9eaa71e356649edfce4404409c1e8fa30", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; invalid belongs_to removed | {"value": "145daf50aefb7beec32556fd011e10c9eaa71e356649edfce4404409c1e8fa30", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "93810c5fd9a287d85c182d2ad13e7d30f99df76e55bb40e5bc7a486d259810c8", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; invalid belongs_to removed | {"value": "93810c5fd9a287d85c182d2ad13e7d30f99df76e55bb40e5bc7a486d259810c8", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "925f404b0207055f2a524d9825c48aa511199da95120ed7aafa52d3f7594b0c9", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; invalid belongs_to removed | {"value": "925f404b0207055f2a524d9825c48aa511199da95120ed7aafa52d3f7594b0c9", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "feca9ad5058bc8571d89c9d5a1eebce09e709cc82954f8dce1564e8cc6750a77", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; invalid belongs_to removed | {"value": "feca9ad5058bc8571d89c9d5a1eebce09e709cc82954f8dce1564e8cc6750a77", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "06a4246be400ad0347e71b3c4ecd607edda59fbf873791d3772ce001f580c1d3", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; invalid belongs_to removed | {"value": "06a4246be400ad0347e71b3c4ecd607edda59fbf873791d3772ce001f580c1d3", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "77ef350639b767ce0a748f94f723a6a88609c67be485b9d8ff8401729b8003d2", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; invalid belongs_to removed | {"value": "77ef350639b767ce0a748f94f723a6a88609c67be485b9d8ff8401729b8003d2", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] technique_decisions: technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used | {"technique_id": "T1574.001", "model_evidence": "DLL side-loading... has recently focused on an activity group that leveraged remote templates, VBA code evasion, and DLL side-loading techniques."}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1566", "original_evidence_words": 21}
+[ADJUST] technique_decisions: technique kept; dropped: evidence does not name APT40 | {"technique_id": "T1566", "used_by": "APT40"}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1070.004", "original_evidence_words": 27}
+[ADJUST] technique_decisions: technique kept; dropped: evidence does not name APT40 | {"technique_id": "T1070.004", "used_by": "APT40"}
+[ADJUST] technique_decisions: technique kept; dropped: evidence does not name APT40 | {"technique_id": "T1137.001", "used_by": "APT40"}
+[ADJUST] technique_decisions: technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used | {"technique_id": "T1071.004", "model_evidence": "Both the payload staging server and the second stage infrastructure use dynamic DNS: This payload supports the following capabilities: Basic anti-debug checks."}
+[ADJUST] technique_decisions: technique kept; dropped: evidence does not name APT40 | {"technique_id": "T1071.004", "used_by": "APT40"}
+[ADJUST] technique_decisions: technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used | {"technique_id": "T1590.002", "model_evidence": "Both the payload staging server and the second stage infrastructure use dynamic DNS: This payload supports the following capabilities: Basic anti-debug checks."}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1078.004", "original_evidence_words": 25}
+[ADJUST] technique_decisions: technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used | {"technique_id": "T1496.001", "model_evidence": "The second stage backdoor is mapped into memory and then its original entry point (OEP) is called, thus bypassing successful detections based on file system scanning"}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1204.003", "original_evidence_words": 23}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1566.001", "original_evidence_words": 21}
+[ADJUST] technique_decisions: technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used | {"technique_id": "T1568", "model_evidence": "Both the payload staging server and the second stage infrastructure use dynamic DNS: This payload supports the following capabilities: Basic anti-debug checks."}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1620", "original_evidence_words": 22}
+[REJECT] malware: generic word or file name is not a named threat entity | {"name": "LogiMailApp.exe", "is_family": false}
+[REJECT] malware: generic word or file name is not a named threat entity | {"name": "LogiMail.dll", "is_family": false}
+[REJECT] malware: generic word or file name is not a named threat entity | {"name": "sl1.tmp", "is_family": false}
+[REJECT] malware: generic word or file name is not a named threat entity | {"name": "sl2.tmp", "is_family": false}
+[REJECT] campaigns: name does not occur in report with exact spelling | {"name": "Malaysian Political Crisis Targeting"}
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "hxxps[:]//armybar[.]hopto[.]org/LogiMail.dll", "belongs_to": "LogiMail.dll", "evidence": "The adversary-created binary LogiMail.dll exports the function DllGetClassObject that contains crit
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "hxxps[:]//armybar[.]hopto[.]org/LogiMailApp[.]exe", "belongs_to": "LogiMailApp.exe", "evidence": "LogiMailApp.exe, which is downloaded by sl1.tmp and executed by sl2.tmp, is vulnerable to a
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "hxxps[:]//armybar[.]hopto[.]org/Encrypted", "belongs_to": "", "evidence": "The decrypted second stage backdoor is mapped into memory and then its original entry point (OEP) is called, thus 
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "hxxp[:]//tomema.myddns[.]me/postlogin", "belongs_to": "", "evidence": "The decrypted second stage backdoor is mapped into memory and then its original entry point (OEP) is called, thus bypa
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "hxxp[:]//tomema[.]myddns[.]me/list_direction", "belongs_to": "", "evidence": "The decrypted second stage backdoor is mapped into memory and then its original entry point (OEP) is called, th
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "hxxp[:]//tomema[.]myddns[.]me/post_document", "belongs_to": "", "evidence": "The decrypted second stage backdoor is mapped into memory and then its original entry point (OEP) is called, thu
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "104[.]248[.]148[.]156", "belongs_to": "", "evidence": "The decrypted second stage backdoor is mapped into memory and then its original entry point (OEP) is called, thus bypassing successful
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "139[.]59[.]31[.]188", "belongs_to": "", "evidence": "The decrypted second stage backdoor is mapped into memory and then its original entry point (OEP) is called, thus bypassing successful d
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "APT40", "relationship": "attributed-to", "target": "Malaysian Political Crisis Targeting", "evidence": "Earlier in the year, the Malaysian Computer Emergency Response Team (MyCERT) issued 
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "Malaysian Political Crisis Targeting", "relationship": "uses", "target": "LogiMailApp.exe", "evidence": "LogiMailApp.exe, which is downloaded by sl1.tmp and executed by sl2.tmp, is vulnera
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "Malaysian Political Crisis Targeting", "relationship": "uses", "target": "LogiMail.dll", "evidence": "LogiMailApp.exe, which is downloaded by sl1.tmp and executed by sl2.tmp, is vulnerable
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "Malaysian Political Crisis Targeting", "relationship": "uses", "target": "sl1.tmp", "evidence": "The lure document downloads the remote template RemoteLoad.dotm - The remote template execu
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "Malaysian Political Crisis Targeting", "relationship": "uses", "target": "sl2.tmp", "evidence": "The lure document downloads the remote template RemoteLoad.dotm - The remote template execu
+[REJECT] technique_decisions: evidence does not contain the literal utility/interpreter required by T1204 (User Execution) | {"technique_id": "T1204", "supported": true, "used_by": "", "evidence": "Execution via command line."}
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1546.009", "supported": true, "used_by": "", "evidence": "These DLLs run explicit commands or install a payload from a URL using the CallWindowProcA method, which appears to be exceptionally rare."}
+[REJECT] technique_decisions: evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1037.002", "supported": true, "used_by": "", "evidence": "/post_login."}
+[REJECT] technique_decisions: evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1547.015", "supported": true, "used_by": "", "evidence": "/post_login."}
+[REJECT] technique_decisions: evidence does not contain the literal utility/interpreter required by T1569.001 (Launchctl) | {"technique_id": "T1569.001", "supported": true, "used_by": "", "evidence": "The lure document downloads the remote template RemoteLoad.dotm"}
+[REJECT] technique_decisions: evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1053.006", "supported": true, "used_by": "", "evidence": "ntkd"}
+[REJECT] technique_decisions: evidence does not contain the literal utility/interpreter required by T1216.001 (PubPrn) | {"technique_id": "T1216.001", "supported": true, "used_by": "", "evidence": "Download an AES-encrypted second stage object to %TEMP%~liseces1.pcs"}
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1204.002", "supported": true, "used_by": "", "evidence": "To initiate their advanced persistent threat (APT) campaign, the group likely delivered a Microsoft Word document as a phishing lure attachment
+[REJECT] technique_decisions: evidence does not contain the literal utility/interpreter required by T1569.002 (Service Execution) | {"technique_id": "T1569.002", "supported": true, "used_by": "", "evidence": "The RCT function uses the URLDownloadToFileA method to download a file from a specified URL."}
+[REJECT] technique_decisions: T1105 requires an inbound file/tool transfer (download/fetch/retrieve/transfer/pull); a distribution site, URL mention, or generic deployment statement alone is insufficient | {"technique_id": "T1105", "supported": true, "used_by": "", "evidence": "The second DLL (sl2.tmp) is used to execute LogiMailApp.exe, which automatically attempts to execute LogiMail.dll"}
+[DEV] DEV_malaysia  v2        final= 26 strict=4/9 aligned=2 neutral=0 wrong=22 llm_false_on_gt=2 guard=0 (gt in candidates 6) 1383s
+
+[DEV] DEV_malaysia / v2_hints ...
+[EXTRACT] ATT&CK candidates=54 | batch_size=5 | batches=11
+[LLM] metadata extraction | prompt_chars=11191
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 11191 characters (~2798 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=680
+[OLLAMA] streaming... elapsed=60s | received_chars=1505
+[OLLAMA] streaming... elapsed=90s | received_chars=2315
+[OLLAMA] streaming... elapsed=120s | received_chars=3085
+[OLLAMA] streaming... elapsed=150s | received_chars=3710
+[OLLAMA] streaming... elapsed=180s | received_chars=4302
+[OLLAMA] streaming... elapsed=210s | received_chars=4953
+[OLLAMA] streaming... elapsed=240s | received_chars=5432
+[OLLAMA] streaming... elapsed=270s | received_chars=6016
+[OLLAMA] streaming... elapsed=300s | received_chars=6639
+[OLLAMA] streaming... elapsed=330s | received_chars=7179
+[OLLAMA] streaming... elapsed=360s | received_chars=7969
+[OLLAMA] streaming... elapsed=391s | received_chars=8684
+[OLLAMA] prompt_tokens=3396 | generated_tokens=2630 | done_reason=stop
+[OLLAMA] total=411.5s (model load 0.0s) | prompt 0.3s @ 10448 tok/s | generation 409.8s @ 6.4 tok/s
+[OLLAMA] stream_chunks=2630 | stream_elapsed=409.78s
+[META] accepted: malware=0 actors=2 campaigns=0 iocs=9 links=0
+[LLM] ATT&CK batch 1/11 attempt 1/2 candidates=5 | prompt_chars=15389
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 15389 characters (~3848 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=744
+[OLLAMA] prompt_tokens=3964 | generated_tokens=288 | done_reason=stop
+[OLLAMA] total=71.4s (model load 0.0s) | prompt 29.5s @ 134 tok/s | generation 41.5s @ 6.9 tok/s
+[OLLAMA] stream_chunks=288 | stream_elapsed=41.48s
+[ATT&CK] batch 1/11 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 2/11 attempt 1/2 candidates=5 | prompt_chars=15377
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 15377 characters (~3845 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=877
+[OLLAMA] streaming... elapsed=60s | received_chars=1745
+[OLLAMA] prompt_tokens=3938 | generated_tokens=449 | done_reason=stop
+[OLLAMA] total=95.0s (model load 0.0s) | prompt 29.2s @ 135 tok/s | generation 65.5s @ 6.9 tok/s
+[OLLAMA] stream_chunks=449 | stream_elapsed=65.49s
+[ATT&CK] batch 2/11 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 3/11 attempt 1/2 candidates=5 | prompt_chars=15146
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 15146 characters (~3787 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=778
+[OLLAMA] prompt_tokens=3928 | generated_tokens=382 | done_reason=stop
+[OLLAMA] total=88.3s (model load 0.0s) | prompt 29.6s @ 133 tok/s | generation 58.3s @ 6.6 tok/s
+[OLLAMA] stream_chunks=382 | stream_elapsed=58.28s
+[ATT&CK] batch 3/11 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 4/11 attempt 1/2 candidates=5 | prompt_chars=14745
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 14745 characters (~3687 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=398
+[OLLAMA] streaming... elapsed=60s | received_chars=930
+[OLLAMA] prompt_tokens=3898 | generated_tokens=383 | done_reason=stop
+[OLLAMA] total=76.2s (model load 0.0s) | prompt 0.3s @ 11449 tok/s | generation 75.0s @ 5.1 tok/s
+[OLLAMA] stream_chunks=383 | stream_elapsed=75.02s
+[ATT&CK] batch 4/11 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 5/11 attempt 1/2 candidates=5 | prompt_chars=14775
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 14775 characters (~3694 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=726
+[OLLAMA] prompt_tokens=4080 | generated_tokens=306 | done_reason=stop
+[OLLAMA] total=46.6s (model load 0.0s) | prompt 0.3s @ 12837 tok/s | generation 45.1s @ 6.8 tok/s
+[OLLAMA] stream_chunks=306 | stream_elapsed=45.16s
+[ATT&CK] batch 5/11 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 6/11 attempt 1/2 candidates=5 | prompt_chars=14671
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 14671 characters (~3668 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=711
+[OLLAMA] prompt_tokens=3999 | generated_tokens=344 | done_reason=stop
+[OLLAMA] total=52.0s (model load 0.0s) | prompt 0.3s @ 12480 tok/s | generation 50.6s @ 6.8 tok/s
+[OLLAMA] stream_chunks=344 | stream_elapsed=50.66s
+[ATT&CK] batch 6/11 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 7/11 attempt 1/2 candidates=5 | prompt_chars=14838
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 14838 characters (~3710 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=636
+[OLLAMA] prompt_tokens=4002 | generated_tokens=244 | done_reason=stop
+[OLLAMA] total=37.1s (model load 0.0s) | prompt 0.2s @ 20391 tok/s | generation 36.1s @ 6.8 tok/s
+[OLLAMA] stream_chunks=244 | stream_elapsed=36.09s
+[ATT&CK] batch 7/11 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 8/11 attempt 1/2 candidates=5 | prompt_chars=14755
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 14755 characters (~3689 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=856
+[OLLAMA] streaming... elapsed=60s | received_chars=1724
+[OLLAMA] prompt_tokens=3996 | generated_tokens=465 | done_reason=stop
+[OLLAMA] total=69.3s (model load 0.0s) | prompt 0.2s @ 19625 tok/s | generation 68.7s @ 6.8 tok/s
+[OLLAMA] stream_chunks=465 | stream_elapsed=68.77s
+[ATT&CK] batch 8/11 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 9/11 attempt 1/2 candidates=5 | prompt_chars=14895
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 14895 characters (~3724 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=789
+[OLLAMA] prompt_tokens=3827 | generated_tokens=407 | done_reason=stop
+[OLLAMA] total=60.2s (model load 0.0s) | prompt 0.2s @ 20432 tok/s | generation 59.7s @ 6.8 tok/s
+[OLLAMA] stream_chunks=407 | stream_elapsed=59.69s
+[ATT&CK] batch 9/11 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 10/11 attempt 1/2 candidates=5 | prompt_chars=15208
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 15208 characters (~3803 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=849
+[OLLAMA] streaming... elapsed=60s | received_chars=1719
+[OLLAMA] prompt_tokens=3897 | generated_tokens=431 | done_reason=stop
+[OLLAMA] total=93.2s (model load 0.0s) | prompt 29.9s @ 131 tok/s | generation 63.0s @ 6.8 tok/s
+[OLLAMA] stream_chunks=431 | stream_elapsed=62.99s
+[ATT&CK] batch 10/11 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 11/11 attempt 1/2 candidates=4 | prompt_chars=14832
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 14832 characters (~3709 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=796
+[OLLAMA] prompt_tokens=3831 | generated_tokens=285 | done_reason=stop
+[OLLAMA] total=67.2s (model load 0.0s) | prompt 26.7s @ 143 tok/s | generation 40.1s @ 7.1 tok/s
+[OLLAMA] stream_chunks=285 | stream_elapsed=40.16s
+[ATT&CK] batch 11/11 attempt 1: accepted=4/4 | remaining=0
+[OK] extraction details saved: debug\dev_e2e\v2_hints\DEV_malaysia\extraction.json
+[EXTRACT] ATT&CK evaluated=54/54 | model_supported=38 | accepted_supported=27
+[DRAFT] objects by type: attack-pattern=27, indicator=9, report=1, threat-actor=2
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "74b5e317527c93539dbaaf84d6a61da92a56012a", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — exporting the RCP and RCT fun
+[ADJUST] iocs: IOC kept; invalid belongs_to removed | {"value": "74b5e317527c93539dbaaf84d6a61da92a56012a", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — exporting the RCP and RCT fun
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "523cbdaf31ddc920e5b6c873f3ab42fb791fb4c9d1f4d9e6a7f174105d4f72a1", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; invalid belongs_to removed | {"value": "523cbdaf31ddc920e5b6c873f3ab42fb791fb4c9d1f4d9e6a7f174105d4f72a1", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "ab541df861c6045a17006969dac074a7d300c0a8edd0a5815c8b871b62ecdda7", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; invalid belongs_to removed | {"value": "ab541df861c6045a17006969dac074a7d300c0a8edd0a5815c8b871b62ecdda7", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "145daf50aefb7beec32556fd011e10c9eaa71e356649edfce4404409c1e8fa30", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; invalid belongs_to removed | {"value": "145daf50aefb7beec32556fd011e10c9eaa71e356649edfce4404409c1e8fa30", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "93810c5fd9a287d85c182d2ad13e7d30f99df76e55bb40e5bc7a486d259810c8", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; invalid belongs_to removed | {"value": "93810c5fd9a287d85c182d2ad13e7d30f99df76e55bb40e5bc7a486d259810c8", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "925f404b0207055f2a524d9825c48aa511199da95120ed7aafa52d3f7594b0c9", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; invalid belongs_to removed | {"value": "925f404b0207055f2a524d9825c48aa511199da95120ed7aafa52d3f7594b0c9", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "feca9ad5058bc8571d89c9d5a1eebce09e709cc82954f8dce1564e8cc6750a77", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; invalid belongs_to removed | {"value": "feca9ad5058bc8571d89c9d5a1eebce09e709cc82954f8dce1564e8cc6750a77", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "06a4246be400ad0347e71b3c4ecd607edda59fbf873791d3772ce001f580c1d3", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; invalid belongs_to removed | {"value": "06a4246be400ad0347e71b3c4ecd607edda59fbf873791d3772ce001f580c1d3", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "77ef350639b767ce0a748f94f723a6a88609c67be485b9d8ff8401729b8003d2", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] iocs: IOC kept; invalid belongs_to removed | {"value": "77ef350639b767ce0a748f94f723a6a88609c67be485b9d8ff8401729b8003d2", "belongs_to": "LogiMail.dll", "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — expor
+[ADJUST] technique_decisions: technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used | {"technique_id": "T1574.008", "model_evidence": "sl1.tmp and sl2.tmp are used to execute LogiMail.dll due to an inherent DLL search order vulnerability"}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1566", "original_evidence_words": 21}
+[ADJUST] technique_decisions: technique kept; dropped: evidence does not name APT40 | {"technique_id": "T1566", "used_by": "APT40"}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1070.004", "original_evidence_words": 27}
+[ADJUST] technique_decisions: technique kept; dropped: evidence does not name APT40 | {"technique_id": "T1137.001", "used_by": "APT40"}
+[ADJUST] technique_decisions: technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used | {"technique_id": "T1071.004", "model_evidence": "Both the payload staging server and the second stage infrastructure use dynamic DNS: This payload supports the following capabilities: Basic anti-debug checks."}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1078.004", "original_evidence_words": 25}
+[ADJUST] technique_decisions: technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used | {"technique_id": "T1496.001", "model_evidence": "The second stage backdoor is mapped into memory and then its original entry point (OEP) is called, thus bypassing successful detections based on file system scanning"}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1204.003", "original_evidence_words": 23}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1566.001", "original_evidence_words": 21}
+[ADJUST] technique_decisions: technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used | {"technique_id": "T1568", "model_evidence": "Both the payload staging server and the second stage infrastructure use dynamic DNS: This payload supports the following capabilities: Basic anti-debug checks."}
+[ADJUST] technique_decisions: technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used | {"technique_id": "T1005", "model_evidence": "The lure document downloads the remote template RemoteLoad.dotm and the remote template executes VBA macro code."}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1620", "original_evidence_words": 34}
+[REJECT] malware: generic word or file name is not a named threat entity | {"name": "LogiMailApp.exe", "is_family": false}
+[REJECT] malware: generic word or file name is not a named threat entity | {"name": "LogiMail.dll", "is_family": false}
+[REJECT] malware: generic word or file name is not a named threat entity | {"name": "sl1.tmp", "is_family": false}
+[REJECT] malware: generic word or file name is not a named threat entity | {"name": "sl2.tmp", "is_family": false}
+[REJECT] campaigns: name does not occur in report with exact spelling | {"name": "Malaysian Political Crisis Targeting"}
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "hxxps[:]//armybar[.]hopto[.]org/LogiMail.dll", "belongs_to": "LogiMail.dll", "evidence": "The adversary-created binary LogiMail.dll exports the function DllGetClassObject that contains crit
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "hxxps[:]//armybar[.]hopto[.]org/LogiMailApp[.]exe", "belongs_to": "LogiMailApp.exe", "evidence": "LogiMailApp.exe, which is downloaded by sl1.tmp and executed by sl2.tmp, is vulnerable to a
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "hxxps[:]//armybar[.]hopto[.]org/Encrypted", "belongs_to": "", "evidence": "The decrypted second stage backdoor is mapped into memory and then its original entry point (OEP) is called, thus 
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "hxxp[:]//tomema.myddns[.]me/postlogin", "belongs_to": "", "evidence": "The decrypted second stage backdoor is mapped into memory and then its original entry point (OEP) is called, thus bypa
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "hxxp[:]//tomema[.]myddns[.]me/list_direction", "belongs_to": "", "evidence": "The decrypted second stage backdoor is mapped into memory and then its original entry point (OEP) is called, th
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "hxxp[:]//tomema[.]myddns[.]me/post_document", "belongs_to": "", "evidence": "The decrypted second stage backdoor is mapped into memory and then its original entry point (OEP) is called, thu
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "104[.]248[.]148[.]156", "belongs_to": "", "evidence": "The decrypted second stage backdoor is mapped into memory and then its original entry point (OEP) is called, thus bypassing successful
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "139[.]59[.]31[.]188", "belongs_to": "", "evidence": "The decrypted second stage backdoor is mapped into memory and then its original entry point (OEP) is called, thus bypassing successful d
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "APT40", "relationship": "attributed-to", "target": "Malaysian Political Crisis Targeting", "evidence": "Earlier in the year, the Malaysian Computer Emergency Response Team (MyCERT) issued 
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "Malaysian Political Crisis Targeting", "relationship": "uses", "target": "LogiMailApp.exe", "evidence": "LogiMailApp.exe, which is downloaded by sl1.tmp and executed by sl2.tmp, is vulnera
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "Malaysian Political Crisis Targeting", "relationship": "uses", "target": "LogiMail.dll", "evidence": "LogiMailApp.exe, which is downloaded by sl1.tmp and executed by sl2.tmp, is vulnerable
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "Malaysian Political Crisis Targeting", "relationship": "uses", "target": "sl1.tmp", "evidence": "The lure document downloads the remote template RemoteLoad.dotm - The remote template execu
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "Malaysian Political Crisis Targeting", "relationship": "uses", "target": "sl2.tmp", "evidence": "The lure document downloads the remote template RemoteLoad.dotm - The remote template execu
+[REJECT] technique_decisions: evidence does not contain the literal utility/interpreter required by T1204 (User Execution) | {"technique_id": "T1204", "supported": true, "used_by": "", "evidence": "Execution via command line."}
+[REJECT] technique_decisions: evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1574.001", "supported": true, "used_by": "", "evidence": "DLL side-loading techniques are used to load a backdoor"}
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1497.001", "supported": true, "used_by": "", "evidence": "Both the payload staging server and the second stage infrastructure use dynamic DNS: This payload supports the following capabilities: Basic an
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1546.009", "supported": true, "used_by": "", "evidence": "These DLLs run explicit commands or install a payload from a URL using the CallWindowProcA method, which appears to be exceptionally rare"}
+[REJECT] technique_decisions: evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1037.001", "supported": true, "used_by": "", "evidence": "hxxps[:]//armybar[.]hopto[.]org/ntkd: hxxps[:]//armybar[.]hopto[.]org/LogiMail.dll"}
+[REJECT] technique_decisions: evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1547.015", "supported": true, "used_by": "", "evidence": "/post_login."}
+[REJECT] technique_decisions: evidence does not contain the literal utility/interpreter required by T1569.001 (Launchctl) | {"technique_id": "T1569.001", "supported": true, "used_by": "", "evidence": "The lure document downloads the remote template RemoteLoad.dotm"}
+[REJECT] technique_decisions: evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1053.006", "supported": true, "used_by": "", "evidence": "ntkd"}
+[REJECT] technique_decisions: evidence does not contain the literal utility/interpreter required by T1216.001 (PubPrn) | {"technique_id": "T1216.001", "supported": true, "used_by": "", "evidence": "Download an AES-encrypted second stage object to %TEMP%~liseces1.pcs"}
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1204.002", "supported": true, "used_by": "", "evidence": "To initiate their advanced persistent threat (APT) campaign, the group likely delivered a Microsoft Word document as a phishing lure attachment
+[REJECT] technique_decisions: evidence does not contain the literal utility/interpreter required by T1569.002 (Service Execution) | {"technique_id": "T1569.002", "supported": true, "used_by": "", "evidence": "The RCT function uses the URLDownloadToFileA method to download a file from a specified URL."}
+[DEV] DEV_malaysia  v2_hints  final= 27 strict=4/9 aligned=2 neutral=0 wrong=23 llm_false_on_gt=1 guard=1 (gt in candidates 6) 1193s
+
+variant     final  strict  aligned  wrong  precision  recall  LLM-false GT
+v1             32       8        7     23     25.0%   33.3%             6   reports=2
+v2             47      15       13     31     31.9%   62.5%             2   reports=2
+v2_hints       48      15       13     32     31.2%   62.5%             2   reports=2

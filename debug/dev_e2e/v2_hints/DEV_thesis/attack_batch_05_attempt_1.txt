@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1059.007",
+      "evidence": "The disclosure comes as Check Point disclosed details of a new, heavily obfuscated JavaScript malware loader dubbed GachiLoader that's written in Node.js",
+      "shows": "Adversaries may abuse various implementations of JavaScript for execution",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1562.001",
+      "evidence": "In the last phase, the malware attempts to kill \"SecHealthUI.exe,\" a process associated with Microsoft Defender, and configures Defender exclusions to avoid the...",
+      "shows": "Adversaries may modify and/or disable security tools to avoid possible detection of their malware/tools and activities",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1543.003",
+      "evidence": "It also checks if CrowdStrike's Falcon security tool is installed on the host by querying the antivirus list via Windows Management Instrumentation (WMI).",
+      "shows": "Adversaries may create or modify Windows services to repeatedly execute malicious payloads as part of persistence",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1125",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1480",
+      "evidence": "In the event the execution fails, it attempts to start itself with admin privileges, which, in turn, triggers a User Account Control (UAC) prompt.",
+      "shows": "Adversaries may use execution guardrails to constrain execution or actions based on adversary supplied and environment specific conditions that are expected to be present on the target",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

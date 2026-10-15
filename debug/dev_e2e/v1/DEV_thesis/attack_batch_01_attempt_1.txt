@@ -1,0 +1,34 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1587.001",
+      "supported": true,
+      "used_by": "CountLoader 3.2",
+      "evidence": "CountLoader is equipped to download an executable from a provided URL and execute it."
+    },
+    {
+      "technique_id": "T1588.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "CountLoader is distributed via a multi-stage process starting from Python library tampering."
+    },
+    {
+      "technique_id": "T1586",
+      "supported": true,
+      "used_by": "",
+      "evidence": "CountLoader is used to deploy additional payloads to an infected machine."
+    },
+    {
+      "technique_id": "T1053.005",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The malware creates a scheduled task that mimics Google by using the name \"GoogleTaskSystem136.0.7023.12\"."
+    },
+    {
+      "technique_id": "T1218.005",
+      "supported": true,
+      "used_by": "",
+      "evidence": "CountLoader uses \"mshta.exe\" to execute a malicious command to retrieve CountLoader 3.2 from a remote server."
+    }
+  ]
+}

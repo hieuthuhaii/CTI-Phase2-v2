@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1091",
+      "evidence": "execute the malware directly in memory via \"mshta.exe\" or PowerShell.",
+      "shows": "propagate via removable USB drives and execute the malware directly in memory",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1027.009",
+      "evidence": "\"This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload.\"",
+      "shows": "embed payloads within other files to conceal malicious content",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1218.011",
+      "evidence": "Download a DLL from a provided URL and run it via \"rundll32.exe\".",
+      "shows": "abuse rundll32.exe to proxy execution of malicious code",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1548.002",
+      "evidence": "it attempts to start itself with admin privileges, which, in turn, triggers a User Account Control (UAC) prompt.",
+      "shows": "bypass UAC mechanisms to elevate process privileges on system",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1569.002",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "report_name": "APT40 Campaign Targeting Malaysian Government Officials",
+  "malware": [
+    {
+      "name": "LogiMailApp.exe",
+      "is_family": false
+    },
+    {
+      "name": "LogiMail.dll",
+      "is_family": false
+    },
+    {
+      "name": "sl1.tmp",
+      "is_family": false
+    },
+    {
+      "name": "sl2.tmp",
+      "is_family": false
+    }
+  ],
+  "threat_actors": [
+    {
+      "name": "APT40"
+    },
+    {
+      "name": "Leviathan"
+    }
+  ],
+  "campaigns": [
+    {
+      "name": "Malaysian Political Crisis Targeting"
+    }
+  ],
+  "iocs": [
+    {
+      "value": "hxxps[:]//armybar[.]hopto[.]org/LogiMail.dll",
+      "belongs_to": "LogiMail.dll",
+      "evidence": "The adversary-created binary LogiMail.dll exports the function DllGetClassObject that contains critical logic for the execution flow of this sample: - Download an AES-encrypted second stage object to %TEMP%~liseces1.pcs - Derive a 128-bit AES key and initialization vector from SHA256 of a hardcoded string - Read and decrypt %TEMP%~liseces1.pcs in memory using the ReadFile and CryptDecrypt functions - Delete %TEMP%~liseces1.pcs from disk"
+    },
+    {
+      "value": "hxxps[:]//armybar[.]hopto[.]org/LogiMailApp[.]exe",
+      "belongs_to": "LogiMailApp.exe",
+      "evidence": "LogiMailApp.exe, which is downloaded by sl1.tmp and executed by sl2.tmp, is vulnerable to a form of DLL search-order hijacking called side-loading, which automatically searches for and executes LogiMail.dll if found in the same directory."
+    },
+    {
+      "value": "hxxps[:]//armybar[.]hopto[.]org/Encrypted",
+      "belongs_to": "",
+      "evidence": "The decrypted second stage backdoor is mapped into memory and then its original entry point (OEP) is called, thus bypassing successful detections based on file system scanning."
+    },
+    {
+      "value": "hxxp[:]//tomema.myddns[.]me/postlogin",
+      "belongs_to": "",
+      "evidence": "The decrypted second stage backdoor is mapped into memory and then its original entry point (OEP) is called, thus bypassing successful detections based on file system scanning."
+    },
+    {
+      "value": "hxxp[:]//tomema[.]myddns[.]me/list_direction",
+      "belongs_to": "",
+      "evidence": "The decrypted second stage backdoor is mapped into memory and then its original entry point (OEP) is called, thus bypassing successful detections based on file system scanning."
+    },
+    {
+      "value": "hxxp[:]//tomema[.]myddns[.]me/post_document",
+      "belongs_to": "",
+      "evidence": "The decrypted second stage backdoor is mapped into memory and then its original entry point (OEP) is called, thus bypassing successful detections based on file system scanning."
+    },
+    {
+      "value": "104[.]248[.]148[.]156",
+      "belongs_to": "",
+      "evidence": "The decrypted second stage backdoor is mapped into memory and then its original entry point (OEP) is called, thus bypassing successful detections based on file system scanning."
+    },
+    {
+      "value": "139[.]59[.]31[.]188",
+      "belongs_to": "",
+      "evidence": "The decrypted second stage backdoor is mapped into memory and then its original entry point (OEP) is called, thus bypassing successful detections based on file system scanning."
+    },
+    {
+      "value": "74b5e317527c93539dbaaf84d6a61da92a56012a",
+      "belongs_to": "LogiMail.dll",
+      "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — exporting the RCP and RCT functions. The RCP function implements the WinExec method to execute commands where the RCT function uses the URLDownloadToFileA method to download a file from a specified URL."
+    },
+    {
+      "value": "523cbdaf31ddc920e5b6c873f3ab42fb791fb4c9d1f4d9e6a7f174105d4f72a1",
+      "belongs_to": "LogiMail.dll",
+      "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — exporting the RCP and RCT functions. The RCP function implements the WinExec method to execute commands where the RCT function uses the URLDownloadToFileA method to download a file from a specified URL."
+    },
+    {
+      "value": "ab541df861c6045a17006969dac074a7d300c0a8edd0a5815c8b871b62ecdda7",
+      "belongs_to": "LogiMail.dll",
+      "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — exporting the RCP and RCT functions. The RCP function implements the WinExec method to execute commands where the RCT function uses the URLDownloadToFileA method to download a file from a specified URL."
+    },
+    {
+      "value": "145daf50aefb7beec32556fd011e10c9eaa71e356649edfce4404409c1e8fa30",
+      "belongs_to": "LogiMail.dll",
+      "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — exporting the RCP and RCT functions. The RCP function implements the WinExec method to execute commands where the RCT function uses the URLDownloadToFileA method to download a file from a specified URL."
+    },
+    {
+      "value": "93810c5fd9a287d85c182d2ad13e7d30f99df76e55bb40e5bc7a486d259810c8",
+      "belongs_to": "LogiMail.dll",
+      "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — exporting the RCP and RCT functions. The RCP function implements the WinExec method to execute commands where the RCT function uses the URLDownloadToFileA method to download a file from a specified URL."
+    },
+    {
+      "value": "925f404b0207055f2a524d9825c48aa511199da95120ed7aafa52d3f7594b0c9",
+      "belongs_to": "LogiMail.dll",
+      "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — exporting the RCP and RCT functions. The RCP function implements the WinExec method to execute commands where the RCT function uses the URLDownloadToFileA method to download a file from a specified URL."
+    },
+    {
+      "value": "feca9ad5058bc8571d89c9d5a1eebce09e709cc82954f8dce1564e8cc6750a77",
+      "belongs_to": "LogiMail.dll",
+      "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — exporting the RCP and RCT functions. The RCP function implements the WinExec method to execute commands where the RCT function uses the URLDownloadToFileA method to download a file from a specified URL."
+    },
+    {
+      "value": "06a4246be400ad0347e71b3c4ecd607edda59fbf873791d3772ce001f580c1d3",
+      "belongs_to": "LogiMail.dll",
+      "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — exporting the RCP and RCT functions. The RCP function implements the WinExec method to execute commands where the RCT function uses the URLDownloadToFileA method to download a file from a specified URL."
+    },
+    {
+      "value": "77ef350639b767ce0a748f94f723a6a88609c67be485b9d8ff8401729b8003d2",
+      "belongs_to": "LogiMail.dll",
+      "evidence": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — exporting the RCP and RCT functions. The RCP function implements the WinExec method to execute commands where the RCT function uses the URLDownloadToFileA method to download a file from a specified URL."
+    }
+  ],
+  "links": [
+    {
+      "source": "APT40",
+      "relationship": "attributed-to",
+      "target": "Malaysian Political Crisis Targeting",
+      "evidence": "Earlier in the year, the Malaysian Computer Emergency Response Team (MyCERT) issued an advisory related to espionage activity targeting their country. The report listed different TTPs and included multiple samples and other technical indicators that align with a threat group known as APT40/Leviathan."
+    },
+    {
+      "source": "Malaysian Political Crisis Targeting",
+      "relationship": "uses",
+      "target": "LogiMailApp.exe",
+      "evidence": "LogiMailApp.exe, which is downloaded by sl1.tmp and executed by sl2.tmp, is vulnerable to a form of DLL search-order hijacking called side-loading, which automatically searches for and executes LogiMail.dll if found in the same directory."
+    },
+    {
+      "source": "Malaysian Political Crisis Targeting",
+      "relationship": "uses",
+      "target": "LogiMail.dll",
+      "evidence": "LogiMailApp.exe, which is downloaded by sl1.tmp and executed by sl2.tmp, is vulnerable to a form of DLL search-order hijacking called side-loading, which automatically searches for and executes LogiMail.dll if found in the same directory."
+    },
+    {
+      "source": "Malaysian Political Crisis Targeting",
+      "relationship": "uses",
+      "target": "sl1.tmp",
+      "evidence": "The lure document downloads the remote template RemoteLoad.dotm - The remote template executes VBA macro code - The VBA macro code unpacks and executes two embedded base64-encoded DLLs (sl1.tmp and sl2.tmp) to c:\\users\\public\\"
+    },
+    {
+      "source": "Malaysian Political Crisis Targeting",
+      "relationship": "uses",
+      "target": "sl2.tmp",
+      "evidence": "The lure document downloads the remote template RemoteLoad.dotm - The remote template executes VBA macro code - The VBA macro code unpacks and executes two embedded base64-encoded DLLs (sl1.tmp and sl2.tmp) to c:\\users\\public\\"
+    }
+  ]
+}

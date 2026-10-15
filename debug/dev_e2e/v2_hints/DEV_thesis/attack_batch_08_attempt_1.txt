@@ -1,0 +1,32 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1027.002",
+      "evidence": "\"renamed legitimate Python interpreter (\"Setup.exe\") that has been configured to execute a malicious command to retrieve CountLoader 3.2 from a remote server using \"mshta.exe.\"\"",
+      "shows": "executes a malicious command to retrieve CountLoader 3.2 from a remote server",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1584.004",
+      "evidence": "\"As many as 100 YouTube videos have been flagged as part of the campaign, amassing approximately 220,000 views.\"",
+      "shows": "compromise third-party servers that can be used during targeting",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1588.002",
+      "evidence": "\"CountLoader was previously documented by both Fortinet and Silent Push, detailing the loader's ability to push payloads like Cobalt Strike, AdaptixC2, PureHVNC...\"",
+      "shows": "buy, steal, or download software tools that can be used during targeting",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1570",
+      "evidence": "\"CountLoader is equipped to profile the compromised host and fetch the next-stage payload.\"",
+      "shows": "transfer tools or other files between systems in a compromised environment",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

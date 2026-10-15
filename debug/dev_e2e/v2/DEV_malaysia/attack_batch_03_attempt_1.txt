@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1590.002",
+      "evidence": "Both the payload staging server and the second stage infrastructure use dynamic DNS: This payload supports the following capabilities: Basic anti-debug checks.",
+      "shows": "Basic anti-debug checks",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1547.001",
+      "evidence": "C:\\Users\\*\\AppData\\Local\\Microsoft\\Office\\LogiMailApp.exe C:\\Users\\*\\AppData\\Local\\Microsoft\\Office\\LogiMail.dll",
+      "shows": "Persistence via run registry",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1546.009",
+      "evidence": "These DLLs run explicit commands or install a payload from a URL using the CallWindowProcA method, which appears to be exceptionally rare.",
+      "shows": "Executing malicious content triggered by AppCert DLLs loaded into processes",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1021",
+      "evidence": "hxxps[:]//armybar[.]hopto[.]org/LogiMail.dll hxxps[:]//armybar[.]hopto[.]org/LogiMailApp[.]exe",
+      "shows": "Perform actions as the logged-on user",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1573",
+      "evidence": "Encrypt C2 traffic using same AES key.",
+      "shows": "Encrypt C2 traffic using same AES key",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1587.001",
+      "evidence": "CountLoader is equipped to profile the compromised host and fetch the next-stage payload.",
+      "shows": "Adversaries may develop malware and malware components that can be used during targeting.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1588.001",
+      "evidence": "The latest attack chain begins when unsuspecting users attempt to download cracked versions of legitimate software like Microsoft Word, which causes them to be redirected to a MediaFire link hosting a malicious ZIP archive, which contains an encrypted ZIP file and a Microsoft Word document with the password to open the second archive.",
+      "shows": "Adversaries may buy, steal, or download malware that can be used during targeting.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1586",
+      "evidence": "These videos were uploaded from 39 compromised accounts, with the first video dating back to December 22, 2024.",
+      "shows": "Adversaries may compromise accounts with services that can be used during targeting.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1053.005",
+      "evidence": "To establish persistence, the malware creates a scheduled task that mimics Google by using the name \"GoogleTaskSystem136.0.7023.12\" along with an identifier-like string.",
+      "shows": "Adversaries may abuse the Windows Task Scheduler to perform task scheduling for initial or recurring execution of malicious code.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1218.005",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    }
+  ]
+}

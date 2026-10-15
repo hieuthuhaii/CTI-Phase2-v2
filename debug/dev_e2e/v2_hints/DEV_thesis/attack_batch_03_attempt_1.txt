@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1059.001",
+      "evidence": "\"Execute a remote PowerShell payload in memory\"",
+      "shows": "Adversaries may abuse PowerShell commands and scripts for execution.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1574.001",
+      "evidence": "\"This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload\"",
+      "shows": "Adversaries may abuse dynamic-link library files (DLLs) in order to achieve persistence, escalate privileges, and evade defenses.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1204.002",
+      "evidence": "\"malicious ZIP archive, which contains an encrypted ZIP file and a Microsoft Word document\"",
+      "shows": "An adversary may rely upon a user opening a malicious file in order to gain execution.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1566.001",
+      "evidence": "\"Word, which causes them to be redirected to a MediaFire link hosting a malicious ZIP archive\"",
+      "shows": "Adversaries may send spearphishing emails with a malicious attachment in an attempt to gain access to victim systems.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1027.010",
+      "evidence": "\"YouTube Ghost Network Delivers GachiLoader: The disclosure comes as Check Point disclosed details of a new, heavily obfuscated JavaScript malware loader dubbed...\"",
+      "shows": "Adversaries may obfuscate content during command execution to impede detection.",
+      "supported": false,
+      "used_by": ""
+    }
+  ]
+}

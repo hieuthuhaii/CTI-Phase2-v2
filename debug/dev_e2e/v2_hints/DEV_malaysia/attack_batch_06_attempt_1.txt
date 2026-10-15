@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1569.001",
+      "evidence": "The lure document downloads the remote template RemoteLoad.dotm",
+      "shows": "downloads a remote template",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1566.004",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1574.009",
+      "evidence": "The lure document downloads the remote template RemoteLoad.dotm",
+      "shows": "downloads a remote template",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1078.004",
+      "evidence": "The second stage implant from this lure shares unique strings and URL references and contains similar functionality that correlates with the previous reporting for APT40/Leviathan",
+      "shows": "uses cloud accounts",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1496.001",
+      "evidence": "The second stage backdoor is mapped into memory and then its original entry point (OEP) is called, thus bypassing successful detections based on file system scanning",
+      "shows": "executes a payload in memory",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}
