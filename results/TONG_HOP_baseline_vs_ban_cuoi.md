@@ -87,3 +87,34 @@ C:\CTI-Phase2\.venv\Scripts\python.exe e2e_eval.py --configs baseline --out-dir 
 
 Lưu ý: baseline gốc trong bảng trên được chạy trước khi có cơ chế thử lại khi lặp từ.
 P10 của baseline được chạy lại với cơ chế này (các bản sửa Python vẫn tắt).
+
+## 8. Cập nhật 2026-10-16: giảm candidate rác và kỹ thuật sai
+
+Quy tắc đặt trước mỗi thử nghiệm: chỉ áp dụng nếu **F1 trên bộ dev tăng mà recall dev không giảm**;
+bộ test chỉ dùng để xác nhận một lần.
+
+| Thử nghiệm | Dev F1 | Quyết định |
+|---|---|---|
+| RAG: ngưỡng điểm CrossEncoder, logit ≥ 0 (`MG_FLOOR_LOGIT=0`) | 0,423 → **0,500**, recall giữ nguyên | ✅ Áp dụng |
+| Python: mỗi câu evidence chỉ cho một kỹ thuật | 0,423 → 0,459, nhưng recall 62,5% → 58,3% | ❌ |
+| Qwen: lượt kiểm tra thứ hai, prompt chặt (`prompt_attack_verify.txt`) | 0,500 → 0,409 (loại cả 6 kỹ thuật đúng) | ❌ |
+| Qwen: lượt kiểm tra thứ hai, prompt ôn hòa (`prompt_attack_verify_v2.txt`) | 0,500 → 0,491 | ❌ |
+
+**Bản cuối mới = bản cuối + ngưỡng logit ≥ 0.** Kết quả trên bộ test, mô phỏng offline trên các lượt
+chạy đã lưu (`precision_levers.py`; bỏ candidate dưới ngưỡng khỏi kết quả cuối, giữ nguyên các quyết định khác của Qwen):
+
+| Chỉ số | Baseline gốc | Bản cuối (cũ) | **Bản cuối + ngưỡng** |
+|---|---|---|---|
+| Tổng số candidate (10 bài) | 215 | 280 | **222** |
+| Recall cuối | 26,1% | 50,7% | **50,7%** |
+| Precision strict | 28,1% | 23,5% | **26,9%** |
+| F1 | 0,271 | 0,321 | **0,352** |
+| Kỹ thuật sai | 46 | 108 | **90** |
+| N01: kỹ thuật sai | 0 | 8 | **2** |
+
+Nhận xét: ngưỡng điểm ở tầng RAG là đòn bẩy precision duy nhất có hiệu quả, và không làm mất
+kỹ thuật đúng nào. Qwen 7B khi đóng vai người phản biện thì lập luận sai: nó loại cả kỹ thuật đúng
+(ví dụ T1059.001 bị loại với lý do "executes a remote PowerShell payload, not abuses PowerShell"),
+nên lượt kiểm tra thứ hai không giúp gì. Giảm thêm kỹ thuật sai ở tầng Qwen nhiều khả năng cần một
+LLM mạnh hơn.
+Lệnh chạy bản cuối: thêm `$env:MG_FLOOR_LOGIT="0"` hoặc dùng `--configs mg_all_bge_floor0` trong `e2e_eval.py`.

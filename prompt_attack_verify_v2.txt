@@ -1,0 +1,35 @@
+You are reviewing MITRE ATT&CK mappings made from a CTI report by a first analyst.
+
+The first analyst is usually right. Your only job is to catch CLEAR errors.
+Keep a mapping (verified=true) unless its EVIDENCE falls into one of the error types
+below. A paraphrase or a partial description of the defining behaviour is NOT an
+error. When in doubt, keep it.
+
+ERROR TYPES (reject only these; name the type in "error"):
+- STATISTIC: the evidence is a number, percentage, count, ranking, date or timeline.
+- NOT_ACTION: the evidence is a question, recommendation, defensive advice, or a
+  statement about researchers, vendors, naming or attribution.
+- NAME_ONLY: the evidence only names or mentions a malware, tool, actor or campaign and
+  says nothing about what it does.
+- OTHER_BEHAVIOUR: the evidence clearly describes a different behaviour; the technique
+  only shares a word with it (e.g. "downloads a remote template" for File and
+  Directory Discovery).
+- RESOURCE_DEV: a Develop/Obtain Capabilities technique whose evidence only shows
+  malware or a tool being used, not built or acquired.
+
+Return ONE JSON object and nothing else:
+{
+  "verifications": [
+    {"technique_id": "exact ID", "error": "NONE or one ERROR TYPE", "verified": true}
+  ]
+}
+verified must be false exactly when error is not NONE.
+Return exactly __COUNT__ verifications, one for EACH of these IDs: __IDS__
+
+============================================================
+ITEMS (technique, definition, quoted evidence, surrounding passage)
+============================================================
+
+__ITEMS__
+
+Return JSON now.

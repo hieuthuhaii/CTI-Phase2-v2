@@ -1,0 +1,58 @@
+[RAG] Loading embedding model...
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 3101.94it/s]
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (263 > 256). Running this sequence through the model will result in indexing errors
+[VERIFY] DEV_thesis batch 1 attempt 1 ids=['T1586', 'T1053.005', 'T1218.005', 'T1091', 'T1027.009']
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 7895 characters (~1974 tokens estimated)
+[OLLAMA] prompt_tokens=1806 | generated_tokens=148 | done_reason=stop
+[OLLAMA] total=34.4s (model load 0.0s) | prompt 17.2s @ 105 tok/s | generation 17.2s @ 8.6 tok/s
+[OLLAMA] stream_chunks=148 | stream_elapsed=17.22s
+[VERIFY] DEV_thesis batch 2 attempt 1 ids=['T1218.011', 'T1548.002', 'T1059.001', 'T1566.001', 'T1105']
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 7296 characters (~1825 tokens estimated)
+[OLLAMA] prompt_tokens=1647 | generated_tokens=147 | done_reason=stop
+[OLLAMA] total=30.1s (model load 0.0s) | prompt 13.2s @ 125 tok/s | generation 16.8s @ 8.7 tok/s
+[OLLAMA] stream_chunks=147 | stream_elapsed=16.86s
+[VERIFY] DEV_thesis batch 3 attempt 1 ids=['T1005', 'T1070.009', 'T1055.002', 'T1562.001', 'T1518.001']
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 7758 characters (~1940 tokens estimated)
+[OLLAMA] prompt_tokens=1726 | generated_tokens=147 | done_reason=stop
+[OLLAMA] total=30.4s (model load 0.0s) | prompt 13.4s @ 129 tok/s | generation 17.0s @ 8.7 tok/s
+[OLLAMA] stream_chunks=147 | stream_elapsed=16.98s
+[VERIFY] DEV_thesis batch 4 attempt 1 ids=['T1560.001', 'T1059.003', 'T1082', 'T1106', 'T1027.002']
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 7054 characters (~1764 tokens estimated)
+[OLLAMA] prompt_tokens=1604 | generated_tokens=143 | done_reason=stop
+[OLLAMA] total=28.5s (model load 0.0s) | prompt 12.2s @ 131 tok/s | generation 16.2s @ 8.8 tok/s
+[OLLAMA] stream_chunks=143 | stream_elapsed=16.25s
+[VERIFY] DEV_thesis: rejected 2/20 (GT among rejected: ['T1091']) 131.8s
+[VERIFY] DEV_malaysia batch 1 attempt 1 ids=['T1033', 'T1574.008', 'T1574.001', 'T1566', 'T1070.004']
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 6788 characters (~1698 tokens estimated)
+[OLLAMA] prompt_tokens=1520 | generated_tokens=151 | done_reason=stop
+[OLLAMA] total=29.3s (model load 0.0s) | prompt 12.1s @ 126 tok/s | generation 17.2s @ 8.8 tok/s
+[OLLAMA] stream_chunks=151 | stream_elapsed=17.16s
+[VERIFY] DEV_malaysia batch 2 attempt 1 ids=['T1137.001', 'T1071.004', 'T1590.002', 'T1007', 'T1566.001']
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 5874 characters (~1469 tokens estimated)
+[OLLAMA] prompt_tokens=1306 | generated_tokens=159 | done_reason=stop
+[OLLAMA] total=27.6s (model load 0.0s) | prompt 9.6s @ 135 tok/s | generation 17.9s @ 8.9 tok/s
+[OLLAMA] stream_chunks=159 | stream_elapsed=17.92s
+[VERIFY] DEV_malaysia batch 3 attempt 1 ids=['T1573.001', 'T1568', 'T1005', 'T1620', 'T1129']
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 6772 characters (~1694 tokens estimated)
+[OLLAMA] prompt_tokens=1519 | generated_tokens=135 | done_reason=stop
+[OLLAMA] total=27.5s (model load 0.0s) | prompt 12.2s @ 125 tok/s | generation 15.2s @ 8.9 tok/s
+[OLLAMA] stream_chunks=135 | stream_elapsed=15.27s
+[VERIFY] DEV_malaysia batch 4 attempt 1 ids=['T1083']
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 2485 characters (~622 tokens estimated)
+[OLLAMA] prompt_tokens=572 | generated_tokens=41 | done_reason=stop
+[OLLAMA] total=6.5s (model load 0.0s) | prompt 2.7s @ 209 tok/s | generation 3.7s @ 11.0 tok/s
+[OLLAMA] stream_chunks=41 | stream_elapsed=3.74s
+[VERIFY] DEV_malaysia: rejected 5/16 (GT among rejected: ['T1574.001']) 99.1s
+
+=== dev
+setting          final  strict  neutral  wrong  N01  precision  recall     F1
+floor0              36      15        1     20    -     41.7%   62.5%  0.500
+floor0+verify       29      13        1     15    -     44.8%   54.2%  0.491

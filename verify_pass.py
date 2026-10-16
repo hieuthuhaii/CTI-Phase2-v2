@@ -28,6 +28,7 @@ import precision_levers as pl
 from validate_gt import norm
 
 PROMPT = Path("prompt_attack_verify.txt")
+CACHE_NAME = "verify.json"
 BATCH = 5
 FLOOR = 0.0
 
@@ -41,7 +42,7 @@ def passage_for(evidence: str, chunks: List[str]) -> str:
 
 
 def verify_run(report: Dict[str, Any], call_llm, parse_json) -> Dict[str, Any]:
-    cache = report["ex"].parent / "verify.json"
+    cache = report["ex"].parent / CACHE_NAME
     if cache.exists():
         return json.loads(cache.read_text(encoding="utf-8"))
     ex = json.loads(report["ex"].read_text(encoding="utf-8"))
@@ -70,7 +71,7 @@ def verify_run(report: Dict[str, Any], call_llm, parse_json) -> Dict[str, Any]:
             for v in form.get("verifications", []) if isinstance(form, dict) else []:
                 tid = str(v.get("technique_id", "")).upper()
                 if tid in ids and isinstance(v.get("verified"), bool):
-                    verdicts[tid] = {"verified": v["verified"], "reason": str(v.get("reason", ""))}
+                    verdicts[tid] = {"verified": v["verified"], "reason": str(v.get("reason", v.get("error", "")))}
             if all(t in verdicts for t in ids):
                 break
         for tid in ids:  # unanswered after the retry: keep the first-pass decision
@@ -81,9 +82,14 @@ def verify_run(report: Dict[str, Any], call_llm, parse_json) -> Dict[str, Any]:
 
 
 def main() -> int:
+    global PROMPT, CACHE_NAME
     parser = argparse.ArgumentParser()
     parser.add_argument("--dataset", choices=("dev", "test"), required=True)
+    parser.add_argument("--prompt", type=Path, default=PROMPT)
+    parser.add_argument("--cache-name", default=CACHE_NAME, help="per-run cache file (one per prompt)")
     args = parser.parse_args()
+
+    PROMPT, CACHE_NAME = args.prompt, args.cache_name
 
     import analyze_report
 

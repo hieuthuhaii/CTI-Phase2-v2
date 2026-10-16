@@ -1,0 +1,228 @@
+{
+  "floor": 0.0,
+  "items": [
+    {
+      "technique_id": "T1586",
+      "name": "Compromise Accounts",
+      "definition": "Adversaries may compromise accounts with services that can be used during targeting. For operations incorporating social engineering, the utilization of an online persona may be important.",
+      "evidence": "These videos were uploaded from 39 compromised accounts, with the first video dating back to December 22, 2024.",
+      "passage": "\"One variant of GachiLoader deploys a second-stage malware, Kidkadi, that implements a novel technique for Portable Executable (PE) injection,\" security researchers Sven Rath and Jaromír Hořejší said. \"This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload.\" As many as 100 YouTube videos have been flagged as part of the campaign, amassing approximately 220,000 views. These videos were uploaded from 39 compromised accounts, with the first video dating back to December 22, 2024. A majority of these videos have since been taken down by Google. In at least one case, GachiLoader has served as a conduit for the Rhadamanthys information stealer malware."
+    },
+    {
+      "technique_id": "T1053.005",
+      "name": "Scheduled Task",
+      "definition": "Adversaries may abuse the Windows Task Scheduler to perform task scheduling for initial or recurring execution of malicious code. There are multiple ways to access the Task Scheduler in Windows.",
+      "evidence": "To establish persistence, the malware creates a scheduled task that mimics Google by using the name \"GoogleTaskSystem136.0.7023.12\" along with an",
+      "passage": "The latest attack chain begins when unsuspecting users attempt to download cracked versions of legitimate software like Microsoft Word, which causes them to be redirected to a MediaFire link hosting a malicious ZIP archive, which contains an encrypted ZIP file and a Microsoft Word document with the password to open the second archive. Present within the ZIP file is a renamed legitimate Python interpreter (\"Setup.exe\") that has been configured to execute a malicious command to retrieve CountLoader 3.2 from a remote server using \"mshta.exe.\" To establish persistence, the malware creates a scheduled task that mimics Google by using the name \"GoogleTaskSystem136.0.7023.12\" along with an identifier-like string. It's configured to run every 30 minutes for 10 years by invoking \"mshta.exe\" with a fallback domain. It also checks if CrowdStrike's Falcon security tool is installed on the host by querying the antivirus list via Windows Management Instrumentation (WMI). If the service is detected, the persistence command is tweaked to \"cmd.exe /c start /b mshta.exe <URL>.\""
+    },
+    {
+      "technique_id": "T1218.005",
+      "name": "Mshta",
+      "definition": "Adversaries may abuse mshta.exe to proxy execution of malicious .hta files and Javascript or VBScript through a trusted Windows utility.",
+      "evidence": "configured to execute a malicious command to retrieve CountLoader 3.2 from a remote server using \"mshta.exe\".",
+      "passage": "CountLoader was previously documented by both Fortinet and Silent Push, detailing the loader's ability to push payloads like Cobalt Strike, AdaptixC2, PureHVNC RAT, Amatera Stealer, and PureMiner. The loader has been detected in the wild since at least June 2025. The latest attack chain begins when unsuspecting users attempt to download cracked versions of legitimate software like Microsoft Word, which causes them to be redirected to a MediaFire link hosting a malicious ZIP archive, which contains an encrypted ZIP file and a Microsoft Word document with the password to open the second archive. Present within the ZIP file is a renamed legitimate Python interpreter (\"Setup.exe\") that has been configured to execute a malicious command to retrieve CountLoader 3.2 from a remote server using \"mshta.exe.\" To establish persistence, the malware creates a scheduled task that mimics Google by using the name \"GoogleTaskSystem136.0.7023.12\" along with an identifier-like string. It's configured to run every 30 minutes for 10 years by invoking \"mshta.exe\" with a fallback domain."
+    },
+    {
+      "technique_id": "T1091",
+      "name": "Replication Through Removable Media",
+      "definition": "Adversaries may move onto systems, possibly those on disconnected or air-gapped networks, by copying malware to removable media and taking advantage of Autorun features when the media is inserted...",
+      "evidence": "execute the malware directly in memory via \"mshta.exe\" or PowerShell.",
+      "passage": "Otherwise, it directly reaches out to the URL using \"mshta.exe.\" CountLoader is equipped to profile the compromised host and fetch the next-stage payload. The newest version of the malware adds capabilities to propagate via removable USB drives and execute the malware directly in memory via \"mshta.exe\" or PowerShell. The complete list of supported features is as follows- Download an executable from a provided URL and execute it. Download a ZIP archive from a provided URL and executes either a Python-based module or an EXE file present within it."
+    },
+    {
+      "technique_id": "T1027.009",
+      "name": "Embedded Payloads",
+      "definition": "Adversaries may embed payloads within other files to conceal malicious content from defenses.",
+      "evidence": "This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload.",
+      "passage": "YouTube Ghost Network Delivers GachiLoader: The disclosure comes as Check Point disclosed details of a new, heavily obfuscated JavaScript malware loader dubbed GachiLoader that's written in Node.js. The malware is distributed by means of the YouTube Ghost Network, a network of compromised YouTube accounts that engage in malware distribution. \"One variant of GachiLoader deploys a second-stage malware, Kidkadi, that implements a novel technique for Portable Executable (PE) injection,\" security researchers Sven Rath and Jaromír Hořejší said. \"This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload.\" As many as 100 YouTube videos have been flagged as part of the campaign, amassing approximately 220,000 views. These videos were uploaded from 39 compromised accounts, with the first video dating back to December 22, 2024."
+    },
+    {
+      "technique_id": "T1218.011",
+      "name": "Rundll32",
+      "definition": "Adversaries may abuse rundll32.exe to proxy execution of malicious code.",
+      "evidence": "Download a DLL from a provided URL and run it via \"rundll32.exe\".",
+      "passage": "Download an executable from a provided URL and execute it. Download a ZIP archive from a provided URL and executes either a Python-based module or an EXE file present within it. Download a DLL from a provided URL and run it via \"rundll32.exe\". Download an MSI installer package and install it. Remove a scheduled task used by the loader. Collect and exfiltrate extensive system information."
+    },
+    {
+      "technique_id": "T1548.002",
+      "name": "Bypass User Account Control",
+      "definition": "Adversaries may bypass UAC mechanisms to elevate process privileges on system.",
+      "evidence": "execution fails, it attempts to start itself with admin privileges, which, in turn, triggers a User Account Control (UAC) prompt.",
+      "passage": "Like other loaders, GachiLoader is used to deploy additional payloads to an infected machine, while simultaneously performing a series of anti-analysis checks to fly under the radar. It also verifies if it's running in an elevated context by executing the \"net session\" command. In the event the execution fails, it attempts to start itself with admin privileges, which, in turn, triggers a User Account Control (UAC) prompt. There are high chances that the victim will allow it to continue, as the malware is likely to be distributed through fake installers for popular software, as outlined in the case of CountLoader. In the last phase, the malware attempts to kill \"SecHealthUI.exe,\" a process associated with Microsoft Defender, and configures Defender exclusions to avoid the security solution from flagging malicious payloads staged in certain folders (e.g., C:\\Users\\, C:\\ProgramData\\, and C:\\Windows\\). GachiLoader then proceeds to either directly fetch the final payload from a remote URL or employ another loader named \"kidkadi.node,\" which then loads the main malware by abusing Vectored Exception Handling."
+    },
+    {
+      "technique_id": "T1059.001",
+      "name": "PowerShell",
+      "definition": "Adversaries may abuse PowerShell commands and scripts for execution. PowerShell is a powerful interactive command-line interface and scripting environment included in the Windows operating system.",
+      "evidence": "Execute a remote PowerShell payload in memory.",
+      "passage": "Spread via removable media by creating malicious shortcuts (LNK) next to their hidden original counterparts that, when launched, execute the original file and run the malware via \"mshta.exe\" with a C2 parameter. Directly launch \"mshta.exe\" against a provided URL. Execute a remote PowerShell payload in memory. In the attack chain observed by Cyderes, the final payload deployed by the CountLoader is an information stealer known as ACR Stealer, which is equipped to harvest sensitive data from infected hosts. \"This campaign highlights CountLoader's ongoing evolution and increased sophistication, reinforcing the need for proactive detection and layered defense strategies,\" Cyderes said. \"Its ability to deliver ACR Stealer through a multi-stage process starting from Python library tampering to in-memory shellcode unpacking highlights a growing trend of signed binary abuse and fileless execution tactics.\""
+    },
+    {
+      "technique_id": "T1566.001",
+      "name": "Spearphishing Attachment",
+      "definition": "Adversaries may send spearphishing emails with a malicious attachment in an attempt to gain access to victim systems. Spearphishing attachment is a specific variant of spearphishing.",
+      "evidence": "...Word, which causes them to be redirected to a MediaFire link hosting a malicious ZIP archive...",
+      "passage": "CountLoader was previously documented by both Fortinet and Silent Push, detailing the loader's ability to push payloads like Cobalt Strike, AdaptixC2, PureHVNC RAT, Amatera Stealer, and PureMiner. The loader has been detected in the wild since at least June 2025. The latest attack chain begins when unsuspecting users attempt to download cracked versions of legitimate software like Microsoft Word, which causes them to be redirected to a MediaFire link hosting a malicious ZIP archive, which contains an encrypted ZIP file and a Microsoft Word document with the password to open the second archive. Present within the ZIP file is a renamed legitimate Python interpreter (\"Setup.exe\") that has been configured to execute a malicious command to retrieve CountLoader 3.2 from a remote server using \"mshta.exe.\" To establish persistence, the malware creates a scheduled task that mimics Google by using the name \"GoogleTaskSystem136.0.7023.12\" along with an identifier-like string. It's configured to run every 30 minutes for 10 years by invoking \"mshta.exe\" with a fallback domain."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "definition": "Adversaries may transfer tools or other files from an external system into a compromised environment.",
+      "evidence": "Download a ZIP archive from a provided URL and executes either a Python-based module or an EXE file present within",
+      "passage": "The newest version of the malware adds capabilities to propagate via removable USB drives and execute the malware directly in memory via \"mshta.exe\" or PowerShell. The complete list of supported features is as follows- Download an executable from a provided URL and execute it. Download a ZIP archive from a provided URL and executes either a Python-based module or an EXE file present within it. Download a DLL from a provided URL and run it via \"rundll32.exe\". Download an MSI installer package and install it."
+    },
+    {
+      "technique_id": "T1005",
+      "name": "Data from Local System",
+      "definition": "Adversaries may search local system sources, such as file systems, configuration files, local databases, virtual machine files, or process memory, to find files of interest and sensitive data prior...",
+      "evidence": "final payload deployed by the CountLoader is an information stealer known as ACR Stealer, which is equipped to harvest sensitive",
+      "passage": "Spread via removable media by creating malicious shortcuts (LNK) next to their hidden original counterparts that, when launched, execute the original file and run the malware via \"mshta.exe\" with a C2 parameter. Directly launch \"mshta.exe\" against a provided URL. Execute a remote PowerShell payload in memory. In the attack chain observed by Cyderes, the final payload deployed by the CountLoader is an information stealer known as ACR Stealer, which is equipped to harvest sensitive data from infected hosts. \"This campaign highlights CountLoader's ongoing evolution and increased sophistication, reinforcing the need for proactive detection and layered defense strategies,\" Cyderes said. \"Its ability to deliver ACR Stealer through a multi-stage process starting from Python library tampering to in-memory shellcode unpacking highlights a growing trend of signed binary abuse and fileless execution tactics.\""
+    },
+    {
+      "technique_id": "T1070.009",
+      "name": "Clear Persistence",
+      "definition": "Adversaries may clear artifacts associated with previously established persistence on a host system to remove evidence of their activity.",
+      "evidence": "Remove a scheduled task used by the loader.",
+      "passage": "Download a DLL from a provided URL and run it via \"rundll32.exe\". Download an MSI installer package and install it. Remove a scheduled task used by the loader. Collect and exfiltrate extensive system information. Spread via removable media by creating malicious shortcuts (LNK) next to their hidden original counterparts that, when launched, execute the original file and run the malware via \"mshta.exe\" with a C2 parameter. Directly launch \"mshta.exe\" against a provided URL."
+    },
+    {
+      "technique_id": "T1055.002",
+      "name": "Portable Executable Injection",
+      "definition": "Adversaries may inject portable executables (PE) into processes in order to evade process-based defenses as well as possibly elevate privileges.",
+      "evidence": "This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload.",
+      "passage": "YouTube Ghost Network Delivers GachiLoader: The disclosure comes as Check Point disclosed details of a new, heavily obfuscated JavaScript malware loader dubbed GachiLoader that's written in Node.js. The malware is distributed by means of the YouTube Ghost Network, a network of compromised YouTube accounts that engage in malware distribution. \"One variant of GachiLoader deploys a second-stage malware, Kidkadi, that implements a novel technique for Portable Executable (PE) injection,\" security researchers Sven Rath and Jaromír Hořejší said. \"This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload.\" As many as 100 YouTube videos have been flagged as part of the campaign, amassing approximately 220,000 views. These videos were uploaded from 39 compromised accounts, with the first video dating back to December 22, 2024."
+    },
+    {
+      "technique_id": "T1562.001",
+      "name": "Disable or Modify Tools",
+      "definition": "Adversaries may modify and/or disable security tools to avoid possible detection of their malware/tools and activities.",
+      "evidence": "last phase, the malware attempts to kill \"SecHealthUI.exe,\" a process associated with Microsoft Defender, and configures Defender exclusions to avoid",
+      "passage": "In the event the execution fails, it attempts to start itself with admin privileges, which, in turn, triggers a User Account Control (UAC) prompt. There are high chances that the victim will allow it to continue, as the malware is likely to be distributed through fake installers for popular software, as outlined in the case of CountLoader. In the last phase, the malware attempts to kill \"SecHealthUI.exe,\" a process associated with Microsoft Defender, and configures Defender exclusions to avoid the security solution from flagging malicious payloads staged in certain folders (e.g., C:\\Users\\, C:\\ProgramData\\, and C:\\Windows\\). GachiLoader then proceeds to either directly fetch the final payload from a remote URL or employ another loader named \"kidkadi.node,\" which then loads the main malware by abusing Vectored Exception Handling. \"The threat actor behind GachiLoader demonstrated proficiency with Windows internals, coming up with a new variation of a known technique,\" Check Point said. \"This highlights the need for security researchers to stay up-to-date with malware techniques such as PE injections and to proactively look for new ways in which malware authors try to evade detection.\""
+    },
+    {
+      "technique_id": "T1518.001",
+      "name": "Security Software Discovery",
+      "definition": "Adversaries may attempt to get a listing of security software, configurations, defensive tools, and sensors that are installed on a system or in a cloud environment.",
+      "evidence": "checks if CrowdStrike's Falcon security tool is installed on the host by querying the antivirus list via Windows Management Instrumentation",
+      "passage": "To establish persistence, the malware creates a scheduled task that mimics Google by using the name \"GoogleTaskSystem136.0.7023.12\" along with an identifier-like string. It's configured to run every 30 minutes for 10 years by invoking \"mshta.exe\" with a fallback domain. It also checks if CrowdStrike's Falcon security tool is installed on the host by querying the antivirus list via Windows Management Instrumentation (WMI). If the service is detected, the persistence command is tweaked to \"cmd.exe /c start /b mshta.exe <URL>.\" Otherwise, it directly reaches out to the URL using \"mshta.exe.\" CountLoader is equipped to profile the compromised host and fetch the next-stage payload."
+    },
+    {
+      "technique_id": "T1560.001",
+      "name": "Archive via Utility",
+      "definition": "Adversaries may use utilities to compress and/or encrypt collected data prior to exfiltration.",
+      "evidence": "Download a ZIP archive from a provided URL and executes either a Python-based module or an EXE file present within",
+      "passage": "The newest version of the malware adds capabilities to propagate via removable USB drives and execute the malware directly in memory via \"mshta.exe\" or PowerShell. The complete list of supported features is as follows- Download an executable from a provided URL and execute it. Download a ZIP archive from a provided URL and executes either a Python-based module or an EXE file present within it. Download a DLL from a provided URL and run it via \"rundll32.exe\". Download an MSI installer package and install it."
+    },
+    {
+      "technique_id": "T1059.003",
+      "name": "Windows Command Shell",
+      "definition": "Adversaries may abuse the Windows command shell for execution. The Windows command shell (cmd) is the primary command prompt on Windows systems.",
+      "evidence": "If the service is detected, the persistence command is tweaked to \"cmd.exe /c start /b mshta.exe <URL>.\"",
+      "passage": "To establish persistence, the malware creates a scheduled task that mimics Google by using the name \"GoogleTaskSystem136.0.7023.12\" along with an identifier-like string. It's configured to run every 30 minutes for 10 years by invoking \"mshta.exe\" with a fallback domain. It also checks if CrowdStrike's Falcon security tool is installed on the host by querying the antivirus list via Windows Management Instrumentation (WMI). If the service is detected, the persistence command is tweaked to \"cmd.exe /c start /b mshta.exe <URL>.\" Otherwise, it directly reaches out to the URL using \"mshta.exe.\" CountLoader is equipped to profile the compromised host and fetch the next-stage payload."
+    },
+    {
+      "technique_id": "T1082",
+      "name": "System Information Discovery",
+      "definition": "An adversary may attempt to get detailed information about the operating system and hardware, including version, patches, hotfixes, service packs, and architecture.",
+      "evidence": "Collect and exfiltrate extensive system information.",
+      "passage": "Download a DLL from a provided URL and run it via \"rundll32.exe\". Download an MSI installer package and install it. Remove a scheduled task used by the loader. Collect and exfiltrate extensive system information. Spread via removable media by creating malicious shortcuts (LNK) next to their hidden original counterparts that, when launched, execute the original file and run the malware via \"mshta.exe\" with a C2 parameter. Directly launch \"mshta.exe\" against a provided URL."
+    },
+    {
+      "technique_id": "T1106",
+      "name": "Native API",
+      "definition": "Adversaries may interact with the native OS application programming interface (API) to execute behaviors.",
+      "evidence": "threat actor behind GachiLoader demonstrated proficiency with Windows internals, coming up with a new variation of a known technique,\" Check",
+      "passage": "In the last phase, the malware attempts to kill \"SecHealthUI.exe,\" a process associated with Microsoft Defender, and configures Defender exclusions to avoid the security solution from flagging malicious payloads staged in certain folders (e.g., C:\\Users\\, C:\\ProgramData\\, and C:\\Windows\\). GachiLoader then proceeds to either directly fetch the final payload from a remote URL or employ another loader named \"kidkadi.node,\" which then loads the main malware by abusing Vectored Exception Handling. \"The threat actor behind GachiLoader demonstrated proficiency with Windows internals, coming up with a new variation of a known technique,\" Check Point said. \"This highlights the need for security researchers to stay up-to-date with malware techniques such as PE injections and to proactively look for new ways in which malware authors try to evade detection.\""
+    },
+    {
+      "technique_id": "T1027.002",
+      "name": "Software Packing",
+      "definition": "Adversaries may perform software packing or virtual machine software protection to conceal their code. Software packing is a method of compressing or encrypting an executable.",
+      "evidence": "renamed legitimate Python interpreter (\"Setup.exe\") that has been configured to execute a malicious command to retrieve CountLoader 3.2 from a",
+      "passage": "CountLoader was previously documented by both Fortinet and Silent Push, detailing the loader's ability to push payloads like Cobalt Strike, AdaptixC2, PureHVNC RAT, Amatera Stealer, and PureMiner. The loader has been detected in the wild since at least June 2025. The latest attack chain begins when unsuspecting users attempt to download cracked versions of legitimate software like Microsoft Word, which causes them to be redirected to a MediaFire link hosting a malicious ZIP archive, which contains an encrypted ZIP file and a Microsoft Word document with the password to open the second archive. Present within the ZIP file is a renamed legitimate Python interpreter (\"Setup.exe\") that has been configured to execute a malicious command to retrieve CountLoader 3.2 from a remote server using \"mshta.exe.\" To establish persistence, the malware creates a scheduled task that mimics Google by using the name \"GoogleTaskSystem136.0.7023.12\" along with an identifier-like string. It's configured to run every 30 minutes for 10 years by invoking \"mshta.exe\" with a fallback domain."
+    }
+  ],
+  "verdicts": {
+    "T1586": {
+      "verified": false,
+      "reason": "Compromised accounts used for uploading videos, not for targeting."
+    },
+    "T1053.005": {
+      "verified": false,
+      "reason": "Scheduled task mimics Google, not for initial or recurring execution of malicious code."
+    },
+    "T1218.005": {
+      "verified": true,
+      "reason": "Executes malicious command via mshta.exe."
+    },
+    "T1091": {
+      "verified": false,
+      "reason": "Executes malware directly in memory, not via removable media."
+    },
+    "T1027.009": {
+      "verified": true,
+      "reason": "Loads a legitimate DLL and abuses Vectored Exception Handling to replace it with a malicious payload."
+    },
+    "T1218.011": {
+      "verified": true,
+      "reason": "Download a DLL and run it via rundll32.exe"
+    },
+    "T1548.002": {
+      "verified": false,
+      "reason": "Triggers UAC prompt, not bypasses it"
+    },
+    "T1059.001": {
+      "verified": false,
+      "reason": "Executes a remote PowerShell payload, not abuses PowerShell"
+    },
+    "T1566.001": {
+      "verified": true,
+      "reason": "Redirects to a malicious ZIP archive containing a Word document"
+    },
+    "T1105": {
+      "verified": true,
+      "reason": "Downloads a ZIP archive and executes an EXE file within it"
+    },
+    "T1005": {
+      "verified": true,
+      "reason": "Harvests sensitive data from infected hosts"
+    },
+    "T1070.009": {
+      "verified": true,
+      "reason": "Removes a scheduled task used by the loader"
+    },
+    "T1055.002": {
+      "verified": true,
+      "reason": "Uses PE injection with Vectored Exception Handling"
+    },
+    "T1562.001": {
+      "verified": true,
+      "reason": "Kills SecHealthUI.exe and configures Defender exclusions"
+    },
+    "T1518.001": {
+      "verified": true,
+      "reason": "Checks for CrowdStrike's Falcon security tool"
+    },
+    "T1560.001": {
+      "verified": false,
+      "reason": "Describes downloading and executing, not compressing or encrypting data."
+    },
+    "T1059.003": {
+      "verified": false,
+      "reason": "Describes tweaking persistence command, not using cmd.exe for execution."
+    },
+    "T1082": {
+      "verified": true,
+      "reason": "Collects and exfiltrates extensive system information."
+    },
+    "T1106": {
+      "verified": false,
+      "reason": "Describes proficiency with Windows internals, not using native APIs."
+    },
+    "T1027.002": {
+      "verified": false,
+      "reason": "Describes renaming and executing a Python interpreter, not packing or encrypting an executable."
+    }
+  },
+  "seconds": 174.9
+}

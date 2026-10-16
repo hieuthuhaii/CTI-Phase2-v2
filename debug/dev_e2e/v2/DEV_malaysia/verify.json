@@ -1,0 +1,184 @@
+{
+  "floor": 0.0,
+  "items": [
+    {
+      "technique_id": "T1033",
+      "name": "System Owner/User Discovery",
+      "definition": "Adversaries may attempt to identify the primary user, currently logged in user, set of users that commonly uses a system, or whether a user is actively using the system.",
+      "evidence": "System and user discovery.",
+      "passage": "Both the payload staging server and the second stage infrastructure use dynamic DNS: This payload supports the following capabilities: Basic anti-debug checks. System and user discovery. Execution via command line. File discovery, upload, and download. Persistence via run registry."
+    },
+    {
+      "technique_id": "T1574.008",
+      "name": "Path Interception by Search Order Hijacking",
+      "definition": "Adversaries may execute their own malicious payloads by hijacking the search order used to load other programs.",
+      "evidence": "LogiMail.dll if found in the same directory. Forms of DLL search-order hijacking can be used with many third-party software applications.",
+      "passage": "The embedded DLLs, sl1.tmp and sl2.tmp, have very limited functionality — exporting the RCP and RCT functions. The RCP function implements the WinExec method to execute commands where the RCT function uses the URLDownloadToFileA method to download a file from a specified URL. LogiMailApp.exe, which is downloaded by sl1.tmp and executed by sl2.tmp, is vulnerable to a form of DLL search-order hijacking called side-loading, which automatically searches for and executes LogiMail.dll if found in the same directory. Forms of DLL search-order hijacking can be used with many third-party software applications. In this case, search-order hijacking was used to load a backdoor that exports the following notable functions: The adversary-created binary LogiMail.dll exports the function DllGetClassObject that contains critical logic for the execution flow of this sample: Download an AES-encrypted second stage object to %TEMP%~liseces1.pcs."
+    },
+    {
+      "technique_id": "T1574.001",
+      "name": "DLL",
+      "definition": "Adversaries may abuse dynamic-link library files (DLLs) in order to achieve persistence, escalate privileges, and evade defenses.",
+      "evidence": "has recently focused on an activity group that leveraged remote templates, VBA code evasion, and DLL side-loading techniques.",
+      "passage": "The Elastic Security Intelligence & Analytics Team researches adversary innovations of many kinds, and has recently focused on an activity group that leveraged remote templates, VBA code evasion, and DLL side-loading techniques. Based on code similarity and shared tactics, techniques, and procedures (TTPs), the team assessed this activity to be possibly linked to a Chinese-based group known as APT40, or Leviathan. The group’s campaign appears to target Malaysian government officials with a lure regarding the 2020 Malaysian political crisis. To initiate their advanced persistent threat (APT) campaign, the group likely delivered a Microsoft Word document as a phishing lure attachment."
+    },
+    {
+      "technique_id": "T1566",
+      "name": "Phishing",
+      "definition": "Adversaries may send phishing messages to gain access to victim systems. All forms of phishing are electronically delivered social engineering. Phishing can be targeted, known as spearphishing.",
+      "evidence": "initiate their advanced persistent threat (APT) campaign, the group likely delivered a Microsoft Word document as a phishing lure attachment.",
+      "passage": "The Elastic Security Intelligence & Analytics Team researches adversary innovations of many kinds, and has recently focused on an activity group that leveraged remote templates, VBA code evasion, and DLL side-loading techniques. Based on code similarity and shared tactics, techniques, and procedures (TTPs), the team assessed this activity to be possibly linked to a Chinese-based group known as APT40, or Leviathan. The group’s campaign appears to target Malaysian government officials with a lure regarding the 2020 Malaysian political crisis. To initiate their advanced persistent threat (APT) campaign, the group likely delivered a Microsoft Word document as a phishing lure attachment. The image used in the lure (Figure 2) appears to be crafted from a broadcast announcement shared by a Malaysian blogger (Figure 1). The lure image includes the same broadcast time, but the date and speech topic are removed."
+    },
+    {
+      "technique_id": "T1070.004",
+      "name": "File Deletion",
+      "definition": "Adversaries may delete files left behind by the actions of their intrusion activity.",
+      "evidence": "decrypted second stage backdoor is mapped into memory and then its original entry point (OEP) is called, thus bypassing successful",
+      "passage": "Derive a 128-bit AES key and initialization vector from SHA256 of a hardcoded string. Read and decrypt %TEMP%~liseces1.pcs in memory using the ReadFile and CryptDecrypt functions. Delete %TEMP%~liseces1.pcs from disk. The decrypted second stage backdoor is mapped into memory and then its original entry point (OEP) is called, thus bypassing successful detections based on file system scanning. Both the payload staging server and the second stage infrastructure use dynamic DNS: This payload supports the following capabilities: Basic anti-debug checks."
+    },
+    {
+      "technique_id": "T1137.001",
+      "name": "Office Template Macros",
+      "definition": "Adversaries may abuse Microsoft Office templates to obtain persistence on a compromised system.",
+      "evidence": "The remote template executes VBA macro code.",
+      "passage": "Once this attachment is opened, a decoy document is presented while behind the scenes, taking the following actions: The lure document downloads the remote template RemoteLoad.dotm. The remote template executes VBA macro code. The VBA macro code unpacks and executes two embedded base64-encoded DLLs (sl1.tmp and sl2.tmp) to c:\\users\\public\\. This technique is known as template injection, which you may recall from our Playing defense against Gamaredon Group blog post. This an effective approach used by adversaries to bypass perimeter controls such as email gateways."
+    },
+    {
+      "technique_id": "T1071.004",
+      "name": "DNS",
+      "definition": "Adversaries may communicate using the Domain Name System (DNS) application layer protocol to avoid detection/network filtering by blending in with existing traffic.",
+      "evidence": "Both the payload staging server and the second stage infrastructure use dynamic DNS: This payload supports the following capabilities:",
+      "passage": "Delete %TEMP%~liseces1.pcs from disk. The decrypted second stage backdoor is mapped into memory and then its original entry point (OEP) is called, thus bypassing successful detections based on file system scanning. Both the payload staging server and the second stage infrastructure use dynamic DNS: This payload supports the following capabilities: Basic anti-debug checks. System and user discovery. Execution via command line."
+    },
+    {
+      "technique_id": "T1590.002",
+      "name": "DNS",
+      "definition": "Adversaries may gather information about the victim's DNS that can be used during targeting.",
+      "evidence": "Both the payload staging server and the second stage infrastructure use dynamic DNS: This payload supports the following capabilities:",
+      "passage": "Delete %TEMP%~liseces1.pcs from disk. The decrypted second stage backdoor is mapped into memory and then its original entry point (OEP) is called, thus bypassing successful detections based on file system scanning. Both the payload staging server and the second stage infrastructure use dynamic DNS: This payload supports the following capabilities: Basic anti-debug checks. System and user discovery. Execution via command line."
+    },
+    {
+      "technique_id": "T1007",
+      "name": "System Service Discovery",
+      "definition": "Adversaries may try to gather information about registered local system services.",
+      "evidence": "System and user discovery.",
+      "passage": "Both the payload staging server and the second stage infrastructure use dynamic DNS: This payload supports the following capabilities: Basic anti-debug checks. System and user discovery. Execution via command line. File discovery, upload, and download. Persistence via run registry."
+    },
+    {
+      "technique_id": "T1566.001",
+      "name": "Spearphishing Attachment",
+      "definition": "Adversaries may send spearphishing emails with a malicious attachment in an attempt to gain access to victim systems. Spearphishing attachment is a specific variant of spearphishing.",
+      "evidence": "initiate their advanced persistent threat (APT) campaign, the group likely delivered a Microsoft Word document as a phishing lure attachment.",
+      "passage": "The Elastic Security Intelligence & Analytics Team researches adversary innovations of many kinds, and has recently focused on an activity group that leveraged remote templates, VBA code evasion, and DLL side-loading techniques. Based on code similarity and shared tactics, techniques, and procedures (TTPs), the team assessed this activity to be possibly linked to a Chinese-based group known as APT40, or Leviathan. The group’s campaign appears to target Malaysian government officials with a lure regarding the 2020 Malaysian political crisis. To initiate their advanced persistent threat (APT) campaign, the group likely delivered a Microsoft Word document as a phishing lure attachment. The image used in the lure (Figure 2) appears to be crafted from a broadcast announcement shared by a Malaysian blogger (Figure 1). The lure image includes the same broadcast time, but the date and speech topic are removed."
+    },
+    {
+      "technique_id": "T1573.001",
+      "name": "Symmetric Cryptography",
+      "definition": "Adversaries may employ a known symmetric encryption algorithm to conceal command and control traffic rather than relying on any inherent protections provided by a communication protocol.",
+      "evidence": "Encrypt C2 traffic using same AES key.",
+      "passage": "File discovery, upload, and download. Persistence via run registry. Encrypt C2 traffic using same AES key. Earlier in the year, the Malaysian Computer Emergency Response Team (MyCERT) issued an advisory related to espionage activity targeting their country. The report listed different TTPs and included multiple samples and other technical indicators that align with a threat group known as APT40/Leviathan. At a high level, this sample follows the continued trend of targeting Malaysian victims using specific TTPs such as remote templates, employing macros, using DLL side-loading techniques, and leveraging an in-memory implant with dynamic DNS for command and control."
+    },
+    {
+      "technique_id": "T1568",
+      "name": "Dynamic Resolution",
+      "definition": "Adversaries may dynamically establish connections to command and control infrastructure to evade common detections and remediations.",
+      "evidence": "Both the payload staging server and the second stage infrastructure use dynamic DNS: This payload supports the following capabilities:",
+      "passage": "Delete %TEMP%~liseces1.pcs from disk. The decrypted second stage backdoor is mapped into memory and then its original entry point (OEP) is called, thus bypassing successful detections based on file system scanning. Both the payload staging server and the second stage infrastructure use dynamic DNS: This payload supports the following capabilities: Basic anti-debug checks. System and user discovery. Execution via command line."
+    },
+    {
+      "technique_id": "T1005",
+      "name": "Data from Local System",
+      "definition": "Adversaries may search local system sources, such as file systems, configuration files, local databases, virtual machine files, or process memory, to find files of interest and sensitive data prior...",
+      "evidence": "The lure document downloads the remote template RemoteLoad.dotm",
+      "passage": "The image used in the lure (Figure 2) appears to be crafted from a broadcast announcement shared by a Malaysian blogger (Figure 1). The lure image includes the same broadcast time, but the date and speech topic are removed. Once this attachment is opened, a decoy document is presented while behind the scenes, taking the following actions: The lure document downloads the remote template RemoteLoad.dotm. The remote template executes VBA macro code. The VBA macro code unpacks and executes two embedded base64-encoded DLLs (sl1.tmp and sl2.tmp) to c:\\users\\public\\."
+    },
+    {
+      "technique_id": "T1620",
+      "name": "Reflective Code Loading",
+      "definition": "Adversaries may reflectively load code into a process in order to conceal the execution of malicious payloads.",
+      "evidence": "and the second DLL (sl2.tmp) is used to execute LogiMailApp.exe, which automatically attempts to execute LogiMail.dll due to an inherent",
+      "passage": "This technique is known as template injection, which you may recall from our Playing defense against Gamaredon Group blog post. This an effective approach used by adversaries to bypass perimeter controls such as email gateways. Both embedded DLLs (sl1.tmp and sl2.tmp) are similar and export the same function names: RCT and RCP. The first DLL (sl1.tmp) is used to download a benign executable called LogiMailApp.exe and an associated library LogiMail.dll, and the second DLL (sl2.tmp) is used to execute LogiMailApp.exe, which automatically attempts to execute LogiMail.dll due to an inherent DLL search order vulnerability we’ll cover shortly. Table 1: Dropped files metadata This implementation stood out to our researchers due to a behavioral idiosyncrasy: The Microsoft Office application winword.exe loads sl1.tmp and sl2.tmp DLLs uses the LoadLibraryA method, which is moderately rare."
+    },
+    {
+      "technique_id": "T1129",
+      "name": "Shared Modules",
+      "definition": "Adversaries may execute malicious payloads via loading shared modules.",
+      "evidence": "The adversary-created binary LogiMail.dll exports the function DllGetClassObject that contains critical logic for the execution flow of this sample",
+      "passage": "LogiMailApp.exe, which is downloaded by sl1.tmp and executed by sl2.tmp, is vulnerable to a form of DLL search-order hijacking called side-loading, which automatically searches for and executes LogiMail.dll if found in the same directory. Forms of DLL search-order hijacking can be used with many third-party software applications. In this case, search-order hijacking was used to load a backdoor that exports the following notable functions: The adversary-created binary LogiMail.dll exports the function DllGetClassObject that contains critical logic for the execution flow of this sample: Download an AES-encrypted second stage object to %TEMP%~liseces1.pcs. Derive a 128-bit AES key and initialization vector from SHA256 of a hardcoded string. Read and decrypt %TEMP%~liseces1.pcs in memory using the ReadFile and CryptDecrypt functions."
+    },
+    {
+      "technique_id": "T1083",
+      "name": "File and Directory Discovery",
+      "definition": "Adversaries may enumerate files and directories or may search in specific locations of a host or network share for certain information within a file system.",
+      "evidence": "The lure document downloads the remote template RemoteLoad.dotm",
+      "passage": "The image used in the lure (Figure 2) appears to be crafted from a broadcast announcement shared by a Malaysian blogger (Figure 1). The lure image includes the same broadcast time, but the date and speech topic are removed. Once this attachment is opened, a decoy document is presented while behind the scenes, taking the following actions: The lure document downloads the remote template RemoteLoad.dotm. The remote template executes VBA macro code. The VBA macro code unpacks and executes two embedded base64-encoded DLLs (sl1.tmp and sl2.tmp) to c:\\users\\public\\."
+    }
+  ],
+  "verdicts": {
+    "T1033": {
+      "verified": true,
+      "reason": "System and user discovery supports the technique."
+    },
+    "T1574.008": {
+      "verified": true,
+      "reason": "DLL search-order hijacking to load a backdoor supports the technique."
+    },
+    "T1574.001": {
+      "verified": false,
+      "reason": "The evidence only mentions DLL side-loading techniques without showing the actual execution of such a technique."
+    },
+    "T1566": {
+      "verified": true,
+      "reason": "Delivering a Microsoft Word document as a phishing lure attachment supports the technique."
+    },
+    "T1070.004": {
+      "verified": false,
+      "reason": "The evidence describes file deletion to bypass detections, not the deletion of files left behind by intrusion activity."
+    },
+    "T1137.001": {
+      "verified": true,
+      "reason": "Executes VBA macro code from remote template."
+    },
+    "T1071.004": {
+      "verified": false,
+      "reason": "Describes dynamic DNS usage, not DNS communication."
+    },
+    "T1590.002": {
+      "verified": false,
+      "reason": "Describes dynamic DNS usage, not DNS information gathering."
+    },
+    "T1007": {
+      "verified": true,
+      "reason": "Performs system and user discovery."
+    },
+    "T1566.001": {
+      "verified": true,
+      "reason": "Delivers a Microsoft Word document as a phishing lure attachment."
+    },
+    "T1573.001": {
+      "verified": true,
+      "reason": "Encrypts C2 traffic using AES, matching the technique definition."
+    },
+    "T1568": {
+      "verified": false,
+      "reason": "Describes dynamic DNS usage, not dynamic resolution of C2 connections."
+    },
+    "T1005": {
+      "verified": false,
+      "reason": "Downloads a remote template, not searching local system sources."
+    },
+    "T1620": {
+      "verified": true,
+      "reason": "Reflectively loads DLLs into LogiMailApp.exe, matching the technique definition."
+    },
+    "T1129": {
+      "verified": true,
+      "reason": "Executes LogiMail.dll via side-loading, matching the technique definition."
+    },
+    "T1083": {
+      "verified": false,
+      "reason": "downloads a remote template, not enumerating files and directories"
+    }
+  },
+  "seconds": 116.4
+}
