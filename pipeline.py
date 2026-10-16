@@ -9,7 +9,7 @@ Raw CTI report
     -> Entity extraction
     -> MITRE ATT&CK RAG retrieval
     -> LLM initial STIX draft
-    -> UUIDv4 normalization + reference rewrite
+    -> deterministic UUIDv5 IDs + reference rewrite
     -> Deterministic normalization/post-processing
     -> Layered validation
          -> VALID  -> final STIX
@@ -69,7 +69,7 @@ from entity_extractor import extract_entities
 from normalizer import normalize_bundle
 from rag import retrieve_context
 from repair import repair_stix
-from uuid_generator import repair_ids_with_map
+from uuid_generator import repair_ids_with_map, report_key_from_text
 from validator import (
     ValidationReport,
     load_schema,
@@ -1053,11 +1053,12 @@ def run_pipeline(
 
             print_stage(
                 5,
-                "Normalizing UUIDv4 IDs and references...",
+                "Assigning deterministic UUIDv5 IDs and rewriting references...",
             )
 
             uuid_bundle, id_map = repair_ids_with_map(
                 draft,
+                report_key=report_key_from_text(report_text),
                 preserve_valid_ids=True,
                 strict_duplicates=True,
                 strict_project_types=True,
