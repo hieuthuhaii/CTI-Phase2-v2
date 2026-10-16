@@ -1,0 +1,89 @@
+# Tổng hợp: baseline gốc so với bản cuối
+
+Cập nhật: 2026-10-16. Dữ liệu: benchmark GT v2 (`data/manifest.json`, `data/ground_truth/P01-P10.json`),
+gồm 10 bài positive, 69 kỹ thuật strict, và N01 làm negative control. Knowledge base: MITRE ATT&CK
+Enterprise 18.1. LLM: qwen2.5:7b qua Ollama, temperature 0, chế độ `extract`.
+
+## 1. Hai phiên bản
+
+| Thành phần | Baseline gốc | Bản cuối |
+|---|---|---|
+| RAG sinh candidate | `rag.py` (Table 5): chunk 2 câu → MiniLM top-3 trường → relationship resolution | `rag_multigran.py`: query theo chunk + câu + mệnh đề → CrossEncoder `BAAI/bge-reranker-base` → top-3 **kỹ thuật** mỗi chunk |
+| Prompt Qwen xác minh ATT&CK | `prompt_attack_batch.txt` | `prompt_attack_batch_v2.txt` (trích evidence trước, trường `shows`, danh sách "không phải evidence", quy tắc theo nhóm kỹ thuật) |
+| Kiểm tra evidence bằng Python | Bản cũ | `ATTACK_EVIDENCE_WINDOW`, `ATTACK_T1105_VERB_GUARD`, `ATTACK_RESDEV_GUARD` = 1 |
+| Độ bền LLM | Lỗi lặp từ làm mất cả bài (P10) | Thử lại với `repeat_penalty` (`OLLAMA_REPEAT_RETRY`); metadata lỗi vẫn chạy tiếp ATT&CK |
+
+Các bước sau Qwen (dựng STIX, UUID, chuẩn hóa, validate) giống nhau.
+
+## 2. Kết quả tầng candidate (trước Qwen)
+
+| Chỉ số | Baseline gốc | Bản cuối |
+|---|---|---|
+| Candidate recall (micro) | 47,8% | **62,3%** |
+| Evidence-aligned recall (micro) | 30,4% (21/69) | **47,8% (33/69)** |
+| Evidence-aligned recall (macro) | 25,6% | **44,3%** |
+| Số candidate trung bình mỗi bài | 20,4 | 25,9 |
+| N01: số candidate | 34 | 38 |
+
+McNemar (từng kỹ thuật strict, evidence-aligned): 5 so với 17, **p = 0,017**.
+Nguồn: `debug/benchmark_msmarco.json` (baseline), `debug/benchmark_bge.json` (mg_all).
+
+## 3. Kết quả cuối (sau Qwen)
+
+| Chỉ số | Baseline gốc | Bản cuối |
+|---|---|---|
+| **Recall cuối (micro)** | 26,1% (18/69) | **50,7% (35/69)** |
+| Recall cuối (macro) | 28,6% | **46,7%** |
+| Recall cuối đúng evidence | 14,5% (10/69) | **33,3% (23/69)** |
+| **Precision strict** | **28,1%** (18/64) | 23,5% (35/149) |
+| Precision lenient (tính cả review) | 28,1%* | 27,5% (41/149) |
+| **F1 (strict)** | 0,271 | **0,321** |
+| Số kỹ thuật cuối mỗi bài | 6,4 | 14,9 |
+| N01: số kỹ thuật sai | **0** | 8 |
+
+\* Baseline gốc không có kỹ thuật review nào trong kết quả cuối, nên precision lenient bằng strict (28,1%).
+
+McNemar trên kỹ thuật strict tìm được: chỉ baseline 5, chỉ bản cuối 22, **p = 0,0015**.
+Nguồn: `debug/e2e/summary.json` (baseline gốc), `debug/e2e_v2/summary.json` (bản cuối).
+
+## 4. Đóng góp của từng thay đổi vào recall cuối
+
+| Bước | Recall cuối | Precision strict |
+|---|---|---|
+| Baseline gốc | 26,1% | 28,1% |
+| + RAG mg_all + bge | 37,7% | 25,7% |
+| + sửa kiểm tra Python (phát lại offline) | 42,0% | 28,2% |
+| + prompt v2 (= bản cuối) | **50,7%** | 23,5% |
+
+## 5. Nhận xét
+
+1. Bản cuối tìm được gần **gấp đôi** số kỹ thuật đúng (35 so với 18), có ý nghĩa thống kê.
+2. Đổi lại, Qwen chấp nhận nhiều hơn: precision giảm nhẹ và N01 có 8 kỹ thuật sai. Bản cuối phù hợp
+   khi có người duyệt lại kết quả. Ở mọi phiên bản, precision vẫn thấp (khoảng 24–28%).
+3. Ở tầng candidate, pool thô của RAG đã chứa 91% kỹ thuật đúng; điểm nghẽn là bước chọn top-3
+   và bước xác minh của Qwen.
+
+## 6. Hạn chế
+
+* Bộ test nhỏ (10 bài, 69 kỹ thuật) và đã được dùng 2 lần (lượt prompt cũ và lượt prompt v2).
+* Prompt v2 được chọn trên bộ dev chỉ có 2 bài (24 kỹ thuật). GT bài Malaysian trong bộ dev vẫn là bản nháp.
+* Hybrid BM25 + dense chưa được chạy end-to-end.
+* Thời gian không so trực tiếp được: CrossEncoder chạy trên CPU (khoảng 5 phút retrieval mỗi bài,
+  so với khoảng 5 giây của baseline), và các lượt chạy có lúc dùng chung CPU với lượt khác.
+
+## 7. Chạy lại
+
+```powershell
+cd H:\CTI-Phase2-v2
+$env:HF_HUB_OFFLINE="1"; $env:PYTHONIOENCODING="utf-8"
+# Bản cuối (mg_all + bge + sửa Python + prompt v2)
+$env:ATTACK_BATCH_PROMPT_FILE="prompt_attack_batch_v2.txt"
+C:\CTI-Phase2\.venv\Scripts\python.exe e2e_eval.py --configs mg_all_bge --out-dir debug\e2e_v2
+# Baseline gốc (rag.py + prompt cũ + kiểm tra Python cũ)
+Remove-Item Env:ATTACK_BATCH_PROMPT_FILE
+$env:ATTACK_EVIDENCE_WINDOW="0"; $env:ATTACK_T1105_VERB_GUARD="0"; $env:ATTACK_RESDEV_GUARD="0"
+C:\CTI-Phase2\.venv\Scripts\python.exe e2e_eval.py --configs baseline --out-dir debug\e2e
+```
+
+Lưu ý: baseline gốc trong bảng trên được chạy trước khi có cơ chế thử lại khi lặp từ.
+P10 của baseline được chạy lại với cơ chế này (các bản sửa Python vẫn tắt).
