@@ -79,6 +79,12 @@ MG_MAX_TECHNIQUES = int(os.getenv("MG_MAX_TECHNIQUES", "6"))
 # dropped even inside the per-chunk Top-k (0 = the CrossEncoder's own 0.5 boundary).
 # None keeps the candidate-v1 behaviour.  Chosen on the dev set: precision_levers.py.
 MG_FLOOR_LOGIT = _env_float("MG_FLOOR_LOGIT")
+# Technique score.  "field": best CrossEncoder logit over the technique's pooled
+# fields (procedure examples are other actors' stories, often off-topic for the
+# report sentence).  "def_max": max(field score, CE(unit, "Name. definition")).
+# "def_only": the definition score alone ranks the techniques the dense pool found.
+MG_TECH_SCORE = os.getenv("MG_TECH_SCORE", "field").strip().lower()
+MG_DEF_CHARS = int(os.getenv("MG_DEF_CHARS", "400"))
 # Hybrid: also pool the BM25 Top-MG_FETCH_K fields of every unit and channel
 # (bm25_index.py, same field documents).  Off by default.
 MG_BM25 = _env_flag("MG_BM25", "0")
@@ -168,6 +174,26 @@ def _score_pairs(pairs: List[Tuple[str, str]]) -> List[float]:
     return [_logit_cache[(model, q, d)] for q, d in pairs]
 
 
+_definition_docs: Optional[Dict[str, str]] = None
+
+
+def definition_doc(technique: str) -> str:
+    """'Name. leading sentences of the ATT&CK description' for a live technique id."""
+    global _definition_docs
+    if _definition_docs is None:
+        _definition_docs = {}
+        for obj in (getattr(rag, "_object_index", None) or {}).values():
+            if not isinstance(obj, dict) or obj.get("type") != "attack-pattern":
+                continue
+            if obj.get("revoked") is True or obj.get("x_mitre_deprecated") is True:
+                continue
+            tid = str(rag.get_external_id(obj) or "").upper()
+            if tid:
+                text = rag._leading_sentences(rag._context_clean(obj.get("description")), MG_DEF_CHARS)
+                _definition_docs[tid] = f"{obj.get('name', '')}. {text}".strip()
+    return _definition_docs.get(technique, "")
+
+
 def reset_cross_encoder(model_name: Optional[str] = None) -> None:
     """Switch the CrossEncoder used by rag_rerank (and therefore by this layer)."""
     if model_name:
@@ -237,10 +263,13 @@ def score_chunk(
             best[owner] = (logit, unit_text)
 
     by_technique: Dict[str, Dict[str, Any]] = {}
+    technique_units: Dict[str, Dict[str, str]] = {}
     for index, entry in enumerate(entries):
         technique = rag_rerank.hit_technique(entry["hit"])
         if not technique:
             continue
+        for unit, (unit_kind, _, _) in entry["units"].items():
+            technique_units.setdefault(technique, {})[unit] = unit_kind
         logit, unit_text = best[index]
         kind, _, _ = entry["units"][unit_text]
         row = by_technique.get(technique)
@@ -258,6 +287,36 @@ def score_chunk(
             hit["query_unit"] = unit_text
             hit["query_unit_kind"] = kind
             row.update({"logit": logit, "hit": hit, "unit_kind": kind, "unit_text": unit_text})
+
+    if MG_TECH_SCORE in ("def_max", "def_only"):
+        def_pairs, def_owners = [], []
+        for technique in by_technique:
+            doc = definition_doc(technique)
+            if not doc:
+                continue
+            for unit in technique_units.get(technique, {}):
+                def_pairs.append((unit, doc))
+                def_owners.append(technique)
+        def_logits = _score_pairs(def_pairs)
+        if fetch_stats is not None:
+            fetch_stats["mg_pairs_scored"] = fetch_stats.get("mg_pairs_scored", 0) + len(def_pairs)
+        def_best: Dict[str, Tuple[float, str]] = {}
+        for (unit, _), technique, logit in zip(def_pairs, def_owners, def_logits):
+            if technique not in def_best or logit > def_best[technique][0]:
+                def_best[technique] = (logit, unit)
+        for technique, row in by_technique.items():
+            row["field_logit"] = row["logit"]
+            if technique not in def_best:
+                continue
+            logit, unit = def_best[technique]
+            row["def_logit"] = logit
+            if MG_TECH_SCORE == "def_only" or logit > row["logit"]:
+                row["logit"] = logit
+                row["unit_text"] = unit
+                row["unit_kind"] = technique_units[technique][unit]
+                row["hit"]["rerank_score"] = logit
+                row["hit"]["query_unit"] = unit
+                row["hit"]["query_unit_kind"] = row["unit_kind"]
 
     return sorted(by_technique.values(), key=lambda r: (-r["logit"], r["technique"]))
 
