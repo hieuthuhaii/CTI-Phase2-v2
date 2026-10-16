@@ -1887,6 +1887,18 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help="Print Python traceback for FAILED pipeline stages.",
     )
 
+    parser.add_argument(
+        "--profile",
+        choices=("final", "baseline"),
+        default="final",
+        help=(
+            "Configuration (profiles.py). final: multi-granularity RAG + "
+            "bge-reranker-base + score floor, prompt v2, evidence checks. "
+            "baseline: original thesis system (rag.py Table 5, prompt v1). "
+            "Default: final."
+        ),
+    )
+
     return parser
 
 
@@ -1896,6 +1908,10 @@ def build_arg_parser() -> argparse.ArgumentParser:
 
 def main() -> None:
     args = build_arg_parser().parse_args()
+
+    import profiles
+
+    active_profile = profiles.apply_profile(args.profile)
 
     if (
         args.draft_file is not None
@@ -2028,6 +2044,10 @@ def main() -> None:
     )
     print(
         f"ATT&CK            : {attack_file}"
+    )
+    print(
+        f"Profile           : {active_profile['profile']} "
+        f"(rag={active_profile['rag']}, reranker={active_profile['rerank_model']})"
     )
     print(
         f"RAG top_k         : {args.top_k}"
