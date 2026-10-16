@@ -47,3 +47,21 @@ P07 T1105, P08 T1036.004).
    có nhiều dư địa nhất (hướng 5: đầu vào tốt hơn cho CrossEncoder; hướng 6: fine-tune).
 4. BM25 xử lý được 4/6 kỹ thuật không vào pool.
 Lưu ý: đây là chẩn đoán trên bộ test; mọi thay đổi chọn theo kết quả này cần được kiểm trên bộ dev hoặc held-out.
+
+## Hướng 1: chấm điểm CrossEncoder theo định nghĩa ATT&CK (2026-10-16), không đạt
+
+`MG_TECH_SCORE` trong `rag_multigran.py` (mặc định `field`, không đổi). Đánh giá ở tầng candidate trên bộ dev
+(`ce_scoring_eval.py`, log `debug/ce_scoring_dev*.txt`). Quy tắc đặt trước: chỉ áp dụng nếu aligned recall
+trên dev tăng và số candidate tăng không quá 20%.
+
+| Chế độ | Aligned (dev, 24 GT) | Số candidate |
+|---|---|---|
+| `field` + ngưỡng 0 (hiện tại) | **18** | 69 |
+| `def_max` + ngưỡng 0 | 17 | 68 |
+| `def_only` + ngưỡng 0 | 5 | 21 |
+| `def_only`, không ngưỡng | 8 | 93 |
+
+Kết luận: `bge-reranker-base` khớp câu báo cáo cụ thể với **procedure example** (cũng là câu cụ thể) tốt hơn
+nhiều so với **định nghĩa trừu tượng** của kỹ thuật. Đổi văn bản đầu vào không sửa được nhóm B. Muốn sửa nhóm B
+cần một reranker hiểu miền CTI hơn: fine-tune trên các cặp (procedure example, kỹ thuật) của MITRE, hoặc một
+reranker lớn hơn. Cả hai đều cần GPU để khả thi. Không chạy trên bộ test.

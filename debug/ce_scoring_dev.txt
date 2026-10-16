@@ -1,0 +1,19 @@
+[RAG] Loading embedding model...
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 1796.86it/s]
+[RAG] Loading Chroma DB...
+[RAG] Loading original MITRE ATT&CK objects...
+[RAG] Ready.
+[RERANK] Loading cross-encoder: BAAI/bge-reranker-base
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:   6%|▌         | 12/201 [00:00<00:01, 113.47it/s]Loading weights:  12%|█▏        | 24/201 [00:00<00:03, 58.96it/s] Loading weights:  16%|█▌        | 32/201 [00:00<00:02, 63.19it/s]Loading weights:  20%|█▉        | 40/201 [00:00<00:02, 59.42it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 307.61it/s]
+[CE] DEV_thesis    mg_all_floor0           cand= 36 aligned=12/15 411.7s
+[CE] DEV_thesis    mg_all_floor0_defmax    cand= 35 aligned=11/15 234.4s
+[CE] DEV_thesis    mg_all_floor0_defonly   cand= 13 aligned=3/15 32.9s
+[CE] DEV_malaysia  mg_all_floor0           cand= 33 aligned=6/9 514.5s
+[CE] DEV_malaysia  mg_all_floor0_defmax    cand= 33 aligned=6/9 298.3s
+[CE] DEV_malaysia  mg_all_floor0_defonly   cand=  8 aligned=2/9 42.6s
+
+=== dev
+config                       aligned  cand recall  candidates   N01
+mg_all_floor0              18/24   75%        79.2%          69     -
+mg_all_floor0_defmax       17/24   71%        75.0%          68     -
+mg_all_floor0_defonly       5/24   21%        20.8%          21     -

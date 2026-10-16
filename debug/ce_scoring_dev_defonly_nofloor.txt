@@ -1,0 +1,13 @@
+[RAG] Loading embedding model...
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 2545.58it/s]
+[RAG] Loading Chroma DB...
+[RAG] Loading original MITRE ATT&CK objects...
+[RAG] Ready.
+[RERANK] Loading cross-encoder: BAAI/bge-reranker-base
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:  10%|▉         | 20/201 [00:00<00:00, 190.04it/s]Loading weights:  20%|█▉        | 40/201 [00:00<00:01, 136.26it/s]Loading weights:  27%|██▋       | 55/201 [00:00<00:01, 131.94it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 409.94it/s]
+[CE] DEV_thesis    mg_all_defonly          cand= 39 aligned=6/15 603.5s
+[CE] DEV_malaysia  mg_all_defonly          cand= 54 aligned=2/9 765.3s
+
+=== dev
+config                       aligned  cand recall  candidates   N01
+mg_all_defonly              8/24   33%        37.5%          93     -

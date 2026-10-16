@@ -46,6 +46,8 @@ CONFIGS: Dict[str, Any] = {
     "mg_all_floor0": ("mg", {"MG_UNITS": ("chunk", "sentence", "clause"), "MG_MIN_LOGIT": None, "MG_FLOOR_LOGIT": 0.0}),
     "mg_all_floor0_defmax": ("mg", {"MG_UNITS": ("chunk", "sentence", "clause"), "MG_MIN_LOGIT": None,
                                     "MG_FLOOR_LOGIT": 0.0, "MG_TECH_SCORE": "def_max"}),
+    "mg_all_defonly": ("mg", {"MG_UNITS": ("chunk", "sentence", "clause"), "MG_MIN_LOGIT": None,
+                              "MG_TECH_SCORE": "def_only"}),
     "mg_all_floor0_defonly": ("mg", {"MG_UNITS": ("chunk", "sentence", "clause"), "MG_MIN_LOGIT": None,
                                      "MG_FLOOR_LOGIT": 0.0, "MG_TECH_SCORE": "def_only"}),
 }
