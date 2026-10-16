@@ -47,6 +47,7 @@ E2E_DIR = Path("debug") / "e2e"
 CONFIGS = {
     "baseline": {"layer": "baseline", "rerank_model": None},
     "mg_all_bge": {"layer": "mg_all", "rerank_model": "BAAI/bge-reranker-base"},
+    "mg_all_bge_floor0": {"layer": "mg_all_floor0", "rerank_model": "BAAI/bge-reranker-base"},
 }
 
 

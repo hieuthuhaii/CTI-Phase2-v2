@@ -43,12 +43,13 @@ CONFIGS: Dict[str, Any] = {
     "mg_all_t0": ("mg", {"MG_UNITS": ("chunk", "sentence", "clause"), "MG_MIN_LOGIT": 0.0}),
     "mg_all_t2": ("mg", {"MG_UNITS": ("chunk", "sentence", "clause"), "MG_MIN_LOGIT": 2.0}),
     "mg_all_bm25": ("mg", {"MG_UNITS": ("chunk", "sentence", "clause"), "MG_MIN_LOGIT": None, "MG_BM25": True}),
+    "mg_all_floor0": ("mg", {"MG_UNITS": ("chunk", "sentence", "clause"), "MG_MIN_LOGIT": None, "MG_FLOOR_LOGIT": 0.0}),
 }
 DEFAULT_CONFIGS = "baseline,rerank_k15,mg_chunk,mg_sent,mg_all,mg_all_t0,mg_all_t2"
 
 MG_DEFAULTS = {
     name: getattr(mg, name)
-    for name in ("MG_UNITS", "MG_FETCH_K", "MG_TOP_TECHNIQUES", "MG_MIN_LOGIT", "MG_MAX_TECHNIQUES", "MG_BM25")
+    for name in ("MG_UNITS", "MG_FETCH_K", "MG_TOP_TECHNIQUES", "MG_MIN_LOGIT", "MG_MAX_TECHNIQUES", "MG_BM25", "MG_FLOOR_LOGIT")
 }
 
 

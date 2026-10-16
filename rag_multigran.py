@@ -75,6 +75,10 @@ MG_FETCH_K = int(os.getenv("MG_FETCH_K", "15"))          # dense pool depth per 
 MG_TOP_TECHNIQUES = int(os.getenv("MG_TOP_TECHNIQUES", "3"))
 MG_MIN_LOGIT = _env_float("MG_MIN_LOGIT")                  # None = fixed Top-k only
 MG_MAX_TECHNIQUES = int(os.getenv("MG_MAX_TECHNIQUES", "6"))
+# Score floor: a selected technique whose CrossEncoder logit is below this value is
+# dropped even inside the per-chunk Top-k (0 = the CrossEncoder's own 0.5 boundary).
+# None keeps the candidate-v1 behaviour.  Chosen on the dev set: precision_levers.py.
+MG_FLOOR_LOGIT = _env_float("MG_FLOOR_LOGIT")
 # Hybrid: also pool the BM25 Top-MG_FETCH_K fields of every unit and channel
 # (bm25_index.py, same field documents).  Off by default.
 MG_BM25 = _env_flag("MG_BM25", "0")
@@ -259,7 +263,9 @@ def score_chunk(
 
 
 def select_techniques(ranked: List[Dict[str, Any]], top_k: int) -> List[Dict[str, Any]]:
-    """Top-k techniques, plus any further one above MG_MIN_LOGIT (capped)."""
+    """Top-k techniques, plus any further one above MG_MIN_LOGIT (capped); MG_FLOOR_LOGIT drops weak ones."""
+    if MG_FLOOR_LOGIT is not None:
+        ranked = [row for row in ranked if row["logit"] >= MG_FLOOR_LOGIT]
     keep = list(ranked[:top_k])
     if MG_MIN_LOGIT is not None:
         cap = max(MG_MAX_TECHNIQUES, top_k)
