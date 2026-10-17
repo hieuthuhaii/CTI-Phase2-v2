@@ -1,0 +1,51 @@
+{
+  "raw": "{\n  \"report_name\": \"New CountLoader Campaign and GachiLoader Malware\",\n  \"malware\": [\n    {\"name\": \"CountLoader 3.2\", \"is_family\": false},\n    {\"name\": \"ACR Stealer\", \"is_family\": false},\n    {\"name\": \"GachiLoader\", \"is_family\": false},\n    {\"name\": \"Kidkadi\", \"is_family\": false},\n    {\"name\": \"Rhadamanthys\", \"is_family\": false}\n  ],\n  \"threat_actors\": [],\n  \"campaigns\": [],\n  \"iocs\": [\n    {\n      \"value\": \"mshta.exe\",\n      \"belongs_to\": \"CountLoader 3.2\",\n      \"evidence\": \"To establish persistence, the malware creates a scheduled task that mimics Google by using the name \\\"GoogleTaskSystem136.0.7023.12\\\" along with an identifier-like string. It's configured to run every 30 minutes for 10 years by invoking \\\"mshta.exe\\\" with a fallback domain.\"\n    }\n  ],\n  \"links\": [\n    {\n      \"source\": \"CountLoader 3.2\",\n      \"relationship\": \"drops\",\n      \"target\": \"ACR Stealer\",\n      \"evidence\": \"In the attack chain observed by Cyderes, the final payload deployed by the CountLoader is an information stealer known as ACR Stealer, which is equipped to harvest sensitive data from infected hosts.\"\n    },\n    {\n      \"source\": \"CountLoader 3.2\",\n      \"relationship\": \"uses\",\n      \"target\": \"GachiLoader\",\n      \"evidence\": \"Like other loaders, GachiLoader is used to deploy additional payloads to an infected machine, while simultaneously performing a series of anti-analysis checks to fly under the radar.\"\n    }\n  ]\n}",
+  "form": {
+    "report_name": "New CountLoader Campaign and GachiLoader Malware",
+    "malware": [
+      {
+        "name": "CountLoader 3.2",
+        "is_family": false
+      },
+      {
+        "name": "ACR Stealer",
+        "is_family": false
+      },
+      {
+        "name": "GachiLoader",
+        "is_family": false
+      },
+      {
+        "name": "Kidkadi",
+        "is_family": false
+      },
+      {
+        "name": "Rhadamanthys",
+        "is_family": false
+      }
+    ],
+    "threat_actors": [],
+    "campaigns": [],
+    "iocs": [
+      {
+        "value": "mshta.exe",
+        "belongs_to": "CountLoader 3.2",
+        "evidence": "To establish persistence, the malware creates a scheduled task that mimics Google by using the name \"GoogleTaskSystem136.0.7023.12\" along with an identifier-like string. It's configured to run every 30 minutes for 10 years by invoking \"mshta.exe\" with a fallback domain."
+      }
+    ],
+    "links": [
+      {
+        "source": "CountLoader 3.2",
+        "relationship": "drops",
+        "target": "ACR Stealer",
+        "evidence": "In the attack chain observed by Cyderes, the final payload deployed by the CountLoader is an information stealer known as ACR Stealer, which is equipped to harvest sensitive data from infected hosts."
+      },
+      {
+        "source": "CountLoader 3.2",
+        "relationship": "uses",
+        "target": "GachiLoader",
+        "evidence": "Like other loaders, GachiLoader is used to deploy additional payloads to an infected machine, while simultaneously performing a series of anti-analysis checks to fly under the radar."
+      }
+    ]
+  }
+}

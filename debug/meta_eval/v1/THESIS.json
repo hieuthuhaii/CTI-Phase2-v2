@@ -1,0 +1,67 @@
+{
+  "raw": "{\n  \"report_name\": \"CountLoader and GachiLoader Campaigns\",\n  \"malware\": [\n    {\"name\": \"CountLoader 3.2\", \"is_family\": false},\n    {\"name\": \"ACR Stealer\", \"is_family\": false},\n    {\"name\": \"GachiLoader\", \"is_family\": false},\n    {\"name\": \"Kidkadi\", \"is_family\": false},\n    {\"name\": \"Rhadamanthys\", \"is_family\": false}\n  ],\n  \"threat_actors\": [],\n  \"campaigns\": [],\n  \"iocs\": [\n    {\n      \"value\": \"mshta.exe\",\n      \"belongs_to\": \"CountLoader 3.2\",\n      \"evidence\": \"The malware creates a scheduled task that mimics Google by using the name \\\"GoogleTaskSystem136.0.7023.12\\\" along with an identifier-like string. It's configured to run every 30 minutes for 10 years by invoking \\\"mshta.exe\\\" with a fallback domain.\"\n    },\n    {\n      \"value\": \"cmd.exe /c start /b mshta.exe <URL>\",\n      \"belongs_to\": \"CountLoader 3.2\",\n      \"evidence\": \"If the service is detected, the persistence command is tweaked to \\\"cmd.exe /c start /b mshta.exe <URL>\\\".\"\n    },\n    {\n      \"value\": \"Setup.exe\",\n      \"belongs_to\": \"CountLoader 3.2\",\n      \"evidence\": \"Present within the ZIP file is a renamed legitimate Python interpreter (\\\"Setup.exe\\\") that has been configured to execute a malicious command to retrieve CountLoader 3.2 from a remote server using \\\"mshta.exe.\\\"\"\n    }\n  ],\n  \"links\": [\n    {\n      \"source\": \"CountLoader 3.2\",\n      \"relationship\": \"drops\",\n      \"target\": \"ACR Stealer\",\n      \"evidence\": \"The final payload deployed by the CountLoader is an information stealer known as ACR Stealer, which is equipped to harvest sensitive data from infected hosts.\"\n    },\n    {\n      \"source\": \"GachiLoader\",\n      \"relationship\": \"drops\",\n      \"target\": \"Kidkadi\",\n      \"evidence\": \"One variant of GachiLoader deploys a second-stage malware, Kidkadi, that implements a novel technique for Portable Executable (PE) injection.\"\n    },\n    {\n      \"source\": \"GachiLoader\",\n      \"relationship\": \"drops\",\n      \"target\": \"Rhadamanthys\",\n      \"evidence\": \"In at least one case, GachiLoader has served as a conduit for the Rhadamanthys information stealer malware.\"\n    }\n  ]\n}",
+  "form": {
+    "report_name": "CountLoader and GachiLoader Campaigns",
+    "malware": [
+      {
+        "name": "CountLoader 3.2",
+        "is_family": false
+      },
+      {
+        "name": "ACR Stealer",
+        "is_family": false
+      },
+      {
+        "name": "GachiLoader",
+        "is_family": false
+      },
+      {
+        "name": "Kidkadi",
+        "is_family": false
+      },
+      {
+        "name": "Rhadamanthys",
+        "is_family": false
+      }
+    ],
+    "threat_actors": [],
+    "campaigns": [],
+    "iocs": [
+      {
+        "value": "mshta.exe",
+        "belongs_to": "CountLoader 3.2",
+        "evidence": "The malware creates a scheduled task that mimics Google by using the name \"GoogleTaskSystem136.0.7023.12\" along with an identifier-like string. It's configured to run every 30 minutes for 10 years by invoking \"mshta.exe\" with a fallback domain."
+      },
+      {
+        "value": "cmd.exe /c start /b mshta.exe <URL>",
+        "belongs_to": "CountLoader 3.2",
+        "evidence": "If the service is detected, the persistence command is tweaked to \"cmd.exe /c start /b mshta.exe <URL>\"."
+      },
+      {
+        "value": "Setup.exe",
+        "belongs_to": "CountLoader 3.2",
+        "evidence": "Present within the ZIP file is a renamed legitimate Python interpreter (\"Setup.exe\") that has been configured to execute a malicious command to retrieve CountLoader 3.2 from a remote server using \"mshta.exe.\""
+      }
+    ],
+    "links": [
+      {
+        "source": "CountLoader 3.2",
+        "relationship": "drops",
+        "target": "ACR Stealer",
+        "evidence": "The final payload deployed by the CountLoader is an information stealer known as ACR Stealer, which is equipped to harvest sensitive data from infected hosts."
+      },
+      {
+        "source": "GachiLoader",
+        "relationship": "drops",
+        "target": "Kidkadi",
+        "evidence": "One variant of GachiLoader deploys a second-stage malware, Kidkadi, that implements a novel technique for Portable Executable (PE) injection."
+      },
+      {
+        "source": "GachiLoader",
+        "relationship": "drops",
+        "target": "Rhadamanthys",
+        "evidence": "In at least one case, GachiLoader has served as a conduit for the Rhadamanthys information stealer malware."
+      }
+    ]
+  }
+}

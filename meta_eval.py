@@ -27,7 +27,8 @@ import extract_report as er
 from entity_extractor import extract_entities
 
 OUT = Path("debug") / "meta_eval"
-PROMPTS = {"v1": Path("prompt_extract_meta.txt"), "v2": Path("prompt_extract_meta_v2.txt")}
+PROMPTS = {"v1": Path("prompt_extract_meta.txt"), "v2": Path("prompt_extract_meta_v2.txt"),
+           "v3": Path("prompt_extract_meta_v3.txt")}
 ID_LINE_RE = re.compile(r"^\s*(?:[-*•]\s*)?T1\d{3}(?:\.\d{3})?\b.*$", re.MULTILINE)
 HASH_RE = re.compile(r"^[0-9a-f]{32}$|^[0-9a-f]{40}$|^[0-9a-f]{64}$", re.I)
 

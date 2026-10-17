@@ -1,0 +1,153 @@
+{
+  "raw": "{\n  \"report_name\": \"Turf Wars at Scale: Botnets Fighting for the Same Servers\",\n  \"malware\": [\n    {\n      \"name\": \"640c817722a4cd22251fcff100fdba167b7dfff885f36b5f64f2d59c52514180\",\n      \"is_family\": false\n    },\n    {\n      \"name\": \"5d900d297bd3a299b9a1f22dfeef5fedb6192dce0f03f0494aff9c27a384fa70\",\n      \"is_family\": false\n    },\n    {\n      \"name\": \"3069a2807dba34d1411de1150161047080cf630c106b6c406166a89b649f809d\",\n      \"is_family\": false\n    }\n  ],\n  \"threat_actors\": [],\n  \"campaigns\": [],\n  \"iocs\": [\n    {\n      \"value\": \"640c817722a4cd22251fcff100fdba167b7dfff885f36b5f64f2d59c52514180\",\n      \"belongs_to\": \"640c817722a4cd22251fcff100fdba167b7dfff885f36b5f64f2d59c52514180\",\n      \"evidence\": \"The /tmp/cache miner has a SHA256 hash of 640c817722a4cd22251fcff100fdba167b7dfff885f36b5f64f2d59c52514180.\"\n    },\n    {\n      \"value\": \"5d900d297bd3a299b9a1f22dfeef5fedb6192dce0f03f0494aff9c27a384fa70\",\n      \"belongs_to\": \"5d900d297bd3a299b9a1f22dfeef5fedb6192dce0f03f0494aff9c27a384fa70\",\n      \"evidence\": \"The /var/tmp/<random8> loader has a SHA256 hash of 5d900d297bd3a299b9a1f22dfeef5fedb6192dce0f03f0494aff9c27a384fa70.\"\n    },\n    {\n      \"value\": \"3069a2807dba34d1411de1150161047080cf630c106b6c406166a89b649f809d\",\n      \"belongs_to\": \"3069a2807dba34d1411de1150161047080cf630c106b6c406166a89b649f809d\",\n      \"evidence\": \"The /var/tmp/<random8> payload has a SHA256 hash of 3069a2807dba34d1411de1150161047080cf630c106b6c406166a89b649f809d.\"\n    },\n    {\n      \"value\": \"scp -qt \\\"/tmp/cache\\\"\",\n      \"belongs_to\": \"\",\n      \"evidence\": \"The SCP upload signature is observed as scp -qt \\\"/tmp/cache\\\".\"\n    },\n    {\n      \"value\": \"pkill Opera; rm -rf xmrig .diicot .black Opera\",\n      \"belongs_to\": \"\",\n      \"evidence\": \"The eviction script fingerprint is observed as pkill Opera; rm -rf xmrig .diicot .black Opera.\"\n    },\n    {\n      \"value\": \"chattr -iae /var/tmp/Documents/.diicot\",\n      \"belongs_to\": \"\",\n      \"evidence\": \"The immutable-attribute strip on prior Diicot install is observed as chattr -iae /var/tmp/Documents/.diicot.\"\n    },\n    {\n      \"value\": \"./[8-alnum] [8-alnum] >/dev/null 2>&1 & disown\",\n      \"belongs_to\": \"\",\n      \"evidence\": \"The loader launch pattern is observed as ./[8-alnum] [8-alnum] >/dev/null 2>&1 & disown.\"\n    },\n    {\n      \"value\": \"history -c; rm -rf .bash_history ~/.bash_history\",\n      \"belongs_to\": \"\",\n      \"evidence\": \"The post-install cleanup is observed as history -c; rm -rf .bash_history ~/.bash_history.\"\n    },\n    {\n      \"value\": \"176.65.132.24\",\n      \"belongs_to\": \"\",\n      \"evidence\": \"The IP 176.65.132.24 is observed in the SSH brute-force attempts.\"\n    },\n    {\n      \"value\": \"45.156.87.99\",\n      \"belongs_to\": \"\",\n      \"evidence\": \"The IP 45.156.87.99 is observed in the SSH brute-force attempts.\"\n    },\n    {\n      \"value\": \"45.153.34.71\",\n      \"belongs_to\": \"\",\n      \"evidence\": \"The IP 45.153.34.71 is observed in the SSH brute-force attempts.\"\n    },\n    {\n      \"value\": \"192.109.200.237\",\n      \"belongs_to\": \"\",\n      \"evidence\": \"The IP 192.109.200.237 is observed in the SSH brute-force attempts.\"\n    },\n    {\n      \"value\": \"45.156.87.253\",\n      \"belongs_to\": \"\",\n      \"evidence\": \"The IP 45.156.87.253 is observed in the SSH brute-force attempts.\"\n    },\n    {\n      \"value\": \"45.156.87.0/24\",\n      \"belongs_to\": \"\",\n      \"evidence\": \"The IP range 45.156.87.0/24 is observed in the SSH brute-force attempts.\"\n    },\n    {\n      \"value\": \"45.153.34.0/24\",\n      \"belongs_to\": \"\",\n      \"evidence\": \"The IP range 45.153.34.0/24 is observed in the SSH brute-force attempts.\"\n    },\n    {\n      \"value\": \"176.65.132.0/24\",\n      \"belongs_to\": \"\",\n      \"evidence\": \"The IP range 176.65.132.0/24 is observed in the SSH brute-force attempts.\"\n    },\n    {\n      \"value\": \"192.109.200.0/24\",\n      \"belongs_to\": \"\",\n      \"evidence\": \"The IP range 192.109.200.0/24 is observed in the SSH brute-force attempts.\"\n    },\n    {\n      \"value\": \"176.65.139.0/24\",\n      \"belongs_to\": \"\",\n      \"evidence\": \"The IP range 176.65.139.0/24 is observed in the SSH brute-force attempts.\"\n    },\n    {\n      \"value\": \"47.253.0.0/16\",\n      \"belongs_to\": \"\",\n      \"evidence\": \"The IP range 47.253.0.0/16 is observed in the SSH brute-force attempts.\"\n    },\n    {\n      \"value\": \"47.253.138.43\",\n      \"belongs_to\": \"\",\n      \"evidence\": \"The IP 47.253.138.43 is observed in the SSH brute-force attempts.\"\n    },\n    {\n      \"value\": \"171.244.0.0/16\",\n      \"belongs_to\": \"\",\n      \"evidence\": \"The IP range 171.244.0.0/16 is observed in the SSH brute-force attempts.\"\n    },\n    {\n      \"value\": \"171.244.38.3\",\n      \"belongs_to\": \"\",\n      \"evidence\": \"The IP 171.244.38.3 is observed in the SSH brute-force attempts.\"\n    },\n    {\n      \"value\": \"45.88.67.94\",\n      \"belongs_to\": \"\",\n      \"evidence\": \"The IP 45.88.67.94 is observed in the SSH brute-force attempts.\"\n    }\n  ],\n  \"links\": [\n    {\n      \"source\": \"640c817722a4cd22251fcff100fdba167b7dfff885f36b5f64f2d59c52514180\",\n      \"relationship\": \"drops\",\n      \"target\": \"5d900d297bd3a299b9a1f22dfeef5fedb6192dce0f03f0494aff9c27a384fa70\",\n      \"evidence\": \"The /tmp/cache miner drops the /var/tmp/<random8> loader.\"\n    },\n    {\n      \"source\": \"5d900d297bd3a299b9a1f22dfeef5fedb6192dce0f03f0494aff9c27a384fa70\",\n      \"relationship\": \"drops\",\n      \"target\": \"3069a2807dba34d1411de1150161047080cf630c106b6c406166a89b649f809d\",\n      \"evidence\": \"The /var/tmp/<random8> loader drops the /var/tmp/<random8> payload.\"\n    }\n  ]\n}",
+  "form": {
+    "report_name": "Turf Wars at Scale: Botnets Fighting for the Same Servers",
+    "malware": [
+      {
+        "name": "640c817722a4cd22251fcff100fdba167b7dfff885f36b5f64f2d59c52514180",
+        "is_family": false
+      },
+      {
+        "name": "5d900d297bd3a299b9a1f22dfeef5fedb6192dce0f03f0494aff9c27a384fa70",
+        "is_family": false
+      },
+      {
+        "name": "3069a2807dba34d1411de1150161047080cf630c106b6c406166a89b649f809d",
+        "is_family": false
+      }
+    ],
+    "threat_actors": [],
+    "campaigns": [],
+    "iocs": [
+      {
+        "value": "640c817722a4cd22251fcff100fdba167b7dfff885f36b5f64f2d59c52514180",
+        "belongs_to": "640c817722a4cd22251fcff100fdba167b7dfff885f36b5f64f2d59c52514180",
+        "evidence": "The /tmp/cache miner has a SHA256 hash of 640c817722a4cd22251fcff100fdba167b7dfff885f36b5f64f2d59c52514180."
+      },
+      {
+        "value": "5d900d297bd3a299b9a1f22dfeef5fedb6192dce0f03f0494aff9c27a384fa70",
+        "belongs_to": "5d900d297bd3a299b9a1f22dfeef5fedb6192dce0f03f0494aff9c27a384fa70",
+        "evidence": "The /var/tmp/<random8> loader has a SHA256 hash of 5d900d297bd3a299b9a1f22dfeef5fedb6192dce0f03f0494aff9c27a384fa70."
+      },
+      {
+        "value": "3069a2807dba34d1411de1150161047080cf630c106b6c406166a89b649f809d",
+        "belongs_to": "3069a2807dba34d1411de1150161047080cf630c106b6c406166a89b649f809d",
+        "evidence": "The /var/tmp/<random8> payload has a SHA256 hash of 3069a2807dba34d1411de1150161047080cf630c106b6c406166a89b649f809d."
+      },
+      {
+        "value": "scp -qt \"/tmp/cache\"",
+        "belongs_to": "",
+        "evidence": "The SCP upload signature is observed as scp -qt \"/tmp/cache\"."
+      },
+      {
+        "value": "pkill Opera; rm -rf xmrig .diicot .black Opera",
+        "belongs_to": "",
+        "evidence": "The eviction script fingerprint is observed as pkill Opera; rm -rf xmrig .diicot .black Opera."
+      },
+      {
+        "value": "chattr -iae /var/tmp/Documents/.diicot",
+        "belongs_to": "",
+        "evidence": "The immutable-attribute strip on prior Diicot install is observed as chattr -iae /var/tmp/Documents/.diicot."
+      },
+      {
+        "value": "./[8-alnum] [8-alnum] >/dev/null 2>&1 & disown",
+        "belongs_to": "",
+        "evidence": "The loader launch pattern is observed as ./[8-alnum] [8-alnum] >/dev/null 2>&1 & disown."
+      },
+      {
+        "value": "history -c; rm -rf .bash_history ~/.bash_history",
+        "belongs_to": "",
+        "evidence": "The post-install cleanup is observed as history -c; rm -rf .bash_history ~/.bash_history."
+      },
+      {
+        "value": "176.65.132.24",
+        "belongs_to": "",
+        "evidence": "The IP 176.65.132.24 is observed in the SSH brute-force attempts."
+      },
+      {
+        "value": "45.156.87.99",
+        "belongs_to": "",
+        "evidence": "The IP 45.156.87.99 is observed in the SSH brute-force attempts."
+      },
+      {
+        "value": "45.153.34.71",
+        "belongs_to": "",
+        "evidence": "The IP 45.153.34.71 is observed in the SSH brute-force attempts."
+      },
+      {
+        "value": "192.109.200.237",
+        "belongs_to": "",
+        "evidence": "The IP 192.109.200.237 is observed in the SSH brute-force attempts."
+      },
+      {
+        "value": "45.156.87.253",
+        "belongs_to": "",
+        "evidence": "The IP 45.156.87.253 is observed in the SSH brute-force attempts."
+      },
+      {
+        "value": "45.156.87.0/24",
+        "belongs_to": "",
+        "evidence": "The IP range 45.156.87.0/24 is observed in the SSH brute-force attempts."
+      },
+      {
+        "value": "45.153.34.0/24",
+        "belongs_to": "",
+        "evidence": "The IP range 45.153.34.0/24 is observed in the SSH brute-force attempts."
+      },
+      {
+        "value": "176.65.132.0/24",
+        "belongs_to": "",
+        "evidence": "The IP range 176.65.132.0/24 is observed in the SSH brute-force attempts."
+      },
+      {
+        "value": "192.109.200.0/24",
+        "belongs_to": "",
+        "evidence": "The IP range 192.109.200.0/24 is observed in the SSH brute-force attempts."
+      },
+      {
+        "value": "176.65.139.0/24",
+        "belongs_to": "",
+        "evidence": "The IP range 176.65.139.0/24 is observed in the SSH brute-force attempts."
+      },
+      {
+        "value": "47.253.0.0/16",
+        "belongs_to": "",
+        "evidence": "The IP range 47.253.0.0/16 is observed in the SSH brute-force attempts."
+      },
+      {
+        "value": "47.253.138.43",
+        "belongs_to": "",
+        "evidence": "The IP 47.253.138.43 is observed in the SSH brute-force attempts."
+      },
+      {
+        "value": "171.244.0.0/16",
+        "belongs_to": "",
+        "evidence": "The IP range 171.244.0.0/16 is observed in the SSH brute-force attempts."
+      },
+      {
+        "value": "171.244.38.3",
+        "belongs_to": "",
+        "evidence": "The IP 171.244.38.3 is observed in the SSH brute-force attempts."
+      },
+      {
+        "value": "45.88.67.94",
+        "belongs_to": "",
+        "evidence": "The IP 45.88.67.94 is observed in the SSH brute-force attempts."
+      }
+    ],
+    "links": [
+      {
+        "source": "640c817722a4cd22251fcff100fdba167b7dfff885f36b5f64f2d59c52514180",
+        "relationship": "drops",
+        "target": "5d900d297bd3a299b9a1f22dfeef5fedb6192dce0f03f0494aff9c27a384fa70",
+        "evidence": "The /tmp/cache miner drops the /var/tmp/<random8> loader."
+      },
+      {
+        "source": "5d900d297bd3a299b9a1f22dfeef5fedb6192dce0f03f0494aff9c27a384fa70",
+        "relationship": "drops",
+        "target": "3069a2807dba34d1411de1150161047080cf630c106b6c406166a89b649f809d",
+        "evidence": "The /var/tmp/<random8> loader drops the /var/tmp/<random8> payload."
+      }
+    ]
+  }
+}

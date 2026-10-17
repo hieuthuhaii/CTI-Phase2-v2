@@ -5,7 +5,7 @@ profiles.py - one place that turns a named configuration into module settings.
   final     the selected system (results/TONG_HOP_baseline_vs_ban_cuoi.md):
             rag_multigran (chunk + sentence + clause queries, technique-level Top-3)
             + BAAI/bge-reranker-base + CrossEncoder logit floor 0;
-            prompt_attack_batch_v2.txt; evidence-window, T1105 and Resource
+            prompt_extract_meta_v3.txt + prompt_attack_batch_v2.txt; evidence-window, T1105 and Resource
             Development checks on.
   baseline  the original thesis system: rag.py (Table 5) + prompt_attack_batch.txt,
             the v1 evidence checks.
@@ -43,6 +43,7 @@ PROFILES: Dict[str, Dict[str, Any]] = {
             "MG_TECH_SCORE": "field",
         },
         "env": {
+            "EXTRACT_META_PROMPT_FILE": str(BASE_DIR / "prompt_extract_meta_v3.txt"),
             "ATTACK_BATCH_PROMPT_FILE": str(BASE_DIR / "prompt_attack_batch_v2.txt"),
             "ATTACK_EVIDENCE_WINDOW": "1",
             "ATTACK_T1105_VERB_GUARD": "1",
@@ -52,6 +53,7 @@ PROFILES: Dict[str, Dict[str, Any]] = {
     "baseline": {
         "rag": "rag",
         "env": {
+            "EXTRACT_META_PROMPT_FILE": str(BASE_DIR / "prompt_extract_meta.txt"),
             "ATTACK_BATCH_PROMPT_FILE": str(BASE_DIR / "prompt_attack_batch.txt"),
             "ATTACK_EVIDENCE_WINDOW": "0",
             "ATTACK_T1105_VERB_GUARD": "0",

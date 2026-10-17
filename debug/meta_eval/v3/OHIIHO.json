@@ -1,0 +1,191 @@
+{
+  "raw": "{\n  \"report_name\": \"Turf Wars at Scale: Botnets Fighting for the Same Servers\",\n  \"malware\": [\n    {\n      \"name\": \"Diicot\",\n      \"is_family\": true\n    },\n    {\n      \"name\": \"XMRig\",\n      \"is_family\": false\n    },\n    {\n      \"name\": \"CNRig\",\n      \"is_family\": false\n    },\n    {\n      \"name\": \"Rete\",\n      \"is_family\": false\n    },\n    {\n      \"name\": \"Kinsing\",\n      \"is_family\": false\n    },\n    {\n      \"name\": \"Opera\",\n      \"is_family\": false\n    }\n  ],\n  \"threat_actors\": [\n    \"Diicot/Outlaw\"\n  ],\n  \"campaigns\": [],\n  \"iocs\": [\n    {\n      \"value\": \"640c817722a4cd22251fcff100fdba167b7dfff885f36b5f64f2d59c52514180\",\n      \"belongs_to\": \"Diicot\",\n      \"evidence\": \"The 31/75 detection on /tmp/cache is consistent with a sample that has circulated long enough for AV vendors to triage but not long enough for a coordinated signature push.\"\n    },\n    {\n      \"value\": \"5d900d297bd3a299b9a1f22dfeef5fedb6192dce0f03f0494aff9c27a384fa70\",\n      \"belongs_to\": \"Diicot\",\n      \"evidence\": \"New 6/75 loader (5d900d29...), unindexed payload (3069a28...)\"\n    },\n    {\n      \"value\": \"3069a2807dba34d1411de1150161047080cf630c106b6c406166a89b649f809d\",\n      \"belongs_to\": \"\",\n      \"evidence\": \"New 6/75 loader (5d900d29...), unindexed payload (3069a28...)\"\n    },\n    {\n      \"value\": \"scp -qt \\\"/tmp/cache\\\"\",\n      \"belongs_to\": \"Diicot\",\n      \"evidence\": \"SCP upload signature\"\n    },\n    {\n      \"value\": \"pkill Opera; rm -rf xmrig .diicot .black Opera\",\n      \"belongs_to\": \"Diicot\",\n      \"evidence\": \"Eviction script fingerprint\"\n    },\n    {\n      \"value\": \"chattr -iae /var/tmp/Documents/.diicot\",\n      \"belongs_to\": \"Diicot\",\n      \"evidence\": \"Immutable-attribute strip on prior Diicot install\"\n    },\n    {\n      \"value\": \"./[8-alnum] [8-alnum] >/dev/null 2>&1 & disown\",\n      \"belongs_to\": \"Diicot\",\n      \"evidence\": \"Loader launch\"\n    },\n    {\n      \"value\": \"history -c; rm -rf .bash_history ~/.bash_history\",\n      \"belongs_to\": \"Diicot\",\n      \"evidence\": \"Post-install cleanup\"\n    },\n    {\n      \"value\": \"176.65.132.24\",\n      \"belongs_to\": \"\",\n      \"evidence\": \"13 IPs generated 19,742 password attempts against the honeypot during this window, of which 189 succeeded — a 0.96% conversion rate.\"\n    },\n    {\n      \"value\": \"45.156.87.99\",\n      \"belongs_to\": \"\",\n      \"evidence\": \"13 IPs generated 19,742 password attempts against the honeypot during this window, of which 189 succeeded — a 0.96% conversion rate.\"\n    },\n    {\n      \"value\": \"45.153.34.71\",\n      \"belongs_to\": \"\",\n      \"evidence\": \"13 IPs generated 19,742 password attempts against the honeypot during this window, of which 189 succeeded — a 0.96% conversion rate.\"\n    },\n    {\n      \"value\": \"192.109.200.237\",\n      \"belongs_to\": \"\",\n      \"evidence\": \"13 IPs generated 19,742 password attempts against the honeypot during this window, of which 189 succeeded — a 0.96% conversion rate.\"\n    },\n    {\n      \"value\": \"45.156.87.253\",\n      \"belongs_to\": \"\",\n      \"evidence\": \"13 IPs generated 19,742 password attempts against the honeypot during this window, of which 189 succeeded — a 0.96% conversion rate.\"\n    },\n    {\n      \"value\": \"45.156.87.0/24\",\n      \"belongs_to\": \"\",\n      \"evidence\": \"13 IPs generated 19,742 password attempts against the honeypot during this window, of which 189 succeeded — a 0.96% conversion rate.\"\n    },\n    {\n      \"value\": \"45.153.34.0/24\",\n      \"belongs_to\": \"\",\n      \"evidence\": \"13 IPs generated 19,742 password attempts against the honeypot during this window, of which 189 succeeded — a 0.96% conversion rate.\"\n    },\n    {\n      \"value\": \"176.65.132.0/24\",\n      \"belongs_to\": \"\",\n      \"evidence\": \"13 IPs generated 19,742 password attempts against the honeypot during this window, of which 189 succeeded — a 0.96% conversion rate.\"\n    },\n    {\n      \"value\": \"192.109.200.0/24\",\n      \"belongs_to\": \"\",\n      \"evidence\": \"13 IPs generated 19,742 password attempts against the honeypot during this window, of which 189 succeeded — a 0.96% conversion rate.\"\n    },\n    {\n      \"value\": \"176.65.139.0/24\",\n      \"belongs_to\": \"\",\n      \"evidence\": \"13 IPs generated 19,742 password attempts against the honeypot during this window, of which 189 succeeded — a 0.96% conversion rate.\"\n    },\n    {\n      \"value\": \"47.253.0.0/16\",\n      \"belongs_to\": \"\",\n      \"evidence\": \"47.253.138.43 (Alibaba HKG), 171.244.38.3 (ISP-hosted) | IPs | Out-of-AS redundancy nodes\"\n    },\n    {\n      \"value\": \"47.253.138.43\",\n      \"belongs_to\": \"\",\n      \"evidence\": \"47.253.138.43 (Alibaba HKG), 171.244.38.3 (ISP-hosted) | IPs | Out-of-AS redundancy nodes\"\n    },\n    {\n      \"value\": \"171.244.0.0/16\",\n      \"belongs_to\": \"\",\n      \"evidence\": \"47.253.138.43 (Alibaba HKG), 171.244.38.3 (ISP-hosted) | IPs | Out-of-AS redundancy nodes\"\n    },\n    {\n      \"value\": \"171.244.38.3\",\n      \"belongs_to\": \"\",\n      \"evidence\": \"47.253.138.43 (Alibaba HKG), 171.244.38.3 (ISP-hosted) | IPs | Out-of-AS redundancy nodes\"\n    },\n    {\n      \"value\": \"45.88.67.94\",\n      \"belongs_to\": \"\",\n      \"evidence\": \"Prior reporting (2024–2025) | Hosting | arhivehaceru.com, 45.88.67.94 | AS51396 (Pfcloud UG / VMHeaven.io / Storm Industries) — 11 IPs across four /24s\"\n    }\n  ],\n  \"links\": [\n    {\n      \"source\": \"Diicot\",\n      \"relationship\": \"drops\",\n      \"target\": \"XMRig\",\n      \"evidence\": \"Each session runs the same five-stage sequence. Stage 3 — Competitor eviction: The eviction script is the report’s map: every path it deletes and every process it kills points to another operator’s current or previous foothold on the same host.\"\n    },\n    {\n      \"source\": \"Diicot\",\n      \"relationship\": \"drops\",\n      \"target\": \"CNRig\",\n      \"evidence\": \"Each session runs the same five-stage sequence. Stage 3 — Competitor eviction: The eviction script is the report’s map: every path it deletes and every process it kills points to another operator’s current or previous foothold on the same host.\"\n    },\n    {\n      \"source\": \"Diicot\",\n      \"relationship\": \"drops\",\n      \"target\": \"Rete\",\n      \"evidence\": \"Each session runs the same five-stage sequence. Stage 3 — Competitor eviction: The eviction script is the report’s map: every path it deletes and every process it kills points to another operator’s current or previous foothold on the same host.\"\n    },\n    {\n      \"source\": \"Diicot\",\n      \"relationship\": \"drops\",\n      \"target\": \"Kinsing\",\n      \"evidence\": \"Each session runs the same five-stage sequence. Stage 3 — Competitor eviction: The eviction script is the report’s map: every path it deletes and every process it kills points to another operator’s current or previous foothold on the same host.\"\n    },\n    {\n      \"source\": \"Diicot\",\n      \"relationship\": \"drops\",\n      \"target\": \"Opera\",\n      \"evidence\": \"Each session runs the same five-stage sequence. Stage 3 — Competitor eviction: The eviction script is the report’s map: every path it deletes and every process it kills points to another operator’s current or previous foothold on the same host.\"\n    },\n    {\n      \"source\": \"Diicot/Outlaw\",\n      \"relationship\": \"uses\",\n      \"target\": \"Diicot\",\n      \"evidence\": \"The binaries captured (/tmp/cache, SHA256 640c817722a4cd22251fcff100fdba167b7dfff885f36b5f64f2d59c52514180) were first submitted to VirusTotal in August 2025 and currently score 31/75 engines. They are not a new discovery. The third binary in the loader/payload pair (3069a2807dba34d1411de1150161047080cf630c106b6c406166a89b649f809d) has not been indexed in any public malware database as of the report date; it may represent a variant or an updated loader that has not yet been submitted elsewhere.\"\n    }\n  ]\n}",
+  "form": {
+    "report_name": "Turf Wars at Scale: Botnets Fighting for the Same Servers",
+    "malware": [
+      {
+        "name": "Diicot",
+        "is_family": true
+      },
+      {
+        "name": "XMRig",
+        "is_family": false
+      },
+      {
+        "name": "CNRig",
+        "is_family": false
+      },
+      {
+        "name": "Rete",
+        "is_family": false
+      },
+      {
+        "name": "Kinsing",
+        "is_family": false
+      },
+      {
+        "name": "Opera",
+        "is_family": false
+      }
+    ],
+    "threat_actors": [
+      "Diicot/Outlaw"
+    ],
+    "campaigns": [],
+    "iocs": [
+      {
+        "value": "640c817722a4cd22251fcff100fdba167b7dfff885f36b5f64f2d59c52514180",
+        "belongs_to": "Diicot",
+        "evidence": "The 31/75 detection on /tmp/cache is consistent with a sample that has circulated long enough for AV vendors to triage but not long enough for a coordinated signature push."
+      },
+      {
+        "value": "5d900d297bd3a299b9a1f22dfeef5fedb6192dce0f03f0494aff9c27a384fa70",
+        "belongs_to": "Diicot",
+        "evidence": "New 6/75 loader (5d900d29...), unindexed payload (3069a28...)"
+      },
+      {
+        "value": "3069a2807dba34d1411de1150161047080cf630c106b6c406166a89b649f809d",
+        "belongs_to": "",
+        "evidence": "New 6/75 loader (5d900d29...), unindexed payload (3069a28...)"
+      },
+      {
+        "value": "scp -qt \"/tmp/cache\"",
+        "belongs_to": "Diicot",
+        "evidence": "SCP upload signature"
+      },
+      {
+        "value": "pkill Opera; rm -rf xmrig .diicot .black Opera",
+        "belongs_to": "Diicot",
+        "evidence": "Eviction script fingerprint"
+      },
+      {
+        "value": "chattr -iae /var/tmp/Documents/.diicot",
+        "belongs_to": "Diicot",
+        "evidence": "Immutable-attribute strip on prior Diicot install"
+      },
+      {
+        "value": "./[8-alnum] [8-alnum] >/dev/null 2>&1 & disown",
+        "belongs_to": "Diicot",
+        "evidence": "Loader launch"
+      },
+      {
+        "value": "history -c; rm -rf .bash_history ~/.bash_history",
+        "belongs_to": "Diicot",
+        "evidence": "Post-install cleanup"
+      },
+      {
+        "value": "176.65.132.24",
+        "belongs_to": "",
+        "evidence": "13 IPs generated 19,742 password attempts against the honeypot during this window, of which 189 succeeded — a 0.96% conversion rate."
+      },
+      {
+        "value": "45.156.87.99",
+        "belongs_to": "",
+        "evidence": "13 IPs generated 19,742 password attempts against the honeypot during this window, of which 189 succeeded — a 0.96% conversion rate."
+      },
+      {
+        "value": "45.153.34.71",
+        "belongs_to": "",
+        "evidence": "13 IPs generated 19,742 password attempts against the honeypot during this window, of which 189 succeeded — a 0.96% conversion rate."
+      },
+      {
+        "value": "192.109.200.237",
+        "belongs_to": "",
+        "evidence": "13 IPs generated 19,742 password attempts against the honeypot during this window, of which 189 succeeded — a 0.96% conversion rate."
+      },
+      {
+        "value": "45.156.87.253",
+        "belongs_to": "",
+        "evidence": "13 IPs generated 19,742 password attempts against the honeypot during this window, of which 189 succeeded — a 0.96% conversion rate."
+      },
+      {
+        "value": "45.156.87.0/24",
+        "belongs_to": "",
+        "evidence": "13 IPs generated 19,742 password attempts against the honeypot during this window, of which 189 succeeded — a 0.96% conversion rate."
+      },
+      {
+        "value": "45.153.34.0/24",
+        "belongs_to": "",
+        "evidence": "13 IPs generated 19,742 password attempts against the honeypot during this window, of which 189 succeeded — a 0.96% conversion rate."
+      },
+      {
+        "value": "176.65.132.0/24",
+        "belongs_to": "",
+        "evidence": "13 IPs generated 19,742 password attempts against the honeypot during this window, of which 189 succeeded — a 0.96% conversion rate."
+      },
+      {
+        "value": "192.109.200.0/24",
+        "belongs_to": "",
+        "evidence": "13 IPs generated 19,742 password attempts against the honeypot during this window, of which 189 succeeded — a 0.96% conversion rate."
+      },
+      {
+        "value": "176.65.139.0/24",
+        "belongs_to": "",
+        "evidence": "13 IPs generated 19,742 password attempts against the honeypot during this window, of which 189 succeeded — a 0.96% conversion rate."
+      },
+      {
+        "value": "47.253.0.0/16",
+        "belongs_to": "",
+        "evidence": "47.253.138.43 (Alibaba HKG), 171.244.38.3 (ISP-hosted) | IPs | Out-of-AS redundancy nodes"
+      },
+      {
+        "value": "47.253.138.43",
+        "belongs_to": "",
+        "evidence": "47.253.138.43 (Alibaba HKG), 171.244.38.3 (ISP-hosted) | IPs | Out-of-AS redundancy nodes"
+      },
+      {
+        "value": "171.244.0.0/16",
+        "belongs_to": "",
+        "evidence": "47.253.138.43 (Alibaba HKG), 171.244.38.3 (ISP-hosted) | IPs | Out-of-AS redundancy nodes"
+      },
+      {
+        "value": "171.244.38.3",
+        "belongs_to": "",
+        "evidence": "47.253.138.43 (Alibaba HKG), 171.244.38.3 (ISP-hosted) | IPs | Out-of-AS redundancy nodes"
+      },
+      {
+        "value": "45.88.67.94",
+        "belongs_to": "",
+        "evidence": "Prior reporting (2024–2025) | Hosting | arhivehaceru.com, 45.88.67.94 | AS51396 (Pfcloud UG / VMHeaven.io / Storm Industries) — 11 IPs across four /24s"
+      }
+    ],
+    "links": [
+      {
+        "source": "Diicot",
+        "relationship": "drops",
+        "target": "XMRig",
+        "evidence": "Each session runs the same five-stage sequence. Stage 3 — Competitor eviction: The eviction script is the report’s map: every path it deletes and every process it kills points to another operator’s current or previous foothold on the same host."
+      },
+      {
+        "source": "Diicot",
+        "relationship": "drops",
+        "target": "CNRig",
+        "evidence": "Each session runs the same five-stage sequence. Stage 3 — Competitor eviction: The eviction script is the report’s map: every path it deletes and every process it kills points to another operator’s current or previous foothold on the same host."
+      },
+      {
+        "source": "Diicot",
+        "relationship": "drops",
+        "target": "Rete",
+        "evidence": "Each session runs the same five-stage sequence. Stage 3 — Competitor eviction: The eviction script is the report’s map: every path it deletes and every process it kills points to another operator’s current or previous foothold on the same host."
+      },
+      {
+        "source": "Diicot",
+        "relationship": "drops",
+        "target": "Kinsing",
+        "evidence": "Each session runs the same five-stage sequence. Stage 3 — Competitor eviction: The eviction script is the report’s map: every path it deletes and every process it kills points to another operator’s current or previous foothold on the same host."
+      },
+      {
+        "source": "Diicot",
+        "relationship": "drops",
+        "target": "Opera",
+        "evidence": "Each session runs the same five-stage sequence. Stage 3 — Competitor eviction: The eviction script is the report’s map: every path it deletes and every process it kills points to another operator’s current or previous foothold on the same host."
+      },
+      {
+        "source": "Diicot/Outlaw",
+        "relationship": "uses",
+        "target": "Diicot",
+        "evidence": "The binaries captured (/tmp/cache, SHA256 640c817722a4cd22251fcff100fdba167b7dfff885f36b5f64f2d59c52514180) were first submitted to VirusTotal in August 2025 and currently score 31/75 engines. They are not a new discovery. The third binary in the loader/payload pair (3069a2807dba34d1411de1150161047080cf630c106b6c406166a89b649f809d) has not been indexed in any public malware database as of the report date; it may represent a variant or an updated loader that has not yet been submitted elsewhere."
+      }
+    ]
+  }
+}
