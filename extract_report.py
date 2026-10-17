@@ -40,6 +40,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Dict, Iterable, List, Optional, Tuple
 
+from entity_extractor import refang
+
 BASE_DIR = Path(__file__).resolve().parent
 
 META_PROMPT_FILE = Path(
@@ -548,12 +550,15 @@ def validate_metadata(
         return known[key][1] if key in known else ""
 
     ioc_index = _ioc_index(entities)
+    defanged_forms = entities.get("defanged_forms") or {}
     seen_iocs = set()
 
     for raw in _as_list(form.get("iocs")):
         item = raw if isinstance(raw, dict) else {"value": raw}
         value = str(item.get("value") or "").strip()
-        match = ioc_index.get(value.lower())
+        # "47.253.138[.]43" and "47.253.138.43" are the same IoC; the index holds
+        # refanged values, which are also what the STIX pattern must contain.
+        match = ioc_index.get(refang(value).lower())
         if match is None:
             reject("iocs", item, "value is not an extracted domain/IP/URL/hash")
             continue
@@ -563,15 +568,17 @@ def validate_metadata(
             reject("iocs", item, "generic hosting/platform domain is not accepted as IOC")
             continue
 
+        # The report may write the IoC defanged: ground evidence on any surface form.
+        surfaces = [original] + [s for s in defanged_forms.get(original.casefold(), []) if s != original]
         evidence = str(item.get("evidence") or "").strip()
         usable = (
             evidence
             and evidence_word_count(evidence) <= EVIDENCE_MAX_WORDS
             and occurs_in(evidence, report_norm, min_chars=MIN_EVIDENCE_CHARS)
-            and _norm(original) in _norm(evidence)
+            and any(_norm(s) in _norm(evidence) for s in surfaces)
         )
         if not usable:
-            evidence = passage_containing(report_text, original)
+            evidence = next((p for p in (passage_containing(report_text, s) for s in surfaces) if p), "")
             if not evidence:
                 reject("iocs", item, "IOC has no grounded report passage")
                 continue

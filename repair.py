@@ -580,13 +580,15 @@ def validate_observable_value(
         return False
 
     if lhs == "ipv4-addr:value":
+        # STIX 2.1 allows a single address or a CIDR block.
         try:
-            ipaddress.IPv4Address(
-                value
-            )
+            if "/" in value:
+                ipaddress.IPv4Network(value, strict=False)
+            else:
+                ipaddress.IPv4Address(value)
             return True
 
-        except ipaddress.AddressValueError:
+        except (ipaddress.AddressValueError, ipaddress.NetmaskValueError, ValueError):
             return False
 
     if lhs == "domain-name:value":

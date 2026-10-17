@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+r"""
+Defanged-IoC extraction tests (no pytest needed):
+
+    python .\tests\test_entity_defang.py
+"""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from entity_extractor import extract_entities, refang  # noqa: E402
+import extract_report as er  # noqa: E402
+
+
+def test_refang():
+    assert refang("47.253.138[.]43") == "47.253.138.43"
+    assert refang("1(.)2{.}3[dot]4") == "1.2.3.4"
+    assert refang("hxxps://bad[.]ru/x") == "https://bad.ru/x"
+
+
+def test_defanged_ips_domains_and_cidr():
+    e = extract_entities("Nodes 47.253.138[.]43 and 45.156.87[.]0/24 talk to arhivehaceru[.]com.")
+    assert e["ips"] == ["47.253.138.43", "45.156.87.0/24"]
+    assert e["domains"] == ["arhivehaceru.com"]
+    assert e["defanged_forms"]["47.253.138.43"] == ["47.253.138[.]43"]
+
+
+def test_no_false_positives():
+    e = extract_entities("Version 136.0.7023.12, GoogleTaskSystem136.0.7023.12, 1.2.3.4.5, 256.1.1.1, at 185.10.20.30.")
+    assert e["ips"] == ["185.10.20.30"], e["ips"]
+
+
+def test_metadata_accepts_defanged_ioc_grounded_on_surface_form():
+    report = "An Alibaba HKG node 47.253.138[.]43 and an ISP-hosted node were observed."
+    entities = extract_entities(report)
+    form = {"report_name": "x", "malware": [], "threat_actors": [], "campaigns": [], "links": [],
+            "iocs": [{"value": "47.253.138[.]43", "belongs_to": "",
+                      "evidence": "An Alibaba HKG node 47.253.138[.]43 and an ISP-hosted node were observed."}]}
+    meta, rejections, _ = er.validate_metadata(form, report, entities)
+    assert [i["value"] for i in meta["iocs"]] == ["47.253.138.43"], rejections
+    assert meta["iocs"][0]["path"] == "ipv4-addr:value"
+
+
+if __name__ == "__main__":
+    tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
+    failed = 0
+    for test in tests:
+        try:
+            test()
+            print(f"[PASS] {test.__name__}")
+        except Exception as exc:
+            failed += 1
+            print(f"[FAIL] {test.__name__}: {type(exc).__name__}: {exc}")
+    print(f"\n{len(tests) - failed}/{len(tests)} passed")
+    raise SystemExit(1 if failed else 0)

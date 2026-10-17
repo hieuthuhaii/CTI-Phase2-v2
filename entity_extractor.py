@@ -21,22 +21,41 @@ from typing import Dict, Iterable, List
 # rag.py and must not be mixed with observable extraction here.
 # ============================================================
 
+# Defanged separators used in CTI reports: 1.2.3[.]4, evil(.)com, x{.}y, a[dot]b.
+# Domains and IPv4 match either a plain or a defanged dot; the extracted value is
+# always refanged (STIX patterns need the real value), and the surface form found
+# in the report is kept in "defanged_forms" so evidence can still be grounded.
+DOT = r"(?:\.|\[\.\]|\(\.\)|\{\.\}|\[dot\]|\(dot\))"
+
 DOMAIN_PATTERN = re.compile(
-    r"\b(?:[a-zA-Z0-9-]+\.)+"
+    rf"\b(?:[a-zA-Z0-9-]+{DOT})+"
     r"(?:com|net|org|io|co|gov|edu|ru|cn|vn|uk|biz|info)\b",
     re.IGNORECASE,
 )
 
-# Strict IPv4 (0-255 for each octet).
+# Strict IPv4 (0-255 for each octet), optionally a CIDR block (/0-/32).
+_OCTET = r"(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])"
 IPV4_PATTERN = re.compile(
-    r"\b"
-    r"(?:"
-    r"(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])"
-    r"\."
-    r"){3}"
-    r"(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])"
-    r"\b"
+    r"(?<![\w.])"
+    rf"(?:{_OCTET}{DOT}){{3}}{_OCTET}"
+    r"(?:/(?:3[0-2]|[12]?[0-9]))?"
+    r"(?![\w]|\.\d)"
 )
+
+_REFANG_RULES = (
+    (re.compile(r"\[\.\]|\(\.\)|\{\.\}|\[dot\]|\(dot\)", re.IGNORECASE), "."),
+    (re.compile(r"\[:\]"), ":"),
+    (re.compile(r"\[@\]|\[at\]", re.IGNORECASE), "@"),
+    (re.compile(r"\bhxxp(s?)", re.IGNORECASE), r"http\1"),
+)
+
+
+def refang(value: str) -> str:
+    """'47.253.138[.]43' -> '47.253.138.43', 'hxxps://a[.]b' -> 'https://a.b'."""
+    text = str(value or "")
+    for pattern, replacement in _REFANG_RULES:
+        text = pattern.sub(replacement, text)
+    return text
 
 MD5_PATTERN = re.compile(
     r"\b[a-fA-F0-9]{32}\b"
@@ -121,6 +140,24 @@ def _findall(
     )
 
 
+def _findall_refanged(
+    pattern: re.Pattern,
+    text: str,
+    defanged_forms: Dict[str, List[str]],
+) -> List[str]:
+    """Matches as real (refanged) values; defanged surface forms are recorded."""
+    values: List[str] = []
+    for match in pattern.finditer(text):
+        surface = match.group(0).strip()
+        value = refang(surface)
+        values.append(value)
+        if surface != value:
+            forms = defanged_forms.setdefault(value.casefold(), [])
+            if surface not in forms:
+                forms.append(surface)
+    return unique(values)
+
+
 # ============================================================
 # ENTITY EXTRACTION
 # ============================================================
@@ -146,16 +183,21 @@ def extract_entities(text: str) -> Dict:
             },
             "registry_keys": [],
             "file_names": [],
+            "defanged_forms": {},
         }
 
-    domains = _findall(
+    defanged_forms: Dict[str, List[str]] = {}
+
+    domains = _findall_refanged(
         DOMAIN_PATTERN,
         text,
+        defanged_forms,
     )
 
-    ips = _findall(
+    ips = _findall_refanged(
         IPV4_PATTERN,
         text,
+        defanged_forms,
     )
 
     md5 = _findall(
@@ -193,6 +235,8 @@ def extract_entities(text: str) -> Dict:
         },
         "registry_keys": registry_keys,
         "file_names": file_names,
+        # refanged value (lower case) -> surface form(s) as written in the report
+        "defanged_forms": defanged_forms,
     }
 
 
