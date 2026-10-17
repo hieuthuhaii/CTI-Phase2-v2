@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1567.002",
+      "evidence": "\"In addition, the grouping exfiltrates data through Yandex's cloud storage.\"",
+      "shows": "exfiltration to cloud storage",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1021.007",
+      "evidence": "CloudSorcerer, a backdoor that uses cloud services as C2.",
+      "shows": "logging into accessible cloud services",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1608.002",
+      "evidence": "YaLeak, a .NET tool to upload information to Yandex Cloud.",
+      "shows": "uploading tools to cloud storage",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1505",
+      "evidence": "Persistence is achieved by setting up scheduled tasks that mimic legitimate applications, such as Yandex Disk and Google Chrome.",
+      "shows": "abusing legitimate server software component",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1587.001",
+      "evidence": "SharpADUserIP, a C# utility for reconnaissance and discovery",
+      "shows": "developing malware",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

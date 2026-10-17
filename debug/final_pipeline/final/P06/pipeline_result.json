@@ -1,0 +1,66 @@
+{
+  "source_file": "H:\\CTI-Phase2-v2\\data\\black-cat-behind-seo-poisoning-malware__55744ceb33.txt",
+  "stem": "black-cat-behind-seo-poisoning-malware__55744ceb33",
+  "status": "VALID_DIRECT",
+  "final_valid": true,
+  "test_mode": false,
+  "injected_draft_file": null,
+  "injected_normalized_file": null,
+  "initial_valid": true,
+  "repair_attempted": false,
+  "repair_success": false,
+  "repair_used_llm": false,
+  "repair_llm_attempts": 0,
+  "object_count": 20,
+  "indicator_count": 0,
+  "relationship_count": 4,
+  "entities_file": "H:\\CTI-Phase2-v2\\debug\\final_pipeline\\final\\P06\\black-cat-behind-seo-poisoning-malware__55744ceb33_entities.json",
+  "rag_file": "H:\\CTI-Phase2-v2\\debug\\final_pipeline\\final\\P06\\black-cat-behind-seo-poisoning-malware__55744ceb33_rag.txt",
+  "draft_file": "H:\\CTI-Phase2-v2\\debug\\final_pipeline\\final\\P06\\black-cat-behind-seo-poisoning-malware__55744ceb33_draft.json",
+  "id_map_file": "H:\\CTI-Phase2-v2\\debug\\final_pipeline\\final\\P06\\black-cat-behind-seo-poisoning-malware__55744ceb33_id_map.json",
+  "uuid_file": "H:\\CTI-Phase2-v2\\debug\\final_pipeline\\final\\P06\\black-cat-behind-seo-poisoning-malware__55744ceb33_uuid.json",
+  "normalized_file": "H:\\CTI-Phase2-v2\\debug\\final_pipeline\\final\\P06\\black-cat-behind-seo-poisoning-malware__55744ceb33_normalized.json",
+  "initial_validation_file": "H:\\CTI-Phase2-v2\\debug\\final_pipeline\\final\\P06\\black-cat-behind-seo-poisoning-malware__55744ceb33_validation_initial.json",
+  "repaired_file": null,
+  "repair_report_file": null,
+  "final_validation_file": "H:\\CTI-Phase2-v2\\debug\\final_pipeline\\final\\P06\\black-cat-behind-seo-poisoning-malware__55744ceb33_validation_final.json",
+  "effective_validation_file": "H:\\CTI-Phase2-v2\\debug\\final_pipeline\\final\\P06\\black-cat-behind-seo-poisoning-malware__55744ceb33_validation.json",
+  "final_file": "H:\\CTI-Phase2-v2\\debug\\final_pipeline\\final\\P06\\black-cat-behind-seo-poisoning-malware__55744ceb33_stix.json",
+  "failure_file": null,
+  "warnings": [
+    "relationship--82149cd8-e10e-5bee-b9d6-a31f8662e95a: threat-actor->attack-pattern with type 'uses' is outside the project's explicit relationship mapping table.",
+    "relationship--c27596bd-c1ac-5571-847d-cb2ec1d42fb5: threat-actor->attack-pattern with type 'uses' is outside the project's explicit relationship mapping table.",
+    "relationship--5efa6c92-3ffd-5024-8e39-8adb791b4e58: threat-actor->attack-pattern with type 'uses' is outside the project's explicit relationship mapping table.",
+    "relationship--8511cdae-274b-53f9-9366-32541fde3cfc: threat-actor->attack-pattern with type 'uses' is outside the project's explicit relationship mapping table."
+  ],
+  "error_stage": null,
+  "error": null,
+  "seconds": 1120.3,
+  "profile": {
+    "profile": "final",
+    "rag": "multigran",
+    "rerank_model": "BAAI/bge-reranker-base",
+    "multigran": {
+      "MG_UNITS": [
+        "chunk",
+        "sentence",
+        "clause"
+      ],
+      "MG_FETCH_K": 15,
+      "MG_TOP_TECHNIQUES": 3,
+      "MG_MIN_LOGIT": null,
+      "MG_MAX_TECHNIQUES": 6,
+      "MG_FLOOR_LOGIT": 0.0,
+      "MG_BM25": false,
+      "MG_TECH_SCORE": "field"
+    },
+    "env": {
+      "ANALYZE_MODE": "extract",
+      "OLLAMA_REPEAT_RETRY": "1",
+      "ATTACK_BATCH_PROMPT_FILE": "H:\\CTI-Phase2-v2\\prompt_attack_batch_v2.txt",
+      "ATTACK_EVIDENCE_WINDOW": "1",
+      "ATTACK_T1105_VERB_GUARD": "1",
+      "ATTACK_RESDEV_GUARD": "1"
+    }
+  }
+}

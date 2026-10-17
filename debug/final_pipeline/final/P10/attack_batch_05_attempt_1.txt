@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1218.003",
+      "evidence": "Subsequently, the loader escalates its privileges through a CMSTP bypass before installing the final payload, while also taking steps to avoid detection by...",
+      "shows": "Adversaries may abuse CMSTP to proxy execution of malicious code.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1204.002",
+      "evidence": "The emails come attached with a \"Mail security check.docx\" purportedly from the Indian Government Information Security Center.",
+      "shows": "An adversary may rely upon a user opening a malicious file in order to gain execution.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1005",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1497.003",
+      "evidence": "'It uses 'GetTickCount' and 'QueryPerformanceCounter' API calls to detect the debugger environment.'",
+      "shows": "Adversaries may employ various time-based methods to detect virtualization and analysis environments.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1095",
+      "evidence": "The dropped loader ('ff.exe') masquerades as a Realtek Audio Manager tool and contains four embedded resources, two of which are written in Simplified Chinese.",
+      "shows": "Adversaries may use an OSI non-application layer protocol for communication between host and C2 server or among infected hosts within a network.",
+      "supported": false,
+      "used_by": ""
+    }
+  ]
+}

@@ -1,0 +1,281 @@
+{
+  "type": "bundle",
+  "id": "bundle--c2deae2d-a8c5-57a2-b195-a106cfebd03c",
+  "spec_version": "2.1",
+  "objects": [
+    {
+      "type": "report",
+      "id": "report--0e89e510-eb2d-5106-b66a-4a4d1efb1b93",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:54:44Z",
+      "modified": "2026-10-16T23:54:44Z",
+      "name": "New China APT Campaign Targets India and Hong Kong",
+      "published": "2026-10-16T23:54:44Z",
+      "report_types": [
+        "threat-report"
+      ],
+      "object_refs": [
+        "malware--4048ab33-aa6b-599e-a903-972d7ea6c24e",
+        "malware--c693f093-f09c-5701-afe4-5321fa71e86d",
+        "attack-pattern--f2e06a39-adb4-594b-aa31-a9e96bc0ee23",
+        "attack-pattern--18e81a56-26f6-5e39-817e-3b0eef5b5930",
+        "attack-pattern--dd83cbfd-85cd-53c4-8166-8939569a5dc3",
+        "attack-pattern--734b320c-29ce-5679-b5f4-7f0a4b9cdd5c",
+        "attack-pattern--6849279a-3ae3-587c-be2a-6c2879af385a",
+        "attack-pattern--2f919f70-d56f-5bea-9a69-18d0c9d38aff",
+        "attack-pattern--bd70cec6-b9fa-5a99-9928-eda603f8dd77",
+        "attack-pattern--c960452f-46fb-5c0d-89f0-1e3403a749cd",
+        "attack-pattern--12458b9e-6112-512e-9a45-b5cc60618cd7",
+        "attack-pattern--c8c81185-a20e-5a13-8ece-fdb0605d2a50",
+        "attack-pattern--9f618e90-d070-5d29-af5e-c5c5b1aab05c",
+        "attack-pattern--77035eaf-1ffa-595a-87b8-80ae7017223a",
+        "attack-pattern--fdf43d4b-15b2-5ca2-b89f-11a871c54c60",
+        "attack-pattern--08ae857f-4e3d-54f4-8b4e-c9c7ff17a662",
+        "attack-pattern--4e2a1912-09c0-5170-919c-16dd682c2e04"
+      ]
+    },
+    {
+      "type": "malware",
+      "id": "malware--4048ab33-aa6b-599e-a903-972d7ea6c24e",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:54:44Z",
+      "modified": "2026-10-16T23:54:44Z",
+      "name": "Cobalt Strike",
+      "is_family": false
+    },
+    {
+      "type": "malware",
+      "id": "malware--c693f093-f09c-5701-afe4-5321fa71e86d",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:54:44Z",
+      "modified": "2026-10-16T23:54:44Z",
+      "name": "MgBot",
+      "is_family": false
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--f2e06a39-adb4-594b-aa31-a9e96bc0ee23",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:54:44Z",
+      "modified": "2026-10-16T23:54:44Z",
+      "name": "Inter-Process Communication",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1559",
+          "url": "https://attack.mitre.org/techniques/T1559/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--18e81a56-26f6-5e39-817e-3b0eef5b5930",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:54:44Z",
+      "modified": "2026-10-16T23:54:44Z",
+      "name": "Malware",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1587.001",
+          "url": "https://attack.mitre.org/techniques/T1587/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--dd83cbfd-85cd-53c4-8166-8939569a5dc3",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:54:44Z",
+      "modified": "2026-10-16T23:54:44Z",
+      "name": "Debugger Evasion",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1622",
+          "url": "https://attack.mitre.org/techniques/T1622/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--734b320c-29ce-5679-b5f4-7f0a4b9cdd5c",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:54:44Z",
+      "modified": "2026-10-16T23:54:44Z",
+      "name": "Template Injection",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1221",
+          "url": "https://attack.mitre.org/techniques/T1221/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--6849279a-3ae3-587c-be2a-6c2879af385a",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:54:44Z",
+      "modified": "2026-10-16T23:54:44Z",
+      "name": "Mail Protocols",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1071.003",
+          "url": "https://attack.mitre.org/techniques/T1071/003/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--2f919f70-d56f-5bea-9a69-18d0c9d38aff",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:54:44Z",
+      "modified": "2026-10-16T23:54:44Z",
+      "name": "Dynamic Data Exchange",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1559.002",
+          "url": "https://attack.mitre.org/techniques/T1559/002/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--bd70cec6-b9fa-5a99-9928-eda603f8dd77",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:54:44Z",
+      "modified": "2026-10-16T23:54:44Z",
+      "name": "Process Discovery",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1057",
+          "url": "https://attack.mitre.org/techniques/T1057/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--c960452f-46fb-5c0d-89f0-1e3403a749cd",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:54:44Z",
+      "modified": "2026-10-16T23:54:44Z",
+      "name": "Phishing",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1566",
+          "url": "https://attack.mitre.org/techniques/T1566/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--12458b9e-6112-512e-9a45-b5cc60618cd7",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:54:44Z",
+      "modified": "2026-10-16T23:54:44Z",
+      "name": "Spearphishing Link",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1566.002",
+          "url": "https://attack.mitre.org/techniques/T1566/002/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--c8c81185-a20e-5a13-8ece-fdb0605d2a50",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:54:44Z",
+      "modified": "2026-10-16T23:54:44Z",
+      "name": "Email Addresses",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1589.002",
+          "url": "https://attack.mitre.org/techniques/T1589/002/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--9f618e90-d070-5d29-af5e-c5c5b1aab05c",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:54:44Z",
+      "modified": "2026-10-16T23:54:44Z",
+      "name": "Process Injection",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1055",
+          "url": "https://attack.mitre.org/techniques/T1055/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--77035eaf-1ffa-595a-87b8-80ae7017223a",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:54:44Z",
+      "modified": "2026-10-16T23:54:44Z",
+      "name": "System Owner/User Discovery",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1033",
+          "url": "https://attack.mitre.org/techniques/T1033/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--fdf43d4b-15b2-5ca2-b89f-11a871c54c60",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:54:44Z",
+      "modified": "2026-10-16T23:54:44Z",
+      "name": "Spearphishing Attachment",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1566.001",
+          "url": "https://attack.mitre.org/techniques/T1566/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--08ae857f-4e3d-54f4-8b4e-c9c7ff17a662",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:54:44Z",
+      "modified": "2026-10-16T23:54:44Z",
+      "name": "CMSTP",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1218.003",
+          "url": "https://attack.mitre.org/techniques/T1218/003/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--4e2a1912-09c0-5170-919c-16dd682c2e04",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:54:44Z",
+      "modified": "2026-10-16T23:54:44Z",
+      "name": "Time Based Checks",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1497.003",
+          "url": "https://attack.mitre.org/techniques/T1497/003/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,465 @@
+
+============================================================================
+PROCESSING: a-look-at-the-20202022-atmpos-malware-landscape--securelist__6fa702ada6.txt
+============================================================================
+
+[1] Loading CTI report...
+[OK] Characters: 12326
+
+[2] Extracting entities...
+{
+  "domains": [],
+  "ips": [],
+  "hashes": {
+    "md5": [],
+    "sha1": [],
+    "sha256": []
+  },
+  "registry_keys": [],
+  "file_names": []
+}
+
+[3] Retrieving MITRE ATT&CK context (top_k=3)...
+
+========== RAG CONTEXT ==========
+[RAG GROUNDING RULES]
+ATT&CK entries below are retrieval CANDIDATES; similarity is not evidence.
+Create an attack-pattern only if the ORIGINAL CTI REPORT itself shows the behaviour. Never create threat actors, malware, tools or campaigns from this context.
+via=direct: the report text matched the technique's own definition. via=relationship: it matched an ATT&CK procedure example that uses the technique (weaker, contextual). source_name is masked on purpose.
+
+[ATTACK PATTERNS]
+{"type":"attack-pattern","technique_id":"T1048.003","name":"Exfiltration Over Unencrypted Non-C2 Protocol","via":"direct","matched_chunk":27,"matched_field":"description","similarity":0.991,"evidence":"...of PoS malware with features such as anti-analysis, code obfuscation, persistence, location of credit card data, and a custom protocol for exfiltrating data.","definition":"Adversaries may steal data by exfiltrating it over an un-encrypted network protocol other than that of the existing command and control channel."}
+{"type":"attack-pattern","technique_id":"T1587.001","name":"Malware","via":"both","matched_chunk":25,"matched_field":"name","similarity":0.988,"evidence":"HydraPOS combines several pieces of malware, with hundreds of different builds and versions, and a handful of legitimate third-party tools.","definition":"Adversaries may develop malware and malware components that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1588.001","name":"Malware","via":"both","matched_chunk":25,"matched_field":"name","similarity":0.988,"evidence":"HydraPOS combines several pieces of malware, with hundreds of different builds and versions, and a handful of legitimate third-party tools.","definition":"Adversaries may buy, steal, or download malware that can be used during targeting. Malicious software can include payloads, droppers, post-compromise tools, backdoors, packers, and C2 protocols."}
+{"type":"attack-pattern","technique_id":"T1650","name":"Acquire Access","via":"direct","matched_chunk":41,"matched_field":"name","similarity":0.958,"evidence":"Request access online.","definition":"Adversaries may purchase or otherwise acquire an existing access to a target system or network."}
+{"type":"attack-pattern","technique_id":"T1027.009","name":"Embedded Payloads","via":"direct","matched_chunk":33,"matched_field":"name","similarity":0.556,"evidence":"Embedded systems used in ATMs and PoS terminals are there to help us with that.","definition":"Adversaries may embed payloads within other files to conceal malicious content from defenses."}
+{"type":"attack-pattern","technique_id":"T1489","name":"Service Stop","via":"relationship","matched_chunk":11,"matched_field":"relationship.description","similarity":0.997,"evidence":"In Latin America, one of the most “restless” regions in terms of ATM/POS malware activity, many devices were turned off during the lockdowns and official...","definition":"Adversaries may stop or disable services on a system to render those services unavailable to legitimate users."}
+{"type":"attack-pattern","technique_id":"T1543.003","name":"Windows Service","via":"relationship","matched_chunk":34,"matched_field":"relationship.description","similarity":0.996,"evidence":"...attackers have stepped up their activities again in the last two years: attacks and detections are on the rise, as new variants from well-known malware families...","definition":"Adversaries may create or modify Windows services to repeatedly execute malicious payloads as part of persistence."}
+{"type":"attack-pattern","technique_id":"T1185","name":"Browser Session Hijacking","via":"relationship","matched_chunk":1,"matched_field":"relationship.description","similarity":0.99,"evidence":"...visiting stores and withdrawing cash, and the threat of PoS/ATM malware is also making a comeback: the cybercriminals are already implementing new ways to steal...","definition":"Adversaries may take advantage of security vulnerabilities and inherent functionality in browser software to change content, modify user-behaviors, and intercept information as part of various..."}
+{"type":"attack-pattern","technique_id":"T1005","name":"Data from Local System","via":"relationship","matched_chunk":6,"matched_field":"relationship.description","similarity":0.989,"evidence":"Specifically, we looked at the number of affected ATMs and PoS terminals, geography of attacks and threat families used by cybercriminals to target victims.","definition":"Adversaries may search local system sources, such as file systems, configuration files, local databases, virtual machine files, or process memory, to find files of interest and sensitive data prior..."}
+{"type":"attack-pattern","technique_id":"T1007","name":"System Service Discovery","via":"relationship","matched_chunk":23,"matched_field":"relationship.description","similarity":0.985,"evidence":"| № | Family | Share of detections | | 1 | HydraPoS | 36% | | 2 | AbaddonPoS | 35% | | 3 | Ploutus | 3% | | 4 | RawPoS | 2% | | 5 | Prilex | 2% | The TOP-5...","definition":"Adversaries may try to gather information about registered local system services."}
+{"type":"attack-pattern","technique_id":"T1018","name":"Remote System Discovery","via":"relationship","matched_chunk":1,"matched_field":"relationship.description","similarity":0.983,"evidence":"During the pandemic, lockdowns forced people to stay at home and do their shopping online, which was mirrored in point-of-sale (PoS) and ATM malware activity,...","definition":"Adversaries may attempt to get a listing of other systems by IP address, hostname, or other logical identifier on a network that may be used for Lateral Movement from the current system."}
+{"type":"attack-pattern","technique_id":"T1041","name":"Exfiltration Over C2 Channel","via":"relationship","matched_chunk":27,"matched_field":"relationship.description","similarity":0.98,"evidence":"...of PoS malware with features such as anti-analysis, code obfuscation, persistence, location of credit card data, and a custom protocol for exfiltrating data.","definition":"Adversaries may steal data by exfiltrating it over an existing command and control channel."}
+{"type":"attack-pattern","technique_id":"T1134","name":"Access Token Manipulation","via":"relationship","matched_chunk":29,"matched_field":"relationship.description","similarity":0.976,"evidence":"The malware is used to modify legitimate software and execute privilege escalation to control the ATM and obtain administrative permissions, allowing criminals...","definition":"Adversaries may modify access tokens to operate under a different user or system security context to perform actions and bypass access controls."}
+{"type":"attack-pattern","technique_id":"T1614.001","name":"System Language Discovery","via":"relationship","matched_chunk":21,"matched_field":"relationship.description","similarity":0.973,"evidence":"TOP 10 countries by number of unique devices affected by ATM/PoS malware in 2020—2022 2020 | Country | Devices | | Russia | 952 | | Iran | 891 | | Brazil | 316...","definition":"Adversaries may attempt to gather information about the system language of a victim in order to infer the geographical location of that host."}
+{"type":"attack-pattern","technique_id":"T1068","name":"Exploitation for Privilege Escalation","via":"relationship","matched_chunk":29,"matched_field":"relationship.description","similarity":0.971,"evidence":"The malware is used to modify legitimate software and execute privilege escalation to control the ATM and obtain administrative permissions, allowing criminals...","definition":"Adversaries may exploit software vulnerabilities in an attempt to elevate privileges."}
+{"type":"attack-pattern","technique_id":"T1588.002","name":"Tool","via":"relationship","matched_chunk":25,"matched_field":"relationship.description","similarity":0.968,"evidence":"HydraPOS combines several pieces of malware, with hundreds of different builds and versions, and a handful of legitimate third-party tools.","definition":"Adversaries may buy, steal, or download software tools that can be used during targeting. Tools can be open or closed source, free or commercial."}
+{"type":"attack-pattern","technique_id":"T1082","name":"System Information Discovery","via":"relationship","matched_chunk":6,"matched_field":"relationship.description","similarity":0.949,"evidence":"For these purposes, we analyzed threat statistics from Kaspersky Security Network (KSN), a system for processing anonymized cyberthreat-related data shared...","definition":"An adversary may attempt to get detailed information about the operating system and hardware, including version, patches, hotfixes, service packs, and architecture."}
+{"type":"attack-pattern","technique_id":"T1584.004","name":"Server","via":"relationship","matched_chunk":16,"matched_field":"relationship.description","similarity":0.936,"evidence":"This country maintains a relatively outdated fleet of ATMs, making it a “piece of cake” for perpetrators to hack and a consistent target throughout the period...","definition":"Adversaries may compromise third-party servers that can be used during targeting. Use of servers allows an adversary to stage, launch, and execute an operation."}
+{"type":"attack-pattern","technique_id":"T1120","name":"Peripheral Device Discovery","via":"relationship","matched_chunk":14,"matched_field":"relationship.description","similarity":0.918,"evidence":"In 2021, the number of devices affected by ATM/PoS malware went up by 39% year on year.","definition":"Adversaries may attempt to gather information about attached peripheral devices and components connected to a computer system."}
+{"type":"attack-pattern","technique_id":"T1119","name":"Automated Collection","via":"relationship","matched_chunk":6,"matched_field":"relationship.description","similarity":0.913,"evidence":"For these purposes, we analyzed threat statistics from Kaspersky Security Network (KSN), a system for processing anonymized cyberthreat-related data shared...","definition":"Once established within a system or network, an adversary may use automated techniques for collecting internal data."}
+{"type":"attack-pattern","technique_id":"T1027.002","name":"Software Packing","via":"relationship","matched_chunk":24,"matched_field":"relationship.description","similarity":0.902,"evidence":"HydraPoS: HydraPoS has not been seen releasing new versions recently, yet it holds a strong leading position in our rankings of malware families.","definition":"Adversaries may perform software packing or virtual machine software protection to conceal their code. Software packing is a method of compressing or encrypting an executable."}
+{"type":"attack-pattern","technique_id":"T1571","name":"Non-Standard Port","via":"relationship","matched_chunk":15,"matched_field":"relationship.description","similarity":0.892,"evidence":"With these tendencies in mind, we expect further growth in ATM/PoS transactions and an associated increase in attacker activity.","definition":"Adversaries may communicate using a protocol and port pairing that are typically not associated. For example, HTTPS over port 8088 or port 587 as opposed to the traditional port 443."}
+{"type":"attack-pattern","technique_id":"T1518.001","name":"Security Software Discovery","via":"relationship","matched_chunk":40,"matched_field":"relationship.description","similarity":0.822,"evidence":"The Kaspersky Threat Intelligence Portal is a single point of access for the company’s TI, providing cyberattack data and insights gathered by Kaspersky over...","definition":"Adversaries may attempt to get a listing of security software, configurations, defensive tools, and sensors that are installed on a system or in a cloud environment."}
+{"type":"attack-pattern","technique_id":"T1569.002","name":"Service Execution","via":"relationship","matched_chunk":15,"matched_field":"relationship.description","similarity":0.804,"evidence":"With these tendencies in mind, we expect further growth in ATM/PoS transactions and an associated increase in attacker activity.","definition":"Adversaries may abuse the Windows service control manager to execute malicious commands or payloads."}
+{"type":"attack-pattern","technique_id":"T1025","name":"Data from Removable Media","via":"relationship","matched_chunk":30,"matched_field":"relationship.description","similarity":0.693,"evidence":"Initially targeting the hospitality sector, the malware comes in many modifications and is capable of extracting the full magnetic stripe data from volatile...","definition":"Adversaries may search connected removable media on computers they have compromised to find files of interest."}
+{"type":"attack-pattern","technique_id":"T1547.006","name":"Kernel Modules and Extensions","via":"relationship","matched_chunk":36,"matched_field":"relationship.description","similarity":0.58,"evidence":"...modules, such as the protection available in our Kaspersky SDK, which aims to prevent malicious code from tampering with transactions managed by those modules.","definition":"Adversaries may modify the kernel to automatically execute programs on system boot. Loadable Kernel Modules (LKMs) are pieces of code that can be loaded and unloaded into the kernel upon demand."}
+
+[RELATIONSHIPS]
+[]
+
+[4] Generating INITIAL STIX draft...
+[EXTRACT] ATT&CK candidates=26 | batch_size=5 | batches=6
+[LLM] metadata extraction | prompt_chars=15329
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 15329 characters (~3833 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=266
+[OLLAMA] streaming... elapsed=60s | received_chars=547
+[OLLAMA] streaming... elapsed=90s | received_chars=908
+[OLLAMA] streaming... elapsed=120s | received_chars=1269
+[OLLAMA] streaming... elapsed=150s | received_chars=1625
+[OLLAMA] streaming... elapsed=180s | received_chars=1980
+[OLLAMA] prompt_tokens=3544 | generated_tokens=625 | done_reason=stop
+[OLLAMA] total=407.4s (model load 18.7s) | prompt 181.5s @ 20 tok/s | generation 207.1s @ 3.0 tok/s
+[OLLAMA] stream_chunks=625 | stream_elapsed=207.06s
+[META] accepted: malware=5 actors=0 campaigns=0 iocs=0 links=0
+[LLM] ATT&CK batch 1/6 attempt 1/2 candidates=5 | prompt_chars=19586
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 19586 characters (~4897 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=299
+[OLLAMA] streaming... elapsed=60s | received_chars=644
+[OLLAMA] streaming... elapsed=90s | received_chars=1017
+[OLLAMA] prompt_tokens=4542 | generated_tokens=338 | done_reason=stop
+[OLLAMA] total=351.4s (model load 0.0s) | prompt 238.8s @ 19 tok/s | generation 112.4s @ 3.0 tok/s
+[OLLAMA] stream_chunks=338 | stream_elapsed=112.44s
+[ATT&CK] batch 1/6 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 2/6 attempt 1/2 candidates=5 | prompt_chars=20042
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 20042 characters (~5011 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=318
+[OLLAMA] streaming... elapsed=60s | received_chars=607
+[OLLAMA] streaming... elapsed=90s | received_chars=972
+[OLLAMA] prompt_tokens=4624 | generated_tokens=300 | done_reason=stop
+[OLLAMA] total=303.0s (model load 0.0s) | prompt 202.4s @ 23 tok/s | generation 100.4s @ 3.0 tok/s
+[OLLAMA] stream_chunks=300 | stream_elapsed=100.44s
+[ATT&CK] batch 2/6 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 3/6 attempt 1/2 candidates=5 | prompt_chars=20035
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 20035 characters (~5009 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=322
+[OLLAMA] streaming... elapsed=60s | received_chars=679
+[OLLAMA] streaming... elapsed=90s | received_chars=1036
+[OLLAMA] prompt_tokens=4599 | generated_tokens=301 | done_reason=stop
+[OLLAMA] total=302.5s (model load 0.0s) | prompt 202.1s @ 23 tok/s | generation 100.3s @ 3.0 tok/s
+[OLLAMA] stream_chunks=301 | stream_elapsed=100.33s
+[ATT&CK] batch 3/6 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 4/6 attempt 1/2 candidates=5 | prompt_chars=19950
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 19950 characters (~4988 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=351
+[OLLAMA] streaming... elapsed=60s | received_chars=633
+[OLLAMA] streaming... elapsed=90s | received_chars=981
+[OLLAMA] prompt_tokens=4567 | generated_tokens=279 | done_reason=stop
+[OLLAMA] total=295.8s (model load 0.0s) | prompt 202.5s @ 23 tok/s | generation 93.1s @ 3.0 tok/s
+[OLLAMA] stream_chunks=279 | stream_elapsed=93.12s
+[ATT&CK] batch 4/6 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 5/6 attempt 1/2 candidates=5 | prompt_chars=20015
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 20015 characters (~5004 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=375
+[OLLAMA] streaming... elapsed=60s | received_chars=663
+[OLLAMA] streaming... elapsed=90s | received_chars=1037
+[OLLAMA] prompt_tokens=4583 | generated_tokens=310 | done_reason=stop
+[OLLAMA] total=305.3s (model load 0.0s) | prompt 202.0s @ 23 tok/s | generation 103.1s @ 3.0 tok/s
+[OLLAMA] stream_chunks=310 | stream_elapsed=103.11s
+[ATT&CK] batch 5/6 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 6/6 attempt 1/2 candidates=1 | prompt_chars=17997
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 17997 characters (~4500 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=370
+[OLLAMA] prompt_tokens=4112 | generated_tokens=107 | done_reason=stop
+[OLLAMA] total=215.5s (model load 0.0s) | prompt 179.9s @ 23 tok/s | generation 35.4s @ 3.0 tok/s
+[OLLAMA] stream_chunks=107 | stream_elapsed=35.45s
+[ATT&CK] batch 6/6 attempt 1: accepted=1/1 | remaining=0
+[OK] extraction details saved: debug\final_pipeline\final\P04\extraction.json
+[EXTRACT] ATT&CK evaluated=26/26 | model_supported=13 | accepted_supported=13
+[DRAFT] objects by type: attack-pattern=13, malware=5, relationship=2, report=1
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1027.002", "original_evidence_words": 22}
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "HydraPoS", "relationship": "uses", "target": "KSN", "evidence": "We observed the threat landscape of ATM/PoS malware attacks and how it changed in 2020-2022. Specifically, we looked at the
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "AbaddonPoS", "relationship": "uses", "target": "KSN", "evidence": "We observed the threat landscape of ATM/PoS malware attacks and how it changed in 2020-2022. Specifically, we looked at t
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "Ploutus", "relationship": "uses", "target": "KSN", "evidence": "We observed the threat landscape of ATM/PoS malware attacks and how it changed in 2020-2022. Specifically, we looked at the 
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "RawPoS", "relationship": "uses", "target": "KSN", "evidence": "We observed the threat landscape of ATM/PoS malware attacks and how it changed in 2020-2022. Specifically, we looked at the n
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "Prilex", "relationship": "uses", "target": "KSN", "evidence": "We observed the threat landscape of ATM/PoS malware attacks and how it changed in 2020-2022. Specifically, we looked at the n
+
+========== INITIAL STIX DRAFT ==========
+{
+  "type": "bundle",
+  "id": "bundle--tmp-0",
+  "spec_version": "2.1",
+  "objects": [
+    {
+      "type": "report",
+      "id": "report--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-16T21:40:42Z",
+      "modified": "2026-10-16T21:40:42Z",
+      "name": "ATM/PoS Malware Landscape 2020-2022",
+      "published": "2026-10-16T21:40:42Z",
+      "report_types": [
+        "threat-report"
+      ],
+      "object_refs": []
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-16T21:40:42Z",
+      "modified": "2026-10-16T21:40:42Z",
+      "name": "HydraPoS",
+      "is_family": false
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-2",
+      "spec_version": "2.1",
+      "created": "2026-10-16T21:40:42Z",
+      "modified": "2026-10-16T21:40:42Z",
+      "name": "AbaddonPoS",
+      "is_family": false
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-3",
+      "spec_version": "2.1",
+      "created": "2026-10-16T21:40:42Z",
+      "modified": "2026-10-16T21:40:42Z",
+      "name": "Ploutus",
+      "is_family": false
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-4",
+      "spec_version": "2.1",
+      "created": "2026-10-16T21:40:42Z",
+      "modified": "2026-10-16T21:40:42Z",
+      "name": "RawPoS",
+      "is_family": false
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-5",
+      "spec_version": "2.1",
+      "created": "2026-10-16T21:40:42Z",
+      "modified": "2026-10-16T21:40:42Z",
+      "name": "Prilex",
+      "is_family": false
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-16T21:40:42Z",
+      "modified": "2026-10-16T21:40:42Z",
+      "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1048.003",
+          "url": "https://attack.mitre.org/techniques/T1048/003/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-2",
+      "spec_version": "2.1",
+      "created": "2026-10-16T21:40:42Z",
+      "modified": "2026-10-16T21:40:42Z",
+      "name": "Malware",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1587.001",
+          "url": "https://attack.mitre.org/techniques/T1587/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-3",
+      "spec_version": "2.1",
+      "created": "2026-10-16T21:40:42Z",
+      "modified": "2026-10-16T21:40:42Z",
+      "name": "Malware",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1588.001",
+          "url": "https://attack.mitre.org/techniques/T1588/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-4",
+      "spec_version": "2.1",
+      "created": "2026-10-16T21:40:42Z",
+      "modified": "2026-10-16T21:40:42Z",
+      "name": "Acquire Access",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1650",
+          "url": "https://attack.mitre.org/techniques/T1650/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-5",
+      "spec_version": "2.1",
+      "created": "2026-10-16T21:40:42Z",
+      "modified": "2026-10-16T21:40:42Z",
+      "name": "Service Stop",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1489",
+          "url": "https://attack.mitre.org/techniques/T1489/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-6",
+      "spec_version": "2.1",
+      "created": "2026-10-16T21:40:42Z",
+      "modified": "2026-10-16T21:40:42Z",
+      "name": "Data from Local System",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1005",
+          "url": "https://attack.mitre.org/techniques/T1005/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-7",
+      "spec_version": "2.1",
+      "created": "2026-10-16T21:40:42Z",
+      "modified": "2026-10-16T21:40:42Z",
+      "name": "System Service Discovery",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1007",
+          "url": "https://attack.mitre.org/techniques/T1007/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-8",
+      "spec_version": "2.1",
+      "created": "2026-10-16T21:40:42Z",
+      "modified": "2026-10-16T21:40:42Z",
+      "name": "Exfiltration Over C2 Channel",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1041",
+          "url": "https://attack.mitre.org/techniques/T1041/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-9",
+      "spec_version": "2.1",
+      "created": "2026-10-16T21:40:42Z",
+      "modified": "2026-10-16T21:40:42Z",
+      "name": "Access Token Manipulation",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1134",
+          "url": "https://attack.mitre.org/techniques/T1134/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-10",
+      "spec_version": "2.1",
+      "created": "2026-10-16T21:40:42Z",
+      "modified": "2026-10-16T21:40:42Z",
+      "name": "Exploitation for Privilege Escalation",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1068",
+          "url": "https://attack.mitre.org/techniques/T1068/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-11",
+      "spec_version": "2.1",
+      "created": "2026-10-16T21:40:42Z",
+      "modified": "2026-10-16T21:40:42Z",
+      "name": "Tool",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1588.002",
+          "url": "https://attack.mitre.org/techniques/T1588/002/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-12",
+      "spec_version": "2.1",
+      "created": "2026-10-16T21:40:42Z",
+      "modified": "2026-10-16T21:40:42Z",
+      "name": "Automated Collection",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1119",
+          "url": "https://attack.mitre.org/techniques/T1119/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-13",
+      "spec_version": "2.1",
+      "created": "2026-10-16T21:40:42Z",
+      "modified": "2026-10-16T21:40:42Z",
+      "name": "Software Packing",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1027.002",
+          "url": "https://attack.mitre.org/techniques/T1027/002/"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-16T21:40:42Z",
+      "modified": "2026-10-16T21:40:42Z",
+      "relationship_type": "uses",
+      "source_ref": "malware--tmp-1",
+      "target_ref": "attack-pattern--tmp-2"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-2",
+      "spec_version": "2.1",
+      "created": "2026-10-16T21:40:42Z",
+      "modified": "2026-10-16T21:40:42Z",
+      "relationship_type": "uses",
+      "source_ref": "malware--tmp-1",
+      "target_ref": "attack-pattern--tmp-3"
+    }
+  ]
+}
+
+[5] Assigning deterministic UUIDv5 IDs and rewriting references...
+========== ID MAPPING ==========
+report--tmp-1 -> report--be121ed5-4e0c-54e9-be8c-7542f73a08f4 [replaced]
+malware--tmp-1 -> malware--66fc53f4-2a37-5f8d-b772-40c95dec09e0 [replaced]
+malware--tmp-2 -> malware--a67ae1bc-49e3-5bb3-b16b-952f2cce1eff [replaced]
+malware--tmp-3 -> malware--7dca3e55-386e-5b05-a983-93c7c571ae5e [replaced]
+malware--tmp-4 -> malware--5bdda4bb-0071-5b69-a259-62aa51d0bfec [replaced]
+malware--tmp-5 -> malware--e3a3628b-b5a2-5bee-937c-51be44c5a1a0 [replaced]
+attack-pattern--tmp-1 -> attack-pattern--97b6da32-9906-5a00-a77f-b34ee6ba72fb [replaced]
+attack-pattern--tmp-2 -> attack-pattern--18e81a56-26f6-5e39-817e-3b0eef5b5930 [replaced]
+attack-pattern--tmp-3 -> attack-pattern--7d22871c-190d-5662-b8ba-21d5a829db26 [replaced]
+attack-pattern--tmp-4 -> attack-pattern--b2cc6fda-4418-5db6-b655-20a56d7203d3 [replaced]
+attack-pattern--tmp-5 -> attack-pattern--4261f93f-c41c-5c1a-bff2-a9189c368b52 [replaced]
+attack-pattern--tmp-6 -> attack-pattern--c751de5b-e77d-53fb-ba46-26e84c0636c6 [replaced]
+attack-pattern--tmp-7 -> attack-pattern--a00b66a8-79ce-530b-bbbb-02d99f9a91fe [replaced]
+attack-pattern--tmp-8 -> attack-pattern--57d30470-ff1e-5a41-a69b-ebb935579a70 [replaced]
+attack-pattern--tmp-9 -> attack-pattern--35c01d12-dbe1-5127-90d4-e1ea1997b38f [replaced]
+attack-pattern--tmp-10 -> attack-pattern--ceb03c29-d240-56d0-95cf-ac792b3687c6 [replaced]
+attack-pattern--tmp-11 -> attack-pattern--eed4606d-c50a-5d7e-bdaa-29f2d5caad1b [replaced]
+attack-pattern--tmp-12 -> attack-pattern--778229c7-65b5-56ed-b8af-df1a51debf9f [replaced]
+attack-pattern--tmp-13 -> attack-pattern--6cd5c230-4f0b-5c20-959b-7f142f0bc850 [replaced]
+relationship--tmp-1 -> relationship--34eb7582-c140-553d-814e-c40f744c9d3e [replaced]
+relationship--tmp-2 -> relationship--d5a87c2c-9c93-5432-83b3-0295ecd09b5d [replaced]
+
+[6] Running deterministic normalization/post-processing...
+Normalization changes:
+  [FIX] report--be121ed5-4e0c-54e9-be8c-7542f73a08f4: rebuilt object_refs with 20 non-report object IDs.
+
+[7] Running layered STIX validation...
+
+========== INITIAL VALIDATION ==========
+Overall       : VALID
+Golden Schema : PASS
+ID / Refs     : PASS
+Project Rules : PASS
+stix2 Library : PASS (allow_custom=True)
+Patterns      : PASS
+
+[8] Validation passed directly; finalizing STIX...
+[OK] VALID_DIRECT: H:\CTI-Phase2-v2\debug\final_pipeline\final\P04\a-look-at-the-20202022-atmpos-malware-landscape--securelist__6fa702ada6_stix.json

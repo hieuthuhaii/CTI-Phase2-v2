@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1083",
+      "evidence": "SharpDir, to search files.",
+      "shows": "Adversaries may search in specific locations of a host or network share for certain information within a file system.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1217",
+      "evidence": "SharpChrome.exe, to extract passwords and cookies from Google Chrome and Microsoft Edge browsers.",
+      "shows": "Adversaries may enumerate information about browsers to learn more about compromised environments.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1003",
+      "evidence": "Owawa, a malicious IIS module for credential theft.",
+      "shows": "Adversaries may attempt to dump credentials to obtain account login and credential material.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1114.002",
+      "evidence": "At the same time, attackers downloaded files and collected confidential information from devices, including passwords from mailboxes and internal services of victims.",
+      "shows": "Adversaries may target an Exchange server, Office 365, or Google Workspace to collect sensitive information.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1570",
+      "evidence": "YaLeak, a .NET tool to upload information to Yandex Cloud.",
+      "shows": "Adversaries may transfer tools or other files between systems in a compromised environment.",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

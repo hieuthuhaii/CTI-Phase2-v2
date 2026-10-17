@@ -1,0 +1,885 @@
+
+============================================================================
+PROCESSING: china-linked-apt31-launches-stealthy__697e79ab41.txt
+============================================================================
+
+[1] Loading CTI report...
+[OK] Characters: 4673
+
+[2] Extracting entities...
+{
+  "domains": [],
+  "ips": [],
+  "hashes": {
+    "md5": [],
+    "sha1": [],
+    "sha256": []
+  },
+  "registry_keys": [],
+  "file_names": [
+    "SharpChrome.exe",
+    "StickyNotesExtract.exe"
+  ]
+}
+
+[3] Retrieving MITRE ATT&CK context (top_k=3)...
+
+========== RAG CONTEXT ==========
+[RAG GROUNDING RULES]
+ATT&CK entries below are retrieval CANDIDATES; similarity is not evidence.
+Create an attack-pattern only if the ORIGINAL CTI REPORT itself shows the behaviour. Never create threat actors, malware, tools or campaigns from this context.
+via=direct: the report text matched the technique's own definition. via=relationship: it matched an ATT&CK procedure example that uses the technique (weaker, contextual). source_name is masked on purpose.
+
+[ATTACK PATTERNS]
+{"type":"attack-pattern","technique_id":"T1567.002","name":"Exfiltration to Cloud Storage","via":"both","matched_chunk":17,"matched_field":"name","similarity":0.996,"evidence":"\"In addition, the grouping exfiltrates data through Yandex's cloud storage.","definition":"Adversaries may exfiltrate data to a cloud storage service rather than over their primary command and control channel."}
+{"type":"attack-pattern","technique_id":"T1021.007","name":"Cloud Services","via":"direct","matched_chunk":14,"matched_field":"name","similarity":0.877,"evidence":"CloudSorcerer, a backdoor that uses cloud services as C2.","definition":"Adversaries may log into accessible cloud services within a compromised environment using Valid Accounts that are synchronized with or federated to on-premises user identities."}
+{"type":"attack-pattern","technique_id":"T1608.002","name":"Upload Tool","via":"direct","matched_chunk":15,"matched_field":"name","similarity":0.865,"evidence":"YaLeak, a .NET tool to upload information to Yandex Cloud.","definition":"Adversaries may upload tools to third-party or adversary controlled infrastructure to make it accessible during targeting. Tools can be open or closed source, free or commercial."}
+{"type":"attack-pattern","technique_id":"T1505","name":"Server Software Component","via":"direct","matched_chunk":7,"matched_field":"tactics","similarity":0.801,"evidence":"Persistence is achieved by setting up scheduled tasks that mimic legitimate applications, such as Yandex Disk and Google Chrome.","definition":"Adversaries may abuse legitimate extensible development features of servers to establish persistent access to systems."}
+{"type":"attack-pattern","technique_id":"T1587.001","name":"Malware","via":"direct","matched_chunk":8,"matched_field":"name","similarity":0.799,"evidence":"Some of the discovered utilities and malware families are listed below - SharpADUserIP, a C# utility for reconnaissance and discovery.","definition":"Adversaries may develop malware and malware components that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1597.001","name":"Threat Intel Vendors","via":"direct","matched_chunk":1,"matched_field":"name","similarity":0.795,"evidence":"The China-linked advanced persistent threat (APT) group known as APT31 has been attributed to cyber attacks targeting the Russian information technology (IT)...","definition":"Adversaries may search private data from threat intelligence vendors for information that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1566.001","name":"Spearphishing Attachment","via":"relationship","matched_chunk":5,"matched_field":"relationship.description","similarity":1.0,"evidence":"...intrusion detected in December 2024, the threat actors sent a spear-phishing email containing a RAR archive that, in turn, included a Windows Shortcut (LNK)...","definition":"Adversaries may send spearphishing emails with a malicious attachment in an attempt to gain access to victim systems. Spearphishing attachment is a specific variant of spearphishing."}
+{"type":"attack-pattern","technique_id":"T1053.005","name":"Scheduled Task","via":"relationship","matched_chunk":7,"matched_field":"relationship.description","similarity":0.999,"evidence":"Persistence is achieved by setting up scheduled tasks that mimic legitimate applications, such as Yandex Disk and Google Chrome.","definition":"Adversaries may abuse the Windows Task Scheduler to perform task scheduling for initial or recurring execution of malicious code. There are multiple ways to access the Task Scheduler in Windows."}
+{"type":"attack-pattern","technique_id":"T1102.002","name":"Bidirectional Communication","via":"relationship","matched_chunk":16,"matched_field":"relationship.description","similarity":0.998,"evidence":"\"As C2, attackers actively use cloud services, in particular, Yandex and Microsoft OneDrive services.","definition":"Adversaries may use an existing, legitimate external Web service as a means for sending commands to and receiving output from a compromised system over the Web service channel."}
+{"type":"attack-pattern","technique_id":"T1204.001","name":"Malicious Link","via":"relationship","matched_chunk":5,"matched_field":"relationship.description","similarity":0.998,"evidence":"In another intrusion detected in December 2024, the threat actors sent a spear-phishing email containing a RAR archive that, in turn, included a Windows...","definition":"An adversary may rely upon a user clicking a malicious link in order to gain execution. Users may be subjected to social engineering to get them to click on a link that will lead to code execution."}
+{"type":"attack-pattern","technique_id":"T1090","name":"Proxy","via":"relationship","matched_chunk":12,"matched_field":"relationship.description","similarity":0.997,"evidence":"COFFProxy, a Golang backdoor that supports commands for tunneling traffic, executing commands, managing files, and delivering additional payloads.","definition":"Adversaries may use a connection proxy to direct network traffic between systems or act as an intermediary for network communications to a command and control server to avoid direct connections to..."}
+{"type":"attack-pattern","technique_id":"T1132.001","name":"Standard Encoding","via":"relationship","matched_chunk":13,"matched_field":"relationship.description","similarity":0.996,"evidence":"VtChatter, a tool that uses Base64-encoded comments to a text file hosted on VirusTotal as a two-way C2 channel every two hours.","definition":"Adversaries may encode data with a standard data encoding system to make the content of command and control traffic more difficult to detect."}
+{"type":"attack-pattern","technique_id":"T1204.002","name":"Malicious File","via":"relationship","matched_chunk":5,"matched_field":"relationship.description","similarity":0.995,"evidence":"...intrusion detected in December 2024, the threat actors sent a spear-phishing email containing a RAR archive that, in turn, included a Windows Shortcut (LNK)...","definition":"An adversary may rely upon a user opening a malicious file in order to gain execution. Users may be subjected to social engineering to get them to open a file that will lead to code execution."}
+{"type":"attack-pattern","technique_id":"T1041","name":"Exfiltration Over C2 Channel","via":"relationship","matched_chunk":4,"matched_field":"relationship.description","similarity":0.995,"evidence":"...by the use of legitimate cloud services, mainly those prevalent in the country, like Yandex Cloud, for command-and-control (C2) and data exfiltration in an...","definition":"Adversaries may steal data by exfiltrating it over an existing command and control channel."}
+{"type":"attack-pattern","technique_id":"T1530","name":"Data from Cloud Storage","via":"relationship","matched_chunk":17,"matched_field":"relationship.description","similarity":0.995,"evidence":"\"In addition, the grouping exfiltrates data through Yandex's cloud storage.","definition":"Adversaries may access data from cloud storage. Many IaaS providers offer solutions for online data object storage such as Amazon S3, Azure Storage, and Google Cloud Storage."}
+{"type":"attack-pattern","technique_id":"T1588.002","name":"Tool","via":"relationship","matched_chunk":7,"matched_field":"relationship.description","similarity":0.992,"evidence":"To facilitate subsequent stages of the attack cycle, APT31 has leveraged an extensive set of publicly available and custom tools.","definition":"Adversaries may buy, steal, or download software tools that can be used during targeting. Tools can be open or closed source, free or commercial."}
+{"type":"attack-pattern","technique_id":"T1027.013","name":"Encrypted/Encoded File","via":"relationship","matched_chunk":4,"matched_field":"relationship.description","similarity":0.99,"evidence":"The adversary is also said to have staged encrypted commands and payloads in social media profiles, both domestic and foreign, while also conducting their...","definition":"Adversaries may encrypt or encode files to obfuscate strings, bytes, and other specific patterns to impede detection."}
+{"type":"attack-pattern","technique_id":"T1005","name":"Data from Local System","via":"relationship","matched_chunk":10,"matched_field":"relationship.description","similarity":0.986,"evidence":"Tailscale VPN, to create an encrypted tunnel and set up a peer-to-peer (P2P) network between the compromised host and their infrastructure.","definition":"Adversaries may search local system sources, such as file systems, configuration files, local databases, virtual machine files, or process memory, to find files of interest and sensitive data prior..."}
+{"type":"attack-pattern","technique_id":"T1555","name":"Credentials from Password Stores","via":"relationship","matched_chunk":18,"matched_field":"relationship.description","similarity":0.979,"evidence":"At the same time, attackers downloaded files and collected confidential information from devices, including passwords from mailboxes and internal services of...","definition":"Adversaries may search for common password storage locations to obtain user credentials."}
+{"type":"attack-pattern","technique_id":"T1555.003","name":"Credentials from Web Browsers","via":"relationship","matched_chunk":9,"matched_field":"relationship.description","similarity":0.969,"evidence":"SharpChrome.exe, to extract passwords and cookies from Google Chrome and Microsoft Edge browsers.","definition":"Adversaries may acquire credentials from web browsers by reading files specific to the target browser."}
+{"type":"attack-pattern","technique_id":"T1584.004","name":"Server","via":"relationship","matched_chunk":16,"matched_field":"relationship.description","similarity":0.968,"evidence":"Many tools are also configured to work in server mode, waiting for attackers to connect to an infected host.\"","definition":"Adversaries may compromise third-party servers that can be used during targeting. Use of servers allows an adversary to stage, launch, and execute an operation."}
+{"type":"attack-pattern","technique_id":"T1518","name":"Software Discovery","via":"relationship","matched_chunk":8,"matched_field":"relationship.description","similarity":0.951,"evidence":"Some of the discovered utilities and malware families are listed below - SharpADUserIP, a C# utility for reconnaissance and discovery.","definition":"Adversaries may attempt to get a listing of software and software versions that are installed on a system or in a cloud environment."}
+{"type":"attack-pattern","technique_id":"T1560","name":"Archive Collected Data","via":"relationship","matched_chunk":6,"matched_field":"relationship.description","similarity":0.942,"evidence":"The Russian cybersecurity company also said it identified a ZIP archive lure that masqueraded as a report from the Ministry of Foreign Affairs of Peru to...","definition":"An adversary may compress and/or encrypt data that is collected prior to exfiltration."}
+{"type":"attack-pattern","technique_id":"T1518.001","name":"Security Software Discovery","via":"relationship","matched_chunk":8,"matched_field":"relationship.description","similarity":0.929,"evidence":"Some of the discovered utilities and malware families are listed below - SharpADUserIP, a C# utility for reconnaissance and discovery.","definition":"Adversaries may attempt to get a listing of security software, configurations, defensive tools, and sensors that are installed on a system or in a cloud environment."}
+{"type":"attack-pattern","technique_id":"T1537","name":"Transfer Data to Cloud Account","via":"relationship","matched_chunk":17,"matched_field":"relationship.description","similarity":0.927,"evidence":"\"In addition, the grouping exfiltrates data through Yandex's cloud storage.","definition":"Adversaries may exfiltrate data by transferring the data, including through sharing/syncing and creating backups of cloud environments, to another cloud account they control on the same service."}
+{"type":"attack-pattern","technique_id":"T1560.001","name":"Archive via Utility","via":"relationship","matched_chunk":6,"matched_field":"relationship.description","similarity":0.908,"evidence":"The Russian cybersecurity company also said it identified a ZIP archive lure that masqueraded as a report from the Ministry of Foreign Affairs of Peru to...","definition":"Adversaries may use utilities to compress and/or encrypt collected data prior to exfiltration."}
+{"type":"attack-pattern","technique_id":"T1071.001","name":"Web Protocols","via":"relationship","matched_chunk":12,"matched_field":"relationship.description","similarity":0.874,"evidence":"AufTime, a Linux backdoor that uses the wolfSSL library to communicate with C2.","definition":"Adversaries may communicate using application layer protocols associated with web traffic to avoid detection/network filtering by blending in with existing traffic."}
+{"type":"attack-pattern","technique_id":"T1027.015","name":"Compression","via":"relationship","matched_chunk":6,"matched_field":"relationship.description","similarity":0.872,"evidence":"The Russian cybersecurity company also said it identified a ZIP archive lure that masqueraded as a report from the Ministry of Foreign Affairs of Peru to...","definition":"Adversaries may use compression to obfuscate their payloads or files."}
+{"type":"attack-pattern","technique_id":"T1572","name":"Protocol Tunneling","via":"relationship","matched_chunk":10,"matched_field":"relationship.description","similarity":0.847,"evidence":"Tailscale VPN, to create an encrypted tunnel and set up a peer-to-peer (P2P) network between the compromised host and their infrastructure.","definition":"Adversaries may tunnel network communications to and from a victim system within a separate protocol to avoid detection/network filtering and/or enable access to otherwise unreachable systems."}
+{"type":"attack-pattern","technique_id":"T1592.002","name":"Software","via":"relationship","matched_chunk":1,"matched_field":"relationship.description","similarity":0.844,"evidence":"...IT sector, especially companies working as contractors and integrators of solutions for government agencies, faced a series of targeted computer attacks,\"...","definition":"Adversaries may gather information about the victim's host software that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1105","name":"Ingress Tool Transfer","via":"relationship","matched_chunk":10,"matched_field":"relationship.description","similarity":0.837,"evidence":"Tailscale VPN, to create an encrypted tunnel and set up a peer-to-peer (P2P) network between the compromised host and their infrastructure.","definition":"Adversaries may transfer tools or other files from an external system into a compromised environment."}
+{"type":"attack-pattern","technique_id":"T1132.002","name":"Non-Standard Encoding","via":"relationship","matched_chunk":13,"matched_field":"relationship.description","similarity":0.836,"evidence":"VtChatter, a tool that uses Base64-encoded comments to a text file hosted on VirusTotal as a two-way C2 channel every two hours.","definition":"Adversaries may encode data with a non-standard data encoding system to make the content of command and control traffic more difficult to detect."}
+{"type":"attack-pattern","technique_id":"T1095","name":"Non-Application Layer Protocol","via":"relationship","matched_chunk":12,"matched_field":"relationship.description","similarity":0.832,"evidence":"AufTime, a Linux backdoor that uses the wolfSSL library to communicate with C2.","definition":"Adversaries may use an OSI non-application layer protocol for communication between host and C2 server or among infected hosts within a network. The list of possible protocols is extensive."}
+{"type":"attack-pattern","technique_id":"T1583.006","name":"Web Services","via":"relationship","matched_chunk":14,"matched_field":"relationship.description","similarity":0.756,"evidence":"CloudSorcerer, a backdoor that uses cloud services as C2.","definition":"Adversaries may register for web services that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1584.008","name":"Network Devices","via":"relationship","matched_chunk":1,"matched_field":"relationship.description","similarity":0.732,"evidence":"The China-linked advanced persistent threat (APT) group known as APT31 has been attributed to cyber attacks targeting the Russian information technology (IT)...","definition":"Adversaries may compromise third-party network devices that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1083","name":"File and Directory Discovery","via":"relationship","matched_chunk":9,"matched_field":"relationship.description","similarity":0.702,"evidence":"SharpDir, to search files.","definition":"Adversaries may enumerate files and directories or may search in specific locations of a host or network share for certain information within a file system."}
+{"type":"attack-pattern","technique_id":"T1217","name":"Browser Information Discovery","via":"relationship","matched_chunk":9,"matched_field":"relationship.description","similarity":0.658,"evidence":"SharpChrome.exe, to extract passwords and cookies from Google Chrome and Microsoft Edge browsers.","definition":"Adversaries may enumerate information about browsers to learn more about compromised environments."}
+{"type":"attack-pattern","technique_id":"T1003","name":"OS Credential Dumping","via":"relationship","matched_chunk":11,"matched_field":"relationship.description","similarity":0.656,"evidence":"Owawa, a malicious IIS module for credential theft.","definition":"Adversaries may attempt to dump credentials to obtain account login and credential material, normally in the form of a hash or a clear text password."}
+{"type":"attack-pattern","technique_id":"T1114.002","name":"Remote Email Collection","via":"relationship","matched_chunk":18,"matched_field":"relationship.description","similarity":0.639,"evidence":"...same time, attackers downloaded files and collected confidential information from devices, including passwords from mailboxes and internal services of victims.\"","definition":"Adversaries may target an Exchange server, Office 365, or Google Workspace to collect sensitive information."}
+{"type":"attack-pattern","technique_id":"T1570","name":"Lateral Tool Transfer","via":"relationship","matched_chunk":15,"matched_field":"relationship.description","similarity":0.634,"evidence":"YaLeak, a .NET tool to upload information to Yandex Cloud.","definition":"Adversaries may transfer tools or other files between systems in a compromised environment."}
+{"type":"attack-pattern","technique_id":"T1021.001","name":"Remote Desktop Protocol","via":"relationship","matched_chunk":11,"matched_field":"relationship.description","similarity":0.593,"evidence":"Microsoft dev tunnels, to tunnel traffic.","definition":"Adversaries may use Valid Accounts to log into a computer using the Remote Desktop Protocol (RDP). The adversary may then perform actions as the logged-on user."}
+
+[RELATIONSHIPS]
+[]
+
+[4] Generating INITIAL STIX draft...
+[EXTRACT] ATT&CK candidates=41 | batch_size=5 | batches=9
+[LLM] metadata extraction | prompt_chars=7676
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 7676 characters (~1920 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=354
+[OLLAMA] streaming... elapsed=60s | received_chars=706
+[OLLAMA] streaming... elapsed=90s | received_chars=1039
+[OLLAMA] streaming... elapsed=120s | received_chars=1421
+[OLLAMA] streaming... elapsed=150s | received_chars=1827
+[OLLAMA] streaming... elapsed=180s | received_chars=2235
+[OLLAMA] streaming... elapsed=211s | received_chars=2696
+[OLLAMA] streaming... elapsed=241s | received_chars=3103
+[OLLAMA] streaming... elapsed=271s | received_chars=3519
+[OLLAMA] streaming... elapsed=301s | received_chars=3929
+[OLLAMA] streaming... elapsed=331s | received_chars=4321
+[OLLAMA] streaming... elapsed=362s | received_chars=4756
+[OLLAMA] streaming... elapsed=392s | received_chars=5145
+[OLLAMA] streaming... elapsed=422s | received_chars=5517
+[OLLAMA] streaming... elapsed=452s | received_chars=5888
+[OLLAMA] prompt_tokens=1682 | generated_tokens=1502 | done_reason=stop
+[OLLAMA] total=512.4s (model load 0.0s) | prompt 52.2s @ 32 tok/s | generation 459.7s @ 3.3 tok/s
+[OLLAMA] stream_chunks=1502 | stream_elapsed=459.77s
+[META] accepted: malware=13 actors=1 campaigns=0 iocs=0 links=0
+[LLM] ATT&CK batch 1/9 attempt 1/2 candidates=5 | prompt_chars=12064
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 12064 characters (~3017 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=318
+[OLLAMA] streaming... elapsed=60s | received_chars=676
+[OLLAMA] streaming... elapsed=90s | received_chars=1071
+[OLLAMA] prompt_tokens=2715 | generated_tokens=345 | done_reason=stop
+[OLLAMA] total=204.3s (model load 0.0s) | prompt 98.1s @ 28 tok/s | generation 105.3s @ 3.3 tok/s
+[OLLAMA] stream_chunks=345 | stream_elapsed=105.36s
+[ATT&CK] batch 1/9 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 2/9 attempt 1/2 candidates=5 | prompt_chars=12627
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 12627 characters (~3157 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=367
+[OLLAMA] streaming... elapsed=60s | received_chars=777
+[OLLAMA] streaming... elapsed=90s | received_chars=1144
+[OLLAMA] streaming... elapsed=120s | received_chars=1522
+[OLLAMA] streaming... elapsed=150s | received_chars=1927
+[OLLAMA] prompt_tokens=2819 | generated_tokens=478 | done_reason=stop
+[OLLAMA] total=255.2s (model load 0.0s) | prompt 104.1s @ 27 tok/s | generation 150.9s @ 3.2 tok/s
+[OLLAMA] stream_chunks=478 | stream_elapsed=150.95s
+[ATT&CK] batch 2/9 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 3/9 attempt 1/2 candidates=5 | prompt_chars=12516
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 12516 characters (~3130 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=431
+[OLLAMA] streaming... elapsed=60s | received_chars=813
+[OLLAMA] streaming... elapsed=90s | received_chars=1176
+[OLLAMA] streaming... elapsed=120s | received_chars=1544
+[OLLAMA] prompt_tokens=2796 | generated_tokens=422 | done_reason=stop
+[OLLAMA] total=237.5s (model load 0.0s) | prompt 103.9s @ 27 tok/s | generation 132.6s @ 3.2 tok/s
+[OLLAMA] stream_chunks=422 | stream_elapsed=132.59s
+[ATT&CK] batch 3/9 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 4/9 attempt 1/2 candidates=5 | prompt_chars=12408
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 12408 characters (~3103 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=353
+[OLLAMA] streaming... elapsed=60s | received_chars=668
+[OLLAMA] streaming... elapsed=90s | received_chars=1115
+[OLLAMA] prompt_tokens=2751 | generated_tokens=341 | done_reason=stop
+[OLLAMA] total=209.1s (model load 0.0s) | prompt 103.8s @ 26 tok/s | generation 104.4s @ 3.3 tok/s
+[OLLAMA] stream_chunks=341 | stream_elapsed=104.45s
+[ATT&CK] batch 4/9 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 5/9 attempt 1/2 candidates=5 | prompt_chars=12408
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 12408 characters (~3103 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=386
+[OLLAMA] streaming... elapsed=60s | received_chars=789
+[OLLAMA] streaming... elapsed=90s | received_chars=1198
+[OLLAMA] streaming... elapsed=120s | received_chars=1612
+[OLLAMA] prompt_tokens=2748 | generated_tokens=466 | done_reason=stop
+[OLLAMA] total=242.5s (model load 0.0s) | prompt 98.0s @ 28 tok/s | generation 144.3s @ 3.2 tok/s
+[OLLAMA] stream_chunks=466 | stream_elapsed=144.31s
+[ATT&CK] batch 5/9 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 6/9 attempt 1/2 candidates=5 | prompt_chars=12355
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 12355 characters (~3089 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=424
+[OLLAMA] streaming... elapsed=60s | received_chars=822
+[OLLAMA] streaming... elapsed=90s | received_chars=1195
+[OLLAMA] streaming... elapsed=120s | received_chars=1641
+[OLLAMA] streaming... elapsed=150s | received_chars=2053
+[OLLAMA] prompt_tokens=2743 | generated_tokens=502 | done_reason=stop
+[OLLAMA] total=254.2s (model load 0.0s) | prompt 98.0s @ 28 tok/s | generation 156.1s @ 3.2 tok/s
+[OLLAMA] stream_chunks=502 | stream_elapsed=156.09s
+[ATT&CK] batch 6/9 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 7/9 attempt 1/2 candidates=5 | prompt_chars=12230
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 12230 characters (~3058 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=398
+[OLLAMA] streaming... elapsed=60s | received_chars=740
+[OLLAMA] streaming... elapsed=90s | received_chars=1078
+[OLLAMA] streaming... elapsed=120s | received_chars=1407
+[OLLAMA] prompt_tokens=2737 | generated_tokens=393 | done_reason=stop
+[OLLAMA] total=221.3s (model load 0.0s) | prompt 98.3s @ 28 tok/s | generation 122.9s @ 3.2 tok/s
+[OLLAMA] stream_chunks=393 | stream_elapsed=122.94s
+[ATT&CK] batch 7/9 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 8/9 attempt 1/2 candidates=5 | prompt_chars=12071
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 12071 characters (~3018 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=369
+[OLLAMA] streaming... elapsed=60s | received_chars=806
+[OLLAMA] streaming... elapsed=90s | received_chars=1256
+[OLLAMA] prompt_tokens=2670 | generated_tokens=388 | done_reason=stop
+[OLLAMA] total=216.8s (model load 0.0s) | prompt 97.5s @ 27 tok/s | generation 118.5s @ 3.3 tok/s
+[OLLAMA] stream_chunks=388 | stream_elapsed=118.52s
+[ATT&CK] batch 8/9 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 9/9 attempt 1/2 candidates=1 | prompt_chars=10345
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 10345 characters (~2587 tokens estimated)
+[OLLAMA] prompt_tokens=2276 | generated_tokens=93 | done_reason=stop
+[OLLAMA] total=105.4s (model load 0.0s) | prompt 77.3s @ 29 tok/s | generation 27.9s @ 3.3 tok/s
+[OLLAMA] stream_chunks=93 | stream_elapsed=27.95s
+[ATT&CK] batch 9/9 attempt 1: accepted=1/1 | remaining=0
+[OK] extraction details saved: debug\final_pipeline\final\P08\extraction.json
+[EXTRACT] ATT&CK evaluated=41/41 | model_supported=34 | accepted_supported=27
+[DRAFT] objects by type: attack-pattern=27, malware=13, relationship=3, report=1, threat-actor=1
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1566.001", "original_evidence_words": 38}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1204.001", "original_evidence_words": 38}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1132.001", "original_evidence_words": 22}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1555", "original_evidence_words": 21}
+[ADJUST] technique_decisions: technique kept; dropped: evidence does not name APT31 | {"technique_id": "T1555", "used_by": "APT31"}
+[ADJUST] technique_decisions: technique kept; dropped: evidence does not name APT31 | {"technique_id": "T1555.003", "used_by": "APT31"}
+[ADJUST] technique_decisions: technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used | {"technique_id": "T1518", "model_evidence": "\"Some of the discovered utilities and malware families are listed below - SharpADUserIP, a C# utility for reconnaissance and discovery.\""}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1560", "original_evidence_words": 29}
+[ADJUST] technique_decisions: technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used | {"technique_id": "T1518.001", "model_evidence": "\"Some of the discovered utilities and malware families are listed below - SharpADUserIP, a C# utility for reconnaissance and discovery.\""}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1560.001", "original_evidence_words": 26}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1572", "original_evidence_words": 21}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1132.002", "original_evidence_words": 22}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1114.002", "original_evidence_words": 22}
+[REJECT] malware: generic word or file name is not a named threat entity | {"name": "SharpChrome.exe", "is_family": false}
+[REJECT] malware: generic word or file name is not a named threat entity | {"name": "StickyNotesExtract.exe", "is_family": false}
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "yandex.cloud", "belongs_to": "", "evidence": "The adversary is also said to have staged encrypted commands and payloads in social media profiles, both domestic and foreign, while also condu
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "onedrive.com", "belongs_to": "", "evidence": "In addition, the grouping exfiltrates data through Yandex's cloud storage. These tools and techniques allowed APT31 to stay unnoticed in the in
+[REJECT] links: evidence exceeds 20 words and no <=20-word verbatim span names both endpoints | {"source": "APT31", "relationship": "uses", "target": "CloudyLoader", "evidence": "In another intrusion detected in December 2024, the threat actors sent a spear-phishing email containing a RAR archiv
+[REJECT] links: evidence is not a verbatim report passage | {"source": "APT31", "relationship": "uses", "target": "SharpADUserIP", "evidence": "Some of the discovered utilities and malware families are listed below - SharpADUserIP, a C# utility for reconnaissa
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "APT31", "relationship": "uses", "target": "SharpChrome.exe", "evidence": "Some of the discovered utilities and malware families are listed below - SharpChrome.exe, to extract passwords and
+[REJECT] links: evidence is not a verbatim report passage | {"source": "APT31", "relationship": "uses", "target": "SharpDir", "evidence": "Some of the discovered utilities and malware families are listed below - SharpDir, to search files"}
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "APT31", "relationship": "uses", "target": "StickyNotesExtract.exe", "evidence": "Some of the discovered utilities and malware families are listed below - StickyNotesExtract.exe, to extract
+[REJECT] links: evidence is not a verbatim report passage | {"source": "APT31", "relationship": "uses", "target": "Tailscale VPN", "evidence": "Some of the discovered utilities and malware families are listed below - Tailscale VPN, to create an encrypted tunne
+[REJECT] links: evidence is not a verbatim report passage | {"source": "APT31", "relationship": "uses", "target": "Microsoft dev tunnels", "evidence": "Some of the discovered utilities and malware families are listed below - Microsoft dev tunnels, to tunnel tr
+[REJECT] links: evidence is not a verbatim report passage | {"source": "APT31", "relationship": "uses", "target": "Owawa", "evidence": "Some of the discovered utilities and malware families are listed below - Owawa, a malicious IIS module for credential theft"
+[REJECT] links: evidence is not a verbatim report passage | {"source": "APT31", "relationship": "uses", "target": "AufTime", "evidence": "Some of the discovered utilities and malware families are listed below - AufTime, a Linux backdoor that uses the wolfSSL l
+[REJECT] links: evidence is not a verbatim report passage | {"source": "APT31", "relationship": "uses", "target": "COFFProxy", "evidence": "Some of the discovered utilities and malware families are listed below - COFFProxy, a Golang backdoor that supports comm
+[REJECT] links: evidence is not a verbatim report passage | {"source": "APT31", "relationship": "uses", "target": "VtChatter", "evidence": "Some of the discovered utilities and malware families are listed below - VtChatter, a tool that uses Base64-encoded comm
+[REJECT] links: evidence is not a verbatim report passage | {"source": "APT31", "relationship": "uses", "target": "OneDriveDoor", "evidence": "Some of the discovered utilities and malware families are listed below - OneDriveDoor, a backdoor that uses Microsoft
+[REJECT] links: evidence is not a verbatim report passage | {"source": "APT31", "relationship": "uses", "target": "LocalPlugX", "evidence": "Some of the discovered utilities and malware families are listed below - LocalPlugX, a variant of PlugX that's used to 
+[REJECT] links: evidence is not a verbatim report passage | {"source": "APT31", "relationship": "uses", "target": "CloudSorcerer", "evidence": "Some of the discovered utilities and malware families are listed below - CloudSorcerer, a backdoor that uses cloud s
+[REJECT] links: evidence is not a verbatim report passage | {"source": "APT31", "relationship": "uses", "target": "YaLeak", "evidence": "Some of the discovered utilities and malware families are listed below - YaLeak, a .NET tool to upload information to Yande
+[REJECT] technique_decisions: T1587.001 requires evidence of developing or acquiring the capability; naming or using malware/tools is insufficient | {"technique_id": "T1587.001", "supported": true, "used_by": "", "evidence": "SharpADUserIP, a C# utility for reconnaissance and discovery"}
+[REJECT] technique_decisions: evidence does not contain the literal utility/interpreter required by T1090 (Proxy) | {"technique_id": "T1090", "supported": true, "used_by": "", "evidence": "COFFProxy, a Golang backdoor that supports commands for tunneling traffic, executing commands, managing files, and delivering additional payloads."
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1204.002", "supported": true, "used_by": "", "evidence": "...intrusion detected in December 2024, the threat actors sent a spear-phishing email containing a RAR archive that, in turn, included a Window
+[REJECT] technique_decisions: T1588.002 requires evidence of developing or acquiring the capability; naming or using malware/tools is insufficient | {"technique_id": "T1588.002", "supported": true, "used_by": "APT31", "evidence": "To facilitate subsequent stages of the attack cycle, APT31 has leveraged an extensive set of publicly available and custom tools."}
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1027.015", "supported": true, "used_by": "", "evidence": "The Russian cybersecurity company also said it identified a ZIP archive lure that masqueraded as a report from the Ministry of Foreign Affairs 
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1592.002", "supported": true, "used_by": "", "evidence": "In another intrusion detected in December 2024, the threat actors sent a spear-phishing email containing a RAR archive that, in turn, included 
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1105", "supported": true, "used_by": "Tailscale VPN", "evidence": "Tailscale VPN, to create an encrypted tunnel and set up a peer-to-peer (P2P) network between the compromised host and their infrastruc
+
+========== INITIAL STIX DRAFT ==========
+{
+  "type": "bundle",
+  "id": "bundle--tmp-0",
+  "spec_version": "2.1",
+  "objects": [
+    {
+      "type": "report",
+      "id": "report--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "APT31 Targets Russian IT Sector",
+      "published": "2026-10-16T23:24:54Z",
+      "report_types": [
+        "threat-report"
+      ],
+      "object_refs": []
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "CloudyLoader",
+      "is_family": false
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-2",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "SharpADUserIP",
+      "is_family": false
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-3",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "SharpDir",
+      "is_family": false
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-4",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "Tailscale VPN",
+      "is_family": false
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-5",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "Microsoft dev tunnels",
+      "is_family": false
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-6",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "Owawa",
+      "is_family": false
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-7",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "AufTime",
+      "is_family": false
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-8",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "COFFProxy",
+      "is_family": false
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-9",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "VtChatter",
+      "is_family": false
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-10",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "OneDriveDoor",
+      "is_family": false
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-11",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "LocalPlugX",
+      "is_family": false
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-12",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "CloudSorcerer",
+      "is_family": false
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-13",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "YaLeak",
+      "is_family": false
+    },
+    {
+      "type": "threat-actor",
+      "id": "threat-actor--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "APT31"
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "Exfiltration to Cloud Storage",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1567.002",
+          "url": "https://attack.mitre.org/techniques/T1567/002/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-2",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "Cloud Services",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1021.007",
+          "url": "https://attack.mitre.org/techniques/T1021/007/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-3",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "Upload Tool",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1608.002",
+          "url": "https://attack.mitre.org/techniques/T1608/002/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-4",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "Server Software Component",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1505",
+          "url": "https://attack.mitre.org/techniques/T1505/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-5",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "Spearphishing Attachment",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1566.001",
+          "url": "https://attack.mitre.org/techniques/T1566/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-6",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "Scheduled Task",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1053.005",
+          "url": "https://attack.mitre.org/techniques/T1053/005/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-7",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "Bidirectional Communication",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1102.002",
+          "url": "https://attack.mitre.org/techniques/T1102/002/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-8",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "Malicious Link",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1204.001",
+          "url": "https://attack.mitre.org/techniques/T1204/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-9",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "Standard Encoding",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1132.001",
+          "url": "https://attack.mitre.org/techniques/T1132/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-10",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "Exfiltration Over C2 Channel",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1041",
+          "url": "https://attack.mitre.org/techniques/T1041/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-11",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "Credentials from Password Stores",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1555",
+          "url": "https://attack.mitre.org/techniques/T1555/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-12",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "Credentials from Web Browsers",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1555.003",
+          "url": "https://attack.mitre.org/techniques/T1555/003/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-13",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "Server",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1584.004",
+          "url": "https://attack.mitre.org/techniques/T1584/004/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-14",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "Software Discovery",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1518",
+          "url": "https://attack.mitre.org/techniques/T1518/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-15",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "Archive Collected Data",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1560",
+          "url": "https://attack.mitre.org/techniques/T1560/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-16",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "Security Software Discovery",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1518.001",
+          "url": "https://attack.mitre.org/techniques/T1518/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-17",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "Transfer Data to Cloud Account",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1537",
+          "url": "https://attack.mitre.org/techniques/T1537/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-18",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "Archive via Utility",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1560.001",
+          "url": "https://attack.mitre.org/techniques/T1560/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-19",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "Protocol Tunneling",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1572",
+          "url": "https://attack.mitre.org/techniques/T1572/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-20",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "Non-Standard Encoding",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1132.002",
+          "url": "https://attack.mitre.org/techniques/T1132/002/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-21",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "Non-Application Layer Protocol",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1095",
+          "url": "https://attack.mitre.org/techniques/T1095/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-22",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "Web Services",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1583.006",
+          "url": "https://attack.mitre.org/techniques/T1583/006/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-23",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "File and Directory Discovery",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1083",
+          "url": "https://attack.mitre.org/techniques/T1083/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-24",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "Browser Information Discovery",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1217",
+          "url": "https://attack.mitre.org/techniques/T1217/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-25",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "OS Credential Dumping",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1003",
+          "url": "https://attack.mitre.org/techniques/T1003/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-26",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "Remote Email Collection",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1114.002",
+          "url": "https://attack.mitre.org/techniques/T1114/002/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-27",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "name": "Lateral Tool Transfer",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1570",
+          "url": "https://attack.mitre.org/techniques/T1570/"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "relationship_type": "uses",
+      "source_ref": "malware--tmp-9",
+      "target_ref": "attack-pattern--tmp-20"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-2",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "relationship_type": "uses",
+      "source_ref": "malware--tmp-7",
+      "target_ref": "attack-pattern--tmp-21"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-3",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:24:54Z",
+      "modified": "2026-10-16T23:24:54Z",
+      "relationship_type": "uses",
+      "source_ref": "malware--tmp-12",
+      "target_ref": "attack-pattern--tmp-22"
+    }
+  ]
+}
+
+[5] Assigning deterministic UUIDv5 IDs and rewriting references...
+========== ID MAPPING ==========
+report--tmp-1 -> report--efe6b7b9-6409-57f9-a5d4-50423fa6261a [replaced]
+malware--tmp-1 -> malware--9bcc1a2f-0636-577c-bf61-9ac205b1a301 [replaced]
+malware--tmp-2 -> malware--c3445ee9-e4f8-5f9b-8c45-89ffe459fd1b [replaced]
+malware--tmp-3 -> malware--2e190293-c437-5fa8-b34e-bd5cf51470b5 [replaced]
+malware--tmp-4 -> malware--ba4bd5e8-463f-5510-a014-7dd39a2a0601 [replaced]
+malware--tmp-5 -> malware--195b075e-bcbf-509a-b614-bf59788342f4 [replaced]
+malware--tmp-6 -> malware--327ade7d-c6fa-5278-a72a-af5ced101bf9 [replaced]
+malware--tmp-7 -> malware--7146f1ff-5105-554d-b328-7eca8387d2f6 [replaced]
+malware--tmp-8 -> malware--21ff4bee-1447-5576-be46-4344a7cd75f4 [replaced]
+malware--tmp-9 -> malware--d2dc5f80-22ed-5efd-9ea2-4eb0eb909032 [replaced]
+malware--tmp-10 -> malware--43f4b974-37a7-5220-aad9-6b13a985fa25 [replaced]
+malware--tmp-11 -> malware--687aa197-74d3-5110-8861-c0d0db9827f6 [replaced]
+malware--tmp-12 -> malware--e31ad0b5-3182-595e-aafa-31aa4d5b3de7 [replaced]
+malware--tmp-13 -> malware--5e9f886a-a0d9-591d-b93f-b1d556b2f48c [replaced]
+threat-actor--tmp-1 -> threat-actor--2026d356-0e5d-57bf-b9f5-400fa98a32ec [replaced]
+attack-pattern--tmp-1 -> attack-pattern--e1960b7d-1241-579e-945e-9c0bd9b581c2 [replaced]
+attack-pattern--tmp-2 -> attack-pattern--1f7de8b0-2793-593d-bf7a-ff7562f311fc [replaced]
+attack-pattern--tmp-3 -> attack-pattern--8c7f49e2-a8d3-5e42-88f4-c23a4ccf5a85 [replaced]
+attack-pattern--tmp-4 -> attack-pattern--f1ccbfef-dd73-5768-8ad9-0afa7186e16e [replaced]
+attack-pattern--tmp-5 -> attack-pattern--fdf43d4b-15b2-5ca2-b89f-11a871c54c60 [replaced]
+attack-pattern--tmp-6 -> attack-pattern--f4603a93-7ea2-5b15-9075-70c35e7ecf31 [replaced]
+attack-pattern--tmp-7 -> attack-pattern--dba669cf-89e0-57c1-82e1-3da7790d3765 [replaced]
+attack-pattern--tmp-8 -> attack-pattern--e13f0017-5cc3-54d1-b818-02affe243f24 [replaced]
+attack-pattern--tmp-9 -> attack-pattern--d89815c1-9665-5275-9d83-d960bf2c9a63 [replaced]
+attack-pattern--tmp-10 -> attack-pattern--57d30470-ff1e-5a41-a69b-ebb935579a70 [replaced]
+attack-pattern--tmp-11 -> attack-pattern--1665f859-0c13-5a73-bdc1-570dcebc54c6 [replaced]
+attack-pattern--tmp-12 -> attack-pattern--70188026-c4fd-5dab-8a64-89988436c16c [replaced]
+attack-pattern--tmp-13 -> attack-pattern--a389d7c9-e02f-5060-9513-4895c33f0028 [replaced]
+attack-pattern--tmp-14 -> attack-pattern--54be2188-ab04-5a3c-8cd3-f6d103a1d981 [replaced]
+attack-pattern--tmp-15 -> attack-pattern--9fc9768f-329c-5192-8971-061f8867b281 [replaced]
+attack-pattern--tmp-16 -> attack-pattern--826e9bd0-c664-51a4-aa20-aed29b79e02a [replaced]
+attack-pattern--tmp-17 -> attack-pattern--eae2ec39-c215-5fd8-bde4-2648a2df8d3b [replaced]
+attack-pattern--tmp-18 -> attack-pattern--54e3a1b3-f50b-59d7-9391-3073d47c7eff [replaced]
+attack-pattern--tmp-19 -> attack-pattern--88a368a4-cdb0-5b4a-9d50-bbd73e2225a5 [replaced]
+attack-pattern--tmp-20 -> attack-pattern--1c23c7a2-9e21-5086-8303-bfbefd735d5b [replaced]
+attack-pattern--tmp-21 -> attack-pattern--8c32d9ed-bab7-5f60-a4d8-10ab43bb1bb7 [replaced]
+attack-pattern--tmp-22 -> attack-pattern--b5983aa8-bf0c-5202-a26b-a12ca139adbd [replaced]
+attack-pattern--tmp-23 -> attack-pattern--4553098d-d134-534d-ad5c-5e386a7b8229 [replaced]
+attack-pattern--tmp-24 -> attack-pattern--374f220e-2c76-57f7-a1e3-cad3129a015c [replaced]
+attack-pattern--tmp-25 -> attack-pattern--a2d86ae5-6f38-5533-93f0-58e15c6f0e5b [replaced]
+attack-pattern--tmp-26 -> attack-pattern--1ab999b3-af92-5ed2-b514-45e1638ddcfd [replaced]
+attack-pattern--tmp-27 -> attack-pattern--38188fcc-be25-56c2-9b4d-30db7918bae0 [replaced]
+relationship--tmp-1 -> relationship--67967338-c978-5c8f-8069-d9b25f7c9b39 [replaced]
+relationship--tmp-2 -> relationship--d8f66280-81d9-5e5a-8483-7d72551f0140 [replaced]
+relationship--tmp-3 -> relationship--d0edd218-d6ae-5d16-a527-1a4dd40aaec3 [replaced]
+
+[6] Running deterministic normalization/post-processing...
+Normalization changes:
+  [FIX] report--efe6b7b9-6409-57f9-a5d4-50423fa6261a: rebuilt object_refs with 44 non-report object IDs.
+
+[7] Running layered STIX validation...
+
+========== INITIAL VALIDATION ==========
+Overall       : VALID
+Golden Schema : PASS
+ID / Refs     : PASS
+Project Rules : PASS
+stix2 Library : PASS (allow_custom=True)
+Patterns      : PASS
+
+[8] Validation passed directly; finalizing STIX...
+[OK] VALID_DIRECT: H:\CTI-Phase2-v2\debug\final_pipeline\final\P08\china-linked-apt31-launches-stealthy__697e79ab41_stix.json

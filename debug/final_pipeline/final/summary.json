@@ -1,0 +1,378 @@
+{
+  "profile": {
+    "profile": "final",
+    "rag": "multigran",
+    "rerank_model": "BAAI/bge-reranker-base",
+    "multigran": {
+      "MG_UNITS": [
+        "chunk",
+        "sentence",
+        "clause"
+      ],
+      "MG_FETCH_K": 15,
+      "MG_TOP_TECHNIQUES": 3,
+      "MG_MIN_LOGIT": null,
+      "MG_MAX_TECHNIQUES": 6,
+      "MG_FLOOR_LOGIT": 0.0,
+      "MG_BM25": false,
+      "MG_TECH_SCORE": "field"
+    },
+    "env": {
+      "ANALYZE_MODE": "extract",
+      "OLLAMA_REPEAT_RETRY": "1",
+      "ATTACK_BATCH_PROMPT_FILE": "H:\\CTI-Phase2-v2\\prompt_attack_batch_v2.txt",
+      "ATTACK_EVIDENCE_WINDOW": "1",
+      "ATTACK_T1105_VERB_GUARD": "1",
+      "ATTACK_RESDEV_GUARD": "1"
+    }
+  },
+  "rows": [
+    {
+      "id": "P01",
+      "role": "positive",
+      "status": "VALID_DIRECT",
+      "initial_valid": true,
+      "final_valid": true,
+      "objects": 14,
+      "gt": 4,
+      "final": 9,
+      "strict": [
+        "T1105",
+        "T1562.001"
+      ],
+      "aligned": [
+        "T1105"
+      ],
+      "review": [
+        "T1518.001"
+      ],
+      "wrong": [
+        "T1057",
+        "T1068",
+        "T1083",
+        "T1489",
+        "T1550.002",
+        "T1566.003"
+      ],
+      "idempotent_ids": true,
+      "seconds": 1453.4
+    },
+    {
+      "id": "P02",
+      "role": "positive",
+      "status": "VALID_DIRECT",
+      "initial_valid": true,
+      "final_valid": true,
+      "objects": 18,
+      "gt": 2,
+      "final": 5,
+      "strict": [
+        "T1204.001"
+      ],
+      "aligned": [
+        "T1204.001"
+      ],
+      "review": [
+        "T1608.001"
+      ],
+      "wrong": [
+        "T1036",
+        "T1593.002",
+        "T1608.005"
+      ],
+      "idempotent_ids": true,
+      "seconds": 1859.9
+    },
+    {
+      "id": "P03",
+      "role": "positive",
+      "status": "VALID_DIRECT",
+      "initial_valid": true,
+      "final_valid": true,
+      "objects": 10,
+      "gt": 7,
+      "final": 8,
+      "strict": [
+        "T1059.001"
+      ],
+      "aligned": [],
+      "review": [],
+      "wrong": [
+        "T1036",
+        "T1059.003",
+        "T1059.007",
+        "T1090",
+        "T1583.001",
+        "T1587.001",
+        "T1598.003"
+      ],
+      "idempotent_ids": true,
+      "seconds": 1331.1
+    },
+    {
+      "id": "P04",
+      "role": "positive",
+      "status": "VALID_DIRECT",
+      "initial_valid": true,
+      "final_valid": true,
+      "objects": 21,
+      "gt": 4,
+      "final": 13,
+      "strict": [
+        "T1005"
+      ],
+      "aligned": [],
+      "review": [],
+      "wrong": [
+        "T1007",
+        "T1027.002",
+        "T1041",
+        "T1048.003",
+        "T1068",
+        "T1119",
+        "T1134",
+        "T1489",
+        "T1587.001",
+        "T1588.001",
+        "T1588.002",
+        "T1650"
+      ],
+      "idempotent_ids": true,
+      "seconds": 3007.7
+    },
+    {
+      "id": "P05",
+      "role": "positive",
+      "status": "VALID_DIRECT",
+      "initial_valid": true,
+      "final_valid": true,
+      "objects": 10,
+      "gt": 6,
+      "final": 8,
+      "strict": [],
+      "aligned": [],
+      "review": [],
+      "wrong": [
+        "T1008",
+        "T1059.003",
+        "T1071.001",
+        "T1090.001",
+        "T1090.002",
+        "T1095",
+        "T1203",
+        "T1583.005"
+      ],
+      "idempotent_ids": true,
+      "seconds": 1142.6
+    },
+    {
+      "id": "P06",
+      "role": "positive",
+      "status": "VALID_DIRECT",
+      "initial_valid": true,
+      "final_valid": true,
+      "objects": 20,
+      "gt": 7,
+      "final": 12,
+      "strict": [
+        "T1056.001",
+        "T1115",
+        "T1204.001",
+        "T1574.001",
+        "T1583.001",
+        "T1608.006"
+      ],
+      "aligned": [
+        "T1056.001",
+        "T1574.001",
+        "T1583.001",
+        "T1608.006"
+      ],
+      "review": [],
+      "wrong": [
+        "T1087.002",
+        "T1129",
+        "T1583.006",
+        "T1584.001",
+        "T1587.001",
+        "T1593.002"
+      ],
+      "idempotent_ids": true,
+      "seconds": 1120.3
+    },
+    {
+      "id": "P07",
+      "role": "positive",
+      "status": "VALID_DIRECT",
+      "initial_valid": true,
+      "final_valid": true,
+      "objects": 15,
+      "gt": 7,
+      "final": 12,
+      "strict": [
+        "T1059.001",
+        "T1071.004",
+        "T1505.003"
+      ],
+      "aligned": [
+        "T1059.001"
+      ],
+      "review": [
+        "T1190",
+        "T1505.004"
+      ],
+      "wrong": [
+        "T1005",
+        "T1036.005",
+        "T1059.003",
+        "T1071.001",
+        "T1569.002",
+        "T1583.002",
+        "T1588.001"
+      ],
+      "idempotent_ids": true,
+      "seconds": 1205.0
+    },
+    {
+      "id": "P08",
+      "role": "positive",
+      "status": "VALID_DIRECT",
+      "initial_valid": true,
+      "final_valid": true,
+      "objects": 45,
+      "gt": 13,
+      "final": 27,
+      "strict": [
+        "T1053.005",
+        "T1083",
+        "T1102.002",
+        "T1132.001",
+        "T1555.003",
+        "T1566.001",
+        "T1567.002",
+        "T1572"
+      ],
+      "aligned": [
+        "T1053.005",
+        "T1083",
+        "T1132.001",
+        "T1555.003",
+        "T1566.001",
+        "T1567.002"
+      ],
+      "review": [],
+      "wrong": [
+        "T1003",
+        "T1021.007",
+        "T1041",
+        "T1095",
+        "T1114.002",
+        "T1132.002",
+        "T1204.001",
+        "T1217",
+        "T1505",
+        "T1518",
+        "T1518.001",
+        "T1537",
+        "T1555",
+        "T1560",
+        "T1560.001",
+        "T1570",
+        "T1583.006",
+        "T1584.004",
+        "T1608.002"
+      ],
+      "idempotent_ids": true,
+      "seconds": 2783.7
+    },
+    {
+      "id": "P09",
+      "role": "positive",
+      "status": "VALID_DIRECT",
+      "initial_valid": true,
+      "final_valid": true,
+      "objects": 11,
+      "gt": 7,
+      "final": 7,
+      "strict": [
+        "T1005",
+        "T1059.001",
+        "T1083",
+        "T1505.003"
+      ],
+      "aligned": [
+        "T1005",
+        "T1059.001",
+        "T1083",
+        "T1505.003"
+      ],
+      "review": [],
+      "wrong": [
+        "T1203",
+        "T1584.004",
+        "T1588.006"
+      ],
+      "idempotent_ids": true,
+      "seconds": 975.3
+    },
+    {
+      "id": "P10",
+      "role": "positive",
+      "status": "VALID_DIRECT",
+      "initial_valid": true,
+      "final_valid": true,
+      "objects": 18,
+      "gt": 12,
+      "final": 15,
+      "strict": [
+        "T1218.003",
+        "T1221",
+        "T1559.002",
+        "T1566.001",
+        "T1622"
+      ],
+      "aligned": [
+        "T1218.003",
+        "T1221",
+        "T1559.002",
+        "T1566.001",
+        "T1622"
+      ],
+      "review": [],
+      "wrong": [
+        "T1033",
+        "T1055",
+        "T1057",
+        "T1071.003",
+        "T1497.003",
+        "T1559",
+        "T1566",
+        "T1566.002",
+        "T1587.001",
+        "T1589.002"
+      ],
+      "idempotent_ids": true,
+      "seconds": 1789.8
+    },
+    {
+      "id": "N01",
+      "role": "negative_control",
+      "status": "VALID_DIRECT",
+      "initial_valid": true,
+      "final_valid": true,
+      "objects": 4,
+      "gt": 0,
+      "final": 3,
+      "strict": [],
+      "aligned": [],
+      "review": [],
+      "wrong": [
+        "T1588.007",
+        "T1589.001",
+        "T1656"
+      ],
+      "idempotent_ids": true,
+      "seconds": 1085.7
+    }
+  ]
+}

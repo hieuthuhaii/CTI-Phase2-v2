@@ -1,0 +1,342 @@
+{
+  "meta_form": {
+    "report_name": "CrowdStrike Threat Intelligence Maturity Journey",
+    "malware": [],
+    "threat_actors": [],
+    "campaigns": [],
+    "iocs": [],
+    "links": []
+  },
+  "meta_error": "",
+  "decisions": [
+    {
+      "technique_id": "T1656",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Are people impersonating your brand or executives in phishing attacks?"
+    },
+    {
+      "technique_id": "T1210",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1589.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Do you have credentials for sale?"
+    },
+    {
+      "technique_id": "T1190",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1588.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "These companies typically have their own threat intelligence teams working around the clock to profile adversaries and understand the tools they use."
+    },
+    {
+      "technique_id": "T1587.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1518.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1082",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1053.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1588.007",
+      "supported": true,
+      "used_by": "",
+      "evidence": "CrowdStrike has the best threat intelligence in the business."
+    },
+    {
+      "technique_id": "T1124",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1018",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1057",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1587.004",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1566",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    }
+  ],
+  "validated": {
+    "report_name": "CrowdStrike Threat Intelligence Maturity Journey",
+    "malware": [],
+    "threat_actors": [],
+    "campaigns": [],
+    "iocs": [],
+    "links": [],
+    "techniques": [
+      {
+        "technique_id": "T1656",
+        "name": "Impersonation",
+        "used_by": "",
+        "evidence": "Are people impersonating your brand or executives in phishing attacks?",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1589.001",
+        "name": "Credentials",
+        "used_by": "",
+        "evidence": "Do you have credentials for sale?",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1588.007",
+        "name": "Artificial Intelligence",
+        "used_by": "",
+        "evidence": "CrowdStrike has the best threat intelligence in the business.",
+        "evidence_status": "model",
+        "attribution": "none"
+      }
+    ]
+  },
+  "rejections": [
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1588.002\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"These companies typically have their own threat intelligence teams working around the clock to profile adversaries and understand the tools the",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    }
+  ],
+  "adjustments": [],
+  "candidates": 15,
+  "candidate_details": {
+    "T1656": {
+      "name": "Impersonation",
+      "definition": "Adversaries may impersonate a trusted person or organization in order to persuade and trick a target into performing some action on their behalf.",
+      "retrieval_evidence": "Are people impersonating your brand or executives in phishing attacks?",
+      "via": "direct",
+      "matched_chunk": 15,
+      "matched_field": "description",
+      "similarity": 0.967,
+      "report_passages": []
+    },
+    "T1210": {
+      "name": "Exploitation of Remote Services",
+      "definition": "Adversaries may exploit remote services to gain unauthorized access to internal systems once inside of a network.",
+      "retrieval_evidence": "...solution: CrowdStrike Falcon® Intelligence Premium: The world’s biggest organizations naturally have the biggest, most complex and potentially vulnerable IT...",
+      "via": "direct",
+      "matched_chunk": 18,
+      "matched_field": "description",
+      "similarity": 0.897,
+      "report_passages": []
+    },
+    "T1589.001": {
+      "name": "Credentials",
+      "definition": "Adversaries may gather credentials that can be used during targeting.",
+      "retrieval_evidence": "Do you have credentials for sale?",
+      "via": "direct",
+      "matched_chunk": 15,
+      "matched_field": "name",
+      "similarity": 0.818,
+      "report_passages": []
+    },
+    "T1190": {
+      "name": "Exploit Public-Facing Application",
+      "definition": "Adversaries may attempt to exploit a weakness in an Internet-facing host or system to initially access a network.",
+      "retrieval_evidence": "Recommended CrowdStrike solution: CrowdStrike Falcon® Intelligence Premium: The world’s biggest organizations naturally have the biggest, most complex and...",
+      "via": "direct",
+      "matched_chunk": 18,
+      "matched_field": "description",
+      "similarity": 0.649,
+      "report_passages": []
+    },
+    "T1588.002": {
+      "name": "Tool",
+      "definition": "Adversaries may buy, steal, or download software tools that can be used during targeting. Tools can be open or closed source, free or commercial.",
+      "retrieval_evidence": "These companies typically have their own threat intelligence teams working around the clock to profile adversaries and understand the tools they use.",
+      "via": "relationship",
+      "matched_chunk": 19,
+      "matched_field": "relationship.description",
+      "similarity": 1.0,
+      "report_passages": []
+    },
+    "T1587.001": {
+      "name": "Malware",
+      "definition": "Adversaries may develop malware and malware components that can be used during targeting.",
+      "retrieval_evidence": "These companies typically have their own threat intelligence teams working around the clock to profile adversaries and understand the tools they use.",
+      "via": "relationship",
+      "matched_chunk": 19,
+      "matched_field": "relationship.description",
+      "similarity": 0.994,
+      "report_passages": []
+    },
+    "T1518.001": {
+      "name": "Security Software Discovery",
+      "definition": "Adversaries may attempt to get a listing of security software, configurations, defensive tools, and sensors that are installed on a system or in a cloud environment.",
+      "retrieval_evidence": "Falcon Intelligence Premium delivers world-class intelligence reporting, technical analysis and malware analysis to help these global organizations build cyber...",
+      "via": "relationship",
+      "matched_chunk": 19,
+      "matched_field": "relationship.description",
+      "similarity": 0.987,
+      "report_passages": []
+    },
+    "T1082": {
+      "name": "System Information Discovery",
+      "definition": "An adversary may attempt to get detailed information about the operating system and hardware, including version, patches, hotfixes, service packs, and architecture.",
+      "retrieval_evidence": "Developed based on firsthand observations from our elite cyber responders and analysts, the report provides actionable intelligence to security professionals...",
+      "via": "relationship",
+      "matched_chunk": 23,
+      "matched_field": "relationship.description",
+      "similarity": 0.787,
+      "report_passages": []
+    },
+    "T1053.002": {
+      "name": "At",
+      "definition": "Adversaries may abuse the at utility to perform task scheduling for initial or recurring execution of malicious code.",
+      "retrieval_evidence": "Falcon Intelligence enriches the events and incidents detected by the Falcon platform, helping you visualize relationships between indicators of compromise...",
+      "via": "relationship",
+      "matched_chunk": 11,
+      "matched_field": "relationship.description",
+      "similarity": 0.718,
+      "report_passages": []
+    },
+    "T1588.007": {
+      "name": "Artificial Intelligence",
+      "definition": "Adversaries may obtain access to generative artificial intelligence tools, such as large language models (LLMs), to aid various techniques during targeting.",
+      "retrieval_evidence": "With so many threat intelligence solutions on the market today, it raises the question: What is threat intelligence and why do you need it?",
+      "via": "relationship",
+      "matched_chunk": 1,
+      "matched_field": "relationship.description",
+      "similarity": 0.663,
+      "report_passages": []
+    },
+    "T1124": {
+      "name": "System Time Discovery",
+      "definition": "An adversary may gather the system time and/or time zone settings from a local or remote system.",
+      "retrieval_evidence": "This speed is vital for security teams, as the average breakout time for eCrime intrusion activity dropped from 98 minutes in 2021 to 84 minutes in 2022,...",
+      "via": "relationship",
+      "matched_chunk": 12,
+      "matched_field": "relationship.description",
+      "similarity": 0.634,
+      "report_passages": []
+    },
+    "T1018": {
+      "name": "Remote System Discovery",
+      "definition": "Adversaries may attempt to get a listing of other systems by IP address, hostname, or other logical identifier on a network that may be used for Lateral Movement from the current system.",
+      "retrieval_evidence": "Step #3: Advance Warning: Usually applies to: Organizations who want to identify and remediate online threats Recommended CrowdStrike solution: CrowdStrike...",
+      "via": "relationship",
+      "matched_chunk": 13,
+      "matched_field": "relationship.description",
+      "similarity": 0.613,
+      "report_passages": []
+    },
+    "T1057": {
+      "name": "Process Discovery",
+      "definition": "Adversaries may attempt to get information about running processes on a system.",
+      "retrieval_evidence": "Falcon Intelligence enriches the events and incidents detected by the Falcon platform, helping you visualize relationships between indicators of compromise...",
+      "via": "relationship",
+      "matched_chunk": 11,
+      "matched_field": "relationship.description",
+      "similarity": 0.579,
+      "report_passages": []
+    },
+    "T1587.004": {
+      "name": "Exploits",
+      "definition": "Adversaries may develop exploits that can be used during targeting.",
+      "retrieval_evidence": "It works like this: We ingest trillions of events per week into the CrowdStrike® Security Cloud, giving us clear visibility into real-time and zero-day attacks.",
+      "via": "relationship",
+      "matched_chunk": 7,
+      "matched_field": "relationship.description",
+      "similarity": 0.556,
+      "report_passages": []
+    },
+    "T1566": {
+      "name": "Phishing",
+      "definition": "Adversaries may send phishing messages to gain access to victim systems. All forms of phishing are electronically delivered social engineering. Phishing can be targeted, known as spearphishing.",
+      "retrieval_evidence": "By framing threat intelligence as a maturity journey, we help organizations understand which solution is right for them depending on their size, goals and...",
+      "via": "relationship",
+      "matched_chunk": 5,
+      "matched_field": "relationship.description",
+      "similarity": 0.504,
+      "report_passages": []
+    }
+  },
+  "raw_supported": 4,
+  "accepted_supported": 3,
+  "batch_stats": {
+    "batch_size": 5,
+    "batch_count": 3,
+    "batches": [
+      {
+        "batch": 1,
+        "candidate_ids": [
+          "T1656",
+          "T1210",
+          "T1589.001",
+          "T1190",
+          "T1588.002"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 2,
+        "candidate_ids": [
+          "T1587.001",
+          "T1518.001",
+          "T1082",
+          "T1053.002",
+          "T1588.007"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 3,
+        "candidate_ids": [
+          "T1124",
+          "T1018",
+          "T1057",
+          "T1587.004",
+          "T1566"
+        ],
+        "attempts": 1,
+        "issues": []
+      }
+    ]
+  }
+}

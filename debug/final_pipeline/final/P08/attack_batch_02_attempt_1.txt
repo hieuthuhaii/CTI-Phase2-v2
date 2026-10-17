@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1597.001",
+      "evidence": "As C2, attackers actively use cloud services, in particular, Yandex and Microsoft OneDrive services.",
+      "shows": "search private data from threat intelligence vendors for information",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1566.001",
+      "evidence": "In another intrusion detected in December 2024, the threat actors sent a spear-phishing email containing a RAR archive that, in turn, included a Windows Shortcut (LNK) responsible for launching a Cobalt Strike loader dubbed CloudyLoader via DLL side-loading.",
+      "shows": "send spearphishing emails with a malicious attachment",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1053.005",
+      "evidence": "Persistence is achieved by setting up scheduled tasks that mimic legitimate applications, such as Yandex Disk and Google Chrome.",
+      "shows": "abuse the Windows Task Scheduler to perform task scheduling",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1102.002",
+      "evidence": "As C2, attackers actively use cloud services, in particular, Yandex and Microsoft OneDrive services.",
+      "shows": "use an existing, legitimate external Web service as a means for sending commands to and receiving output from a compromised system",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1204.001",
+      "evidence": "In another intrusion detected in December 2024, the threat actors sent a spear-phishing email containing a RAR archive that, in turn, included a Windows Shortcut (LNK) responsible for launching a Cobalt Strike loader dubbed CloudyLoader via DLL side-loading.",
+      "shows": "rely upon a user clicking a malicious link in order to gain execution",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

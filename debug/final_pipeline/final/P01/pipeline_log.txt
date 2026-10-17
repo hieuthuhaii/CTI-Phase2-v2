@@ -1,0 +1,367 @@
+
+============================================================================
+PROCESSING: 2500-truesightsys-driver-variants__a9d1fc4b02.txt
+============================================================================
+
+[1] Loading CTI report...
+[OK] Characters: 5014
+
+[2] Extracting entities...
+{
+  "domains": [],
+  "ips": [
+    "2.0.2.0"
+  ],
+  "hashes": {
+    "md5": [],
+    "sha1": [],
+    "sha256": []
+  },
+  "registry_keys": [],
+  "file_names": [
+    "truesight.sys"
+  ]
+}
+
+[3] Retrieving MITRE ATT&CK context (top_k=3)...
+[RAG] Loading embedding model...
+[RAG] Loading Chroma DB...
+[RAG] Loading original MITRE ATT&CK objects...
+[RAG] Ready.
+
+========== RAG CONTEXT ==========
+[RAG GROUNDING RULES]
+ATT&CK entries below are retrieval CANDIDATES; similarity is not evidence.
+Create an attack-pattern only if the ORIGINAL CTI REPORT itself shows the behaviour. Never create threat actors, malware, tools or campaigns from this context.
+via=direct: the report text matched the technique's own definition. via=relationship: it matched an ATT&CK procedure example that uses the technique (weaker, contextual). source_name is masked on purpose.
+
+[ATTACK PATTERNS]
+{"type":"attack-pattern","technique_id":"T1587.001","name":"Malware","via":"direct","matched_chunk":6,"matched_field":"name","similarity":0.988,"evidence":"The samples act as a downloader, dropping the legacy version of the Truesight driver, as well as the next-stage payload that mimics common file types, such as...","definition":"Adversaries may develop malware and malware components that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1588.001","name":"Malware","via":"relationship","matched_chunk":4,"matched_field":"relationship.description","similarity":0.999,"evidence":"...revealed details of a loader called DBatLoader that was found to have utilized the truesight.sys driver to kill security solutions before delivering the Remcos...","definition":"Adversaries may buy, steal, or download malware that can be used during targeting. Malicious software can include payloads, droppers, post-compromise tools, backdoors, packers, and C2 protocols."}
+{"type":"attack-pattern","technique_id":"T1543.003","name":"Windows Service","via":"relationship","matched_chunk":1,"matched_field":"relationship.description","similarity":0.998,"evidence":"A large-scale malware campaign has been found leveraging a vulnerable Windows driver associated with Adlice's product suite to sidestep detection efforts and...","definition":"Adversaries may create or modify Windows services to repeatedly execute malicious payloads as part of persistence."}
+{"type":"attack-pattern","technique_id":"T1083","name":"File and Directory Discovery","via":"relationship","matched_chunk":6,"matched_field":"relationship.description","similarity":0.998,"evidence":"The samples act as a downloader, dropping the legacy version of the Truesight driver, as well as the next-stage payload that mimics common file types, such as...","definition":"Adversaries may enumerate files and directories or may search in specific locations of a host or network share for certain information within a file system."}
+{"type":"attack-pattern","technique_id":"T1068","name":"Exploitation for Privilege Escalation","via":"relationship","matched_chunk":2,"matched_field":"relationship.description","similarity":0.998,"evidence":"...to deploy a program capable of terminating endpoint detection and response (EDR) software by means of what's called a bring your own vulnerable driver (BYOVD)...","definition":"Adversaries may exploit software vulnerabilities in an attempt to elevate privileges."}
+{"type":"attack-pattern","technique_id":"T1057","name":"Process Discovery","via":"relationship","matched_chunk":11,"matched_field":"relationship.description","similarity":0.995,"evidence":"\"Versions of TrueSight.sys 3.4.0 and below contain a vulnerability that allows arbitrary processes to be terminated,\" it said in the report.","definition":"Adversaries may attempt to get information about running processes on a system."}
+{"type":"attack-pattern","technique_id":"T1553.002","name":"Code Signing","via":"relationship","matched_chunk":1,"matched_field":"relationship.description","similarity":0.994,"evidence":"A large-scale malware campaign has been found leveraging a vulnerable Windows driver associated with Adlice's product suite to sidestep detection efforts and...","definition":"Adversaries may create, acquire, or steal code signing materials to sign their malware or tools."}
+{"type":"attack-pattern","technique_id":"T1543","name":"Create or Modify System Process","via":"relationship","matched_chunk":1,"matched_field":"relationship.description","similarity":0.991,"evidence":"A large-scale malware campaign has been found leveraging a vulnerable Windows driver associated with Adlice's product suite to sidestep detection efforts and...","definition":"Adversaries may create or modify system-level processes to repeatedly execute malicious payloads as part of persistence."}
+{"type":"attack-pattern","technique_id":"T1105","name":"Ingress Tool Transfer","via":"relationship","matched_chunk":6,"matched_field":"relationship.description","similarity":0.991,"evidence":"The second-stage malware then proceeds to retrieve another malware that, in turn, loads the EDR-killer module and the Gh0st RAT malware.","definition":"Adversaries may transfer tools or other files from an external system into a compromised environment."}
+{"type":"attack-pattern","technique_id":"T1588.002","name":"Tool","via":"relationship","matched_chunk":3,"matched_field":"relationship.description","similarity":0.985,"evidence":"...versions below 3.4.0, has been previously weaponized to devise proof-of-concept (PoC) exploits such as Darkside and TrueSightKiller that are publicly available...","definition":"Adversaries may buy, steal, or download software tools that can be used during targeting. Tools can be open or closed source, free or commercial."}
+{"type":"attack-pattern","technique_id":"T1550.002","name":"Pass the Hash","via":"relationship","matched_chunk":8,"matched_field":"relationship.description","similarity":0.981,"evidence":"In doing so, the attack offers an advantage in that it bypasses the Microsoft Vulnerable Driver Blocklist, a hash value-based Windows mechanism designed to...","definition":"Adversaries may “pass the hash” using stolen password hashes to move laterally within an environment, bypassing normal system access controls."}
+{"type":"attack-pattern","technique_id":"T1562.001","name":"Disable or Modify Tools","via":"relationship","matched_chunk":10,"matched_field":"relationship.description","similarity":0.981,"evidence":"\"Exploiting Arbitrary Process Termination vulnerability allowed the EDR/AV killer module to target and disable processes commonly associated with security...","definition":"Adversaries may modify and/or disable security tools to avoid possible detection of their malware/tools and activities."}
+{"type":"attack-pattern","technique_id":"T1082","name":"System Information Discovery","via":"relationship","matched_chunk":4,"matched_field":"relationship.description","similarity":0.98,"evidence":"In March 2024, SonicWall revealed details of a loader called DBatLoader that was found to have utilized the truesight.sys driver to kill security solutions...","definition":"An adversary may attempt to get detailed information about the operating system and hardware, including version, patches, hotfixes, service packs, and architecture."}
+{"type":"attack-pattern","technique_id":"T1489","name":"Service Stop","via":"relationship","matched_chunk":11,"matched_field":"relationship.description","similarity":0.962,"evidence":"Update: In a follow-up analysis published on March 17, 2025, the AhnLab Security Intelligence Center (ASEC) described the exploitation of the TrueSight.sys...","definition":"Adversaries may stop or disable services on a system to render those services unavailable to legitimate users."}
+{"type":"attack-pattern","technique_id":"T1652","name":"Device Driver Discovery","via":"relationship","matched_chunk":9,"matched_field":"relationship.description","similarity":0.945,"evidence":"As of December 17, 2024, Microsoft has updated the driver blocklist to include the driver in question, effectively blocking the exploitation vector.","definition":"Adversaries may attempt to enumerate local device drivers on a victim host."}
+{"type":"attack-pattern","technique_id":"T1518.001","name":"Security Software Discovery","via":"relationship","matched_chunk":2,"matched_field":"relationship.description","similarity":0.937,"evidence":"...activity involved thousands of first-stage malicious samples that are used to deploy a program capable of terminating endpoint detection and response (EDR)...","definition":"Adversaries may attempt to get a listing of security software, configurations, defensive tools, and sensors that are installed on a system or in a cloud environment."}
+{"type":"attack-pattern","technique_id":"T1585.001","name":"Social Media Accounts","via":"relationship","matched_chunk":5,"matched_field":"relationship.description","similarity":0.863,"evidence":"...legitimate applications and propagated via deceptive websites offering deals on luxury products and fraudulent channels in popular messaging apps like Telegram.","definition":"Adversaries may create and cultivate social media accounts that can be used during targeting. Adversaries can create social media accounts that can be used to build a persona to further operations."}
+{"type":"attack-pattern","technique_id":"T1112","name":"Modify Registry","via":"relationship","matched_chunk":12,"matched_field":"relationship.description","similarity":0.768,"evidence":"\"Microsoft has added all versions of the TrueSight.sys driver with the vulnerability to the Microsoft Vulnerable Driver Blocklist, but the TrueSight version...","definition":"Adversaries may interact with the Windows Registry as part of a variety of other techniques to aid in defense evasion, persistence, and execution."}
+{"type":"attack-pattern","technique_id":"T1566.003","name":"Spearphishing via Service","via":"relationship","matched_chunk":5,"matched_field":"relationship.description","similarity":0.661,"evidence":"...legitimate applications and propagated via deceptive websites offering deals on luxury products and fraudulent channels in popular messaging apps like Telegram.","definition":"Adversaries may send spearphishing messages via third-party services in an attempt to gain access to victim systems. Spearphishing via service is a specific variant of spearphishing."}
+
+[RELATIONSHIPS]
+[]
+
+[4] Generating INITIAL STIX draft...
+[EXTRACT] ATT&CK candidates=19 | batch_size=5 | batches=4
+[LLM] metadata extraction | prompt_chars=8031
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 8031 characters (~2008 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=333
+[OLLAMA] streaming... elapsed=60s | received_chars=710
+[OLLAMA] streaming... elapsed=90s | received_chars=1108
+[OLLAMA] streaming... elapsed=120s | received_chars=1507
+[OLLAMA] streaming... elapsed=150s | received_chars=1867
+[OLLAMA] prompt_tokens=1723 | generated_tokens=526 | done_reason=stop
+[OLLAMA] total=222.4s (model load 0.0s) | prompt 60.9s @ 28 tok/s | generation 160.7s @ 3.3 tok/s
+[OLLAMA] stream_chunks=526 | stream_elapsed=160.73s
+[META] accepted: malware=2 actors=1 campaigns=0 iocs=1 links=0
+[LLM] ATT&CK batch 1/4 attempt 1/2 candidates=5 | prompt_chars=12646
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 12646 characters (~3162 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=384
+[OLLAMA] streaming... elapsed=60s | received_chars=753
+[OLLAMA] streaming... elapsed=90s | received_chars=1104
+[OLLAMA] streaming... elapsed=120s | received_chars=1559
+[OLLAMA] prompt_tokens=2749 | generated_tokens=408 | done_reason=stop
+[OLLAMA] total=225.5s (model load 0.0s) | prompt 97.7s @ 28 tok/s | generation 126.9s @ 3.2 tok/s
+[OLLAMA] stream_chunks=408 | stream_elapsed=126.92s
+[ATT&CK] batch 1/4 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 2/4 attempt 1/2 candidates=5 | prompt_chars=12511
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 12511 characters (~3128 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=420
+[OLLAMA] streaming... elapsed=60s | received_chars=716
+[OLLAMA] streaming... elapsed=90s | received_chars=1109
+[OLLAMA] prompt_tokens=2713 | generated_tokens=389 | done_reason=stop
+[OLLAMA] total=217.2s (model load 0.0s) | prompt 97.3s @ 28 tok/s | generation 119.8s @ 3.2 tok/s
+[OLLAMA] stream_chunks=389 | stream_elapsed=119.78s
+[ATT&CK] batch 2/4 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 3/4 attempt 1/2 candidates=5 | prompt_chars=12611
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 12611 characters (~3153 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=416
+[OLLAMA] streaming... elapsed=60s | received_chars=837
+[OLLAMA] streaming... elapsed=90s | received_chars=1271
+[OLLAMA] streaming... elapsed=120s | received_chars=1702
+[OLLAMA] prompt_tokens=2734 | generated_tokens=455 | done_reason=stop
+[OLLAMA] total=238.0s (model load 0.0s) | prompt 97.5s @ 28 tok/s | generation 139.6s @ 3.3 tok/s
+[OLLAMA] stream_chunks=455 | stream_elapsed=139.66s
+[ATT&CK] batch 3/4 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 4/4 attempt 1/2 candidates=4 | prompt_chars=12348
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 12348 characters (~3088 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=346
+[OLLAMA] streaming... elapsed=60s | received_chars=698
+[OLLAMA] prompt_tokens=2641 | generated_tokens=231 | done_reason=stop
+[OLLAMA] total=168.0s (model load 0.0s) | prompt 97.1s @ 27 tok/s | generation 70.8s @ 3.3 tok/s
+[OLLAMA] stream_chunks=231 | stream_elapsed=70.8s
+[ATT&CK] batch 4/4 attempt 1: accepted=4/4 | remaining=0
+[OK] extraction details saved: debug\final_pipeline\final\P01\extraction.json
+[EXTRACT] ATT&CK evaluated=19/19 | model_supported=12 | accepted_supported=9
+[DRAFT] objects by type: attack-pattern=9, indicator=1, malware=2, report=1, threat-actor=1
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "2.0.2.0", "belongs_to": "RogueKiller Antirootkit Driver", "evidence": "The issue with the Truesight driver, an arbitrary process termination bug affecting all versions below 3.4.0, has been
+[ADJUST] iocs: IOC kept; invalid belongs_to removed | {"value": "2.0.2.0", "belongs_to": "RogueKiller Antirootkit Driver", "evidence": "The issue with the Truesight driver, an arbitrary process termination bug affecting all versions below 3.4.0, has been
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1083", "original_evidence_words": 27}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1068", "original_evidence_words": 36}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1057", "original_evidence_words": 27}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1105", "original_evidence_words": 21}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1550.002", "original_evidence_words": 25}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1562.001", "original_evidence_words": 25}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1489", "original_evidence_words": 22}
+[REJECT] campaigns: name does not occur in report with exact spelling | {"name": "Adlice Campaign"}
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "Silver Fox APT", "relationship": "attributed-to", "target": "Adlice Campaign", "evidence": "There is some evidence to suggest that the campaign could be the work of a threat actor called t
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "RogueKiller Antirootkit Driver", "relationship": "drops", "target": "EDR-killer module", "evidence": "The module employs the BYOVD technique to abuse the susceptible driver for the purpose
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "EDR-killer module", "relationship": "drops", "target": "Gh0st RAT", "evidence": "The second-stage malware then proceeds to retrieve another malware that, in turn, loads the EDR-killer modu
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "Remcos RAT", "relationship": "uses", "target": "DBatLoader", "evidence": "In March 2024, SonicWall revealed details of a loader called DBatLoader that was found to have utilized the truesi
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1587.001", "supported": true, "used_by": "", "evidence": "The samples act as a downloader, dropping the legacy version of the Truesight driver, as well as the next-stage payload that mimics common file
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1588.001", "supported": true, "used_by": "", "evidence": "In March 2024, SonicWall revealed details of a loader called DBatLoader that was found to have utilized the truesight.sys driver to kill securi
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1588.002", "supported": true, "used_by": "", "evidence": "The issue with the Truesight driver, an arbitrary process termination bug affecting all versions below 3.4.0, has been previously weaponized to
+
+========== INITIAL STIX DRAFT ==========
+{
+  "type": "bundle",
+  "id": "bundle--tmp-0",
+  "spec_version": "2.1",
+  "objects": [
+    {
+      "type": "report",
+      "id": "report--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-16T19:57:22Z",
+      "modified": "2026-10-16T19:57:22Z",
+      "name": "Adlice Campaign Using Truesight Driver",
+      "published": "2026-10-16T19:57:22Z",
+      "report_types": [
+        "threat-report"
+      ],
+      "object_refs": []
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-16T19:57:22Z",
+      "modified": "2026-10-16T19:57:22Z",
+      "name": "Gh0st RAT",
+      "is_family": false
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-2",
+      "spec_version": "2.1",
+      "created": "2026-10-16T19:57:22Z",
+      "modified": "2026-10-16T19:57:22Z",
+      "name": "Remcos RAT",
+      "is_family": false
+    },
+    {
+      "type": "threat-actor",
+      "id": "threat-actor--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-16T19:57:22Z",
+      "modified": "2026-10-16T19:57:22Z",
+      "name": "Silver Fox APT"
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-16T19:57:22Z",
+      "modified": "2026-10-16T19:57:22Z",
+      "name": "File and Directory Discovery",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1083",
+          "url": "https://attack.mitre.org/techniques/T1083/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-2",
+      "spec_version": "2.1",
+      "created": "2026-10-16T19:57:22Z",
+      "modified": "2026-10-16T19:57:22Z",
+      "name": "Exploitation for Privilege Escalation",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1068",
+          "url": "https://attack.mitre.org/techniques/T1068/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-3",
+      "spec_version": "2.1",
+      "created": "2026-10-16T19:57:22Z",
+      "modified": "2026-10-16T19:57:22Z",
+      "name": "Process Discovery",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1057",
+          "url": "https://attack.mitre.org/techniques/T1057/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-4",
+      "spec_version": "2.1",
+      "created": "2026-10-16T19:57:22Z",
+      "modified": "2026-10-16T19:57:22Z",
+      "name": "Ingress Tool Transfer",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1105",
+          "url": "https://attack.mitre.org/techniques/T1105/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-5",
+      "spec_version": "2.1",
+      "created": "2026-10-16T19:57:22Z",
+      "modified": "2026-10-16T19:57:22Z",
+      "name": "Pass the Hash",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1550.002",
+          "url": "https://attack.mitre.org/techniques/T1550/002/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-6",
+      "spec_version": "2.1",
+      "created": "2026-10-16T19:57:22Z",
+      "modified": "2026-10-16T19:57:22Z",
+      "name": "Disable or Modify Tools",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1562.001",
+          "url": "https://attack.mitre.org/techniques/T1562/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-7",
+      "spec_version": "2.1",
+      "created": "2026-10-16T19:57:22Z",
+      "modified": "2026-10-16T19:57:22Z",
+      "name": "Service Stop",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1489",
+          "url": "https://attack.mitre.org/techniques/T1489/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-8",
+      "spec_version": "2.1",
+      "created": "2026-10-16T19:57:22Z",
+      "modified": "2026-10-16T19:57:22Z",
+      "name": "Security Software Discovery",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1518.001",
+          "url": "https://attack.mitre.org/techniques/T1518/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-9",
+      "spec_version": "2.1",
+      "created": "2026-10-16T19:57:22Z",
+      "modified": "2026-10-16T19:57:22Z",
+      "name": "Spearphishing via Service",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1566.003",
+          "url": "https://attack.mitre.org/techniques/T1566/003/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-16T19:57:22Z",
+      "modified": "2026-10-16T19:57:22Z",
+      "name": "ipv4-addr: 2.0.2.0",
+      "pattern": "[ipv4-addr:value = '2.0.2.0']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-16T19:57:22Z",
+      "indicator_types": [
+        "malicious-activity"
+      ]
+    }
+  ]
+}
+
+[5] Assigning deterministic UUIDv5 IDs and rewriting references...
+========== ID MAPPING ==========
+report--tmp-1 -> report--9c369d4b-1c63-5206-8628-a3dde57f96ae [replaced]
+malware--tmp-1 -> malware--219a1df9-8052-5efc-abd2-38458f572a35 [replaced]
+malware--tmp-2 -> malware--8ae81784-da87-5607-a101-5e4808e2c14f [replaced]
+threat-actor--tmp-1 -> threat-actor--8439122b-5a47-54ff-a164-bc2c090ab875 [replaced]
+attack-pattern--tmp-1 -> attack-pattern--4553098d-d134-534d-ad5c-5e386a7b8229 [replaced]
+attack-pattern--tmp-2 -> attack-pattern--ceb03c29-d240-56d0-95cf-ac792b3687c6 [replaced]
+attack-pattern--tmp-3 -> attack-pattern--bd70cec6-b9fa-5a99-9928-eda603f8dd77 [replaced]
+attack-pattern--tmp-4 -> attack-pattern--319bb3a3-a9f1-5fb1-88ab-6b428a5743b9 [replaced]
+attack-pattern--tmp-5 -> attack-pattern--f913dee8-ffd8-5c99-96c7-4a26b4e69f57 [replaced]
+attack-pattern--tmp-6 -> attack-pattern--24d8d2b6-ce1a-5ec0-977d-7434ed8648ea [replaced]
+attack-pattern--tmp-7 -> attack-pattern--4261f93f-c41c-5c1a-bff2-a9189c368b52 [replaced]
+attack-pattern--tmp-8 -> attack-pattern--826e9bd0-c664-51a4-aa20-aed29b79e02a [replaced]
+attack-pattern--tmp-9 -> attack-pattern--21888dc6-e3ac-564d-bacc-ee04b8bad341 [replaced]
+indicator--tmp-1 -> indicator--ecb743e9-dedc-5f32-a62f-6054b1b343bb [replaced]
+
+[6] Running deterministic normalization/post-processing...
+Normalization changes:
+  [FIX] report--9c369d4b-1c63-5206-8628-a3dde57f96ae: rebuilt object_refs with 13 non-report object IDs.
+
+[7] Running layered STIX validation...
+
+========== INITIAL VALIDATION ==========
+Overall       : VALID
+Golden Schema : PASS
+ID / Refs     : PASS
+Project Rules : PASS
+stix2 Library : PASS (allow_custom=True)
+Patterns      : PASS
+
+[8] Validation passed directly; finalizing STIX...
+[OK] VALID_DIRECT: H:\CTI-Phase2-v2\debug\final_pipeline\final\P01\2500-truesightsys-driver-variants__a9d1fc4b02_stix.json

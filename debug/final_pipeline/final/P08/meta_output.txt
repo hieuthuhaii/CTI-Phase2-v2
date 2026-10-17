@@ -1,0 +1,175 @@
+{
+  "report_name": "APT31 Targets Russian IT Sector",
+  "malware": [
+    {
+      "name": "CloudyLoader",
+      "is_family": false
+    },
+    {
+      "name": "SharpADUserIP",
+      "is_family": false
+    },
+    {
+      "name": "SharpChrome.exe",
+      "is_family": false
+    },
+    {
+      "name": "SharpDir",
+      "is_family": false
+    },
+    {
+      "name": "StickyNotesExtract.exe",
+      "is_family": false
+    },
+    {
+      "name": "Tailscale VPN",
+      "is_family": false
+    },
+    {
+      "name": "Microsoft dev tunnels",
+      "is_family": false
+    },
+    {
+      "name": "Owawa",
+      "is_family": false
+    },
+    {
+      "name": "AufTime",
+      "is_family": false
+    },
+    {
+      "name": "COFFProxy",
+      "is_family": false
+    },
+    {
+      "name": "VtChatter",
+      "is_family": false
+    },
+    {
+      "name": "OneDriveDoor",
+      "is_family": false
+    },
+    {
+      "name": "LocalPlugX",
+      "is_family": false
+    },
+    {
+      "name": "CloudSorcerer",
+      "is_family": false
+    },
+    {
+      "name": "YaLeak",
+      "is_family": false
+    }
+  ],
+  "threat_actors": [
+    {
+      "name": "APT31"
+    }
+  ],
+  "campaigns": [],
+  "iocs": [
+    {
+      "value": "yandex.cloud",
+      "belongs_to": "",
+      "evidence": "The adversary is also said to have staged encrypted commands and payloads in social media profiles, both domestic and foreign, while also conducting their attacks during weekends and holidays."
+    },
+    {
+      "value": "onedrive.com",
+      "belongs_to": "",
+      "evidence": "In addition, the grouping exfiltrates data through Yandex's cloud storage. These tools and techniques allowed APT31 to stay unnoticed in the infrastructure of victims for years."
+    }
+  ],
+  "links": [
+    {
+      "source": "APT31",
+      "relationship": "uses",
+      "target": "CloudyLoader",
+      "evidence": "In another intrusion detected in December 2024, the threat actors sent a spear-phishing email containing a RAR archive that, in turn, included a Windows Shortcut (LNK) responsible for launching a Cobalt Strike loader dubbed CloudyLoader via DLL side-loading."
+    },
+    {
+      "source": "APT31",
+      "relationship": "uses",
+      "target": "SharpADUserIP",
+      "evidence": "Some of the discovered utilities and malware families are listed below - SharpADUserIP, a C# utility for reconnaissance and discovery"
+    },
+    {
+      "source": "APT31",
+      "relationship": "uses",
+      "target": "SharpChrome.exe",
+      "evidence": "Some of the discovered utilities and malware families are listed below - SharpChrome.exe, to extract passwords and cookies from Google Chrome and Microsoft Edge browsers"
+    },
+    {
+      "source": "APT31",
+      "relationship": "uses",
+      "target": "SharpDir",
+      "evidence": "Some of the discovered utilities and malware families are listed below - SharpDir, to search files"
+    },
+    {
+      "source": "APT31",
+      "relationship": "uses",
+      "target": "StickyNotesExtract.exe",
+      "evidence": "Some of the discovered utilities and malware families are listed below - StickyNotesExtract.exe, to extract data from the Windows Sticky Notes database"
+    },
+    {
+      "source": "APT31",
+      "relationship": "uses",
+      "target": "Tailscale VPN",
+      "evidence": "Some of the discovered utilities and malware families are listed below - Tailscale VPN, to create an encrypted tunnel and set up a peer-to-peer (P2P) network between the compromised host and their infrastructure"
+    },
+    {
+      "source": "APT31",
+      "relationship": "uses",
+      "target": "Microsoft dev tunnels",
+      "evidence": "Some of the discovered utilities and malware families are listed below - Microsoft dev tunnels, to tunnel traffic"
+    },
+    {
+      "source": "APT31",
+      "relationship": "uses",
+      "target": "Owawa",
+      "evidence": "Some of the discovered utilities and malware families are listed below - Owawa, a malicious IIS module for credential theft"
+    },
+    {
+      "source": "APT31",
+      "relationship": "uses",
+      "target": "AufTime",
+      "evidence": "Some of the discovered utilities and malware families are listed below - AufTime, a Linux backdoor that uses the wolfSSL library to communicate with C2"
+    },
+    {
+      "source": "APT31",
+      "relationship": "uses",
+      "target": "COFFProxy",
+      "evidence": "Some of the discovered utilities and malware families are listed below - COFFProxy, a Golang backdoor that supports commands for tunneling traffic, executing commands, managing files, and delivering additional payloads"
+    },
+    {
+      "source": "APT31",
+      "relationship": "uses",
+      "target": "VtChatter",
+      "evidence": "Some of the discovered utilities and malware families are listed below - VtChatter, a tool that uses Base64-encoded comments to a text file hosted on VirusTotal as a two-way C2 channel every two hours"
+    },
+    {
+      "source": "APT31",
+      "relationship": "uses",
+      "target": "OneDriveDoor",
+      "evidence": "Some of the discovered utilities and malware families are listed below - OneDriveDoor, a backdoor that uses Microsoft OneDrive as C2"
+    },
+    {
+      "source": "APT31",
+      "relationship": "uses",
+      "target": "LocalPlugX",
+      "evidence": "Some of the discovered utilities and malware families are listed below - LocalPlugX, a variant of PlugX that's used to spread within the local network, rather than to communicate with C2"
+    },
+    {
+      "source": "APT31",
+      "relationship": "uses",
+      "target": "CloudSorcerer",
+      "evidence": "Some of the discovered utilities and malware families are listed below - CloudSorcerer, a backdoor that uses cloud services as C2"
+    },
+    {
+      "source": "APT31",
+      "relationship": "uses",
+      "target": "YaLeak",
+      "evidence": "Some of the discovered utilities and malware families are listed below - YaLeak, a .NET tool to upload information to Yandex Cloud"
+    }
+  ]
+}

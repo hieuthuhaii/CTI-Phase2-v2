@@ -1,0 +1,27 @@
+{
+  "report_name": "Phishing Campaign Using Fake CAPTCHA PDFs",
+  "malware": [{"name": "Lumma Stealer", "is_family": false}],
+  "threat_actors": [],
+  "campaigns": [],
+  "iocs": [
+    {
+      "value": "Leaky[.]pro",
+      "belongs_to": "Lumma Stealer",
+      "evidence": "The cybersecurity company further found that Lumma Stealer logs are being shared for free on a relatively new hacking forum called Leaky[.]pro that went operational in late December 2024."
+    }
+  ],
+  "links": [
+    {
+      "source": "Lumma Stealer",
+      "relationship": "uses",
+      "target": "ClickFix",
+      "evidence": "The addition of a SOCKS5 backconnect feature to existing Lumma infections, or any malware for that matter, is highly lucrative for threat actors"
+    },
+    {
+      "source": "Lumma Stealer",
+      "relationship": "uses",
+      "target": "MSHTA",
+      "evidence": "The site masquerades as a fake CAPTCHA verification page that employs the ClickFix technique to deceive the victim into running an MSHTA command that executes the stealer malware by means of a PowerShell script."
+    }
+  ]
+}

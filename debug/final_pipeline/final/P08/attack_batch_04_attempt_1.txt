@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1588.002",
+      "evidence": "To facilitate subsequent stages of the attack cycle, APT31 has leveraged an extensive set of publicly available and custom tools.",
+      "shows": "buy, steal, or download software tools",
+      "supported": true,
+      "used_by": "APT31"
+    },
+    {
+      "technique_id": "T1027.013",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1005",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1555",
+      "evidence": "At the same time, attackers downloaded files and collected confidential information from devices, including passwords from mailboxes and internal services of... ",
+      "shows": "search for common password storage locations to obtain user credentials",
+      "supported": true,
+      "used_by": "APT31"
+    },
+    {
+      "technique_id": "T1555.003",
+      "evidence": "SharpChrome.exe, to extract passwords and cookies from Google Chrome and Microsoft Edge browsers.",
+      "shows": "acquire credentials from web browsers by reading files specific to the target browser",
+      "supported": true,
+      "used_by": "APT31"
+    }
+  ]
+}

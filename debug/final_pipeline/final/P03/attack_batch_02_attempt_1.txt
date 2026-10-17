@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1059.007",
+      "evidence": "the initial JavaScript would try to invoke a debugger breakpoint if it were being analyzed",
+      "shows": "adversaries may abuse various implementations of JavaScript for execution",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1204.001",
+      "evidence": "some PDF files contain fake CAPTCHAs that trick victims into executing malicious PowerShell commands",
+      "shows": "an adversary may rely upon a user clicking a malicious link in order to gain execution",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1059.001",
+      "evidence": "some PDF files contain fake CAPTCHAs that trick victims into executing malicious PowerShell commands",
+      "shows": "adversaries may abuse PowerShell commands and scripts for execution",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1090",
+      "evidence": "the malware operators announced an integration with a Golang-based proxy malware named GhostSocks",
+      "shows": "adversaries may use a connection proxy to direct network traffic between systems or act as an intermediary for network communications to a command and control server",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1584.001",
+      "evidence": "Cybersecurity researchers have uncovered a widespread phishing campaign that uses fake CAPTCHA images shared via PDF documents hosted on Webflow's content delivery network (CDN) to deliver the Lumma stealer malware",
+      "shows": "adversaries may hijack domains and/or subdomains that can be used during targeting",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

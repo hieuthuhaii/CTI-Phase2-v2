@@ -1,0 +1,209 @@
+{
+  "type": "bundle",
+  "id": "bundle--1d4d65bb-e7ff-5a92-8ad7-8f2332c8a6cb",
+  "spec_version": "2.1",
+  "objects": [
+    {
+      "type": "report",
+      "id": "report--9c369d4b-1c63-5206-8628-a3dde57f96ae",
+      "spec_version": "2.1",
+      "created": "2026-10-16T19:57:22Z",
+      "modified": "2026-10-16T19:57:22Z",
+      "name": "Adlice Campaign Using Truesight Driver",
+      "published": "2026-10-16T19:57:22Z",
+      "report_types": [
+        "threat-report"
+      ],
+      "object_refs": [
+        "malware--219a1df9-8052-5efc-abd2-38458f572a35",
+        "malware--8ae81784-da87-5607-a101-5e4808e2c14f",
+        "threat-actor--8439122b-5a47-54ff-a164-bc2c090ab875",
+        "attack-pattern--4553098d-d134-534d-ad5c-5e386a7b8229",
+        "attack-pattern--ceb03c29-d240-56d0-95cf-ac792b3687c6",
+        "attack-pattern--bd70cec6-b9fa-5a99-9928-eda603f8dd77",
+        "attack-pattern--319bb3a3-a9f1-5fb1-88ab-6b428a5743b9",
+        "attack-pattern--f913dee8-ffd8-5c99-96c7-4a26b4e69f57",
+        "attack-pattern--24d8d2b6-ce1a-5ec0-977d-7434ed8648ea",
+        "attack-pattern--4261f93f-c41c-5c1a-bff2-a9189c368b52",
+        "attack-pattern--826e9bd0-c664-51a4-aa20-aed29b79e02a",
+        "attack-pattern--21888dc6-e3ac-564d-bacc-ee04b8bad341",
+        "indicator--ecb743e9-dedc-5f32-a62f-6054b1b343bb"
+      ]
+    },
+    {
+      "type": "malware",
+      "id": "malware--219a1df9-8052-5efc-abd2-38458f572a35",
+      "spec_version": "2.1",
+      "created": "2026-10-16T19:57:22Z",
+      "modified": "2026-10-16T19:57:22Z",
+      "name": "Gh0st RAT",
+      "is_family": false
+    },
+    {
+      "type": "malware",
+      "id": "malware--8ae81784-da87-5607-a101-5e4808e2c14f",
+      "spec_version": "2.1",
+      "created": "2026-10-16T19:57:22Z",
+      "modified": "2026-10-16T19:57:22Z",
+      "name": "Remcos RAT",
+      "is_family": false
+    },
+    {
+      "type": "threat-actor",
+      "id": "threat-actor--8439122b-5a47-54ff-a164-bc2c090ab875",
+      "spec_version": "2.1",
+      "created": "2026-10-16T19:57:22Z",
+      "modified": "2026-10-16T19:57:22Z",
+      "name": "Silver Fox APT"
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--4553098d-d134-534d-ad5c-5e386a7b8229",
+      "spec_version": "2.1",
+      "created": "2026-10-16T19:57:22Z",
+      "modified": "2026-10-16T19:57:22Z",
+      "name": "File and Directory Discovery",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1083",
+          "url": "https://attack.mitre.org/techniques/T1083/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--ceb03c29-d240-56d0-95cf-ac792b3687c6",
+      "spec_version": "2.1",
+      "created": "2026-10-16T19:57:22Z",
+      "modified": "2026-10-16T19:57:22Z",
+      "name": "Exploitation for Privilege Escalation",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1068",
+          "url": "https://attack.mitre.org/techniques/T1068/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--bd70cec6-b9fa-5a99-9928-eda603f8dd77",
+      "spec_version": "2.1",
+      "created": "2026-10-16T19:57:22Z",
+      "modified": "2026-10-16T19:57:22Z",
+      "name": "Process Discovery",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1057",
+          "url": "https://attack.mitre.org/techniques/T1057/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--319bb3a3-a9f1-5fb1-88ab-6b428a5743b9",
+      "spec_version": "2.1",
+      "created": "2026-10-16T19:57:22Z",
+      "modified": "2026-10-16T19:57:22Z",
+      "name": "Ingress Tool Transfer",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1105",
+          "url": "https://attack.mitre.org/techniques/T1105/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--f913dee8-ffd8-5c99-96c7-4a26b4e69f57",
+      "spec_version": "2.1",
+      "created": "2026-10-16T19:57:22Z",
+      "modified": "2026-10-16T19:57:22Z",
+      "name": "Pass the Hash",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1550.002",
+          "url": "https://attack.mitre.org/techniques/T1550/002/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--24d8d2b6-ce1a-5ec0-977d-7434ed8648ea",
+      "spec_version": "2.1",
+      "created": "2026-10-16T19:57:22Z",
+      "modified": "2026-10-16T19:57:22Z",
+      "name": "Disable or Modify Tools",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1562.001",
+          "url": "https://attack.mitre.org/techniques/T1562/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--4261f93f-c41c-5c1a-bff2-a9189c368b52",
+      "spec_version": "2.1",
+      "created": "2026-10-16T19:57:22Z",
+      "modified": "2026-10-16T19:57:22Z",
+      "name": "Service Stop",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1489",
+          "url": "https://attack.mitre.org/techniques/T1489/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--826e9bd0-c664-51a4-aa20-aed29b79e02a",
+      "spec_version": "2.1",
+      "created": "2026-10-16T19:57:22Z",
+      "modified": "2026-10-16T19:57:22Z",
+      "name": "Security Software Discovery",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1518.001",
+          "url": "https://attack.mitre.org/techniques/T1518/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--21888dc6-e3ac-564d-bacc-ee04b8bad341",
+      "spec_version": "2.1",
+      "created": "2026-10-16T19:57:22Z",
+      "modified": "2026-10-16T19:57:22Z",
+      "name": "Spearphishing via Service",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1566.003",
+          "url": "https://attack.mitre.org/techniques/T1566/003/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--ecb743e9-dedc-5f32-a62f-6054b1b343bb",
+      "spec_version": "2.1",
+      "created": "2026-10-16T19:57:22Z",
+      "modified": "2026-10-16T19:57:22Z",
+      "name": "ipv4-addr: 2.0.2.0",
+      "pattern": "[ipv4-addr:value = '2.0.2.0']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-16T19:57:22Z",
+      "indicator_types": [
+        "malicious-activity"
+      ]
+    }
+  ]
+}

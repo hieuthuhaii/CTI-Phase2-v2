@@ -1,0 +1,399 @@
+
+============================================================================
+PROCESSING: 3000-youtube-videos-exposed-as-malware__47a7dfe62d.txt
+============================================================================
+
+[1] Loading CTI report...
+[OK] Characters: 5787
+
+[2] Extracting entities...
+{
+  "domains": [],
+  "ips": [],
+  "hashes": {
+    "md5": [],
+    "sha1": [],
+    "sha256": []
+  },
+  "registry_keys": [],
+  "file_names": [
+    "Node.js"
+  ]
+}
+
+[3] Retrieving MITRE ATT&CK context (top_k=3)...
+
+========== RAG CONTEXT ==========
+[RAG GROUNDING RULES]
+ATT&CK entries below are retrieval CANDIDATES; similarity is not evidence.
+Create an attack-pattern only if the ORIGINAL CTI REPORT itself shows the behaviour. Never create threat actors, malware, tools or campaigns from this context.
+via=direct: the report text matched the technique's own definition. via=relationship: it matched an ATT&CK procedure example that uses the technique (weaker, contextual). source_name is masked on purpose.
+
+[ATTACK PATTERNS]
+{"type":"attack-pattern","technique_id":"T1566","name":"Phishing","via":"direct","matched_chunk":10,"matched_field":"name","similarity":0.993,"evidence":"Video-accounts, which upload phishing videos and provide descriptions containing links to download the advertised software (alternatively, the links are shared...","definition":"Adversaries may send phishing messages to gain access to victim systems. All forms of phishing are electronically delivered social engineering. Phishing can be targeted, known as spearphishing."}
+{"type":"attack-pattern","technique_id":"T1593.002","name":"Search Engines","via":"direct","matched_chunk":7,"matched_field":"name","similarity":0.989,"evidence":"While some of the campaigns have abused legitimate ad networks, such as those associated with search engines like Google or Bing, others have capitalized on...","definition":"Adversaries may use search engines to collect information about victims that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1587.001","name":"Malware","via":"both","matched_chunk":14,"matched_field":"name","similarity":0.984,"evidence":"\"Although all of the videos share similar descriptions and formats, if there are additional threat actors involved, they may have 'copied' or been inspired by...","definition":"Adversaries may develop malware and malware components that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1588.001","name":"Malware","via":"direct","matched_chunk":14,"matched_field":"name","similarity":0.984,"evidence":"\"Although all of the videos share similar descriptions and formats, if there are additional threat actors involved, they may have 'copied' or been inspired by...","definition":"Adversaries may buy, steal, or download malware that can be used during targeting. Malicious software can include payloads, droppers, post-compromise tools, backdoors, packers, and C2 protocols."}
+{"type":"attack-pattern","technique_id":"T1078.002","name":"Domain Accounts","via":"direct","matched_chunk":9,"matched_field":"name","similarity":0.98,"evidence":"This role-based structure enables stealthier distribution, as banned accounts can be rapidly replaced without disrupting the overall operation.\"","definition":"Adversaries may obtain and abuse credentials of a domain account as a means of gaining Initial Access, Persistence, Privilege Escalation, or Defense Evasion."}
+{"type":"attack-pattern","technique_id":"T1087.002","name":"Domain Account","via":"direct","matched_chunk":9,"matched_field":"name","similarity":0.97,"evidence":"This role-based structure enables stealthier distribution, as banned accounts can be rapidly replaced without disrupting the overall operation.\"","definition":"Adversaries may attempt to get a listing of domain accounts."}
+{"type":"attack-pattern","technique_id":"T1608.005","name":"Link Target","via":"direct","matched_chunk":12,"matched_field":"description","similarity":0.966,"evidence":"In many of these cases, the links are concealed using URL shorteners to mask the true destination.","definition":"Adversaries may put in place resources that are referenced by a link that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1078.003","name":"Local Accounts","via":"direct","matched_chunk":9,"matched_field":"name","similarity":0.954,"evidence":"This role-based structure enables stealthier distribution, as banned accounts can be rapidly replaced without disrupting the overall operation.\"","definition":"Adversaries may obtain and abuse credentials of a local account as a means of gaining Initial Access, Persistence, Privilege Escalation, or Defense Evasion."}
+{"type":"attack-pattern","technique_id":"T1608.001","name":"Upload Malware","via":"both","matched_chunk":10,"matched_field":"name","similarity":0.774,"evidence":"Video-accounts, which upload phishing videos and provide descriptions containing links to download the advertised software (alternatively, the links are shared...","definition":"Adversaries may upload malware to third-party or adversary controlled infrastructure to make it accessible during targeting."}
+{"type":"attack-pattern","technique_id":"T1204.001","name":"Malicious Link","via":"relationship","matched_chunk":6,"matched_field":"relationship.description","similarity":0.993,"evidence":"...have been observed hijacking legitimate channels or using newly created accounts to publish tutorial-style videos with descriptions pointing to malicious links...","definition":"An adversary may rely upon a user clicking a malicious link in order to gain execution. Users may be subjected to social engineering to get them to click on a link that will lead to code execution."}
+{"type":"attack-pattern","technique_id":"T1543.003","name":"Windows Service","via":"relationship","matched_chunk":17,"matched_field":"relationship.description","similarity":0.989,"evidence":"\"These networks leverage the trust inherent in legitimate accounts and the engagement mechanisms of popular platforms to orchestrate large-scale, persistent,...","definition":"Adversaries may create or modify Windows services to repeatedly execute malicious payloads as part of persistence."}
+{"type":"attack-pattern","technique_id":"T1102","name":"Web Service","via":"relationship","matched_chunk":11,"matched_field":"relationship.description","similarity":0.989,"evidence":"The links direct users to a wide range of services like MediaFire, Dropbox, or Google Drive, or phishing pages hosted on Google Sites, Blogger, and Telegraph...","definition":"Adversaries may use an existing, legitimate external Web service as a means for relaying data to/from a compromised system."}
+{"type":"attack-pattern","technique_id":"T1125","name":"Video Capture","via":"relationship","matched_chunk":10,"matched_field":"relationship.description","similarity":0.978,"evidence":"Video-accounts, which upload phishing videos and provide descriptions containing links to download the advertised software (alternatively, the links are shared...","definition":"An adversary can leverage a computer's peripheral devices (e.g., integrated cameras or webcams) or applications (e.g., video call services) to capture video recordings for the purpose of gathering..."}
+{"type":"attack-pattern","technique_id":"T1036","name":"Masquerading","via":"relationship","matched_chunk":1,"matched_field":"relationship.description","similarity":0.975,"evidence":"A malicious network of YouTube accounts has been observed publishing and promoting videos that lead to malware downloads, essentially abusing the popularity and...","definition":"Adversaries may attempt to manipulate features of their artifacts to make them appear legitimate or benign to users and/or security tools."}
+{"type":"attack-pattern","technique_id":"T1135","name":"Network Share Discovery","via":"relationship","matched_chunk":13,"matched_field":"relationship.description","similarity":0.973,"evidence":"\"The network appears to be operating as a collective, with different threat actors distributing their malware through those accounts,\" Check Point told The...","definition":"Adversaries may look for folders and drives shared on remote systems as a means of identifying sources of information to gather as a precursor for Collection and to identify potential systems of..."}
+{"type":"attack-pattern","technique_id":"T1583.006","name":"Web Services","via":"relationship","matched_chunk":11,"matched_field":"relationship.description","similarity":0.964,"evidence":"...services like MediaFire, Dropbox, or Google Drive, or phishing pages hosted on Google Sites, Blogger, and Telegraph that, in turn, incorporate links to download...","definition":"Adversaries may register for web services that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1584.004","name":"Server","via":"relationship","matched_chunk":5,"matched_field":"relationship.description","similarity":0.955,"evidence":"The scale, modularity, and sophistication of this network make it a blueprint for how threat actors now weaponize engagement tools to spread malware.\"","definition":"Adversaries may compromise third-party servers that can be used during targeting. Use of servers allows an adversary to stage, launch, and execute an operation."}
+{"type":"attack-pattern","technique_id":"T1136.001","name":"Local Account","via":"relationship","matched_chunk":13,"matched_field":"relationship.description","similarity":0.92,"evidence":"\"The network appears to be operating as a collective, with different threat actors distributing their malware through those accounts,\" Check Point told The...","definition":"Adversaries may create a local account to maintain access to victim systems."}
+{"type":"attack-pattern","technique_id":"T1566.001","name":"Spearphishing Attachment","via":"relationship","matched_chunk":5,"matched_field":"relationship.description","similarity":0.9,"evidence":"The scale, modularity, and sophistication of this network make it a blueprint for how threat actors now weaponize engagement tools to spread malware.\"","definition":"Adversaries may send spearphishing emails with a malicious attachment in an attempt to gain access to victim systems. Spearphishing attachment is a specific variant of spearphishing."}
+{"type":"attack-pattern","technique_id":"T1105","name":"Ingress Tool Transfer","via":"relationship","matched_chunk":14,"matched_field":"relationship.description","similarity":0.869,"evidence":"...the malware families distributed via the YouTube Ghost Network include Lumma Stealer, Rhadamanthys Stealer, StealC Stealer, RedLine Stealer, Phemedrone Stealer,...","definition":"Adversaries may transfer tools or other files from an external system into a compromised environment."}
+{"type":"attack-pattern","technique_id":"T1584.001","name":"Domains","via":"relationship","matched_chunk":6,"matched_field":"relationship.description","similarity":0.864,"evidence":"For years, threat actors have been observed hijacking legitimate channels or using newly created accounts to publish tutorial-style videos with descriptions...","definition":"Adversaries may hijack domains and/or subdomains that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1498","name":"Network Denial of Service","via":"relationship","matched_chunk":16,"matched_field":"relationship.description","similarity":0.857,"evidence":"\"Adversaries are increasingly shifting toward more sophisticated, platform-based strategies, most notably, the deployment of Ghost Networks.\"","definition":"Adversaries may perform Network Denial of Service (DoS) attacks to degrade or block the availability of targeted resources to users."}
+{"type":"attack-pattern","technique_id":"T1106","name":"Native API","via":"relationship","matched_chunk":16,"matched_field":"relationship.description","similarity":0.849,"evidence":"...of malware distribution methods demonstrates the remarkable adaptability and resourcefulness of threat actors in bypassing conventional security defenses,\"...","definition":"Adversaries may interact with the native OS application programming interface (API) to execute behaviors."}
+{"type":"attack-pattern","technique_id":"T1584.008","name":"Network Devices","via":"relationship","matched_chunk":3,"matched_field":"relationship.description","similarity":0.73,"evidence":"The campaign leverages hacked accounts and replaces their content with \"malicious\" videos that are centred around pirated software and Roblox game cheats to...","definition":"Adversaries may compromise third-party network devices that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1005","name":"Data from Local System","via":"relationship","matched_chunk":3,"matched_field":"relationship.description","similarity":0.688,"evidence":"The campaign leverages hacked accounts and replaces their content with \"malicious\" videos that are centred around pirated software and Roblox game cheats to...","definition":"Adversaries may search local system sources, such as file systems, configuration files, local databases, virtual machine files, or process memory, to find files of interest and sensitive data prior..."}
+
+[RELATIONSHIPS]
+[]
+
+[4] Generating INITIAL STIX draft...
+[EXTRACT] ATT&CK candidates=25 | batch_size=5 | batches=5
+[LLM] metadata extraction | prompt_chars=8790
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 8790 characters (~2198 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=354
+[OLLAMA] streaming... elapsed=60s | received_chars=692
+[OLLAMA] streaming... elapsed=90s | received_chars=1049
+[OLLAMA] streaming... elapsed=120s | received_chars=1485
+[OLLAMA] streaming... elapsed=150s | received_chars=1878
+[OLLAMA] streaming... elapsed=180s | received_chars=2286
+[OLLAMA] streaming... elapsed=210s | received_chars=2684
+[OLLAMA] streaming... elapsed=240s | received_chars=3076
+[OLLAMA] streaming... elapsed=270s | received_chars=3428
+[OLLAMA] prompt_tokens=1818 | generated_tokens=918 | done_reason=stop
+[OLLAMA] total=336.4s (model load 0.0s) | prompt 63.4s @ 29 tok/s | generation 272.3s @ 3.4 tok/s
+[OLLAMA] stream_chunks=918 | stream_elapsed=272.31s
+[META] accepted: malware=6 actors=0 campaigns=1 iocs=0 links=5
+[LLM] ATT&CK batch 1/5 attempt 1/2 candidates=5 | prompt_chars=13465
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 13465 characters (~3367 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=379
+[OLLAMA] streaming... elapsed=60s | received_chars=842
+[OLLAMA] streaming... elapsed=90s | received_chars=1220
+[OLLAMA] streaming... elapsed=120s | received_chars=1630
+[OLLAMA] prompt_tokens=2888 | generated_tokens=402 | done_reason=stop
+[OLLAMA] total=231.6s (model load 0.0s) | prompt 106.8s @ 27 tok/s | generation 124.1s @ 3.2 tok/s
+[OLLAMA] stream_chunks=402 | stream_elapsed=124.14s
+[ATT&CK] batch 1/5 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 2/5 attempt 1/2 candidates=5 | prompt_chars=13347
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 13347 characters (~3337 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=398
+[OLLAMA] streaming... elapsed=60s | received_chars=762
+[OLLAMA] streaming... elapsed=90s | received_chars=1206
+[OLLAMA] streaming... elapsed=120s | received_chars=1628
+[OLLAMA] prompt_tokens=2850 | generated_tokens=398 | done_reason=stop
+[OLLAMA] total=227.2s (model load 0.0s) | prompt 104.2s @ 27 tok/s | generation 122.5s @ 3.2 tok/s
+[OLLAMA] stream_chunks=398 | stream_elapsed=122.53s
+[ATT&CK] batch 2/5 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 3/5 attempt 1/2 candidates=5 | prompt_chars=13646
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 13646 characters (~3412 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=392
+[OLLAMA] streaming... elapsed=60s | received_chars=794
+[OLLAMA] streaming... elapsed=90s | received_chars=1218
+[OLLAMA] streaming... elapsed=120s | received_chars=1710
+[OLLAMA] prompt_tokens=2866 | generated_tokens=413 | done_reason=stop
+[OLLAMA] total=231.9s (model load 0.0s) | prompt 104.3s @ 27 tok/s | generation 126.8s @ 3.3 tok/s
+[OLLAMA] stream_chunks=413 | stream_elapsed=126.86s
+[ATT&CK] batch 3/5 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 4/5 attempt 1/2 candidates=5 | prompt_chars=13480
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 13480 characters (~3371 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=338
+[OLLAMA] streaming... elapsed=60s | received_chars=640
+[OLLAMA] prompt_tokens=2879 | generated_tokens=283 | done_reason=stop
+[OLLAMA] total=191.4s (model load 0.0s) | prompt 104.1s @ 28 tok/s | generation 87.1s @ 3.2 tok/s
+[OLLAMA] stream_chunks=283 | stream_elapsed=87.11s
+[ATT&CK] batch 4/5 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 5/5 attempt 1/2 candidates=5 | prompt_chars=13474
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 13474 characters (~3369 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=381
+[OLLAMA] streaming... elapsed=60s | received_chars=848
+[OLLAMA] streaming... elapsed=90s | received_chars=1255
+[OLLAMA] streaming... elapsed=120s | received_chars=1657
+[OLLAMA] prompt_tokens=2845 | generated_tokens=421 | done_reason=stop
+[OLLAMA] total=235.5s (model load 0.0s) | prompt 103.7s @ 27 tok/s | generation 131.6s @ 3.2 tok/s
+[OLLAMA] stream_chunks=421 | stream_elapsed=131.66s
+[ATT&CK] batch 5/5 attempt 1: accepted=5/5 | remaining=0
+[OK] extraction details saved: debug\final_pipeline\final\P02\extraction.json
+[EXTRACT] ATT&CK evaluated=25/25 | model_supported=12 | accepted_supported=5
+[DRAFT] objects by type: attack-pattern=5, campaign=1, malware=6, relationship=5, report=1
+[ADJUST] links: link kept; evidence shortened to a <=20-word verbatim span | {"source": "YouTube Ghost Network", "relationship": "uses", "target": "Lumma Stealer", "evidence": "Some of the malware families distributed via the YouTube Ghost Network include Lumma Stealer, Rhadam
+[ADJUST] links: link kept; evidence shortened to a <=20-word verbatim span | {"source": "YouTube Ghost Network", "relationship": "uses", "target": "Rhadamanthys Stealer", "evidence": "Some of the malware families distributed via the YouTube Ghost Network include Lumma Stealer,
+[ADJUST] links: link kept; evidence shortened to a <=20-word verbatim span | {"source": "YouTube Ghost Network", "relationship": "uses", "target": "StealC Stealer", "evidence": "Some of the malware families distributed via the YouTube Ghost Network include Lumma Stealer, Rhada
+[ADJUST] links: link kept; evidence shortened to a <=20-word verbatim span | {"source": "YouTube Ghost Network", "relationship": "uses", "target": "RedLine Stealer", "evidence": "Some of the malware families distributed via the YouTube Ghost Network include Lumma Stealer, Rhad
+[ADJUST] links: link kept; evidence shortened to a <=20-word verbatim span | {"source": "YouTube Ghost Network", "relationship": "uses", "target": "Phemedrone Stealer", "evidence": "Some of the malware families distributed via the YouTube Ghost Network include Lumma Stealer, R
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1593.002", "original_evidence_words": 21}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1204.001", "original_evidence_words": 21}
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "Sound_Writer", "belongs_to": "", "evidence": "A channel named @Sound_Writer (9,690 subscribers), which has been compromised for over a year to upload cryptocurrency software videos to deplo
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "Afonesio1", "belongs_to": "", "evidence": "A channel named @Afonesio1 (129,000 subscribers), which was compromised on December 3, 2024, and January 5, 2025, to upload a video advertising a 
+[REJECT] links: evidence exceeds 20 words and no <=20-word verbatim span names both endpoints | {"source": "YouTube Ghost Network", "relationship": "uses", "target": "Hijack Loader", "evidence": "A channel named @Afonesio1 (129,000 subscribers), which was compromised on December 3, 2024, and Jan
+[REJECT] technique_decisions: evidence does not contain the literal utility/interpreter required by T1566 (Phishing) | {"technique_id": "T1566", "supported": true, "used_by": "", "evidence": "\"A malicious network of YouTube accounts has been observed publishing and promoting videos that lead to malware downloads\""}
+[REJECT] technique_decisions: T1587.001 requires evidence of developing or acquiring the capability; naming or using malware/tools is insufficient | {"technique_id": "T1587.001", "supported": true, "used_by": "", "evidence": "\"The network appears to be operating as a collective, with different threat actors distributing their malware through those accounts\""}
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1588.001", "supported": true, "used_by": "", "evidence": "\"Some of the malware families distributed via the YouTube Ghost Network include Lumma Stealer, Rhadamanthys Stealer, StealC Stealer, RedLine S
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1102", "supported": true, "used_by": "", "evidence": "\"The links direct users to a wide range of services like MediaFire, Dropbox, or Google Drive, or phishing pages hosted on Google Sites, Blogger, a
+[REJECT] technique_decisions: evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1583.006", "supported": true, "used_by": "", "evidence": "links to download the supposed software like MediaFire, Dropbox, or Google Drive"}
+[REJECT] technique_decisions: evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1105", "supported": true, "used_by": "", "evidence": "uploading cryptocurrency software videos to deploy Rhadamanthys"}
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1584.001", "supported": true, "used_by": "", "evidence": "For years, threat actors have been observed hijacking legitimate channels or using newly created accounts to publish tutorial-style videos with
+
+========== INITIAL STIX DRAFT ==========
+{
+  "type": "bundle",
+  "id": "bundle--tmp-0",
+  "spec_version": "2.1",
+  "objects": [
+    {
+      "type": "report",
+      "id": "report--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-16T20:28:23Z",
+      "modified": "2026-10-16T20:28:23Z",
+      "name": "YouTube Ghost Network Malware Campaign",
+      "published": "2026-10-16T20:28:23Z",
+      "report_types": [
+        "threat-report"
+      ],
+      "object_refs": []
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-16T20:28:23Z",
+      "modified": "2026-10-16T20:28:23Z",
+      "name": "Lumma Stealer",
+      "is_family": false
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-2",
+      "spec_version": "2.1",
+      "created": "2026-10-16T20:28:23Z",
+      "modified": "2026-10-16T20:28:23Z",
+      "name": "Rhadamanthys Stealer",
+      "is_family": false
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-3",
+      "spec_version": "2.1",
+      "created": "2026-10-16T20:28:23Z",
+      "modified": "2026-10-16T20:28:23Z",
+      "name": "StealC Stealer",
+      "is_family": false
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-4",
+      "spec_version": "2.1",
+      "created": "2026-10-16T20:28:23Z",
+      "modified": "2026-10-16T20:28:23Z",
+      "name": "RedLine Stealer",
+      "is_family": false
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-5",
+      "spec_version": "2.1",
+      "created": "2026-10-16T20:28:23Z",
+      "modified": "2026-10-16T20:28:23Z",
+      "name": "Phemedrone Stealer",
+      "is_family": false
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-6",
+      "spec_version": "2.1",
+      "created": "2026-10-16T20:28:23Z",
+      "modified": "2026-10-16T20:28:23Z",
+      "name": "Hijack Loader",
+      "is_family": false
+    },
+    {
+      "type": "campaign",
+      "id": "campaign--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-16T20:28:23Z",
+      "modified": "2026-10-16T20:28:23Z",
+      "name": "YouTube Ghost Network"
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-16T20:28:23Z",
+      "modified": "2026-10-16T20:28:23Z",
+      "name": "Search Engines",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1593.002",
+          "url": "https://attack.mitre.org/techniques/T1593/002/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-2",
+      "spec_version": "2.1",
+      "created": "2026-10-16T20:28:23Z",
+      "modified": "2026-10-16T20:28:23Z",
+      "name": "Link Target",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1608.005",
+          "url": "https://attack.mitre.org/techniques/T1608/005/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-3",
+      "spec_version": "2.1",
+      "created": "2026-10-16T20:28:23Z",
+      "modified": "2026-10-16T20:28:23Z",
+      "name": "Upload Malware",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1608.001",
+          "url": "https://attack.mitre.org/techniques/T1608/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-4",
+      "spec_version": "2.1",
+      "created": "2026-10-16T20:28:23Z",
+      "modified": "2026-10-16T20:28:23Z",
+      "name": "Malicious Link",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1204.001",
+          "url": "https://attack.mitre.org/techniques/T1204/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-5",
+      "spec_version": "2.1",
+      "created": "2026-10-16T20:28:23Z",
+      "modified": "2026-10-16T20:28:23Z",
+      "name": "Masquerading",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1036",
+          "url": "https://attack.mitre.org/techniques/T1036/"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-16T20:28:23Z",
+      "modified": "2026-10-16T20:28:23Z",
+      "relationship_type": "uses",
+      "source_ref": "campaign--tmp-1",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-2",
+      "spec_version": "2.1",
+      "created": "2026-10-16T20:28:23Z",
+      "modified": "2026-10-16T20:28:23Z",
+      "relationship_type": "uses",
+      "source_ref": "campaign--tmp-1",
+      "target_ref": "malware--tmp-2"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-3",
+      "spec_version": "2.1",
+      "created": "2026-10-16T20:28:23Z",
+      "modified": "2026-10-16T20:28:23Z",
+      "relationship_type": "uses",
+      "source_ref": "campaign--tmp-1",
+      "target_ref": "malware--tmp-3"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-4",
+      "spec_version": "2.1",
+      "created": "2026-10-16T20:28:23Z",
+      "modified": "2026-10-16T20:28:23Z",
+      "relationship_type": "uses",
+      "source_ref": "campaign--tmp-1",
+      "target_ref": "malware--tmp-4"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-5",
+      "spec_version": "2.1",
+      "created": "2026-10-16T20:28:23Z",
+      "modified": "2026-10-16T20:28:23Z",
+      "relationship_type": "uses",
+      "source_ref": "campaign--tmp-1",
+      "target_ref": "malware--tmp-5"
+    }
+  ]
+}
+
+[5] Assigning deterministic UUIDv5 IDs and rewriting references...
+========== ID MAPPING ==========
+report--tmp-1 -> report--a1afeed0-d8b3-590f-a106-7241f054f246 [replaced]
+malware--tmp-1 -> malware--3f661b71-29c6-5fe9-aab8-7cf79852135b [replaced]
+malware--tmp-2 -> malware--33affc6f-65fe-5d51-ac73-b0055c3fc99d [replaced]
+malware--tmp-3 -> malware--84e02345-4c6d-5963-bdf6-d56c54d8a73a [replaced]
+malware--tmp-4 -> malware--110d125a-f404-5f29-9d02-c78fd9c2e10c [replaced]
+malware--tmp-5 -> malware--d233d21e-acfe-5b79-9b28-edb3a9c8e738 [replaced]
+malware--tmp-6 -> malware--9586c24a-cc9d-5380-8910-4af8416c9930 [replaced]
+campaign--tmp-1 -> campaign--1e835615-613b-5921-b9bd-6ab6a03e46a6 [replaced]
+attack-pattern--tmp-1 -> attack-pattern--32986a11-b807-56de-9531-e3cb7fd33b7c [replaced]
+attack-pattern--tmp-2 -> attack-pattern--04518fdc-cd0c-559f-a052-6d52dfb72a67 [replaced]
+attack-pattern--tmp-3 -> attack-pattern--17bc9401-1581-5f73-8f35-c3ca63368477 [replaced]
+attack-pattern--tmp-4 -> attack-pattern--e13f0017-5cc3-54d1-b818-02affe243f24 [replaced]
+attack-pattern--tmp-5 -> attack-pattern--9f059af0-5cf4-567c-ac02-7551f4264226 [replaced]
+relationship--tmp-1 -> relationship--5c1b7118-9d69-531e-9487-0e92b4670f37 [replaced]
+relationship--tmp-2 -> relationship--3e2920c0-88ed-56d4-83b9-dfcd596caca6 [replaced]
+relationship--tmp-3 -> relationship--e3ab9647-12c2-5629-b22e-af2d39b44868 [replaced]
+relationship--tmp-4 -> relationship--00e4d097-0ec8-5684-a2f9-0f704054057f [replaced]
+relationship--tmp-5 -> relationship--9ed610fe-f30f-566f-a31d-939975902541 [replaced]
+
+[6] Running deterministic normalization/post-processing...
+Normalization changes:
+  [FIX] report--a1afeed0-d8b3-590f-a106-7241f054f246: rebuilt object_refs with 17 non-report object IDs.
+
+[7] Running layered STIX validation...
+
+========== INITIAL VALIDATION ==========
+Overall       : VALID
+Golden Schema : PASS
+ID / Refs     : PASS
+Project Rules : PASS
+stix2 Library : PASS (allow_custom=True)
+Patterns      : PASS
+
+[8] Validation passed directly; finalizing STIX...
+[OK] VALID_DIRECT: H:\CTI-Phase2-v2\debug\final_pipeline\final\P02\3000-youtube-videos-exposed-as-malware__47a7dfe62d_stix.json

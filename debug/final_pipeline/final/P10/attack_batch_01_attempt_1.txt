@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1559",
+      "evidence": "The dropped loader (\"ff.exe\") masquerades as a Realtek Audio Manager tool and contains four embedded resources, two of which are written in Simplified Chinese.",
+      "shows": "inter-process communication mechanisms are used",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1587.001",
+      "evidence": "The operators of the APT group have leveraged at least three different Tactics, Techniques, and Procedures (TTPs), using spear-phishing emails to drop variants of Cobalt Strike and MgBot malware, and bogus Android applications to gather call records, contacts, and SMS messages.",
+      "shows": "malware and malware components are developed",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1622",
+      "evidence": "To thwart static analysis, \"the code is self modifying which means it alters its code sections during runtime,\" the researchers said.",
+      "shows": "debugger evasion techniques are employed",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1221",
+      "evidence": "The emails come attached with a \"Mail security check.docx\" purportedly from the Indian Government Information Security Center. Upon opening, it employs template injection to download a remote template and execute a heavily obfuscated variant of Cobalt Strike.",
+      "shows": "template injection is used",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1071.003",
+      "evidence": "The emails come attached with a \"Mail security check.docx\" purportedly from the Indian Government Information Security Center.",
+      "shows": "mail protocols are used",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

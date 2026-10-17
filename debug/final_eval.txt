@@ -1,0 +1,45 @@
+
+[FINAL] P01 / final ...
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 3134.28it/s]
+[RERANK] Loading cross-encoder: BAAI/bge-reranker-base
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:   7%|▋         | 14/201 [00:00<00:01, 117.82it/s]Loading weights:  21%|██        | 42/201 [00:00<00:00, 192.73it/s]Loading weights:  31%|███       | 62/201 [00:00<00:00, 165.88it/s]Loading weights:  43%|████▎     | 87/201 [00:00<00:00, 191.02it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 369.46it/s]
+[FINAL] P01  status=VALID_DIRECT    objects= 14 attack=  9 strict=2/4 aligned=1 wrong=6 ids_idempotent=True 1453.4s
+
+[FINAL] P02 / final ...
+[FINAL] P02  status=VALID_DIRECT    objects= 18 attack=  5 strict=1/2 aligned=1 wrong=3 ids_idempotent=True 1859.9s
+
+[FINAL] P03 / final ...
+[FINAL] P03  status=VALID_DIRECT    objects= 10 attack=  8 strict=1/7 aligned=0 wrong=7 ids_idempotent=True 1331.1s
+
+[FINAL] P04 / final ...
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (263 > 256). Running this sequence through the model will result in indexing errors
+[FINAL] P04  status=VALID_DIRECT    objects= 21 attack= 13 strict=1/4 aligned=0 wrong=12 ids_idempotent=True 3007.7s
+
+[FINAL] P05 / final ...
+[FINAL] P05  status=VALID_DIRECT    objects= 10 attack=  8 strict=0/6 aligned=0 wrong=8 ids_idempotent=True 1142.6s
+
+[FINAL] P06 / final ...
+[FINAL] P06  status=VALID_DIRECT    objects= 20 attack= 12 strict=6/7 aligned=4 wrong=6 ids_idempotent=True 1120.3s
+
+[FINAL] P07 / final ...
+[FINAL] P07  status=VALID_DIRECT    objects= 15 attack= 12 strict=3/7 aligned=1 wrong=7 ids_idempotent=True 1205.0s
+
+[FINAL] P08 / final ...
+[FINAL] P08  status=VALID_DIRECT    objects= 45 attack= 27 strict=8/13 aligned=6 wrong=19 ids_idempotent=True 2783.7s
+[FINAL] P09  status=VALID_DIRECT    objects= 11 attack=  7 strict=4/7 aligned=4 wrong=3 ids_idempotent=True 975.3s
+
+[FINAL] P10 / final ...
+[FINAL] P10  status=VALID_DIRECT    objects= 18 attack= 15 strict=5/12 aligned=5 wrong=10 ids_idempotent=True 1789.8s
+
+[FINAL] N01 / final ...
+[FINAL] N01  status=VALID_DIRECT    objects=  4 attack=  3 strict=0/0 aligned=0 wrong=3 ids_idempotent=True 1085.7s
+
+=== profile final: 11 reports (10 positive, 69 strict GT)
+STIX status            {'VALID_DIRECT': 11}
+ATT&CK recall          44.9% (31/69)
+ATT&CK precision       26.7% (31/116)
+F1                     0.335
+evidence-aligned       22/69
+N01 false techniques   3
+IDs idempotent         11/11
+time per report        1614 s

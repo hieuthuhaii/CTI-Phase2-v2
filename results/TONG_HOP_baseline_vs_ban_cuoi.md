@@ -118,3 +118,35 @@ kỹ thuật đúng nào. Qwen 7B khi đóng vai người phản biện thì l�
 nên lượt kiểm tra thứ hai không giúp gì. Giảm thêm kỹ thuật sai ở tầng Qwen nhiều khả năng cần một
 LLM mạnh hơn.
 Lệnh chạy bản cuối: thêm `$env:MG_FLOOR_LOGIT="0"` hoặc dùng `--configs mg_all_bge_floor0` trong `e2e_eval.py`.
+
+## 9. Mô hình hoàn chỉnh: chạy thật toàn bộ pipeline (2026-10-17)
+
+Bản cuối được nối vào `pipeline.py` qua `profiles.py` (`--profile final`, mặc định). `--profile baseline`
+tái lập hệ thống gốc của luận văn. Chạy `final_eval.py` (gọi `pipeline.run_pipeline`) trên P01–P10 + N01, qua đủ
+các bước: entity → RAG (mg_all + bge + ngưỡng logit ≥ 0) → Qwen (prompt v2) → kiểm tra evidence → dựng STIX →
+UUIDv5 → chuẩn hóa → validate → repair. Kết quả: `debug/final_pipeline/final/`, log `debug/final_eval.txt`.
+
+| Chỉ số (10 bài, 69 strict) | Baseline gốc | v2 không ngưỡng | **Bản cuối (chạy thật)** |
+|---|---|---|---|
+| STIX hợp lệ ngay lượt đầu | – | – | **11/11 (VALID_DIRECT)** |
+| ID chạy lại không đổi (idempotent) | – | – | **11/11** |
+| Recall ATT&CK | 26,1% (18) | 50,7% (35) | **44,9% (31)** |
+| Precision strict | 28,1% | 23,5% | **26,7%** (31/116) |
+| F1 | 0,271 | 0,321 | **0,335** |
+| Recall đúng evidence | 14,5% (10) | 33,3% (23) | 31,9% (22) |
+| N01: kỹ thuật sai | 0 | 8 | **3** |
+| Thời gian mỗi bài (toàn pipeline) | – | – | khoảng 27 phút |
+
+McNemar: baseline gốc so với bản cuối 6 so với 19, **p = 0,015**; v2 không ngưỡng so với bản cuối 4 so với 0, p = 0,125.
+
+**Đính chính số mô phỏng ở mục 8.** Mục 8 ước tính bản có ngưỡng đạt recall 50,7% với F1 0,352. Chạy thật cho 44,9%
+với F1 0,335. 4 kỹ thuật bị mất đều do Qwen quyết định khác (P06 T1005, P08 T1005, P10 T1056.001, T1497.001):
+khi bớt candidate, các lô 5 candidate được ghép khác đi, và Qwen 7B đổi quyết định theo các candidate đứng cùng
+lô. Giả định "bỏ candidate không ảnh hưởng quyết định khác" của phép mô phỏng vì vậy quá lạc quan. Số chạy thật
+mới là số chính thức.
+
+**Kết luận.** Mô hình đã hoàn chỉnh và chạy được từ đầu đến cuối bằng một lệnh:
+`python pipeline.py --file <bài.txt>` (mặc định profile `final`). So với hệ thống gốc của luận văn, bản cuối tìm
+được nhiều kỹ thuật đúng hơn rõ rệt (31 so với 18, p = 0,015) với precision tương đương. STIX hợp lệ 100% ngay
+lượt đầu, và ID tất định. Ngưỡng điểm đổi khoảng 4 kỹ thuật đúng (chưa có ý nghĩa thống kê) lấy precision cao hơn
+và ít kỹ thuật sai hơn ở N01 (8 → 3).

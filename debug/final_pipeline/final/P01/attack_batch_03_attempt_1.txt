@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1550.002",
+      "evidence": "Exploiting Arbitrary Process Termination vulnerability allowed the EDR/AV killer module to target and disable processes commonly associated with security solutions, further enhancing the campaign’s stealth.",
+      "shows": "bypass normal system access controls",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1562.001",
+      "evidence": "Exploiting Arbitrary Process Termination vulnerability allowed the EDR/AV killer module to target and disable processes commonly associated with security solutions, further enhancing the campaign’s stealth.",
+      "shows": "modify and/or disable security tools",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1082",
+      "evidence": "A large-scale malware campaign has been found leveraging a vulnerable Windows driver associated with Adlice's product suite to sidestep detection efforts and deliver the Gh0st RAT malware.",
+      "shows": "get detailed information about the operating system and hardware",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1489",
+      "evidence": "The module employs the BYOVD technique to abuse the susceptible driver for the purpose of terminating processes related to certain security software.",
+      "shows": "stop or disable services on a system",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1652",
+      "evidence": "The issue with the Truesight driver, an arbitrary process termination bug affecting all versions below 3.4.0, has been previously weaponized to devise proof-of-concept (PoC) exploits such as Darkside and TrueSightKiller that are publicly available since at least November 2023.",
+      "shows": "enumerate local device drivers on a victim host",
+      "supported": false,
+      "used_by": ""
+    }
+  ]
+}

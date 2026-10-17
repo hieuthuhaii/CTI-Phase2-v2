@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1588.006",
+      "evidence": "\"UAT-6382 successfully exploited CVE-2025-0944, conducted reconnaissance, and rapidly deployed a variety of web shells and custom-made malware to maintain long-term access\"",
+      "shows": "acquire information about vulnerabilities",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1505.003",
+      "evidence": "\"Successful exploitation of the vulnerable Cityworks application results in the threat actors conducting preliminary reconnaissance to identify and fingerprint the server, and then dropping web shells like AntSword, chinatso/Chopper, and Behinder\"",
+      "shows": "backdoor web servers with web shells",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1083",
+      "evidence": "\"UAT-6382 enumerated multiple directories on servers of interest to identify files of interest to them and then staged them in directories where they had deployed web shells for easy exfiltration\"",
+      "shows": "enumerate files and directories",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1584.004",
+      "evidence": "\"Successful exploitation of the vulnerable Cityworks application results in the threat actors conducting preliminary reconnaissance to identify and fingerprint the server, and then dropping web shells like AntSword, chinatso/Chopper, and Behinder\"",
+      "shows": "compromise third-party servers",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1005",
+      "evidence": "\"UAT-6382 downloaded and deployed multiple backdoors on compromised systems via PowerShell\"",
+      "shows": "search local system sources",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

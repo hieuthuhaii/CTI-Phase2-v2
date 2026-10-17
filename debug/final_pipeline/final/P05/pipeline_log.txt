@@ -1,0 +1,298 @@
+
+============================================================================
+PROCESSING: andoryu-botnet-exploits-critical-ruckus__072f90dd96.txt
+============================================================================
+
+[1] Loading CTI report...
+[OK] Characters: 3367
+
+[2] Extracting entities...
+{
+  "domains": [],
+  "ips": [],
+  "hashes": {
+    "md5": [],
+    "sha1": [],
+    "sha256": []
+  },
+  "registry_keys": [],
+  "file_names": []
+}
+
+[3] Retrieving MITRE ATT&CK context (top_k=3)...
+
+========== RAG CONTEXT ==========
+[RAG GROUNDING RULES]
+ATT&CK entries below are retrieval CANDIDATES; similarity is not evidence.
+Create an attack-pattern only if the ORIGINAL CTI REPORT itself shows the behaviour. Never create threat actors, malware, tools or campaigns from this context.
+via=direct: the report text matched the technique's own definition. via=relationship: it matched an ATT&CK procedure example that uses the technique (weaker, contextual). source_name is masked on purpose.
+
+[ATTACK PATTERNS]
+{"type":"attack-pattern","technique_id":"T1583.005","name":"Botnet","via":"direct","matched_chunk":1,"matched_field":"name","similarity":0.895,"evidence":"A nascent botnet called Andoryu has been found to exploit a now-patched critical security flaw in the Ruckus Wireless Admin panel to break into vulnerable...","definition":"Adversaries may buy, lease, or rent a network of compromised systems that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1584.005","name":"Botnet","via":"direct","matched_chunk":1,"matched_field":"name","similarity":0.895,"evidence":"A nascent botnet called Andoryu has been found to exploit a now-patched critical security flaw in the Ruckus Wireless Admin panel to break into vulnerable...","definition":"Adversaries may compromise numerous third-party systems to form a botnet that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1090","name":"Proxy","via":"relationship","matched_chunk":3,"matched_field":"relationship.description","similarity":0.998,"evidence":"\"It contains DDoS attack modules for different protocols and communicates with its command-and-control server using SOCKS5 proxies,\" Fortinet FortiGuard Labs...","definition":"Adversaries may use a connection proxy to direct network traffic between systems or act as an intermediary for network communications to a command and control server to avoid direct connections to..."}
+{"type":"attack-pattern","technique_id":"T1095","name":"Non-Application Layer Protocol","via":"relationship","matched_chunk":4,"matched_field":"relationship.description","similarity":0.998,"evidence":"...contact with a C2 server and awaits further instructions to launch a DDoS attack against targets of interest using protocols like ICMP, TCP, and UDP.","definition":"Adversaries may use an OSI non-application layer protocol for communication between host and C2 server or among infected hosts within a network. The list of possible protocols is extensive."}
+{"type":"attack-pattern","technique_id":"T1059.003","name":"Windows Command Shell","via":"relationship","matched_chunk":6,"matched_field":"relationship.description","similarity":0.997,"evidence":"...of the RapperBot miner activity in January 2023, with the attacks delivering a Bash shell script that, in turn, is capable of downloading and executing separate...","definition":"Adversaries may abuse the Windows command shell for execution. The Windows command shell (cmd) is the primary command prompt on Windows systems."}
+{"type":"attack-pattern","technique_id":"T1071.001","name":"Web Protocols","via":"relationship","matched_chunk":4,"matched_field":"relationship.description","similarity":0.997,"evidence":"The malware, for its part, also establishes contact with a C2 server and awaits further instructions to launch a DDoS attack against targets of interest using...","definition":"Adversaries may communicate using application layer protocols associated with web traffic to avoid detection/network filtering by blending in with existing traffic."}
+{"type":"attack-pattern","technique_id":"T1496.001","name":"Compute Hijacking","via":"relationship","matched_chunk":5,"matched_field":"relationship.description","similarity":0.996,"evidence":"RapperBot Botnet Adds Crypto Mining to its List of Capabilities: The alert follows the discovery of new versions of the RapperBot DDoS botnet that incorporate...","definition":"Adversaries may leverage the compute resources of co-opted systems to complete resource-intensive tasks, which may impact system and/or hosted service availability."}
+{"type":"attack-pattern","technique_id":"T1110","name":"Brute Force","via":"relationship","matched_chunk":5,"matched_field":"relationship.description","similarity":0.994,"evidence":"...have primarily focused on brute-forcing IoT devices with weak or default SSH or Telnet credentials to expand the botnet's footprint for launching DDoS attacks.","definition":"Adversaries may use brute force techniques to gain access to accounts when passwords are unknown or when password hashes are obtained."}
+{"type":"attack-pattern","technique_id":"T1203","name":"Exploitation for Client Execution","via":"relationship","matched_chunk":1,"matched_field":"relationship.description","similarity":0.994,"evidence":"The flaw, tracked as CVE-2023-25717 (CVSS score: 9.8), stems from improper handling of HTTP requests, leading to unauthenticated remote code execution and a...","definition":"Adversaries may exploit software vulnerabilities in client applications to execute code. Vulnerabilities can exist in software due to unsecure coding practices that can lead to unanticipated behavior."}
+{"type":"attack-pattern","technique_id":"T1543.003","name":"Windows Service","via":"relationship","matched_chunk":5,"matched_field":"relationship.description","similarity":0.991,"evidence":"...of the RapperBot DDoS botnet that incorporate cryptojacking functionality to profit off compromised Intel x64 systems by dropping a Monero crypto miner.","definition":"Adversaries may create or modify Windows services to repeatedly execute malicious payloads as part of persistence."}
+{"type":"attack-pattern","technique_id":"T1008","name":"Fallback Channels","via":"relationship","matched_chunk":4,"matched_field":"relationship.description","similarity":0.991,"evidence":"The malware, for its part, also establishes contact with a C2 server and awaits further instructions to launch a DDoS attack against targets of interest using...","definition":"Adversaries may use fallback or alternate communication channels if the primary channel is compromised or inaccessible in order to maintain reliable command and control and to avoid data transfer..."}
+{"type":"attack-pattern","technique_id":"T1057","name":"Process Discovery","via":"relationship","matched_chunk":6,"matched_field":"relationship.description","similarity":0.988,"evidence":"Fortinet said it detected the latest iteration of the RapperBot miner activity in January 2023, with the attacks delivering a Bash shell script that, in turn,...","definition":"Adversaries may attempt to get information about running processes on a system."}
+{"type":"attack-pattern","technique_id":"T1588.002","name":"Tool","via":"relationship","matched_chunk":7,"matched_field":"relationship.description","similarity":0.986,"evidence":"Interestingly, none of the new RapperBot samples with the integrated XMRig miner incorporate self-propagation capabilities, raising the possibility of an...","definition":"Adversaries may buy, steal, or download software tools that can be used during targeting. Tools can be open or closed source, free or commercial."}
+{"type":"attack-pattern","technique_id":"T1105","name":"Ingress Tool Transfer","via":"relationship","matched_chunk":6,"matched_field":"relationship.description","similarity":0.969,"evidence":"Fortinet said it detected the latest iteration of the RapperBot miner activity in January 2023, with the attacks delivering a Bash shell script that, in turn,...","definition":"Adversaries may transfer tools or other files from an external system into a compromised environment."}
+{"type":"attack-pattern","technique_id":"T1090.002","name":"External Proxy","via":"relationship","matched_chunk":3,"matched_field":"relationship.description","similarity":0.905,"evidence":"\"It contains DDoS attack modules for different protocols and communicates with its command-and-control server using SOCKS5 proxies,\" Fortinet FortiGuard Labs...","definition":"Adversaries may use an external proxy to act as an intermediary for network communications to a command and control server to avoid direct connections to their infrastructure."}
+{"type":"attack-pattern","technique_id":"T1090.001","name":"Internal Proxy","via":"relationship","matched_chunk":3,"matched_field":"relationship.description","similarity":0.895,"evidence":"\"It contains DDoS attack modules for different protocols and communicates with its command-and-control server using SOCKS5 proxies,\" Fortinet FortiGuard Labs...","definition":"Adversaries may use an internal proxy to direct command and control traffic between two or more systems in a compromised environment."}
+{"type":"attack-pattern","technique_id":"T1486","name":"Data Encrypted for Impact","via":"relationship","matched_chunk":8,"matched_field":"relationship.description","similarity":0.859,"evidence":"...cryptojacking is yet another indication that financially motivated threat operators leave no stone unturned to \"extract the maximum value from machines infected...","definition":"Adversaries may encrypt data on target systems or on large numbers of systems in a network to interrupt availability to system and network resources."}
+{"type":"attack-pattern","technique_id":"T1021.002","name":"SMB/Windows Admin Shares","via":"relationship","matched_chunk":7,"matched_field":"relationship.description","similarity":0.723,"evidence":"...of an external loader operated by the threat actor that abuses the credentials collected by other RapperBot samples with brute forcing capabilities and infects...","definition":"Adversaries may use Valid Accounts to interact with a remote network share using Server Message Block (SMB). The adversary may then perform actions as the logged-on user."}
+
+[RELATIONSHIPS]
+[]
+
+[4] Generating INITIAL STIX draft...
+[EXTRACT] ATT&CK candidates=18 | batch_size=5 | batches=4
+[LLM] metadata extraction | prompt_chars=6370
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 6370 characters (~1593 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=291
+[OLLAMA] streaming... elapsed=60s | received_chars=668
+[OLLAMA] streaming... elapsed=90s | received_chars=1145
+[OLLAMA] prompt_tokens=1389 | generated_tokens=319 | done_reason=stop
+[OLLAMA] total=161.9s (model load 0.0s) | prompt 68.9s @ 20 tok/s | generation 92.8s @ 3.4 tok/s
+[OLLAMA] stream_chunks=319 | stream_elapsed=92.86s
+[META] accepted: malware=1 actors=0 campaigns=0 iocs=0 links=0
+[LLM] ATT&CK batch 1/4 attempt 1/2 candidates=5 | prompt_chars=10995
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 10995 characters (~2749 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=389
+[OLLAMA] streaming... elapsed=60s | received_chars=768
+[OLLAMA] streaming... elapsed=90s | received_chars=1199
+[OLLAMA] streaming... elapsed=120s | received_chars=1619
+[OLLAMA] streaming... elapsed=150s | received_chars=2025
+[OLLAMA] prompt_tokens=2426 | generated_tokens=500 | done_reason=stop
+[OLLAMA] total=275.0s (model load 0.0s) | prompt 121.5s @ 20 tok/s | generation 153.4s @ 3.3 tok/s
+[OLLAMA] stream_chunks=500 | stream_elapsed=153.42s
+[ATT&CK] batch 1/4 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 2/4 attempt 1/2 candidates=5 | prompt_chars=11106
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 11106 characters (~2777 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=355
+[OLLAMA] streaming... elapsed=60s | received_chars=701
+[OLLAMA] streaming... elapsed=90s | received_chars=1123
+[OLLAMA] prompt_tokens=2432 | generated_tokens=301 | done_reason=stop
+[OLLAMA] total=178.0s (model load 0.0s) | prompt 85.0s @ 29 tok/s | generation 92.9s @ 3.2 tok/s
+[OLLAMA] stream_chunks=301 | stream_elapsed=92.92s
+[ATT&CK] batch 2/4 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 3/4 attempt 1/2 candidates=5 | prompt_chars=11007
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 11007 characters (~2752 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=410
+[OLLAMA] streaming... elapsed=60s | received_chars=706
+[OLLAMA] streaming... elapsed=90s | received_chars=1091
+[OLLAMA] prompt_tokens=2401 | generated_tokens=302 | done_reason=stop
+[OLLAMA] total=174.8s (model load 0.0s) | prompt 80.5s @ 30 tok/s | generation 94.2s @ 3.2 tok/s
+[OLLAMA] stream_chunks=302 | stream_elapsed=94.25s
+[ATT&CK] batch 3/4 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 4/4 attempt 1/2 candidates=3 | prompt_chars=10030
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 10030 characters (~2508 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=397
+[OLLAMA] prompt_tokens=2169 | generated_tokens=180 | done_reason=stop
+[OLLAMA] total=126.0s (model load 0.0s) | prompt 71.4s @ 30 tok/s | generation 54.5s @ 3.3 tok/s
+[OLLAMA] stream_chunks=180 | stream_elapsed=54.48s
+[ATT&CK] batch 4/4 attempt 1: accepted=3/3 | remaining=0
+[OK] extraction details saved: debug\final_pipeline\final\P05\extraction.json
+[EXTRACT] ATT&CK evaluated=18/18 | model_supported=10 | accepted_supported=8
+[DRAFT] objects by type: attack-pattern=8, malware=1, report=1
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1583.005", "original_evidence_words": 25}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1095", "original_evidence_words": 25}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1059.003", "original_evidence_words": 39}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1008", "original_evidence_words": 24}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1090.002", "original_evidence_words": 24}
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "CVE-2023-25717", "belongs_to": "Andoryu", "evidence": "The flaw, tracked as CVE-2023-25717 (CVSS score: 9.8), stems from improper handling of HTTP requests, leading to unauthenticated remot
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "Andoryu", "relationship": "drops", "target": "a script from a remote server", "evidence": "Once the Ruckus flaw is used to gain access to a device, a script from a remote server is dropped
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "Andoryu", "relationship": "communicates with", "target": "its command-and-control server", "evidence": "The malware, for its part, also establishes contact with a C2 server and awaits furt
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1584.005", "supported": true, "used_by": "", "evidence": "Andoryu was first documented by Chinese cybersecurity firm QiAnXin earlier this February, detailing its ability to communicate with command-and
+[REJECT] technique_decisions: evidence does not contain the literal utility/interpreter required by T1090 (Proxy) | {"technique_id": "T1090", "supported": true, "used_by": "", "evidence": "\"It contains DDoS attack modules for different protocols and communicates with its command-and-control server using SOCKS5 proxies,\" Fortinet For
+
+========== INITIAL STIX DRAFT ==========
+{
+  "type": "bundle",
+  "id": "bundle--tmp-0",
+  "spec_version": "2.1",
+  "objects": [
+    {
+      "type": "report",
+      "id": "report--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-16T21:59:45Z",
+      "modified": "2026-10-16T21:59:45Z",
+      "name": "Andoryu Botnet Exploits Ruckus Flaw",
+      "published": "2026-10-16T21:59:45Z",
+      "report_types": [
+        "threat-report"
+      ],
+      "object_refs": []
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-16T21:59:45Z",
+      "modified": "2026-10-16T21:59:45Z",
+      "name": "Andoryu",
+      "is_family": false
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-16T21:59:45Z",
+      "modified": "2026-10-16T21:59:45Z",
+      "name": "Botnet",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1583.005",
+          "url": "https://attack.mitre.org/techniques/T1583/005/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-2",
+      "spec_version": "2.1",
+      "created": "2026-10-16T21:59:45Z",
+      "modified": "2026-10-16T21:59:45Z",
+      "name": "Non-Application Layer Protocol",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1095",
+          "url": "https://attack.mitre.org/techniques/T1095/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-3",
+      "spec_version": "2.1",
+      "created": "2026-10-16T21:59:45Z",
+      "modified": "2026-10-16T21:59:45Z",
+      "name": "Windows Command Shell",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1059.003",
+          "url": "https://attack.mitre.org/techniques/T1059/003/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-4",
+      "spec_version": "2.1",
+      "created": "2026-10-16T21:59:45Z",
+      "modified": "2026-10-16T21:59:45Z",
+      "name": "Web Protocols",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1071.001",
+          "url": "https://attack.mitre.org/techniques/T1071/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-5",
+      "spec_version": "2.1",
+      "created": "2026-10-16T21:59:45Z",
+      "modified": "2026-10-16T21:59:45Z",
+      "name": "Exploitation for Client Execution",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1203",
+          "url": "https://attack.mitre.org/techniques/T1203/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-6",
+      "spec_version": "2.1",
+      "created": "2026-10-16T21:59:45Z",
+      "modified": "2026-10-16T21:59:45Z",
+      "name": "Fallback Channels",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1008",
+          "url": "https://attack.mitre.org/techniques/T1008/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-7",
+      "spec_version": "2.1",
+      "created": "2026-10-16T21:59:45Z",
+      "modified": "2026-10-16T21:59:45Z",
+      "name": "External Proxy",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1090.002",
+          "url": "https://attack.mitre.org/techniques/T1090/002/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-8",
+      "spec_version": "2.1",
+      "created": "2026-10-16T21:59:45Z",
+      "modified": "2026-10-16T21:59:45Z",
+      "name": "Internal Proxy",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1090.001",
+          "url": "https://attack.mitre.org/techniques/T1090/001/"
+        }
+      ]
+    }
+  ]
+}
+
+[5] Assigning deterministic UUIDv5 IDs and rewriting references...
+========== ID MAPPING ==========
+report--tmp-1 -> report--9d9624b4-a67c-5f32-b44c-f1c196613e16 [replaced]
+malware--tmp-1 -> malware--7759d61d-0ab4-5eaa-b5bf-4e9ae8af267f [replaced]
+attack-pattern--tmp-1 -> attack-pattern--c85f27b1-8fa9-5304-ba5f-270d8e450581 [replaced]
+attack-pattern--tmp-2 -> attack-pattern--8c32d9ed-bab7-5f60-a4d8-10ab43bb1bb7 [replaced]
+attack-pattern--tmp-3 -> attack-pattern--6207e7ec-476d-5aef-b125-9554516b1c89 [replaced]
+attack-pattern--tmp-4 -> attack-pattern--3377f691-62d0-50e7-ae7c-6480fb756ddd [replaced]
+attack-pattern--tmp-5 -> attack-pattern--fd3f6408-6989-5cc6-bad5-93db23918db4 [replaced]
+attack-pattern--tmp-6 -> attack-pattern--f24fc56f-a903-5e8f-8086-450b58863ccc [replaced]
+attack-pattern--tmp-7 -> attack-pattern--83884a75-0e94-5f39-afc4-b2665a3733de [replaced]
+attack-pattern--tmp-8 -> attack-pattern--75e23d35-4fa8-5672-8d1f-69727629d891 [replaced]
+
+[6] Running deterministic normalization/post-processing...
+Normalization changes:
+  [FIX] report--9d9624b4-a67c-5f32-b44c-f1c196613e16: rebuilt object_refs with 9 non-report object IDs.
+
+[7] Running layered STIX validation...
+
+========== INITIAL VALIDATION ==========
+Overall       : VALID
+Golden Schema : PASS
+ID / Refs     : PASS
+Project Rules : PASS
+stix2 Library : PASS (allow_custom=True)
+Patterns      : PASS
+
+[8] Validation passed directly; finalizing STIX...
+[OK] VALID_DIRECT: H:\CTI-Phase2-v2\debug\final_pipeline\final\P05\andoryu-botnet-exploits-critical-ruckus__072f90dd96_stix.json

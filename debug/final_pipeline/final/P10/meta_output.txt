@@ -1,0 +1,62 @@
+{
+  "report_name": "New China APT Campaign Targets India and Hong Kong",
+  "malware": [
+    {
+      "name": "Cobalt Strike",
+      "is_family": false
+    },
+    {
+      "name": "MgBot",
+      "is_family": false
+    },
+    {
+      "name": "ff.exe",
+      "is_family": false
+    },
+    {
+      "name": "pMsrvd.dll",
+      "is_family": false
+    }
+  ],
+  "threat_actors": [
+    {
+      "name": "New Chinese APT group"
+    }
+  ],
+  "campaigns": [
+    {
+      "name": "New China APT Campaign"
+    }
+  ],
+  "iocs": [
+    {
+      "value": "gov.in",
+      "belongs_to": "",
+      "evidence": "The first variant, observed on July 2, alerted recipients with the "  
+    
+    
+    }
+  ],
+  "links": [
+    {
+      "source": "New Chinese APT group",
+      "relationship": "uses",
+      "target": "Cobalt Strike",
+      "evidence": "The operators of the APT group have leveraged at least three different Tactics, Techniques, and Procedures (TTPs), using spear-phishing emails to drop variants of Cobalt Strike and MgBot malware, and bogus Android applications to gather call records, contacts, and SMS messages."
+    },
+    {
+      "source": "New Chinese APT group",
+      "relationship": "uses",
+      "target": "MgBot",
+      "evidence": "The operators of the APT group have leveraged at least three different Tactics, Techniques, and Procedures (TTPs), using spear-phishing emails to drop variants of Cobalt Strike and MgBot malware, and bogus Android applications to gather call records, contacts, and SMS messages."
+    },
+    {
+      "source": "New Chinese APT group",
+      "relationship": "uses",
+      "target": "ff.exe",
+      "evidence": "The dropped loader ("  
+    
+    
+    }
+  ]
+}

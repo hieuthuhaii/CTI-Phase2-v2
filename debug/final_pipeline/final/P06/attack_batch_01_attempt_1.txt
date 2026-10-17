@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1608.006",
+      "evidence": "A cybercrime gang known as Black Cat has been attributed to a search engine optimization (SEO) poisoning campaign that employs fraudulent sites advertising popular software to trick users into downloading a backdoor capable of stealing sensitive data.",
+      "shows": "poison mechanisms that influence search engine optimization (SEO) to lure staged capabilities towards potential victims",
+      "supported": true,
+      "used_by": "Black Cat"
+    },
+    {
+      "technique_id": "T1115",
+      "evidence": "Once installed, the program implants a backdoor Trojan without the user's knowledge, leading to the theft of sensitive data from the host computer by attackers.",
+      "shows": "steal web browser data, log keystrokes, extract clipboard contents, and other valuable information from the compromised host",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1574.001",
+      "evidence": "The shortcut acts as the entry point for side-loading a malicious DLL that, in turn, launches the backdoor.",
+      "shows": "abuse dynamic-link library files (DLLs) in order to achieve persistence",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1005",
+      "evidence": "Once installed, the program implants a backdoor Trojan without the user's knowledge, leading to the theft of sensitive data from the host computer by attackers.",
+      "shows": "search local system sources, such as file systems, configuration files, local databases, virtual machine files, or process memory, to find files of interest and sensitive data prior",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1056.001",
+      "evidence": "The malware establishes contact with a hard-coded remote server (sbido[.]com:2869), allowing it to steal web browser data, log keystrokes, extract clipboard contents, and other valuable information from the compromised host.",
+      "shows": "log user keystrokes to intercept credentials as the user types them",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

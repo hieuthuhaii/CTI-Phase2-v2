@@ -1,0 +1,440 @@
+
+============================================================================
+PROCESSING: black-cat-behind-seo-poisoning-malware__55744ceb33.txt
+============================================================================
+
+[1] Loading CTI report...
+[OK] Characters: 2942
+
+[2] Extracting entities...
+{
+  "domains": [],
+  "ips": [],
+  "hashes": {
+    "md5": [],
+    "sha1": [],
+    "sha256": []
+  },
+  "registry_keys": [],
+  "file_names": []
+}
+
+[3] Retrieving MITRE ATT&CK context (top_k=3)...
+
+========== RAG CONTEXT ==========
+[RAG GROUNDING RULES]
+ATT&CK entries below are retrieval CANDIDATES; similarity is not evidence.
+Create an attack-pattern only if the ORIGINAL CTI REPORT itself shows the behaviour. Never create threat actors, malware, tools or campaigns from this context.
+via=direct: the report text matched the technique's own definition. via=relationship: it matched an ATT&CK procedure example that uses the technique (weaker, contextual). source_name is masked on purpose.
+
+[ATTACK PATTERNS]
+{"type":"attack-pattern","technique_id":"T1608.006","name":"SEO Poisoning","via":"direct","matched_chunk":1,"matched_field":"name","similarity":0.996,"evidence":"A cybercrime gang known as Black Cat has been attributed to a search engine optimization (SEO) poisoning campaign that employs fraudulent sites advertising...","definition":"Adversaries may poison mechanisms that influence search engine optimization (SEO) to further lure staged capabilities towards potential victims."}
+{"type":"attack-pattern","technique_id":"T1115","name":"Clipboard Data","via":"relationship","matched_chunk":7,"matched_field":"relationship.description","similarity":1.0,"evidence":"...allowing it to steal web browser data, log keystrokes, extract clipboard contents, and other valuable information from the compromised host.","definition":"Adversaries may collect data stored in the clipboard from users copying information within or between applications."}
+{"type":"attack-pattern","technique_id":"T1574.001","name":"DLL","via":"relationship","matched_chunk":6,"matched_field":"relationship.description","similarity":0.999,"evidence":"The shortcut acts as the entry point for side-loading a malicious DLL that, in turn, launches the backdoor.","definition":"Adversaries may abuse dynamic-link library files (DLLs) in order to achieve persistence, escalate privileges, and evade defenses."}
+{"type":"attack-pattern","technique_id":"T1005","name":"Data from Local System","via":"relationship","matched_chunk":2,"matched_field":"relationship.description","similarity":0.999,"evidence":"\"Once installed, the program implants a backdoor Trojan without the user's knowledge, leading to the theft of sensitive data from the host computer by...","definition":"Adversaries may search local system sources, such as file systems, configuration files, local databases, virtual machine files, or process memory, to find files of interest and sensitive data prior..."}
+{"type":"attack-pattern","technique_id":"T1056.001","name":"Keylogging","via":"relationship","matched_chunk":7,"matched_field":"relationship.description","similarity":0.999,"evidence":"...allowing it to steal web browser data, log keystrokes, extract clipboard contents, and other valuable information from the compromised host.","definition":"Adversaries may log user keystrokes to intercept credentials as the user types them."}
+{"type":"attack-pattern","technique_id":"T1583.006","name":"Web Services","via":"relationship","matched_chunk":5,"matched_field":"relationship.description","similarity":0.999,"evidence":"Should unsuspecting users end up clicking the \"download\" button on the fake website, they are redirected to another URL that mimics GitHub...","definition":"Adversaries may register for web services that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1027.002","name":"Software Packing","via":"relationship","matched_chunk":2,"matched_field":"relationship.description","similarity":0.998,"evidence":"\"After visiting these high-ranking phishing pages, users are lured by carefully constructed download pages, attempting to download software installation...","definition":"Adversaries may perform software packing or virtual machine software protection to conceal their code. Software packing is a method of compressing or encrypting an executable."}
+{"type":"attack-pattern","technique_id":"T1584.001","name":"Domains","via":"relationship","matched_chunk":4,"matched_field":"relationship.description","similarity":0.995,"evidence":"In the latest set of attacks, users searching for Notepad++ are served links to a convincing phishing site masquerading as associated with the software program...","definition":"Adversaries may hijack domains and/or subdomains that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1583.001","name":"Domains","via":"relationship","matched_chunk":4,"matched_field":"relationship.description","similarity":0.994,"evidence":"Other domains registered by Black Cat include \"cn-obsidian[.]com,\" \"cn-winscp[.]com,\" and \"notepadplusplus[.]cn.\"","definition":"Adversaries may acquire domains that can be used during targeting. Domain names are the human readable names used to represent one or more IP addresses."}
+{"type":"attack-pattern","technique_id":"T1102","name":"Web Service","via":"relationship","matched_chunk":5,"matched_field":"relationship.description","similarity":0.993,"evidence":"...\"download\" button on the fake website, they are redirected to another URL that mimics GitHub (\"github.zh-cns[.]top\") from where a ZIP archive can be downloaded.","definition":"Adversaries may use an existing, legitimate external Web service as a means for relaying data to/from a compromised system."}
+{"type":"attack-pattern","technique_id":"T1204.001","name":"Malicious Link","via":"relationship","matched_chunk":2,"matched_field":"relationship.description","similarity":0.991,"evidence":"\"After visiting these high-ranking phishing pages, users are lured by carefully constructed download pages, attempting to download software installation...","definition":"An adversary may rely upon a user clicking a malicious link in order to gain execution. Users may be subjected to social engineering to get them to click on a link that will lead to code execution."}
+{"type":"attack-pattern","technique_id":"T1587.001","name":"Malware","via":"relationship","matched_chunk":3,"matched_field":"relationship.description","similarity":0.983,"evidence":"Black Cat is assessed to be active since at least 2022, orchestrating a series of attacks designed for data theft and remote control using malware distributed...","definition":"Adversaries may develop malware and malware components that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1119","name":"Automated Collection","via":"relationship","matched_chunk":3,"matched_field":"relationship.description","similarity":0.976,"evidence":"In 2023, the group is said to have stolen at least $160,000 worth of cryptocurrency by impersonating AICoin, a popular virtual currency trading platform.","definition":"Once established within a system or network, an adversary may use automated techniques for collecting internal data."}
+{"type":"attack-pattern","technique_id":"T1087.002","name":"Domain Account","via":"relationship","matched_chunk":4,"matched_field":"relationship.description","similarity":0.967,"evidence":"Other domains registered by Black Cat include \"cn-obsidian[.]com,\" \"cn-winscp[.]com,\" and \"notepadplusplus[.]cn.\"","definition":"Adversaries may attempt to get a listing of domain accounts."}
+{"type":"attack-pattern","technique_id":"T1593.002","name":"Search Engines","via":"relationship","matched_chunk":1,"matched_field":"relationship.description","similarity":0.928,"evidence":"A cybercrime gang known as Black Cat has been attributed to a search engine optimization (SEO) poisoning campaign that employs fraudulent sites advertising...","definition":"Adversaries may use search engines to collect information about victims that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1129","name":"Shared Modules","via":"relationship","matched_chunk":6,"matched_field":"relationship.description","similarity":0.902,"evidence":"The shortcut acts as the entry point for side-loading a malicious DLL that, in turn, launches the backdoor.","definition":"Adversaries may execute malicious payloads via loading shared modules."}
+{"type":"attack-pattern","technique_id":"T1204.002","name":"Malicious File","via":"relationship","matched_chunk":6,"matched_field":"relationship.description","similarity":0.865,"evidence":"The shortcut acts as the entry point for side-loading a malicious DLL that, in turn, launches the backdoor.","definition":"An adversary may rely upon a user opening a malicious file in order to gain execution. Users may be subjected to social engineering to get them to open a file that will lead to code execution."}
+{"type":"attack-pattern","technique_id":"T1588.001","name":"Malware","via":"relationship","matched_chunk":1,"matched_field":"relationship.description","similarity":0.814,"evidence":"A cybercrime gang known as Black Cat has been attributed to a search engine optimization (SEO) poisoning campaign that employs fraudulent sites advertising...","definition":"Adversaries may buy, steal, or download malware that can be used during targeting. Malicious software can include payloads, droppers, post-compromise tools, backdoors, packers, and C2 protocols."}
+
+[RELATIONSHIPS]
+[]
+
+[4] Generating INITIAL STIX draft...
+[EXTRACT] ATT&CK candidates=18 | batch_size=5 | batches=4
+[LLM] metadata extraction | prompt_chars=5945
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 5945 characters (~1487 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=383
+[OLLAMA] streaming... elapsed=60s | received_chars=765
+[OLLAMA] streaming... elapsed=90s | received_chars=1196
+[OLLAMA] streaming... elapsed=120s | received_chars=1708
+[OLLAMA] prompt_tokens=1297 | generated_tokens=437 | done_reason=stop
+[OLLAMA] total=163.4s (model load 0.0s) | prompt 37.8s @ 34 tok/s | generation 125.4s @ 3.5 tok/s
+[OLLAMA] stream_chunks=437 | stream_elapsed=125.44s
+[META] accepted: malware=1 actors=1 campaigns=1 iocs=0 links=0
+[LLM] ATT&CK batch 1/4 attempt 1/2 candidates=5 | prompt_chars=10482
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 10482 characters (~2621 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=470
+[OLLAMA] streaming... elapsed=60s | received_chars=896
+[OLLAMA] streaming... elapsed=90s | received_chars=1264
+[OLLAMA] streaming... elapsed=120s | received_chars=1711
+[OLLAMA] streaming... elapsed=150s | received_chars=2110
+[OLLAMA] prompt_tokens=2291 | generated_tokens=505 | done_reason=stop
+[OLLAMA] total=233.2s (model load 0.0s) | prompt 77.2s @ 30 tok/s | generation 155.8s @ 3.2 tok/s
+[OLLAMA] stream_chunks=505 | stream_elapsed=155.81s
+[ATT&CK] batch 1/4 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 2/4 attempt 1/2 candidates=5 | prompt_chars=10488
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 10488 characters (~2623 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=364
+[OLLAMA] streaming... elapsed=60s | received_chars=663
+[OLLAMA] streaming... elapsed=90s | received_chars=987
+[OLLAMA] streaming... elapsed=120s | received_chars=1395
+[OLLAMA] prompt_tokens=2317 | generated_tokens=397 | done_reason=stop
+[OLLAMA] total=200.4s (model load 0.0s) | prompt 77.9s @ 30 tok/s | generation 122.4s @ 3.2 tok/s
+[OLLAMA] stream_chunks=397 | stream_elapsed=122.38s
+[ATT&CK] batch 2/4 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 3/4 attempt 1/2 candidates=5 | prompt_chars=10463
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 10463 characters (~2616 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=409
+[OLLAMA] streaming... elapsed=60s | received_chars=783
+[OLLAMA] streaming... elapsed=90s | received_chars=1127
+[OLLAMA] prompt_tokens=2312 | generated_tokens=395 | done_reason=stop
+[OLLAMA] total=197.4s (model load 0.0s) | prompt 77.3s @ 30 tok/s | generation 120.0s @ 3.3 tok/s
+[OLLAMA] stream_chunks=395 | stream_elapsed=119.97s
+[ATT&CK] batch 3/4 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 4/4 attempt 1/2 candidates=3 | prompt_chars=9512
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 9512 characters (~2379 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=368
+[OLLAMA] streaming... elapsed=60s | received_chars=752
+[OLLAMA] prompt_tokens=2075 | generated_tokens=210 | done_reason=stop
+[OLLAMA] total=127.2s (model load 0.0s) | prompt 64.3s @ 32 tok/s | generation 62.6s @ 3.4 tok/s
+[OLLAMA] stream_chunks=210 | stream_elapsed=62.61s
+[ATT&CK] batch 4/4 attempt 1: accepted=3/3 | remaining=0
+[OK] extraction details saved: debug\final_pipeline\final\P06\extraction.json
+[EXTRACT] ATT&CK evaluated=18/18 | model_supported=14 | accepted_supported=12
+[DRAFT] objects by type: attack-pattern=12, campaign=1, malware=1, relationship=4, report=1, threat-actor=1
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1608.006", "original_evidence_words": 37}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1115", "original_evidence_words": 25}
+[ADJUST] technique_decisions: technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used | {"technique_id": "T1056.001", "model_evidence": "The malware establishes contact with a hard-coded remote server (sbido[.]com:2869), allowing it to steal web browser data, log keystrokes, extract clipboard contents, and other valuable information from the compromised host."}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1583.006", "original_evidence_words": 22}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1587.001", "original_evidence_words": 26}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1593.002", "original_evidence_words": 23}
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "cn-notepadplusplus[.]com", "belongs_to": "backdoor Trojan", "evidence": "Other domains registered by Black Cat include \"cn-notepadplusplus[.]com\""}
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "github.zh-cns[.]top", "belongs_to": "", "evidence": "Should unsuspecting users end up clicking the \"download\" button on the fake website, they are redirected to another URL that mimics Gi
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "sbido[.]com:2869", "belongs_to": "backdoor Trojan", "evidence": "The malware establishes contact with a hard-coded remote server (\"sbido[.]com:2869\"), allowing it to steal web browser dat
+[REJECT] links: evidence exceeds 20 words and no <=20-word verbatim span names both endpoints | {"source": "Black Cat", "relationship": "uses", "target": "backdoor Trojan", "evidence": "Black Cat is assessed to be active since at least 2022, orchestrating a series of attacks designed for data th
+[REJECT] links: evidence exceeds 20 words and no <=20-word verbatim span names both endpoints | {"source": "Black Cat", "relationship": "attributed-to", "target": "SEO poisoning campaign", "evidence": "A cybercrime gang known as Black Cat has been attributed to a search engine optimization (SEO)
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1102", "supported": true, "used_by": "", "evidence": "\"Should unsuspecting users end up clicking the \"download\" button on the fake website, they are redirected to another URL that mimics GitHub (\"g
+[REJECT] technique_decisions: T1204.002 requires user-driven execution of a malicious file; the mere presence or automatic execution of a file is insufficient | {"technique_id": "T1204.002", "supported": true, "used_by": "", "evidence": "The shortcut acts as the entry point for side-loading a malicious DLL that, in turn, launches the backdoor."}
+
+========== INITIAL STIX DRAFT ==========
+{
+  "type": "bundle",
+  "id": "bundle--tmp-0",
+  "spec_version": "2.1",
+  "objects": [
+    {
+      "type": "report",
+      "id": "report--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-16T22:18:25Z",
+      "modified": "2026-10-16T22:18:25Z",
+      "name": "Black Cat SEO Poisoning Campaign",
+      "published": "2026-10-16T22:18:25Z",
+      "report_types": [
+        "threat-report"
+      ],
+      "object_refs": []
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-16T22:18:25Z",
+      "modified": "2026-10-16T22:18:25Z",
+      "name": "backdoor Trojan",
+      "is_family": false
+    },
+    {
+      "type": "threat-actor",
+      "id": "threat-actor--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-16T22:18:25Z",
+      "modified": "2026-10-16T22:18:25Z",
+      "name": "Black Cat"
+    },
+    {
+      "type": "campaign",
+      "id": "campaign--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-16T22:18:25Z",
+      "modified": "2026-10-16T22:18:25Z",
+      "name": "SEO poisoning campaign"
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-16T22:18:25Z",
+      "modified": "2026-10-16T22:18:25Z",
+      "name": "SEO Poisoning",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1608.006",
+          "url": "https://attack.mitre.org/techniques/T1608/006/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-2",
+      "spec_version": "2.1",
+      "created": "2026-10-16T22:18:25Z",
+      "modified": "2026-10-16T22:18:25Z",
+      "name": "Clipboard Data",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1115",
+          "url": "https://attack.mitre.org/techniques/T1115/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-3",
+      "spec_version": "2.1",
+      "created": "2026-10-16T22:18:25Z",
+      "modified": "2026-10-16T22:18:25Z",
+      "name": "DLL",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1574.001",
+          "url": "https://attack.mitre.org/techniques/T1574/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-4",
+      "spec_version": "2.1",
+      "created": "2026-10-16T22:18:25Z",
+      "modified": "2026-10-16T22:18:25Z",
+      "name": "Keylogging",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1056.001",
+          "url": "https://attack.mitre.org/techniques/T1056/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-5",
+      "spec_version": "2.1",
+      "created": "2026-10-16T22:18:25Z",
+      "modified": "2026-10-16T22:18:25Z",
+      "name": "Web Services",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1583.006",
+          "url": "https://attack.mitre.org/techniques/T1583/006/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-6",
+      "spec_version": "2.1",
+      "created": "2026-10-16T22:18:25Z",
+      "modified": "2026-10-16T22:18:25Z",
+      "name": "Domains",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1584.001",
+          "url": "https://attack.mitre.org/techniques/T1584/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-7",
+      "spec_version": "2.1",
+      "created": "2026-10-16T22:18:25Z",
+      "modified": "2026-10-16T22:18:25Z",
+      "name": "Domains",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1583.001",
+          "url": "https://attack.mitre.org/techniques/T1583/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-8",
+      "spec_version": "2.1",
+      "created": "2026-10-16T22:18:25Z",
+      "modified": "2026-10-16T22:18:25Z",
+      "name": "Malicious Link",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1204.001",
+          "url": "https://attack.mitre.org/techniques/T1204/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-9",
+      "spec_version": "2.1",
+      "created": "2026-10-16T22:18:25Z",
+      "modified": "2026-10-16T22:18:25Z",
+      "name": "Malware",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1587.001",
+          "url": "https://attack.mitre.org/techniques/T1587/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-10",
+      "spec_version": "2.1",
+      "created": "2026-10-16T22:18:25Z",
+      "modified": "2026-10-16T22:18:25Z",
+      "name": "Domain Account",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1087.002",
+          "url": "https://attack.mitre.org/techniques/T1087/002/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-11",
+      "spec_version": "2.1",
+      "created": "2026-10-16T22:18:25Z",
+      "modified": "2026-10-16T22:18:25Z",
+      "name": "Search Engines",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1593.002",
+          "url": "https://attack.mitre.org/techniques/T1593/002/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-12",
+      "spec_version": "2.1",
+      "created": "2026-10-16T22:18:25Z",
+      "modified": "2026-10-16T22:18:25Z",
+      "name": "Shared Modules",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1129",
+          "url": "https://attack.mitre.org/techniques/T1129/"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-16T22:18:25Z",
+      "modified": "2026-10-16T22:18:25Z",
+      "relationship_type": "uses",
+      "source_ref": "threat-actor--tmp-1",
+      "target_ref": "attack-pattern--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-2",
+      "spec_version": "2.1",
+      "created": "2026-10-16T22:18:25Z",
+      "modified": "2026-10-16T22:18:25Z",
+      "relationship_type": "uses",
+      "source_ref": "threat-actor--tmp-1",
+      "target_ref": "attack-pattern--tmp-9"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-3",
+      "spec_version": "2.1",
+      "created": "2026-10-16T22:18:25Z",
+      "modified": "2026-10-16T22:18:25Z",
+      "relationship_type": "uses",
+      "source_ref": "threat-actor--tmp-1",
+      "target_ref": "attack-pattern--tmp-10"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-4",
+      "spec_version": "2.1",
+      "created": "2026-10-16T22:18:25Z",
+      "modified": "2026-10-16T22:18:25Z",
+      "relationship_type": "uses",
+      "source_ref": "threat-actor--tmp-1",
+      "target_ref": "attack-pattern--tmp-11"
+    }
+  ]
+}
+
+[5] Assigning deterministic UUIDv5 IDs and rewriting references...
+========== ID MAPPING ==========
+report--tmp-1 -> report--95cee246-b465-5a42-a31a-9f82fea8ad07 [replaced]
+malware--tmp-1 -> malware--f15c1c64-2035-53de-8077-57ee9e7da3db [replaced]
+threat-actor--tmp-1 -> threat-actor--9f3294fa-d857-543f-bd3d-eab7c8ebb2ed [replaced]
+campaign--tmp-1 -> campaign--8e0d67fd-05a3-55fb-93c1-27e1a904aa92 [replaced]
+attack-pattern--tmp-1 -> attack-pattern--eadd476a-2629-58c9-b02a-a3db7f091508 [replaced]
+attack-pattern--tmp-2 -> attack-pattern--43e5e47f-b865-5351-9489-329cb1e7c34c [replaced]
+attack-pattern--tmp-3 -> attack-pattern--b2cc5ee0-1c43-5634-8336-07b731c22f14 [replaced]
+attack-pattern--tmp-4 -> attack-pattern--4180c5b9-bd56-5b9a-90c0-02b47e380e97 [replaced]
+attack-pattern--tmp-5 -> attack-pattern--b5983aa8-bf0c-5202-a26b-a12ca139adbd [replaced]
+attack-pattern--tmp-6 -> attack-pattern--6ec88f50-53f1-5f28-81fd-8797089f6567 [replaced]
+attack-pattern--tmp-7 -> attack-pattern--1fd9c6c5-deff-5883-bbc5-5b9ca8279741 [replaced]
+attack-pattern--tmp-8 -> attack-pattern--e13f0017-5cc3-54d1-b818-02affe243f24 [replaced]
+attack-pattern--tmp-9 -> attack-pattern--18e81a56-26f6-5e39-817e-3b0eef5b5930 [replaced]
+attack-pattern--tmp-10 -> attack-pattern--9a5619c2-51fd-5cf6-a349-356c66661831 [replaced]
+attack-pattern--tmp-11 -> attack-pattern--32986a11-b807-56de-9531-e3cb7fd33b7c [replaced]
+attack-pattern--tmp-12 -> attack-pattern--3e7830e3-784a-569c-b10a-f751c3ccae14 [replaced]
+relationship--tmp-1 -> relationship--82149cd8-e10e-5bee-b9d6-a31f8662e95a [replaced]
+relationship--tmp-2 -> relationship--c27596bd-c1ac-5571-847d-cb2ec1d42fb5 [replaced]
+relationship--tmp-3 -> relationship--5efa6c92-3ffd-5024-8e39-8adb791b4e58 [replaced]
+relationship--tmp-4 -> relationship--8511cdae-274b-53f9-9366-32541fde3cfc [replaced]
+
+[6] Running deterministic normalization/post-processing...
+Normalization changes:
+  [FIX] report--95cee246-b465-5a42-a31a-9f82fea8ad07: rebuilt object_refs with 19 non-report object IDs.
+Normalization warnings:
+  [WARN] relationship--82149cd8-e10e-5bee-b9d6-a31f8662e95a: threat-actor->attack-pattern with type 'uses' is outside the project's explicit relationship mapping table.
+  [WARN] relationship--c27596bd-c1ac-5571-847d-cb2ec1d42fb5: threat-actor->attack-pattern with type 'uses' is outside the project's explicit relationship mapping table.
+  [WARN] relationship--5efa6c92-3ffd-5024-8e39-8adb791b4e58: threat-actor->attack-pattern with type 'uses' is outside the project's explicit relationship mapping table.
+  [WARN] relationship--8511cdae-274b-53f9-9366-32541fde3cfc: threat-actor->attack-pattern with type 'uses' is outside the project's explicit relationship mapping table.
+
+[7] Running layered STIX validation...
+
+========== INITIAL VALIDATION ==========
+Overall       : VALID
+Golden Schema : PASS
+ID / Refs     : PASS
+Project Rules : PASS
+stix2 Library : PASS (allow_custom=True)
+Patterns      : PASS
+Warnings:
+  - semantic-lint [UNMAPPED_RELATIONSHIP] $.objects[16]: Relationship threat-actor -> attack-pattern with type 'uses' is outside the project's explicit mapping table. Review against the original report.
+  - semantic-lint [UNMAPPED_RELATIONSHIP] $.objects[17]: Relationship threat-actor -> attack-pattern with type 'uses' is outside the project's explicit mapping table. Review against the original report.
+  - semantic-lint [UNMAPPED_RELATIONSHIP] $.objects[18]: Relationship threat-actor -> attack-pattern with type 'uses' is outside the project's explicit mapping table. Review against the original report.
+  - semantic-lint [UNMAPPED_RELATIONSHIP] $.objects[19]: Relationship threat-actor -> attack-pattern with type 'uses' is outside the project's explicit mapping table. Review against the original report.
+
+[8] Validation passed directly; finalizing STIX...
+[OK] VALID_DIRECT: H:\CTI-Phase2-v2\debug\final_pipeline\final\P06\black-cat-behind-seo-poisoning-malware__55744ceb33_stix.json

@@ -1,0 +1,473 @@
+
+============================================================================
+PROCESSING: P10_china_apt_india_hong_kong_dedup.txt
+============================================================================
+
+[1] Loading CTI report...
+[OK] Characters: 4394
+
+[2] Extracting entities...
+{
+  "domains": [],
+  "ips": [],
+  "hashes": {
+    "md5": [],
+    "sha1": [],
+    "sha256": []
+  },
+  "registry_keys": [],
+  "file_names": [
+    "check.docx",
+    "ff.exe",
+    "pMsrvd.dll"
+  ]
+}
+
+[3] Retrieving MITRE ATT&CK context (top_k=3)...
+
+========== RAG CONTEXT ==========
+[RAG GROUNDING RULES]
+ATT&CK entries below are retrieval CANDIDATES; similarity is not evidence.
+Create an attack-pattern only if the ORIGINAL CTI REPORT itself shows the behaviour. Never create threat actors, malware, tools or campaigns from this context.
+via=direct: the report text matched the technique's own definition. via=relationship: it matched an ATT&CK procedure example that uses the technique (weaker, contextual). source_name is masked on purpose.
+
+[ATTACK PATTERNS]
+{"type":"attack-pattern","technique_id":"T1559","name":"Inter-Process Communication","via":"direct","matched_chunk":6,"matched_field":"name","similarity":0.985,"evidence":"...and drop the loader — which are encoded within the documents — are executed using the dynamic data exchange (DDE) protocol, an interprocess communication system...","definition":"Adversaries may abuse inter-process communication (IPC) mechanisms for local code or command execution."}
+{"type":"attack-pattern","technique_id":"T1587.001","name":"Malware","via":"both","matched_chunk":5,"matched_field":"name","similarity":0.957,"evidence":"But a day after the aforementioned attack, the operators swapped out the malicious Cobalt Strike payload for an updated version of MgBot malware.","definition":"Adversaries may develop malware and malware components that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1622","name":"Debugger Evasion","via":"direct","matched_chunk":8,"matched_field":"description","similarity":0.926,"evidence":"To thwart static analysis, \"the code is self modifying which means it alters its code sections during runtime,\" the researchers said.","definition":"Adversaries may employ various means to detect and avoid debuggers. Debuggers are typically used by defenders to trace and/or analyze the execution of potential malware payloads."}
+{"type":"attack-pattern","technique_id":"T1221","name":"Template Injection","via":"direct","matched_chunk":7,"matched_field":"name","similarity":0.872,"evidence":"This, along with the use of DDE and template injection, suggests the campaign could be the handiwork of a China-based threat actor, given the prior history of...","definition":"Adversaries may create or modify references in user document templates to conceal malicious code or force authentication attempts."}
+{"type":"attack-pattern","technique_id":"T1071.003","name":"Mail Protocols","via":"direct","matched_chunk":4,"matched_field":"name","similarity":0.804,"evidence":"The emails come attached with a \"Mail security check.docx\" purportedly from the Indian Government Information Security Center.","definition":"Adversaries may communicate using application layer protocols associated with electronic mail delivery to avoid detection/network filtering by blending in with existing traffic."}
+{"type":"attack-pattern","technique_id":"T1559.002","name":"Dynamic Data Exchange","via":"relationship","matched_chunk":6,"matched_field":"relationship.description","similarity":1.0,"evidence":"The malicious commands to download and drop the loader — which are encoded within the documents — are executed using the dynamic data exchange (DDE) protocol,...","definition":"Adversaries may use Windows Dynamic Data Exchange (DDE) to execute arbitrary commands."}
+{"type":"attack-pattern","technique_id":"T1588.001","name":"Malware","via":"relationship","matched_chunk":5,"matched_field":"relationship.description","similarity":1.0,"evidence":"But a day after the aforementioned attack, the operators swapped out the malicious Cobalt Strike payload for an updated version of MgBot malware.","definition":"Adversaries may buy, steal, or download malware that can be used during targeting. Malicious software can include payloads, droppers, post-compromise tools, backdoors, packers, and C2 protocols."}
+{"type":"attack-pattern","technique_id":"T1057","name":"Process Discovery","via":"relationship","matched_chunk":9,"matched_field":"relationship.description","similarity":1.0,"evidence":"...in a virtual environment, it uses anti-vm detection instructions such as 'sldt' and 'cpid' that can provide information about the processor and also checks...","definition":"Adversaries may attempt to get information about running processes on a system."}
+{"type":"attack-pattern","technique_id":"T1497.001","name":"System Checks","via":"relationship","matched_chunk":9,"matched_field":"relationship.description","similarity":0.999,"evidence":"...in a virtual environment, it uses anti-vm detection instructions such as 'sldt' and 'cpid' that can provide information about the processor and also checks...","definition":"Adversaries may employ various system checks to detect and avoid virtualization and analysis environments."}
+{"type":"attack-pattern","technique_id":"T1056.001","name":"Keylogging","via":"relationship","matched_chunk":10,"matched_field":"relationship.description","similarity":0.998,"evidence":"...Trojan (RAT) capable of establishing a connection to a remote command-and-control (C2) server located in Hong Kong, it has the ability to capture keystrokes,...","definition":"Adversaries may log user keystrokes to intercept credentials as the user types them."}
+{"type":"attack-pattern","technique_id":"T1583.001","name":"Domains","via":"relationship","matched_chunk":3,"matched_field":"relationship.description","similarity":0.998,"evidence":"\"The lures used in this campaign indicate that the threat actor may be targeting the Indian government and individuals in Hong Kong, or at least those who are...","definition":"Adversaries may acquire domains that can be used during targeting. Domain names are the human readable names used to represent one or more IP addresses."}
+{"type":"attack-pattern","technique_id":"T1566","name":"Phishing","via":"relationship","matched_chunk":2,"matched_field":"relationship.description","similarity":0.998,"evidence":"The operators of the APT group have leveraged at least three different Tactics, Techniques, and Procedures (TTPs), using spear-phishing emails to drop variants...","definition":"Adversaries may send phishing messages to gain access to victim systems. All forms of phishing are electronically delivered social engineering. Phishing can be targeted, known as spearphishing."}
+{"type":"attack-pattern","technique_id":"T1566.002","name":"Spearphishing Link","via":"relationship","matched_chunk":2,"matched_field":"relationship.description","similarity":0.994,"evidence":"Attributing the attack with \"moderate confidence\" to a new Chinese APT group, Malwarebytes said they were able to track their activities based on the \"unique...","definition":"Adversaries may send spearphishing emails with a malicious link in an attempt to gain access to victim systems. Spearphishing with a link is a specific variant of spearphishing."}
+{"type":"attack-pattern","technique_id":"T1589.002","name":"Email Addresses","via":"relationship","matched_chunk":3,"matched_field":"relationship.description","similarity":0.994,"evidence":"The first variant, observed on July 2, alerted recipients with the \"gov.in\" domain stating some of their email addresses had been leaked and that they are to...","definition":"Adversaries may gather email addresses that can be used during targeting. Even if internal instances exist, organizations may have public-facing email infrastructure and addresses for employees."}
+{"type":"attack-pattern","technique_id":"T1585.002","name":"Email Accounts","via":"relationship","matched_chunk":3,"matched_field":"relationship.description","similarity":0.989,"evidence":"The first variant, observed on July 2, alerted recipients with the \"gov.in\" domain stating some of their email addresses had been leaked and that they are to...","definition":"Adversaries may create email accounts that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1574.001","name":"DLL","via":"relationship","matched_chunk":9,"matched_field":"relationship.description","similarity":0.987,"evidence":"To detect if it is running in a virtual environment, it uses anti-vm detection instructions such as 'sldt' and 'cpid' that can provide information about the...","definition":"Adversaries may abuse dynamic-link library files (DLLs) in order to achieve persistence, escalate privileges, and evade defenses."}
+{"type":"attack-pattern","technique_id":"T1027.002","name":"Software Packing","via":"relationship","matched_chunk":5,"matched_field":"relationship.description","similarity":0.986,"evidence":"But a day after the aforementioned attack, the operators swapped out the malicious Cobalt Strike payload for an updated version of MgBot malware.","definition":"Adversaries may perform software packing or virtual machine software protection to conceal their code. Software packing is a method of compressing or encrypting an executable."}
+{"type":"attack-pattern","technique_id":"T1055","name":"Process Injection","via":"relationship","matched_chunk":6,"matched_field":"relationship.description","similarity":0.983,"evidence":"The malicious commands to download and drop the loader — which are encoded within the documents — are executed using the dynamic data exchange (DDE) protocol,...","definition":"Adversaries may inject code into processes in order to evade process-based defenses as well as possibly elevate privileges."}
+{"type":"attack-pattern","technique_id":"T1033","name":"System Owner/User Discovery","via":"relationship","matched_chunk":10,"matched_field":"relationship.description","similarity":0.979,"evidence":"Not only is the bundled remote administration Trojan (RAT) capable of establishing a connection to a remote command-and-control (C2) server located in Hong...","definition":"Adversaries may attempt to identify the primary user, currently logged in user, set of users that commonly uses a system, or whether a user is actively using the system."}
+{"type":"attack-pattern","technique_id":"T1566.001","name":"Spearphishing Attachment","via":"relationship","matched_chunk":4,"matched_field":"relationship.description","similarity":0.976,"evidence":"The emails come attached with a \"Mail security check.docx\" purportedly from the Indian Government Information Security Center.","definition":"Adversaries may send spearphishing emails with a malicious attachment in an attempt to gain access to victim systems. Spearphishing attachment is a specific variant of spearphishing."}
+{"type":"attack-pattern","technique_id":"T1218.003","name":"CMSTP","via":"relationship","matched_chunk":7,"matched_field":"relationship.description","similarity":0.958,"evidence":"Subsequently, the loader escalates its privileges through a CMSTP bypass before installing the final payload, while also taking steps to avoid detection by...","definition":"Adversaries may abuse CMSTP to proxy execution of malicious code."}
+{"type":"attack-pattern","technique_id":"T1204.002","name":"Malicious File","via":"relationship","matched_chunk":4,"matched_field":"relationship.description","similarity":0.87,"evidence":"The emails come attached with a \"Mail security check.docx\" purportedly from the Indian Government Information Security Center.","definition":"An adversary may rely upon a user opening a malicious file in order to gain execution. Users may be subjected to social engineering to get them to open a file that will lead to code execution."}
+{"type":"attack-pattern","technique_id":"T1005","name":"Data from Local System","via":"relationship","matched_chunk":1,"matched_field":"relationship.description","similarity":0.854,"evidence":"The attacks were observed during the first week of July, coinciding the passage of controversial security law in Hong Kong and India's ban of 59 China-made apps...","definition":"Adversaries may search local system sources, such as file systems, configuration files, local databases, virtual machine files, or process memory, to find files of interest and sensitive data prior..."}
+{"type":"attack-pattern","technique_id":"T1497.003","name":"Time Based Checks","via":"relationship","matched_chunk":8,"matched_field":"relationship.description","similarity":0.852,"evidence":"\"It uses 'GetTickCount' and 'QueryPerformanceCounter' API calls to detect the debugger environment.","definition":"Adversaries may employ various time-based methods to detect virtualization and analysis environments, particularly those that attempt to manipulate time mechanisms to simulate longer elapses of time."}
+{"type":"attack-pattern","technique_id":"T1095","name":"Non-Application Layer Protocol","via":"relationship","matched_chunk":7,"matched_field":"relationship.description","similarity":0.794,"evidence":"This, along with the use of DDE and template injection, suggests the campaign could be the handiwork of a China-based threat actor, given the prior history of...","definition":"Adversaries may use an OSI non-application layer protocol for communication between host and C2 server or among infected hosts within a network. The list of possible protocols is extensive."}
+{"type":"attack-pattern","technique_id":"T1105","name":"Ingress Tool Transfer","via":"relationship","matched_chunk":1,"matched_field":"relationship.description","similarity":0.727,"evidence":"The attacks were observed during the first week of July, coinciding the passage of controversial security law in Hong Kong and India's ban of 59 China-made apps...","definition":"Adversaries may transfer tools or other files from an external system into a compromised environment."}
+
+[RELATIONSHIPS]
+[]
+
+[4] Generating INITIAL STIX draft...
+[EXTRACT] ATT&CK candidates=26 | batch_size=5 | batches=6
+[LLM] metadata extraction | prompt_chars=7397
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 7397 characters (~1850 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=346
+[OLLAMA] streaming... elapsed=60s | received_chars=690
+[OLLAMA] streaming... elapsed=90s | received_chars=1129
+[OLLAMA] streaming... elapsed=120s | received_chars=1582
+[OLLAMA] prompt_tokens=1581 | generated_tokens=446 | done_reason=stop
+[OLLAMA] total=206.2s (model load 0.0s) | prompt 76.5s @ 21 tok/s | generation 129.6s @ 3.4 tok/s
+[OLLAMA] stream_chunks=446 | stream_elapsed=129.58s
+[META] accepted: malware=2 actors=0 campaigns=0 iocs=0 links=0
+[LLM] ATT&CK batch 1/6 attempt 1/2 candidates=5 | prompt_chars=11848
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 11848 characters (~2963 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=398
+[OLLAMA] streaming... elapsed=60s | received_chars=823
+[OLLAMA] streaming... elapsed=90s | received_chars=1215
+[OLLAMA] streaming... elapsed=120s | received_chars=1634
+[OLLAMA] prompt_tokens=2560 | generated_tokens=439 | done_reason=stop
+[OLLAMA] total=226.7s (model load 0.0s) | prompt 91.0s @ 28 tok/s | generation 135.0s @ 3.3 tok/s
+[OLLAMA] stream_chunks=439 | stream_elapsed=134.97s
+[ATT&CK] batch 1/6 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 2/6 attempt 1/2 candidates=5 | prompt_chars=11898
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 11898 characters (~2975 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=389
+[OLLAMA] streaming... elapsed=60s | received_chars=754
+[OLLAMA] prompt_tokens=2596 | generated_tokens=204 | done_reason=stop
+[OLLAMA] total=152.8s (model load 0.0s) | prompt 91.2s @ 28 tok/s | generation 61.5s @ 3.3 tok/s
+[OLLAMA] stream_chunks=204 | stream_elapsed=61.56s
+[ATT&CK] batch 2/6 attempt 1: accepted=2/5 | remaining=3
+[LLM] ATT&CK batch 2/6 attempt 2/2 candidates=3 | prompt_chars=10858
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 10858 characters (~2715 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=337
+[OLLAMA] streaming... elapsed=60s | received_chars=693
+[OLLAMA] prompt_tokens=2345 | generated_tokens=212 | done_reason=stop
+[OLLAMA] total=143.6s (model load 0.0s) | prompt 77.8s @ 30 tok/s | generation 65.1s @ 3.3 tok/s
+[OLLAMA] stream_chunks=212 | stream_elapsed=65.06s
+[ATT&CK] batch 2/6 attempt 2: accepted=3/3 | remaining=0
+[LLM] ATT&CK batch 3/6 attempt 1/2 candidates=5 | prompt_chars=12156
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 12156 characters (~3040 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=364
+[OLLAMA] streaming... elapsed=60s | received_chars=767
+[OLLAMA] streaming... elapsed=90s | received_chars=1126
+[OLLAMA] prompt_tokens=2643 | generated_tokens=357 | done_reason=stop
+[OLLAMA] total=208.8s (model load 0.0s) | prompt 97.6s @ 27 tok/s | generation 111.1s @ 3.2 tok/s
+[OLLAMA] stream_chunks=357 | stream_elapsed=111.06s
+[ATT&CK] batch 3/6 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 4/6 attempt 1/2 candidates=5 | prompt_chars=12104
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 12104 characters (~3027 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=363
+[OLLAMA] streaming... elapsed=60s | received_chars=732
+[OLLAMA] streaming... elapsed=90s | received_chars=1150
+[OLLAMA] streaming... elapsed=120s | received_chars=1541
+[OLLAMA] prompt_tokens=2617 | generated_tokens=396 | done_reason=stop
+[OLLAMA] total=214.0s (model load 0.0s) | prompt 91.4s @ 29 tok/s | generation 122.4s @ 3.2 tok/s
+[OLLAMA] stream_chunks=396 | stream_elapsed=122.41s
+[ATT&CK] batch 4/6 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 5/6 attempt 1/2 candidates=5 | prompt_chars=12129
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 12129 characters (~3033 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=386
+[OLLAMA] streaming... elapsed=60s | received_chars=768
+[OLLAMA] streaming... elapsed=90s | received_chars=1144
+[OLLAMA] streaming... elapsed=120s | received_chars=1545
+[OLLAMA] prompt_tokens=2623 | generated_tokens=408 | done_reason=stop
+[OLLAMA] total=225.6s (model load 0.0s) | prompt 97.2s @ 27 tok/s | generation 128.3s @ 3.2 tok/s
+[OLLAMA] stream_chunks=408 | stream_elapsed=128.36s
+[ATT&CK] batch 5/6 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 6/6 attempt 1/2 candidates=1 | prompt_chars=9920
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 9920 characters (~2481 tokens estimated)
+[OLLAMA] prompt_tokens=2105 | generated_tokens=90 | done_reason=stop
+[OLLAMA] total=92.5s (model load 0.0s) | prompt 64.7s @ 33 tok/s | generation 27.4s @ 3.3 tok/s
+[OLLAMA] stream_chunks=90 | stream_elapsed=27.38s
+[ATT&CK] batch 6/6 attempt 1: accepted=1/1 | remaining=0
+[OK] extraction details saved: debug\final_pipeline\final\P10\extraction.json
+[EXTRACT] ATT&CK evaluated=26/26 | model_supported=21 | accepted_supported=15
+[DRAFT] objects by type: attack-pattern=15, malware=2, report=1
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1559", "original_evidence_words": 24}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1587.001", "original_evidence_words": 41}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1622", "original_evidence_words": 21}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1221", "original_evidence_words": 37}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1559.002", "original_evidence_words": 26}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1055", "original_evidence_words": 26}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1033", "original_evidence_words": 36}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1218.003", "original_evidence_words": 23}
+[REJECT] malware: generic word or file name is not a named threat entity | {"name": "ff.exe", "is_family": false}
+[REJECT] malware: generic word or file name is not a named threat entity | {"name": "pMsrvd.dll", "is_family": false}
+[REJECT] threat_actors: name does not occur in report with exact spelling | {"name": "New Chinese APT group"}
+[REJECT] campaigns: name does not occur in report with exact spelling | {"name": "New China APT Campaign"}
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "gov.in", "belongs_to": "", "evidence": "The first variant, observed on July 2, alerted recipients with the "}
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "New Chinese APT group", "relationship": "uses", "target": "Cobalt Strike", "evidence": "The operators of the APT group have leveraged at least three different Tactics, Techniques, and Proc
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "New Chinese APT group", "relationship": "uses", "target": "MgBot", "evidence": "The operators of the APT group have leveraged at least three different Tactics, Techniques, and Procedures (
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "New Chinese APT group", "relationship": "uses", "target": "ff.exe", "evidence": "The dropped loader ("}
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1588.001", "supported": true, "used_by": "", "evidence": "But a day after the aforementioned attack, the operators swapped out the malicious Cobalt Strike payload for an updated version of MgBot malwar
+[REJECT] technique_decisions: evidence does not contain the literal utility/interpreter required by T1497.001 (System Checks) | {"technique_id": "T1497.001", "supported": true, "used_by": "", "evidence": "it uses anti-vm detection instructions such as 'sldt' and 'cpid'"}
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1583.001", "supported": true, "used_by": "", "evidence": "\"The lures used in this campaign indicate that the threat actor may be targeting the Indian government and individuals in Hong Kong\""}
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1574.001", "supported": true, "used_by": "", "evidence": "To detect if it is running in a virtual environment, it uses anti-vm detection instructions such as 'sldt' and 'cpid' that can provide informat
+[REJECT] technique_decisions: evidence does not contain the literal utility/interpreter required by T1204.002 (Malicious File) | {"technique_id": "T1204.002", "supported": true, "used_by": "", "evidence": "The emails come attached with a \"Mail security check.docx\" purportedly from the Indian Government Information Security Center."}
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1105", "supported": true, "used_by": "", "evidence": "using the dynamic data exchange (DDE) protocol, an interprocess communication system that allows data to be communicated or shared between Windows 
+
+========== INITIAL STIX DRAFT ==========
+{
+  "type": "bundle",
+  "id": "bundle--tmp-0",
+  "spec_version": "2.1",
+  "objects": [
+    {
+      "type": "report",
+      "id": "report--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:54:44Z",
+      "modified": "2026-10-16T23:54:44Z",
+      "name": "New China APT Campaign Targets India and Hong Kong",
+      "published": "2026-10-16T23:54:44Z",
+      "report_types": [
+        "threat-report"
+      ],
+      "object_refs": []
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:54:44Z",
+      "modified": "2026-10-16T23:54:44Z",
+      "name": "Cobalt Strike",
+      "is_family": false
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-2",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:54:44Z",
+      "modified": "2026-10-16T23:54:44Z",
+      "name": "MgBot",
+      "is_family": false
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:54:44Z",
+      "modified": "2026-10-16T23:54:44Z",
+      "name": "Inter-Process Communication",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1559",
+          "url": "https://attack.mitre.org/techniques/T1559/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-2",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:54:44Z",
+      "modified": "2026-10-16T23:54:44Z",
+      "name": "Malware",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1587.001",
+          "url": "https://attack.mitre.org/techniques/T1587/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-3",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:54:44Z",
+      "modified": "2026-10-16T23:54:44Z",
+      "name": "Debugger Evasion",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1622",
+          "url": "https://attack.mitre.org/techniques/T1622/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-4",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:54:44Z",
+      "modified": "2026-10-16T23:54:44Z",
+      "name": "Template Injection",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1221",
+          "url": "https://attack.mitre.org/techniques/T1221/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-5",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:54:44Z",
+      "modified": "2026-10-16T23:54:44Z",
+      "name": "Mail Protocols",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1071.003",
+          "url": "https://attack.mitre.org/techniques/T1071/003/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-6",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:54:44Z",
+      "modified": "2026-10-16T23:54:44Z",
+      "name": "Dynamic Data Exchange",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1559.002",
+          "url": "https://attack.mitre.org/techniques/T1559/002/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-7",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:54:44Z",
+      "modified": "2026-10-16T23:54:44Z",
+      "name": "Process Discovery",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1057",
+          "url": "https://attack.mitre.org/techniques/T1057/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-8",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:54:44Z",
+      "modified": "2026-10-16T23:54:44Z",
+      "name": "Phishing",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1566",
+          "url": "https://attack.mitre.org/techniques/T1566/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-9",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:54:44Z",
+      "modified": "2026-10-16T23:54:44Z",
+      "name": "Spearphishing Link",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1566.002",
+          "url": "https://attack.mitre.org/techniques/T1566/002/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-10",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:54:44Z",
+      "modified": "2026-10-16T23:54:44Z",
+      "name": "Email Addresses",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1589.002",
+          "url": "https://attack.mitre.org/techniques/T1589/002/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-11",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:54:44Z",
+      "modified": "2026-10-16T23:54:44Z",
+      "name": "Process Injection",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1055",
+          "url": "https://attack.mitre.org/techniques/T1055/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-12",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:54:44Z",
+      "modified": "2026-10-16T23:54:44Z",
+      "name": "System Owner/User Discovery",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1033",
+          "url": "https://attack.mitre.org/techniques/T1033/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-13",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:54:44Z",
+      "modified": "2026-10-16T23:54:44Z",
+      "name": "Spearphishing Attachment",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1566.001",
+          "url": "https://attack.mitre.org/techniques/T1566/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-14",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:54:44Z",
+      "modified": "2026-10-16T23:54:44Z",
+      "name": "CMSTP",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1218.003",
+          "url": "https://attack.mitre.org/techniques/T1218/003/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-15",
+      "spec_version": "2.1",
+      "created": "2026-10-16T23:54:44Z",
+      "modified": "2026-10-16T23:54:44Z",
+      "name": "Time Based Checks",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1497.003",
+          "url": "https://attack.mitre.org/techniques/T1497/003/"
+        }
+      ]
+    }
+  ]
+}
+
+[5] Assigning deterministic UUIDv5 IDs and rewriting references...
+========== ID MAPPING ==========
+report--tmp-1 -> report--0e89e510-eb2d-5106-b66a-4a4d1efb1b93 [replaced]
+malware--tmp-1 -> malware--4048ab33-aa6b-599e-a903-972d7ea6c24e [replaced]
+malware--tmp-2 -> malware--c693f093-f09c-5701-afe4-5321fa71e86d [replaced]
+attack-pattern--tmp-1 -> attack-pattern--f2e06a39-adb4-594b-aa31-a9e96bc0ee23 [replaced]
+attack-pattern--tmp-2 -> attack-pattern--18e81a56-26f6-5e39-817e-3b0eef5b5930 [replaced]
+attack-pattern--tmp-3 -> attack-pattern--dd83cbfd-85cd-53c4-8166-8939569a5dc3 [replaced]
+attack-pattern--tmp-4 -> attack-pattern--734b320c-29ce-5679-b5f4-7f0a4b9cdd5c [replaced]
+attack-pattern--tmp-5 -> attack-pattern--6849279a-3ae3-587c-be2a-6c2879af385a [replaced]
+attack-pattern--tmp-6 -> attack-pattern--2f919f70-d56f-5bea-9a69-18d0c9d38aff [replaced]
+attack-pattern--tmp-7 -> attack-pattern--bd70cec6-b9fa-5a99-9928-eda603f8dd77 [replaced]
+attack-pattern--tmp-8 -> attack-pattern--c960452f-46fb-5c0d-89f0-1e3403a749cd [replaced]
+attack-pattern--tmp-9 -> attack-pattern--12458b9e-6112-512e-9a45-b5cc60618cd7 [replaced]
+attack-pattern--tmp-10 -> attack-pattern--c8c81185-a20e-5a13-8ece-fdb0605d2a50 [replaced]
+attack-pattern--tmp-11 -> attack-pattern--9f618e90-d070-5d29-af5e-c5c5b1aab05c [replaced]
+attack-pattern--tmp-12 -> attack-pattern--77035eaf-1ffa-595a-87b8-80ae7017223a [replaced]
+attack-pattern--tmp-13 -> attack-pattern--fdf43d4b-15b2-5ca2-b89f-11a871c54c60 [replaced]
+attack-pattern--tmp-14 -> attack-pattern--08ae857f-4e3d-54f4-8b4e-c9c7ff17a662 [replaced]
+attack-pattern--tmp-15 -> attack-pattern--4e2a1912-09c0-5170-919c-16dd682c2e04 [replaced]
+
+[6] Running deterministic normalization/post-processing...
+Normalization changes:
+  [FIX] report--0e89e510-eb2d-5106-b66a-4a4d1efb1b93: rebuilt object_refs with 17 non-report object IDs.
+
+[7] Running layered STIX validation...
+
+========== INITIAL VALIDATION ==========
+Overall       : VALID
+Golden Schema : PASS
+ID / Refs     : PASS
+Project Rules : PASS
+stix2 Library : PASS (allow_custom=True)
+Patterns      : PASS
+
+[8] Validation passed directly; finalizing STIX...
+[OK] VALID_DIRECT: H:\CTI-Phase2-v2\debug\final_pipeline\final\P10\P10_china_apt_india_hong_kong_dedup_stix.json

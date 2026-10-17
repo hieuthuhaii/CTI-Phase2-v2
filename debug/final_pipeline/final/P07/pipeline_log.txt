@@ -1,0 +1,377 @@
+
+============================================================================
+PROCESSING: charming-kittens-new-bellaciao-malware__1bd1cb86cd.txt
+============================================================================
+
+[1] Loading CTI report...
+[OK] Characters: 4262
+
+[2] Extracting entities...
+{
+  "domains": [],
+  "ips": [],
+  "hashes": {
+    "md5": [],
+    "sha1": [],
+    "sha256": []
+  },
+  "registry_keys": [],
+  "file_names": []
+}
+
+[3] Retrieving MITRE ATT&CK context (top_k=3)...
+
+========== RAG CONTEXT ==========
+[RAG GROUNDING RULES]
+ATT&CK entries below are retrieval CANDIDATES; similarity is not evidence.
+Create an attack-pattern only if the ORIGINAL CTI REPORT itself shows the behaviour. Never create threat actors, malware, tools or campaigns from this context.
+via=direct: the report text matched the technique's own definition. via=relationship: it matched an ATT&CK procedure example that uses the technique (weaker, contextual). source_name is masked on purpose.
+
+[ATTACK PATTERNS]
+{"type":"attack-pattern","technique_id":"T1588.001","name":"Malware","via":"direct","matched_chunk":5,"matched_field":"name","similarity":0.995,"evidence":"\"Custom-developed malware, also known as 'tailored' malware, is generally harder to detect because it is specifically crafted to evade detection and contains...","definition":"Adversaries may buy, steal, or download malware that can be used during targeting. Malicious software can include payloads, droppers, post-compromise tools, backdoors, packers, and C2 protocols."}
+{"type":"attack-pattern","technique_id":"T1587.001","name":"Malware","via":"both","matched_chunk":4,"matched_field":"name","similarity":0.985,"evidence":"between late 2021 to mid-2022 using bespoke malware such as CharmPower, Drokbk, and Soldier.","definition":"Adversaries may develop malware and malware components that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1592.002","name":"Software","via":"direct","matched_chunk":10,"matched_field":"name","similarity":0.68,"evidence":"...exploitation of vulnerable systems.\"This type of attack is particularly effective against systems that are not well-maintained, have outdated software or...","definition":"Adversaries may gather information about the victim's host software that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1105","name":"Ingress Tool Transfer","via":"relationship","matched_chunk":1,"matched_field":"relationship.description","similarity":0.996,"evidence":"Discovered by Bitdefender Labs, BellaCiao is a \"personalized dropper\" that's capable of delivering other malware payloads onto a victim machine based on...","definition":"Adversaries may transfer tools or other files from an external system into a compromised environment."}
+{"type":"attack-pattern","technique_id":"T1036.005","name":"Match Legitimate Resource Name or Location","via":"relationship","matched_chunk":1,"matched_field":"relationship.description","similarity":0.996,"evidence":"Discovered by Bitdefender Labs, BellaCiao is a \"personalized dropper\" that's capable of delivering other malware payloads onto a victim machine based on...","definition":"Adversaries may match or approximate the name or location of legitimate files, Registry keys, or other resources when naming/placing them."}
+{"type":"attack-pattern","technique_id":"T1059.003","name":"Windows Command Shell","via":"relationship","matched_chunk":9,"matched_field":"relationship.description","similarity":0.993,"evidence":"...for a Plink tool – a command-line utility for PuTTY – that's designed to establish a reverse proxy connection to a remote server and implement similar backdoor...","definition":"Adversaries may abuse the Windows command shell for execution. The Windows command shell (cmd) is the primary command prompt on Windows systems."}
+{"type":"attack-pattern","technique_id":"T1027.002","name":"Software Packing","via":"relationship","matched_chunk":4,"matched_field":"relationship.description","similarity":0.992,"evidence":"Then earlier this week, Check Point disclosed Mint Sandstorm's use of an updated version of the PowerLess implant to strike organizations located in Israel...","definition":"Adversaries may perform software packing or virtual machine software protection to conceal their code. Software packing is a method of compressing or encrypting an executable."}
+{"type":"attack-pattern","technique_id":"T1027.016","name":"Junk Code Insertion","via":"relationship","matched_chunk":5,"matched_field":"relationship.description","similarity":0.989,"evidence":"...malware, also known as 'tailored' malware, is generally harder to detect because it is specifically crafted to evade detection and contains unique code,\"...","definition":"Adversaries may use junk code / dead code to obfuscate a malware’s functionality. Junk code is code that either does not execute, or if it does execute, does not change the functionality of the code."}
+{"type":"attack-pattern","technique_id":"T1005","name":"Data from Local System","via":"relationship","matched_chunk":2,"matched_field":"relationship.description","similarity":0.989,"evidence":"\"Each sample collected was tied up to a specific victim and included hard-coded information such as company name, specially crafted subdomains, or associated...","definition":"Adversaries may search local system sources, such as file systems, configuration files, local databases, virtual machine files, or process memory, to find files of interest and sensitive data prior..."}
+{"type":"attack-pattern","technique_id":"T1505.004","name":"IIS Components","via":"relationship","matched_chunk":6,"matched_field":"relationship.description","similarity":0.988,"evidence":"Bitdefender said it also observed Charming Kitten downloading two Internet Information Services (IIS) modules capable of processing incoming instructions and...","definition":"Adversaries may install malicious components that run on Internet Information Services (IIS) web servers to establish persistence."}
+{"type":"attack-pattern","technique_id":"T1505.003","name":"Web Shell","via":"relationship","matched_chunk":9,"matched_field":"relationship.description","similarity":0.985,"evidence":"...IP address, the attack chain leads to the deployment of a web shell that supports the ability to upload and download arbitrary files as well as run commands.","definition":"Adversaries may backdoor web servers with web shells to establish persistent access to systems."}
+{"type":"attack-pattern","technique_id":"T1016","name":"System Network Configuration Discovery","via":"relationship","matched_chunk":8,"matched_field":"relationship.description","similarity":0.984,"evidence":"...\"with an attacker-controlled DNS server that sends malicious hard-coded instructions via a resolved IP address that mimics the target's real IP address.","definition":"Adversaries may look for details about the network configuration and settings, such as IP and/or MAC addresses, of systems they access or through information discovery of remote systems."}
+{"type":"attack-pattern","technique_id":"T1059.001","name":"PowerShell","via":"relationship","matched_chunk":6,"matched_field":"relationship.description","similarity":0.973,"evidence":"A successful breach is followed by the threat actor attempting to disable Microsoft Defender using a PowerShell command and establishing persistence on the host...","definition":"Adversaries may abuse PowerShell commands and scripts for execution. PowerShell is a powerful interactive command-line interface and scripting environment included in the Windows operating system."}
+{"type":"attack-pattern","technique_id":"T1543.003","name":"Windows Service","via":"relationship","matched_chunk":6,"matched_field":"relationship.description","similarity":0.973,"evidence":"...is followed by the threat actor attempting to disable Microsoft Defender using a PowerShell command and establishing persistence on the host via a service...","definition":"Adversaries may create or modify Windows services to repeatedly execute malicious payloads as part of persistence."}
+{"type":"attack-pattern","technique_id":"T1071.001","name":"Web Protocols","via":"relationship","matched_chunk":8,"matched_field":"relationship.description","similarity":0.972,"evidence":"It communicates \"with an attacker-controlled DNS server that sends malicious hard-coded instructions via a resolved IP address that mimics the target's real IP...","definition":"Adversaries may communicate using application layer protocols associated with web traffic to avoid detection/network filtering by blending in with existing traffic."}
+{"type":"attack-pattern","technique_id":"T1071.004","name":"DNS","via":"relationship","matched_chunk":8,"matched_field":"relationship.description","similarity":0.96,"evidence":"It communicates \"with an attacker-controlled DNS server that sends malicious hard-coded instructions via a resolved IP address that mimics the target's real IP...","definition":"Adversaries may communicate using the Domain Name System (DNS) application layer protocol to avoid detection/network filtering by blending in with existing traffic."}
+{"type":"attack-pattern","technique_id":"T1190","name":"Exploit Public-Facing Application","via":"relationship","matched_chunk":10,"matched_field":"relationship.description","similarity":0.828,"evidence":"The campaign, which has singled out a plethora of industries and company sizes, is assessed to be an outcome of opportunistic attacks, wherein BellaCiao is...","definition":"Adversaries may attempt to exploit a weakness in an Internet-facing host or system to initially access a network."}
+{"type":"attack-pattern","technique_id":"T1583.002","name":"DNS Server","via":"relationship","matched_chunk":7,"matched_field":"relationship.description","similarity":0.812,"evidence":"...a DNS request every 24 hours to resolve a subdomain to an IP address that's subsequently parsed to extract the commands to be executed on the compromised...","definition":"Adversaries may set up their own Domain Name System (DNS) servers that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1082","name":"System Information Discovery","via":"relationship","matched_chunk":2,"matched_field":"relationship.description","similarity":0.576,"evidence":"\"Each sample collected was tied up to a specific victim and included hard-coded information such as company name, specially crafted subdomains, or associated...","definition":"An adversary may attempt to get detailed information about the operating system and hardware, including version, patches, hotfixes, service packs, and architecture."}
+{"type":"attack-pattern","technique_id":"T1569.002","name":"Service Execution","via":"relationship","matched_chunk":3,"matched_field":"relationship.description","similarity":0.511,"evidence":"Over the years, the group has utilized various means to deploy backdoors in systems belonging to a wide range of industry verticals.","definition":"Adversaries may abuse the Windows service control manager to execute malicious commands or payloads."}
+
+[RELATIONSHIPS]
+[]
+
+[4] Generating INITIAL STIX draft...
+[EXTRACT] ATT&CK candidates=20 | batch_size=5 | batches=4
+[LLM] metadata extraction | prompt_chars=7265
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 7265 characters (~1817 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=349
+[OLLAMA] prompt_tokens=1503 | generated_tokens=143 | done_reason=stop
+[OLLAMA] total=85.8s (model load 0.0s) | prompt 44.3s @ 34 tok/s | generation 41.1s @ 3.5 tok/s
+[OLLAMA] stream_chunks=143 | stream_elapsed=41.08s
+[META] accepted: malware=1 actors=1 campaigns=0 iocs=0 links=0
+[LLM] ATT&CK batch 1/4 attempt 1/2 candidates=5 | prompt_chars=11726
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 11726 characters (~2932 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=388
+[OLLAMA] streaming... elapsed=60s | received_chars=694
+[OLLAMA] streaming... elapsed=90s | received_chars=1103
+[OLLAMA] streaming... elapsed=120s | received_chars=1491
+[OLLAMA] prompt_tokens=2530 | generated_tokens=401 | done_reason=stop
+[OLLAMA] total=213.4s (model load 0.0s) | prompt 90.3s @ 28 tok/s | generation 123.0s @ 3.3 tok/s
+[OLLAMA] stream_chunks=401 | stream_elapsed=122.99s
+[ATT&CK] batch 1/4 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 2/4 attempt 1/2 candidates=5 | prompt_chars=12114
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 12114 characters (~3029 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=425
+[OLLAMA] streaming... elapsed=60s | received_chars=733
+[OLLAMA] streaming... elapsed=90s | received_chars=1181
+[OLLAMA] streaming... elapsed=120s | received_chars=1602
+[OLLAMA] prompt_tokens=2571 | generated_tokens=400 | done_reason=stop
+[OLLAMA] total=215.7s (model load 0.0s) | prompt 90.8s @ 28 tok/s | generation 124.1s @ 3.2 tok/s
+[OLLAMA] stream_chunks=400 | stream_elapsed=124.14s
+[ATT&CK] batch 2/4 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 3/4 attempt 1/2 candidates=5 | prompt_chars=12012
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 12012 characters (~3004 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=389
+[OLLAMA] streaming... elapsed=60s | received_chars=780
+[OLLAMA] streaming... elapsed=90s | received_chars=1203
+[OLLAMA] prompt_tokens=2514 | generated_tokens=377 | done_reason=stop
+[OLLAMA] total=209.3s (model load 0.0s) | prompt 90.6s @ 28 tok/s | generation 118.5s @ 3.2 tok/s
+[OLLAMA] stream_chunks=377 | stream_elapsed=118.53s
+[ATT&CK] batch 3/4 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 4/4 attempt 1/2 candidates=5 | prompt_chars=11867
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 11867 characters (~2967 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=415
+[OLLAMA] streaming... elapsed=60s | received_chars=824
+[OLLAMA] streaming... elapsed=90s | received_chars=1242
+[OLLAMA] streaming... elapsed=120s | received_chars=1638
+[OLLAMA] prompt_tokens=2510 | generated_tokens=468 | done_reason=stop
+[OLLAMA] total=232.8s (model load 0.0s) | prompt 90.7s @ 28 tok/s | generation 141.3s @ 3.3 tok/s
+[OLLAMA] stream_chunks=468 | stream_elapsed=141.33s
+[ATT&CK] batch 4/4 attempt 1: accepted=5/5 | remaining=0
+[OK] extraction details saved: debug\final_pipeline\final\P07\extraction.json
+[EXTRACT] ATT&CK evaluated=20/20 | model_supported=15 | accepted_supported=12
+[DRAFT] objects by type: attack-pattern=12, malware=1, report=1, threat-actor=1
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1588.001", "original_evidence_words": 24}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1036.005", "original_evidence_words": 22}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1005", "original_evidence_words": 23}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1505.003", "original_evidence_words": 22}
+[ADJUST] technique_decisions: technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used | {"technique_id": "T1071.001", "model_evidence": "It communicates with an attacker-controlled DNS server that sends malicious hard-coded instructions via a resolved IP address that mimics the target's real IP address"}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1071.004", "original_evidence_words": 23}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1190", "original_evidence_words": 25}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1583.002", "original_evidence_words": 36}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1569.002", "original_evidence_words": 28}
+[REJECT] links: evidence exceeds 20 words and no <=20-word verbatim span names both endpoints | {"source": "Charming Kitten", "relationship": "uses", "target": "BellaCiao", "evidence": "Charming Kitten is actively targeting multiple victims in the U.S., Europe, the Middle East and India with a n
+[REJECT] technique_decisions: T1587.001 requires evidence of developing or acquiring the capability; naming or using malware/tools is insufficient | {"technique_id": "T1587.001", "supported": true, "used_by": "", "evidence": "\"between late 2021 to mid-2022 using bespoke malware such as CharmPower, Drokbk, and Soldier.\""}
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1105", "supported": true, "used_by": "", "evidence": "Discovered by Bitdefender Labs, BellaCiao is a \"personalized dropper\" that's capable of delivering other malware payloads onto a victim machine b
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1543.003", "supported": true, "used_by": "", "evidence": "A successful breach is followed by the threat actor attempting to disable Microsoft Defender using a PowerShell command and establishing persis
+
+========== INITIAL STIX DRAFT ==========
+{
+  "type": "bundle",
+  "id": "bundle--tmp-0",
+  "spec_version": "2.1",
+  "objects": [
+    {
+      "type": "report",
+      "id": "report--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-16T22:38:31Z",
+      "modified": "2026-10-16T22:38:31Z",
+      "name": "Charming Kitten Targets Multiple Victims with BellaCiao",
+      "published": "2026-10-16T22:38:31Z",
+      "report_types": [
+        "threat-report"
+      ],
+      "object_refs": []
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-16T22:38:31Z",
+      "modified": "2026-10-16T22:38:31Z",
+      "name": "BellaCiao",
+      "is_family": false
+    },
+    {
+      "type": "threat-actor",
+      "id": "threat-actor--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-16T22:38:31Z",
+      "modified": "2026-10-16T22:38:31Z",
+      "name": "Charming Kitten"
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-16T22:38:31Z",
+      "modified": "2026-10-16T22:38:31Z",
+      "name": "Malware",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1588.001",
+          "url": "https://attack.mitre.org/techniques/T1588/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-2",
+      "spec_version": "2.1",
+      "created": "2026-10-16T22:38:31Z",
+      "modified": "2026-10-16T22:38:31Z",
+      "name": "Match Legitimate Resource Name or Location",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1036.005",
+          "url": "https://attack.mitre.org/techniques/T1036/005/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-3",
+      "spec_version": "2.1",
+      "created": "2026-10-16T22:38:31Z",
+      "modified": "2026-10-16T22:38:31Z",
+      "name": "Windows Command Shell",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1059.003",
+          "url": "https://attack.mitre.org/techniques/T1059/003/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-4",
+      "spec_version": "2.1",
+      "created": "2026-10-16T22:38:31Z",
+      "modified": "2026-10-16T22:38:31Z",
+      "name": "Data from Local System",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1005",
+          "url": "https://attack.mitre.org/techniques/T1005/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-5",
+      "spec_version": "2.1",
+      "created": "2026-10-16T22:38:31Z",
+      "modified": "2026-10-16T22:38:31Z",
+      "name": "IIS Components",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1505.004",
+          "url": "https://attack.mitre.org/techniques/T1505/004/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-6",
+      "spec_version": "2.1",
+      "created": "2026-10-16T22:38:31Z",
+      "modified": "2026-10-16T22:38:31Z",
+      "name": "Web Shell",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1505.003",
+          "url": "https://attack.mitre.org/techniques/T1505/003/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-7",
+      "spec_version": "2.1",
+      "created": "2026-10-16T22:38:31Z",
+      "modified": "2026-10-16T22:38:31Z",
+      "name": "PowerShell",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1059.001",
+          "url": "https://attack.mitre.org/techniques/T1059/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-8",
+      "spec_version": "2.1",
+      "created": "2026-10-16T22:38:31Z",
+      "modified": "2026-10-16T22:38:31Z",
+      "name": "Web Protocols",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1071.001",
+          "url": "https://attack.mitre.org/techniques/T1071/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-9",
+      "spec_version": "2.1",
+      "created": "2026-10-16T22:38:31Z",
+      "modified": "2026-10-16T22:38:31Z",
+      "name": "DNS",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1071.004",
+          "url": "https://attack.mitre.org/techniques/T1071/004/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-10",
+      "spec_version": "2.1",
+      "created": "2026-10-16T22:38:31Z",
+      "modified": "2026-10-16T22:38:31Z",
+      "name": "Exploit Public-Facing Application",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1190",
+          "url": "https://attack.mitre.org/techniques/T1190/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-11",
+      "spec_version": "2.1",
+      "created": "2026-10-16T22:38:31Z",
+      "modified": "2026-10-16T22:38:31Z",
+      "name": "DNS Server",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1583.002",
+          "url": "https://attack.mitre.org/techniques/T1583/002/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-12",
+      "spec_version": "2.1",
+      "created": "2026-10-16T22:38:31Z",
+      "modified": "2026-10-16T22:38:31Z",
+      "name": "Service Execution",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1569.002",
+          "url": "https://attack.mitre.org/techniques/T1569/002/"
+        }
+      ]
+    }
+  ]
+}
+
+[5] Assigning deterministic UUIDv5 IDs and rewriting references...
+========== ID MAPPING ==========
+report--tmp-1 -> report--dd04672b-0d84-55d6-8cc6-8165edbf9594 [replaced]
+malware--tmp-1 -> malware--08ef1d09-f191-538b-ac90-11f5780259d1 [replaced]
+threat-actor--tmp-1 -> threat-actor--33037cb2-3914-554f-b1fd-4adcafe8dff0 [replaced]
+attack-pattern--tmp-1 -> attack-pattern--7d22871c-190d-5662-b8ba-21d5a829db26 [replaced]
+attack-pattern--tmp-2 -> attack-pattern--f644f893-7ec5-50e5-827e-d6d8d17ef6b0 [replaced]
+attack-pattern--tmp-3 -> attack-pattern--6207e7ec-476d-5aef-b125-9554516b1c89 [replaced]
+attack-pattern--tmp-4 -> attack-pattern--c751de5b-e77d-53fb-ba46-26e84c0636c6 [replaced]
+attack-pattern--tmp-5 -> attack-pattern--8fdc6095-e009-540c-af2b-4f5cf481daf3 [replaced]
+attack-pattern--tmp-6 -> attack-pattern--76e713ad-d687-55d8-9c61-31c6c93c54e3 [replaced]
+attack-pattern--tmp-7 -> attack-pattern--dd4ad494-d3bb-53f4-9f32-9972f6c563a3 [replaced]
+attack-pattern--tmp-8 -> attack-pattern--3377f691-62d0-50e7-ae7c-6480fb756ddd [replaced]
+attack-pattern--tmp-9 -> attack-pattern--8f93e009-f8fb-5bc6-9d86-c3e8c4318c70 [replaced]
+attack-pattern--tmp-10 -> attack-pattern--3c453d60-72d4-5a58-986f-0f785f8a1955 [replaced]
+attack-pattern--tmp-11 -> attack-pattern--e8872a55-e452-5c01-9609-53a0d1b9ea66 [replaced]
+attack-pattern--tmp-12 -> attack-pattern--f8d0db21-edfc-5969-8bda-1512db9e89db [replaced]
+
+[6] Running deterministic normalization/post-processing...
+Normalization changes:
+  [FIX] report--dd04672b-0d84-55d6-8cc6-8165edbf9594: rebuilt object_refs with 14 non-report object IDs.
+
+[7] Running layered STIX validation...
+
+========== INITIAL VALIDATION ==========
+Overall       : VALID
+Golden Schema : PASS
+ID / Refs     : PASS
+Project Rules : PASS
+stix2 Library : PASS (allow_custom=True)
+Patterns      : PASS
+
+[8] Validation passed directly; finalizing STIX...
+[OK] VALID_DIRECT: H:\CTI-Phase2-v2\debug\final_pipeline\final\P07\charming-kittens-new-bellaciao-malware__1bd1cb86cd_stix.json

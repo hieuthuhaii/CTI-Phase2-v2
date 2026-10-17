@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1105",
+      "evidence": "Tailscale VPN, to create an encrypted tunnel and set up a peer-to-peer (P2P) network between the compromised host and their infrastructure.",
+      "shows": "transfer tools or other files from an external system into a compromised environment",
+      "supported": true,
+      "used_by": "Tailscale VPN"
+    },
+    {
+      "technique_id": "T1132.002",
+      "evidence": "VtChatter, a tool that uses Base64-encoded comments to a text file hosted on VirusTotal as a two-way C2 channel every two hours.",
+      "shows": "encode data with a non-standard data encoding system",
+      "supported": true,
+      "used_by": "VtChatter"
+    },
+    {
+      "technique_id": "T1095",
+      "evidence": "AufTime, a Linux backdoor that uses the wolfSSL library to communicate with C2.",
+      "shows": "use an OSI non-application layer protocol for communication between host and C2 server",
+      "supported": true,
+      "used_by": "AufTime"
+    },
+    {
+      "technique_id": "T1583.006",
+      "evidence": "CloudSorcerer, a backdoor that uses cloud services as C2.",
+      "shows": "register for web services that can be used during targeting",
+      "supported": true,
+      "used_by": "CloudSorcerer"
+    },
+    {
+      "technique_id": "T1584.008",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    }
+  ]
+}

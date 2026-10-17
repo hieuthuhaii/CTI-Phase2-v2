@@ -1,0 +1,813 @@
+{
+  "meta_form": {
+    "report_name": "New China APT Campaign Targets India and Hong Kong",
+    "malware": [
+      {
+        "name": "Cobalt Strike",
+        "is_family": false
+      },
+      {
+        "name": "MgBot",
+        "is_family": false
+      },
+      {
+        "name": "ff.exe",
+        "is_family": false
+      },
+      {
+        "name": "pMsrvd.dll",
+        "is_family": false
+      }
+    ],
+    "threat_actors": [
+      {
+        "name": "New Chinese APT group"
+      }
+    ],
+    "campaigns": [
+      {
+        "name": "New China APT Campaign"
+      }
+    ],
+    "iocs": [
+      {
+        "value": "gov.in",
+        "belongs_to": "",
+        "evidence": "The first variant, observed on July 2, alerted recipients with the "
+      }
+    ],
+    "links": [
+      {
+        "source": "New Chinese APT group",
+        "relationship": "uses",
+        "target": "Cobalt Strike",
+        "evidence": "The operators of the APT group have leveraged at least three different Tactics, Techniques, and Procedures (TTPs), using spear-phishing emails to drop variants of Cobalt Strike and MgBot malware, and bogus Android applications to gather call records, contacts, and SMS messages."
+      },
+      {
+        "source": "New Chinese APT group",
+        "relationship": "uses",
+        "target": "MgBot",
+        "evidence": "The operators of the APT group have leveraged at least three different Tactics, Techniques, and Procedures (TTPs), using spear-phishing emails to drop variants of Cobalt Strike and MgBot malware, and bogus Android applications to gather call records, contacts, and SMS messages."
+      },
+      {
+        "source": "New Chinese APT group",
+        "relationship": "uses",
+        "target": "ff.exe",
+        "evidence": "The dropped loader ("
+      }
+    ]
+  },
+  "meta_error": "",
+  "decisions": [
+    {
+      "technique_id": "T1559",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The dropped loader (\"ff.exe\") masquerades as a Realtek Audio Manager tool and contains four embedded resources, two of which are written in Simplified Chinese."
+    },
+    {
+      "technique_id": "T1587.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The operators of the APT group have leveraged at least three different Tactics, Techniques, and Procedures (TTPs), using spear-phishing emails to drop variants of Cobalt Strike and MgBot malware, and bogus Android applications to gather call records, contacts, and SMS messages."
+    },
+    {
+      "technique_id": "T1622",
+      "supported": true,
+      "used_by": "",
+      "evidence": "To thwart static analysis, \"the code is self modifying which means it alters its code sections during runtime,\" the researchers said."
+    },
+    {
+      "technique_id": "T1221",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The emails come attached with a \"Mail security check.docx\" purportedly from the Indian Government Information Security Center. Upon opening, it employs template injection to download a remote template and execute a heavily obfuscated variant of Cobalt Strike."
+    },
+    {
+      "technique_id": "T1071.003",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The emails come attached with a \"Mail security check.docx\" purportedly from the Indian Government Information Security Center."
+    },
+    {
+      "technique_id": "T1559.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The malicious commands to download and drop the loader — which are encoded within the documents — are executed using the dynamic data exchange (DDE) protocol,..."
+    },
+    {
+      "technique_id": "T1588.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "But a day after the aforementioned attack, the operators swapped out the malicious Cobalt Strike payload for an updated version of MgBot malware."
+    },
+    {
+      "technique_id": "T1057",
+      "supported": true,
+      "used_by": "",
+      "evidence": "it uses anti-vm detection instructions such as 'sldt' and 'cpid'"
+    },
+    {
+      "technique_id": "T1497.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "it uses anti-vm detection instructions such as 'sldt' and 'cpid'"
+    },
+    {
+      "technique_id": "T1056.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1583.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"The lures used in this campaign indicate that the threat actor may be targeting the Indian government and individuals in Hong Kong\""
+    },
+    {
+      "technique_id": "T1566",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"The operators of the APT group have leveraged at least three different Tactics, Techniques, and Procedures (TTPs), using spear-phishing emails\""
+    },
+    {
+      "technique_id": "T1566.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"The operators of the APT group have leveraged at least three different Tactics, Techniques, and Procedures (TTPs), using spear-phishing emails\""
+    },
+    {
+      "technique_id": "T1589.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"The first variant, observed on July 2, alerted recipients with the \"gov.in\" domain\""
+    },
+    {
+      "technique_id": "T1585.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1574.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "To detect if it is running in a virtual environment, it uses anti-vm detection instructions such as 'sldt' and 'cpid' that can provide information about the..."
+    },
+    {
+      "technique_id": "T1027.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1055",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The malicious commands to download and drop the loader — which are encoded within the documents — are executed using the dynamic data exchange (DDE) protocol,..."
+    },
+    {
+      "technique_id": "T1033",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The lures used in this campaign indicate that the threat actor may be targeting the Indian government and individuals in Hong Kong, or at least those who are against the new security law issued by China"
+    },
+    {
+      "technique_id": "T1566.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The emails come attached with a \"Mail security check.docx\" purportedly from the Indian Government Information Security Center."
+    },
+    {
+      "technique_id": "T1218.003",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Subsequently, the loader escalates its privileges through a CMSTP bypass before installing the final payload, while also taking steps to avoid detection by..."
+    },
+    {
+      "technique_id": "T1204.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The emails come attached with a \"Mail security check.docx\" purportedly from the Indian Government Information Security Center."
+    },
+    {
+      "technique_id": "T1005",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1497.003",
+      "supported": true,
+      "used_by": "",
+      "evidence": "'It uses 'GetTickCount' and 'QueryPerformanceCounter' API calls to detect the debugger environment.'"
+    },
+    {
+      "technique_id": "T1095",
+      "supported": false,
+      "used_by": "",
+      "evidence": "The dropped loader ('ff.exe') masquerades as a Realtek Audio Manager tool and contains four embedded resources, two of which are written in Simplified Chinese."
+    },
+    {
+      "technique_id": "T1105",
+      "supported": true,
+      "used_by": "",
+      "evidence": "using the dynamic data exchange (DDE) protocol, an interprocess communication system that allows data to be communicated or shared between Windows applications"
+    }
+  ],
+  "validated": {
+    "report_name": "New China APT Campaign Targets India and Hong Kong",
+    "malware": [
+      {
+        "name": "Cobalt Strike",
+        "is_family": false
+      },
+      {
+        "name": "MgBot",
+        "is_family": false
+      }
+    ],
+    "threat_actors": [],
+    "campaigns": [],
+    "iocs": [],
+    "links": [],
+    "techniques": [
+      {
+        "technique_id": "T1559",
+        "name": "Inter-Process Communication",
+        "used_by": "",
+        "evidence": "The dropped loader (\"ff.exe\") masquerades as a Realtek Audio Manager tool and contains four embedded resources, two of which are",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1587.001",
+        "name": "Malware",
+        "used_by": "",
+        "evidence": "at least three different Tactics, Techniques, and Procedures (TTPs), using spear-phishing emails to drop variants of Cobalt Strike and MgBot",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1622",
+        "name": "Debugger Evasion",
+        "used_by": "",
+        "evidence": "thwart static analysis, \"the code is self modifying which means it alters its code sections during runtime,\" the researchers said.",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1221",
+        "name": "Template Injection",
+        "used_by": "",
+        "evidence": "attached with a \"Mail security check.docx\" purportedly from the Indian Government Information Security Center. Upon opening, it employs template injection",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1071.003",
+        "name": "Mail Protocols",
+        "used_by": "",
+        "evidence": "The emails come attached with a \"Mail security check.docx\" purportedly from the Indian Government Information Security Center.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1559.002",
+        "name": "Dynamic Data Exchange",
+        "used_by": "",
+        "evidence": "drop the loader — which are encoded within the documents — are executed using the dynamic data exchange (DDE) protocol,...",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1057",
+        "name": "Process Discovery",
+        "used_by": "",
+        "evidence": "it uses anti-vm detection instructions such as 'sldt' and 'cpid'",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1566",
+        "name": "Phishing",
+        "used_by": "",
+        "evidence": "The operators of the APT group have leveraged at least three different Tactics, Techniques, and Procedures (TTPs), using spear-phishing emails",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1566.002",
+        "name": "Spearphishing Link",
+        "used_by": "",
+        "evidence": "The operators of the APT group have leveraged at least three different Tactics, Techniques, and Procedures (TTPs), using spear-phishing emails",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1589.002",
+        "name": "Email Addresses",
+        "used_by": "",
+        "evidence": "The first variant, observed on July 2, alerted recipients with the \"gov.in\" domain",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1055",
+        "name": "Process Injection",
+        "used_by": "",
+        "evidence": "drop the loader — which are encoded within the documents — are executed using the dynamic data exchange (DDE) protocol,...",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1033",
+        "name": "System Owner/User Discovery",
+        "used_by": "",
+        "evidence": "lures used in this campaign indicate that the threat actor may be targeting the Indian government and individuals in Hong",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1566.001",
+        "name": "Spearphishing Attachment",
+        "used_by": "",
+        "evidence": "The emails come attached with a \"Mail security check.docx\" purportedly from the Indian Government Information Security Center.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1218.003",
+        "name": "CMSTP",
+        "used_by": "",
+        "evidence": "loader escalates its privileges through a CMSTP bypass before installing the final payload, while also taking steps to avoid detection",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1497.003",
+        "name": "Time Based Checks",
+        "used_by": "",
+        "evidence": "It uses 'GetTickCount' and 'QueryPerformanceCounter' API calls to detect the debugger environment.",
+        "evidence_status": "model",
+        "attribution": "none"
+      }
+    ]
+  },
+  "rejections": [
+    {
+      "kind": "malware",
+      "item": "{\"name\": \"ff.exe\", \"is_family\": false}",
+      "reason": "generic word or file name is not a named threat entity"
+    },
+    {
+      "kind": "malware",
+      "item": "{\"name\": \"pMsrvd.dll\", \"is_family\": false}",
+      "reason": "generic word or file name is not a named threat entity"
+    },
+    {
+      "kind": "threat_actors",
+      "item": "{\"name\": \"New Chinese APT group\"}",
+      "reason": "name does not occur in report with exact spelling"
+    },
+    {
+      "kind": "campaigns",
+      "item": "{\"name\": \"New China APT Campaign\"}",
+      "reason": "name does not occur in report with exact spelling"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"gov.in\", \"belongs_to\": \"\", \"evidence\": \"The first variant, observed on July 2, alerted recipients with the \"}",
+      "reason": "value is not an extracted domain/IP/URL/hash"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"New Chinese APT group\", \"relationship\": \"uses\", \"target\": \"Cobalt Strike\", \"evidence\": \"The operators of the APT group have leveraged at least three different Tactics, Techniques, and Proc",
+      "reason": "link endpoint missing, unknown, or identical"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"New Chinese APT group\", \"relationship\": \"uses\", \"target\": \"MgBot\", \"evidence\": \"The operators of the APT group have leveraged at least three different Tactics, Techniques, and Procedures (",
+      "reason": "link endpoint missing, unknown, or identical"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"New Chinese APT group\", \"relationship\": \"uses\", \"target\": \"ff.exe\", \"evidence\": \"The dropped loader (\"}",
+      "reason": "link endpoint missing, unknown, or identical"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1588.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"But a day after the aforementioned attack, the operators swapped out the malicious Cobalt Strike payload for an updated version of MgBot malwar",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1497.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"it uses anti-vm detection instructions such as 'sldt' and 'cpid'\"}",
+      "reason": "evidence does not contain the literal utility/interpreter required by T1497.001 (System Checks)"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1583.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"\\\"The lures used in this campaign indicate that the threat actor may be targeting the Indian government and individuals in Hong Kong\\\"\"}",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1574.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"To detect if it is running in a virtual environment, it uses anti-vm detection instructions such as 'sldt' and 'cpid' that can provide informat",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1204.002\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"The emails come attached with a \\\"Mail security check.docx\\\" purportedly from the Indian Government Information Security Center.\"}",
+      "reason": "evidence does not contain the literal utility/interpreter required by T1204.002 (Malicious File)"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1105\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"using the dynamic data exchange (DDE) protocol, an interprocess communication system that allows data to be communicated or shared between Windows ",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    }
+  ],
+  "adjustments": [
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1559\", \"original_evidence_words\": 24}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1587.001\", \"original_evidence_words\": 41}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1622\", \"original_evidence_words\": 21}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1221\", \"original_evidence_words\": 37}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1559.002\", \"original_evidence_words\": 26}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1055\", \"original_evidence_words\": 26}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1033\", \"original_evidence_words\": 36}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1218.003\", \"original_evidence_words\": 23}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    }
+  ],
+  "candidates": 26,
+  "candidate_details": {
+    "T1559": {
+      "name": "Inter-Process Communication",
+      "definition": "Adversaries may abuse inter-process communication (IPC) mechanisms for local code or command execution.",
+      "retrieval_evidence": "...and drop the loader — which are encoded within the documents — are executed using the dynamic data exchange (DDE) protocol, an interprocess communication system...",
+      "via": "direct",
+      "matched_chunk": 6,
+      "matched_field": "name",
+      "similarity": 0.985,
+      "report_passages": []
+    },
+    "T1587.001": {
+      "name": "Malware",
+      "definition": "Adversaries may develop malware and malware components that can be used during targeting.",
+      "retrieval_evidence": "But a day after the aforementioned attack, the operators swapped out the malicious Cobalt Strike payload for an updated version of MgBot malware.",
+      "via": "both",
+      "matched_chunk": 5,
+      "matched_field": "name",
+      "similarity": 0.957,
+      "report_passages": []
+    },
+    "T1622": {
+      "name": "Debugger Evasion",
+      "definition": "Adversaries may employ various means to detect and avoid debuggers. Debuggers are typically used by defenders to trace and/or analyze the execution of potential malware payloads.",
+      "retrieval_evidence": "To thwart static analysis, \"the code is self modifying which means it alters its code sections during runtime,\" the researchers said.",
+      "via": "direct",
+      "matched_chunk": 8,
+      "matched_field": "description",
+      "similarity": 0.926,
+      "report_passages": []
+    },
+    "T1221": {
+      "name": "Template Injection",
+      "definition": "Adversaries may create or modify references in user document templates to conceal malicious code or force authentication attempts.",
+      "retrieval_evidence": "This, along with the use of DDE and template injection, suggests the campaign could be the handiwork of a China-based threat actor, given the prior history of...",
+      "via": "direct",
+      "matched_chunk": 7,
+      "matched_field": "name",
+      "similarity": 0.872,
+      "report_passages": []
+    },
+    "T1071.003": {
+      "name": "Mail Protocols",
+      "definition": "Adversaries may communicate using application layer protocols associated with electronic mail delivery to avoid detection/network filtering by blending in with existing traffic.",
+      "retrieval_evidence": "The emails come attached with a \"Mail security check.docx\" purportedly from the Indian Government Information Security Center.",
+      "via": "direct",
+      "matched_chunk": 4,
+      "matched_field": "name",
+      "similarity": 0.804,
+      "report_passages": []
+    },
+    "T1559.002": {
+      "name": "Dynamic Data Exchange",
+      "definition": "Adversaries may use Windows Dynamic Data Exchange (DDE) to execute arbitrary commands.",
+      "retrieval_evidence": "The malicious commands to download and drop the loader — which are encoded within the documents — are executed using the dynamic data exchange (DDE) protocol,...",
+      "via": "relationship",
+      "matched_chunk": 6,
+      "matched_field": "relationship.description",
+      "similarity": 1.0,
+      "report_passages": []
+    },
+    "T1588.001": {
+      "name": "Malware",
+      "definition": "Adversaries may buy, steal, or download malware that can be used during targeting. Malicious software can include payloads, droppers, post-compromise tools, backdoors, packers, and C2 protocols.",
+      "retrieval_evidence": "But a day after the aforementioned attack, the operators swapped out the malicious Cobalt Strike payload for an updated version of MgBot malware.",
+      "via": "relationship",
+      "matched_chunk": 5,
+      "matched_field": "relationship.description",
+      "similarity": 1.0,
+      "report_passages": []
+    },
+    "T1057": {
+      "name": "Process Discovery",
+      "definition": "Adversaries may attempt to get information about running processes on a system.",
+      "retrieval_evidence": "...in a virtual environment, it uses anti-vm detection instructions such as 'sldt' and 'cpid' that can provide information about the processor and also checks...",
+      "via": "relationship",
+      "matched_chunk": 9,
+      "matched_field": "relationship.description",
+      "similarity": 1.0,
+      "report_passages": []
+    },
+    "T1497.001": {
+      "name": "System Checks",
+      "definition": "Adversaries may employ various system checks to detect and avoid virtualization and analysis environments.",
+      "retrieval_evidence": "...in a virtual environment, it uses anti-vm detection instructions such as 'sldt' and 'cpid' that can provide information about the processor and also checks...",
+      "via": "relationship",
+      "matched_chunk": 9,
+      "matched_field": "relationship.description",
+      "similarity": 0.999,
+      "report_passages": []
+    },
+    "T1056.001": {
+      "name": "Keylogging",
+      "definition": "Adversaries may log user keystrokes to intercept credentials as the user types them.",
+      "retrieval_evidence": "...Trojan (RAT) capable of establishing a connection to a remote command-and-control (C2) server located in Hong Kong, it has the ability to capture keystrokes,...",
+      "via": "relationship",
+      "matched_chunk": 10,
+      "matched_field": "relationship.description",
+      "similarity": 0.998,
+      "report_passages": []
+    },
+    "T1583.001": {
+      "name": "Domains",
+      "definition": "Adversaries may acquire domains that can be used during targeting. Domain names are the human readable names used to represent one or more IP addresses.",
+      "retrieval_evidence": "\"The lures used in this campaign indicate that the threat actor may be targeting the Indian government and individuals in Hong Kong, or at least those who are...",
+      "via": "relationship",
+      "matched_chunk": 3,
+      "matched_field": "relationship.description",
+      "similarity": 0.998,
+      "report_passages": []
+    },
+    "T1566": {
+      "name": "Phishing",
+      "definition": "Adversaries may send phishing messages to gain access to victim systems. All forms of phishing are electronically delivered social engineering. Phishing can be targeted, known as spearphishing.",
+      "retrieval_evidence": "The operators of the APT group have leveraged at least three different Tactics, Techniques, and Procedures (TTPs), using spear-phishing emails to drop variants...",
+      "via": "relationship",
+      "matched_chunk": 2,
+      "matched_field": "relationship.description",
+      "similarity": 0.998,
+      "report_passages": []
+    },
+    "T1566.002": {
+      "name": "Spearphishing Link",
+      "definition": "Adversaries may send spearphishing emails with a malicious link in an attempt to gain access to victim systems. Spearphishing with a link is a specific variant of spearphishing.",
+      "retrieval_evidence": "Attributing the attack with \"moderate confidence\" to a new Chinese APT group, Malwarebytes said they were able to track their activities based on the \"unique...",
+      "via": "relationship",
+      "matched_chunk": 2,
+      "matched_field": "relationship.description",
+      "similarity": 0.994,
+      "report_passages": []
+    },
+    "T1589.002": {
+      "name": "Email Addresses",
+      "definition": "Adversaries may gather email addresses that can be used during targeting. Even if internal instances exist, organizations may have public-facing email infrastructure and addresses for employees.",
+      "retrieval_evidence": "The first variant, observed on July 2, alerted recipients with the \"gov.in\" domain stating some of their email addresses had been leaked and that they are to...",
+      "via": "relationship",
+      "matched_chunk": 3,
+      "matched_field": "relationship.description",
+      "similarity": 0.994,
+      "report_passages": []
+    },
+    "T1585.002": {
+      "name": "Email Accounts",
+      "definition": "Adversaries may create email accounts that can be used during targeting.",
+      "retrieval_evidence": "The first variant, observed on July 2, alerted recipients with the \"gov.in\" domain stating some of their email addresses had been leaked and that they are to...",
+      "via": "relationship",
+      "matched_chunk": 3,
+      "matched_field": "relationship.description",
+      "similarity": 0.989,
+      "report_passages": []
+    },
+    "T1574.001": {
+      "name": "DLL",
+      "definition": "Adversaries may abuse dynamic-link library files (DLLs) in order to achieve persistence, escalate privileges, and evade defenses.",
+      "retrieval_evidence": "To detect if it is running in a virtual environment, it uses anti-vm detection instructions such as 'sldt' and 'cpid' that can provide information about the...",
+      "via": "relationship",
+      "matched_chunk": 9,
+      "matched_field": "relationship.description",
+      "similarity": 0.987,
+      "report_passages": []
+    },
+    "T1027.002": {
+      "name": "Software Packing",
+      "definition": "Adversaries may perform software packing or virtual machine software protection to conceal their code. Software packing is a method of compressing or encrypting an executable.",
+      "retrieval_evidence": "But a day after the aforementioned attack, the operators swapped out the malicious Cobalt Strike payload for an updated version of MgBot malware.",
+      "via": "relationship",
+      "matched_chunk": 5,
+      "matched_field": "relationship.description",
+      "similarity": 0.986,
+      "report_passages": []
+    },
+    "T1055": {
+      "name": "Process Injection",
+      "definition": "Adversaries may inject code into processes in order to evade process-based defenses as well as possibly elevate privileges.",
+      "retrieval_evidence": "The malicious commands to download and drop the loader — which are encoded within the documents — are executed using the dynamic data exchange (DDE) protocol,...",
+      "via": "relationship",
+      "matched_chunk": 6,
+      "matched_field": "relationship.description",
+      "similarity": 0.983,
+      "report_passages": []
+    },
+    "T1033": {
+      "name": "System Owner/User Discovery",
+      "definition": "Adversaries may attempt to identify the primary user, currently logged in user, set of users that commonly uses a system, or whether a user is actively using the system.",
+      "retrieval_evidence": "Not only is the bundled remote administration Trojan (RAT) capable of establishing a connection to a remote command-and-control (C2) server located in Hong...",
+      "via": "relationship",
+      "matched_chunk": 10,
+      "matched_field": "relationship.description",
+      "similarity": 0.979,
+      "report_passages": []
+    },
+    "T1566.001": {
+      "name": "Spearphishing Attachment",
+      "definition": "Adversaries may send spearphishing emails with a malicious attachment in an attempt to gain access to victim systems. Spearphishing attachment is a specific variant of spearphishing.",
+      "retrieval_evidence": "The emails come attached with a \"Mail security check.docx\" purportedly from the Indian Government Information Security Center.",
+      "via": "relationship",
+      "matched_chunk": 4,
+      "matched_field": "relationship.description",
+      "similarity": 0.976,
+      "report_passages": []
+    },
+    "T1218.003": {
+      "name": "CMSTP",
+      "definition": "Adversaries may abuse CMSTP to proxy execution of malicious code.",
+      "retrieval_evidence": "Subsequently, the loader escalates its privileges through a CMSTP bypass before installing the final payload, while also taking steps to avoid detection by...",
+      "via": "relationship",
+      "matched_chunk": 7,
+      "matched_field": "relationship.description",
+      "similarity": 0.958,
+      "report_passages": []
+    },
+    "T1204.002": {
+      "name": "Malicious File",
+      "definition": "An adversary may rely upon a user opening a malicious file in order to gain execution. Users may be subjected to social engineering to get them to open a file that will lead to code execution.",
+      "retrieval_evidence": "The emails come attached with a \"Mail security check.docx\" purportedly from the Indian Government Information Security Center.",
+      "via": "relationship",
+      "matched_chunk": 4,
+      "matched_field": "relationship.description",
+      "similarity": 0.87,
+      "report_passages": []
+    },
+    "T1005": {
+      "name": "Data from Local System",
+      "definition": "Adversaries may search local system sources, such as file systems, configuration files, local databases, virtual machine files, or process memory, to find files of interest and sensitive data prior...",
+      "retrieval_evidence": "The attacks were observed during the first week of July, coinciding the passage of controversial security law in Hong Kong and India's ban of 59 China-made apps...",
+      "via": "relationship",
+      "matched_chunk": 1,
+      "matched_field": "relationship.description",
+      "similarity": 0.854,
+      "report_passages": []
+    },
+    "T1497.003": {
+      "name": "Time Based Checks",
+      "definition": "Adversaries may employ various time-based methods to detect virtualization and analysis environments, particularly those that attempt to manipulate time mechanisms to simulate longer elapses of time.",
+      "retrieval_evidence": "\"It uses 'GetTickCount' and 'QueryPerformanceCounter' API calls to detect the debugger environment.",
+      "via": "relationship",
+      "matched_chunk": 8,
+      "matched_field": "relationship.description",
+      "similarity": 0.852,
+      "report_passages": []
+    },
+    "T1095": {
+      "name": "Non-Application Layer Protocol",
+      "definition": "Adversaries may use an OSI non-application layer protocol for communication between host and C2 server or among infected hosts within a network. The list of possible protocols is extensive.",
+      "retrieval_evidence": "This, along with the use of DDE and template injection, suggests the campaign could be the handiwork of a China-based threat actor, given the prior history of...",
+      "via": "relationship",
+      "matched_chunk": 7,
+      "matched_field": "relationship.description",
+      "similarity": 0.794,
+      "report_passages": []
+    },
+    "T1105": {
+      "name": "Ingress Tool Transfer",
+      "definition": "Adversaries may transfer tools or other files from an external system into a compromised environment.",
+      "retrieval_evidence": "The attacks were observed during the first week of July, coinciding the passage of controversial security law in Hong Kong and India's ban of 59 China-made apps...",
+      "via": "relationship",
+      "matched_chunk": 1,
+      "matched_field": "relationship.description",
+      "similarity": 0.727,
+      "report_passages": []
+    }
+  },
+  "raw_supported": 21,
+  "accepted_supported": 15,
+  "batch_stats": {
+    "batch_size": 5,
+    "batch_count": 6,
+    "batches": [
+      {
+        "batch": 1,
+        "candidate_ids": [
+          "T1559",
+          "T1587.001",
+          "T1622",
+          "T1221",
+          "T1071.003"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 2,
+        "candidate_ids": [
+          "T1559.002",
+          "T1588.001",
+          "T1057",
+          "T1497.001",
+          "T1056.001"
+        ],
+        "attempts": 2,
+        "issues": [
+          "T1057: supported must be boolean"
+        ]
+      },
+      {
+        "batch": 3,
+        "candidate_ids": [
+          "T1583.001",
+          "T1566",
+          "T1566.002",
+          "T1589.002",
+          "T1585.002"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 4,
+        "candidate_ids": [
+          "T1574.001",
+          "T1027.002",
+          "T1055",
+          "T1033",
+          "T1566.001"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 5,
+        "candidate_ids": [
+          "T1218.003",
+          "T1204.002",
+          "T1005",
+          "T1497.003",
+          "T1095"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 6,
+        "candidate_ids": [
+          "T1105"
+        ],
+        "attempts": 1,
+        "issues": []
+      }
+    ]
+  }
+}

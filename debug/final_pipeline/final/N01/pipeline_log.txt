@@ -1,0 +1,180 @@
+
+============================================================================
+PROCESSING: 4-steps-to-mature-your-threat-intelligence-program--crowdstrike__99f85d4557.txt
+============================================================================
+
+[1] Loading CTI report...
+[OK] Characters: 6682
+
+[2] Extracting entities...
+{
+  "domains": [],
+  "ips": [],
+  "hashes": {
+    "md5": [],
+    "sha1": [],
+    "sha256": []
+  },
+  "registry_keys": [],
+  "file_names": []
+}
+
+[3] Retrieving MITRE ATT&CK context (top_k=3)...
+
+========== RAG CONTEXT ==========
+[RAG GROUNDING RULES]
+ATT&CK entries below are retrieval CANDIDATES; similarity is not evidence.
+Create an attack-pattern only if the ORIGINAL CTI REPORT itself shows the behaviour. Never create threat actors, malware, tools or campaigns from this context.
+via=direct: the report text matched the technique's own definition. via=relationship: it matched an ATT&CK procedure example that uses the technique (weaker, contextual). source_name is masked on purpose.
+
+[ATTACK PATTERNS]
+{"type":"attack-pattern","technique_id":"T1656","name":"Impersonation","via":"direct","matched_chunk":15,"matched_field":"description","similarity":0.967,"evidence":"Are people impersonating your brand or executives in phishing attacks?","definition":"Adversaries may impersonate a trusted person or organization in order to persuade and trick a target into performing some action on their behalf."}
+{"type":"attack-pattern","technique_id":"T1210","name":"Exploitation of Remote Services","via":"direct","matched_chunk":18,"matched_field":"description","similarity":0.897,"evidence":"...solution: CrowdStrike Falcon® Intelligence Premium: The world’s biggest organizations naturally have the biggest, most complex and potentially vulnerable IT...","definition":"Adversaries may exploit remote services to gain unauthorized access to internal systems once inside of a network."}
+{"type":"attack-pattern","technique_id":"T1589.001","name":"Credentials","via":"direct","matched_chunk":15,"matched_field":"name","similarity":0.818,"evidence":"Do you have credentials for sale?","definition":"Adversaries may gather credentials that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1190","name":"Exploit Public-Facing Application","via":"direct","matched_chunk":18,"matched_field":"description","similarity":0.649,"evidence":"Recommended CrowdStrike solution: CrowdStrike Falcon® Intelligence Premium: The world’s biggest organizations naturally have the biggest, most complex and...","definition":"Adversaries may attempt to exploit a weakness in an Internet-facing host or system to initially access a network."}
+{"type":"attack-pattern","technique_id":"T1588.002","name":"Tool","via":"relationship","matched_chunk":19,"matched_field":"relationship.description","similarity":1.0,"evidence":"These companies typically have their own threat intelligence teams working around the clock to profile adversaries and understand the tools they use.","definition":"Adversaries may buy, steal, or download software tools that can be used during targeting. Tools can be open or closed source, free or commercial."}
+{"type":"attack-pattern","technique_id":"T1587.001","name":"Malware","via":"relationship","matched_chunk":19,"matched_field":"relationship.description","similarity":0.994,"evidence":"These companies typically have their own threat intelligence teams working around the clock to profile adversaries and understand the tools they use.","definition":"Adversaries may develop malware and malware components that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1518.001","name":"Security Software Discovery","via":"relationship","matched_chunk":19,"matched_field":"relationship.description","similarity":0.987,"evidence":"Falcon Intelligence Premium delivers world-class intelligence reporting, technical analysis and malware analysis to help these global organizations build cyber...","definition":"Adversaries may attempt to get a listing of security software, configurations, defensive tools, and sensors that are installed on a system or in a cloud environment."}
+{"type":"attack-pattern","technique_id":"T1082","name":"System Information Discovery","via":"relationship","matched_chunk":23,"matched_field":"relationship.description","similarity":0.787,"evidence":"Developed based on firsthand observations from our elite cyber responders and analysts, the report provides actionable intelligence to security professionals...","definition":"An adversary may attempt to get detailed information about the operating system and hardware, including version, patches, hotfixes, service packs, and architecture."}
+{"type":"attack-pattern","technique_id":"T1053.002","name":"At","via":"relationship","matched_chunk":11,"matched_field":"relationship.description","similarity":0.718,"evidence":"Falcon Intelligence enriches the events and incidents detected by the Falcon platform, helping you visualize relationships between indicators of compromise...","definition":"Adversaries may abuse the at utility to perform task scheduling for initial or recurring execution of malicious code."}
+{"type":"attack-pattern","technique_id":"T1588.007","name":"Artificial Intelligence","via":"relationship","matched_chunk":1,"matched_field":"relationship.description","similarity":0.663,"evidence":"With so many threat intelligence solutions on the market today, it raises the question: What is threat intelligence and why do you need it?","definition":"Adversaries may obtain access to generative artificial intelligence tools, such as large language models (LLMs), to aid various techniques during targeting."}
+{"type":"attack-pattern","technique_id":"T1124","name":"System Time Discovery","via":"relationship","matched_chunk":12,"matched_field":"relationship.description","similarity":0.634,"evidence":"This speed is vital for security teams, as the average breakout time for eCrime intrusion activity dropped from 98 minutes in 2021 to 84 minutes in 2022,...","definition":"An adversary may gather the system time and/or time zone settings from a local or remote system."}
+{"type":"attack-pattern","technique_id":"T1018","name":"Remote System Discovery","via":"relationship","matched_chunk":13,"matched_field":"relationship.description","similarity":0.613,"evidence":"Step #3: Advance Warning: Usually applies to: Organizations who want to identify and remediate online threats Recommended CrowdStrike solution: CrowdStrike...","definition":"Adversaries may attempt to get a listing of other systems by IP address, hostname, or other logical identifier on a network that may be used for Lateral Movement from the current system."}
+{"type":"attack-pattern","technique_id":"T1057","name":"Process Discovery","via":"relationship","matched_chunk":11,"matched_field":"relationship.description","similarity":0.579,"evidence":"Falcon Intelligence enriches the events and incidents detected by the Falcon platform, helping you visualize relationships between indicators of compromise...","definition":"Adversaries may attempt to get information about running processes on a system."}
+{"type":"attack-pattern","technique_id":"T1587.004","name":"Exploits","via":"relationship","matched_chunk":7,"matched_field":"relationship.description","similarity":0.556,"evidence":"It works like this: We ingest trillions of events per week into the CrowdStrike® Security Cloud, giving us clear visibility into real-time and zero-day attacks.","definition":"Adversaries may develop exploits that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1566","name":"Phishing","via":"relationship","matched_chunk":5,"matched_field":"relationship.description","similarity":0.504,"evidence":"By framing threat intelligence as a maturity journey, we help organizations understand which solution is right for them depending on their size, goals and...","definition":"Adversaries may send phishing messages to gain access to victim systems. All forms of phishing are electronically delivered social engineering. Phishing can be targeted, known as spearphishing."}
+
+[RELATIONSHIPS]
+[]
+
+[4] Generating INITIAL STIX draft...
+[EXTRACT] ATT&CK candidates=15 | batch_size=5 | batches=3
+[LLM] metadata extraction | prompt_chars=9685
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 9685 characters (~2422 tokens estimated)
+[OLLAMA] prompt_tokens=1899 | generated_tokens=48 | done_reason=stop
+[OLLAMA] total=79.8s (model load 0.0s) | prompt 65.5s @ 29 tok/s | generation 13.7s @ 3.5 tok/s
+[OLLAMA] stream_chunks=48 | stream_elapsed=13.72s
+[META] accepted: malware=0 actors=0 campaigns=0 iocs=0 links=0
+[LLM] ATT&CK batch 1/3 attempt 1/2 candidates=5 | prompt_chars=13904
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 13904 characters (~3477 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=372
+[OLLAMA] streaming... elapsed=60s | received_chars=693
+[OLLAMA] prompt_tokens=2824 | generated_tokens=283 | done_reason=stop
+[OLLAMA] total=193.4s (model load 0.0s) | prompt 104.1s @ 27 tok/s | generation 88.5s @ 3.2 tok/s
+[OLLAMA] stream_chunks=283 | stream_elapsed=88.5s
+[ATT&CK] batch 1/3 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 2/3 attempt 1/2 candidates=5 | prompt_chars=14302
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 14302 characters (~3576 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=305
+[OLLAMA] streaming... elapsed=60s | received_chars=600
+[OLLAMA] prompt_tokens=2880 | generated_tokens=245 | done_reason=stop
+[OLLAMA] total=181.4s (model load 0.0s) | prompt 104.8s @ 27 tok/s | generation 75.8s @ 3.2 tok/s
+[OLLAMA] stream_chunks=245 | stream_elapsed=75.8s
+[ATT&CK] batch 2/3 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 3/3 attempt 1/2 candidates=5 | prompt_chars=14218
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 14218 characters (~3555 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=316
+[OLLAMA] streaming... elapsed=60s | received_chars=599
+[OLLAMA] prompt_tokens=2884 | generated_tokens=217 | done_reason=stop
+[OLLAMA] total=175.9s (model load 0.0s) | prompt 106.4s @ 27 tok/s | generation 69.4s @ 3.1 tok/s
+[OLLAMA] stream_chunks=217 | stream_elapsed=69.39s
+[ATT&CK] batch 3/3 attempt 1: accepted=5/5 | remaining=0
+[OK] extraction details saved: debug\final_pipeline\final\N01\extraction.json
+[EXTRACT] ATT&CK evaluated=15/15 | model_supported=4 | accepted_supported=3
+[DRAFT] objects by type: attack-pattern=3, report=1
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1588.002", "supported": true, "used_by": "", "evidence": "These companies typically have their own threat intelligence teams working around the clock to profile adversaries and understand the tools the
+
+========== INITIAL STIX DRAFT ==========
+{
+  "type": "bundle",
+  "id": "bundle--tmp-0",
+  "spec_version": "2.1",
+  "objects": [
+    {
+      "type": "report",
+      "id": "report--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-17T00:12:50Z",
+      "modified": "2026-10-17T00:12:50Z",
+      "name": "CrowdStrike Threat Intelligence Maturity Journey",
+      "published": "2026-10-17T00:12:50Z",
+      "report_types": [
+        "threat-report"
+      ],
+      "object_refs": []
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-17T00:12:50Z",
+      "modified": "2026-10-17T00:12:50Z",
+      "name": "Impersonation",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1656",
+          "url": "https://attack.mitre.org/techniques/T1656/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-2",
+      "spec_version": "2.1",
+      "created": "2026-10-17T00:12:50Z",
+      "modified": "2026-10-17T00:12:50Z",
+      "name": "Credentials",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1589.001",
+          "url": "https://attack.mitre.org/techniques/T1589/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-3",
+      "spec_version": "2.1",
+      "created": "2026-10-17T00:12:50Z",
+      "modified": "2026-10-17T00:12:50Z",
+      "name": "Artificial Intelligence",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1588.007",
+          "url": "https://attack.mitre.org/techniques/T1588/007/"
+        }
+      ]
+    }
+  ]
+}
+
+[5] Assigning deterministic UUIDv5 IDs and rewriting references...
+========== ID MAPPING ==========
+report--tmp-1 -> report--f28275e5-8b49-52fd-8544-cbd0b6ad07b4 [replaced]
+attack-pattern--tmp-1 -> attack-pattern--bb02b6de-b6cc-5bd1-9591-e88d59259288 [replaced]
+attack-pattern--tmp-2 -> attack-pattern--c523e99f-f84e-55dc-8a7f-a3e3a7b50b81 [replaced]
+attack-pattern--tmp-3 -> attack-pattern--a51ca5c9-d82b-50a5-bdc5-1b6b01ee9046 [replaced]
+
+[6] Running deterministic normalization/post-processing...
+Normalization changes:
+  [FIX] report--f28275e5-8b49-52fd-8544-cbd0b6ad07b4: rebuilt object_refs with 3 non-report object IDs.
+
+[7] Running layered STIX validation...
+
+========== INITIAL VALIDATION ==========
+Overall       : VALID
+Golden Schema : PASS
+ID / Refs     : PASS
+Project Rules : PASS
+stix2 Library : PASS (allow_custom=True)
+Patterns      : PASS
+
+[8] Validation passed directly; finalizing STIX...
+[OK] VALID_DIRECT: H:\CTI-Phase2-v2\debug\final_pipeline\final\N01\4-steps-to-mature-your-threat-intelligence-program--crowdstrike__99f85d4557_stix.json

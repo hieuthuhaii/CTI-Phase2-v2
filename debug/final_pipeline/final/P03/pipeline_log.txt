@@ -1,0 +1,300 @@
+
+============================================================================
+PROCESSING: 5000-phishing-pdfs-on-260-domains__2e752cede0.txt
+============================================================================
+
+[1] Loading CTI report...
+[OK] Characters: 4761
+
+[2] Extracting entities...
+{
+  "domains": [],
+  "ips": [],
+  "hashes": {
+    "md5": [],
+    "sha1": [],
+    "sha256": []
+  },
+  "registry_keys": [],
+  "file_names": []
+}
+
+[3] Retrieving MITRE ATT&CK context (top_k=3)...
+
+========== RAG CONTEXT ==========
+[RAG GROUNDING RULES]
+ATT&CK entries below are retrieval CANDIDATES; similarity is not evidence.
+Create an attack-pattern only if the ORIGINAL CTI REPORT itself shows the behaviour. Never create threat actors, malware, tools or campaigns from this context.
+via=direct: the report text matched the technique's own definition. via=relationship: it matched an ATT&CK procedure example that uses the technique (weaker, contextual). source_name is masked on purpose.
+
+[ATTACK PATTERNS]
+{"type":"attack-pattern","technique_id":"T1589.001","name":"Credentials","via":"direct","matched_chunk":10,"matched_field":"description","similarity":0.996,"evidence":"This capability significantly increases the probability of success for unauthorized access attempts using credentials harvested via infostealer logs, further...","definition":"Adversaries may gather credentials that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1587.001","name":"Malware","via":"direct","matched_chunk":8,"matched_field":"name","similarity":0.983,"evidence":"The cybersecurity company further found that Lumma Stealer logs are being shared for free on a relatively new hacking forum called Leaky[.]pro that went...","definition":"Adversaries may develop malware and malware components that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1588.001","name":"Malware","via":"direct","matched_chunk":9,"matched_field":"name","similarity":0.974,"evidence":"In early 2024, the malware operators announced an integration with a Golang-based proxy malware named GhostSocks.","definition":"Adversaries may buy, steal, or download malware that can be used during targeting. Malicious software can include payloads, droppers, post-compromise tools, backdoors, packers, and C2 protocols."}
+{"type":"attack-pattern","technique_id":"T1204.002","name":"Malicious File","via":"both","matched_chunk":7,"matched_field":"name","similarity":0.971,"evidence":"\"Malicious links and infected files are often disguised in [YouTube] videos, comments, or descriptions,\" Silent Push said.","definition":"An adversary may rely upon a user opening a malicious file in order to gain execution. Users may be subjected to social engineering to get them to open a file that will lead to code execution."}
+{"type":"attack-pattern","technique_id":"T1005","name":"Data from Local System","via":"relationship","matched_chunk":8,"matched_field":"relationship.description","similarity":0.999,"evidence":"Lumma Stealer is a fully-featured crimeware solution that's offered for sale under the malware-as-a-service (MaaS) model, giving a way for cybercriminals to...","definition":"Adversaries may search local system sources, such as file systems, configuration files, local databases, virtual machine files, or process memory, to find files of interest and sensitive data prior..."}
+{"type":"attack-pattern","technique_id":"T1059.007","name":"JavaScript","via":"relationship","matched_chunk":12,"matched_field":"relationship.description","similarity":0.999,"evidence":"\"The attacks were highly personalized, including non-public information, and the initial JavaScript would try to invoke a debugger breakpoint if it were being...","definition":"Adversaries may abuse various implementations of JavaScript for execution."}
+{"type":"attack-pattern","technique_id":"T1204.001","name":"Malicious Link","via":"relationship","matched_chunk":2,"matched_field":"relationship.description","similarity":0.999,"evidence":"\"The attacker uses SEO to trick victims into visiting the pages by clicking on malicious search engine results,\" security researcher Jan Michael Alcantara said...","definition":"An adversary may rely upon a user clicking a malicious link in order to gain execution. Users may be subjected to social engineering to get them to click on a link that will lead to code execution."}
+{"type":"attack-pattern","technique_id":"T1059.001","name":"PowerShell","via":"relationship","matched_chunk":2,"matched_field":"relationship.description","similarity":0.999,"evidence":"...most phishing pages focus on stealing credit card information, some PDF files contain fake CAPTCHAs that trick victims into executing malicious PowerShell...","definition":"Adversaries may abuse PowerShell commands and scripts for execution. PowerShell is a powerful interactive command-line interface and scripting environment included in the Windows operating system."}
+{"type":"attack-pattern","technique_id":"T1090","name":"Proxy","via":"relationship","matched_chunk":9,"matched_field":"relationship.description","similarity":0.998,"evidence":"In early 2024, the malware operators announced an integration with a Golang-based proxy malware named GhostSocks.","definition":"Adversaries may use a connection proxy to direct network traffic between systems or act as an intermediary for network communications to a command and control server to avoid direct connections to..."}
+{"type":"attack-pattern","technique_id":"T1584.001","name":"Domains","via":"relationship","matched_chunk":1,"matched_field":"relationship.description","similarity":0.997,"evidence":"...researchers have uncovered a widespread phishing campaign that uses fake CAPTCHA images shared via PDF documents hosted on Webflow's content delivery network...","definition":"Adversaries may hijack domains and/or subdomains that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1059.011","name":"Lua","via":"relationship","matched_chunk":8,"matched_field":"relationship.description","similarity":0.996,"evidence":"The cybersecurity company further found that Lumma Stealer logs are being shared for free on a relatively new hacking forum called Leaky[.]pro that went...","definition":"Adversaries may abuse Lua commands and scripts for execution. Lua is a cross-platform scripting and programming language primarily designed for embedded use in applications."}
+{"type":"attack-pattern","technique_id":"T1036","name":"Masquerading","via":"relationship","matched_chunk":1,"matched_field":"relationship.description","similarity":0.995,"evidence":"Netskope Threat Labs said it discovered 260 unique domains hosting 5,000 phishing PDF files that redirect victims to malicious websites.","definition":"Adversaries may attempt to manipulate features of their artifacts to make them appear legitimate or benign to users and/or security tools."}
+{"type":"attack-pattern","technique_id":"T1598.003","name":"Spearphishing Link","via":"relationship","matched_chunk":1,"matched_field":"relationship.description","similarity":0.995,"evidence":"Netskope Threat Labs said it discovered 260 unique domains hosting 5,000 phishing PDF files that redirect victims to malicious websites.","definition":"Adversaries may send spearphishing messages with a malicious link to elicit sensitive information that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1583.001","name":"Domains","via":"relationship","matched_chunk":3,"matched_field":"relationship.description","similarity":0.994,"evidence":"Of the 260 domains identified to host the fake PDFs, a majority of them are related to Webflow, followed by those related to GoDaddy, Strikingly, Wix, and...","definition":"Adversaries may acquire domains that can be used during targeting. Domain names are the human readable names used to represent one or more IP addresses."}
+{"type":"attack-pattern","technique_id":"T1566","name":"Phishing","via":"relationship","matched_chunk":3,"matched_field":"relationship.description","similarity":0.988,"evidence":"The phishing campaign is estimated to have affected more than 1,150 organizations and more than 7,000 users since the second half of 2024, with the attacks...","definition":"Adversaries may send phishing messages to gain access to victim systems. All forms of phishing are electronically delivered social engineering. Phishing can be targeted, known as spearphishing."}
+{"type":"attack-pattern","technique_id":"T1059.003","name":"Windows Command Shell","via":"relationship","matched_chunk":5,"matched_field":"relationship.description","similarity":0.987,"evidence":"...page that employs the ClickFix technique to deceive the victim into running an MSHTA command that executes the stealer malware by means of a PowerShell script.","definition":"Adversaries may abuse the Windows command shell for execution. The Windows command shell (cmd) is the primary command prompt on Windows systems."}
+{"type":"attack-pattern","technique_id":"T1078.002","name":"Domain Accounts","via":"relationship","matched_chunk":10,"matched_field":"relationship.description","similarity":0.981,"evidence":"...attackers can bypass geographic restrictions and IP-based integrity checks, particularly those enforced by financial institutions and other high-value targets.","definition":"Adversaries may obtain and abuse credentials of a domain account as a means of gaining Initial Access, Persistence, Privilege Escalation, or Defense Evasion."}
+{"type":"attack-pattern","technique_id":"T1555.003","name":"Credentials from Web Browsers","via":"relationship","matched_chunk":10,"matched_field":"relationship.description","similarity":0.964,"evidence":"This capability significantly increases the probability of success for unauthorized access attempts using credentials harvested via infostealer logs, further...","definition":"Adversaries may acquire credentials from web browsers by reading files specific to the target browser."}
+
+[RELATIONSHIPS]
+[]
+
+[4] Generating INITIAL STIX draft...
+[EXTRACT] ATT&CK candidates=18 | batch_size=5 | batches=4
+[LLM] metadata extraction | prompt_chars=7764
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 7764 characters (~1942 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=364
+[OLLAMA] streaming... elapsed=60s | received_chars=778
+[OLLAMA] prompt_tokens=1634 | generated_tokens=286 | done_reason=stop
+[OLLAMA] total=164.3s (model load 0.0s) | prompt 82.4s @ 20 tok/s | generation 81.8s @ 3.5 tok/s
+[OLLAMA] stream_chunks=286 | stream_elapsed=81.8s
+[META] accepted: malware=1 actors=0 campaigns=0 iocs=0 links=0
+[LLM] ATT&CK batch 1/4 attempt 1/2 candidates=5 | prompt_chars=12269
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 12269 characters (~3068 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=343
+[OLLAMA] streaming... elapsed=60s | received_chars=719
+[OLLAMA] streaming... elapsed=90s | received_chars=1113
+[OLLAMA] streaming... elapsed=120s | received_chars=1512
+[OLLAMA] prompt_tokens=2662 | generated_tokens=421 | done_reason=stop
+[OLLAMA] total=224.9s (model load 0.0s) | prompt 96.9s @ 27 tok/s | generation 127.8s @ 3.3 tok/s
+[OLLAMA] stream_chunks=421 | stream_elapsed=127.84s
+[ATT&CK] batch 1/4 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 2/4 attempt 1/2 candidates=5 | prompt_chars=12409
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 12409 characters (~3103 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=364
+[OLLAMA] streaming... elapsed=60s | received_chars=748
+[OLLAMA] streaming... elapsed=90s | received_chars=1192
+[OLLAMA] streaming... elapsed=120s | received_chars=1622
+[OLLAMA] prompt_tokens=2642 | generated_tokens=428 | done_reason=stop
+[OLLAMA] total=230.0s (model load 0.0s) | prompt 96.8s @ 27 tok/s | generation 133.1s @ 3.2 tok/s
+[OLLAMA] stream_chunks=428 | stream_elapsed=133.08s
+[ATT&CK] batch 2/4 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 3/4 attempt 1/2 candidates=5 | prompt_chars=12421
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 12421 characters (~3106 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=403
+[OLLAMA] streaming... elapsed=60s | received_chars=804
+[OLLAMA] streaming... elapsed=90s | received_chars=1173
+[OLLAMA] streaming... elapsed=120s | received_chars=1529
+[OLLAMA] prompt_tokens=2685 | generated_tokens=432 | done_reason=stop
+[OLLAMA] total=230.7s (model load 0.0s) | prompt 97.1s @ 28 tok/s | generation 133.5s @ 3.2 tok/s
+[OLLAMA] stream_chunks=432 | stream_elapsed=133.55s
+[ATT&CK] batch 3/4 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 4/4 attempt 1/2 candidates=3 | prompt_chars=11383
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 11383 characters (~2846 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=415
+[OLLAMA] streaming... elapsed=60s | received_chars=709
+[OLLAMA] prompt_tokens=2406 | generated_tokens=199 | done_reason=stop
+[OLLAMA] total=144.6s (model load 0.0s) | prompt 84.4s @ 28 tok/s | generation 60.0s @ 3.3 tok/s
+[OLLAMA] stream_chunks=199 | stream_elapsed=60.03s
+[ATT&CK] batch 4/4 attempt 1: accepted=3/3 | remaining=0
+[OK] extraction details saved: debug\final_pipeline\final\P03\extraction.json
+[EXTRACT] ATT&CK evaluated=18/18 | model_supported=13 | accepted_supported=8
+[DRAFT] objects by type: attack-pattern=8, malware=1, report=1
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1598.003", "original_evidence_words": 26}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1583.001", "original_evidence_words": 27}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1059.003", "original_evidence_words": 34}
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "Leaky[.]pro", "belongs_to": "Lumma Stealer", "evidence": "The cybersecurity company further found that Lumma Stealer logs are being shared for free on a relatively new hacking forum called 
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "Lumma Stealer", "relationship": "uses", "target": "ClickFix", "evidence": "The addition of a SOCKS5 backconnect feature to existing Lumma infections, or any malware for that matter, is hig
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "Lumma Stealer", "relationship": "uses", "target": "MSHTA", "evidence": "The site masquerades as a fake CAPTCHA verification page that employs the ClickFix technique to deceive the victim i
+[REJECT] technique_decisions: evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1589.001", "supported": true, "used_by": "", "evidence": "steal credit card information, ultimately leading to the Lumma Stealer malware."}
+[REJECT] technique_decisions: T1588.001 requires evidence of developing or acquiring the capability; naming or using malware/tools is insufficient | {"technique_id": "T1588.001", "supported": true, "used_by": "", "evidence": "In early 2024, the malware operators announced an integration with a Golang-based proxy malware named GhostSocks."}
+[REJECT] technique_decisions: T1204.002 requires user-driven execution of a malicious file; the mere presence or automatic execution of a file is insufficient | {"technique_id": "T1204.002", "supported": true, "used_by": "", "evidence": "Malicious links and infected files are often disguised in [YouTube] videos, comments, or descriptions"}
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1584.001", "supported": true, "used_by": "", "evidence": "Cybersecurity researchers have uncovered a widespread phishing campaign that uses fake CAPTCHA images shared via PDF documents hosted on Webflo
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1059.011", "supported": true, "used_by": "", "evidence": "The site masquerades as a fake CAPTCHA verification page that employs the ClickFix technique to deceive the victim into running an MSHTA comman
+
+========== INITIAL STIX DRAFT ==========
+{
+  "type": "bundle",
+  "id": "bundle--tmp-0",
+  "spec_version": "2.1",
+  "objects": [
+    {
+      "type": "report",
+      "id": "report--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-16T20:50:34Z",
+      "modified": "2026-10-16T20:50:34Z",
+      "name": "Phishing Campaign Using Fake CAPTCHA PDFs",
+      "published": "2026-10-16T20:50:34Z",
+      "report_types": [
+        "threat-report"
+      ],
+      "object_refs": []
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-16T20:50:34Z",
+      "modified": "2026-10-16T20:50:34Z",
+      "name": "Lumma Stealer",
+      "is_family": false
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-16T20:50:34Z",
+      "modified": "2026-10-16T20:50:34Z",
+      "name": "Malware",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1587.001",
+          "url": "https://attack.mitre.org/techniques/T1587/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-2",
+      "spec_version": "2.1",
+      "created": "2026-10-16T20:50:34Z",
+      "modified": "2026-10-16T20:50:34Z",
+      "name": "JavaScript",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1059.007",
+          "url": "https://attack.mitre.org/techniques/T1059/007/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-3",
+      "spec_version": "2.1",
+      "created": "2026-10-16T20:50:34Z",
+      "modified": "2026-10-16T20:50:34Z",
+      "name": "PowerShell",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1059.001",
+          "url": "https://attack.mitre.org/techniques/T1059/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-4",
+      "spec_version": "2.1",
+      "created": "2026-10-16T20:50:34Z",
+      "modified": "2026-10-16T20:50:34Z",
+      "name": "Proxy",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1090",
+          "url": "https://attack.mitre.org/techniques/T1090/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-5",
+      "spec_version": "2.1",
+      "created": "2026-10-16T20:50:34Z",
+      "modified": "2026-10-16T20:50:34Z",
+      "name": "Masquerading",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1036",
+          "url": "https://attack.mitre.org/techniques/T1036/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-6",
+      "spec_version": "2.1",
+      "created": "2026-10-16T20:50:34Z",
+      "modified": "2026-10-16T20:50:34Z",
+      "name": "Spearphishing Link",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1598.003",
+          "url": "https://attack.mitre.org/techniques/T1598/003/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-7",
+      "spec_version": "2.1",
+      "created": "2026-10-16T20:50:34Z",
+      "modified": "2026-10-16T20:50:34Z",
+      "name": "Domains",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1583.001",
+          "url": "https://attack.mitre.org/techniques/T1583/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-8",
+      "spec_version": "2.1",
+      "created": "2026-10-16T20:50:34Z",
+      "modified": "2026-10-16T20:50:34Z",
+      "name": "Windows Command Shell",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1059.003",
+          "url": "https://attack.mitre.org/techniques/T1059/003/"
+        }
+      ]
+    }
+  ]
+}
+
+[5] Assigning deterministic UUIDv5 IDs and rewriting references...
+========== ID MAPPING ==========
+report--tmp-1 -> report--6f752d0f-0e40-5f2a-9ba7-9ba3ca979e98 [replaced]
+malware--tmp-1 -> malware--3f661b71-29c6-5fe9-aab8-7cf79852135b [replaced]
+attack-pattern--tmp-1 -> attack-pattern--18e81a56-26f6-5e39-817e-3b0eef5b5930 [replaced]
+attack-pattern--tmp-2 -> attack-pattern--32b2271f-6682-5444-af1b-21e9c3d8ee63 [replaced]
+attack-pattern--tmp-3 -> attack-pattern--dd4ad494-d3bb-53f4-9f32-9972f6c563a3 [replaced]
+attack-pattern--tmp-4 -> attack-pattern--98a0bfb5-949d-5d8f-a49a-eb4faeff785a [replaced]
+attack-pattern--tmp-5 -> attack-pattern--9f059af0-5cf4-567c-ac02-7551f4264226 [replaced]
+attack-pattern--tmp-6 -> attack-pattern--a3fa4a85-4f87-52c9-aece-e69bbc406715 [replaced]
+attack-pattern--tmp-7 -> attack-pattern--1fd9c6c5-deff-5883-bbc5-5b9ca8279741 [replaced]
+attack-pattern--tmp-8 -> attack-pattern--6207e7ec-476d-5aef-b125-9554516b1c89 [replaced]
+
+[6] Running deterministic normalization/post-processing...
+Normalization changes:
+  [FIX] report--6f752d0f-0e40-5f2a-9ba7-9ba3ca979e98: rebuilt object_refs with 9 non-report object IDs.
+
+[7] Running layered STIX validation...
+
+========== INITIAL VALIDATION ==========
+Overall       : VALID
+Golden Schema : PASS
+ID / Refs     : PASS
+Project Rules : PASS
+stix2 Library : PASS (allow_custom=True)
+Patterns      : PASS
+
+[8] Validation passed directly; finalizing STIX...
+[OK] VALID_DIRECT: H:\CTI-Phase2-v2\debug\final_pipeline\final\P03\5000-phishing-pdfs-on-260-domains__2e752cede0_stix.json

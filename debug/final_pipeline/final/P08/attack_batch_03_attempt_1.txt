@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1090",
+      "evidence": "COFFProxy, a Golang backdoor that supports commands for tunneling traffic, executing commands, managing files, and delivering additional payloads.",
+      "shows": "adversaries may use a connection proxy to direct network traffic between systems or act as an intermediary for network communications",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1132.001",
+      "evidence": "VtChatter, a tool that uses Base64-encoded comments to a text file hosted on VirusTotal as a two-way C2 channel every two hours.",
+      "shows": "adversaries may encode data with a standard data encoding system to make the content of command and control traffic more difficult to detect",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1204.002",
+      "evidence": "...intrusion detected in December 2024, the threat actors sent a spear-phishing email containing a RAR archive that, in turn, included a Windows Shortcut (LNK)...",
+      "shows": "an adversary may rely upon a user opening a malicious file in order to gain execution",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1041",
+      "evidence": "\"In addition, the grouping exfiltrates data through Yandex's cloud storage.",
+      "shows": "adversaries may steal data by exfiltrating it over an existing command and control channel",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1530",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    }
+  ]
+}
