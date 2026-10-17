@@ -154,6 +154,17 @@ def looks_like_file_name(value: str) -> bool:
     return bool(match) and match.group(1).lower() in FILE_EXTENSIONS and "/" not in value
 
 
+_HASH_LIKE = re.compile(r"^[0-9a-fA-F]{32}$|^[0-9a-fA-F]{40}$|^[0-9a-fA-F]{64}$")
+
+
+def looks_like_ioc_value(name: str, entities: Dict[str, Any]) -> bool:
+    """True when a proposed entity NAME is really an observable (hash, IP, extracted IoC)."""
+    value = refang(name.strip()).lower()
+    if _HASH_LIKE.match(value) or re.fullmatch(r"\d{1,3}(?:\.\d{1,3}){3}(?:/\d{1,2})?", value):
+        return True
+    return value in _ioc_index(entities)
+
+
 _VERSION_SUFFIX = re.compile(r"\s+v?\d+(?:\.\d+)*[a-z]?$", re.IGNORECASE)
 
 
@@ -519,6 +530,9 @@ def validate_metadata(
                 continue
             if name.lower() in GENERIC_NAMES or looks_like_file_name(name):
                 reject(key, item, "generic word or file name is not a named threat entity")
+                continue
+            if looks_like_ioc_value(name, entities):
+                reject(key, item, "an IoC value (hash, IP, domain) is not a malware/actor/campaign name")
                 continue
             if len(name) < 2 or name not in report_text:
                 reject(key, item, "name does not occur in report with exact spelling")

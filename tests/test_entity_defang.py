@@ -45,6 +45,16 @@ def test_metadata_accepts_defanged_ioc_grounded_on_surface_form():
     assert meta["iocs"][0]["path"] == "ipv4-addr:value"
 
 
+def test_ioc_value_is_not_a_malware_name():
+    h = "640c817722a4cd22251fcff100fdba167b7dfff885f36b5f64f2d59c52514180"
+    report = f"The /tmp/cache miner ({h}) is XMRig, seen at 47.253.138[.]43."
+    entities = extract_entities(report)
+    form = {"report_name": "x", "threat_actors": [], "campaigns": [], "iocs": [], "links": [],
+            "malware": [{"name": h}, {"name": "47.253.138.43"}, {"name": "XMRig"}]}
+    meta, rejections, _ = er.validate_metadata(form, report, entities)
+    assert [m["name"] for m in meta["malware"]] == ["XMRig"], rejections
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     failed = 0
