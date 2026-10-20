@@ -78,6 +78,9 @@ def test_hex_string_without_hash_context_is_not_a_file_ioc():
     real = "540c91d46a1aa2bb306f9cc15b93bdab6c4784047d64b95561cf2759368d3d1d"
     report = "\n".join([
         f"The sample with a SHA-256 hash of {real} was reverse engineered.",
+        "C&C is HTTPS based.",
+        "The initial beacon is called a handshake by the malware.",
+        "The handshake is used to do a key exchange with the C&C server.",
         "Commands:",
         "- heartbeat - new expiration time",
         f'- sig - used in a signature check with an encrypted string ("{sig}" in the analyzed sample)',
