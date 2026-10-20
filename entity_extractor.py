@@ -25,7 +25,7 @@ from typing import Dict, Iterable, List
 # Domains and IPv4 match either a plain or a defanged dot; the extracted value is
 # always refanged (STIX patterns need the real value), and the surface form found
 # in the report is kept in "defanged_forms" so evidence can still be grounded.
-DOT = r"(?:\.|\[\.\]|\(\.\)|\{\.\}|\[dot\]|\(dot\))"
+DOT = r"(?:\\\.|\.|\[\.\]|\(\.\)|\{\.\}|\[dot\]|\(dot\))"
 
 DOMAIN_PATTERN = re.compile(
     rf"\b(?:[a-zA-Z0-9-]+{DOT})+"
@@ -42,8 +42,17 @@ IPV4_PATTERN = re.compile(
     r"(?![\w]|\.\d)"
 )
 
+# URLs, plain or defanged (hxxp, [:], [://], escaped or bracketed dots).  Stops at
+# whitespace, quotes, table pipes and closing brackets.
+URL_PATTERN = re.compile(
+    r"\b(?:hxxps?|https?)(?:://|\[://\]|\[:\]//)"
+    r"[^\s\"'<>|)\]]+",
+    re.IGNORECASE,
+)
+
 _REFANG_RULES = (
-    (re.compile(r"\[\.\]|\(\.\)|\{\.\}|\[dot\]|\(dot\)", re.IGNORECASE), "."),
+    (re.compile(r"\[\.\]|\(\.\)|\{\.\}|\[dot\]|\(dot\)|\\\.", re.IGNORECASE), "."),
+    (re.compile(r"\[://\]"), "://"),
     (re.compile(r"\[:\]"), ":"),
     (re.compile(r"\[@\]|\[at\]", re.IGNORECASE), "@"),
     (re.compile(r"\bhxxp(s?)", re.IGNORECASE), r"http\1"),
@@ -183,6 +192,7 @@ def extract_entities(text: str) -> Dict:
             },
             "registry_keys": [],
             "file_names": [],
+            "urls": [],
             "defanged_forms": {},
         }
 
@@ -193,6 +203,11 @@ def extract_entities(text: str) -> Dict:
         text,
         defanged_forms,
     )
+
+    urls = [
+        url.rstrip(".,;:")
+        for url in _findall_refanged(URL_PATTERN, text, defanged_forms)
+    ]
 
     ips = _findall_refanged(
         IPV4_PATTERN,
@@ -228,6 +243,7 @@ def extract_entities(text: str) -> Dict:
     return {
         "domains": domains,
         "ips": ips,
+        "urls": urls,
         "hashes": {
             "md5": md5,
             "sha1": sha1,

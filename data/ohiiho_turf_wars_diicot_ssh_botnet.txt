@@ -1,0 +1,230 @@
+# Turf Wars at Scale: Botnets Fighting for the Same Servers
+
+- **Source:** OHIIHO Research
+- **URL:** https://research.ohiiho.com/reports/2026-05-turf-wars-diicot-ssh-botnet/
+- **Published:** 2026-05-04
+- **Observation window:** 2026-04-30 00:36 UTC – 2026-05-02 11:16 UTC
+- **Tags:** ssh-botnet, cryptomining, diicot, threat-intel, infrastructure
+- **Purpose:** Raw CTI report input for Phase 2 (candidate ATT&CK technique retrieval/mapping)
+- **Preparation note:** Main article text transcribed from the publicly accessible source page. The source's IOC CSV is linked separately and is not embedded in this file. Preserve this as source text; do not treat inferred ATT&CK mappings as source facts.
+
+## Executive summary
+
+42 post-auth payload deployments from 13 coordinated IPs on AS51396 over 58 hours. The eviction script that precedes each install maps the contested-infrastructure reality: Diicot self-eviction, XMRig, CNRig, Rete, and Kinsing artifacts competing on the same pools of exposed servers.
+
+A botnet that exposes its competitors through its own eviction logic.
+
+During a 58-hour observation window, sensors observed a cryptomining botnet compromise internet-exposed servers already occupied by rival miners, remove rival implants, kill competing miners, and deploy its own loader/payload pair.
+
+The interesting part is not just the miner. It is the eviction script: a compact map of the malware ecosystem already present on internet-exposed servers — `Opera`, `xmrig`, `cnrig`, `java`, `/tmp/.diicot`, `/var/tmp/.update-logs/`, and `/dev/shm/rete*`. This is what commodity botnets look like when the target is not greenfield territory, but contested infrastructure.
+
+### Observation summary
+
+- Observation window: 2026-04-30 → 2026-05-02
+- Primary signal: 42 post-auth sessions from 13 IPs running the same eviction + miner-deploy playbook
+- Core finding: the botnet removes rival miners before deploying its own payload
+- Defensive value: high-signal eviction patterns, source infrastructure, hashes, and SSH command telemetry
+
+## Context: a documented family, still very much active
+
+The eviction pattern, naming conventions, and toolset described here are consistent with publicly documented Diicot behavior, a Romanian-origin threat actor documented by Wiz Research (December 2024), Darktrace, and The Hacker News / Kaspersky (April 2025) under the overlapping name Outlaw. The report uses “Diicot/Outlaw” to refer to a behavioral cluster, not a specific operator identity — multiple operators may share this toolchain.
+
+The binaries captured (`/tmp/cache`, SHA256 `640c817...`) were first submitted to VirusTotal in August 2025 and currently score 31/75 engines. They are not a new discovery. The third binary in the loader/payload pair (`3069a28...`) has not been indexed in any public malware database as of the report date; it may represent a variant or an updated loader that has not yet been submitted elsewhere.
+
+The article’s contribution is not attribution (that work was done in 2024–2025) but current infrastructure mapping and behavioral measurement: refreshed netblocks, updated eviction logic, brute-force conversion ratios, and confirmation that the campaign remains operational at meaningful volume 18 months after initial public documentation.
+
+## What we observed
+
+Over 58 hours (2026-04-30T00:36Z → 2026-05-02T11:16Z), sensors recorded 42 successful post-auth intrusion sessions from 13 coordinated IPs. Every successful deployment followed the same shape: authenticate, upload `/tmp/cache`, remove competing malware, drop a loader/payload pair into `/var/tmp/`, daemonize, clear shell history, disconnect.
+
+There was no interactive exploration and no manual troubleshooting. The sessions were short, deterministic, and repeatable. This was not an operator looking around. It was a dispatcher executing a playbook against infrastructure it expected to be contested.
+
+### Brute-force conversion
+
+The same 13 IPs generated 19,742 password attempts against the honeypot during this window, of which 189 succeeded — a 0.96% conversion rate. The credential pairs cycled match the standard top-100 SSH brute-force wordlists circulated in commodity-bot ecosystems (no targeting indicators observed; the same lists hit other tenants identically).
+
+All 189 logins authenticated successfully. The 78% gap is not in authentication, but in follow-on payload deployment. Of the 189 sessions, only 42 went on to run the kill chain described below; the other 147 logged in, did nothing observable, and disconnected. Candidate explanations: credential-validation passes feeding a separate dispatch queue, sessions handed off to another worker, or — most interesting from a defender’s perspective — silent honeypot fingerprinting before deployment.
+
+If the dispatcher checks for honeypot indicators (`virt-what`, `dmidecode` strings, sysctl footprints, network egress filters) before committing the loader, the 78% gap is exactly what would be expected to see from a flagged target. The report explicitly states that there is no direct evidence for this explanation; it is noted as an anomaly because it would materially change the assessment of the operator’s capabilities.
+
+| Source IP | Attempts | Success | Conversion |
+|---|---:|---:|---:|
+| 176.65.132[.]24 | 3,359 | 37 | 1.10% |
+| 45.156.87[.]99 | 3,300 | 24 | 0.73% |
+| 45.153.34[.]71 | 3,173 | 35 | 1.10% |
+| 192.109.200[.]237 | 1,961 | 20 | 1.02% |
+| 45.156.87[.]253 | 1,730 | 13 | 0.75% |
+| 8 other IPs | 6,219 | 60 | 0.96% |
+
+Conversion rates cluster tightly between 0.5% and 1.3% across all 13 nodes — consistent with a shared credential list and a shared dispatcher.
+
+## Infrastructure
+
+The 13 IPs cluster into four infrastructure groups. Eleven sit on AS51396, registered to Pfcloud UG (haftungsbeschränkt) in Germany, with sub-allocations advertised under two RIPE org-names: VMHeaven.io (NL) and Storm Industries (PFCLOUD-NET). Two outliers are hosted outside this AS51396-heavy footprint.
+
+| Block | RIPE org | Country / region | IPs noted |
+|---|---|---|---|
+| 45.156.87[.]0/24 | VMHeaven.io | NL | 99, 204, 253, 254 |
+| 45.153.34[.]0/24 | VMHeaven.io | NL | 71, 112 |
+| 176.65.132[.]0/24 | VMHeaven.io | DE | 17, 24 |
+| 192.109.200[.]0/24 | AS51396, no inetnum org | BG/NL | 78, 237 |
+| 176.65.139[.]0/24 | Storm Industries (PFCLOUD-NET) | LU | 95 |
+| 47.253.0[.]0/16 | Alibaba US Technology Co., Ltd. | HKG | 47.253.138[.]43 |
+| 171.244.0[.]0/16 | ISP-hosted | — | 171.244.38[.]3 |
+
+Pfcloud UG / VMHeaven.io is the dominant infrastructure in this observation — eleven nodes across four `/24` blocks, three countries (NL, DE, BG), one legal entity. The ASN is the same; the inetnum brand differs (VMHeaven.io vs. Storm Industries) but the upstream is identical.
+
+This footprint differs from the original Diicot infrastructure (`arhivehaceru[.]com`, `45.88.67[.]94`) documented in 2024. The operator has rotated hosting while keeping the same toolchain — a strong signal that public attribution succeeded only in burning IPs, not in disrupting operations.
+
+The Alibaba HKG node and an ISP-hosted node are the interesting outliers. An Alibaba Cloud IP may evade blocklists tuned specifically for bulletproof hosting providers; the ISP-hosted node sits on a mainstream telco allocation. The report assesses both as likely abused customer accounts rather than directly rented operator nodes, potentially providing redundancy if most of the fleet is taken down on AS51396.
+
+## The kill chain
+
+Each successful session runs the same five-stage sequence.
+
+### Stage 1 — SSH brute force
+
+Continuous credential attempts in 3–5-per-second bursts, cycling common pairs from a shared wordlist. Successful authentication triggers an immediate follow-on session.
+
+### Stage 2 — Payload delivery (SCP)
+
+Observed command signature:
+
+```text
+scp -qt "/tmp/cache"
+```
+
+The `-q` flag suppresses progress output; `-t` is the server-side mode triggered by the remote SCP. Binary properties: approximately 1 MB, static ELF x86-64, no section header, UPX-packed (per VirusTotal tagging), with a debug-environment detection flag.
+
+| File / role | SHA256 | Size | VirusTotal |
+|---|---|---:|---|
+| `/tmp/cache` miner | `640c817722a4cd22251fcff100fdba167b7dfff885f36b5f64f2d59c52514180` | ~1 MB | 31/75 (first seen Aug 2025) |
+| `/var/tmp/<random8>` loader | `5d900d297bd3a299b9a1f22dfeef5fedb6192dce0f03f0494aff9c27a384fa70` | 15.6 MB | 6/75 (first seen Apr 27 2026) |
+| `/var/tmp/<random8>` payload | `3069a2807dba34d1411de1150161047080cf630c106b6c406166a89b649f809d` | 12.1 MB | not indexed |
+
+Three binaries, three different ages, one shared distribution channel. The report says the 31/75 detection on `/tmp/cache` is consistent with a sample that has circulated long enough for AV vendors to triage but not long enough for a coordinated signature push. The 6/75 loader detection is recent; the third payload is worth submitting to AV vendors because it did not appear in public malware databases at the time of writing.
+
+### Stage 3 — Competitor eviction
+
+The eviction script is the report’s map: every path it deletes and every process it kills points to another operator’s current or previous foothold on the same host.
+
+Each session runs the same semicolon-separated one-liner in four moves: strip immutable and append-only attributes left by prior installs, wipe competitor and prior-install paths, kill competing miner processes, then clear the crontab and recreate its own working directory. The report publishes hunting patterns rather than a complete command line.
+
+Observed patterns:
+
+```text
+contains: chattr -iae + /var/tmp/.update-logs
+contains: chattr -iae + ~/.ssh/authorized_keys
+contains: rm -rf + /dev/shm/rete
+contains: rm -rf + /tmp/.diicot + /tmp/kuak
+contains: pkill + cnrig + xmrig
+contains: crontab -r + mkdir /var/tmp/Documents
+```
+
+Each target maps to a known family or project:
+
+| Eviction target | Family / project |
+|---|---|
+| `/dev/shm/.x`, `/dev/shm/rete*` | Rete-class memory-resident loaders |
+| `/tmp/.diicot`, `/tmp/kuak`, `/var/tmp/Documents/.diicot`, `/var/tmp/.update-logs/`, `Opera` (process name) | Diicot toolchain artifacts; script evicts a prior install of the same family |
+| `xmrig`, `xmrig.1`, `.black` | XMRig variants |
+| `cnrig` | CNRig (a UPX’d XMRig fork) |
+| `java` | JavaMiner / Kinsing-class loaders |
+
+The most interesting target is `Opera`. In Diicot documentation from 2024, `Opera` is the disguised name used for its own miner binary. The fact that the script kills `Opera` before deploying suggests either (a) the operator overrides previous self-deployments, or (b) a competing fork of the same toolchain is evicting the original. Both interpretations are consistent with an ecosystem of operators borrowing each other’s code.
+
+The `chattr -iae` calls before each delete handle immutable/append-only attributes that Diicot and others set to defend their installations. The script is engineered for hostile takeover, not a clean first-time deployment.
+
+### Stage 4 — Loader and payload daemonization
+
+Observed launch shape:
+
+```text
+cd /var/tmp && chmod 777 <PAYLOAD> && chmod 777 <LOADER> && \
+  ./<LOADER> <PAYLOAD> >/dev/null 2>&1 & disown
+```
+
+Both filenames are random eight-character alphanumeric strings, regenerated every session. Captured examples:
+
+```text
+./EkeDZmvO SijjVEiT
+./TsFmXshK SOeQvJRs
+./qGyKUjmR SGrFfyeg
+./VJSAvnbA reIOrvsr
+./XrobaiCl oztaUAfB
+```
+
+The pattern (`./LOADER PAYLOAD`, daemonized, `disown`-ed from the SSH session) is consistent across all 42 captures.
+
+### Stage 5 — Anti-forensics
+
+Observed cleanup command:
+
+```text
+history -c; rm -rf .bash_history ~/.bash_history
+```
+
+This is standard hygiene in the SSH brute-force botnet ecosystem. The report characterizes it as unsophisticated, but sufficient to defeat a casual shell-history check.
+
+## Density and timing
+
+42 sessions over 58 hours equals approximately 0.72 sessions/hour on average, with a peak of 3 sessions/hour (multiple times across both days). There is no circadian pattern; the operator runs at uniform intensity around the clock. Multiple IPs occasionally hit the same victim within minutes, consistent with either a shared job queue or two nodes racing each other to the same credential batch.
+
+Session duration from authentication to disconnect varies. Median: 154 seconds; mean: 230 seconds (approximately 3.8 minutes); p90: 285 seconds; p95: 877 seconds. The longest session ran for approximately 39 minutes and was considered likely an outlier where a process kill or filesystem operation hung. The shortest, 9 seconds, was an eviction shortcut where the script exits early on a host already free of competitor binaries. Most sessions complete in 2–3 minutes.
+
+## What’s new versus prior public reporting
+
+| Aspect | Prior reporting (2024–2025) | Observation (Apr–May 2026) |
+|---|---|---|
+| Hosting | `arhivehaceru[.]com`, `45.88.67[.]94` | AS51396 (Pfcloud UG / VMHeaven.io / Storm Industries) — 11 IPs across four `/24`s |
+| Geography | NL-centric | NL + DE + BG + LU (same AS), plus two out-of-AS outliers (HKG, ISP-hosted) |
+| VT detection of `/tmp/cache` | Not benchmarked publicly | 31/75 |
+| Loader generation | Not documented | New 6/75 loader (`5d900d29...`), unindexed payload (`3069a28...`) |
+| Eviction list | Rete + XMRig + CNRig + Opera | Same plus Java miner, same Opera/Diicot self-eviction |
+| Active as of | 2024–2025 public reporting | Confirmed active April–May 2026 |
+
+The major update is scale and conversion: approximately 20,000 brute-force attempts → approximately 190 logins → approximately 40 monetized sessions across 13 nodes in 58 hours. The report estimates bulletproof VPS rental on AS51396 at roughly 5–10 EUR per node per month, making 13 nodes approximately a 100 EUR monthly infrastructure budget. It does not have direct yield data, but considers the conversion ratio high enough for the hosting economics to be plausible even at low miner yield.
+
+## Scope of this analysis
+
+This is a behavioral characterization of the SSH-layer kill chain observed. Three things are deliberately not covered:
+
+- C2 / phone-home destinations of the loader (the random eight-character binary in `/var/tmp/`). Static analysis of the loader is ongoing; C2 details may follow in a separate post. The SSH-layer eviction script captured here does not embed C2 endpoints.
+- Monero wallet / pool used by the deployed miner. Without dynamic analysis of the running payload, wallet addresses or mining-pool URLs cannot be extracted. The report cautions that reporting wallets without verification is a common source of false attribution in cryptomining threat intelligence.
+- Operator identity beyond the family signature. “Diicot/Outlaw” is treated as a behavioral cluster, not a specific operator.
+
+## Indicators of compromise
+
+| Indicator | Type | Context |
+|---|---|---|
+| `640c817722a4cd22251fcff100fdba167b7dfff885f36b5f64f2d59c52514180` | SHA256 | `/tmp/cache` miner (31/75 VT) |
+| `5d900d297bd3a299b9a1f22dfeef5fedb6192dce0f03f0494aff9c27a384fa70` | SHA256 | `/var/tmp/` loader (6/75 VT) |
+| `3069a2807dba34d1411de1150161047080cf630c106b6c406166a89b649f809d` | SHA256 | `/var/tmp/` payload (not in VT at report time) |
+| `scp -qt "/tmp/cache"` | SSH exec literal | SCP upload signature |
+| `pkill Opera; rm -rf xmrig .diicot .black Opera` | Shell pattern | Eviction script fingerprint |
+| `chattr -iae /var/tmp/Documents/.diicot` | Shell pattern | Immutable-attribute strip on prior Diicot install |
+| `./[8-alnum] [8-alnum] >/dev/null 2>&1 & disown` | Execution pattern | Loader launch |
+| `history -c; rm -rf .bash_history ~/.bash_history` | Shell pattern | Post-install cleanup |
+| AS51396 (Pfcloud UG) — `45.156.87[.]0/24`, `45.153.34[.]0/24`, `176.65.132[.]0/24`, `192.109.200[.]0/24`, `176.65.139[.]0/24` | ASN / IP ranges | 2026 campaign infrastructure |
+| `47.253.138[.]43` (Alibaba HKG), `171.244.38[.]3` (ISP-hosted) | IPs | Out-of-AS redundancy nodes |
+
+## Defensive notes
+
+- Watch for `chattr -iae` followed by `rm -rf` on `/var/tmp/.update-logs/` or `/var/tmp/Documents/`: the report describes this as the eviction prologue, and says no legitimate workload runs it. An auditd watch on these paths is expected to have a very low false-positive rate.
+- Consider blocking AS51396 only if the environment has no NL/DE/BG/LU hosting requirements. The report states that 11 of 13 attacker IPs sit there and argues the impact of a targeted ASN block may be easier to contain than a successful Diicot installation.
+- Alert on `scp -qt "/tmp/cache"` in SSH exec logs; the report describes it as a near-zero-false-positive filename signature on real workloads.
+- Watch the loader-launch pattern: `cd /var/tmp && chmod 777 <8-alnum> && chmod 777 <8-alnum> && ./[8-alnum] [8-alnum] >/dev/null 2>&1 & disown`. The report argues legitimate software does not normally produce two random eight-character executables in `/var/tmp` and execute them as `./X Y`.
+- Rate-limit SSH brute force per source IP. The report estimates around 3,000 attempts per node over 58 hours; even modest per-IP throttling can reduce the economics of the attack.
+
+## References cited by the source
+
+- Wiz Research, “Diicot: An Emerging Romanian Threat Actor,” December 2024: https://www.wiz.io/blog/diicot-threat-group-malware-campaign
+- Darktrace, “Tracking Diicot: An Emerging Romanian Threat Actor”: https://www.darktrace.com/blog/tracking-diicot-an-emerging-romanian-threat-actor
+- The Hacker News, “Outlaw Group Uses SSH Brute-Force to Deploy Cryptojacking Malware,” April 2025: https://thehackernews.com/2025/04/outlaw-group-uses-ssh-brute-force-to.html
+- Hackread, “Diicot Hackers Target SSH Servers with Brute-Force Malware,” 2024: https://hackread.com/diicot-hackers-ssh-servers-brute-force-malware/
+- MITRE ATT&CK T1098.004, Account Manipulation: https://attack.mitre.org/techniques/T1098/004/
+- MITRE ATT&CK T1496, Resource Hijacking: https://attack.mitre.org/techniques/T1496/
+
+## Source-linked detection content
+
+The source page links a separate CSV detection pack: `IOC2026-05-turf-wars-diicot-ssh-botnet.csv`. Retrieve that CSV separately if Phase 2 requires a machine-readable IOC list. Source page: https://research.ohiiho.com/reports/2026-05-turf-wars-diicot-ssh-botnet/

@@ -55,6 +55,24 @@ def test_ioc_value_is_not_a_malware_name():
     assert [m["name"] for m in meta["malware"]] == ["XMRig"], rejections
 
 
+def test_escaped_dot_domains_and_urls():
+    e = extract_entities(r"C&C: hxxps://gariloy\.com and hxxp://liqui-technik\.com/about/x-y; IOC centralbancshares\.com")
+    assert e["domains"] == ["gariloy.com", "liqui-technik.com", "centralbancshares.com"], e["domains"]
+    assert e["urls"] == ["https://gariloy.com", "http://liqui-technik.com/about/x-y"], e["urls"]
+
+
+def test_publisher_domain_is_not_an_ioc():
+    report = ("SOURCE_URL: https://www.proofpoint.com/uk/blog/x\n"
+              r"The C&C URLs were hxxps://gariloy\.com in the analyzed sample.")
+    entities = extract_entities(report)
+    form = {"report_name": "x", "malware": [], "threat_actors": [], "campaigns": [], "links": [],
+            "iocs": [{"value": "www.proofpoint.com", "evidence": "SOURCE_URL: https://www.proofpoint.com/uk/blog/x"},
+                     {"value": "https://gariloy.com", "evidence": r"The C&C URLs were hxxps://gariloy\.com in the analyzed sample."}]}
+    meta, rejections, _ = er.validate_metadata(form, report, entities)
+    assert [i["value"] for i in meta["iocs"]] == ["https://gariloy.com"], rejections
+    assert meta["iocs"][0]["path"] == "url:value"
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     failed = 0

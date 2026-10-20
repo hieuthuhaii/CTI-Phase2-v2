@@ -154,6 +154,23 @@ def looks_like_file_name(value: str) -> bool:
     return bool(match) and match.group(1).lower() in FILE_EXTENSIONS and "/" not in value
 
 
+_SOURCE_LINE_RE = re.compile(
+    r"^[\s\-*]*(?:\*\*)?(?:source[_ ]url|url|source)(?:\*\*)?\s*:\s*(?:\*\*)?\s*(https?://\S+)",
+    re.IGNORECASE | re.MULTILINE,
+)
+
+
+def _host(value: str) -> str:
+    text = refang(str(value or "")).strip().lower()
+    text = re.sub(r"^[a-z]+://", "", text).split("/")[0].split(":")[0]
+    return text[4:] if text.startswith("www.") else text
+
+
+def publisher_hosts(report_text: str) -> set:
+    """Hosts of the report's own source/URL header lines: the publisher, never an IoC."""
+    return {_host(url) for url in _SOURCE_LINE_RE.findall(report_text or "")}
+
+
 _HASH_LIKE = re.compile(r"^[0-9a-fA-F]{32}$|^[0-9a-fA-F]{40}$|^[0-9a-fA-F]{64}$")
 
 
@@ -580,6 +597,9 @@ def validate_metadata(
         path, original = match
         if path == "domain-name:value" and original.lower().lstrip("www.") in BENIGN_DOMAINS:
             reject("iocs", item, "generic hosting/platform domain is not accepted as IOC")
+            continue
+        if path in ("domain-name:value", "url:value") and _host(original) in publisher_hosts(report_text):
+            reject("iocs", item, "the report publisher's own domain/URL is not an IOC")
             continue
 
         # The report may write the IoC defanged: ground evidence on any surface form.
