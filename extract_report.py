@@ -171,6 +171,27 @@ def publisher_hosts(report_text: str) -> set:
     return {_host(url) for url in _SOURCE_LINE_RE.findall(report_text or "")}
 
 
+_HASH_CUE_RE = re.compile(r"\b(?:sha-?(?:1|256|512)|md5|hash(?:es)?|ssdeep|imphash)\b", re.IGNORECASE)
+HASH_CONTEXT_LINES = 3
+
+
+def hash_has_context(report_text: str, value: str) -> bool:
+    """
+    A 32/40/64-hex string is a FILE HASH only where the report says so: a hash cue
+    (SHA-256, MD5, hash, ...) on the same line or within the HASH_CONTEXT_LINES
+    lines above (list headings, IoC table rows).  Keys, signature-check strings and
+    other hex blobs that merely look like hashes are not file IoCs.
+    """
+    lines = (report_text or "").splitlines()
+    needle = value.lower()
+    for index, line in enumerate(lines):
+        if needle in line.lower():
+            window = lines[max(index - HASH_CONTEXT_LINES, 0): index + 1]
+            if any(_HASH_CUE_RE.search(item) for item in window):
+                return True
+    return False
+
+
 _HASH_LIKE = re.compile(r"^[0-9a-fA-F]{32}$|^[0-9a-fA-F]{40}$|^[0-9a-fA-F]{64}$")
 
 
@@ -600,6 +621,9 @@ def validate_metadata(
             continue
         if path in ("domain-name:value", "url:value") and _host(original) in publisher_hosts(report_text):
             reject("iocs", item, "the report publisher's own domain/URL is not an IOC")
+            continue
+        if path.startswith("file:hashes") and not hash_has_context(report_text, original):
+            reject("iocs", item, "hex string is not described as a file hash in the report (no SHA/MD5/hash context)")
             continue
 
         # The report may write the IoC defanged: ground evidence on any surface form.

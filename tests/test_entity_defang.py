@@ -73,6 +73,22 @@ def test_publisher_domain_is_not_an_ioc():
     assert meta["iocs"][0]["path"] == "url:value"
 
 
+def test_hex_string_without_hash_context_is_not_a_file_ioc():
+    sig = "e8cbd40fda2500cd496b55df43402d8ed077b8cd965701a205c17f2b0389fce1"
+    real = "540c91d46a1aa2bb306f9cc15b93bdab6c4784047d64b95561cf2759368d3d1d"
+    report = "\n".join([
+        f"The sample with a SHA-256 hash of {real} was reverse engineered.",
+        "Commands:",
+        "- heartbeat - new expiration time",
+        f'- sig - used in a signature check with an encrypted string ("{sig}" in the analyzed sample)',
+    ])
+    entities = extract_entities(report)
+    form = {"report_name": "x", "malware": [], "threat_actors": [], "campaigns": [], "links": [],
+            "iocs": [{"value": real}, {"value": sig}]}
+    meta, rejections, _ = er.validate_metadata(form, report, entities)
+    assert [i["value"] for i in meta["iocs"]] == [real], rejections
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     failed = 0
