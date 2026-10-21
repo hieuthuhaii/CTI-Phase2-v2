@@ -6,11 +6,19 @@ ID UUIDv5 tất định). Mỗi file đều hợp lệ ngay lượt validate đ�
 
 | File | Bài nguồn | Nội dung chính |
 |---|---|---|
-| `KB1_ohiiho_diicot_ssh_botnet_stix.json` | OHIIHO Research, "Turf Wars at Scale" (2026-05-04) | actor Diicot/Outlaw; malware Diicot, XMRig, CNRig, Rete, Kinsing, Opera; 18 indicator (3 SHA-256 + 15 IP/dải mạng); 20 attack-pattern |
-| `KB2_nimzaloader_stix.json` | Proofpoint, "NimzaLoader: TA800's New Initial Access Malware" (2021) | actor TA800; malware NimzaLoader; 5 indicator (2 SHA-256 + 3 domain C&C); 23 attack-pattern |
+| `KB1_ohiiho_diicot_ssh_botnet_stix.json` | OHIIHO Research, "Turf Wars at Scale" (đăng 2026-05-04) | actor Diicot/Outlaw; malware Diicot, XMRig, CNRig, Rete, Kinsing, Opera; 18 indicator (3 SHA-256 + 15 IP/dải mạng); 20 attack-pattern |
+| `KB2_nimzaloader_stix.json` | Proofpoint, "NimzaLoader: TA800's New Initial Access Malware" (2021) | actor TA800; malware NimzaLoader; 9 indicator (2 SHA-256 + 3 domain C&C + 4 URL C&C), tất cả `indicates` → NimzaLoader; `TA800 uses NimzaLoader`; 23 attack-pattern |
 
-Mỗi report và indicator có `external_references` trỏ về bài gốc; mỗi indicator có `description` nêu vai trò
-và câu evidence nguyên văn.
+Cho mọi file:
+- `report` và mọi `indicator` có `external_references` trỏ về bài gốc; mọi indicator có `description` nêu
+  vai trò và câu evidence nguyên văn.
+- `created` / `modified` là thời điểm tạo STIX. `report.published` là ngày của bài nguồn, `indicator.valid_from`
+  là ngày quan sát sớm nhất mà bài nêu:
+  - KB1: `published` 2026-05-04 (dòng `Published:` của bài), `valid_from` 2026-04-27.
+  - KB2: bài **không ghi ngày đăng**. `published` = 2021-02-10 là **ước lượng cận dưới** (ngày đầy đủ muộn nhất
+    trong thân bài); `valid_from` = 2021-02-03 ("On February 3rd, 2021, Proofpoint observed…").
+- IoC chỉ được nối `indicates` với malware khi dòng chứa IoC nêu tên malware đó, hoặc bài chỉ có một malware.
+  KB1 có 6 malware và các dòng IoC không nêu tên nào, nên không có quan hệ `indicates`.
 
 ## Nhập vào MISP
 
@@ -21,14 +29,12 @@ một file trước.
 
 ## Phải kiểm tra trước khi publish (cảnh báo cho Wazuh)
 
-1. **`valid_from` / `published` đang là thời điểm chạy pipeline**, không phải ngày của bài. KB2 thực tế là
-   tháng 2/2021 (C&C đã ngừng hoạt động từ lúc đó), nên MISP và decaying model sẽ hiểu sai độ mới của IoC.
-2. **KB1 có 2 dải mạng rất rộng**: `47.253.0.0/16` (Alibaba Cloud) và `171.244.0.0/16` (nhà mạng). Bài chỉ
+1. **KB1 có 2 dải mạng rất rộng**: `47.253.0.0/16` (Alibaba Cloud) và `171.244.0.0/16` (nhà mạng). Bài chỉ
    nêu chúng để chứa một IP của kẻ tấn công; **không được dùng để phát hiện** (bỏ cờ `to_ids` hoặc xóa).
    Tương tự `45.88.67.94` là hạ tầng cũ năm 2024.
-3. **KB2: 3 domain C&C đã ngừng từ 2021**; chỉ nên dùng để dò lại log cũ, không cảnh báo thời gian thực.
-   2 hash SHA-256 dùng được cho phát hiện.
-4. **Chưa có** `confidence`, `valid_until`, nhãn TLP và `created_by_ref` (schema đã hỗ trợ nhưng pipeline
-   chưa tự gán; cần chọn chính sách). Hãy gắn TLP và distribution trong MISP khi nhập.
-5. **Phần ATT&CK có precision khoảng 27% trên benchmark**: chỉ dùng làm ngữ cảnh cho chuyên viên, không làm
-   căn cứ cảnh báo.
+2. **KB2: domain và URL C&C đã ngừng từ 2021** (bài ghi "C&C servers were already down"); chỉ nên dùng để
+   dò lại log cũ, không cảnh báo thời gian thực. 2 hash SHA-256 dùng được cho phát hiện.
+3. **Chưa có** `confidence`, `valid_until`, nhãn TLP và `created_by_ref` (schema đã hỗ trợ). Thời hạn nên quản
+   lý bằng decaying model của MISP; gắn TLP và distribution khi nhập.
+4. **Phần ATT&CK có precision khoảng 27% trên benchmark** và chưa được review lại: chỉ dùng làm ngữ cảnh cho
+   chuyên viên, không làm căn cứ cảnh báo.
