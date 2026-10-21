@@ -69,8 +69,9 @@ def test_publisher_domain_is_not_an_ioc():
             "iocs": [{"value": "www.proofpoint.com", "evidence": "SOURCE_URL: https://www.proofpoint.com/uk/blog/x"},
                      {"value": "https://gariloy.com", "evidence": r"The C&C URLs were hxxps://gariloy\.com in the analyzed sample."}]}
     meta, rejections, _ = er.validate_metadata(form, report, entities)
-    assert [i["value"] for i in meta["iocs"]] == ["https://gariloy.com"], rejections
-    assert meta["iocs"][0]["path"] == "url:value"
+    # the URL proposed by the model, plus the domain the report states in the same C&C sentence
+    assert {i["value"] for i in meta["iocs"]} == {"https://gariloy.com", "gariloy.com"}, rejections
+    assert not any("proofpoint" in i["value"] for i in meta["iocs"])
 
 
 def test_hex_string_without_hash_context_is_not_a_file_ioc():

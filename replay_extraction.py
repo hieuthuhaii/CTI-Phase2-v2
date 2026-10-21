@@ -42,6 +42,7 @@ def main() -> int:
         "threat_actors": meta["threat_actors"], "campaigns": meta["campaigns"],
         "iocs": meta["iocs"], "links": meta["links"], "techniques": techniques,
         "source": er.report_source(text),
+        "dates": er.report_dates(text),
     }
     draft = er.build_draft(validated)
     args.out.parent.mkdir(parents=True, exist_ok=True)

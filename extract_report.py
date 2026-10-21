@@ -188,6 +188,96 @@ def report_source(report_text: str) -> Dict[str, str]:
 
 
 _C2_CUE_RE = re.compile(r"\b(?:C&C|C2|CnC|command[- ]and[- ]control)\b", re.IGNORECASE)
+_IOC_TYPE_CELL_RE = re.compile(
+    r"^\s*(?:sha-?(?:1|256|512)|md5|hash(?:es)?|domains?(?: names?)?|ips?(?:v4|v6)?(?: address(?:es)?)?"
+    r"|urls?|uris?|hostnames?)\s*$",
+    re.IGNORECASE,
+)
+IOC_CONTEXT_LINES = 3
+
+
+def _lines_with(report_text: str, surfaces: List[str]) -> List[Tuple[int, str]]:
+    needles = [s.lower() for s in surfaces if s]
+    return [(i, line) for i, line in enumerate((report_text or "").splitlines())
+            if any(n in line.lower() for n in needles)]
+
+
+def stated_ioc_line(report_text: str, surfaces: List[str]) -> str:
+    """
+    The report line that explicitly presents an observable as an IoC, or "":
+    an IoC-table row with a cell naming the observable type (SHA-256, Domain, IP,
+    URL, ...), or a line on / up to IOC_CONTEXT_LINES below a C&C/C2 statement.
+    """
+    lines = (report_text or "").splitlines()
+    for index, line in _lines_with(report_text, surfaces):
+        if "|" in line and any(_IOC_TYPE_CELL_RE.match(cell) for cell in line.split("|")):
+            return line
+        window = lines[max(index - IOC_CONTEXT_LINES, 0): index + 1]
+        if any(_C2_CUE_RE.search(item) for item in window):
+            return line
+    return ""
+
+
+# ------------------------------------------------------------------ report dates
+_MONTHS = {m: i for i, m in enumerate(
+    ("january", "february", "march", "april", "may", "june", "july", "august",
+     "september", "october", "november", "december"), start=1)}
+_MONTHS.update({m[:3]: i for m, i in list(_MONTHS.items())})
+_MONTH_RE = r"(january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)\.?"
+_DATE_PATTERNS = (
+    (re.compile(r"\b((?:19|20)\d{2})-(\d{2})-(\d{2})"), ("y", "m", "d")),
+    (re.compile(rf"\b{_MONTH_RE}\s+(\d{{1,2}})(?:st|nd|rd|th)?,?\s+((?:19|20)\d{{2}})\b", re.I), ("mon", "d", "y")),
+    (re.compile(rf"\b(\d{{1,2}})(?:st|nd|rd|th)?\s+{_MONTH_RE},?\s+((?:19|20)\d{{2}})\b", re.I), ("d", "mon", "y")),
+)
+_HEADER_DATE_RE = re.compile(
+    r"^[\s\-*]*(?:\*\*)?(?:published|publication date|date)(?:\*\*)?\s*:\s*(?:\*\*)?\s*(.+)$",
+    re.IGNORECASE | re.MULTILINE,
+)
+_OBSERVED_CUE_RE = re.compile(r"\b(?:observ\w*|distribut\w*|detected|seen|spotted|first seen)\b", re.IGNORECASE)
+_PIPELINE_META_LINE_RE = re.compile(r"\b(?:crawl\w*|retriev\w*|accessed|downloaded)\b", re.IGNORECASE)
+
+
+def _dates_in(text: str) -> List[str]:
+    found = []
+    for pattern, order in _DATE_PATTERNS:
+        for match in pattern.finditer(text or ""):
+            parts = dict(zip(order, match.groups()))
+            month = int(parts["m"]) if "m" in parts else _MONTHS.get(parts["mon"].lower().rstrip(".")[:3])
+            try:
+                found.append(datetime(int(parts["y"]), int(month), int(parts["d"]), tzinfo=timezone.utc))
+            except (TypeError, ValueError):
+                continue
+    return [d.strftime("%Y-%m-%dT00:00:00Z") for d in found]
+
+
+def report_dates(report_text: str) -> Dict[str, str]:
+    """
+    Dates stated by the report (never the pipeline run time):
+      published         header "Published:/Date:" line; otherwise the latest full
+                        date in the body (the report cannot predate it; marked
+                        published_source="latest-date-in-text")
+      observed          earliest date in a line that reports an observation
+                        (observed, distributed, detected, seen, ...)
+    Lines about crawling/retrieval of the text are ignored.
+    """
+    text = report_text or ""
+    out: Dict[str, str] = {}
+    for value in _HEADER_DATE_RE.findall(text):
+        dates = _dates_in(value)
+        if dates:
+            out.update({"published": dates[0], "published_source": "header"})
+            break
+    body = [line for line in text.splitlines() if not _PIPELINE_META_LINE_RE.search(line)]
+    if "published" not in out:
+        all_dates = sorted(d for line in body for d in _dates_in(line))
+        if all_dates:
+            out.update({"published": all_dates[-1], "published_source": "latest-date-in-text"})
+    observed = sorted(d for line in body if _OBSERVED_CUE_RE.search(line) for d in _dates_in(line))
+    if observed:
+        first = observed[0]
+        if "published" not in out or first <= out["published"]:
+            out["observed"] = first
+    return out
 
 
 def describe_indicator(entry: Dict[str, Any]) -> str:
@@ -701,6 +791,46 @@ def validate_metadata(
             "path": path, "value": original,
             "belongs_to": owner, "evidence": evidence,
         })
+
+    # IoCs the REPORT presents as IoCs (IoC-table row naming the type, or C&C
+    # context) but the model omitted.  Same exclusions as model-proposed IoCs.
+    publisher = publisher_hosts(report_text)
+    for path, original in list(ioc_index.values()):
+        if original.lower() in seen_iocs:
+            continue
+        surfaces = [original] + [s for s in defanged_forms.get(original.casefold(), []) if s != original]
+        if not stated_ioc_line(report_text, surfaces):
+            continue
+        if path == "domain-name:value" and original.lower().lstrip("www.") in BENIGN_DOMAINS:
+            continue
+        if path in ("domain-name:value", "url:value") and _host(original) in publisher:
+            continue
+        if path.startswith("file:hashes") and not hash_has_context(report_text, original):
+            continue
+        evidence = next((p for p in (passage_containing(report_text, s) for s in surfaces) if p), "")
+        if not evidence:
+            continue
+        seen_iocs.add(original.lower())
+        out["iocs"].append({"path": path, "value": original, "belongs_to": "", "evidence": evidence})
+        adjust("iocs", {"value": original},
+               "IOC added: the report presents it as an IoC (IoC table / C&C context) but the model omitted it")
+
+    # Owner of IoCs without one: the single malware named on the IoC's own line(s),
+    # otherwise the report's only malware.  Never guessed in multi-malware reports.
+    malware_list = [m["name"] for m in out["malware"]]
+    for ioc in out["iocs"]:
+        if ioc["belongs_to"] or not malware_list:
+            continue
+        surfaces = [ioc["value"]] + defanged_forms.get(ioc["value"].casefold(), [])
+        lines = [_norm(line) for _, line in _lines_with(report_text, surfaces)]
+        named = [m for m in malware_list if any(name_in_text(m, line) for line in lines)]
+        if len(named) == 1:
+            ioc["belongs_to"], why = named[0], "the IoC's own report line names it"
+        elif len(malware_list) == 1:
+            ioc["belongs_to"], why = malware_list[0], "the report names a single malware"
+        else:
+            continue
+        adjust("iocs", {"value": ioc["value"]}, f"IOC linked to {ioc['belongs_to']}: {why}")
 
     for raw in _as_list(form.get("links")):
         if not isinstance(raw, dict):
@@ -1707,10 +1837,16 @@ def build_draft(validated: Dict[str, Any], *, now: Optional[str] = None) -> Dict
         if source.get("url") else []
     )
 
+    # created/modified stay the bundle creation time; published / valid_from are
+    # the dates the SOURCE report states (report_dates), never the run time when known.
+    dates = validated.get("dates") or {}
+    published = dates.get("published") or now
+    observed = dates.get("observed") or dates.get("published") or now
+
     report = base("report")
     report.update({
         "name": validated.get("report_name") or "CTI report",
-        "published": now, "report_types": ["threat-report"], "object_refs": [],
+        "published": published, "report_types": ["threat-report"], "object_refs": [],
     })
     if source_refs:
         report["external_references"] = [dict(r) for r in source_refs]
@@ -1754,7 +1890,7 @@ def build_draft(validated: Dict[str, Any], *, now: Optional[str] = None) -> Dict
         obj.update({
             "name": f"{entry['path'].split(':')[0]}: {entry['value']}",
             "pattern": f"[{entry['path']} = '{_stix_string(entry['value'])}']",
-            "pattern_type": "stix", "valid_from": now,
+            "pattern_type": "stix", "valid_from": observed,
             "indicator_types": ["malicious-activity"],
             "description": describe_indicator(entry),
         })
@@ -1886,6 +2022,7 @@ def run_extraction(
         "links": meta["links"],
         "techniques": techniques,
         "source": report_source(report_text),
+        "dates": report_dates(report_text),
     }
 
     draft = build_draft(validated)
