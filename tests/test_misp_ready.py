@@ -143,6 +143,24 @@ def test_owner_from_the_ioc_line_in_multi_malware_reports():
     assert owners == {"640c8177": "XMRig", "5d900d29": ""}, owners
 
 
+def test_is_family_follows_what_the_report_says():
+    report = "\n".join([
+        "NimzaLoader is not a BazaLoader variant; we are tracking this as a distinct malware family.",
+        "| `/dev/shm/rete*` | Rete-class memory-resident loaders |",
+        "| `/tmp/.diicot`, `Opera` (process name) | Diicot toolchain; evicts a prior install of the same family |",
+        "In Diicot documentation, `Opera` is the disguised name used for its own miner binary.",
+        "Shady was seen once.",
+    ])
+    names = ["NimzaLoader", "Rete", "Opera", "Shady", "Quiet"]
+    form = {"report_name": "x", "threat_actors": [], "campaigns": [], "links": [], "iocs": [],
+            "malware": [{"name": n, "is_family": n in ("Opera", "Shady")} for n in names]}
+    meta, _, adjustments = er.validate_metadata(form, report, extract_entities(report))
+    got = {m["name"]: m["is_family"] for m in meta["malware"]}
+    # family statement -> True, one named process -> False, nothing stated -> the model's answer
+    assert got == {"NimzaLoader": True, "Rete": True, "Opera": False, "Shady": True}, got
+    assert sum("is_family set to" in a.get("action", "") for a in adjustments) == 3, adjustments
+
+
 def test_report_dates():
     d = er.report_dates(KB2_LIKE)
     assert d["observed"] == "2021-02-03T00:00:00Z" and d["published"] == "2021-02-10T00:00:00Z", d

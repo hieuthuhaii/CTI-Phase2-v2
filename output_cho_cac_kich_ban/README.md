@@ -22,8 +22,12 @@ Cho mọi file:
 - `created` / `modified` là thời điểm tạo STIX. `report.published` là ngày của bài nguồn, `indicator.valid_from`
   là ngày quan sát sớm nhất mà bài nêu:
   - KB1: `published` 2026-05-04 (dòng `Published:` của bài), `valid_from` 2026-04-27.
-  - KB2: bài **không ghi ngày đăng**. `published` = 2021-02-10 là **ước lượng cận dưới** (ngày đầy đủ muộn nhất
-    trong thân bài); `valid_from` = 2021-02-03 ("On February 3rd, 2021, Proofpoint observed…").
+  - KB2: `published` 2021-03-10 (ngày đăng trên trang Proofpoint; bản crawl thiếu ngày nên đã thêm dòng
+    `PUBLISHED:` vào `data/kb2_nimzaloader.txt`), `valid_from` 2021-02-03 ("On February 3rd, 2021, Proofpoint
+    observed…"). Ngày 2021-02-10 trong bài là ngày hết hạn ghi cứng trong sample, không phải ngày đăng.
+- `malware.is_family` theo điều bài nói về tên đó: bài nói là một binary/process cụ thể thì `false`
+  (KB1: `Opera` là tên process của miner); bài nói là họ / biến thể / fork / "-class" thì `true`; không có
+  căn cứ nào thì giữ câu trả lời của Qwen.
 - IoC chỉ được nối `indicates` với malware khi dòng chứa IoC nêu tên malware đó, hoặc bài chỉ có một malware.
   KB1 có 6 malware và các dòng IoC không nêu tên nào, nên không có quan hệ `indicates`.
 

@@ -280,6 +280,31 @@ def report_dates(report_text: str) -> Dict[str, str]:
     return out
 
 
+_FAMILY_CUE_RE = re.compile(r"\bfamil(?:y|ies)\b|\bvariants?\b|\bforks?\b|\bstrains?\b|-class\b", re.IGNORECASE)
+# right after the name: "`Opera` (process name)", "Opera is the disguised name ..."
+_INSTANCE_CUE_RE = re.compile(
+    r"[`'\"’”]?\s*(?:\(\s*(?:process|file|binary) name\s*\)|is\s+(?:the|a|its)\s+(?:\w+\s+){0,2}name\b)",
+    re.IGNORECASE,
+)
+
+
+def malware_is_family(name: str, report_text: str, model_answer: bool) -> Tuple[bool, str]:
+    """
+    STIX is_family for a named malware object, from what the report says about the name:
+      1. the report gives the name to one binary/process ("`Opera` (process name)") -> False
+      2. the report calls it a family / variant / fork / strain / "-class"            -> True
+      3. neither: the model's contextual answer
+    """
+    text = report_text or ""
+    occurrences = list(re.finditer(rf"(?<!\w){re.escape(name)}(?!\w)", text))
+    if any(_INSTANCE_CUE_RE.match(text, m.end()) for m in occurrences):
+        return False, "report names one binary/process with it"
+    for passage in re.split(r"(?<=[.!?])\s+|\n", text):
+        if re.search(rf"(?<!\w){re.escape(name)}(?!\w)", passage) and _FAMILY_CUE_RE.search(passage):
+            return True, "report describes it as a family/variant/fork/class"
+    return bool(model_answer), "model answer (no family or instance statement in report)"
+
+
 def describe_indicator(entry: Dict[str, Any]) -> str:
     """Role of an IoC for analysts (MISP/Wazuh), built only from its grounded evidence."""
     path, value = entry.get("path", ""), str(entry.get("value", ""))
@@ -713,11 +738,10 @@ def validate_metadata(
             known[name.lower()] = (stix_type, name)
             row: Dict[str, Any] = {"name": name}
             if stix_type == "malware":
-                row["is_family"] = (
-                    bool(item.get("is_family"))
-                    if isinstance(item.get("is_family"), bool)
-                    else False
-                )
+                answer = item.get("is_family") if isinstance(item.get("is_family"), bool) else False
+                row["is_family"], basis = malware_is_family(name, report_text, answer)
+                if row["is_family"] != answer:
+                    adjust(key, item, f"is_family set to {row['is_family']}: {basis}")
             out[key].append(row)
 
     malware_names = {
