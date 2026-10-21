@@ -21,8 +21,7 @@
               "type",
               "id",
               "spec_version",
-              "created",
-              "modified"
+              "created"
             ],
             "properties": {
               "id": {
@@ -40,6 +39,30 @@
                 "type": "string",
                 "format": "date-time"
               }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "marking-definition"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "not": {
+                "required": [
+                  "modified"
+                ]
+              }
+            },
+            "else": {
+              "required": [
+                "modified"
+              ]
             }
           },
           {
@@ -124,6 +147,36 @@
                 },
                 "required": [
                   "name"
+                ]
+              },
+              {
+                "properties": {
+                  "type": {
+                    "const": "identity"
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              },
+              {
+                "properties": {
+                  "type": {
+                    "const": "marking-definition"
+                  }
+                },
+                "anyOf": [
+                  {
+                    "required": [
+                      "definition_type",
+                      "definition"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "extensions"
+                    ]
+                  }
                 ]
               }
             ]

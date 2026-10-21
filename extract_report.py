@@ -171,6 +171,49 @@ def publisher_hosts(report_text: str) -> set:
     return {_host(url) for url in _SOURCE_LINE_RE.findall(report_text or "")}
 
 
+_SOURCE_NAME_RE = re.compile(
+    r"^[\s\-*]*(?:\*\*)?source(?:\*\*)?\s*:\s*(?:\*\*)?\s*(?!https?://)([^\n*]+?)\s*$",
+    re.IGNORECASE | re.MULTILINE,
+)
+
+
+def report_source(report_text: str) -> Dict[str, str]:
+    """Source link of the report from its header lines: {"url": ..., "name": ...} or {}."""
+    urls = _SOURCE_LINE_RE.findall(report_text or "")
+    if not urls:
+        return {}
+    url = refang(urls[0]).rstrip(".,;)")
+    names = _SOURCE_NAME_RE.findall(report_text or "")
+    return {"url": url, "name": names[0].strip() if names else _host(url)}
+
+
+_C2_CUE_RE = re.compile(r"\b(?:C&C|C2|CnC|command[- ]and[- ]control)\b", re.IGNORECASE)
+
+
+def describe_indicator(entry: Dict[str, Any]) -> str:
+    """Role of an IoC for analysts (MISP/Wazuh), built only from its grounded evidence."""
+    path, value = entry.get("path", ""), str(entry.get("value", ""))
+    if path.startswith("file:hashes"):
+        kind = path.split(".", 1)[1].strip("'") + " file hash"
+    elif path == "ipv4-addr:value":
+        kind = "IPv4 range" if "/" in value else "IPv4 address"
+    elif path == "ipv6-addr:value":
+        kind = "IPv6 address"
+    elif path == "domain-name:value":
+        kind = "domain"
+    elif path == "url:value":
+        kind = "URL"
+    else:
+        kind = "indicator"
+    evidence = str(entry.get("evidence") or "").strip()
+    role = "C&C " if _C2_CUE_RE.search(evidence) and not path.startswith("file:hashes") else ""
+    owner = f" of {entry['belongs_to']}" if entry.get("belongs_to") else ""
+    text = f"{role}{kind}{owner} reported in the source CTI report."
+    if evidence:
+        text += f' Evidence: "{evidence}"'
+    return text[0].upper() + text[1:]
+
+
 _HASH_CUE_RE = re.compile(r"\b(?:sha-?(?:1|256|512)|md5|hash(?:es)?|ssdeep|imphash)\b", re.IGNORECASE)
 HASH_CONTEXT_LINES = 3
 
@@ -1658,11 +1701,19 @@ def build_draft(validated: Dict[str, Any], *, now: Optional[str] = None) -> Dict
             "spec_version": "2.1", "created": now, "modified": now,
         }
 
+    source = validated.get("source") or {}
+    source_refs = (
+        [{"source_name": source.get("name") or "source report", "url": source["url"]}]
+        if source.get("url") else []
+    )
+
     report = base("report")
     report.update({
         "name": validated.get("report_name") or "CTI report",
         "published": now, "report_types": ["threat-report"], "object_refs": [],
     })
+    if source_refs:
+        report["external_references"] = [dict(r) for r in source_refs]
     objects.append(report)
 
     for entry in validated.get("malware", []):
@@ -1705,7 +1756,10 @@ def build_draft(validated: Dict[str, Any], *, now: Optional[str] = None) -> Dict
             "pattern": f"[{entry['path']} = '{_stix_string(entry['value'])}']",
             "pattern_type": "stix", "valid_from": now,
             "indicator_types": ["malicious-activity"],
+            "description": describe_indicator(entry),
         })
+        if source_refs:
+            obj["external_references"] = [dict(r) for r in source_refs]
         objects.append(obj)
         indicator_rows.append((obj["id"], entry))
 
@@ -1831,6 +1885,7 @@ def run_extraction(
         "iocs": meta["iocs"],
         "links": meta["links"],
         "techniques": techniques,
+        "source": report_source(report_text),
     }
 
     draft = build_draft(validated)

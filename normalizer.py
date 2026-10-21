@@ -14,17 +14,7 @@ from uuid_generator import validate_id_integrity
 BASE_DIR = Path(__file__).resolve().parent
 DEFAULT_ATTACK_FILE = BASE_DIR / "enterprise-attack-18.1.json"
 
-PROJECT_OBJECT_TYPES = {
-    "report",
-    "malware",
-    "threat-actor",
-    "indicator",
-    "attack-pattern",
-    "relationship",
-    "infrastructure",
-    "campaign",
-    "tool",
-}
+from stix_profile import NO_MODIFIED_TYPES, NOT_IN_REPORT_REFS, PROJECT_OBJECT_TYPES, required_common_fields  # noqa: E402
 
 COMMON_REQUIRED = {"type", "id", "spec_version", "created", "modified"}
 TYPE_REQUIRED = {
@@ -37,6 +27,7 @@ TYPE_REQUIRED = {
     "infrastructure": {"name"},
     "campaign": {"name"},
     "tool": {"name"},
+    "identity": {"name"},
 }
 
 RELATIONSHIP_DEFAULTS = {
@@ -221,6 +212,12 @@ def normalize_common_fields(bundle: Dict[str, Any], run_time: str, changes: List
         obj["created"] = created
         if old_created != created:
             changes.append(f"{obj.get('id', f'objects[{i}]')}: normalized/filled created.")
+
+        if object_type in NO_MODIFIED_TYPES:
+            # STIX 2.1 marking-definition has no "modified" property.
+            if obj.pop("modified", None) is not None:
+                changes.append(f"{obj.get('id', f'objects[{i}]')}: removed modified (not a {object_type} property).")
+            continue
 
         old_modified = obj.get("modified")
         modified = normalize_timestamp(old_modified, created)
@@ -425,7 +422,7 @@ def rebuild_report_object_refs(
     refs = unique_preserve_order(
         obj["id"]
         for obj in bundle["objects"]
-        if obj.get("type") != "report" and isinstance(obj.get("id"), str)
+        if obj.get("type") not in NOT_IN_REPORT_REFS and isinstance(obj.get("id"), str)
     )
     if report.get("object_refs") != refs:
         report["object_refs"] = refs
@@ -438,7 +435,7 @@ def check_required_fields(bundle: Dict[str, Any]) -> List[str]:
     errors: List[str] = []
     for i, obj in enumerate(bundle["objects"]):
         object_type = obj.get("type")
-        required = set(COMMON_REQUIRED)
+        required = required_common_fields(object_type) if isinstance(object_type, str) else set(COMMON_REQUIRED)
         required.update(TYPE_REQUIRED.get(object_type, set()))
 
         for field in sorted(required):

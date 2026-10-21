@@ -56,17 +56,7 @@ DEFAULT_SCHEMA_PATH = (
     / "stix_lite_schema.json"
 )
 
-PROJECT_OBJECT_TYPES = {
-    "report",
-    "malware",
-    "threat-actor",
-    "indicator",
-    "attack-pattern",
-    "relationship",
-    "infrastructure",
-    "campaign",
-    "tool",
-}
+from stix_profile import NOT_IN_REPORT_REFS, PROJECT_OBJECT_TYPES, required_common_fields  # noqa: E402
 
 COMMON_REQUIRED = {
     "type",
@@ -91,6 +81,9 @@ TYPE_REQUIRED = {
         "is_family",
     },
     "threat-actor": {
+        "name",
+    },
+    "identity": {
         "name",
     },
     "indicator": {
@@ -708,7 +701,9 @@ def validate_project_rules(
             )
 
         required = set(
-            COMMON_REQUIRED
+            required_common_fields(object_type)
+            if isinstance(object_type, str)
+            else COMMON_REQUIRED
         )
 
         required.update(
@@ -818,7 +813,7 @@ def validate_project_rules(
             obj.get("id")
             for obj in objects
             if isinstance(obj, dict)
-            and obj.get("type") != "report"
+            and obj.get("type") not in NOT_IN_REPORT_REFS
             and isinstance(
                 obj.get("id"),
                 str,

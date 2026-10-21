@@ -64,17 +64,11 @@ STIX_ID_RE = re.compile(
 )
 OBJECT_TYPE_RE = re.compile(r"^[a-z][a-z0-9-]*$")
 
-PROJECT_OBJECT_TYPES = {
-    "report",
-    "malware",
-    "threat-actor",
-    "indicator",
-    "attack-pattern",
-    "relationship",
-    "infrastructure",
-    "campaign",
-    "tool",
-}
+from stix_profile import PREDEFINED_MARKING_IDS, PROJECT_OBJECT_TYPES  # noqa: E402
+
+# marking-definition IDs are never regenerated (predefined TLP IDs are fixed by
+# the STIX specification; custom markings keep the ID their producer gave them).
+KEEP_ID_TYPES = {"marking-definition"}
 
 # SDO types whose identity is their name.
 NAMED_TYPES = {
@@ -341,7 +335,9 @@ def _build_id_plan(
         obj, object_type = objects[index], types[index]
         raw = obj.get("id")
         old_id = raw.strip() if isinstance(raw, str) and raw.strip() else None
-        if key is not None:
+        if object_type in KEEP_ID_TYPES and old_id and is_valid_stix_id(old_id, expected_type=object_type):
+            new_id = old_id
+        elif key is not None:
             new_id = deterministic_id(object_type, key)
         elif preserve_valid_ids and old_id and is_valid_stix_id(old_id, expected_type=object_type):
             new_id = old_id
@@ -656,7 +652,8 @@ def validate_id_integrity(
         valid_ids = set(object_ids)
 
         for path, ref in _collect_reference_values(stix):
-            if ref not in valid_ids:
+            # Predefined TLP markings may be referenced without being embedded.
+            if ref not in valid_ids and ref not in PREDEFINED_MARKING_IDS:
                 errors.append(
                     f"Dangling reference at {path}: {ref!r}"
                 )
