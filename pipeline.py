@@ -69,6 +69,7 @@ from entity_extractor import extract_entities
 from normalizer import normalize_bundle
 from rag import retrieve_context
 from repair import repair_stix
+from stix_versioning import REGISTRY_NAME, apply_versions, load_registry, save_registry
 from uuid_generator import repair_ids_with_map, report_key_from_text
 from validator import (
     ValidationReport,
@@ -716,6 +717,36 @@ def print_validation(
 # FAILURE REPORTING
 # ============================================================
 
+def stamp_versions(
+    bundle: Dict[str, Any],
+    registry_path: Optional[Path],
+    schema: Dict[str, Any],
+    allow_custom: bool,
+) -> Tuple[Dict[str, Any], Optional[Dict[str, Any]]]:
+    """
+    Give a validated bundle the created/modified that STIX versioning requires for its
+    deterministic ids (see stix_versioning.py). Returns the bundle and the registry to save
+    once the bundle is written; (bundle, None) when versioning is off.
+    """
+    if registry_path is None:
+        return bundle, None
+
+    stamped, registry, notes = apply_versions(bundle, load_registry(registry_path))
+
+    for note in notes:
+        print(f"  [VERSION] {note}")
+
+    check = validate_stix_detailed(stamped, schema, allow_custom=allow_custom)
+
+    if not check.valid:
+        raise PipelineStageError(
+            "versioning",
+            "registry created/modified made the validated bundle invalid.",
+        )
+
+    return stamped, registry
+
+
 def save_failure_report(
     *,
     path: Path,
@@ -762,6 +793,7 @@ def run_pipeline(
     max_llm_attempts: int = 1,
     save_intermediates: bool = True,
     print_traceback_on_error: bool = False,
+    version_registry: bool = True,
 ) -> PipelineResult:
     report_path = report_path.resolve()
     output_dir = output_dir.resolve()
@@ -805,6 +837,17 @@ def run_pipeline(
         report_path.stem,
     )
 
+    # Normalized fixtures test validation/repair exactly as given, so they are not versioned.
+    registry_path = (
+        output_dir.resolve() / REGISTRY_NAME
+        if version_registry and normalized_file is None
+        else None
+    )
+
+    # An injected draft already carries its ATT&CK decisions: RAG would only be recomputed
+    # and thrown away, so it is skipped and the earlier *_rag.txt is kept.
+    injected = draft_file is not None or normalized_file is not None
+
     current_stage = "initialization"
 
     print_header(
@@ -818,7 +861,11 @@ def run_pipeline(
         )
 
         removed = clear_stale_artifacts(
-            paths
+            {
+                key: path
+                for key, path in paths.items()
+                if not (injected and key == "rag")
+            }
         )
 
         if removed:
@@ -894,10 +941,18 @@ def run_pipeline(
             f"Retrieving MITRE ATT&CK context (top_k={top_k})...",
         )
 
-        context = retrieve_context(
-            report_text,
-            top_k=top_k,
-        )
+        if injected:
+            print(
+                "[TEST MODE] RAG skipped: the injected draft/bundle already "
+                "carries its ATT&CK decisions."
+            )
+            context = None
+
+        else:
+            context = retrieve_context(
+                report_text,
+                top_k=top_k,
+            )
 
         if context is None:
             context = ""
@@ -918,7 +973,7 @@ def run_pipeline(
             context
         )
 
-        if save_intermediates:
+        if save_intermediates and not injected:
             save_text(
                 paths["rag"],
                 context,
@@ -1228,10 +1283,17 @@ def run_pipeline(
                 "Validation passed directly; finalizing STIX...",
             )
 
+            normalized, registry = stamp_versions(
+                normalized, registry_path, schema, allow_custom,
+            )
+
             save_json(
                 paths["final"],
                 normalized,
             )
+
+            if registry is not None:
+                save_registry(registry_path, registry)
 
             result.final_file = str(
                 paths["final"]
@@ -1440,10 +1502,17 @@ def run_pipeline(
             result.final_valid = True
             result.repair_success = True
 
+            repaired_bundle, registry = stamp_versions(
+                repaired_bundle, registry_path, schema, allow_custom,
+            )
+
             save_json(
                 paths["final"],
                 repaired_bundle,
             )
+
+            if registry is not None:
+                save_registry(registry_path, registry)
 
             result.final_file = str(
                 paths["final"]
@@ -1865,6 +1934,15 @@ def build_arg_parser() -> argparse.ArgumentParser:
     )
 
     parser.add_argument(
+        "--no-version-registry",
+        action="store_true",
+        help=(
+            f"Do not read/write <output-dir>/{REGISTRY_NAME}: created/modified stay "
+            "the run time instead of following STIX versioning for repeated ids."
+        ),
+    )
+
+    parser.add_argument(
         "--summary",
         type=Path,
         help=(
@@ -2121,6 +2199,7 @@ def main() -> None:
             repair_llm=args.repair_llm,
             max_llm_attempts=args.max_llm_attempts,
             save_intermediates=not args.no_intermediates,
+            version_registry=not args.no_version_registry,
             print_traceback_on_error=args.traceback,
         )
 

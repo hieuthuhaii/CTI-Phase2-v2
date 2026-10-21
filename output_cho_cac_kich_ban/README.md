@@ -19,7 +19,9 @@ từ chối ID UUIDv5. Bản xuất đã được kiểm bằng `stix2.parse` kh
 Cho mọi file:
 - `report` và mọi `indicator` có `external_references` trỏ về bài gốc; mọi indicator có `description` nêu
   vai trò và câu evidence nguyên văn.
-- `created` / `modified` là thời điểm tạo STIX. `report.published` là ngày của bài nguồn, `indicator.valid_from`
+- `created` / `modified` theo quy tắc phiên bản của STIX cho ID tất định (sổ `output/stix_object_registry.json`):
+  cùng ID thì `created` giữ nguyên; `modified` chỉ đổi khi nội dung object đổi; chạy lại cùng bài cho ra file
+  giống hệt. Object dùng chung giữa hai kịch bản (attack-pattern T1070.006) có cùng `created`/`modified` ở cả hai file. `report.published` là ngày của bài nguồn, `indicator.valid_from`
   là ngày quan sát sớm nhất mà bài nêu:
   - KB1: `published` 2026-05-04 (dòng `Published:` của bài), `valid_from` 2026-04-27.
   - KB2: `published` 2021-03-10 (ngày đăng trên trang Proofpoint; bản crawl thiếu ngày nên đã thêm dòng
