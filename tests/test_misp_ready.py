@@ -160,6 +160,22 @@ def test_report_dates():
     assert ind["valid_from"] == d["observed"]
 
 
+def test_interop_export_parses_as_stix21_without_version_hint():
+    import stix2
+    from export_interop import check_interop, to_interop
+
+    normalized, report = finish(draft())
+    assert report.valid and normalized["spec_version"] == "2.1"   # project Golden Schema form
+    try:
+        stix2.parse(copy.deepcopy(normalized), allow_custom=True)
+        raise AssertionError("auto-detect should read a bundle with spec_version as STIX 2.0")
+    except stix2.exceptions.STIXError:
+        pass
+    exported = to_interop(normalized)
+    assert set(exported) == {"type", "id", "objects"} and exported["objects"] == normalized["objects"]
+    check_interop(exported)
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     failed = 0

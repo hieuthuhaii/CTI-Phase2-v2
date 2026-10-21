@@ -4,6 +4,13 @@ Bundle STIX 2.1 do pipeline `pipeline.py --profile final` tạo ra (RAG đa mứ
 ngưỡng logit ≥ 0, Qwen2.5-7B, prompt metadata v3 + prompt ATT&CK v2, các luật kiểm tra evidence/IoC,
 ID UUIDv5 tất định). Mỗi file đều hợp lệ ngay lượt validate đầu (schema dự án + thư viện `stix2`).
 
+Các file ở đây là **bản xuất cho công cụ ngoài** (`export_interop.py`): giống hệt `output/*_stix.json`
+nhưng bỏ `spec_version` ở cấp bundle. Golden schema của dự án bắt buộc trường này, còn STIX 2.1 chuẩn
+không có nó; nếu giữ lại, công cụ tự nhận phiên bản (như `stix2.parse`) sẽ đọc file thành STIX 2.0 và
+từ chối ID UUIDv5. Bản xuất đã được kiểm bằng `stix2.parse` không chỉ định phiên bản.
+
+    python export_interop.py output\kb2_nimzaloader_stix.json output_cho_cac_kich_ban\KB2_nimzaloader_stix.json
+
 | File | Bài nguồn | Nội dung chính |
 |---|---|---|
 | `KB1_ohiiho_diicot_ssh_botnet_stix.json` | OHIIHO Research, "Turf Wars at Scale" (đăng 2026-05-04) | actor Diicot/Outlaw; malware Diicot, XMRig, CNRig, Rete, Kinsing, Opera; 18 indicator (3 SHA-256 + 15 IP/dải mạng); 20 attack-pattern |
