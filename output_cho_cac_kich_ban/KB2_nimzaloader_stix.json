@@ -1,0 +1,546 @@
+{
+  "type": "bundle",
+  "id": "bundle--64830b49-b492-5d86-94f0-b549e99cc57e",
+  "spec_version": "2.1",
+  "objects": [
+    {
+      "type": "report",
+      "id": "report--791ea958-24ff-5d0e-8bed-6508244da195",
+      "spec_version": "2.1",
+      "created": "2026-10-21T03:43:12Z",
+      "modified": "2026-10-21T03:43:12Z",
+      "name": "NimzaLoader: TA800's New Initial Access Malware",
+      "published": "2026-10-21T03:43:12Z",
+      "report_types": [
+        "threat-report"
+      ],
+      "object_refs": [
+        "malware--81c0af84-c3ba-5c0e-92ac-acfe9b74b1bd",
+        "threat-actor--fb773ab1-4dc9-560b-8b6a-1264a4b3ef9a",
+        "attack-pattern--f622ffc5-083a-5dfd-8a76-3f277c52637d",
+        "attack-pattern--88a368a4-cdb0-5b4a-9d50-bbd73e2225a5",
+        "attack-pattern--d89815c1-9665-5275-9d83-d960bf2c9a63",
+        "attack-pattern--3c851a71-1c8c-51c8-9685-49b597cf4d71",
+        "attack-pattern--dd4ad494-d3bb-53f4-9f32-9972f6c563a3",
+        "attack-pattern--3f306108-ae06-5de3-a965-8914082c2af6",
+        "attack-pattern--edb3dba4-fd6a-5f0b-9587-523d045514eb",
+        "attack-pattern--dde01b3b-a55d-59bf-89f2-b7d61ed3d422",
+        "attack-pattern--2568814f-d50b-58d3-a5d4-4fa7f32fbcc7",
+        "attack-pattern--8c32d9ed-bab7-5f60-a4d8-10ab43bb1bb7",
+        "attack-pattern--c26830aa-4b98-5bf3-b6e3-9cbb12c2e749",
+        "attack-pattern--9f618e90-d070-5d29-af5e-c5c5b1aab05c",
+        "attack-pattern--3377f691-62d0-50e7-ae7c-6480fb756ddd",
+        "attack-pattern--12458b9e-6112-512e-9a45-b5cc60618cd7",
+        "attack-pattern--a84f0afc-167b-5942-b22d-cf917e19476b",
+        "attack-pattern--fb1c3fc1-9bdf-52d9-a621-2919c9ece365",
+        "attack-pattern--36f281cd-6fe1-5239-92cc-b4a79c41357a",
+        "attack-pattern--9f059af0-5cf4-567c-ac02-7551f4264226",
+        "attack-pattern--6207e7ec-476d-5aef-b125-9554516b1c89",
+        "attack-pattern--75e23d35-4fa8-5672-8d1f-69727629d891",
+        "attack-pattern--8c742015-bdde-51ef-b7dd-4e06eabe7fe8",
+        "attack-pattern--8331c483-d5f4-5712-8f7e-fdf1c45b017e",
+        "attack-pattern--239ab0f9-70e0-5b04-98c5-8cbef613a525",
+        "indicator--ec58e012-dfbb-590f-898a-7faac4185e12",
+        "indicator--d3780287-3c27-5279-814d-7c5b37a16021",
+        "indicator--bacd70c0-ebef-52a1-bddb-62759c1b8f53",
+        "indicator--afa3cdfa-2442-5d7d-95c6-3359d18df9e5",
+        "indicator--f4073214-9421-53b3-96ae-e9b35fb36341",
+        "relationship--3cb7b731-fafd-5cdc-aa00-b83faec16bda",
+        "relationship--acb1465f-b1e2-54fe-be73-b7b694a0d481"
+      ],
+      "external_references": [
+        {
+          "source_name": "Proofpoint Threat Insight",
+          "url": "https://www.proofpoint.com/uk/blog/threat-insight/nimzaloader-ta800s-new-initial-access-malware"
+        }
+      ]
+    },
+    {
+      "type": "malware",
+      "id": "malware--81c0af84-c3ba-5c0e-92ac-acfe9b74b1bd",
+      "spec_version": "2.1",
+      "created": "2026-10-21T03:43:12Z",
+      "modified": "2026-10-21T03:43:12Z",
+      "name": "NimzaLoader",
+      "is_family": false
+    },
+    {
+      "type": "threat-actor",
+      "id": "threat-actor--fb773ab1-4dc9-560b-8b6a-1264a4b3ef9a",
+      "spec_version": "2.1",
+      "created": "2026-10-21T03:43:12Z",
+      "modified": "2026-10-21T03:43:12Z",
+      "name": "TA800"
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--f622ffc5-083a-5dfd-8a76-3f277c52637d",
+      "spec_version": "2.1",
+      "created": "2026-10-21T03:43:12Z",
+      "modified": "2026-10-21T03:43:12Z",
+      "name": "Browser Fingerprint",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1036.012",
+          "url": "https://attack.mitre.org/techniques/T1036/012/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--88a368a4-cdb0-5b4a-9d50-bbd73e2225a5",
+      "spec_version": "2.1",
+      "created": "2026-10-21T03:43:12Z",
+      "modified": "2026-10-21T03:43:12Z",
+      "name": "Protocol Tunneling",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1572",
+          "url": "https://attack.mitre.org/techniques/T1572/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--d89815c1-9665-5275-9d83-d960bf2c9a63",
+      "spec_version": "2.1",
+      "created": "2026-10-21T03:43:12Z",
+      "modified": "2026-10-21T03:43:12Z",
+      "name": "Standard Encoding",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1132.001",
+          "url": "https://attack.mitre.org/techniques/T1132/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--3c851a71-1c8c-51c8-9685-49b597cf4d71",
+      "spec_version": "2.1",
+      "created": "2026-10-21T03:43:12Z",
+      "modified": "2026-10-21T03:43:12Z",
+      "name": "Exfiltration Over Symmetric Encrypted Non-C2 Protocol",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1048.001",
+          "url": "https://attack.mitre.org/techniques/T1048/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--dd4ad494-d3bb-53f4-9f32-9972f6c563a3",
+      "spec_version": "2.1",
+      "created": "2026-10-21T03:43:12Z",
+      "modified": "2026-10-21T03:43:12Z",
+      "name": "PowerShell",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1059.001",
+          "url": "https://attack.mitre.org/techniques/T1059/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--3f306108-ae06-5de3-a965-8914082c2af6",
+      "spec_version": "2.1",
+      "created": "2026-10-21T03:43:12Z",
+      "modified": "2026-10-21T03:43:12Z",
+      "name": "Encrypted/Encoded File",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1027.013",
+          "url": "https://attack.mitre.org/techniques/T1027/013/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--edb3dba4-fd6a-5f0b-9587-523d045514eb",
+      "spec_version": "2.1",
+      "created": "2026-10-21T03:43:12Z",
+      "modified": "2026-10-21T03:43:12Z",
+      "name": "Thread Execution Hijacking",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1055.003",
+          "url": "https://attack.mitre.org/techniques/T1055/003/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--dde01b3b-a55d-59bf-89f2-b7d61ed3d422",
+      "spec_version": "2.1",
+      "created": "2026-10-21T03:43:12Z",
+      "modified": "2026-10-21T03:43:12Z",
+      "name": "Deobfuscate/Decode Files or Information",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1140",
+          "url": "https://attack.mitre.org/techniques/T1140/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--2568814f-d50b-58d3-a5d4-4fa7f32fbcc7",
+      "spec_version": "2.1",
+      "created": "2026-10-21T03:43:12Z",
+      "modified": "2026-10-21T03:43:12Z",
+      "name": "Obfuscated Files or Information",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1027",
+          "url": "https://attack.mitre.org/techniques/T1027/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--8c32d9ed-bab7-5f60-a4d8-10ab43bb1bb7",
+      "spec_version": "2.1",
+      "created": "2026-10-21T03:43:12Z",
+      "modified": "2026-10-21T03:43:12Z",
+      "name": "Non-Application Layer Protocol",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1095",
+          "url": "https://attack.mitre.org/techniques/T1095/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--c26830aa-4b98-5bf3-b6e3-9cbb12c2e749",
+      "spec_version": "2.1",
+      "created": "2026-10-21T03:43:12Z",
+      "modified": "2026-10-21T03:43:12Z",
+      "name": "System Time Discovery",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1124",
+          "url": "https://attack.mitre.org/techniques/T1124/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--9f618e90-d070-5d29-af5e-c5c5b1aab05c",
+      "spec_version": "2.1",
+      "created": "2026-10-21T03:43:12Z",
+      "modified": "2026-10-21T03:43:12Z",
+      "name": "Process Injection",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1055",
+          "url": "https://attack.mitre.org/techniques/T1055/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--3377f691-62d0-50e7-ae7c-6480fb756ddd",
+      "spec_version": "2.1",
+      "created": "2026-10-21T03:43:12Z",
+      "modified": "2026-10-21T03:43:12Z",
+      "name": "Web Protocols",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1071.001",
+          "url": "https://attack.mitre.org/techniques/T1071/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--12458b9e-6112-512e-9a45-b5cc60618cd7",
+      "spec_version": "2.1",
+      "created": "2026-10-21T03:43:12Z",
+      "modified": "2026-10-21T03:43:12Z",
+      "name": "Spearphishing Link",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1566.002",
+          "url": "https://attack.mitre.org/techniques/T1566/002/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--a84f0afc-167b-5942-b22d-cf917e19476b",
+      "spec_version": "2.1",
+      "created": "2026-10-21T03:43:12Z",
+      "modified": "2026-10-21T03:43:12Z",
+      "name": "Encrypted Channel",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1573",
+          "url": "https://attack.mitre.org/techniques/T1573/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--fb1c3fc1-9bdf-52d9-a621-2919c9ece365",
+      "spec_version": "2.1",
+      "created": "2026-10-21T03:43:12Z",
+      "modified": "2026-10-21T03:43:12Z",
+      "name": "Timestomp",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1070.006",
+          "url": "https://attack.mitre.org/techniques/T1070/006/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--36f281cd-6fe1-5239-92cc-b4a79c41357a",
+      "spec_version": "2.1",
+      "created": "2026-10-21T03:43:12Z",
+      "modified": "2026-10-21T03:43:12Z",
+      "name": "Windows Management Instrumentation",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1047",
+          "url": "https://attack.mitre.org/techniques/T1047/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--9f059af0-5cf4-567c-ac02-7551f4264226",
+      "spec_version": "2.1",
+      "created": "2026-10-21T03:43:12Z",
+      "modified": "2026-10-21T03:43:12Z",
+      "name": "Masquerading",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1036",
+          "url": "https://attack.mitre.org/techniques/T1036/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--6207e7ec-476d-5aef-b125-9554516b1c89",
+      "spec_version": "2.1",
+      "created": "2026-10-21T03:43:12Z",
+      "modified": "2026-10-21T03:43:12Z",
+      "name": "Windows Command Shell",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1059.003",
+          "url": "https://attack.mitre.org/techniques/T1059/003/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--75e23d35-4fa8-5672-8d1f-69727629d891",
+      "spec_version": "2.1",
+      "created": "2026-10-21T03:43:12Z",
+      "modified": "2026-10-21T03:43:12Z",
+      "name": "Internal Proxy",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1090.001",
+          "url": "https://attack.mitre.org/techniques/T1090/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--8c742015-bdde-51ef-b7dd-4e06eabe7fe8",
+      "spec_version": "2.1",
+      "created": "2026-10-21T03:43:12Z",
+      "modified": "2026-10-21T03:43:12Z",
+      "name": "Reflective Code Loading",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1620",
+          "url": "https://attack.mitre.org/techniques/T1620/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--8331c483-d5f4-5712-8f7e-fdf1c45b017e",
+      "spec_version": "2.1",
+      "created": "2026-10-21T03:43:12Z",
+      "modified": "2026-10-21T03:43:12Z",
+      "name": "Data Encoding",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1132",
+          "url": "https://attack.mitre.org/techniques/T1132/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--239ab0f9-70e0-5b04-98c5-8cbef613a525",
+      "spec_version": "2.1",
+      "created": "2026-10-21T03:43:12Z",
+      "modified": "2026-10-21T03:43:12Z",
+      "name": "Command Obfuscation",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1027.010",
+          "url": "https://attack.mitre.org/techniques/T1027/010/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--ec58e012-dfbb-590f-898a-7faac4185e12",
+      "spec_version": "2.1",
+      "created": "2026-10-21T03:43:12Z",
+      "modified": "2026-10-21T03:43:12Z",
+      "name": "file: 540c91d46a1aa2bb306f9cc15b93bdab6c4784047d64b95561cf2759368d3d1d",
+      "pattern": "[file:hashes.'SHA-256' = '540c91d46a1aa2bb306f9cc15b93bdab6c4784047d64b95561cf2759368d3d1d']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-21T03:43:12Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "SHA-256 file hash reported in the source CTI report. Evidence: \"The sample with a SHA-256 hash of 540c91d46a1aa2bb306f9cc15b93bdab6c4784047d64b95561cf2759368d3d1d was reverse engineered for this analysis.\"",
+      "external_references": [
+        {
+          "source_name": "Proofpoint Threat Insight",
+          "url": "https://www.proofpoint.com/uk/blog/threat-insight/nimzaloader-ta800s-new-initial-access-malware"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--d3780287-3c27-5279-814d-7c5b37a16021",
+      "spec_version": "2.1",
+      "created": "2026-10-21T03:43:12Z",
+      "modified": "2026-10-21T03:43:12Z",
+      "name": "file: 52bbe09c7150ea66269c71bac8d0237fb0e6b0cae4ca63ab19807c310d6a1a0b",
+      "pattern": "[file:hashes.'SHA-256' = '52bbe09c7150ea66269c71bac8d0237fb0e6b0cae4ca63ab19807c310d6a1a0b']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-21T03:43:12Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "SHA-256 file hash of NimzaLoader reported in the source CTI report. Evidence: \"| 52bbe09c7150ea66269c71bac8d0237fb0e6b0cae4ca63ab19807c310d6a1a0b | SHA-256 | NimzaLoader (PCAP) |\"",
+      "external_references": [
+        {
+          "source_name": "Proofpoint Threat Insight",
+          "url": "https://www.proofpoint.com/uk/blog/threat-insight/nimzaloader-ta800s-new-initial-access-malware"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--bacd70c0-ebef-52a1-bddb-62759c1b8f53",
+      "spec_version": "2.1",
+      "created": "2026-10-21T03:43:12Z",
+      "modified": "2026-10-21T03:43:12Z",
+      "name": "domain-name: centralbancshares.com",
+      "pattern": "[domain-name:value = 'centralbancshares.com']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-21T03:43:12Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "C&C domain reported in the source CTI report. Evidence: \"The C&C URLs are stored as encrypted strings and in the analyzed sample were the following: - hxxps://centralbancshares\\.com\"",
+      "external_references": [
+        {
+          "source_name": "Proofpoint Threat Insight",
+          "url": "https://www.proofpoint.com/uk/blog/threat-insight/nimzaloader-ta800s-new-initial-access-malware"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--afa3cdfa-2442-5d7d-95c6-3359d18df9e5",
+      "spec_version": "2.1",
+      "created": "2026-10-21T03:43:12Z",
+      "modified": "2026-10-21T03:43:12Z",
+      "name": "domain-name: gariloy.com",
+      "pattern": "[domain-name:value = 'gariloy.com']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-21T03:43:12Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "Domain reported in the source CTI report. Evidence: \"- hxxps://gariloy\\.com\"",
+      "external_references": [
+        {
+          "source_name": "Proofpoint Threat Insight",
+          "url": "https://www.proofpoint.com/uk/blog/threat-insight/nimzaloader-ta800s-new-initial-access-malware"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--f4073214-9421-53b3-96ae-e9b35fb36341",
+      "spec_version": "2.1",
+      "created": "2026-10-21T03:43:12Z",
+      "modified": "2026-10-21T03:43:12Z",
+      "name": "domain-name: liqui-technik.com",
+      "pattern": "[domain-name:value = 'liqui-technik.com']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-21T03:43:12Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "Domain reported in the source CTI report. Evidence: \"- hxxps://liqui-technik\\.com\"",
+      "external_references": [
+        {
+          "source_name": "Proofpoint Threat Insight",
+          "url": "https://www.proofpoint.com/uk/blog/threat-insight/nimzaloader-ta800s-new-initial-access-malware"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--3cb7b731-fafd-5cdc-aa00-b83faec16bda",
+      "spec_version": "2.1",
+      "created": "2026-10-21T03:43:12Z",
+      "modified": "2026-10-21T03:43:12Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--d3780287-3c27-5279-814d-7c5b37a16021",
+      "target_ref": "malware--81c0af84-c3ba-5c0e-92ac-acfe9b74b1bd"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--acb1465f-b1e2-54fe-be73-b7b694a0d481",
+      "spec_version": "2.1",
+      "created": "2026-10-21T03:43:12Z",
+      "modified": "2026-10-21T03:43:12Z",
+      "relationship_type": "uses",
+      "source_ref": "threat-actor--fb773ab1-4dc9-560b-8b6a-1264a4b3ef9a",
+      "target_ref": "malware--81c0af84-c3ba-5c0e-92ac-acfe9b74b1bd"
+    }
+  ]
+}
