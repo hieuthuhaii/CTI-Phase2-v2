@@ -14,6 +14,7 @@ từ chối ID UUIDv5. Bản xuất đã được kiểm bằng `stix2.parse` kh
 | File | Bài nguồn | Nội dung chính |
 |---|---|---|
 | `KB1_ohiiho_diicot_ssh_botnet_stix.json` | OHIIHO Research, "Turf Wars at Scale" (đăng 2026-05-04) | actor Diicot/Outlaw; malware Diicot, XMRig, CNRig, Rete, Kinsing, Opera; 18 indicator (3 SHA-256 + 15 IP/dải mạng); 20 attack-pattern |
+| `KB3_countloader_stix.json` | McAfee Labs, "Sinkholing CountLoader: Insights into Its Recent Campaign" (2026) | malware CountLoader (`is_family` true: bài nêu v3.3, v4.1); 49 indicator (19 SHA-256 + 24 domain + 6 URL) lấy từ bảng IoC, 37 `indicates` → CountLoader; 31 attack-pattern |
 | `KB2_nimzaloader_stix.json` | Proofpoint, "NimzaLoader: TA800's New Initial Access Malware" (2021) | actor TA800; malware NimzaLoader; 9 indicator (2 SHA-256 + 3 domain C&C + 4 URL C&C), tất cả `indicates` → NimzaLoader; `TA800 uses NimzaLoader`; 23 attack-pattern |
 
 Cho mọi file:
@@ -27,6 +28,9 @@ Cho mọi file:
   - KB2: `published` 2021-03-10 (ngày đăng trên trang Proofpoint; bản crawl thiếu ngày nên đã thêm dòng
     `PUBLISHED:` vào `data/kb2_nimzaloader.txt`), `valid_from` 2021-02-03 ("On February 3rd, 2021, Proofpoint
     observed…"). Ngày 2021-02-10 trong bài là ngày hết hạn ghi cứng trong sample, không phải ngày đăng.
+  - KB3: bài **không ghi ngày nào**; `published` = `valid_from` = 2026-10-23 là **ngày crawl** (cận trên: bài đã
+    đăng trước ngày đó; các nguồn ngoài cho thấy khoảng giữa tháng 5/2026). Biết ngày đăng thì thêm dòng
+    `PUBLISHED:` vào `data/kb3_countloader.txt` rồi dựng lại.
 - `malware.is_family` theo điều bài nói về tên đó: bài nói là một binary/process cụ thể thì `false`
   (KB1: `Opera` là tên process của miner); bài nói là họ / biến thể / fork / "-class" thì `true`; không có
   căn cứ nào thì giữ câu trả lời của Qwen.
@@ -47,7 +51,16 @@ một file trước.
    Tương tự `45.88.67.94` là hạ tầng cũ năm 2024.
 2. **KB2: domain và URL C&C đã ngừng từ 2021** (bài ghi "C&C servers were already down"); chỉ nên dùng để
    dò lại log cũ, không cảnh báo thời gian thực. 2 hash SHA-256 dùng được cho phát hiện.
-3. **Chưa có** `confidence`, `valid_until`, nhãn TLP và `created_by_ref` (schema đã hỗ trợ). Thời hạn nên quản
+3. **KB3:**
+   - `hell10-kitty.cc` là domain sinkhole do McAfee đăng ký nên **đã bị loại**; `hell1-kitty.cc` là C2 thật.
+   - 12 indicator không nối với CountLoader vì bảng IoC gán chúng cho thành phần khác (stage 1/2, payload
+     launcher, packer, injector, shellcode, payload clipper và C2 của nó `edr-security-bucket1.cc`, lấy qua
+     EtherHiding).
+   - Bài không nói các C2 còn hoạt động hay không; nên kiểm trước khi bật cảnh báo thời gian thực.
+4. **Chưa có** `confidence`, `valid_until`, nhãn TLP và `created_by_ref` (schema đã hỗ trợ). Thời hạn nên quản
    lý bằng decaying model của MISP; gắn TLP và distribution khi nhập.
-4. **Phần ATT&CK có precision khoảng 27% trên benchmark** và chưa được review lại: chỉ dùng làm ngữ cảnh cho
-   chuyên viên, không làm căn cứ cảnh báo.
+5. **Phần ATT&CK có precision khoảng 27% trên benchmark** và chưa được review lại: chỉ dùng làm ngữ cảnh cho
+   chuyên viên, không làm căn cứ cảnh báo. Ví dụ ở KB3, các mục sau rõ ràng sai: T1543.001 Launch Agent (macOS;
+   bài nói scheduled task trên Windows), T1496.001 Compute Hijacking (clipper không đào coin), T1027.011 Fileless
+   Storage (chỉ vì tên domain `fileless-storage-s3.cc`), T1584.001 / T1583.004 (không có câu nào nói kẻ tấn công
+   chiếm/thuê hạ tầng), T1559.001, T1560.001, T1046, T1059.003.

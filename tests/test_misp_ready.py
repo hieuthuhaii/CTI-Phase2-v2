@@ -150,15 +150,16 @@ def test_is_family_follows_what_the_report_says():
         "| `/tmp/.diicot`, `Opera` (process name) | Diicot toolchain; evicts a prior install of the same family |",
         "In Diicot documentation, `Opera` is the disguised name used for its own miner binary.",
         "Shady was seen once.",
+        "| CountLoader v4.1 | e2faad8111e7d47349cbc549b85e62231b8678057906bc813aad7242fa95ae63 |",
     ])
-    names = ["NimzaLoader", "Rete", "Opera", "Shady", "Quiet"]
+    names = ["NimzaLoader", "Rete", "Opera", "Shady", "Quiet", "CountLoader"]
     form = {"report_name": "x", "threat_actors": [], "campaigns": [], "links": [], "iocs": [],
             "malware": [{"name": n, "is_family": n in ("Opera", "Shady")} for n in names]}
     meta, _, adjustments = er.validate_metadata(form, report, extract_entities(report))
     got = {m["name"]: m["is_family"] for m in meta["malware"]}
     # family statement -> True, one named process -> False, nothing stated -> the model's answer
-    assert got == {"NimzaLoader": True, "Rete": True, "Opera": False, "Shady": True}, got
-    assert sum("is_family set to" in a.get("action", "") for a in adjustments) == 3, adjustments
+    assert got == {"NimzaLoader": True, "Rete": True, "Opera": False, "Shady": True, "CountLoader": True}, got
+    assert sum("is_family set to" in a.get("action", "") for a in adjustments) == 4, adjustments
 
 
 COUNTLOADER_LIKE = "\n".join([
@@ -194,6 +195,8 @@ def test_report_dates():
     d = er.report_dates(KB2_LIKE)
     assert d["observed"] == "2021-02-03T00:00:00Z" and d["published"] == "2021-02-10T00:00:00Z", d
     assert d["published_source"] == "latest-date-in-text"
+    undated = er.report_dates("CRAWLED_AT_UTC: 2026-10-23T17:17:42.776529+00:00\nNo date in this text.")
+    assert undated == {"published": "2026-10-23T00:00:00Z", "published_source": "crawl-date"}, undated
     h = er.report_dates("- **Published:** 2026-05-04\nObservation window: 2026-04-30 00:36 UTC")
     assert h == {"published": "2026-05-04T00:00:00Z", "published_source": "header",
                  "observed": "2026-04-30T00:00:00Z"}, h

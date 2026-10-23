@@ -284,6 +284,7 @@ _HEADER_DATE_RE = re.compile(
 )
 _OBSERVED_CUE_RE = re.compile(r"\b(?:observ\w*|distribut\w*|detected|seen|spotted|first seen)\b", re.IGNORECASE)
 _PIPELINE_META_LINE_RE = re.compile(r"\b(?:crawl\w*|retriev\w*|accessed|downloaded)\b", re.IGNORECASE)
+_CRAWLED_AT_RE = re.compile(r"^\s*CRAWLED_AT(?:_UTC)?\s*:\s*(.+)$", re.IGNORECASE | re.MULTILINE)
 
 
 def _dates_in(text: str) -> List[str]:
@@ -321,6 +322,12 @@ def report_dates(report_text: str) -> Dict[str, str]:
         all_dates = sorted(d for line in body for d in _dates_in(line))
         if all_dates:
             out.update({"published": all_dates[-1], "published_source": "latest-date-in-text"})
+    if "published" not in out:
+        # No date in the report: the crawl date is a stable upper bound (the report was
+        # out by then), unlike the run time, which would make every rebuild a new version.
+        crawled = [d for value in _CRAWLED_AT_RE.findall(text) for d in _dates_in(value)]
+        if crawled:
+            out.update({"published": crawled[0], "published_source": "crawl-date"})
     observed = sorted(d for line in body if _OBSERVED_CUE_RE.search(line) for d in _dates_in(line))
     if observed:
         first = observed[0]
@@ -330,6 +337,8 @@ def report_dates(report_text: str) -> Dict[str, str]:
 
 
 _FAMILY_CUE_RE = re.compile(r"\bfamil(?:y|ies)\b|\bvariants?\b|\bforks?\b|\bstrains?\b|-class\b", re.IGNORECASE)
+# right after the name: "CountLoader v4.1", "LockBit version 3.0"
+_VERSION_AFTER_NAME_RE = re.compile(r"\s+(?:v\d+(?:\.\d+)*|version\s+\d+(?:\.\d+)*)\b", re.IGNORECASE)
 # right after the name: "`Opera` (process name)", "Opera is the disguised name ..."
 _INSTANCE_CUE_RE = re.compile(
     r"[`'\"’”]?\s*(?:\(\s*(?:process|file|binary) name\s*\)|is\s+(?:the|a|its)\s+(?:\w+\s+){0,2}name\b)",
@@ -341,13 +350,16 @@ def malware_is_family(name: str, report_text: str, model_answer: bool) -> Tuple[
     """
     STIX is_family for a named malware object, from what the report says about the name:
       1. the report gives the name to one binary/process ("`Opera` (process name)") -> False
-      2. the report calls it a family / variant / fork / strain / "-class"            -> True
+      2. the report calls it a family / variant / fork / strain / "-class", or names
+         versions of it ("CountLoader v4.1")                                          -> True
       3. neither: the model's contextual answer
     """
     text = report_text or ""
     occurrences = list(re.finditer(rf"(?<!\w){re.escape(name)}(?!\w)", text))
     if any(_INSTANCE_CUE_RE.match(text, m.end()) for m in occurrences):
         return False, "report names one binary/process with it"
+    if any(_VERSION_AFTER_NAME_RE.match(text, m.end()) for m in occurrences):
+        return True, "report names versions of it"
     for passage in re.split(r"(?<=[.!?])\s+|\n", text):
         if re.search(rf"(?<!\w){re.escape(name)}(?!\w)", passage) and _FAMILY_CUE_RE.search(passage):
             return True, "report describes it as a family/variant/fork/class"
