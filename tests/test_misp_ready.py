@@ -161,6 +161,35 @@ def test_is_family_follows_what_the_report_says():
     assert sum("is_family set to" in a.get("action", "") for a in adjustments) == 3, adjustments
 
 
+COUNTLOADER_LIKE = "\n".join([
+    "SOURCE_URL: https://www.mcafee.com/blogs/x/",
+    "Only hell1-kitty[.]cc was used by attackers, we were able to register hell10-kitty[.]cc as a C2 sinkhole.",
+    "Indicators Of Compromise",
+    "| IOC | | ",
+    "| EXE (stage 1) | 5f9ff671955a6d551595f9838aed063c496da5039be0d222fe84f96cb3e1d32a | ",
+    "| CountLoader C2 Domains | hell1-kitty[.]cc | ",
+    "| | alphazero1-endscape[.]cc | ",
+    "| payload C2 | https://edr-security-bucket1[.]cc/ |",
+])
+
+
+def test_ioc_table_rows_sinkhole_and_component_owners():
+    entities = extract_entities(COUNTLOADER_LIKE)
+    form = {"report_name": "x", "malware": [{"name": "CountLoader"}], "threat_actors": [], "campaigns": [],
+            "links": [], "iocs": [{"value": "hell10-kitty.cc", "evidence": "we were able to register hell10-kitty[.]cc"}]}
+    meta, rejections, _ = er.validate_metadata(form, COUNTLOADER_LIKE, entities)
+    owners = {i["value"]: i["belongs_to"] for i in meta["iocs"]}
+    # table rows are stated IoCs (a hash with no SHA/hash word included); the sinkhole is not an IoC
+    assert owners == {
+        "5f9ff671955a6d551595f9838aed063c496da5039be0d222fe84f96cb3e1d32a": "",   # "stage 1": another component
+        "hell1-kitty.cc": "CountLoader",
+        "alphazero1-endscape.cc": "CountLoader",                                    # inherits the row label
+        "edr-security-bucket1.cc": "",                                              # "payload C2"
+        "https://edr-security-bucket1.cc/": "",
+    }, owners
+    assert any("researcher-controlled" in r["reason"] for r in rejections), rejections
+
+
 def test_report_dates():
     d = er.report_dates(KB2_LIKE)
     assert d["observed"] == "2021-02-03T00:00:00Z" and d["published"] == "2021-02-10T00:00:00Z", d

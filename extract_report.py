@@ -194,6 +194,42 @@ _IOC_TYPE_CELL_RE = re.compile(
     re.IGNORECASE,
 )
 IOC_CONTEXT_LINES = 3
+_IOC_HEADING_RE = re.compile(r"^[\s#*]*(?:indicators?\s+of\s+compromise|iocs?)\s*:?[\s*]*$", re.IGNORECASE)
+# The researchers' own infrastructure (sinkhole, domain they registered) is not an attacker IoC.
+_RESEARCHER_CONTROL_RE = re.compile(
+    r"\bsinkhol\w*|\bresearcher[- ]controlled\b"
+    r"|\bwe\s+(?:were\s+able\s+to\s+|have\s+|then\s+)?(?:register(?:ed)?|took\s+over|take\s+over|seized?)\b",
+    re.IGNORECASE,
+)
+# An IoC-table row label naming another component is not the report's only malware.
+_OTHER_COMPONENT_RE = re.compile(
+    r"\b(?:payloads?|launchers?|packers?|injectors?|shellcode|stage\s*\d*|droppers?|downloaders?"
+    r"|plugins?|modules?|stealers?|clippers?|implants?)\b",
+    re.IGNORECASE,
+)
+
+
+def ioc_table_rows(report_text: str) -> Dict[int, str]:
+    """
+    Table rows under an "Indicators of Compromise" / "IOCs" heading: line index -> row label.
+    A row with an empty first cell continues the label of the row above it.
+    """
+    lines = (report_text or "").splitlines()
+    rows: Dict[int, str] = {}
+    index = 0
+    while index < len(lines):
+        if not _IOC_HEADING_RE.match(lines[index]):
+            index += 1
+            continue
+        index += 1
+        label = ""
+        while index < len(lines) and (not lines[index].strip() or "|" in lines[index]):
+            if "|" in lines[index]:
+                first = lines[index].strip().strip("|").split("|")[0].strip()
+                label = first or label
+                rows[index] = label
+            index += 1
+    return rows
 
 
 def _lines_with(report_text: str, surfaces: List[str]) -> List[Tuple[int, str]]:
@@ -202,14 +238,27 @@ def _lines_with(report_text: str, surfaces: List[str]) -> List[Tuple[int, str]]:
             if any(n in line.lower() for n in needles)]
 
 
+def researcher_controlled(report_text: str, surfaces: List[str]) -> bool:
+    """Every line naming the value says the researchers sinkholed/registered/took it over."""
+    hits = _lines_with(report_text, surfaces)
+    table_rows = ioc_table_rows(report_text)
+    return bool(hits) and all(
+        index not in table_rows and _RESEARCHER_CONTROL_RE.search(line) for index, line in hits
+    )
+
+
 def stated_ioc_line(report_text: str, surfaces: List[str]) -> str:
     """
     The report line that explicitly presents an observable as an IoC, or "":
     an IoC-table row with a cell naming the observable type (SHA-256, Domain, IP,
-    URL, ...), or a line on / up to IOC_CONTEXT_LINES below a C&C/C2 statement.
+    URL, ...), a row of a table under an "Indicators of Compromise" heading, or a
+    line on / up to IOC_CONTEXT_LINES below a C&C/C2 statement.
     """
     lines = (report_text or "").splitlines()
+    table_rows = ioc_table_rows(report_text)
     for index, line in _lines_with(report_text, surfaces):
+        if index in table_rows:
+            return line
         if "|" in line and any(_IOC_TYPE_CELL_RE.match(cell) for cell in line.split("|")):
             return line
         window = lines[max(index - IOC_CONTEXT_LINES, 0): index + 1]
@@ -341,9 +390,12 @@ def hash_has_context(report_text: str, value: str) -> bool:
     other hex blobs that merely look like hashes are not file IoCs.
     """
     lines = (report_text or "").splitlines()
+    table_rows = ioc_table_rows(report_text)   # rows under an "Indicators of Compromise" heading
     needle = value.lower()
     for index, line in enumerate(lines):
         if needle in line.lower():
+            if index in table_rows:
+                return True
             window = lines[max(index - HASH_CONTEXT_LINES, 0): index + 1]
             if any(_HASH_CUE_RE.search(item) for item in window):
                 return True
@@ -785,6 +837,9 @@ def validate_metadata(
 
         # The report may write the IoC defanged: ground evidence on any surface form.
         surfaces = [original] + [s for s in defanged_forms.get(original.casefold(), []) if s != original]
+        if researcher_controlled(report_text, surfaces):
+            reject("iocs", item, "researcher-controlled infrastructure (sinkhole/registered by the researchers), not an attacker IoC")
+            continue
         evidence = str(item.get("evidence") or "").strip()
         usable = (
             evidence
@@ -823,7 +878,7 @@ def validate_metadata(
         if original.lower() in seen_iocs:
             continue
         surfaces = [original] + [s for s in defanged_forms.get(original.casefold(), []) if s != original]
-        if not stated_ioc_line(report_text, surfaces):
+        if not stated_ioc_line(report_text, surfaces) or researcher_controlled(report_text, surfaces):
             continue
         if path == "domain-name:value" and original.lower().lstrip("www.") in BENIGN_DOMAINS:
             continue
@@ -839,17 +894,24 @@ def validate_metadata(
         adjust("iocs", {"value": original},
                "IOC added: the report presents it as an IoC (IoC table / C&C context) but the model omitted it")
 
-    # Owner of IoCs without one: the single malware named on the IoC's own line(s),
-    # otherwise the report's only malware.  Never guessed in multi-malware reports.
+    # Owner of IoCs without one: the single malware named on the IoC's own line(s) or
+    # IoC-table row label, otherwise the report's only malware -- unless the row label
+    # names another component (payload, launcher, stage N, ...).  Never guessed in
+    # multi-malware reports.
     malware_list = [m["name"] for m in out["malware"]]
+    table_rows = ioc_table_rows(report_text)
     for ioc in out["iocs"]:
         if ioc["belongs_to"] or not malware_list:
             continue
         surfaces = [ioc["value"]] + defanged_forms.get(ioc["value"].casefold(), [])
-        lines = [_norm(line) for _, line in _lines_with(report_text, surfaces)]
+        hits = _lines_with(report_text, surfaces)
+        labels = [table_rows[i] for i, _ in hits if i in table_rows]
+        lines = [_norm(line) for _, line in hits] + [_norm(label) for label in labels]
         named = [m for m in malware_list if any(name_in_text(m, line) for line in lines)]
         if len(named) == 1:
             ioc["belongs_to"], why = named[0], "the IoC's own report line names it"
+        elif len(named) == 0 and any(_OTHER_COMPONENT_RE.search(label) for label in labels):
+            continue
         elif len(malware_list) == 1:
             ioc["belongs_to"], why = malware_list[0], "the report names a single malware"
         else:
