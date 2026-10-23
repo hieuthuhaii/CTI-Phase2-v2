@@ -61,6 +61,18 @@ def test_escaped_dot_domains_and_urls():
     assert e["urls"] == ["https://gariloy.com", "http://liqui-technik.com/about/x-y"], e["urls"]
 
 
+def test_any_tld_when_defanged_and_urls_keep_defanged_dots():
+    e = extract_entities("\n".join([
+        "| CountLoader C2 Domains | hell1-kitty[.]cc |",
+        "| | my-smart-house1[.]com |",
+        "| PS url (stage 2) | https://memory-scanner[.]cc/Presentation[.]pdf |",
+        "| | hxxps://evil[.]shop/x/y |",
+        "Detected as Trojan:Shortcut/LNKDownloader.HK; ran mshta.exe and payload[.]exe; see foo.sh",
+    ]))
+    assert e["domains"] == ["hell1-kitty.cc", "my-smart-house1.com", "memory-scanner.cc", "evil.shop"], e["domains"]
+    assert e["urls"] == ["https://memory-scanner.cc/Presentation.pdf", "https://evil.shop/x/y"], e["urls"]
+
+
 def test_publisher_domain_is_not_an_ioc():
     report = ("SOURCE_URL: https://www.proofpoint.com/uk/blog/x\n"
               r"The C&C URLs were hxxps://gariloy\.com in the analyzed sample.")

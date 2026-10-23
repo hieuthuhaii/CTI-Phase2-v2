@@ -28,8 +28,28 @@ from typing import Dict, Iterable, List
 DOT = r"(?:\\\.|\.|\[\.\]|\(\.\)|\{\.\}|\[dot\]|\(dot\))"
 
 DOMAIN_PATTERN = re.compile(
+    # not a path segment ("Trojan:Shortcut/LNKDownloader.HK"); "//host" in a URL is fine
+    r"(?<![^/]/)"
     rf"\b(?:[a-zA-Z0-9-]+{DOT})+"
-    r"(?:com|net|org|io|co|gov|edu|ru|cn|vn|uk|biz|info)\b",
+    r"(?:com|net|org|io|co|gov|edu|ru|cn|vn|uk|biz|info|"
+    # TLDs common in malicious infrastructure; none is also a script/file extension
+    r"cc|xyz|top|su|pw|tk|ml|ga|cf|gq|club|online|site|shop|live|icu|store|space|"
+    r"website|fun|cloud|link|vip|me|ws|in|de|fr|nl|eu|us|jp|kr|br|ir|ua|kz|tw|hk)\b",
+    re.IGNORECASE,
+)
+
+# A defanged dot (evil[.]cc, evil\.cc) shows the author marks the value as an IoC, so
+# any alphabetic TLD is accepted; URL path parts (after "/") and file names are not
+# domains.
+_DEFANGED_DOT = r"(?:\\\.|\[\.\]|\(\.\)|\{\.\}|\[dot\]|\(dot\))"
+_FILE_SUFFIXES = (
+    "exe|dll|sys|bat|cmd|ps1|psm1|vbs|vbe|js|jse|hta|wsf|jar|lnk|scr|msi|py|sh|so|elf|bin|"
+    "doc|docx|docm|xls|xlsx|xlsm|ppt|pptx|pdf|rtf|txt|zip|rar|7z|gz|tar|iso|img|html|htm|php"
+)
+DEFANGED_DOMAIN_PATTERN = re.compile(
+    r"(?<![^/]/)(?<![\w.@-])"
+    rf"(?:[a-zA-Z0-9-]+{DOT})*[a-zA-Z0-9-]+{_DEFANGED_DOT}"
+    rf"(?!(?:{_FILE_SUFFIXES})\b)[a-zA-Z]{{2,24}}\b(?![/\w-]|{DOT}[a-zA-Z0-9])",
     re.IGNORECASE,
 )
 
@@ -43,10 +63,10 @@ IPV4_PATTERN = re.compile(
 )
 
 # URLs, plain or defanged (hxxp, [:], [://], escaped or bracketed dots).  Stops at
-# whitespace, quotes, table pipes and closing brackets.
+# whitespace, quotes, table pipes and brackets that are not part of a defanged dot.
 URL_PATTERN = re.compile(
     r"\b(?:hxxps?|https?)(?:://|\[://\]|\[:\]//)"
-    r"[^\s\"'<>|)\]]+",
+    r"(?:\[\.\]|\(\.\)|\{\.\}|\[dot\]|\(dot\)|[^\s\"'<>|)\]\[])+",
     re.IGNORECASE,
 )
 
@@ -198,10 +218,9 @@ def extract_entities(text: str) -> Dict:
 
     defanged_forms: Dict[str, List[str]] = {}
 
-    domains = _findall_refanged(
-        DOMAIN_PATTERN,
-        text,
-        defanged_forms,
+    domains = unique(
+        _findall_refanged(DOMAIN_PATTERN, text, defanged_forms)
+        + _findall_refanged(DEFANGED_DOMAIN_PATTERN, text, defanged_forms)
     )
 
     urls = [
