@@ -32,15 +32,18 @@ canonicalizes evidence; it never changes supported=false to true and never
 searches the report for a new ATT&CK justification.
 """
 
+import copy
 import json
 import os
 import re
 from collections import Counter
 from datetime import datetime, timezone
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Callable, Dict, Iterable, List, Optional, Tuple
 
-from entity_extractor import refang
+from entity_extractor import extract_entities, refang
+from stix_profile import MITRE_IDENTITY_ID
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -86,6 +89,20 @@ EVIDENCE_WINDOW = os.getenv("ATTACK_EVIDENCE_WINDOW", "1").lower() not in ("0", 
 EVIDENCE_WINDOW_MIN_WORDS = int(os.getenv("ATTACK_EVIDENCE_WINDOW_MIN_WORDS", "8"))
 T1105_VERB_GUARD = os.getenv("ATTACK_T1105_VERB_GUARD", "1").lower() not in ("0", "false", "no")
 RESDEV_GUARD = os.getenv("ATTACK_RESDEV_GUARD", "1").lower() not in ("0", "false", "no")
+#   CLEAN_GUARDS     reject (never add) techniques whose evidence cannot show them:
+#                    - an OS-specific technique for an OS the report never mentions
+#                      (ATT&CK x_mitre_platforms; e.g. a macOS Launch Agent in a
+#                      Windows-only report);
+#                    - evidence that is only IoC-table rows (an indicator value is
+#                      not a behaviour);
+#                    - a sub-technique failing its parent's guard (T1584.001);
+#                    - techniques defined by one mechanism whose evidence never names
+#                      it (Windows Command Shell without cmd, COM without COM, ...).
+CLEAN_GUARDS = os.getenv("ATTACK_CLEAN_GUARDS", "1").lower() not in ("0", "false", "no")
+ATTACK_DATA_FILE = Path(os.getenv("ATTACK_DATA_FILE", str(BASE_DIR / "enterprise-attack-18.1.json")))
+# Embed MITRE's own attack-pattern objects (id, created/modified, description, references)
+# instead of a pipeline-made copy; 0 restores the copy (name + ATT&CK id + URL).
+OFFICIAL_ATTACK = os.getenv("STIX_OFFICIAL_ATTACK", "1").lower() not in ("0", "false", "no")
 
 DEBUG_DIR = Path(os.getenv("EXTRACT_DEBUG_DIR", str(BASE_DIR / "debug")))
 EXTRACT_DUMP_FILE = os.getenv(
@@ -1236,6 +1253,191 @@ if RESDEV_GUARD:
         }
 
 
+if CLEAN_GUARDS:
+    # Infrastructure acquisition (T1583.*) needs the adversary acquiring it.
+    ATTACK_BEHAVIOR_GUARDS["T1583"] = {
+        "label": "Acquire Infrastructure",
+        "required_all_groups": (
+            (
+                r"\b(?:buy\w*|bought|purchas\w*|rent\w*|leas\w*|register\w*|acquir\w*|"
+                r"set(?:s|ting)?\s+up|stand(?:s|ing)?\s+up|spun\s+up|provision\w*)\b",
+            ),
+            (
+                r"\b(?:server|vps|domain|infrastructure|hosting|cloud|dns|botnet|ip\s+address)\w*\b",
+            ),
+        ),
+        "reason": (
+            "T1583 requires the adversary buying/renting/registering/setting up "
+            "infrastructure; contacting or using a server is insufficient"
+        ),
+    }
+    # Techniques defined by one mechanism: the evidence must name that mechanism.
+    for _tid, _label, _cues in (
+        ("T1059.003", "Windows Command Shell",
+         (r"\bcmd(?:\.exe)?\b", r"\bcommand\s+(?:prompt|shell|line\s+interpreter)\b",
+          r"\bbatch\b", r"\.bat\b", r"\bcmd\s*/c\b")),
+        ("T1559.001", "Component Object Model",
+         (r"\bcomponent\s+object\s+model\b", r"\bd?com\s+(?:object|interface|server|class)\w*\b",
+          r"\bclsid\b", r"\bcocreateinstance\b", r"\bactivexobject\b", r"\bdcom\b",
+          r"\bwscript\.shell\b", r"\bshell\.application\b")),
+        ("T1560.001", "Archive via Utility",
+         (r"\b(?:zip|rar|7z|7-zip|winrar|tar|gzip|archiv\w*|compress\w*)\b",)),
+        ("T1046", "Network Service Discovery",
+         (r"\bscan\w*\b", r"\bports?\b", r"\bnmap\b", r"\bmasscan\b",
+          r"\b(?:enumerat|discover|list)\w*\b.{0,40}\b(?:services?|hosts?)\b")),
+        ("T1496", "Resource Hijacking",
+         (r"\bmin(?:e|er|ers|ing)\b", r"\bxmrig\b", r"\bmonero\b", r"\bcryptojack\w*\b",
+          r"\bcoin\s*miner\w*\b", r"\b(?:cpu|gpu|compute|computing)\s+(?:resources?|power|cycles)\b",
+          r"\bhash\s*rate\b", r"\bbandwidth\b", r"\bproxyjack\w*\b")),
+        ("T1083", "File and Directory Discovery",
+         (r"\b(?:enumerat|search|list|discover|scan|look|find|iterat|travers|walk|recurs)\w*\b"
+          r".{0,60}\b(?:files?|director\w*|folders?|drives?|paths?)\b",
+          r"\b(?:files?|director\w*|folders?|drives?)\b.{0,40}\b(?:enumerat|search|list|discover)\w*\b")),
+        ("T1095", "Non-Application Layer Protocol",
+         (r"\bicmp\b", r"\budp\b", r"\btcp\b", r"\braw\s+sockets?\b", r"\bsockets?\b",
+          r"\bnon[- ]application\b")),
+    ):
+        ATTACK_BEHAVIOR_GUARDS[_tid] = {
+            "label": _label,
+            "required_any": _cues,
+            "reason": f"{_tid} ({_label}) requires evidence naming its defining mechanism",
+        }
+
+
+def _guard_for(technique_id: str) -> Dict[str, Any]:
+    """The technique's guard; with CLEAN_GUARDS a sub-technique inherits its parent's."""
+    tid = str(technique_id or "").upper()
+    guard = ATTACK_BEHAVIOR_GUARDS.get(tid)
+    if guard is None and CLEAN_GUARDS and "." in tid:
+        guard = ATTACK_BEHAVIOR_GUARDS.get(tid.split(".", 1)[0])
+    return guard or {}
+
+
+_OS_CUES = {
+    "Windows": re.compile(
+        r"\bwindows\b|\bpowershell\b|\.exe\b|\.dll\b|\.lnk\b|\.hta\b|\bmshta\b|\brundll32\b|"
+        r"\bregsvr32\b|\bcmd(?:\.exe)?\b|\bhk(?:lm|cu|ey_)\w*|\bregistry\b|\bwscript\b|\bcscript\b|\bamsi\b",
+        re.IGNORECASE),
+    "Linux": re.compile(
+        r"\blinux\b|\bbash\b|/tmp/|/etc/|/var/|/dev/|\bssh\b|\bcron(?:tab)?\b|\bsystemd\b|\belf\b|"
+        r"\bubuntu\b|\bdebian\b|\bcentos\b|\bchmod\b|\bunix\b",
+        re.IGNORECASE),
+    "macOS": re.compile(
+        r"\bmac\s?os\b|\bos\s?x\b|\blaunch(?:agent|daemon)s?\b|\.plist\b|\bmach-o\b|\.dylib\b|"
+        r"\bosascript\b|\bapple\b|\bxcode\b",
+        re.IGNORECASE),
+}
+
+
+@lru_cache(maxsize=1)
+def _official_attack_objects() -> Dict[str, Any]:
+    """
+    ATT&CK external_id -> MITRE's attack-pattern object (current, not revoked/deprecated),
+    plus "_support": MITRE's identity and marking-definition objects.  {} without the file.
+    """
+    try:
+        data = json.loads(ATTACK_DATA_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    out: Dict[str, Any] = {"_support": []}
+    for obj in data.get("objects", []):
+        if obj.get("type") in ("identity", "marking-definition") and (
+            obj.get("id") == MITRE_IDENTITY_ID or obj.get("created_by_ref") == MITRE_IDENTITY_ID
+        ):
+            out["_support"].append(obj)
+        if obj.get("type") != "attack-pattern" or obj.get("revoked") or obj.get("x_mitre_deprecated"):
+            continue
+        for ref in obj.get("external_references", []):
+            if ref.get("source_name") == "mitre-attack" and ref.get("external_id"):
+                out[ref["external_id"].upper()] = obj
+    return out
+
+
+def _technique_platforms() -> Dict[str, frozenset]:
+    """ATT&CK external_id -> x_mitre_platforms (empty when the data file is missing)."""
+    return {
+        tid: frozenset(obj.get("x_mitre_platforms", []))
+        for tid, obj in _official_attack_objects().items() if tid != "_support"
+    }
+
+
+def report_platforms(report_text: str) -> set:
+    return {os_name for os_name, cue in _OS_CUES.items() if cue.search(report_text or "")}
+
+
+LIST_ITEM_MAX_LINES = 25
+_LIST_ITEM_RE = re.compile(r"^\s*(?:[-*•]|\d+[.)])\s+(.*\S)\s*$")
+
+
+def _list_item_evidence(
+    technique_id: str, candidate: Dict[str, Any], model_evidence: str, report_text: str
+) -> str:
+    """
+    When the model's evidence is (or contains) the sentence introducing a list ("The
+    following commands have been identified in NimzaLoader:"), the list items under it are
+    what it points at: return the item (<= EVIDENCE_MAX_WORDS words, verbatim) that passes
+    the technique's anchor and behaviour guards -- preferring an item the model copied --
+    else "".
+    """
+    model_norm = _norm(_strip_wrapping_quotes(model_evidence))
+    if not model_norm:
+        return ""
+    lines = (report_text or "").splitlines()
+    for index, line in enumerate(lines):
+        intro = _norm(line).rstrip(" :")
+        if not line.rstrip().endswith(":") or len(intro.split()) < 3 or intro not in model_norm:
+            continue
+        passing: List[str] = []
+        started = False
+        for item_line in lines[index + 1: index + 1 + LIST_ITEM_MAX_LINES]:
+            match = _LIST_ITEM_RE.match(item_line)
+            if not match:
+                if started and item_line.strip():
+                    break
+                continue
+            started = True
+            passage = " ".join(match.group(1).split()[:EVIDENCE_MAX_WORDS])
+            if not _evidence_failure(technique_id, candidate, passage):
+                passing.append(passage)
+        copied = [p for p in passing if _norm(p).rstrip(" .") in model_norm]
+        if copied or passing:
+            return (copied or passing)[0]
+    return ""
+
+
+def _context_guard_failure(technique_id: str, evidence: str, report_text: str) -> str:
+    """CLEAN_GUARDS checks that need the whole report (see the switch comment)."""
+    if not CLEAN_GUARDS:
+        return ""
+    platforms = _technique_platforms().get(str(technique_id).upper(), frozenset())
+    seen = report_platforms(report_text)
+    if platforms and seen and platforms <= set(_OS_CUES) and not (platforms & seen):
+        return (
+            f"{technique_id} applies only to {', '.join(sorted(platforms))}; "
+            f"the report only describes {', '.join(sorted(seen))}"
+        )
+    table_rows = ioc_table_rows(report_text)
+    if table_rows:
+        # IoC tables may also list command lines ("history -c; rm -rf ..."), which are
+        # behaviour; only rows made of indicator values plus a short label are not.
+        lines = (report_text or "").splitlines()
+        cells = [c for c in re.split(r"\s*\|\s*", evidence) if c.strip()]
+        in_table = cells and all(
+            any(_norm(cell) in _norm(lines[i]) for i in table_rows) for cell in cells
+        )
+        if in_table:
+            found = extract_entities(evidence)
+            values = found["domains"] + found["ips"] + found["urls"] + [
+                h for hashes in found["hashes"].values() for h in hashes]
+            surfaces = values + [s for forms in found["defanged_forms"].values() for s in forms]
+            rest = evidence
+            for surface in sorted(surfaces, key=len, reverse=True):
+                rest = re.sub(re.escape(surface), " ", rest, flags=re.IGNORECASE)
+            if values and len(re.findall(r"[A-Za-z]{2,}", rest)) <= 4:
+                return "evidence is only IoC-table rows of indicator values; an indicator value does not show a behaviour"
+    return ""
+
+
 def _behavior_guard_failure(technique_id: str, evidence: str) -> str:
     """
     Return a rejection reason when evidence fails a conservative technique guard.
@@ -1250,7 +1452,7 @@ def _behavior_guard_failure(technique_id: str, evidence: str) -> str:
     This function is intentionally one-way: it can reject but can never prove a
     technique true.
     """
-    guard = ATTACK_BEHAVIOR_GUARDS.get(str(technique_id or "").upper())
+    guard = _guard_for(technique_id)
     if not guard:
         return ""
 
@@ -1528,7 +1730,7 @@ def locate_report_passages(
     report_norm = _norm(report_text)
     name_tokens = _anchor_tokens(candidate.get("name", ""))
     aliases = _definition_aliases(candidate.get("definition", ""))
-    guard = ATTACK_BEHAVIOR_GUARDS.get(technique_id)
+    guard = _guard_for(technique_id) or None
     bare = {
         "name": candidate.get("name", ""),
         "definition": candidate.get("definition", ""),
@@ -1682,6 +1884,22 @@ def validate_attack_decisions(
                     ),
                 })
 
+        if not evidence and CLEAN_GUARDS:
+            listed = _list_item_evidence(tid, candidate, original_model_evidence, report_text)
+            if listed:
+                evidence, evidence_status = listed, "list_item"
+                adjustments.append({
+                    "kind": "technique_decisions",
+                    "item": json.dumps(
+                        {"technique_id": tid, "model_evidence": original_model_evidence},
+                        ensure_ascii=False,
+                    ),
+                    "action": (
+                        "technique kept; model evidence introduces a list -> the list "
+                        "item showing the technique is used as evidence"
+                    ),
+                })
+
         if not evidence:
             if original_word_count > EVIDENCE_MAX_WORDS:
                 reject(
@@ -1754,6 +1972,10 @@ def validate_attack_decisions(
                 })
                 evidence, evidence_status = repaired, repaired_status
                 failure = _evidence_failure(tid, candidate, evidence)
+        if failure:
+            reject(item, failure)
+            continue
+        failure = _context_guard_failure(tid, evidence, report_text)
         if failure:
             reject(item, failure)
             continue
@@ -1969,18 +2191,28 @@ def build_draft(validated: Dict[str, Any], *, now: Optional[str] = None) -> Dict
         by_name[entry["name"].lower()] = obj["id"]
 
     attack_ids: Dict[str, str] = {}
+    official = _official_attack_objects() if OFFICIAL_ATTACK else {}
     for entry in validated.get("techniques", []):
-        obj = base("attack-pattern")
-        obj.update({
-            "name": entry["name"],
-            "external_references": [{
-                "source_name": "mitre-attack",
-                "external_id": entry["technique_id"],
-                "url": _technique_url(entry["technique_id"]),
-            }],
-        })
+        if entry["technique_id"].upper() in official:
+            # MITRE's own object, unchanged: same id and versions as in MISP/OpenCTI ATT&CK data.
+            obj = copy.deepcopy(official[entry["technique_id"].upper()])
+        else:
+            obj = base("attack-pattern")
+            obj.update({
+                "name": entry["name"],
+                "external_references": [{
+                    "source_name": "mitre-attack",
+                    "external_id": entry["technique_id"],
+                    "url": _technique_url(entry["technique_id"]),
+                }],
+            })
         objects.append(obj)
         attack_ids[entry["technique_id"]] = obj["id"]
+    embedded = [o for o in objects if o.get("created_by_ref") == MITRE_IDENTITY_ID]
+    if embedded:
+        # the producer and marking those objects reference
+        referenced = {MITRE_IDENTITY_ID} | {m for o in embedded for m in o.get("object_marking_refs", [])}
+        objects.extend(copy.deepcopy(o) for o in official.get("_support", []) if o["id"] in referenced)
 
     indicator_rows = []
     for entry in validated.get("iocs", []):

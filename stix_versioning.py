@@ -27,7 +27,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-from stix_profile import NO_MODIFIED_TYPES
+from stix_profile import NO_MODIFIED_TYPES, is_external_object
 
 REGISTRY_NAME = "stix_object_registry.json"
 VERSION_FIELDS = ("created", "modified")
@@ -77,8 +77,8 @@ def apply_versions(
     notes: List[str] = []
 
     for obj in bundle.get("objects", []):
-        if obj.get("type") in NO_MODIFIED_TYPES or "created" not in obj:
-            continue
+        if obj.get("type") in NO_MODIFIED_TYPES or "created" not in obj or is_external_object(obj):
+            continue   # markings have no modified; MITRE's objects carry MITRE's own versions
         oid, digest = obj["id"], content_hash(obj)
         entry = entries.get(oid)
         if entry is None:

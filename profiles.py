@@ -48,6 +48,7 @@ PROFILES: Dict[str, Dict[str, Any]] = {
             "ATTACK_EVIDENCE_WINDOW": "1",
             "ATTACK_T1105_VERB_GUARD": "1",
             "ATTACK_RESDEV_GUARD": "1",
+            "ATTACK_CLEAN_GUARDS": "1",
         },
     },
     "baseline": {
@@ -58,6 +59,7 @@ PROFILES: Dict[str, Dict[str, Any]] = {
             "ATTACK_EVIDENCE_WINDOW": "0",
             "ATTACK_T1105_VERB_GUARD": "0",
             "ATTACK_RESDEV_GUARD": "0",
+            "ATTACK_CLEAN_GUARDS": "0",
         },
     },
 }

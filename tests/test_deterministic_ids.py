@@ -26,6 +26,7 @@ sys.path.insert(0, str(ROOT))
 import extract_report as er  # noqa: E402
 import uuid_generator as ug  # noqa: E402
 from normalizer import normalize_bundle  # noqa: E402
+from stix_profile import MITRE_IDENTITY_ID, is_external_object  # noqa: E402
 from validator import load_schema, validate_stix_detailed  # noqa: E402
 
 REPORT_A = "CountLoader retrieves another malware and uses mshta.exe. It drops ACR Stealer."
@@ -114,8 +115,15 @@ def test_duplicate_entity_merged():
 def test_uuid_v5_and_full_validation():
     form = validated("Report A", [("T1105", "Ingress Tool Transfer"), ("T1218.005", "Mshta")])
     bundle = pipeline_ids(form, REPORT_A, now="2026-10-01T00:00:00Z")
+    official = er._official_attack_objects()
     for obj in [bundle, *bundle["objects"]]:
+        if is_external_object(obj) or obj["type"] == "marking-definition":
+            continue   # MITRE's own objects keep MITRE's ids
         assert uuid.UUID(obj["id"].split("--", 1)[1]).version == 5, obj["id"]
+    patterns = {o["external_references"][0]["external_id"]: o for o in bundle["objects"] if o["type"] == "attack-pattern"}
+    assert patterns["T1105"]["id"] == official["T1105"]["id"]
+    assert patterns["T1105"]["created"] == official["T1105"]["created"]
+    assert any(o["id"] == MITRE_IDENTITY_ID for o in bundle["objects"])
     normalized = normalize_bundle(bundle, strict_required_fields=False).bundle
     report = validate_stix_detailed(normalized, load_schema(), allow_custom=True)
     assert report.valid, [getattr(e, "message", e) for e in getattr(report, "errors", [])][:5]

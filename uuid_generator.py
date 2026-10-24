@@ -64,7 +64,7 @@ STIX_ID_RE = re.compile(
 )
 OBJECT_TYPE_RE = re.compile(r"^[a-z][a-z0-9-]*$")
 
-from stix_profile import PREDEFINED_MARKING_IDS, PROJECT_OBJECT_TYPES  # noqa: E402
+from stix_profile import PREDEFINED_MARKING_IDS, PROJECT_OBJECT_TYPES, is_external_object  # noqa: E402
 
 # marking-definition IDs are never regenerated (predefined TLP IDs are fixed by
 # the STIX specification; custom markings keep the ID their producer gave them).
@@ -335,7 +335,9 @@ def _build_id_plan(
         obj, object_type = objects[index], types[index]
         raw = obj.get("id")
         old_id = raw.strip() if isinstance(raw, str) and raw.strip() else None
-        if object_type in KEEP_ID_TYPES and old_id and is_valid_stix_id(old_id, expected_type=object_type):
+        if (object_type in KEEP_ID_TYPES or is_external_object(obj)) and old_id and is_valid_stix_id(
+            old_id, expected_type=object_type
+        ):
             new_id = old_id
         elif key is not None:
             new_id = deterministic_id(object_type, key)

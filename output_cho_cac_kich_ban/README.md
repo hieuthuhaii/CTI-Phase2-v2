@@ -13,17 +13,22 @@ từ chối ID UUIDv5. Bản xuất đã được kiểm bằng `stix2.parse` kh
 
 | File | Bài nguồn | Nội dung chính |
 |---|---|---|
-| `KB1_ohiiho_diicot_ssh_botnet_stix.json` | OHIIHO Research, "Turf Wars at Scale" (đăng 2026-05-04) | actor Diicot/Outlaw; malware Diicot, XMRig, CNRig, Rete, Kinsing, Opera; 18 indicator (3 SHA-256 + 15 IP/dải mạng); 20 attack-pattern |
-| `KB3_countloader_stix.json` | McAfee Labs, "Sinkholing CountLoader: Insights into Its Recent Campaign" (2026) | malware CountLoader (`is_family` true: bài nêu v3.3, v4.1); 49 indicator (19 SHA-256 + 24 domain + 6 URL) lấy từ bảng IoC, 37 `indicates` → CountLoader; 31 attack-pattern |
-| `KB2_nimzaloader_stix.json` | Proofpoint, "NimzaLoader: TA800's New Initial Access Malware" (2021) | actor TA800; malware NimzaLoader; 9 indicator (2 SHA-256 + 3 domain C&C + 4 URL C&C), tất cả `indicates` → NimzaLoader; `TA800 uses NimzaLoader`; 23 attack-pattern |
+| `KB1_ohiiho_diicot_ssh_botnet_stix.json` | OHIIHO Research, "Turf Wars at Scale" (đăng 2026-05-04) | actor Diicot/Outlaw; malware Diicot, XMRig, CNRig, Rete, Kinsing, Opera; 18 indicator (3 SHA-256 + 15 IP/dải mạng); 15 attack-pattern |
+| `KB3_countloader_stix.json` | McAfee Labs, "Sinkholing CountLoader: Insights into Its Recent Campaign" (2026) | malware CountLoader (`is_family` true: bài nêu v3.3, v4.1); 49 indicator (19 SHA-256 + 24 domain + 6 URL) lấy từ bảng IoC, 37 `indicates` → CountLoader; 20 attack-pattern |
+| `KB2_nimzaloader_stix.json` | Proofpoint, "NimzaLoader: TA800's New Initial Access Malware" (2021) | actor TA800; malware NimzaLoader; 9 indicator (2 SHA-256 + 3 domain C&C + 4 URL C&C), tất cả `indicates` → NimzaLoader; `TA800 uses NimzaLoader`; 22 attack-pattern |
 
 Cho mọi file:
 - `report` và mọi `indicator` có `external_references` trỏ về bài gốc; mọi indicator có `description` nêu
   vai trò và câu evidence nguyên văn.
-- `created` / `modified` theo quy tắc phiên bản của STIX cho ID tất định (sổ `output/stix_object_registry.json`):
-  cùng ID thì `created` giữ nguyên; `modified` chỉ đổi khi nội dung object đổi; chạy lại cùng bài cho ra file
-  giống hệt. Object dùng chung giữa hai kịch bản (attack-pattern T1070.006) có cùng `created`/`modified` ở cả hai file. `report.published` là ngày của bài nguồn, `indicator.valid_from`
-  là ngày quan sát sớm nhất mà bài nêu:
+- **attack-pattern là object chính thức của MITRE ATT&CK 18.1, chép nguyên** (ID, `created`/`modified`, mô tả,
+  trích dẫn của MITRE), kèm identity "The MITRE Corporation" và marking bản quyền mà chúng tham chiếu. Vì vậy
+  cùng một technique là cùng một object ở mọi bundle và trùng với dữ liệu ATT&CK sẵn có trong MISP/OpenCTI.
+  `STIX_OFFICIAL_ATTACK=0` quay về bản sao rút gọn do pipeline tạo.
+- `created` / `modified` của các object do pipeline tạo theo quy tắc phiên bản của STIX cho ID tất định (sổ
+  `output/stix_object_registry.json`): trong một bundle chúng có cùng `created`; cùng ID thì `created` giữ nguyên;
+  `modified` chỉ đổi khi nội dung object đổi (ví dụ `report` có `modified` mới vì danh sách attack-pattern đã
+  được làm sạch); chạy lại cùng bài cho ra file giống hệt. `report.published` là ngày của bài nguồn,
+  `indicator.valid_from` là ngày quan sát sớm nhất mà bài nêu:
   - KB1: `published` 2026-05-04 (dòng `Published:` của bài), `valid_from` 2026-04-27.
   - KB2: `published` 2021-03-10 (ngày đăng trên trang Proofpoint; bản crawl thiếu ngày nên đã thêm dòng
     `PUBLISHED:` vào `data/kb2_nimzaloader.txt`), `valid_from` 2021-02-03 ("On February 3rd, 2021, Proofpoint
@@ -59,8 +64,11 @@ một file trước.
    - Bài không nói các C2 còn hoạt động hay không; nên kiểm trước khi bật cảnh báo thời gian thực.
 4. **Chưa có** `confidence`, `valid_until`, nhãn TLP và `created_by_ref` (schema đã hỗ trợ). Thời hạn nên quản
    lý bằng decaying model của MISP; gắn TLP và distribution khi nhập.
-5. **Phần ATT&CK có precision khoảng 27% trên benchmark** và chưa được review lại: chỉ dùng làm ngữ cảnh cho
-   chuyên viên, không làm căn cứ cảnh báo. Ví dụ ở KB3, các mục sau rõ ràng sai: T1543.001 Launch Agent (macOS;
-   bài nói scheduled task trên Windows), T1496.001 Compute Hijacking (clipper không đào coin), T1027.011 Fileless
-   Storage (chỉ vì tên domain `fileless-storage-s3.cc`), T1584.001 / T1583.004 (không có câu nào nói kẻ tấn công
-   chiếm/thuê hạ tầng), T1559.001, T1560.001, T1046, T1059.003.
+5. **ATT&CK chỉ dùng làm ngữ cảnh và gợi ý luật hành vi, không làm căn cứ cảnh báo.** Đã có luật làm sạch
+   (`ATTACK_CLEAN_GUARDS`, đo bằng `clean_guard_eval.py`): technique chỉ dành cho hệ điều hành bài không nhắc tới,
+   bằng chứng chỉ là giá trị IoC trong bảng, technique con không qua luật của technique cha, technique định
+   nghĩa bằng một cơ chế (cmd, COM, archive, scan, mining...) mà bằng chứng không nêu cơ chế đó. Trên benchmark
+   GT (11 bài, không dùng để viết luật): precision 26,7% → 30,1%, recall giữ 44,9%, 13 mục sai bị loại, không
+   mất mục đúng nào. Đã loại ở KB1 5 mục, KB2 1 mục, KB3 11 mục. Vẫn còn mục đáng ngờ (ví dụ KB3 T1005,
+   T1565.002; KB1 T1552.003) và có mục đúng bị mất vì Qwen chọn sai câu bằng chứng (KB1 T1496 Resource
+   Hijacking: bằng chứng là dòng tham khảo, không phải hành vi).

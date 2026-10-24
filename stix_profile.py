@@ -41,6 +41,15 @@ TLP_MARKING_IDS = {
 }
 PREDEFINED_MARKING_IDS = set(TLP_MARKING_IDS.values())
 
+# Official MITRE ATT&CK objects are embedded verbatim: their producer is MITRE, so their
+# ids and created/modified are MITRE's and must never be regenerated or re-versioned.
+MITRE_IDENTITY_ID = "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5"
+
+
+def is_external_object(obj: dict) -> bool:
+    """An object produced by someone else (embedded unchanged), not by this pipeline."""
+    return obj.get("id") == MITRE_IDENTITY_ID or obj.get("created_by_ref") == MITRE_IDENTITY_ID
+
 
 def required_common_fields(object_type: str) -> set:
     fields = {"type", "id", "spec_version", "created", "modified"}
