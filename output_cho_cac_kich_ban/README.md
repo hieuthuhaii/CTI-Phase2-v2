@@ -33,9 +33,9 @@ Cho mọi file:
   - KB2: `published` 2021-03-10 (ngày đăng trên trang Proofpoint; bản crawl thiếu ngày nên đã thêm dòng
     `PUBLISHED:` vào `data/kb2_nimzaloader.txt`), `valid_from` 2021-02-03 ("On February 3rd, 2021, Proofpoint
     observed…"). Ngày 2021-02-10 trong bài là ngày hết hạn ghi cứng trong sample, không phải ngày đăng.
-  - KB3: bài **không ghi ngày nào**; `published` = `valid_from` = 2026-10-23 là **ngày crawl** (cận trên: bài đã
-    đăng trước ngày đó; các nguồn ngoài cho thấy khoảng giữa tháng 5/2026). Biết ngày đăng thì thêm dòng
-    `PUBLISHED:` vào `data/kb3_countloader.txt` rồi dựng lại.
+  - KB3: bản crawl không có ngày nào; `published` = `valid_from` = 2026-05-13 lấy từ dòng `PUBLISHED:` đã thêm
+    vào `data/kb3_countloader.txt` (ngày trang tác giả McAfee Labs ghi cho bài; ThreatFox ghi nhận IoC của bài từ
+    2026-05-14). Chưa đối chiếu trực tiếp được trên trang bài vì trang chặn truy cập tự động.
 - `malware.is_family` theo điều bài nói về tên đó: bài nói là một binary/process cụ thể thì `false`
   (KB1: `Opera` là tên process của miner); bài nói là họ / biến thể / fork / "-class" thì `true`; không có
   căn cứ nào thì giữ câu trả lời của Qwen.
