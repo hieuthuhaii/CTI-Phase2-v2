@@ -150,3 +150,23 @@ mới là số chính thức.
 được nhiều kỹ thuật đúng hơn rõ rệt (31 so với 18, p = 0,015) với precision tương đương. STIX hợp lệ 100% ngay
 lượt đầu, và ID tất định. Ngưỡng điểm đổi khoảng 4 kỹ thuật đúng (chưa có ý nghĩa thống kê) lấy precision cao hơn
 và ít kỹ thuật sai hơn ở N01 (8 → 3).
+
+## 10. Cập nhật 2026-10-24: làm sạch ATT&CK sau bước Qwen
+
+Luật `ATTACK_CLEAN_GUARDS` (profile `final` bật) chỉ **loại** technique, không thêm: technique chỉ dành cho hệ điều
+hành mà bài không nhắc tới (theo `x_mitre_platforms`), bằng chứng chỉ là giá trị IoC trong bảng IoC, technique con
+không qua luật của technique cha (T1583/T1584), technique định nghĩa bằng một cơ chế mà bằng chứng không nêu cơ
+chế đó (T1059.003, T1559.001, T1560.001, T1046, T1496, T1083, T1095). Luật được viết từ lỗi của bài kịch bản KB3
+(không thuộc benchmark), rồi đo một lần trên các câu trả lời Qwen đã lưu của lượt chạy `final` (`clean_guard_eval.py`):
+
+| | Bản cuối (mục 9) | Bản cuối + làm sạch |
+|---|---|---|
+| Kỹ thuật đưa ra | 116 | 103 |
+| Đúng (strict GT) | 31 | 31 |
+| Sai | 81 | 68 |
+| Precision / Recall / F1 | 26,7% / 44,9% / 0,335 | **30,1% / 44,9% / 0,360** |
+| N01 (bài đối chứng âm) | 3 | 3 |
+
+13 mục bị loại đều sai, không mất mục đúng nào. Một luật cho T1005 đã bị bỏ vì trên benchmark nó chỉ loại 2 mục
+trùng GT (bằng chứng của cả hai là câu không liên quan) và không loại được mục sai nào. Đây là đo trên câu trả lời đã
+lưu, chưa chạy lại Qwen; khi chạy lại, thành phần lô thay đổi có thể làm số liệu lệch nhẹ (xem mục 9).
