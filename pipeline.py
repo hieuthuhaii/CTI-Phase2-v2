@@ -1966,6 +1966,17 @@ def build_arg_parser() -> argparse.ArgumentParser:
     )
 
     parser.add_argument(
+        "--analyze-mode",
+        choices=("extract", "stix"),
+        default=None,
+        help=(
+            "Override the profile's analysis mode. extract (default): Qwen fills a "
+            "form and Python builds STIX. stix: Qwen writes the STIX draft itself "
+            "(comparison runs only; same RAG)."
+        ),
+    )
+
+    parser.add_argument(
         "--profile",
         choices=("final", "baseline"),
         default="final",
@@ -1990,6 +2001,14 @@ def main() -> None:
     import profiles
 
     active_profile = profiles.apply_profile(args.profile)
+
+    if args.analyze_mode:
+        # analyze_report read ANALYZE_MODE at import time; override it explicitly.
+        import analyze_report as analyze_module
+
+        analyze_module.ANALYZE_MODE = args.analyze_mode
+        os.environ["ANALYZE_MODE"] = args.analyze_mode
+        active_profile["env"]["ANALYZE_MODE"] = args.analyze_mode
 
     if (
         args.draft_file is not None

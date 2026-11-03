@@ -1228,6 +1228,12 @@ def analyze_rendered_prompt(
         prompt
     )
 
+    raw_file = os.getenv("STIX_RAW_OUTPUT_FILE", "").strip()
+    if raw_file:
+        # the model's own output, before parsing/sanitizing (comparison runs)
+        Path(raw_file).parent.mkdir(parents=True, exist_ok=True)
+        Path(raw_file).write_text(raw_text, encoding="utf-8")
+
     try:
         draft = extract_json_strict(
             raw_text
