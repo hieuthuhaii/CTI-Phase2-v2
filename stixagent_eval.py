@@ -144,7 +144,8 @@ def bayes_mean(values: List[float], mu0: float = 50.0, kappa0: float = 0.01,
     t = stats.t(df=2 * alpha, loc=mu, scale=scale)
     sd = t.std()
     low, high = t.ppf(0.025), t.ppf(0.975)
-    return {"mean": mu, "sd": sd, "hdi_low": low, "hdi_high": min(high, 100.0) if mean <= 100 else high}
+    # scores are percentages: the interval is reported inside [0, 100]
+    return {"mean": mu, "sd": sd, "hdi_low": max(low, 0.0), "hdi_high": min(high, 100.0)}
 
 
 # ------------------------------------------------------------------ bundles
