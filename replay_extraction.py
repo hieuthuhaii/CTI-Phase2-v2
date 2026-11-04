@@ -10,7 +10,8 @@ the pipeline in its draft-injection mode:
     python .\pipeline.py --file data\X.txt --draft-file output\X_replay_draft.json
 
 The saved answers are the meta_form and the ATT&CK decisions in last_extraction.json;
-candidate details come from the same file.
+candidate details come from the same file.  --meta-output re-parses the raw metadata
+answer (meta_output.txt) with the current parser instead of the saved meta_form.
 """
 
 from __future__ import annotations
@@ -28,13 +29,20 @@ def main() -> int:
     parser.add_argument("--report", type=Path, required=True)
     parser.add_argument("--extraction", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--meta-output", type=Path,
+                        help="raw metadata answer (meta_output.txt): re-parse it instead of the saved meta_form")
     args = parser.parse_args()
 
     text = args.report.read_text(encoding="utf-8", errors="replace")
     saved = json.loads(args.extraction.read_text(encoding="utf-8"))
     entities = extract_entities(text)
 
-    meta, meta_rejections, _ = er.validate_metadata(saved["meta_form"], text, entities)
+    meta_form = saved["meta_form"]
+    if args.meta_output:
+        from analyze_report import extract_json_strict
+        meta_form = er.parse_meta_output(args.meta_output.read_text(encoding="utf-8"), extract_json_strict)
+        meta_form.pop("_salvaged", None)
+    meta, meta_rejections, _ = er.validate_metadata(meta_form, text, entities)
     techniques, attack_rejections, _ = er.validate_attack_decisions(
         saved["decisions"], text, saved["candidate_details"], meta)
     validated = {

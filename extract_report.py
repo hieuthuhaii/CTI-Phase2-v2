@@ -121,6 +121,12 @@ FILE_EXTENSIONS = {
     "lnk", "msi", "zip", "rar", "7z", "jar", "scr", "hta", "doc", "docx",
     "xls", "xlsx", "pdf", "iso", "tmp", "dat", "bin", "node",
 }
+# Vendor detection names: "Trojan.Win32.STOP.EL", "Backdoor.MSIL.DNRAT.A", "Trojan:Win32/Emotet.A".
+_DETECTION_NAME_RE = re.compile(
+    r"^(?:Trojan|TrojanSpy|TrojanDownloader|TrojanDropper|TrojanPSW|Backdoor|Worm|Virus|Ransom"
+    r"|HackTool|PUA|PUP|Adware|Exploit|Spyware|Riskware|Coinminer|Rootkit)[.:/]\w+[./][\w.!/-]+$",
+    re.IGNORECASE,
+)
 BENIGN_DOMAINS = {
     "google.com", "youtube.com", "microsoft.com", "windows.com", "github.com",
     "mediafire.com", "dropbox.com", "drive.google.com", "onedrive.live.com",
@@ -211,11 +217,38 @@ _IOC_TYPE_CELL_RE = re.compile(
     re.IGNORECASE,
 )
 IOC_CONTEXT_LINES = 3
-_IOC_HEADING_RE = re.compile(r"^[\s#*]*(?:indicators?\s+of\s+compromise|iocs?)\s*:?[\s*]*$", re.IGNORECASE)
+_IOC_HEADING_RE = re.compile(
+    r"^[\s#*]*(?:indicators?\s+of\s+compromise|iocs?)(?:\s*\(\s*iocs?\s*\))?\s*:?[\s*]*$", re.IGNORECASE
+)
+# Inside an IoC section, a short sub-heading naming an observable type ("Domains and URLs",
+# "SHA-256 hashes", "C&C servers") or a line holding a single observable keeps the section open.
+_IOC_SUBHEADING_RE = re.compile(
+    r"^[\s#*]*(?:(?:file\s+)?(?:sha-?(?:1|256|512)|md5)?\s*(?:hash(?:es)?|sha-?(?:1|256|512)|md5)"
+    r"|(?:domains?|urls?|ips?(?:\s+address(?:es)?)?|hostnames?|c&c|c2)"
+    r"(?:\s*(?:,|and|&|/)\s*(?:domains?|urls?|ips?(?:\s+address(?:es)?)?|hostnames?))*"
+    r"(?:\s+servers?)?)\s*:?[\s*]*$",
+    re.IGNORECASE,
+)
+_BARE_OBSERVABLE_RE = re.compile(r"^\s*(?:[-*•]\s*)?(?:[0-9a-fA-F]{32,128}|\S*(?:\.|\[\.\]|\(\.\))\S*)\s*$")
 # The researchers' own infrastructure (sinkhole, domain they registered) is not an attacker IoC.
 _RESEARCHER_CONTROL_RE = re.compile(
     r"\bsinkhol\w*|\bresearcher[- ]controlled\b"
     r"|\bwe\s+(?:were\s+able\s+to\s+|have\s+|then\s+)?(?:register(?:ed)?|took\s+over|take\s+over|seized?)\b",
+    re.IGNORECASE,
+)
+# A domain/IP the report lists as one the malware skips, watches for (victim sites whose
+# traffic it hijacks) or as a legitimate service is an observable of the attack, not attacker
+# infrastructure.  The cue must sit in the line itself or in the intro line of its list, next
+# to a network noun, with no attacker cue (C&C, malicious, redirected to, ...) beside it.
+_NON_IOC_CONTEXT_RE = re.compile(
+    r"\b(?:exclud\w*|whitelist\w*|allow-?list\w*|ignor\w*|skip(?:s|ped|ping)?|monitored"
+    r"|legitimate|benign|victims?'?)\b",
+    re.IGNORECASE,
+)
+_NETWORK_NOUN_RE = re.compile(r"\b(?:domains?|(?:web)?sites?|urls?|hosts?|ips?|addresses|servers?)\b", re.IGNORECASE)
+_ATTACKER_CUE_RE = re.compile(
+    r"\b(?:C&C|C2|CnC|command[- ]and[- ]control|malicious|attacker\w*|phishing|payloads?"
+    r"|redirect(?:ed|s)?\s+to|download(?:ed|s)?\s+from|hosted\s+on|proxy|proxies)\b",
     re.IGNORECASE,
 )
 # An IoC-table row label naming another component is not the report's only malware.
@@ -229,7 +262,9 @@ _OTHER_COMPONENT_RE = re.compile(
 def ioc_table_rows(report_text: str) -> Dict[int, str]:
     """
     Table rows under an "Indicators of Compromise" / "IOCs" heading: line index -> row label.
-    A row with an empty first cell continues the label of the row above it.
+    A row with an empty first cell continues the label of the row above it.  Observable-type
+    sub-headings and single-observable lines (plain lists) belong to the section too; a
+    sub-heading becomes the label of the lines below it.
     """
     lines = (report_text or "").splitlines()
     rows: Dict[int, str] = {}
@@ -240,11 +275,18 @@ def ioc_table_rows(report_text: str) -> Dict[int, str]:
             continue
         index += 1
         label = ""
-        while index < len(lines) and (not lines[index].strip() or "|" in lines[index]):
-            if "|" in lines[index]:
-                first = lines[index].strip().strip("|").split("|")[0].strip()
+        while index < len(lines):
+            line = lines[index]
+            if "|" in line:
+                first = line.strip().strip("|").split("|")[0].strip()
                 label = first or label
                 rows[index] = label
+            elif _IOC_SUBHEADING_RE.match(line):
+                label = line.strip().strip("#*: ")
+            elif _BARE_OBSERVABLE_RE.match(line):
+                rows[index] = label
+            elif line.strip():
+                break
             index += 1
     return rows
 
@@ -262,6 +304,37 @@ def researcher_controlled(report_text: str, surfaces: List[str]) -> bool:
     return bool(hits) and all(
         index not in table_rows and _RESEARCHER_CONTROL_RE.search(line) for index, line in hits
     )
+
+
+def _governing_line(lines: List[str], index: int) -> str:
+    """The line itself, or for a list item the intro line above its list."""
+    if not _LIST_ITEM_RE.match(lines[index]):
+        return lines[index]
+    for above in range(index - 1, max(index - LIST_ITEM_MAX_LINES, -1), -1):
+        if lines[above].strip() and not _LIST_ITEM_RE.match(lines[above]):
+            return lines[above]
+    return lines[index]
+
+
+def listed_as_non_ioc(report_text: str, surfaces: List[str]) -> str:
+    """
+    The context line when every line naming the value presents it as skipped, watched-for
+    (victim) or legitimate rather than attacker infrastructure, otherwise "".
+    """
+    lines = (report_text or "").splitlines()
+    hits = _lines_with(report_text, surfaces)
+    table_rows = ioc_table_rows(report_text)
+    if not hits or any(index in table_rows for index, _ in hits):
+        return ""
+    context = ""
+    for index, line in hits:
+        governing = _governing_line(lines, index)
+        if _ATTACKER_CUE_RE.search(line) or _ATTACKER_CUE_RE.search(governing):
+            return ""
+        if not (_NON_IOC_CONTEXT_RE.search(governing) and _NETWORK_NOUN_RE.search(governing)):
+            return ""
+        context = context or governing.strip()
+    return context
 
 
 def stated_ioc_line(report_text: str, surfaces: List[str]) -> str:
@@ -811,6 +884,9 @@ def validate_metadata(
             if looks_like_ioc_value(name, entities):
                 reject(key, item, "an IoC value (hash, IP, domain) is not a malware/actor/campaign name")
                 continue
+            if _DETECTION_NAME_RE.match(name):
+                reject(key, item, "an antivirus detection name (Trojan.Win32.X.A) is not a malware family name")
+                continue
             if len(name) < 2 or name not in report_text:
                 reject(key, item, "name does not occur in report with exact spelling")
                 continue
@@ -869,6 +945,10 @@ def validate_metadata(
         if researcher_controlled(report_text, surfaces):
             reject("iocs", item, "researcher-controlled infrastructure (sinkhole/registered by the researchers), not an attacker IoC")
             continue
+        non_ioc = "" if path.startswith("file:hashes") else listed_as_non_ioc(report_text, surfaces)
+        if non_ioc:
+            reject("iocs", item, f"the report lists it as skipped/victim/legitimate, not attacker infrastructure: {non_ioc[:100]}")
+            continue
         evidence = str(item.get("evidence") or "").strip()
         usable = (
             evidence
@@ -908,6 +988,8 @@ def validate_metadata(
             continue
         surfaces = [original] + [s for s in defanged_forms.get(original.casefold(), []) if s != original]
         if not stated_ioc_line(report_text, surfaces) or researcher_controlled(report_text, surfaces):
+            continue
+        if not path.startswith("file:hashes") and listed_as_non_ioc(report_text, surfaces):
             continue
         if path == "domain-name:value" and original.lower().lstrip("www.") in BENIGN_DOMAINS:
             continue
@@ -2036,6 +2118,73 @@ def _call_json(
     return parsed
 
 
+META_KEYS = ("report_name", "malware", "threat_actors", "campaigns", "iocs", "links")
+
+
+def salvage_json_prefix(raw: str) -> Optional[Dict[str, Any]]:
+    """
+    The longest prefix of a truncated JSON object that parses once its open brackets are
+    closed, cut only after a complete value (before a comma or after a closing bracket),
+    so a half-written item is dropped rather than guessed.
+    """
+    start = (raw or "").find("{")
+    if start < 0:
+        return None
+    stack: List[str] = []
+    cuts: List[Tuple[int, str]] = []
+    in_string = escaped = False
+    for pos in range(start, len(raw)):
+        char = raw[pos]
+        if in_string:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                in_string = False
+        elif char == '"':
+            in_string = True
+        elif char in "{[":
+            stack.append("}" if char == "{" else "]")
+        elif char in "}]":
+            if not stack:
+                break
+            stack.pop()
+            if not stack:
+                break
+            cuts.append((pos + 1, "".join(reversed(stack))))
+        elif char == "," and stack:
+            cuts.append((pos, "".join(reversed(stack))))
+    for pos, closers in reversed(cuts):
+        try:
+            obj = json.loads(raw[start:pos] + closers)
+        except ValueError:
+            continue
+        if isinstance(obj, dict):
+            return obj
+    return None
+
+
+def parse_meta_output(raw: str, parse_json: Callable[[str], Dict[str, Any]]) -> Dict[str, Any]:
+    """
+    The metadata form from the model output.  A generation cut at the token limit leaves no
+    complete top-level object, and the parser then returns the first complete inner object
+    (one malware item): the form is instead rebuilt from the complete items written before
+    the cut, marked "_salvaged".
+    """
+    try:
+        parsed = parse_json(raw)
+    except ValueError:
+        parsed = None
+    if isinstance(parsed, dict) and any(key in parsed for key in META_KEYS):
+        return parsed
+    salvaged = salvage_json_prefix(raw)
+    if isinstance(salvaged, dict) and any(key in salvaged for key in META_KEYS):
+        salvaged["_salvaged"] = True
+        return salvaged
+    raise ValueError("metadata output holds no metadata form (truncated or malformed JSON)")
+
+
 def evaluate_attack_batches(
     *,
     report_text: str,
@@ -2305,17 +2454,26 @@ def run_extraction(
             label="metadata extraction",
             prompt=build_meta_prompt(report_text=report_text, entities=entities),
             call_llm=call_llm,
-            parse_json=parse_json,
+            parse_json=lambda raw: parse_meta_output(raw, parse_json),
             raw_path=DEBUG_DIR / "meta_output.txt",
         )
     except Exception as exc:
         meta_error = f"{type(exc).__name__}: {exc}"
         print(f"[WARN] metadata extraction failed ({meta_error}); continuing with ATT&CK only")
         meta_form = {}
+    salvaged = bool(meta_form.pop("_salvaged", False))
+    if salvaged:
+        print("[WARN] metadata output was truncated; kept the complete items written before the cut")
 
     meta, meta_rejections, meta_adjustments = validate_metadata(
         meta_form, report_text, entities
     )
+    if salvaged:
+        meta_adjustments.append({
+            "kind": "metadata",
+            "item": "metadata extraction call",
+            "action": "output truncated (token limit); complete items before the cut kept",
+        })
     if meta_error:
         meta_rejections.append({
             "kind": "metadata",
