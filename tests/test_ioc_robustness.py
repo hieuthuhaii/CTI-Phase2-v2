@@ -100,6 +100,39 @@ def test_skipped_and_victim_domains_are_not_iocs():
     assert {i["value"] for i in meta["iocs"]} == {"nt32vn1-redyf.gj2oydber4xfa6c.com", "103.45.162.204"}
 
 
+H1 = "00634e46b14ba42c12e35a367f1c7a616fb8e8754ebb2e24ae936377a3ee544a"
+H2 = "885dde202f4e912ae4453f3bb1929f216707a217cb32fec3b9c59d7a755f4d48"
+H3 = "3abed86f46c8be754239f8c878f035efaae91c33b8eb8818c5bbed98c4d9a3ac"
+H4 = "b3d510ef04275ca8e698e5b3cbb0ece3949ef9252f0cdc839e9ee347409a2209"
+BOT = "299bc0beffe830d0871f8f6d7cadb40117208ea59f59cadd08b220b903f4e31c"
+
+
+def test_hash_context_from_qualified_heading_table_header_and_list_siblings():
+    # Spyder Loader: heading with a qualifier, then bare hashes.
+    spyder = f"Some prose.\nIndicators of Compromise (IOCs) – Spyder Loader\n{H1}\n{H4}\n"
+    assert er.hash_has_context(spyder, H1)
+    assert er._IOC_HEADING_RE.match("IOCs for RustyBuer")
+    assert not er._IOC_HEADING_RE.match("Indicators of compromise were shared with partners. See below.")
+    # Nozelesn: table rows far below a "SHA-256" column header.
+    rows = "\n".join(f"| f{i}.exe | {'a' * 63}{i} | Trojan |" for i in range(5))
+    noz = f"Indicators of Compromise\nA partial list is below:\nEmotet hashes:\n| File Name | SHA-256 | Detection |\n{rows}\n| x.exe | {H2} | Ransom |\n"
+    assert er.hash_has_context(noz, H2)
+    # Buer: one list item says sha256:, its siblings carry the bare hash.
+    buer = (f"The malware followed this pattern including:\n- OfficeVerifySign.exe ({H3})\n"
+            f"- OfficeReleaseFix.exe ({H4})\n- OfficeConsultPlugin.exe (sha256:{H4})\n"
+            "Once RustyBuer runs, it beacons to its C2.\nThe request is RC4 encrypted.\n"
+            f"The decrypted plaintext parameter is:\n{BOT}|Windows 7|x64|Admin|\nIt contains data:\n")
+    assert er.hash_has_context(buer, H3)
+    # The check-in string's bot ID is not a file hash.
+    assert not er.hash_has_context(buer, BOT)
+
+
+def test_url_stops_at_typographic_quote():
+    text = "- C&C URLs (e.g. “hxxps://xyajbocpggsr\\.site/wp-config.php” and “hxxps://ooygvpxrb\\.pw/wp-config.php”)"
+    assert set(extract_entities(text)["urls"]) == {"https://xyajbocpggsr.site/wp-config.php",
+                                                   "https://ooygvpxrb.pw/wp-config.php"}
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     failed = 0

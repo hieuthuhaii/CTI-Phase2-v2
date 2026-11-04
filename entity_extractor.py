@@ -63,10 +63,11 @@ IPV4_PATTERN = re.compile(
 )
 
 # URLs, plain or defanged (hxxp, [:], [://], escaped or bracketed dots).  Stops at
-# whitespace, quotes, table pipes and brackets that are not part of a defanged dot.
+# whitespace, quotes (straight or typographic “ ” ‘ ’ « »), table pipes and brackets that
+# are not part of a defanged dot.
 URL_PATTERN = re.compile(
     r"\b(?:hxxps?|https?)(?:://|\[://\]|\[:\]//)"
-    r"(?:\[\.\]|\(\.\)|\{\.\}|\[dot\]|\(dot\)|[^\s\"'<>|)\]\[])+",
+    r"(?:\[\.\]|\(\.\)|\{\.\}|\[dot\]|\(dot\)|[^\s\"'<>|)\]\[“”‘’«»])+",
     re.IGNORECASE,
 )
 

@@ -217,8 +217,12 @@ _IOC_TYPE_CELL_RE = re.compile(
     re.IGNORECASE,
 )
 IOC_CONTEXT_LINES = 3
+# The heading may carry a short qualifier: "Indicators of Compromise (IOCs) – Spyder Loader",
+# "IOCs for RustyBuer".  The qualifier holds no sentence punctuation, so prose is not a heading.
 _IOC_HEADING_RE = re.compile(
-    r"^[\s#*]*(?:indicators?\s+of\s+compromise|iocs?)(?:\s*\(\s*iocs?\s*\))?\s*:?[\s*]*$", re.IGNORECASE
+    r"^[\s#*]*(?:indicators?\s+of\s+compromise|iocs?)(?:\s*\(\s*iocs?\s*\))?"
+    r"(?:\s*[-–—:]\s*[^.!?|]{1,60}?|\s+(?:for|from|related\s+to)\s+[^.!?|]{1,60}?)?\s*:?[\s*]*$",
+    re.IGNORECASE,
 )
 # Inside an IoC section, a short sub-heading naming an observable type ("Domains and URLs",
 # "SHA-256 hashes", "C&C servers") or a line holding a single observable keeps the section open.
@@ -501,7 +505,35 @@ def hash_has_context(report_text: str, value: str) -> bool:
             window = lines[max(index - HASH_CONTEXT_LINES, 0): index + 1]
             if any(_HASH_CUE_RE.search(item) for item in window):
                 return True
+            header = _table_header(lines, index)
+            if header and _HASH_CUE_RE.search(header):
+                return True
+            if any(_HASH_CUE_RE.search(item) for item in _list_block(lines, index)):
+                return True
     return False
+
+
+def _table_header(lines: List[str], index: int) -> str:
+    """For a markdown table row ("| a | b |"), the first row of its table (the column header)."""
+    if not lines[index].lstrip().startswith("|"):
+        return ""
+    top = index
+    while top > 0 and lines[top - 1].lstrip().startswith("|"):
+        top -= 1
+    return lines[top]
+
+
+def _list_block(lines: List[str], index: int) -> List[str]:
+    """For a list item, its sibling items and the intro line above the list ("- a.exe (sha256:...)")."""
+    if not _LIST_ITEM_RE.match(lines[index]):
+        return []
+    top = bottom = index
+    while top > 0 and index - top < LIST_ITEM_MAX_LINES and _LIST_ITEM_RE.match(lines[top - 1]):
+        top -= 1
+    while bottom + 1 < len(lines) and bottom - index < LIST_ITEM_MAX_LINES and _LIST_ITEM_RE.match(lines[bottom + 1]):
+        bottom += 1
+    intro = [lines[top - 1]] if top > 0 else []
+    return intro + lines[top: bottom + 1]
 
 
 _HASH_LIKE = re.compile(r"^[0-9a-fA-F]{32}$|^[0-9a-fA-F]{40}$|^[0-9a-fA-F]{64}$")
