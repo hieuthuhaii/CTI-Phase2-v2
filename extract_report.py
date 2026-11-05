@@ -116,6 +116,29 @@ GENERIC_NAMES = {
     "the loader", "the attacker", "virus", "worm", "rat", "campaign",
     "malicious file", "script",
 }
+# A proposed name built only from descriptive words ("signed rootkit", "unknown threat actor",
+# "new Chinese APT group") describes an entity the report leaves unnamed.
+_GENERIC_NAME_WORDS = {
+    "unknown", "unidentified", "unnamed", "unattributed", "new", "newly", "novel", "signed",
+    "unsigned", "custom", "malicious", "generic", "suspicious", "legitimate", "fake", "the", "a",
+    "an", "this", "that", "its", "our", "first", "second", "third", "final", "stage", "initial",
+    "threat", "actor", "actors", "group", "groups", "attacker", "attackers", "adversary",
+    "adversaries", "operator", "operators", "hacker", "hackers", "apt", "cluster", "activity",
+    "campaign", "campaigns", "operation", "malware", "rootkit", "rootkits", "loader", "loaders",
+    "dropper", "droppers", "downloader", "trojan", "trojans", "backdoor", "stealer", "infostealer",
+    "ransomware", "botnet", "bot", "implant", "payload", "payloads", "rat", "worm", "virus",
+    "driver", "drivers", "kernel", "module", "modules", "plugin", "script", "sample", "samples",
+    "file", "binary", "executable", "tool", "tools", "framework", "variant", "version",
+    "state", "sponsored", "nation", "chinese", "russian", "iranian", "korean", "north",
+    "cybercriminal", "cybercriminals", "criminal", "criminals", "gang", "crew",
+}
+
+
+def generic_entity_name(name: str) -> bool:
+    words = re.findall(r"[a-z0-9]+", (name or "").lower())
+    return bool(words) and all(word in _GENERIC_NAME_WORDS for word in words)
+
+
 FILE_EXTENSIONS = {
     "exe", "dll", "sys", "bat", "cmd", "ps1", "vbs", "vbe", "js", "jse",
     "lnk", "msi", "zip", "rar", "7z", "jar", "scr", "hta", "doc", "docx",
@@ -233,7 +256,30 @@ _IOC_SUBHEADING_RE = re.compile(
     r"(?:\s+servers?)?)\s*:?[\s*]*$",
     re.IGNORECASE,
 )
-_BARE_OBSERVABLE_RE = re.compile(r"^\s*(?:[-*•]\s*)?(?:[0-9a-fA-F]{32,128}|\S*(?:\.|\[\.\]|\(\.\))\S*)\s*$")
+_OBSERVABLE_TOKEN = r"(?:[0-9a-fA-F]{32,128}|\S*(?:\.|\[\.\]|\(\.\))\S*)"
+# A line of observables only: one per line or several ("<sha256> <sha256>", "a.com, b.com").
+_BARE_OBSERVABLE_RE = re.compile(
+    rf"^\s*(?:[-*•]\s*)?{_OBSERVABLE_TOKEN}(?:[\s,;]+{_OBSERVABLE_TOKEN})*[\s,;]*$"
+)
+_SPACED_DEFANG_RE = re.compile(r"[ \t]?(\[\.\]|\(\.\)|\{\.\}|\[dot\]|\(dot\))[ \t]?", re.IGNORECASE)
+
+
+def bare_observable_line(line: str):
+    """The line holds observables only; "evil [.] com" counts as one observable."""
+    return _BARE_OBSERVABLE_RE.match(_SPACED_DEFANG_RE.sub(r"\1", line or ""))
+
+
+# One-cell-per-line tables ("SHA-256 |", "PrivateLoader |", "<hash> |", "Trojan.Win32.X |"):
+# column headers and vendor detection names are not row labels.
+_IOC_HEADER_CELL_RE = re.compile(
+    r"^\s*(?:detection(?:\s+names?)?|detections|file\s*names?|names?|descriptions?|types?|indicators?"
+    r"|values?|comments?|notes?|context|tags?|first\s+seen|last\s+seen|sha-?(?:1|256|512)|md5"
+    r"|hash(?:es)?|domains?|ips?|urls?|hostnames?|iocs?)\s*$",
+    re.IGNORECASE,
+)
+_DETECTION_LIKE_RE = re.compile(r"^[A-Za-z][\w-]*[._:/][\w.:/!-]+$")
+# A short label line inside an IoC section ("BazarCall", "Spyder Loader samples").
+_SHORT_LABEL_RE = re.compile(r"^[\s#*]*[A-Za-z][\w&()'’/ -]{0,40}?[\s*:]*$")
 # The researchers' own infrastructure (sinkhole, domain they registered) is not an attacker IoC.
 _RESEARCHER_CONTROL_RE = re.compile(
     r"\bsinkhol\w*|\bresearcher[- ]controlled\b"
@@ -263,12 +309,30 @@ _OTHER_COMPONENT_RE = re.compile(
 )
 
 
+def _label_cell(cell: str) -> bool:
+    """A one-cell table line that names a row group (not a header, observable or detection)."""
+    cell = cell.strip()
+    return bool(cell) and not (
+        _IOC_HEADER_CELL_RE.match(cell) or bare_observable_line(cell)
+        or _DETECTION_NAME_RE.match(cell) or (" " not in cell and _DETECTION_LIKE_RE.match(cell))
+    )
+
+
+def _next_nonempty(lines: List[str], index: int) -> str:
+    for line in lines[index + 1: index + 4]:
+        if line.strip():
+            return line
+    return ""
+
+
 def ioc_table_rows(report_text: str) -> Dict[int, str]:
     """
     Table rows under an "Indicators of Compromise" / "IOCs" heading: line index -> row label.
     A row with an empty first cell continues the label of the row above it.  Observable-type
-    sub-headings and single-observable lines (plain lists) belong to the section too; a
-    sub-heading becomes the label of the lines below it.
+    sub-headings, observable-only lines (plain lists, several hashes per line) and short label
+    lines belong to the section too; a sub-heading or label line labels the lines below it.
+    Tables flattened to one cell per line ("PrivateLoader |", "|", "<hash> |",
+    "Trojan.Win32.STOP.EL |") keep the last label cell as the label of the rows below it.
     """
     lines = (report_text or "").splitlines()
     rows: Dict[int, str] = {}
@@ -282,13 +346,24 @@ def ioc_table_rows(report_text: str) -> Dict[int, str]:
         while index < len(lines):
             line = lines[index]
             if "|" in line:
-                first = line.strip().strip("|").split("|")[0].strip()
-                label = first or label
-                rows[index] = label
+                cells = [c.strip() for c in line.strip().strip("|").split("|")]
+                if len([c for c in cells if c]) <= 1:
+                    # one-cell-per-line table
+                    cell = next((c for c in cells if c), "")
+                    if _label_cell(cell):
+                        label = cell
+                    rows[index] = label
+                else:
+                    label = cells[0] or label
+                    rows[index] = label
             elif _IOC_SUBHEADING_RE.match(line):
                 label = line.strip().strip("#*: ")
-            elif _BARE_OBSERVABLE_RE.match(line):
+            elif bare_observable_line(line):
                 rows[index] = label
+            elif (_SHORT_LABEL_RE.match(line) and len(line.split()) <= 4
+                  and ("|" in _next_nonempty(lines, index) or bare_observable_line(_next_nonempty(lines, index))
+                       or _IOC_SUBHEADING_RE.match(_next_nonempty(lines, index)))):
+                label = line.strip().strip("#*: ")
             elif line.strip():
                 break
             index += 1
@@ -351,7 +426,7 @@ def stated_ioc_line(report_text: str, surfaces: List[str]) -> str:
     lines = (report_text or "").splitlines()
     table_rows = ioc_table_rows(report_text)
     for index, line in _lines_with(report_text, surfaces):
-        if index in table_rows:
+        if index in table_rows or in_hash_block(lines, index):
             return line
         if "|" in line and any(_IOC_TYPE_CELL_RE.match(cell) for cell in line.split("|")):
             return line
@@ -446,7 +521,7 @@ def malware_is_family(name: str, report_text: str, model_answer: bool) -> Tuple[
       1. the report gives the name to one binary/process ("`Opera` (process name)") -> False
       2. the report calls it a family / variant / fork / strain / "-class", or names
          versions of it ("CountLoader v4.1")                                          -> True
-      3. neither: the model's contextual answer
+      3. neither: True (a named malware; ``model_answer`` only decides whether it is logged)
     """
     text = report_text or ""
     occurrences = list(re.finditer(rf"(?<!\w){re.escape(name)}(?!\w)", text))
@@ -457,7 +532,9 @@ def malware_is_family(name: str, report_text: str, model_answer: bool) -> Tuple[
     for passage in re.split(r"(?<=[.!?])\s+|\n", text):
         if re.search(rf"(?<!\w){re.escape(name)}(?!\w)", passage) and _FAMILY_CUE_RE.search(passage):
             return True, "report describes it as a family/variant/fork/class"
-    return bool(model_answer), "model answer (no family or instance statement in report)"
+    # A malware the report gives its own name is a family in CTI usage (a named sample is
+    # the exception, caught by rule 1); the model's false was mostly a default, not a reading.
+    return True, "named malware with no instance/binary statement in the report"
 
 
 def describe_indicator(entry: Dict[str, Any]) -> str:
@@ -510,7 +587,56 @@ def hash_has_context(report_text: str, value: str) -> bool:
                 return True
             if any(_HASH_CUE_RE.search(item) for item in _list_block(lines, index)):
                 return True
+            if in_hash_block(lines, index) or _file_next_to(line, value):
+                return True
     return False
+
+
+_FILE_TOKEN = (r"[\w.-]+\.(?:exe|dll|sys|bat|cmd|ps1|vbs|js|jar|lnk|scr|hta|msi|doc|docx|docm|xls|xlsx"
+               r"|xlsm|rtf|pdf|zip|rar|7z|iso|img|bin|elf|so|apk|dmg)\b")
+
+
+def _file_next_to(line: str, value: str) -> bool:
+    """The hex string labels a named file: "a.exe (<hash>)", "a.exe module (<hash>)", "<hash> - a.exe"."""
+    v = re.escape(value)
+    return bool(
+        re.search(rf"{_FILE_TOKEN}(?:\s+\w+){{0,2}}\s*[(\[:\u2013\u2014-]+\s*{v}", line, re.IGNORECASE)
+        or re.search(rf"{v}\s*[)\]]?\s*[:\u2013\u2014-]+\s*{_FILE_TOKEN}", line, re.IGNORECASE)
+    )
+
+
+_BENIGN_FILE_RE = re.compile(r"\b(?:benign|legitimate|clean|non-malicious)\b", re.IGNORECASE)
+
+
+def listed_as_benign_file(report_text: str, value: str) -> str:
+    """Every report line with the hash calls the file benign/legitimate (a DLL side-loading host)."""
+    hits = _lines_with(report_text, [value])
+    if hits and all(_BENIGN_FILE_RE.search(line) for _, line in hits):
+        return hits[0][1]
+    return ""
+
+
+_HEX_TOKEN = r"(?:[0-9a-fA-F]{64}|[0-9a-fA-F]{40}|[0-9a-fA-F]{32})"
+_HASH_ONLY_LINE_RE = re.compile(rf"^\s*(?:[-*•]\s*)?{_HEX_TOKEN}(?:[\s,;|]+{_HEX_TOKEN})*[\s,;|]*$")
+HASH_BLOCK_MIN_LINES = 3
+
+
+def in_hash_block(lines: List[str], index: int) -> bool:
+    """
+    The line lists hashes and nothing else, as IoC appendices do: several hashes on the line,
+    or a run of at least HASH_BLOCK_MIN_LINES hash-only lines.  A lone hex line (a key printed
+    after "The RC4 key is:") still needs a hash cue.
+    """
+    if not _HASH_ONLY_LINE_RE.match(lines[index]):
+        return False
+    if len(re.findall(_HEX_TOKEN, lines[index])) >= 2:
+        return True
+    top = bottom = index
+    while top > 0 and _HASH_ONLY_LINE_RE.match(lines[top - 1]):
+        top -= 1
+    while bottom + 1 < len(lines) and _HASH_ONLY_LINE_RE.match(lines[bottom + 1]):
+        bottom += 1
+    return bottom - top + 1 >= HASH_BLOCK_MIN_LINES
 
 
 def _table_header(lines: List[str], index: int) -> str:
@@ -868,6 +994,134 @@ def _link_evidence_window(
     return ""
 
 
+_COMPONENT_WORDS = (
+    "loader", "dropper", "driver", "rat", "backdoor", "module", "plugin", "installer",
+    "launcher", "injector", "downloader", "rootkit", "stealer", "component",
+)
+_COMPONENT_LABEL_RE = re.compile(
+    r"^\s*(?:\w+\s+){0,2}?(" + "|".join(_COMPONENT_WORDS) + r")s?(?:\s+\w+)?\s*$", re.IGNORECASE
+)
+
+
+def component_owner(labels: List[str], malware_list: List[str], report_text: str) -> str:
+    """
+    Owner of an IoC whose table label names a component ("Loader", "RAT", "Driver"): the one
+    malware the report writes with that component ("NetDooka loader"), else the one malware
+    the report calls a framework/toolkit ("NetDooka Framework") -- its parts are its own.
+    """
+    text = report_text or ""
+    for label in labels:
+        match = _COMPONENT_LABEL_RE.match(label or "")
+        if not match:
+            continue
+        word = match.group(1)
+        named = [m for m in malware_list
+                 if re.search(rf"(?<!\w){re.escape(m)}(?:\s+\w+)?\s+{word}s?\b", text, re.IGNORECASE)]
+        if len(named) == 1:
+            return named[0]
+        frameworks = [m for m in malware_list
+                      if re.search(rf"(?<!\w){re.escape(m)}\s+(?:framework|toolkit|toolset|suite)\b",
+                                   text, re.IGNORECASE)]
+        if len(frameworks) == 1:
+            return frameworks[0]
+    return ""
+
+
+_ALIAS_CUE_RE = re.compile(
+    r"\b(?:also\s+(?:known|referred\s+to|tracked|called|named)\s+as|a\.k\.a\.?|aka)\b", re.IGNORECASE
+)
+
+
+@lru_cache(maxsize=1)
+def _attack_alias_index() -> Dict[str, Dict[str, str]]:
+    """{"threat_actors"|"malware": {lowercased name or alias: ATT&CK id}} from the local ATT&CK file."""
+    index: Dict[str, Dict[str, str]] = {"threat_actors": {}, "malware": {}}
+    try:
+        data = json.loads(ATTACK_DATA_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return index
+    for obj in data.get("objects", []):
+        if obj.get("revoked") or obj.get("x_mitre_deprecated"):
+            continue
+        key = {"intrusion-set": "threat_actors", "malware": "malware", "tool": "malware"}.get(obj.get("type"))
+        if not key:
+            continue
+        for name in [obj.get("name", "")] + list(obj.get("aliases") or obj.get("x_mitre_aliases") or []):
+            if name:
+                index[key].setdefault(name.lower(), obj["id"])
+    return index
+
+
+def _stated_alias(a: str, b: str, report_text: str) -> bool:
+    """One sentence names a, then an alias cue, then b ("TA416 (also referred to as Mustang Panda)")."""
+    for sentence in _report_sentences(report_text):
+        for x, y in ((a, b), (b, a)):
+            ix = sentence.find(x)
+            cue = _ALIAS_CUE_RE.search(sentence, ix + len(x)) if ix >= 0 else None
+            if cue and sentence.find(y, cue.end()) >= 0:
+                return True
+    return False
+
+
+def merge_aliases(out: Dict[str, Any], known: Dict[str, Tuple[str, str]], report_text: str,
+                  adjust: Callable[[str, Any, str], None]) -> None:
+    """
+    Names of one entity become one object with ``aliases``: names ATT&CK lists as aliases of
+    one group/software, or that the report itself states as aliases ("also known as", "aka").
+    The name the report uses most is kept as ``name``.
+    """
+    index = _attack_alias_index()
+    for key, typ in (("threat_actors", "threat-actor"), ("malware", "malware")):
+        rows = out[key]
+        if len(rows) < 2:
+            continue
+        parent = list(range(len(rows)))
+
+        def find(i: int) -> int:
+            while parent[i] != i:
+                i = parent[i]
+            return i
+
+        reasons: List[Tuple[int, int, str]] = []
+        for i in range(len(rows)):
+            for j in range(i + 1, len(rows)):
+                a, b = rows[i]["name"], rows[j]["name"]
+                ia, ib = index[key].get(a.lower()), index[key].get(b.lower())
+                if ia and ia == ib:
+                    why = "ATT&CK lists both as names of one entry"
+                elif _stated_alias(a, b, report_text):
+                    why = "the report states one is also known as the other"
+                else:
+                    continue
+                parent[find(j)] = find(i)
+                reasons.append((i, j, why))
+        groups: Dict[int, List[int]] = {}
+        for i in range(len(rows)):
+            groups.setdefault(find(i), []).append(i)
+        if all(len(g) == 1 for g in groups.values()):
+            continue
+
+        def mentions(name: str) -> int:
+            return len(re.findall(rf"(?<!\w){re.escape(name)}(?!\w)", report_text or ""))
+
+        merged = []
+        for members in groups.values():
+            first = min(members)
+            members.sort(key=lambda i: (-mentions(rows[i]["name"]), i))
+            row = dict(rows[members[0]])
+            others = [rows[i]["name"] for i in members[1:]]
+            if others:
+                row["aliases"] = others
+                if key == "malware":
+                    row["is_family"] = any(rows[i].get("is_family") for i in members)
+                for name in others:
+                    known[name.lower()] = (typ, row["name"])
+                why = "; ".join(sorted({w for i, j, w in reasons if i in members}))
+                adjust(key, {"name": row["name"], "aliases": others}, f"aliases merged: {why}")
+            merged.append((first, row))
+        out[key] = [row for _, row in sorted(merged, key=lambda pair: pair[0])]
+
+
 def validate_metadata(
     form: Dict[str, Any],
     report_text: str,
@@ -900,6 +1154,7 @@ def validate_metadata(
     out["report_name"] = " ".join(title.split()[:12])[:140] if title else ""
 
     known: Dict[str, Tuple[str, str]] = {}
+    unnamed = {"malware": False, "threat_actors": False, "campaigns": False}
     for key, stix_type in (
         ("malware", "malware"),
         ("threat_actors", "threat-actor"),
@@ -912,6 +1167,11 @@ def validate_metadata(
                 continue
             if name.lower() in GENERIC_NAMES or looks_like_file_name(name):
                 reject(key, item, "generic word or file name is not a named threat entity")
+                unnamed[key] = True
+                continue
+            if generic_entity_name(name):
+                reject(key, item, "only descriptive words: the report leaves this entity unnamed")
+                unnamed[key] = True
                 continue
             if looks_like_ioc_value(name, entities):
                 reject(key, item, "an IoC value (hash, IP, domain) is not a malware/actor/campaign name")
@@ -932,6 +1192,8 @@ def validate_metadata(
                 if row["is_family"] != answer:
                     adjust(key, item, f"is_family set to {row['is_family']}: {basis}")
             out[key].append(row)
+
+    merge_aliases(out, known, report_text, adjust)
 
     malware_names = {
         name for typ, name in known.values() if typ == "malware"
@@ -970,6 +1232,10 @@ def validate_metadata(
             continue
         if path.startswith("file:hashes") and not hash_has_context(report_text, original):
             reject("iocs", item, "hex string is not described as a file hash in the report (no SHA/MD5/hash context)")
+            continue
+        benign = listed_as_benign_file(report_text, original) if path.startswith("file:hashes") else ""
+        if benign:
+            reject("iocs", item, f"the report calls this file benign/legitimate: {benign[:100]}")
             continue
 
         # The report may write the IoC defanged: ground evidence on any surface form.
@@ -1027,7 +1293,9 @@ def validate_metadata(
             continue
         if path in ("domain-name:value", "url:value") and _host(original) in publisher:
             continue
-        if path.startswith("file:hashes") and not hash_has_context(report_text, original):
+        if path.startswith("file:hashes") and (
+            not hash_has_context(report_text, original) or listed_as_benign_file(report_text, original)
+        ):
             continue
         evidence = next((p for p in (passage_containing(report_text, s) for s in surfaces) if p), "")
         if not evidence:
@@ -1051,11 +1319,16 @@ def validate_metadata(
         labels = [table_rows[i] for i, _ in hits if i in table_rows]
         lines = [_norm(line) for _, line in hits] + [_norm(label) for label in labels]
         named = [m for m in malware_list if any(name_in_text(m, line) for line in lines)]
+        component = component_owner(labels, malware_list, report_text) if not named else ""
         if len(named) == 1:
             ioc["belongs_to"], why = named[0], "the IoC's own report line names it"
+        elif component:
+            ioc["belongs_to"], why = component, "its IoC-table label is a component the report ascribes to it"
         elif len(named) == 0 and any(_OTHER_COMPONENT_RE.search(label) for label in labels):
             continue
-        elif len(malware_list) == 1:
+        elif len(malware_list) == 1 and not unnamed["malware"]:
+            # Not when the model also named a malware we rejected as unnamed ("signed
+            # rootkit"): the IoCs may be that one's, and the named one only a comparison.
             ioc["belongs_to"], why = malware_list[0], "the report names a single malware"
         else:
             continue
@@ -2356,14 +2629,20 @@ def build_draft(validated: Dict[str, Any], *, now: Optional[str] = None) -> Dict
     for entry in validated.get("malware", []):
         obj = base("malware")
         obj.update({"name": entry["name"], "is_family": bool(entry.get("is_family"))})
+        if entry.get("aliases"):
+            obj["aliases"] = list(entry["aliases"])
         objects.append(obj)
-        by_name[entry["name"].lower()] = obj["id"]
+        for name in [entry["name"]] + list(entry.get("aliases") or []):
+            by_name[name.lower()] = obj["id"]
 
     for entry in validated.get("threat_actors", []):
         obj = base("threat-actor")
         obj.update({"name": entry["name"]})
+        if entry.get("aliases"):
+            obj["aliases"] = list(entry["aliases"])
         objects.append(obj)
-        by_name[entry["name"].lower()] = obj["id"]
+        for name in [entry["name"]] + list(entry.get("aliases") or []):
+            by_name[name.lower()] = obj["id"]
 
     for entry in validated.get("campaigns", []):
         obj = base("campaign")

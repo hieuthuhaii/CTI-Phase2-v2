@@ -26,6 +26,7 @@ from typing import Dict, Iterable, List
 # always refanged (STIX patterns need the real value), and the surface form found
 # in the report is kept in "defanged_forms" so evidence can still be grounded.
 DOT = r"(?:\\\.|\.|\[\.\]|\(\.\)|\{\.\}|\[dot\]|\(dot\))"
+_DEFANGED_DOT_SPACED = r"[ \t](?:\[\.\]|\(\.\)|\{\.\}|\[dot\]|\(dot\))[ \t]?"
 
 DOMAIN_PATTERN = re.compile(
     # not a path segment ("Trojan:Shortcut/LNKDownloader.HK"); "//host" in a URL is fine
@@ -34,14 +35,19 @@ DOMAIN_PATTERN = re.compile(
     r"(?:com|net|org|io|co|gov|edu|ru|cn|vn|uk|biz|info|"
     # TLDs common in malicious infrastructure; none is also a script/file extension
     r"cc|xyz|top|su|pw|tk|ml|ga|cf|gq|club|online|site|shop|live|icu|store|space|"
-    r"website|fun|cloud|link|vip|me|ws|in|de|fr|nl|eu|us|jp|kr|br|ir|ua|kz|tw|hk)\b",
+    r"website|fun|cloud|link|vip|me|ws|in|de|fr|nl|eu|us|jp|kr|br|ir|ua|kz|tw|hk|"
+    # more country codes ("x.com.au"); not pl/it/id, which clash with file suffixes and words
+    r"au|ca|nz|za|sg|my|ch|se|dk|es|at|be|cz|ro|gr|tr|il|ae|sa|mx|ar|cl|tv)\b"
+    # not a prefix of a longer name ("covid19.gov[.]gd" is not "covid19.gov")
+    rf"(?!{DOT}[a-zA-Z0-9])(?!{_DEFANGED_DOT_SPACED}[a-zA-Z0-9])",
     re.IGNORECASE,
 )
 
 # A defanged dot (evil[.]cc, evil\.cc) shows the author marks the value as an IoC, so
 # any alphabetic TLD is accepted; URL path parts (after "/") and file names are not
 # domains.
-_DEFANGED_DOT = r"(?:\\\.|\[\.\]|\(\.\)|\{\.\}|\[dot\]|\(dot\))"
+# Bracketed dots may carry a space on either side ("podkowalesna [.] pl").
+_DEFANGED_DOT = r"(?:\\\.|[ \t]?(?:\[\.\]|\(\.\)|\{\.\}|\[dot\]|\(dot\))[ \t]?)"
 _FILE_SUFFIXES = (
     "exe|dll|sys|bat|cmd|ps1|psm1|vbs|vbe|js|jse|hta|wsf|jar|lnk|scr|msi|py|sh|so|elf|bin|"
     "doc|docx|docm|xls|xlsx|xlsm|ppt|pptx|pdf|rtf|txt|zip|rar|7z|gz|tar|iso|img|html|htm|php"
@@ -49,7 +55,7 @@ _FILE_SUFFIXES = (
 DEFANGED_DOMAIN_PATTERN = re.compile(
     r"(?<![^/]/)(?<![\w.@-])"
     rf"(?:[a-zA-Z0-9-]+{DOT})*[a-zA-Z0-9-]+{_DEFANGED_DOT}"
-    rf"(?!(?:{_FILE_SUFFIXES})\b)[a-zA-Z]{{2,24}}\b(?![/\w-]|{DOT}[a-zA-Z0-9])",
+    rf"(?!(?:{_FILE_SUFFIXES})\b)[a-zA-Z]{{2,24}}\b(?![/\w-]|{DOT}[a-zA-Z0-9]|{_DEFANGED_DOT}[a-zA-Z0-9])",
     re.IGNORECASE,
 )
 
@@ -67,12 +73,12 @@ IPV4_PATTERN = re.compile(
 # are not part of a defanged dot.
 URL_PATTERN = re.compile(
     r"\b(?:hxxps?|https?)(?:://|\[://\]|\[:\]//)"
-    r"(?:\[\.\]|\(\.\)|\{\.\}|\[dot\]|\(dot\)|[^\s\"'<>|)\]\[“”‘’«»])+",
+    r"(?:[ \t]?(?:\[\.\]|\(\.\)|\{\.\}|\[dot\]|\(dot\))[ \t]?|[^\s\"'<>|)\]\[“”‘’«»])+",
     re.IGNORECASE,
 )
 
 _REFANG_RULES = (
-    (re.compile(r"\[\.\]|\(\.\)|\{\.\}|\[dot\]|\(dot\)|\\\.", re.IGNORECASE), "."),
+    (re.compile(r"[ \t]?(?:\[\.\]|\(\.\)|\{\.\}|\[dot\]|\(dot\))[ \t]?|\\\.", re.IGNORECASE), "."),
     (re.compile(r"\[://\]"), "://"),
     (re.compile(r"\[:\]"), ":"),
     (re.compile(r"\[@\]|\[at\]", re.IGNORECASE), "@"),
@@ -223,6 +229,9 @@ def extract_entities(text: str) -> Dict:
         _findall_refanged(DOMAIN_PATTERN, text, defanged_forms)
         + _findall_refanged(DEFANGED_DOMAIN_PATTERN, text, defanged_forms)
     )
+    # A capitalised "TLD" in mixed case is a vendor detection name or .NET namespace
+    # ("Trojan.XML.PHISH.AE", "Backdoor.Linux.MIRAI.AR", "Microsoft.Windows.Se"), not a domain.
+    domains = [d for d in domains if d.rsplit(".", 1)[-1].islower() or d.isupper()]
 
     urls = [
         url.rstrip(".,;:")

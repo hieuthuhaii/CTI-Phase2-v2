@@ -127,6 +127,92 @@ def test_hash_context_from_qualified_heading_table_header_and_list_siblings():
     assert not er.hash_has_context(buer, BOT)
 
 
+def test_hash_blocks_file_names_and_benign_files():
+    hs = [f"{i:x}" * 64 for i in range(1, 6)]
+    hs = [h[:64] for h in hs]
+    # several hashes on one line, or a run of 3+ hash-only lines, list hashes
+    assert er.hash_has_context(f"Some text.\n{hs[0]} {hs[1]}\nMore text.\n", hs[0])
+    assert er.hash_has_context(f"Some text.\n{hs[0]}\n{hs[1]}\n{hs[2]}\nMore text.\n", hs[1])
+    # a lone hex line after prose (a key) still needs a hash cue
+    assert not er.hash_has_context(f"The RC4 key is:\n{hs[3]}\nIt decrypts the config.\n", hs[3])
+    # a file name next to the hex string
+    assert er.hash_has_context(f"The autorunnn.exe module ({hs[4]}) is a modified variant.", hs[4])
+    # a file the report calls benign is not a malicious indicator
+    text = f"Indicators of compromise (IOCs)\n{hs[0]} – cyglaunch.exe – Benign executable used for DLL sideloading\n"
+    form = {"iocs": [{"value": hs[0], "belongs_to": "", "evidence": ""}]}
+    meta, _, _ = er.validate_metadata(form, text, extract_entities(text))
+    assert meta["iocs"] == []
+
+
+NETDOOKA_TABLE = """The NetDooka framework is spread by PrivateLoader. The NetDooka loader then runs.
+Indicators of Compromise (IOCs)
+SHA-256 |
+Detection name |
+PrivateLoader |
+|
+{h1} |
+Trojan.Win32.STOP.EL |
+RAT |
+|
+{h2} |
+Backdoor.MSIL.DNRAT.A |
+"""
+
+
+def test_flattened_table_labels_link_iocs_to_components_owner():
+    h1, h2 = "1" * 64, "2" * 64
+    text = NETDOOKA_TABLE.format(h1=h1, h2=h2)
+    rows = er.ioc_table_rows(text)
+    lines = text.splitlines()
+    assert rows[lines.index(f"{h1} |")] == "PrivateLoader"
+    assert rows[lines.index(f"{h2} |")] == "RAT"
+    form = {"malware": [{"name": "NetDooka"}, {"name": "PrivateLoader"}],
+            "iocs": [{"value": h, "belongs_to": "", "evidence": ""} for h in (h1, h2)]}
+    meta, _, _ = er.validate_metadata(form, text, extract_entities(text))
+    owners = {i["value"]: i["belongs_to"] for i in meta["iocs"]}
+    assert owners == {h1: "PrivateLoader", h2: "NetDooka"}   # "RAT" of the NetDooka framework
+
+
+def test_generic_names_is_family_and_unnamed_malware():
+    text = ("A novel signed rootkit was found. It shares code with the well-known FiveSys rootkit.\n"
+            "An unknown threat actor runs it. C&C server: evil-proxy.xyz\n")
+    form = {"malware": [{"name": "FiveSys", "is_family": False}, {"name": "signed rootkit"}],
+            "threat_actors": [{"name": "unknown threat actor"}],
+            "iocs": [{"value": "evil-proxy.xyz", "belongs_to": "", "evidence": ""}]}
+    meta, _, _ = er.validate_metadata(form, text, extract_entities(text))
+    assert [(m["name"], m["is_family"]) for m in meta["malware"]] == [("FiveSys", True)]
+    assert meta["threat_actors"] == []
+    # the IoCs may be the unnamed rootkit's: not linked to the only *named* malware
+    assert [i["belongs_to"] for i in meta["iocs"]] == [""]
+
+
+def test_aliases_merge_from_attack_and_report_statement():
+    text = ("Proofpoint observed TA416. TA416 (also referred to as Mustang Panda) sent lures. "
+            "Campaigns were also attributed to RedDelta. TA416 used PlugX.\n")
+    form = {"threat_actors": [{"name": "TA416"}, {"name": "Mustang Panda"}, {"name": "RedDelta"}],
+            "malware": [{"name": "PlugX", "is_family": True}]}
+    meta, _, _ = er.validate_metadata(form, text, extract_entities(text))
+    assert meta["threat_actors"] == [{"name": "TA416", "aliases": ["Mustang Panda", "RedDelta"]}]
+    assert er._stated_alias("TA416", "Mustang Panda", text)
+    draft = er.build_draft({**meta, "techniques": [], "source": {}, "dates": {}})
+    actor = [o for o in draft["objects"] if o["type"] == "threat-actor"]
+    assert len(actor) == 1 and actor[0]["aliases"] == ["Mustang Panda", "RedDelta"]
+
+
+def test_spaced_defang_urls():
+    urls = extract_entities("- http://bip.podkowalesna [.] pl/xmlrpc.php\n- hxxps://www[.] fernandestechnical [.]com/a")
+    assert set(urls["urls"]) == {"http://bip.podkowalesna.pl/xmlrpc.php", "https://www.fernandestechnical.com/a"}
+    assert "www.fernandestechnical" not in urls["domains"]
+    domains = extract_entities("covid19.gov[.]gd, x.com.au, Trojan.XML.PHISH.AE, Backdoor.Linux.MIRAI.AR")["domains"]
+    assert "covid19.gov" not in domains and "x.com.au" in domains
+    assert not any(d.startswith(("Trojan", "Backdoor")) for d in domains)
+    # a plain list of spaced-defang URLs under an IoC sub-label stays in the IoC section
+    text = ("Indicators of Compromise\nConnections\n- 193[.]106[.]191[.]187\n"
+            "- http://bip.podkowalesna [.] pl/xmlrpc.php\n- http://bodilbruun [.] dk/xmlrpc.php\nConclusion text here.\n")
+    rows = er.ioc_table_rows(text)
+    assert [rows.get(i) for i in (2, 3, 4)] == ["Connections"] * 3 and 5 not in rows
+
+
 def test_url_stops_at_typographic_quote():
     text = "- C&C URLs (e.g. “hxxps://xyajbocpggsr\\.site/wp-config.php” and “hxxps://ooygvpxrb\\.pw/wp-config.php”)"
     assert set(extract_entities(text)["urls"]) == {"https://xyajbocpggsr.site/wp-config.php",
