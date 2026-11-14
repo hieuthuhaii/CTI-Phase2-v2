@@ -1,0 +1,498 @@
+
+============================================================================
+CTI PHASE-2 NORMALIZATION / VALIDATION / REPAIR PIPELINE
+============================================================================
+Reports           : 1
+Output            : H:\CTI-Phase2-v2\debug\stix_validity\benchmark\P05
+Schema            : H:\CTI-Phase2-v2\schemas\stix_lite_schema.json
+ATT&CK            : H:\CTI-Phase2-v2\enterprise-attack-18.1.json
+Profile           : final (rag=multigran, reranker=BAAI/bge-reranker-base)
+RAG top_k         : 3
+stix2 mode        : thesis-compatible allow_custom=True
+Repair            : deterministic only
+TEST draft        : H:\CTI-Phase2-v2\debug\stix_validity\benchmark\P05\andoryu-botnet-exploits-critical-ruckus__072f90dd96_replay_draft.json
+[WARN] TEST MODE: analyze_report.py will be bypassed.
+
+============================================================================
+PROCESSING: andoryu-botnet-exploits-critical-ruckus__072f90dd96.txt
+============================================================================
+
+[1] Loading CTI report...
+[OK] Characters: 3367
+
+[2] Extracting entities...
+{
+  "domains": [],
+  "ips": [],
+  "urls": [],
+  "hashes": {
+    "md5": [],
+    "sha1": [],
+    "sha256": []
+  },
+  "registry_keys": [],
+  "file_names": [],
+  "defanged_forms": {}
+}
+
+[3] Retrieving MITRE ATT&CK context (top_k=3)...
+[TEST MODE] RAG skipped: the injected draft/bundle already carries its ATT&CK decisions.
+
+========== RAG CONTEXT ==========
+
+
+[4] Generating INITIAL STIX draft...
+
+========== TEST MODE: DRAFT INJECTION ==========
+[TEST MODE] Using draft file: H:\CTI-Phase2-v2\debug\stix_validity\benchmark\P05\andoryu-botnet-exploits-critical-ruckus__072f90dd96_replay_draft.json
+[TEST MODE] analyze_report.py is bypassed for this run.
+[TEST MODE] UUID normalization, normalizer, validator, and repair still run normally.
+
+========== INITIAL STIX DRAFT ==========
+{
+  "type": "bundle",
+  "id": "bundle--tmp-0",
+  "spec_version": "2.1",
+  "objects": [
+    {
+      "type": "report",
+      "id": "report--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-11-13T16:54:03Z",
+      "modified": "2026-11-13T16:54:03Z",
+      "name": "Andoryu Botnet Exploits Ruckus Flaw",
+      "published": "2026-11-13T16:54:03Z",
+      "report_types": [
+        "threat-report"
+      ],
+      "object_refs": []
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-11-13T16:54:03Z",
+      "modified": "2026-11-13T16:54:03Z",
+      "name": "Andoryu",
+      "is_family": true
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--c21d5a77-d422-4a69-acd7-2c53c1faa34b",
+      "created": "2017-05-31T21:31:10.728Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1095",
+          "external_id": "T1095"
+        },
+        {
+          "source_name": "Google Cloud Threat Intelligence VMWare ESXi Zero-Day 2023",
+          "description": "Alexander Marvi, Brad Slaybaugh, Ron Craft, and Rufus Brown. (2023, June 13). VMware ESXi Zero-Day Used by Chinese Espionage Actor to Perform Privileged Guest Operations on Compromised Hypervisors. Retrieved March 26, 2025.",
+          "url": "https://cloud.google.com/blog/topics/threat-intelligence/vmware-esxi-zero-day-bypass/"
+        },
+        {
+          "source_name": "University of Birmingham C2",
+          "description": "Gardiner, J.,  Cova, M., Nagaraja, S. (2014, February). Command & Control Understanding, Denying and Detecting. Retrieved April 20, 2016.",
+          "url": "https://arxiv.org/ftp/arxiv/papers/1408/1408.1136.pdf"
+        },
+        {
+          "source_name": "Cisco Synful Knock Evolution",
+          "description": "Graham Holmes. (2015, October 8). Evolution of attacks on Cisco IOS devices. Retrieved October 19, 2020.",
+          "url": "https://blogs.cisco.com/security/evolution-of-attacks-on-cisco-ios-devices"
+        },
+        {
+          "source_name": "Microsoft ICMP",
+          "description": "Microsoft. (n.d.). Internet Control Message Protocol (ICMP) Basics. Retrieved December 1, 2014.",
+          "url": "http://support.microsoft.com/KB/170292"
+        },
+        {
+          "source_name": "Cisco Blog Legacy Device Attacks",
+          "description": "Omar Santos. (2020, October 19). Attackers Continue to Target Legacy Devices. Retrieved October 20, 2020.",
+          "url": "https://community.cisco.com/t5/security-blogs/attackers-continue-to-target-legacy-devices/ba-p/4169954"
+        },
+        {
+          "source_name": "Wikipedia OSI",
+          "description": "Wikipedia. (n.d.). List of network protocols (OSI model). Retrieved December 4, 2014.",
+          "url": "http://en.wikipedia.org/wiki/List_of_network_protocols_%28OSI_model%29"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:49:20.136Z",
+      "name": "Non-Application Layer Protocol",
+      "description": "Adversaries may use an OSI non-application layer protocol for communication between host and C2 server or among infected hosts within a network. The list of possible protocols is extensive.(Citation: Wikipedia OSI) Specific examples include use of network layer protocols, such as the Internet Control Message Protocol (ICMP), transport layer protocols, such as the User Datagram Protocol (UDP), session layer protocols, such as Socket Secure (SOCKS), as well as redirected/tunneled protocols, such as Serial over LAN (SOL).\n\nICMP communication between hosts is one example.(Citation: Cisco Synful Knock Evolution) Because ICMP is part of the Internet Protocol Suite, it is required to be implemented by all IP-compatible hosts.(Citation: Microsoft ICMP) However, it is not as commonly monitored as other Internet Protocols such as TCP or UDP and may be used by adversaries to hide communications.\n\nIn ESXi environments, adversaries may leverage the Virtual Machine Communication Interface (VMCI) for communication between guest virtual machines and the ESXi host. This traffic is similar to client-server communications on traditional network sockets but is localized to the physical machine running the ESXi host, meaning it does not traverse external networks (routers, switches). This results in communications that are invisible to external monitoring and standard networking tools like tcpdump, netstat, nmap, and Wireshark. By adding a VMCI backdoor to a compromised ESXi host, adversaries may persistently regain access from any guest VM to the compromised ESXi host’s backdoor, regardless of network segmentation or firewall rules in place.(Citation: Google Cloud Threat Intelligence VMWare ESXi Zero-Day 2023)",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "command-and-control"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_contributors": [
+        "Ryan Becwar",
+        "Duane Michael"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": false,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "ESXi",
+        "Linux",
+        "macOS",
+        "Network Devices",
+        "Windows"
+      ],
+      "x_mitre_version": "2.4"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161",
+      "created": "2020-03-15T16:13:46.151Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1071/001",
+          "external_id": "T1071.001"
+        },
+        {
+          "source_name": "CrowdStrike Putter Panda",
+          "description": "Crowdstrike Global Intelligence Team. (2014, June 9). CrowdStrike Intelligence Report: Putter Panda. Retrieved January 22, 2016.",
+          "url": "http://cdn0.vox-cdn.com/assets/4589853/crowdstrike-intelligence-report-putter-panda.original.pdf"
+        },
+        {
+          "source_name": "University of Birmingham C2",
+          "description": "Gardiner, J.,  Cova, M., Nagaraja, S. (2014, February). Command & Control Understanding, Denying and Detecting. Retrieved April 20, 2016.",
+          "url": "https://arxiv.org/ftp/arxiv/papers/1408/1408.1136.pdf"
+        },
+        {
+          "source_name": "Brazking-Websockets",
+          "description": "Shahar Tavor. (n.d.). BrazKing Android Malware Upgraded and Targeting Brazilian Banks. Retrieved March 24, 2023.",
+          "url": "https://securityintelligence.com/posts/brazking-android-malware-upgraded-targeting-brazilian-banks/"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:49:29.591Z",
+      "name": "Web Protocols",
+      "description": "Adversaries may communicate using application layer protocols associated with web traffic to avoid detection/network filtering by blending in with existing traffic. Commands to the remote system, and often the results of those commands, will be embedded within the protocol traffic between the client and server. \n\nProtocols such as HTTP/S(Citation: CrowdStrike Putter Panda) and WebSocket(Citation: Brazking-Websockets) that carry web traffic may be very common in environments. HTTP/S packets have many fields and headers in which data can be concealed. An adversary may abuse these protocols to communicate with systems under their control within a victim network while also mimicking normal, expected traffic. ",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "command-and-control"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.3.0",
+      "x_mitre_contributors": [
+        "TruKno",
+        "Don Le, Stifel Financial"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": true,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "ESXi",
+        "Linux",
+        "macOS",
+        "Network Devices",
+        "Windows"
+      ],
+      "x_mitre_version": "1.5"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--be2dcee9-a7a7-4e38-afd6-21b31ecc3d63",
+      "created": "2018-04-18T17:59:24.739Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1203",
+          "external_id": "T1203"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:49:18.695Z",
+      "name": "Exploitation for Client Execution",
+      "description": "Adversaries may exploit software vulnerabilities in client applications to execute code. Vulnerabilities can exist in software due to unsecure coding practices that can lead to unanticipated behavior. Adversaries can take advantage of certain vulnerabilities through targeted exploitation for the purpose of arbitrary code execution. Oftentimes the most valuable exploits to an offensive toolkit are those that can be used to obtain code execution on a remote system because they can be used to gain access to that system. Users will expect to see files related to the applications they commonly used to do work, so they are a useful target for exploit research and development because of their high utility.\n\nSeveral types exist:\n\n### Browser-based Exploitation\n\nWeb browsers are a common target through [Drive-by Compromise](https://attack.mitre.org/techniques/T1189) and [Spearphishing Link](https://attack.mitre.org/techniques/T1566/002). Endpoint systems may be compromised through normal web browsing or from certain users being targeted by links in spearphishing emails to adversary controlled sites used to exploit the web browser. These often do not require an action by the user for the exploit to be executed.\n\n### Office Applications\n\nCommon office and productivity applications such as Microsoft Office are also targeted through [Phishing](https://attack.mitre.org/techniques/T1566). Malicious files will be transmitted directly as attachments or through links to download them. These require the user to open the document or file for the exploit to run.\n\n### Common Third-party Applications\n\nOther applications that are commonly seen or are part of the software deployed in a target network may also be used for exploitation. Applications such as Adobe Reader and Flash, which are common in enterprise environments, have been routinely targeted by adversaries attempting to gain access to systems. Depending on the software and nature of the vulnerability, some may be exploited in the browser or require the user to open a file. For instance, some Flash exploits have been delivered as objects within Microsoft Office documents.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "execution"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": false,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "x_mitre_version": "1.5",
+      "x_mitre_remote_support": false
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--f24faf46-3b26-4dbb-98f2-63460498e433",
+      "created": "2017-05-31T21:30:21.689Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1008",
+          "external_id": "T1008"
+        },
+        {
+          "source_name": "University of Birmingham C2",
+          "description": "Gardiner, J.,  Cova, M., Nagaraja, S. (2014, February). Command & Control Understanding, Denying and Detecting. Retrieved April 20, 2016.",
+          "url": "https://arxiv.org/ftp/arxiv/papers/1408/1408.1136.pdf"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:49:35.854Z",
+      "name": "Fallback Channels",
+      "description": "Adversaries may use fallback or alternate communication channels if the primary channel is compromised or inaccessible in order to maintain reliable command and control and to avoid data transfer thresholds.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "command-and-control"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": false,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "Linux",
+        "Windows",
+        "macOS",
+        "ESXi"
+      ],
+      "x_mitre_version": "1.1"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--69b8fd78-40e8-4600-ae4d-662c9d7afdb3",
+      "created": "2020-03-14T23:12:18.466Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1090/002",
+          "external_id": "T1090.002"
+        },
+        {
+          "source_name": "University of Birmingham C2",
+          "description": "Gardiner, J.,  Cova, M., Nagaraja, S. (2014, February). Command & Control Understanding, Denying and Detecting. Retrieved April 20, 2016.",
+          "url": "https://arxiv.org/ftp/arxiv/papers/1408/1408.1136.pdf"
+        },
+        {
+          "source_name": "Trend Micro APT Attack Tools",
+          "description": "Wilhoit, K. (2013, March 4). In-Depth Look: APT Attack Tools of the Trade. Retrieved December 2, 2015.",
+          "url": "http://blog.trendmicro.com/trendlabs-security-intelligence/in-depth-look-apt-attack-tools-of-the-trade/"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:48:54.165Z",
+      "name": "External Proxy",
+      "description": "Adversaries may use an external proxy to act as an intermediary for network communications to a command and control server to avoid direct connections to their infrastructure. Many tools exist that enable traffic redirection through proxies or port redirection, including [HTRAN](https://attack.mitre.org/software/S0040), ZXProxy, and ZXPortMap. (Citation: Trend Micro APT Attack Tools) Adversaries use these types of proxies to manage command and control communications, to provide resiliency in the face of connection loss, or to ride over existing trusted communications paths to avoid suspicion.\n\nExternal connection proxies are used to mask the destination of C2 traffic and are typically implemented with port redirectors. Compromised systems outside of the victim environment may be used for these purposes, as well as purchased infrastructure such as cloud-based resources or virtual private servers. Proxies may be chosen based on the low likelihood that a connection to them from a compromised system would be investigated. Victim systems would communicate directly with the external proxy on the Internet and then the proxy would forward communications to the C2 server.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "command-and-control"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": true,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "ESXi",
+        "Linux",
+        "Network Devices",
+        "Windows",
+        "macOS"
+      ],
+      "x_mitre_version": "1.3"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--f6dacc85-b37d-458e-b58d-74fc4bbf5755",
+      "created": "2020-03-14T23:08:20.244Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1090/001",
+          "external_id": "T1090.001"
+        },
+        {
+          "source_name": "University of Birmingham C2",
+          "description": "Gardiner, J.,  Cova, M., Nagaraja, S. (2014, February). Command & Control Understanding, Denying and Detecting. Retrieved April 20, 2016.",
+          "url": "https://arxiv.org/ftp/arxiv/papers/1408/1408.1136.pdf"
+        },
+        {
+          "source_name": "Trend Micro APT Attack Tools",
+          "description": "Wilhoit, K. (2013, March 4). In-Depth Look: APT Attack Tools of the Trade. Retrieved December 2, 2015.",
+          "url": "http://blog.trendmicro.com/trendlabs-security-intelligence/in-depth-look-apt-attack-tools-of-the-trade/"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:49:37.574Z",
+      "name": "Internal Proxy",
+      "description": "Adversaries may use an internal proxy to direct command and control traffic between two or more systems in a compromised environment. Many tools exist that enable traffic redirection through proxies or port redirection, including [HTRAN](https://attack.mitre.org/software/S0040), ZXProxy, and ZXPortMap. (Citation: Trend Micro APT Attack Tools) Adversaries use internal proxies to manage command and control communications inside a compromised environment, to reduce the number of simultaneous outbound network connections, to provide resiliency in the face of connection loss, or to ride over existing trusted communications paths between infected systems to avoid suspicion. Internal proxy connections may use common peer-to-peer (p2p) networking protocols, such as SMB, to better blend in with the environment.\n\nBy using a compromised internal system as a proxy, adversaries may conceal the true destination of C2 traffic while reducing the need for numerous connections to external systems.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "command-and-control"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": true,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "Linux",
+        "Network Devices",
+        "Windows",
+        "macOS",
+        "ESXi"
+      ],
+      "x_mitre_version": "1.2"
+    },
+    {
+      "modified": "2025-03-19T15:00:40.855Z",
+      "name": "The MITRE Corporation",
+      "description": "",
+      "identity_class": "organization",
+      "type": "identity",
+      "spec_version": "2.1",
+      "id": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "created": "2017-06-01T00:00:00.000Z",
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "x_mitre_attack_spec_version": "3.2.0"
+    },
+    {
+      "definition": {
+        "statement": "Copyright 2015-2025, The MITRE Corporation. MITRE ATT&CK and ATT&CK are registered trademarks of The MITRE Corporation."
+      },
+      "id": "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168",
+      "type": "marking-definition",
+      "spec_version": "2.1",
+      "created": "2017-06-01T00:00:00.000Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "definition_type": "statement"
+    }
+  ]
+}
+
+[5] Assigning deterministic UUIDv5 IDs and rewriting references...
+========== ID MAPPING ==========
+report--tmp-1 -> report--9d9624b4-a67c-5f32-b44c-f1c196613e16 [replaced]
+malware--tmp-1 -> malware--7759d61d-0ab4-5eaa-b5bf-4e9ae8af267f [replaced]
+attack-pattern--c21d5a77-d422-4a69-acd7-2c53c1faa34b -> attack-pattern--c21d5a77-d422-4a69-acd7-2c53c1faa34b [preserved]
+attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161 -> attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161 [preserved]
+attack-pattern--be2dcee9-a7a7-4e38-afd6-21b31ecc3d63 -> attack-pattern--be2dcee9-a7a7-4e38-afd6-21b31ecc3d63 [preserved]
+attack-pattern--f24faf46-3b26-4dbb-98f2-63460498e433 -> attack-pattern--f24faf46-3b26-4dbb-98f2-63460498e433 [preserved]
+attack-pattern--69b8fd78-40e8-4600-ae4d-662c9d7afdb3 -> attack-pattern--69b8fd78-40e8-4600-ae4d-662c9d7afdb3 [preserved]
+attack-pattern--f6dacc85-b37d-458e-b58d-74fc4bbf5755 -> attack-pattern--f6dacc85-b37d-458e-b58d-74fc4bbf5755 [preserved]
+identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5 -> identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5 [preserved]
+marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168 -> marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168 [preserved]
+
+[6] Running deterministic normalization/post-processing...
+Normalization changes:
+  [FIX] attack-pattern--c21d5a77-d422-4a69-acd7-2c53c1faa34b: normalized/filled created.
+  [FIX] attack-pattern--c21d5a77-d422-4a69-acd7-2c53c1faa34b: normalized/filled modified.
+  [FIX] attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161: normalized/filled created.
+  [FIX] attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161: normalized/filled modified.
+  [FIX] attack-pattern--be2dcee9-a7a7-4e38-afd6-21b31ecc3d63: normalized/filled created.
+  [FIX] attack-pattern--be2dcee9-a7a7-4e38-afd6-21b31ecc3d63: normalized/filled modified.
+  [FIX] attack-pattern--f24faf46-3b26-4dbb-98f2-63460498e433: normalized/filled created.
+  [FIX] attack-pattern--f24faf46-3b26-4dbb-98f2-63460498e433: normalized/filled modified.
+  [FIX] attack-pattern--69b8fd78-40e8-4600-ae4d-662c9d7afdb3: normalized/filled created.
+  [FIX] attack-pattern--69b8fd78-40e8-4600-ae4d-662c9d7afdb3: normalized/filled modified.
+  [FIX] attack-pattern--f6dacc85-b37d-458e-b58d-74fc4bbf5755: normalized/filled created.
+  [FIX] attack-pattern--f6dacc85-b37d-458e-b58d-74fc4bbf5755: normalized/filled modified.
+  [FIX] identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5: normalized/filled created.
+  [FIX] identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5: normalized/filled modified.
+  [FIX] marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168: normalized/filled created.
+  [FIX] report--9d9624b4-a67c-5f32-b44c-f1c196613e16: rebuilt object_refs with 8 non-report object IDs.
+
+[7] Running layered STIX validation...
+
+========== INITIAL VALIDATION ==========
+Overall       : VALID
+Golden Schema : PASS
+ID / Refs     : PASS
+Project Rules : PASS
+stix2 Library : PASS (allow_custom=True)
+Patterns      : PASS
+
+[8] Validation passed directly; finalizing STIX...
+[OK] VALID_DIRECT: H:\CTI-Phase2-v2\debug\stix_validity\benchmark\P05\andoryu-botnet-exploits-critical-ruckus__072f90dd96_stix.json
+
+============================================================================
+PIPELINE SUMMARY
+============================================================================
+TOTAL REPORTS                 : 1
+VALID DIRECT                  : 1
+VALID REPAIRED                : 0
+  ├─ deterministic            : 0
+  └─ with LLM                 : 0
+INVALID FINAL                 : 0
+PIPELINE FAILED               : 0
+SUCCESSFUL OUTPUTS            : 1
+OVERALL SUCCESS RATE          : 100.00%
+VALIDATION SUCCESS RATE       : 100.00%
+[OK] Summary saved: H:\CTI-Phase2-v2\debug\stix_validity\benchmark\P05\pipeline_summary.json

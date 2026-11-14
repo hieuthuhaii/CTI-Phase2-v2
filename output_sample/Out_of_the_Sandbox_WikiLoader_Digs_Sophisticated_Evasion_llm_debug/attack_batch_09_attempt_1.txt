@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1560.003",
+      "evidence": "Stage 2 is decrypted by a single byte XOR key.",
+      "shows": "Adversaries may compress or encrypt data that is collected prior to exfiltration using a custom method.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1518.001",
+      "evidence": "The malware contains interesting evasion techniques and custom implementation of code designed to make detection and analysis challenging.",
+      "shows": "Adversaries may attempt to get a listing of security software, configurations, defensive tools, and sensors that are installed on a system or in a cloud environment.",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1059.007",
+      "evidence": "In this campaign, TA544 used accounting themes to deliver PDF attachments with URLs that led to the download of a zipped JavaScript file.",
+      "shows": "Adversaries may abuse various implementations of JavaScript for execution.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1543.003",
+      "evidence": "The first stage of WikiLoader is highly obfuscated. Most of the call instructions have been replaced with a combination of push/jmp instructions to recreate the actions of a return without having to explicitly use the return instruction.",
+      "shows": "Adversaries may create or modify Windows services to repeatedly execute malicious payloads as part of persistence.",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1573.001",
+      "evidence": "The second stage of WikiLoader serves the purpose of decrypting the next stage of shellcode.",
+      "shows": "Adversaries may employ a known symmetric encryption algorithm to conceal command and control traffic rather than relying on any inherent protections provided by a communication protocol.",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

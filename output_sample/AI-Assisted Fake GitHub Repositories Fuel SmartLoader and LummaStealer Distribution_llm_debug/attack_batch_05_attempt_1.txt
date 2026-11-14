@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1217",
+      "evidence": "It will perform browser debugging using this command before reaching out to its C&C server: \"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\"",
+      "shows": "Browser Information Discovery",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1005",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1059.007",
+      "evidence": "This script serves as the true malicious payload, responsible for compromising the victim’s system.",
+      "shows": "Abuse of JavaScript for execution",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1560.001",
+      "evidence": "The malware is distributed through obfuscated Lua scripts embedded in ZIP archives.",
+      "shows": "Archive via Utility",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1027.001",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "report_id": "S18",
+  "source_file": "sample_loader/phase_6__thn__hackers_using_new_quirkyloader_malware_to_spread_agent_tesla_asyncrat_and_snake_keylogger.txt",
+  "title": "QuirkyLoader (The Hacker News, IBM X-Force)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "News article; spam with archive, DLL side-loading, process hollowing. Lines 16-22 cover unrelated phishing kits (review).",
+  "strict_gt": [
+    {
+      "technique_id": "T1566.001",
+      "name": "Phishing: Spearphishing Attachment",
+      "evidence": [
+        {
+          "text": "being used to deliver via email spam campaigns",
+          "source_lines": [
+            7
+          ]
+        },
+        {
+          "text": "These emails feature a malicious archive, which contains a DLL, an encrypted payload, and a real executable.",
+          "source_lines": [
+            9
+          ]
+        }
+      ],
+      "reason": "Spam with malicious archive."
+    },
+    {
+      "technique_id": "T1574.001",
+      "name": "Hijack Execution Flow: DLL",
+      "evidence": [
+        {
+          "text": "The actor uses DLL side-loading, a technique where launching the legitimate executable also loads the malicious DLL",
+          "source_lines": [
+            10
+          ]
+        }
+      ],
+      "reason": "DLL side-loading."
+    },
+    {
+      "technique_id": "T1055.012",
+      "name": "Process Injection: Process Hollowing",
+      "evidence": [
+        {
+          "text": "This is achieved by using process hollowing to inject the malware into one of the three processes",
+          "source_lines": [
+            11
+          ]
+        }
+      ],
+      "reason": "Process hollowing."
+    },
+    {
+      "technique_id": "T1140",
+      "name": "Deobfuscate/Decode Files or Information",
+      "evidence": [
+        {
+          "text": "This DLL, in turn, loads, decrypts, and injects the final payload into its target process.",
+          "source_lines": [
+            10
+          ]
+        }
+      ],
+      "reason": "Decrypts payload."
+    },
+    {
+      "technique_id": "T1027.013",
+      "name": "Obfuscated Files or Information: Encrypted/Encoded File",
+      "evidence": [
+        {
+          "text": "an encrypted payload",
+          "source_lines": [
+            9
+          ]
+        }
+      ],
+      "reason": "Encrypted payload file."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1204.002",
+      "name": "User Execution: Malicious File",
+      "evidence": [
+        {
+          "text": "launching the legitimate executable also loads the malicious DLL",
+          "source_lines": [
+            10
+          ]
+        }
+      ],
+      "reason": "User launch implied."
+    },
+    {
+      "technique_id": "T1027",
+      "name": "Obfuscated Files or Information",
+      "evidence": [
+        {
+          "text": "making the resulting binary appear as though it were written in C or C++",
+          "source_lines": [
+            15
+          ]
+        }
+      ],
+      "reason": "AOT compilation."
+    },
+    {
+      "technique_id": "T1056.001",
+      "name": "Input Capture: Keylogging",
+      "evidence": [
+        {
+          "text": "which is capable of stealing sensitive information from popular web browsers, keystrokes, and clipboard content",
+          "source_lines": [
+            13
+          ]
+        }
+      ],
+      "reason": "Payload family capability."
+    },
+    {
+      "technique_id": "T1566.002",
+      "name": "Phishing: Spearphishing Link",
+      "evidence": [
+        {
+          "text": "PoisonSeed employs spear-phishing emails embedding malicious links",
+          "source_lines": [
+            21
+          ]
+        }
+      ],
+      "reason": "Unrelated campaign in the same article."
+    },
+    {
+      "technique_id": "T1056.003",
+      "name": "Input Capture: Web Portal Capture",
+      "evidence": [
+        {
+          "text": "allowing the threat actors to capture submitted credentials and then relay them to the service",
+          "source_lines": [
+            22
+          ]
+        }
+      ],
+      "reason": "Unrelated campaign in the same article."
+    }
+  ]
+}

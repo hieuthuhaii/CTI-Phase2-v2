@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1480.001",
+      "evidence": "If it finds a match, Katz Stealer stops executing.",
+      "shows": "environmentally keys payloads or other features of malware",
+      "supported": true,
+      "used_by": "Katz Stealer"
+    },
+    {
+      "technique_id": "T1105",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1027.002",
+      "evidence": "Next, the script extracts the Base64 data by searching for specific strings that represent the start and end of the encoded text.",
+      "shows": "performs software packing",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1132",
+      "evidence": "The first parameter is a URL for the command and control (C2) server that hosts the final payload.",
+      "shows": "encodes data to make the content of command and control traffic more difficult to detect",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1027",
+      "evidence": "PhantomVAI Loader uses one or all of the following methods to create persistence: PhantomVAI Loader downloads the payload from the URL specified as a...",
+      "shows": "attempts to make an executable or file difficult to discover or analyze by encrypting, encoding, or otherwise obfuscating its contents on the system or in transit",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

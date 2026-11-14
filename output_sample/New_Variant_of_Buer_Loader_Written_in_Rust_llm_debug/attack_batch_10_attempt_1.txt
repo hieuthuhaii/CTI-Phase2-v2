@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1053.005",
+      "evidence": "Once RustyBuer is dropped, it establishes persistence by using a shortcut (.LNK) file which runs at startup.",
+      "shows": "establishes persistence by using a shortcut (.LNK) file which runs at startup",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1553.002",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1074.001",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1036.004",
+      "evidence": "Both the Rust and C versions of the malware followed this same pattern including: OfficeVerifySign.exe",
+      "shows": "attempt to manipulate the name of a task or service to make it appear legitimate or benign",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1055.012",
+      "evidence": "Proofpoint researchers observed RustyBuer distributing Cobalt Strike Beacon as a second-stage payload in some instances, like previous Buer campaigns.",
+      "shows": "inject malicious code into suspended and hollowed processes",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

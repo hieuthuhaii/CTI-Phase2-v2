@@ -1,0 +1,1330 @@
+{
+  "meta_form": {
+    "report_name": "AI-Assisted Fake GitHub Repositories Fuel SmartLoader and LummaStealer Distribution",
+    "malware": [
+      {
+        "name": "SmartLoader",
+        "is_family": false
+      },
+      {
+        "name": "Lumma Stealer",
+        "is_family": false
+      }
+    ],
+    "threat_actors": [
+      "Water Kurita"
+    ],
+    "campaigns": [],
+    "iocs": [
+      {
+        "value": "Research.com",
+        "belongs_to": "SmartLoader",
+        "evidence": "During its routine execution, the loader delivers the LummaStealer malware as its final payload. It retrieves a file from GitHub, saving it as search.exe, which then executes LummaStealer. This executable drops the necessary files and runs an encrypted AutoIt script hidden within Excel files."
+      },
+      {
+        "value": "pasteflawwed.world",
+        "belongs_to": "LummaStealer",
+        "evidence": "Finally, LummaStealer reaches out to its C&C) server at pasteflawwed[.]world. This communication channel is used to exfiltrate logs and other sensitive information harvested from the infected system."
+      }
+    ],
+    "links": [
+      {
+        "source": "SmartLoader",
+        "relationship": "delivers",
+        "target": "LummaStealer",
+        "evidence": "During its routine execution, the loader delivers the LummaStealer malware as its final payload. It retrieves a file from GitHub, saving it as search.exe, which then executes LummaStealer."
+      },
+      {
+        "source": "Water Kurita",
+        "relationship": "attributed-to",
+        "target": "LummaStealer",
+        "evidence": "Cybercriminals are adapting from using GitHub file attachments to creating entire repositories, incorporating social engineering tactics and AI-assisted deception. The Trend Micro Threat Hunting team identified an ongoing campaign that uses these repositories to deploy SmartLoader, which is then subsequently used to deliver other malware such as Lumma Stealer, an information stealer being distributed via the Malware-as-a-Service (MaaS) model by its creators (which we track as Water Kurita)."
+      }
+    ]
+  },
+  "meta_error": "",
+  "decisions": [
+    {
+      "technique_id": "T1587.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The malware is distributed through obfuscated Lua scripts embedded in ZIP archives."
+    },
+    {
+      "technique_id": "T1588.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "These repositories disguise malware as gaming cheats, cracked software, and system tools to deceive users."
+    },
+    {
+      "technique_id": "T1204.005",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The malicious actors use AI to generate convincing README files and documentation, making these repositories appear professional and authentic — therefore..."
+    },
+    {
+      "technique_id": "T1204.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Delivery infrastructure: Malicious files were hosted on GitHub under user/file-attachments."
+    },
+    {
+      "technique_id": "T1021.007",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1583.004",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Lastly, it will perform browser debugging using this command before reaching out to its C&C server: \"C:\\Program Files..."
+    },
+    {
+      "technique_id": "T1592.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1574",
+      "supported": true,
+      "used_by": "",
+      "evidence": "It executes commands to evade security defenses, download payloads, and maintain persistence."
+    },
+    {
+      "technique_id": "T1569.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "It executes commands to evade security defenses, download payloads, and maintain persistence."
+    },
+    {
+      "technique_id": "T1589.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "It deploys CypherIT Loader/Crypter and Redline, the latter of which is a well-known infostealer with a thriving dark web market for selling stolen credentials."
+    },
+    {
+      "technique_id": "T1204",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The malware campaign begins with a fake GitHub repository designed to appear legitimate, often mimicking popular tools or software."
+    },
+    {
+      "technique_id": "T1059.011",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Malicious ZIP files contain obfuscated Lua scripts that execute harmful payloads upon extraction."
+    },
+    {
+      "technique_id": "T1555.003",
+      "supported": false,
+      "used_by": "",
+      "evidence": "Cybercriminals are adapting from using GitHub file attachments to creating entire repositories, incorporating social engineering tactics and AI-assisted deception."
+    },
+    {
+      "technique_id": "T1583.006",
+      "supported": false,
+      "used_by": "",
+      "evidence": "The ongoing campaign using fake GitHub repositories to distribute SmartLoader and Lumma Stealer highlights the evolving tactics of cybercriminals."
+    },
+    {
+      "technique_id": "T1588.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": "Threat actors may exploit this by pretending to be researchers themselves."
+    },
+    {
+      "technique_id": "T1053.005",
+      "supported": true,
+      "used_by": "",
+      "evidence": "It establishes persistence via scheduled tasks while collecting system information."
+    },
+    {
+      "technique_id": "T1608.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": "By abusing GitHub’s trusted reputation, attackers can use social engineering techniques and AI-generated content to lure victims into downloading malicious..."
+    },
+    {
+      "technique_id": "T1102",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Clicking the “Download” button triggered malware retrieval from GitHub."
+    },
+    {
+      "technique_id": "T1083",
+      "supported": true,
+      "used_by": "",
+      "evidence": "findstr /I \"opssvc wrsa\""
+    },
+    {
+      "technique_id": "T1497.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1217",
+      "supported": true,
+      "used_by": "",
+      "evidence": "It will perform browser debugging using this command before reaching out to its C&C server: \"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\""
+    },
+    {
+      "technique_id": "T1005",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1059.007",
+      "supported": true,
+      "used_by": "",
+      "evidence": "This script serves as the true malicious payload, responsible for compromising the victim’s system."
+    },
+    {
+      "technique_id": "T1560.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The malware is distributed through obfuscated Lua scripts embedded in ZIP archives."
+    },
+    {
+      "technique_id": "T1027.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1213",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Shift in hosting strategy: Instead of using GitHub file attachments, threat actors now store malicious files in the Releases section of fake repositories."
+    },
+    {
+      "technique_id": "T1588.007",
+      "supported": false,
+      "used_by": "",
+      "evidence": "The cloud-based platform leverages AI and threat intelligence from 250 million sensors and 16 threat research centers around the globe to provide comprehensive..."
+    },
+    {
+      "technique_id": "T1074.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "From the batch script, it will create another file named “Research.com” in the %TEMP%..."
+    },
+    {
+      "technique_id": "T1105",
+      "supported": true,
+      "used_by": "",
+      "evidence": "During its routine execution, the loader delivers the LummaStealer malware as its final payload."
+    },
+    {
+      "technique_id": "T1055",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1059.003",
+      "supported": true,
+      "used_by": "",
+      "evidence": "cmd /c copy /bc..\ntemp.xls + .."
+    },
+    {
+      "technique_id": "T1027.010",
+      "supported": true,
+      "used_by": "",
+      "evidence": "obfuscated Lua scripts that execute harmful payloads upon extraction"
+    },
+    {
+      "technique_id": "T1027",
+      "supported": true,
+      "used_by": "",
+      "evidence": "obfuscated Lua scripts that execute harmful payloads upon extraction"
+    },
+    {
+      "technique_id": "T1027.015",
+      "supported": false,
+      "used_by": "",
+      "evidence": "obfuscated Lua scripts that execute harmful payloads upon extraction"
+    },
+    {
+      "technique_id": "T1204.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "primary goal of these repositories is to lure users into unknowingly downloading ZIP files that contain the SmartLoader payload"
+    },
+    {
+      "technique_id": "T1059.009",
+      "supported": true,
+      "used_by": "",
+      "evidence": "This communication channel is used to exfiltrate logs and other sensitive information harvested from the infected system."
+    },
+    {
+      "technique_id": "T1566.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The primary goal of these repositories is to lure users into unknowingly downloading ZIP files that contain the SmartLoader payload."
+    },
+    {
+      "technique_id": "T1041",
+      "supported": true,
+      "used_by": "",
+      "evidence": "This communication channel is used to exfiltrate logs and other sensitive information harvested from the infected system."
+    },
+    {
+      "technique_id": "T1027.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1218.005",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1585",
+      "supported": true,
+      "used_by": "",
+      "evidence": "They are now exploiting GitHub’s trusted reputation more aggressively by using generative AI to create convincing fake repositories."
+    },
+    {
+      "technique_id": "T1057",
+      "supported": false,
+      "used_by": "",
+      "evidence": "The campaign leverages GitHub’s trusted reputation to evade detection, using AI-generated content to make fake repositories appear legitimate."
+    },
+    {
+      "technique_id": "T1593.003",
+      "supported": true,
+      "used_by": "",
+      "evidence": "One example of malware propagation via fake GitHub repositories can be seen on X/Twitter."
+    },
+    {
+      "technique_id": "T1589",
+      "supported": false,
+      "used_by": "",
+      "evidence": "Educate employees on social engineering risks: Conduct security awareness training to prevent employees from falling for fake repositories."
+    },
+    {
+      "technique_id": "T1071.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "LummaStealer reaches out to its C&C) server at pasteflawwed[.]world."
+    },
+    {
+      "technique_id": "T1486",
+      "supported": false,
+      "used_by": "",
+      "evidence": "Furthermore, threat actors can exploit this stolen data even further by selling it to other cybercriminals for profit, further amplifying the risks to victims."
+    },
+    {
+      "technique_id": "T1566.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "SmartLoader to Lumma Stealer: Figure 2 illustrates the complete attack chain—from the initial lure all the way to payload delivery."
+    },
+    {
+      "technique_id": "T1059.005",
+      "supported": false,
+      "used_by": "",
+      "evidence": "The primary goal of these repositories is to lure users into unknowingly downloading ZIP files that contain the SmartLoader payload."
+    },
+    {
+      "technique_id": "T1218.011",
+      "supported": false,
+      "used_by": "",
+      "evidence": "During its routine execution, the loader delivers the LummaStealer malware as its final payload."
+    },
+    {
+      "technique_id": "T1584.006",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Enforce application control policies: Apply measures to prevent execution of unauthorized applications and scripts."
+    },
+    {
+      "technique_id": "T1593",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Adversaries may search freely available websites and/or domains for information about victims that can be used during targeting."
+    }
+  ],
+  "validated": {
+    "report_name": "AI-Assisted Fake GitHub Repositories Fuel SmartLoader and LummaStealer Distribution",
+    "malware": [
+      {
+        "name": "SmartLoader",
+        "is_family": true
+      },
+      {
+        "name": "Lumma Stealer",
+        "is_family": true
+      }
+    ],
+    "threat_actors": [
+      {
+        "name": "Water Kurita"
+      }
+    ],
+    "campaigns": [],
+    "iocs": [
+      {
+        "path": "domain-name:value",
+        "value": "Research.com",
+        "belongs_to": "",
+        "evidence": "From the batch script, it will create another file named “Research.com” in the %TEMP% folder which is a misnamed AutoIT"
+      },
+      {
+        "path": "domain-name:value",
+        "value": "pasteflawwed.world",
+        "belongs_to": "",
+        "evidence": "eventSubId:301 AND processFilePath:Research.com AND hostName:pasteflawwed.world"
+      }
+    ],
+    "links": [],
+    "techniques": [
+      {
+        "technique_id": "T1204.005",
+        "name": "Malicious Library",
+        "used_by": "",
+        "evidence": "malicious actors use AI to generate convincing README files and documentation, making these repositories appear professional and authentic — therefore...",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1574",
+        "name": "Hijack Execution Flow",
+        "used_by": "",
+        "evidence": "It executes commands to evade security defenses, download payloads, and maintain persistence.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1589.001",
+        "name": "Credentials",
+        "used_by": "",
+        "evidence": "and Redline, the latter of which is a well-known infostealer with a thriving dark web market for selling stolen credentials.",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1059.011",
+        "name": "Lua",
+        "used_by": "",
+        "evidence": "Malicious ZIP files contain obfuscated Lua scripts that execute harmful payloads upon extraction.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1053.005",
+        "name": "Scheduled Task",
+        "used_by": "",
+        "evidence": "It establishes persistence via scheduled tasks while collecting system information.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1217",
+        "name": "Browser Information Discovery",
+        "used_by": "",
+        "evidence": "It will perform browser debugging using this command before reaching out to its C&C server: \"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\"",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1560.001",
+        "name": "Archive via Utility",
+        "used_by": "",
+        "evidence": "The malware is distributed through obfuscated Lua scripts embedded in ZIP archives.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1213",
+        "name": "Data from Information Repositories",
+        "used_by": "",
+        "evidence": "Shift in hosting strategy: Instead of using GitHub file attachments, threat actors now store malicious files in the Releases section",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1074.001",
+        "name": "Local Data Staging",
+        "used_by": "",
+        "evidence": "From the batch script, it will create another file named “Research.com” in the %TEMP%...",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1027.010",
+        "name": "Command Obfuscation",
+        "used_by": "",
+        "evidence": "obfuscated Lua scripts that execute harmful payloads upon extraction",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1027",
+        "name": "Obfuscated Files or Information",
+        "used_by": "",
+        "evidence": "obfuscated Lua scripts that execute harmful payloads upon extraction",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1204.001",
+        "name": "Malicious Link",
+        "used_by": "",
+        "evidence": "primary goal of these repositories is to lure users into unknowingly downloading ZIP files that contain the SmartLoader payload",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1059.009",
+        "name": "Cloud API",
+        "used_by": "",
+        "evidence": "This communication channel is used to exfiltrate logs and other sensitive information harvested from the infected system.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1566.002",
+        "name": "Spearphishing Link",
+        "used_by": "",
+        "evidence": "The primary goal of these repositories is to lure users into unknowingly downloading ZIP files that contain the SmartLoader payload.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1041",
+        "name": "Exfiltration Over C2 Channel",
+        "used_by": "",
+        "evidence": "This communication channel is used to exfiltrate logs and other sensitive information harvested from the infected system.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1585",
+        "name": "Establish Accounts",
+        "used_by": "",
+        "evidence": "They are now exploiting GitHub’s trusted reputation more aggressively by using generative AI to create convincing fake repositories.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1593.003",
+        "name": "Code Repositories",
+        "used_by": "",
+        "evidence": "One example of malware propagation via fake GitHub repositories can be seen on X/Twitter.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1071.001",
+        "name": "Web Protocols",
+        "used_by": "",
+        "evidence": "LummaStealer reaches out to its C&C) server at pasteflawwed[.]world.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1566.001",
+        "name": "Spearphishing Attachment",
+        "used_by": "",
+        "evidence": "Figure 2 illustrates the complete attack chain—from the initial lure all the way to payload delivery.",
+        "evidence_status": "model_window",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1593",
+        "name": "Search Open Websites/Domains",
+        "used_by": "",
+        "evidence": "Indicators of compromise The indicators of compromise for this entry can be found here.",
+        "evidence_status": "rag_fallback",
+        "attribution": "none"
+      }
+    ],
+    "source": {},
+    "dates": {}
+  },
+  "rejections": [
+    {
+      "kind": "links",
+      "item": "{\"source\": \"SmartLoader\", \"relationship\": \"delivers\", \"target\": \"LummaStealer\", \"evidence\": \"During its routine execution, the loader delivers the LummaStealer malware as its final payload. It retriev",
+      "reason": "link endpoint missing, unknown, or identical"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"Water Kurita\", \"relationship\": \"attributed-to\", \"target\": \"LummaStealer\", \"evidence\": \"Cybercriminals are adapting from using GitHub file attachments to creating entire repositories, incor",
+      "reason": "link endpoint missing, unknown, or identical"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1587.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"The malware is distributed through obfuscated Lua scripts embedded in ZIP archives.\"}",
+      "reason": "T1587.001 requires evidence of developing or acquiring the capability; naming or using malware/tools is insufficient"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1588.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"These repositories disguise malware as gaming cheats, cracked software, and system tools to deceive users.\"}",
+      "reason": "T1588.001 requires evidence of developing or acquiring the capability; naming or using malware/tools is insufficient"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1204.002\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"Delivery infrastructure: Malicious files were hosted on GitHub under user/file-attachments.\"}",
+      "reason": "T1204.002 requires user-driven execution of a malicious file; the mere presence or automatic execution of a file is insufficient"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1583.004\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"Lastly, it will perform browser debugging using this command before reaching out to its C&C server: \\\"C:\\\\Program Files...\"}",
+      "reason": "T1583 requires the adversary buying/renting/registering/setting up infrastructure; contacting or using a server is insufficient"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1569.002\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"It executes commands to evade security defenses, download payloads, and maintain persistence.\"}",
+      "reason": "evidence does not contain the literal utility/interpreter required by T1569.002 (Service Execution)"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1204\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"The malware campaign begins with a fake GitHub repository designed to appear legitimate, often mimicking popular tools or software.\"}",
+      "reason": "evidence does not contain the literal utility/interpreter required by T1204 (User Execution)"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1102\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"Clicking the “Download” button triggered malware retrieval from GitHub.\"}",
+      "reason": "T1102 requires use of an external web service for C2/relay/communications; a URL, remote server, or ordinary download alone is insufficient"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1083\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"findstr /I \\\"opssvc wrsa\\\"\"}",
+      "reason": "T1083 (File and Directory Discovery) requires evidence naming its defining mechanism"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1059.007\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"This script serves as the true malicious payload, responsible for compromising the victim’s system.\"}",
+      "reason": "evidence does not contain the literal utility/interpreter required by T1059.007 (JavaScript)"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1105\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"During its routine execution, the loader delivers the LummaStealer malware as its final payload.\"}",
+      "reason": "T1105 requires an inbound file/tool transfer (download/fetch/retrieve/transfer/pull); a distribution site, URL mention, or generic deployment statement alone is insufficient"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1059.003\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"cmd /c copy /bc..\\ntemp.xls + ..\"}",
+      "reason": "evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1584.006\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"Enforce application control policies: Apply measures to prevent execution of unauthorized applications and scripts.\"}",
+      "reason": "T1584 requires compromise/control of third-party infrastructure; compromised accounts or uploaded videos alone are insufficient"
+    }
+  ],
+  "adjustments": [
+    {
+      "kind": "malware",
+      "item": "{\"name\": \"SmartLoader\", \"is_family\": false}",
+      "action": "is_family set to True: named malware with no instance/binary statement in the report"
+    },
+    {
+      "kind": "malware",
+      "item": "{\"name\": \"Lumma Stealer\", \"is_family\": false}",
+      "action": "is_family set to True: named malware with no instance/binary statement in the report"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"Research.com\", \"belongs_to\": \"SmartLoader\", \"evidence\": \"During its routine execution, the loader delivers the LummaStealer malware as its final payload. It retrieves a file from GitHub, sa",
+      "action": "IOC kept; evidence normalized from report"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"Research.com\", \"belongs_to\": \"SmartLoader\", \"evidence\": \"During its routine execution, the loader delivers the LummaStealer malware as its final payload. It retrieves a file from GitHub, sa",
+      "action": "IOC kept; ungrounded belongs_to removed"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"pasteflawwed.world\", \"belongs_to\": \"LummaStealer\", \"evidence\": \"Finally, LummaStealer reaches out to its C&C) server at pasteflawwed[.]world. This communication channel is used to exfiltrat",
+      "action": "IOC kept; evidence normalized from report"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"pasteflawwed.world\", \"belongs_to\": \"LummaStealer\", \"evidence\": \"Finally, LummaStealer reaches out to its C&C) server at pasteflawwed[.]world. This communication channel is used to exfiltrat",
+      "action": "IOC kept; invalid belongs_to removed"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1204.005\", \"original_evidence_words\": 21}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1589.001\", \"original_evidence_words\": 24}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1213\", \"original_evidence_words\": 23}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1566.001\", \"model_evidence\": \"SmartLoader to Lumma Stealer: Figure 2 illustrates the complete attack chain—from the initial lure all the way to payload delivery.\"}",
+      "action": "technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1593\", \"model_evidence\": \"Adversaries may search freely available websites and/or domains for information about victims that can be used during targeting.\"}",
+      "action": "technique kept; non-verbatim model evidence replaced with this candidate's exact grounded retrieval_evidence"
+    }
+  ],
+  "candidates": 51,
+  "candidate_details": {
+    "T1587.001": {
+      "name": "Malware",
+      "definition": "Adversaries may develop malware and malware components that can be used during targeting.",
+      "retrieval_evidence": "The malware is distributed through obfuscated Lua scripts embedded in ZIP archives.",
+      "via": "both",
+      "matched_chunk": 22,
+      "matched_field": "name",
+      "similarity": 0.993,
+      "report_passages": []
+    },
+    "T1588.001": {
+      "name": "Malware",
+      "definition": "Adversaries may buy, steal, or download malware that can be used during targeting. Malicious software can include payloads, droppers, post-compromise tools, backdoors, packers, and C2 protocols.",
+      "retrieval_evidence": "These repositories disguise malware as gaming cheats, cracked software, and system tools to deceive users.",
+      "via": "direct",
+      "matched_chunk": 3,
+      "matched_field": "name",
+      "similarity": 0.979,
+      "report_passages": []
+    },
+    "T1204.005": {
+      "name": "Malicious Library",
+      "definition": "Adversaries may rely on a user installing a malicious library to facilitate execution.",
+      "retrieval_evidence": "The malicious actors use AI to generate convincing README files and documentation, making these repositories appear professional and authentic — therefore...",
+      "via": "direct",
+      "matched_chunk": 15,
+      "matched_field": "name",
+      "similarity": 0.964,
+      "report_passages": []
+    },
+    "T1204.002": {
+      "name": "Malicious File",
+      "definition": "An adversary may rely upon a user opening a malicious file in order to gain execution. Users may be subjected to social engineering to get them to open a file that will lead to code execution.",
+      "retrieval_evidence": "Delivery infrastructure: Malicious files were hosted on GitHub under user/file-attachments.",
+      "via": "both",
+      "matched_chunk": 27,
+      "matched_field": "name",
+      "similarity": 0.958,
+      "report_passages": []
+    },
+    "T1021.007": {
+      "name": "Cloud Services",
+      "definition": "Adversaries may log into accessible cloud services within a compromised environment using Valid Accounts that are synchronized with or federated to on-premises user identities.",
+      "retrieval_evidence": "The cloud-based platform leverages AI and threat intelligence from 250 million sensors and 16 threat research centers around the globe to provide comprehensive...",
+      "via": "direct",
+      "matched_chunk": 47,
+      "matched_field": "name",
+      "similarity": 0.92,
+      "report_passages": []
+    },
+    "T1583.004": {
+      "name": "Server",
+      "definition": "Adversaries may buy, lease, rent, or obtain physical servers that can be used during targeting. Use of servers allows an adversary to stage, launch, and execute an operation.",
+      "retrieval_evidence": "Lastly, it will perform browser debugging using this command before reaching out to its C&C server: \"C:\\Program Files...",
+      "via": "direct",
+      "matched_chunk": 37,
+      "matched_field": "name",
+      "similarity": 0.888,
+      "report_passages": []
+    },
+    "T1592.002": {
+      "name": "Software",
+      "definition": "Adversaries may gather information about the victim's host software that can be used during targeting.",
+      "retrieval_evidence": "...following best practices: Download software only from official sources: Avoid third-party sites, torrents, and repositories that offer free or cracked software.",
+      "via": "direct",
+      "matched_chunk": 41,
+      "matched_field": "name",
+      "similarity": 0.86,
+      "report_passages": []
+    },
+    "T1574": {
+      "name": "Hijack Execution Flow",
+      "definition": "Adversaries may execute their own malicious payloads by hijacking the way operating systems run programs.",
+      "retrieval_evidence": "It executes commands to evade security defenses, download payloads, and maintain persistence.",
+      "via": "direct",
+      "matched_chunk": 24,
+      "matched_field": "description",
+      "similarity": 0.688,
+      "report_passages": []
+    },
+    "T1569.002": {
+      "name": "Service Execution",
+      "definition": "Adversaries may abuse the Windows service control manager to execute malicious commands or payloads.",
+      "retrieval_evidence": "It executes commands to evade security defenses, download payloads, and maintain persistence.",
+      "via": "direct",
+      "matched_chunk": 24,
+      "matched_field": "description",
+      "similarity": 0.624,
+      "report_passages": []
+    },
+    "T1589.001": {
+      "name": "Credentials",
+      "definition": "Adversaries may gather credentials that can be used during targeting.",
+      "retrieval_evidence": "It deploys CypherIT Loader/Crypter and Redline, the latter of which is a well-known infostealer with a thriving dark web market for selling stolen credentials.",
+      "via": "direct",
+      "matched_chunk": 25,
+      "matched_field": "description",
+      "similarity": 0.538,
+      "report_passages": []
+    },
+    "T1204": {
+      "name": "User Execution",
+      "definition": "An adversary may rely upon specific actions by a user in order to gain execution.",
+      "retrieval_evidence": "These help customers stay ahead of cyber threats before they happen and allows them to prepare for emerging threats by offering comprehensive information on...",
+      "via": "direct",
+      "matched_chunk": 48,
+      "matched_field": "description",
+      "similarity": 0.516,
+      "report_passages": []
+    },
+    "T1059.011": {
+      "name": "Lua",
+      "definition": "Adversaries may abuse Lua commands and scripts for execution. Lua is a cross-platform scripting and programming language primarily designed for embedded use in applications.",
+      "retrieval_evidence": "Malicious ZIP files contain obfuscated Lua scripts that execute harmful payloads upon extraction.",
+      "via": "relationship",
+      "matched_chunk": 4,
+      "matched_field": "relationship.description",
+      "similarity": 1.0,
+      "report_passages": []
+    },
+    "T1555.003": {
+      "name": "Credentials from Web Browsers",
+      "definition": "Adversaries may acquire credentials from web browsers by reading files specific to the target browser.",
+      "retrieval_evidence": "...information from web browsers, compromise cryptocurrency wallets and 2FA extensions, and steal sensitive data such as login credentials, financial information,...",
+      "via": "relationship",
+      "matched_chunk": 38,
+      "matched_field": "relationship.description",
+      "similarity": 1.0,
+      "report_passages": []
+    },
+    "T1583.006": {
+      "name": "Web Services",
+      "definition": "Adversaries may register for web services that can be used during targeting.",
+      "retrieval_evidence": "Conclusion: The ongoing campaign using fake GitHub repositories to distribute SmartLoader and Lumma Stealer highlights the evolving tactics of cybercriminals.",
+      "via": "relationship",
+      "matched_chunk": 52,
+      "matched_field": "relationship.description",
+      "similarity": 0.999,
+      "report_passages": []
+    },
+    "T1588.002": {
+      "name": "Tool",
+      "definition": "Adversaries may buy, steal, or download software tools that can be used during targeting. Tools can be open or closed source, free or commercial.",
+      "retrieval_evidence": "Security researchers frequently tweet about open-source tools that are hosted on GitHub, and threat actors may exploit this by pretending to be researchers...",
+      "via": "relationship",
+      "matched_chunk": 12,
+      "matched_field": "relationship.description",
+      "similarity": 0.999,
+      "report_passages": []
+    },
+    "T1053.005": {
+      "name": "Scheduled Task",
+      "definition": "Adversaries may abuse the Windows Task Scheduler to perform task scheduling for initial or recurring execution of malicious code. There are multiple ways to access the Task Scheduler in Windows.",
+      "retrieval_evidence": "It establishes persistence via scheduled tasks while collecting system information.",
+      "via": "relationship",
+      "matched_chunk": 24,
+      "matched_field": "relationship.description",
+      "similarity": 0.999,
+      "report_passages": []
+    },
+    "T1608.001": {
+      "name": "Upload Malware",
+      "definition": "Adversaries may upload malware to third-party or adversary controlled infrastructure to make it accessible during targeting.",
+      "retrieval_evidence": "By abusing GitHub’s trusted reputation, attackers can use social engineering techniques and AI-generated content to lure victims into downloading malicious...",
+      "via": "relationship",
+      "matched_chunk": 52,
+      "matched_field": "relationship.description",
+      "similarity": 0.998,
+      "report_passages": []
+    },
+    "T1102": {
+      "name": "Web Service",
+      "definition": "Adversaries may use an existing, legitimate external Web service as a means for relaying data to/from a compromised system.",
+      "retrieval_evidence": "Clicking the “Download” button triggered malware retrieval from GitHub.",
+      "via": "relationship",
+      "matched_chunk": 28,
+      "matched_field": "relationship.description",
+      "similarity": 0.998,
+      "report_passages": []
+    },
+    "T1083": {
+      "name": "File and Directory Discovery",
+      "definition": "Adversaries may enumerate files and directories or may search in specific locations of a host or network share for certain information within a file system.",
+      "retrieval_evidence": "If the attack succeeds, threat actors can steal sensitive information like cryptocurrency wallets, two-factor authentication (2FA) extensions, login...",
+      "via": "relationship",
+      "matched_chunk": 4,
+      "matched_field": "relationship.description",
+      "similarity": 0.998,
+      "report_passages": []
+    },
+    "T1497.001": {
+      "name": "System Checks",
+      "definition": "Adversaries may employ various system checks to detect and avoid virtualization and analysis environments.",
+      "retrieval_evidence": "Implement network security controls: Block known malicious GitHub repositories and restrict file downloads from unverified sources.",
+      "via": "relationship",
+      "matched_chunk": 43,
+      "matched_field": "relationship.description",
+      "similarity": 0.997,
+      "report_passages": []
+    },
+    "T1217": {
+      "name": "Browser Information Discovery",
+      "definition": "Adversaries may enumerate information about browsers to learn more about compromised environments.",
+      "retrieval_evidence": "...threats such as Lumma Stealer, which can gather information from web browsers, compromise cryptocurrency wallets and 2FA extensions, and steal sensitive data...",
+      "via": "relationship",
+      "matched_chunk": 38,
+      "matched_field": "relationship.description",
+      "similarity": 0.997,
+      "report_passages": []
+    },
+    "T1005": {
+      "name": "Data from Local System",
+      "definition": "Adversaries may search local system sources, such as file systems, configuration files, local databases, virtual machine files, or process memory, to find files of interest and sensitive data prior...",
+      "retrieval_evidence": "...it will perform browser debugging using this command before reaching out to its C&C server: \"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\"...",
+      "via": "relationship",
+      "matched_chunk": 37,
+      "matched_field": "relationship.description",
+      "similarity": 0.996,
+      "report_passages": []
+    },
+    "T1059.007": {
+      "name": "JavaScript",
+      "definition": "Adversaries may abuse various implementations of JavaScript for execution.",
+      "retrieval_evidence": "This script serves as the true malicious payload, responsible for compromising the victim’s system.",
+      "via": "relationship",
+      "matched_chunk": 20,
+      "matched_field": "relationship.description",
+      "similarity": 0.996,
+      "report_passages": []
+    },
+    "T1560.001": {
+      "name": "Archive via Utility",
+      "definition": "Adversaries may use utilities to compress and/or encrypt collected data prior to exfiltration.",
+      "retrieval_evidence": "The malware is distributed through obfuscated Lua scripts embedded in ZIP archives.",
+      "via": "relationship",
+      "matched_chunk": 22,
+      "matched_field": "relationship.description",
+      "similarity": 0.995,
+      "report_passages": []
+    },
+    "T1027.001": {
+      "name": "Binary Padding",
+      "definition": "Adversaries may use binary padding to add junk data and change the on-disk representation of malware.",
+      "retrieval_evidence": "It uses Prometheus Obfuscator and the ffi library to hinder analysis and protect code integrity.",
+      "via": "relationship",
+      "matched_chunk": 23,
+      "matched_field": "relationship.description",
+      "similarity": 0.992,
+      "report_passages": []
+    },
+    "T1213": {
+      "name": "Data from Information Repositories",
+      "definition": "Adversaries may leverage information repositories to mine valuable information.",
+      "retrieval_evidence": "Shift in hosting strategy: Instead of using GitHub file attachments, threat actors now store malicious files in the Releases section of fake repositories.",
+      "via": "relationship",
+      "matched_chunk": 29,
+      "matched_field": "relationship.description",
+      "similarity": 0.988,
+      "report_passages": []
+    },
+    "T1588.007": {
+      "name": "Artificial Intelligence",
+      "definition": "Adversaries may obtain access to generative artificial intelligence tools, such as large language models (LLMs), to aid various techniques during targeting.",
+      "retrieval_evidence": "The cloud-based platform leverages AI and threat intelligence from 250 million sensors and 16 threat research centers around the globe to provide comprehensive...",
+      "via": "relationship",
+      "matched_chunk": 47,
+      "matched_field": "relationship.description",
+      "similarity": 0.984,
+      "report_passages": []
+    },
+    "T1074.001": {
+      "name": "Local Data Staging",
+      "definition": "Adversaries may stage collected data in a central location or directory on the local system prior to Exfiltration.",
+      "retrieval_evidence": "...wrsa\" findstr \"AvastUI AVGUI bdservicehost nsWscSvc ekrn SophosHealth\" From the batch script, it will create another file named “Research.com” in the %TEMP%...",
+      "via": "relationship",
+      "matched_chunk": 36,
+      "matched_field": "relationship.description",
+      "similarity": 0.983,
+      "report_passages": []
+    },
+    "T1105": {
+      "name": "Ingress Tool Transfer",
+      "definition": "Adversaries may transfer tools or other files from an external system into a compromised environment.",
+      "retrieval_evidence": "After retrieving and executing the downloaded files, it will initiate a series of commands that create and execute additional files, setting the stage for the...",
+      "via": "relationship",
+      "matched_chunk": 35,
+      "matched_field": "relationship.description",
+      "similarity": 0.983,
+      "report_passages": []
+    },
+    "T1055": {
+      "name": "Process Injection",
+      "definition": "Adversaries may inject code into processes in order to evade process-based defenses as well as possibly elevate privileges.",
+      "retrieval_evidence": "During its routine execution, the loader delivers the LummaStealer malware as its final payload.",
+      "via": "relationship",
+      "matched_chunk": 33,
+      "matched_field": "relationship.description",
+      "similarity": 0.98,
+      "report_passages": []
+    },
+    "T1059.003": {
+      "name": "Windows Command Shell",
+      "definition": "Adversaries may abuse the Windows command shell for execution. The Windows command shell (cmd) is the primary command prompt on Windows systems.",
+      "retrieval_evidence": "It will perform malicious behaviors such as creating of malicious files in %TEMP% folder, concatenating into one batch script, and executing it: cmd /c copy...",
+      "via": "relationship",
+      "matched_chunk": 36,
+      "matched_field": "relationship.description",
+      "similarity": 0.98,
+      "report_passages": []
+    },
+    "T1027.010": {
+      "name": "Command Obfuscation",
+      "definition": "Adversaries may obfuscate content during command execution to impede detection.",
+      "retrieval_evidence": "Additionally, SmartLoader is typically delivered via ZIP files containing obfuscated scripts.",
+      "via": "relationship",
+      "matched_chunk": 13,
+      "matched_field": "relationship.description",
+      "similarity": 0.971,
+      "report_passages": []
+    },
+    "T1027": {
+      "name": "Obfuscated Files or Information",
+      "definition": "Adversaries may attempt to make an executable or file difficult to discover or analyze by encrypting, encoding, or otherwise obfuscating its contents on the system or in transit.",
+      "retrieval_evidence": "Additionally, SmartLoader is typically delivered via ZIP files containing obfuscated scripts.",
+      "via": "relationship",
+      "matched_chunk": 13,
+      "matched_field": "relationship.description",
+      "similarity": 0.96,
+      "report_passages": []
+    },
+    "T1027.015": {
+      "name": "Compression",
+      "definition": "Adversaries may use compression to obfuscate their payloads or files.",
+      "retrieval_evidence": "Additionally, SmartLoader is typically delivered via ZIP files containing obfuscated scripts.",
+      "via": "relationship",
+      "matched_chunk": 13,
+      "matched_field": "relationship.description",
+      "similarity": 0.939,
+      "report_passages": []
+    },
+    "T1204.001": {
+      "name": "Malicious Link",
+      "definition": "An adversary may rely upon a user clicking a malicious link in order to gain execution. Users may be subjected to social engineering to get them to click on a link that will lead to code execution.",
+      "retrieval_evidence": "The primary goal of these repositories is to lure users into unknowingly downloading ZIP files that contain the SmartLoader payload.",
+      "via": "relationship",
+      "matched_chunk": 16,
+      "matched_field": "relationship.description",
+      "similarity": 0.925,
+      "report_passages": []
+    },
+    "T1059.009": {
+      "name": "Cloud API",
+      "definition": "Adversaries may abuse cloud APIs to execute malicious commands.",
+      "retrieval_evidence": "The cloud-based platform leverages AI and threat intelligence from 250 million sensors and 16 threat research centers around the globe to provide comprehensive...",
+      "via": "relationship",
+      "matched_chunk": 47,
+      "matched_field": "relationship.description",
+      "similarity": 0.916,
+      "report_passages": []
+    },
+    "T1566.002": {
+      "name": "Spearphishing Link",
+      "definition": "Adversaries may send spearphishing emails with a malicious link in an attempt to gain access to victim systems. Spearphishing with a link is a specific variant of spearphishing.",
+      "retrieval_evidence": "The primary goal of these repositories is to lure users into unknowingly downloading ZIP files that contain the SmartLoader payload.",
+      "via": "relationship",
+      "matched_chunk": 16,
+      "matched_field": "relationship.description",
+      "similarity": 0.913,
+      "report_passages": []
+    },
+    "T1041": {
+      "name": "Exfiltration Over C2 Channel",
+      "definition": "Adversaries may steal data by exfiltrating it over an existing command and control channel.",
+      "retrieval_evidence": "This communication channel is used to exfiltrate logs and other sensitive information harvested from the infected system.",
+      "via": "relationship",
+      "matched_chunk": 37,
+      "matched_field": "relationship.description",
+      "similarity": 0.912,
+      "report_passages": []
+    },
+    "T1027.002": {
+      "name": "Software Packing",
+      "definition": "Adversaries may perform software packing or virtual machine software protection to conceal their code. Software packing is a method of compressing or encrypting an executable.",
+      "retrieval_evidence": "It deploys CypherIT Loader/Crypter and Redline, the latter of which is a well-known infostealer with a thriving dark web market for selling stolen credentials.",
+      "via": "relationship",
+      "matched_chunk": 25,
+      "matched_field": "relationship.description",
+      "similarity": 0.868,
+      "report_passages": []
+    },
+    "T1218.005": {
+      "name": "Mshta",
+      "definition": "Adversaries may abuse mshta.exe to proxy execution of malicious .hta files and Javascript or VBScript through a trusted Windows utility.",
+      "retrieval_evidence": "Monitor for abnormal activity: Use security information and event management tools to detect unauthorized script executions and unusual outbound connections.",
+      "via": "relationship",
+      "matched_chunk": 44,
+      "matched_field": "relationship.description",
+      "similarity": 0.817,
+      "report_passages": []
+    },
+    "T1585": {
+      "name": "Establish Accounts",
+      "definition": "Adversaries may create and cultivate accounts with services that can be used during targeting. Adversaries can create accounts that can be used to build a persona to further operations.",
+      "retrieval_evidence": "They are now exploiting GitHub’s trusted reputation more aggressively by using generative AI to create convincing fake repositories.",
+      "via": "relationship",
+      "matched_chunk": 10,
+      "matched_field": "relationship.description",
+      "similarity": 0.795,
+      "report_passages": []
+    },
+    "T1057": {
+      "name": "Process Discovery",
+      "definition": "Adversaries may attempt to get information about running processes on a system.",
+      "retrieval_evidence": "It details each stage of the process, highlighting the execution flow from SmartLoader to the LummaStealer payload.",
+      "via": "relationship",
+      "matched_chunk": 32,
+      "matched_field": "relationship.description",
+      "similarity": 0.793,
+      "report_passages": []
+    },
+    "T1593.003": {
+      "name": "Code Repositories",
+      "definition": "Adversaries may search public code repositories for information about victims that can be used during targeting.",
+      "retrieval_evidence": "One example of malware propagation via fake GitHub repositories can be seen on X/Twitter.",
+      "via": "relationship",
+      "matched_chunk": 11,
+      "matched_field": "relationship.description",
+      "similarity": 0.784,
+      "report_passages": []
+    },
+    "T1589": {
+      "name": "Gather Victim Identity Information",
+      "definition": "Adversaries may gather information about the victim's identity that can be used during targeting.",
+      "retrieval_evidence": "Educate employees on social engineering risks: Conduct security awareness training to prevent employees from falling for fake repositories.",
+      "via": "relationship",
+      "matched_chunk": 44,
+      "matched_field": "relationship.description",
+      "similarity": 0.735,
+      "report_passages": []
+    },
+    "T1071.001": {
+      "name": "Web Protocols",
+      "definition": "Adversaries may communicate using application layer protocols associated with web traffic to avoid detection/network filtering by blending in with existing traffic.",
+      "retrieval_evidence": "Enable security features: Use endpoint security solutions that detect and block malicious downloads.",
+      "via": "relationship",
+      "matched_chunk": 42,
+      "matched_field": "relationship.description",
+      "similarity": 0.615,
+      "report_passages": []
+    },
+    "T1486": {
+      "name": "Data Encrypted for Impact",
+      "definition": "Adversaries may encrypt data on target systems or on large numbers of systems in a network to interrupt availability to system and network resources.",
+      "retrieval_evidence": "Furthermore, threat actors can exploit this stolen data even further by selling it to other cybercriminals for profit, further amplifying the risks to victims.",
+      "via": "relationship",
+      "matched_chunk": 39,
+      "matched_field": "relationship.description",
+      "similarity": 0.601,
+      "report_passages": []
+    },
+    "T1566.001": {
+      "name": "Spearphishing Attachment",
+      "definition": "Adversaries may send spearphishing emails with a malicious attachment in an attempt to gain access to victim systems. Spearphishing attachment is a specific variant of spearphishing.",
+      "retrieval_evidence": "SmartLoader to Lumma Stealer: Figure 2 illustrates the complete attack chain—from the initial lure all the way to payload delivery.",
+      "via": "relationship",
+      "matched_chunk": 31,
+      "matched_field": "relationship.description",
+      "similarity": 0.577,
+      "report_passages": []
+    },
+    "T1059.005": {
+      "name": "Visual Basic",
+      "definition": "Adversaries may abuse Visual Basic (VB) for execution.",
+      "retrieval_evidence": "This executable drops the necessary files and runs an encrypted AutoIt script hidden within Excel files.",
+      "via": "relationship",
+      "matched_chunk": 34,
+      "matched_field": "relationship.description",
+      "similarity": 0.563,
+      "report_passages": []
+    },
+    "T1218.011": {
+      "name": "Rundll32",
+      "definition": "Adversaries may abuse rundll32.exe to proxy execution of malicious code.",
+      "retrieval_evidence": "...executing the downloaded files, it will initiate a series of commands that create and execute additional files, setting the stage for the LummaStealer payload.",
+      "via": "relationship",
+      "matched_chunk": 35,
+      "matched_field": "relationship.description",
+      "similarity": 0.551,
+      "report_passages": []
+    },
+    "T1584.006": {
+      "name": "Web Services",
+      "definition": "Adversaries may compromise access to third-party web services that can be used during targeting.",
+      "retrieval_evidence": "Enforce application control policies: Apply measures to prevent execution of unauthorized applications and scripts.",
+      "via": "relationship",
+      "matched_chunk": 45,
+      "matched_field": "relationship.description",
+      "similarity": 0.517,
+      "report_passages": []
+    },
+    "T1593": {
+      "name": "Search Open Websites/Domains",
+      "definition": "Adversaries may search freely available websites and/or domains for information about victims that can be used during targeting.",
+      "retrieval_evidence": "Indicators of compromise The indicators of compromise for this entry can be found here.",
+      "via": "relationship",
+      "matched_chunk": 54,
+      "matched_field": "relationship.description",
+      "similarity": 0.513,
+      "report_passages": []
+    }
+  },
+  "raw_supported": 32,
+  "accepted_supported": 20,
+  "batch_stats": {
+    "batch_size": 5,
+    "batch_count": 11,
+    "batches": [
+      {
+        "batch": 1,
+        "candidate_ids": [
+          "T1587.001",
+          "T1588.001",
+          "T1204.005",
+          "T1204.002",
+          "T1021.007"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 2,
+        "candidate_ids": [
+          "T1583.004",
+          "T1592.002",
+          "T1574",
+          "T1569.002",
+          "T1589.001"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 3,
+        "candidate_ids": [
+          "T1204",
+          "T1059.011",
+          "T1555.003",
+          "T1583.006",
+          "T1588.002"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 4,
+        "candidate_ids": [
+          "T1053.005",
+          "T1608.001",
+          "T1102",
+          "T1083",
+          "T1497.001"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 5,
+        "candidate_ids": [
+          "T1217",
+          "T1005",
+          "T1059.007",
+          "T1560.001",
+          "T1027.001"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 6,
+        "candidate_ids": [
+          "T1213",
+          "T1588.007",
+          "T1074.001",
+          "T1105",
+          "T1055"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 7,
+        "candidate_ids": [
+          "T1059.003",
+          "T1027.010",
+          "T1027",
+          "T1027.015",
+          "T1204.001"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 8,
+        "candidate_ids": [
+          "T1059.009",
+          "T1566.002",
+          "T1041",
+          "T1027.002",
+          "T1218.005"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 9,
+        "candidate_ids": [
+          "T1585",
+          "T1057",
+          "T1593.003",
+          "T1589",
+          "T1071.001"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 10,
+        "candidate_ids": [
+          "T1486",
+          "T1566.001",
+          "T1059.005",
+          "T1218.011",
+          "T1584.006"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 11,
+        "candidate_ids": [
+          "T1593"
+        ],
+        "attempts": 1,
+        "issues": []
+      }
+    ]
+  }
+}

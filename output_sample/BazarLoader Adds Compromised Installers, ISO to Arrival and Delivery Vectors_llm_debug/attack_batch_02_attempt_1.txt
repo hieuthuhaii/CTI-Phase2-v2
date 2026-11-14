@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1671",
+      "evidence": "Rundll32.exe loads the malicious DLL and communicates with the C&C server, then proceeds to spawn a suspended MS Edge process to inject itself into it.",
+      "shows": "Adversaries may abuse rundll32.exe to proxy execution of malicious code.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1546.016",
+      "evidence": "Arrival via compromised installers During one of our monitoring routines, we found compromised versions of VLC and TeamViewer packages bundled with BazarLoader.",
+      "shows": "Adversaries may establish persistence and elevate privileges by using an installer to trigger the execution of malicious content.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1218.011",
+      "evidence": "Rundll32.exe loads the malicious DLL and communicates with the C&C server, then proceeds to spawn a suspended MS Edge process to inject itself into it.",
+      "shows": "Adversaries may abuse rundll32.exe to proxy execution of malicious code.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1059.007",
+      "evidence": "Trend Micro Worry-Free™ Business Security can protect users and businesses from BazarLoader by detecting malicious files and spammed messages, JavaScript...",
+      "shows": "Adversaries may abuse various implementations of JavaScript for execution.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1055.001",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1012",
+      "evidence": "Then, the driver disables the User Account Control (UAC) and Secure Desktop mode by editing the registry and initializes Winsock Kernel (WSK) objects for initiating a network activity with the C&C server (Figure 13).",
+      "shows": "interact with the Windows Registry to gather information about the system, configuration, and installed software",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1543.003",
+      "evidence": "The first-stage driver connects to C&C sever to download second-stage driver (Figure 25).",
+      "shows": "create or modify Windows services to repeatedly execute malicious payloads as part of persistence",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1553.002",
+      "evidence": "Malicious actors currently use different approaches to sign their malicious kernel drivers, typically by: abusing Microsoft signing portals (Figure 3).",
+      "shows": "create, acquire, or steal code signing materials to sign their malware or tools",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1518.001",
+      "evidence": "The driver first checks if there is another instance on the driver loaded to memory (Figure 9) by trying to open the symbolic name “\\\\.\\ea971b87” (Figure 10).",
+      "shows": "attempt to get a listing of security software, configurations, defensive tools, and sensors that are installed on a system or in a cloud environment",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1542.003",
+      "evidence": "Bitdefender then disclosed FiveSys in October 2021, a rootkit that was mainly used to target online gamers with the main goal of credential theft and in-game-purchase hijacking (Figure 4).",
+      "shows": "use bootkits to persist on systems",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

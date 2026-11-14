@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1055.001",
+      "evidence": "This connected to various IP addresses and creating 942.exe.",
+      "shows": "Adversaries may inject dynamic-link libraries (DLLs) into processes",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1112",
+      "evidence": "PowerShell.exe was spawned.",
+      "shows": "Adversaries may interact with the Windows Registry",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1027.002",
+      "evidence": "Emotet’s main component, indexerneutral.exe, was actually 942.exe moved to a different location and is Emotet’s main component.",
+      "shows": "Adversaries may perform software packing or virtual machine software protection to conceal their code",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1491.001",
+      "evidence": "Nymaim loaded the Nozelesn ransomware in EP01 then encrypted files in S01 via shared folders.",
+      "shows": "An adversary may deface systems internal to an organization in an attempt to intimidate or mislead users, thus discrediting the integrity of the systems",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1114.001",
+      "evidence": "Emotet downloads and executes multiple files that are not initially visible unless it successfully connects to its C&C server.",
+      "shows": "Adversaries may target user email on local systems to collect sensitive information",
+      "supported": false,
+      "used_by": ""
+    }
+  ]
+}

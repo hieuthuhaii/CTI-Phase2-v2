@@ -1,0 +1,47 @@
+{
+  "report_name": "Connections Between EMOTET, URSNIF, DRIDEX, and BitPaymer",
+  "malware": [
+    {"name": "URSNIF", "is_family": false},
+    {"name": "DRIDEX", "is_family": false},
+    {"name": "EMOTET", "is_family": false},
+    {"name": "BitPaymer", "is_family": false}
+  ],
+  "threat_actors": [],
+  "campaigns": [],
+  "iocs": [
+    {
+      "value": "9d38a0220b2dfb353fc34d03079f2ba2c7de1d4a234f6a2b06365bfc1870cd89",
+      "belongs_to": "URSNIF",
+      "evidence": "SHA256 of URSNIF"
+    },
+    {
+      "value": "cbd130b4b714c9bb0a62e45b2e07f3ab20a6db3abd1899aa3ec21f402d25779e",
+      "belongs_to": "DRIDEX",
+      "evidence": "SHA256 of DRIDEX"
+    },
+    {
+      "value": "0a47f5b274e803754ce84ebd66599eb35795fb851f55062ff042e73e2b9d5763",
+      "belongs_to": "EMOTET",
+      "evidence": "SHA256 of EMOTET"
+    },
+    {
+      "value": "d693c33dd550529f3634e3c7e53d82df70c9d4fbd0c339dbc1849ada9e539ea2",
+      "belongs_to": "BitPaymer",
+      "evidence": "SHA256 of BitPaymer"
+    }
+  ],
+  "links": [
+    {
+      "source": "EMOTET",
+      "relationship": "drops",
+      "target": "URSNIF",
+      "evidence": "Other publications have also mentioned observing obfuscation techniques between EMOTET and URSNIF/GOZI-ISFB."
+    },
+    {
+      "source": "DRIDEX",
+      "relationship": "drops",
+      "target": "BitPaymer",
+      "evidence": "Security researchers later published evidence that not only was DRIDEX dropping BitPaymer, but that it also came from the same cybercriminal group."
+    }
+  ]
+}

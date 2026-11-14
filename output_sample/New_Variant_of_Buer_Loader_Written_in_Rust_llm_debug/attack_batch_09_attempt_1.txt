@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1027.013",
+      "evidence": "It can be decrypted by: Base64 decoding.",
+      "shows": "Encrypted/encoded file content during command execution to impede detection.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1027.005",
+      "evidence": "attempting to appear more legitimate, suggest threat actors leveraging RustyBuer are evolving techniques in multiple ways to both evade detection and attempt to",
+      "shows": "Remove indicators from tools if they believe their malicious tool was detected, quarantined, or otherwise curtailed.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1550.002",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1027.010",
+      "evidence": "It is unusual to see common malware written in a completely different way.",
+      "shows": "Obfuscate content during command execution to impede detection.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1041",
+      "evidence": "The C2 functions are handled via HTTP(S) POST requests.",
+      "shows": "Steal data by exfiltrating it over an existing command and control channel.",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

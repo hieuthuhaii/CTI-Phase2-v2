@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1070.003",
+      "evidence": "history -c; rm -rf .bash_history ~/.bash_history",
+      "shows": "Clear shell history",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1496.001",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1070.006",
+      "evidence": "chattr -iae + /var/tmp/.update-logs",
+      "shows": "Modify file time attributes",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1589.001",
+      "evidence": "scp -qt \"/tmp/cache\"",
+      "shows": "Gather credentials",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1543.004",
+      "evidence": "./[8-alnum] [8-alnum] >/dev/null 2>&1 & disown",
+      "shows": "Launch daemon",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

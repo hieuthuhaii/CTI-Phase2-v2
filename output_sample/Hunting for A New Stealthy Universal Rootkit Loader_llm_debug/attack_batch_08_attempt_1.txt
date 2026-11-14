@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1680",
+      "evidence": "If the URL is one of the domains that is being monitored, it will redirect the traffic to the following addresses: HTTP will be redirected to...",
+      "shows": "communicate using application layer protocols associated with web traffic",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1497.001",
+      "evidence": "Using leaked and stolen certificates.",
+      "shows": "buy and/or steal SSL/TLS certificates",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1071.001",
+      "evidence": "It initiates all the communication from the kernel space using WSK, a kernel-mode Network Programming Interface (NPI).",
+      "shows": "communicate using application layer protocols associated with web traffic",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1588.004",
+      "evidence": "Using leaked and stolen certificates.",
+      "shows": "buy and/or steal SSL/TLS certificates",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1059.003",
+      "evidence": "start is “C:\\\\Users\\\\Administrator\\\\Desktop\\\\111111111.exe,” which indicates that these plug-ins are customized, and the threat actor is actively developing new...",
+      "shows": "abuse the Windows command shell for execution",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

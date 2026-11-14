@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1553.002",
+      "evidence": "msdtc.exe acts as a part of Cobalt Strike while still being a valid signed and legitimate executable program.",
+      "shows": "Code Signing",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1588.002",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1140",
+      "evidence": "The second anonymous function uses numbers, lowercase letters (from a to z), and uppercase letters (from A to Z) for obfuscation, with a few numbers and no readable words.",
+      "shows": "Deobfuscate/Decode Files or Information",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1057",
+      "evidence": "The process injection of the wabmig.exe tool is also another noteworthy technique in this operation.",
+      "shows": "Process Discovery",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1135",
+      "evidence": "Port 445: Remote network share SMB.",
+      "shows": "Network Share Discovery",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

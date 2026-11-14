@@ -1,0 +1,1307 @@
+{
+  "meta_form": {
+    "report_name": "NimzaLoader: TA800's New Initial Access Malware",
+    "malware": [
+      {
+        "name": "NimzaLoader",
+        "is_family": false
+      }
+    ],
+    "threat_actors": [
+      "TA800"
+    ],
+    "campaigns": [],
+    "iocs": [
+      {
+        "value": "540c91d46a1aa2bb306f9cc15b93bdab6c4784047d64b95561cf2759368d3d1d",
+        "belongs_to": "NimzaLoader",
+        "evidence": "The sample with a SHA-256 hash of 540c91d46a1aa2bb306f9cc15b93bdab6c4784047d64b95561cf2759368d3d1d was reverse engineered for this analysis."
+      },
+      {
+        "value": "e8cbd40fda2500cd496b55df43402d8ed077b8cd965701a205c17f2b0389fce1",
+        "belongs_to": "",
+        "evidence": "One of the encrypted strings is a Unix epoch timestamp and is used as an expiration date for the malware."
+      },
+      {
+        "value": "52bbe09c7150ea66269c71bac8d0237fb0e6b0cae4ca63ab19807c310d6a1a0b",
+        "belongs_to": "NimzaLoader",
+        "evidence": "The sample with a SHA-256 hash of 52bbe09c7150ea66269c71bac8d0237fb0e6b0cae4ca63ab19807c310d6a1a0b was reverse engineered for this analysis."
+      },
+      {
+        "value": "centralbancshares.com",
+        "belongs_to": "",
+        "evidence": "The C&C URLs are stored as encrypted strings and in the analyzed sample were the following: - hxxps://centralbancshares\\.com"
+      },
+      {
+        "value": "gariloy.com",
+        "belongs_to": "",
+        "evidence": "The C&C URLs are stored as encrypted strings and in the analyzed sample were the following: - hxxps://gariloy\\.com"
+      },
+      {
+        "value": "liqui-technik.com",
+        "belongs_to": "",
+        "evidence": "The C&C URLs are stored as encrypted strings and in the analyzed sample were the following: - hxxps://liqui-technik\\.com"
+      }
+    ],
+    "links": [
+      {
+        "source": "TA800",
+        "relationship": "uses",
+        "target": "NimzaLoader",
+        "evidence": "On February 3rd, 2021, Proofpoint observed a TA800 campaign distributing NimzaLoader."
+      }
+    ]
+  },
+  "meta_error": "",
+  "decisions": [
+    {
+      "technique_id": "T1036.012",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Makes use of JSON in C&C communications."
+    },
+    {
+      "technique_id": "T1583.004",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1584.004",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1587.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1588.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Makes use of JSON in C&C communications."
+    },
+    {
+      "technique_id": "T1568.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": "Doesn’t use a domain generation algorithm (DGA)."
+    },
+    {
+      "technique_id": "T1606.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Cookie:;"
+    },
+    {
+      "technique_id": "T1572",
+      "supported": true,
+      "used_by": "",
+      "evidence": "C&C is HTTPS based."
+    },
+    {
+      "technique_id": "T1550.004",
+      "supported": false,
+      "used_by": "",
+      "evidence": "Cookie:;"
+    },
+    {
+      "technique_id": "T1608.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The sample with a SHA-256 hash of 540c91d46a1aa2bb306f9cc15b93bdab6c4784047d64b95561cf2759368d3d1d was reverse engineered for this analysis."
+    },
+    {
+      "technique_id": "T1134.005",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1053.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": "execute powershell.exe command"
+    },
+    {
+      "technique_id": "T1090",
+      "supported": false,
+      "used_by": "",
+      "evidence": "hxxps://centralbancshares\\.com"
+    },
+    {
+      "technique_id": "T1059.006",
+      "supported": false,
+      "used_by": "",
+      "evidence": "execute powershell.exe command"
+    },
+    {
+      "technique_id": "T1573.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": "X2551 key exchange with the C&C server"
+    },
+    {
+      "technique_id": "T1071.004",
+      "supported": true,
+      "used_by": "",
+      "evidence": "hxxps://centralbancshares\\.com"
+    },
+    {
+      "technique_id": "T1132.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "doesn’t use the same RC4 using dates as the key command and control (C&C) response decryption"
+    },
+    {
+      "technique_id": "T1048.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Most of the strings used by the malware are encrypted when stored by using an XOR-based algorithm and a single key per string"
+    },
+    {
+      "technique_id": "T1059.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "execute powershell.exe command"
+    },
+    {
+      "technique_id": "T1027.013",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Most of the strings used by the malware are encrypted when stored by using an XOR-based algorithm and a single key per string"
+    },
+    {
+      "technique_id": "T1055.003",
+      "supported": true,
+      "used_by": "",
+      "evidence": "shellcode - inject shellcode into a process as a thread."
+    },
+    {
+      "technique_id": "T1140",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The C&C response can be decrypted by using this data along with some of the encrypted strings from the malware and some primitives from the Monocypher crypto..."
+    },
+    {
+      "technique_id": "T1027",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Most of the strings used by the malware are encrypted when stored by using an XOR-based algorithm and a single key per string."
+    },
+    {
+      "technique_id": "T1095",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Makes use of JSON in C&C communications."
+    },
+    {
+      "technique_id": "T1124",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Expiration Date: One of the encrypted strings is a Unix epoch timestamp and is used as an expiration date for the malware."
+    },
+    {
+      "technique_id": "T1055",
+      "supported": true,
+      "used_by": "",
+      "evidence": "shellcode - inject shellcode into a process as a thread."
+    },
+    {
+      "technique_id": "T1027.007",
+      "supported": false,
+      "used_by": "",
+      "evidence": "Most of the strings used by the malware are encrypted when stored by using an XOR-based algorithm and a single key per string."
+    },
+    {
+      "technique_id": "T1071.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "C&C is HTTPS based."
+    },
+    {
+      "technique_id": "T1566.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The messages contained links, which in some cases were shortened links, purporting to be a link to a PDF preview, but instead linked to GetResponse (an email..."
+    },
+    {
+      "technique_id": "T1573",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The handshake is used to do a X2551 key exchange with the C&C server and retrieve some configuration items."
+    },
+    {
+      "technique_id": "T1070.006",
+      "supported": true,
+      "used_by": "",
+      "evidence": "One of the encrypted strings is a Unix epoch timestamp and is used as an expiration date for the malware."
+    },
+    {
+      "technique_id": "T1560.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1204.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "There has been some evidence suggesting NimzaLoader is being used to download and execute Cobalt Strike as its secondary payload, but it is unclear whether this..."
+    },
+    {
+      "technique_id": "T1588.002",
+      "supported": true,
+      "used_by": "TA800",
+      "evidence": "TA800 continues to integrate different tactics into their campaigns, with the latest campaigns delivering Cobalt strike directly."
+    },
+    {
+      "technique_id": "T1047",
+      "supported": true,
+      "used_by": "",
+      "evidence": "powershell - execute powershell.exe command."
+    },
+    {
+      "technique_id": "T1036",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The landing pages contained links to the “PDF” which was the NimzaLoader executable hosted on Slack and used a fake Adobe icon in an attempt to fool the user."
+    },
+    {
+      "technique_id": "T1059.003",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Commands: The following commands have been identified in NimzaLoader: cmd - execute cmd.exe command."
+    },
+    {
+      "technique_id": "T1090.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The key shared between the malware and C&C server via the key exchange will be used for future C&C communications."
+    },
+    {
+      "technique_id": "T1620",
+      "supported": true,
+      "used_by": "",
+      "evidence": "shellcode - inject shellcode into a process as a thread."
+    },
+    {
+      "technique_id": "T1055.012",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1574.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "NimzaLoader was developed using the Nim programming language."
+    },
+    {
+      "technique_id": "T1055.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The sample with a SHA-256 hash of 540c91d46a1aa2bb306f9cc15b93bdab6c4784047d64b95561cf2759368d3d1d was reverse engineered for this analysis."
+    },
+    {
+      "technique_id": "T1027.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1573.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": "The C&C response can be decrypted by using this data along with some of the encrypted strings from the malware and some primitives from the Monocypher crypto library."
+    },
+    {
+      "technique_id": "T1059.007",
+      "supported": false,
+      "used_by": "",
+      "evidence": "The command request, response, and output are all in JSON format."
+    },
+    {
+      "technique_id": "T1132",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The C&C URLs are stored as encrypted strings and in the analyzed sample were the following:"
+    },
+    {
+      "technique_id": "T1027.010",
+      "supported": true,
+      "used_by": "",
+      "evidence": "job – base64 encoded job details."
+    },
+    {
+      "technique_id": "T1106",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    }
+  ],
+  "validated": {
+    "report_name": "NimzaLoader: TA800's New Initial Access Malware",
+    "malware": [
+      {
+        "name": "NimzaLoader",
+        "is_family": false
+      }
+    ],
+    "threat_actors": [
+      {
+        "name": "TA800"
+      }
+    ],
+    "campaigns": [],
+    "iocs": [
+      {
+        "path": "file:hashes.'SHA-256'",
+        "value": "540c91d46a1aa2bb306f9cc15b93bdab6c4784047d64b95561cf2759368d3d1d",
+        "belongs_to": "",
+        "evidence": "The sample with a SHA-256 hash of 540c91d46a1aa2bb306f9cc15b93bdab6c4784047d64b95561cf2759368d3d1d was reverse engineered for this analysis."
+      },
+      {
+        "path": "file:hashes.'SHA-256'",
+        "value": "52bbe09c7150ea66269c71bac8d0237fb0e6b0cae4ca63ab19807c310d6a1a0b",
+        "belongs_to": "NimzaLoader",
+        "evidence": "| 52bbe09c7150ea66269c71bac8d0237fb0e6b0cae4ca63ab19807c310d6a1a0b | SHA-256 | NimzaLoader (PCAP) |"
+      },
+      {
+        "path": "domain-name:value",
+        "value": "centralbancshares.com",
+        "belongs_to": "",
+        "evidence": "The C&C URLs are stored as encrypted strings and in the analyzed sample were the following: - hxxps://centralbancshares\\.com"
+      },
+      {
+        "path": "domain-name:value",
+        "value": "gariloy.com",
+        "belongs_to": "",
+        "evidence": "- hxxps://gariloy\\.com"
+      },
+      {
+        "path": "domain-name:value",
+        "value": "liqui-technik.com",
+        "belongs_to": "",
+        "evidence": "- hxxps://liqui-technik\\.com"
+      }
+    ],
+    "links": [
+      {
+        "source": "TA800",
+        "target": "NimzaLoader",
+        "relationship": "uses",
+        "evidence": "On February 3rd, 2021, Proofpoint observed a TA800 campaign distributing NimzaLoader.",
+        "source_type": "threat-actor",
+        "target_type": "malware"
+      }
+    ],
+    "techniques": [
+      {
+        "technique_id": "T1036.012",
+        "name": "Browser Fingerprint",
+        "used_by": "",
+        "evidence": "Makes use of JSON in C&C communications.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1572",
+        "name": "Protocol Tunneling",
+        "used_by": "",
+        "evidence": "C&C is HTTPS based.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1132.001",
+        "name": "Standard Encoding",
+        "used_by": "",
+        "evidence": "doesn’t use the same RC4 using dates as the key command and control (C&C) response decryption",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1048.001",
+        "name": "Exfiltration Over Symmetric Encrypted Non-C2 Protocol",
+        "used_by": "",
+        "evidence": "of the strings used by the malware are encrypted when stored by using an XOR-based algorithm and a single key",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1059.001",
+        "name": "PowerShell",
+        "used_by": "",
+        "evidence": "execute powershell.exe command",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1027.013",
+        "name": "Encrypted/Encoded File",
+        "used_by": "",
+        "evidence": "Most of the strings used by the malware are encrypted when stored by using an XOR-based algorithm and a single",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1055.003",
+        "name": "Thread Execution Hijacking",
+        "used_by": "",
+        "evidence": "shellcode - inject shellcode into a process as a thread.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1140",
+        "name": "Deobfuscate/Decode Files or Information",
+        "used_by": "",
+        "evidence": "using this data along with some of the encrypted strings from the malware and some primitives from the Monocypher crypto...",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1027",
+        "name": "Obfuscated Files or Information",
+        "used_by": "",
+        "evidence": "Most of the strings used by the malware are encrypted when stored by using an XOR-based algorithm and a single",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1095",
+        "name": "Non-Application Layer Protocol",
+        "used_by": "",
+        "evidence": "Makes use of JSON in C&C communications.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1124",
+        "name": "System Time Discovery",
+        "used_by": "",
+        "evidence": "One of the encrypted strings is a Unix epoch timestamp and is used as an expiration date for the malware.",
+        "evidence_status": "model_window",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1055",
+        "name": "Process Injection",
+        "used_by": "",
+        "evidence": "shellcode - inject shellcode into a process as a thread.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1071.001",
+        "name": "Web Protocols",
+        "used_by": "",
+        "evidence": "C&C is HTTPS based.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1566.002",
+        "name": "Spearphishing Link",
+        "used_by": "",
+        "evidence": "in some cases were shortened links, purporting to be a link to a PDF preview, but instead linked to GetResponse",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1573",
+        "name": "Encrypted Channel",
+        "used_by": "",
+        "evidence": "The handshake is used to do a X2551 key exchange with the C&C server and retrieve some configuration items.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1070.006",
+        "name": "Timestomp",
+        "used_by": "",
+        "evidence": "One of the encrypted strings is a Unix epoch timestamp and is used as an expiration date for the malware.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1047",
+        "name": "Windows Management Instrumentation",
+        "used_by": "",
+        "evidence": "powershell - execute powershell.exe command.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1036",
+        "name": "Masquerading",
+        "used_by": "",
+        "evidence": "landing pages contained links to the “PDF” which was the NimzaLoader executable hosted on Slack and used a fake Adobe",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1059.003",
+        "name": "Windows Command Shell",
+        "used_by": "",
+        "evidence": "The following commands have been identified in NimzaLoader:",
+        "evidence_status": "model_window",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1090.001",
+        "name": "Internal Proxy",
+        "used_by": "",
+        "evidence": "The key shared between the malware and C&C server via the key exchange will be used for future C&C communications.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1620",
+        "name": "Reflective Code Loading",
+        "used_by": "",
+        "evidence": "shellcode - inject shellcode into a process as a thread.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1132",
+        "name": "Data Encoding",
+        "used_by": "",
+        "evidence": "The C&C URLs are stored as encrypted strings and in the analyzed sample were the following:",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1027.010",
+        "name": "Command Obfuscation",
+        "used_by": "",
+        "evidence": "job – base64 encoded job details.",
+        "evidence_status": "model",
+        "attribution": "none"
+      }
+    ]
+  },
+  "rejections": [
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"e8cbd40fda2500cd496b55df43402d8ed077b8cd965701a205c17f2b0389fce1\", \"belongs_to\": \"\", \"evidence\": \"One of the encrypted strings is a Unix epoch timestamp and is used as an expiration date fo",
+      "reason": "hex string is not described as a file hash in the report (no SHA/MD5/hash context)"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1588.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"Makes use of JSON in C&C communications.\"}",
+      "reason": "T1588.001 requires evidence of developing or acquiring the capability; naming or using malware/tools is insufficient"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1606.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"Cookie:;\"}",
+      "reason": "evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1608.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"The sample with a SHA-256 hash of 540c91d46a1aa2bb306f9cc15b93bdab6c4784047d64b95561cf2759368d3d1d was reverse engineered for this analysis.\"}",
+      "reason": "evidence does not contain the literal utility/interpreter required by T1608.001 (Upload Malware)"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1071.004\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"hxxps://centralbancshares\\\\.com\"}",
+      "reason": "evidence does not contain the literal utility/interpreter required by T1071.004 (DNS)"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1204.002\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"There has been some evidence suggesting NimzaLoader is being used to download and execute Cobalt Strike as its secondary payload, but it is unc",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1588.002\", \"supported\": true, \"used_by\": \"TA800\", \"evidence\": \"TA800 continues to integrate different tactics into their campaigns, with the latest campaigns delivering Cobalt strike directly.\"}",
+      "reason": "evidence does not contain the literal utility/interpreter required by T1588.002 (Tool)"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1574.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"NimzaLoader was developed using the Nim programming language.\"}",
+      "reason": "T1574.001 requires DLL hijacking/load-path abuse; merely downloading or executing a DLL is insufficient"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1055.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"The sample with a SHA-256 hash of 540c91d46a1aa2bb306f9cc15b93bdab6c4784047d64b95561cf2759368d3d1d was reverse engineered for this analysis.\"}",
+      "reason": "T1055.001 requires DLL injection/loading into a process; merely loading, executing, replacing, or mentioning a DLL is insufficient"
+    }
+  ],
+  "adjustments": [
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"540c91d46a1aa2bb306f9cc15b93bdab6c4784047d64b95561cf2759368d3d1d\", \"belongs_to\": \"NimzaLoader\", \"evidence\": \"The sample with a SHA-256 hash of 540c91d46a1aa2bb306f9cc15b93bdab6c4784047d64b9",
+      "action": "IOC kept; ungrounded belongs_to removed"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"52bbe09c7150ea66269c71bac8d0237fb0e6b0cae4ca63ab19807c310d6a1a0b\", \"belongs_to\": \"NimzaLoader\", \"evidence\": \"The sample with a SHA-256 hash of 52bbe09c7150ea66269c71bac8d0237fb0e6b0cae4ca63",
+      "action": "IOC kept; evidence normalized from report"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"gariloy.com\", \"belongs_to\": \"\", \"evidence\": \"The C&C URLs are stored as encrypted strings and in the analyzed sample were the following: - hxxps://gariloy\\\\.com\"}",
+      "action": "IOC kept; evidence normalized from report"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"liqui-technik.com\", \"belongs_to\": \"\", \"evidence\": \"The C&C URLs are stored as encrypted strings and in the analyzed sample were the following: - hxxps://liqui-technik\\\\.com\"}",
+      "action": "IOC kept; evidence normalized from report"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1048.001\", \"original_evidence_words\": 23}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1027.013\", \"original_evidence_words\": 23}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1140\", \"original_evidence_words\": 27}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1027\", \"original_evidence_words\": 23}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1124\", \"model_evidence\": \"Expiration Date: One of the encrypted strings is a Unix epoch timestamp and is used as an expiration date for the malware.\"}",
+      "action": "technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1566.002\", \"original_evidence_words\": 27}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1036\", \"original_evidence_words\": 29}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1059.003\", \"model_evidence\": \"Commands: The following commands have been identified in NimzaLoader: cmd - execute cmd.exe command.\"}",
+      "action": "technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used"
+    }
+  ],
+  "candidates": 48,
+  "candidate_details": {
+    "T1036.012": {
+      "name": "Browser Fingerprint",
+      "definition": "Adversaries may attempt to blend in with legitimate traffic by spoofing browser and system attributes like operating system, system language, platform, user-agent string, resolution, time zone, etc....",
+      "retrieval_evidence": "server_public_key.",
+      "via": "direct",
+      "matched_chunk": 31,
+      "matched_field": "description",
+      "similarity": 0.996,
+      "report_passages": []
+    },
+    "T1583.004": {
+      "name": "Server",
+      "definition": "Adversaries may buy, lease, rent, or obtain physical servers that can be used during targeting. Use of servers allows an adversary to stage, launch, and execute an operation.",
+      "retrieval_evidence": "server_public_key.",
+      "via": "direct",
+      "matched_chunk": 31,
+      "matched_field": "name",
+      "similarity": 0.992,
+      "report_passages": []
+    },
+    "T1584.004": {
+      "name": "Server",
+      "definition": "Adversaries may compromise third-party servers that can be used during targeting. Use of servers allows an adversary to stage, launch, and execute an operation.",
+      "retrieval_evidence": "server_public_key.",
+      "via": "direct",
+      "matched_chunk": 31,
+      "matched_field": "name",
+      "similarity": 0.992,
+      "report_passages": []
+    },
+    "T1587.001": {
+      "name": "Malware",
+      "definition": "Adversaries may develop malware and malware components that can be used during targeting.",
+      "retrieval_evidence": "Makes use of JSON in C&C communications.",
+      "via": "both",
+      "matched_chunk": 11,
+      "matched_field": "name",
+      "similarity": 0.974,
+      "report_passages": []
+    },
+    "T1588.001": {
+      "name": "Malware",
+      "definition": "Adversaries may buy, steal, or download malware that can be used during targeting. Malicious software can include payloads, droppers, post-compromise tools, backdoors, packers, and C2 protocols.",
+      "retrieval_evidence": "Makes use of JSON in C&C communications.",
+      "via": "both",
+      "matched_chunk": 11,
+      "matched_field": "name",
+      "similarity": 0.974,
+      "report_passages": []
+    },
+    "T1568.002": {
+      "name": "Domain Generation Algorithms",
+      "definition": "Adversaries may make use of Domain Generation Algorithms (DGAs) to dynamically identify a destination domain for command and control traffic rather than relying on a list of static IP addresses or...",
+      "retrieval_evidence": "Doesn’t use a domain generation algorithm (DGA).",
+      "via": "direct",
+      "matched_chunk": 10,
+      "matched_field": "description",
+      "similarity": 0.972,
+      "report_passages": []
+    },
+    "T1606.001": {
+      "name": "Web Cookies",
+      "definition": "Adversaries may forge web cookies that can be used to gain access to web applications or Internet services.",
+      "retrieval_evidence": "Cookie:.",
+      "via": "direct",
+      "matched_chunk": 22,
+      "matched_field": "name",
+      "similarity": 0.912,
+      "report_passages": []
+    },
+    "T1572": {
+      "name": "Protocol Tunneling",
+      "definition": "Adversaries may tunnel network communications to and from a victim system within a separate protocol to avoid detection/network filtering and/or enable access to otherwise unreachable systems.",
+      "retrieval_evidence": "Command and Control: C&C is HTTPS based.",
+      "via": "direct",
+      "matched_chunk": 36,
+      "matched_field": "tactics",
+      "similarity": 0.89,
+      "report_passages": []
+    },
+    "T1550.004": {
+      "name": "Web Session Cookie",
+      "definition": "Adversaries can use stolen session cookies to authenticate to web applications and services.",
+      "retrieval_evidence": "Cookie:.",
+      "via": "direct",
+      "matched_chunk": 22,
+      "matched_field": "name",
+      "similarity": 0.875,
+      "report_passages": []
+    },
+    "T1608.001": {
+      "name": "Upload Malware",
+      "definition": "Adversaries may upload malware to third-party or adversary controlled infrastructure to make it accessible during targeting.",
+      "retrieval_evidence": "Malware Analysis: The sample with a SHA-256 hash of 540c91d46a1aa2bb306f9cc15b93bdab6c4784047d64b95561cf2759368d3d1d was reverse engineered for this analysis.",
+      "via": "direct",
+      "matched_chunk": 15,
+      "matched_field": "name",
+      "similarity": 0.83,
+      "report_passages": []
+    },
+    "T1134.005": {
+      "name": "SID-History Injection",
+      "definition": "Adversaries may use SID-History Injection to escalate privileges and bypass access controls. The Windows security identifier (SID) is a unique value that identifies a user or group account.",
+      "retrieval_evidence": "An example command request looks like Figure 6: Figure 6: Example command request In the command request, the Cookie header “SID” value changes to a bot...",
+      "via": "both",
+      "matched_chunk": 48,
+      "matched_field": "name",
+      "similarity": 0.81,
+      "report_passages": []
+    },
+    "T1053.002": {
+      "name": "At",
+      "definition": "Adversaries may abuse the at utility to perform task scheduling for initial or recurring execution of malicious code.",
+      "retrieval_evidence": "\\r\\n.",
+      "via": "direct",
+      "matched_chunk": 25,
+      "matched_field": "name",
+      "similarity": 0.805,
+      "report_passages": []
+    },
+    "T1090": {
+      "name": "Proxy",
+      "definition": "Adversaries may use a connection proxy to direct network traffic between systems or act as an intermediary for network communications to a command and control server to avoid direct connections to...",
+      "retrieval_evidence": "type – command.",
+      "via": "direct",
+      "matched_chunk": 51,
+      "matched_field": "tactics",
+      "similarity": 0.782,
+      "report_passages": []
+    },
+    "T1059.006": {
+      "name": "Python",
+      "definition": "Adversaries may abuse Python commands and scripts for execution. Python is a very popular scripting/programming language, with capabilities to perform many functions.",
+      "retrieval_evidence": "Written in a completely different programming language.",
+      "via": "both",
+      "matched_chunk": 8,
+      "matched_field": "name",
+      "similarity": 0.74,
+      "report_passages": []
+    },
+    "T1573.001": {
+      "name": "Symmetric Cryptography",
+      "definition": "Adversaries may employ a known symmetric encryption algorithm to conceal command and control traffic rather than relying on any inherent protections provided by a communication protocol.",
+      "retrieval_evidence": "Doesn’t use the same RC4 using dates as the key command and control (C&C) response decryption.",
+      "via": "both",
+      "matched_chunk": 10,
+      "matched_field": "description",
+      "similarity": 0.636,
+      "report_passages": []
+    },
+    "T1071.004": {
+      "name": "DNS",
+      "definition": "Adversaries may communicate using the Domain Name System (DNS) application layer protocol to avoid detection/network filtering by blending in with existing traffic.",
+      "retrieval_evidence": "type – command.",
+      "via": "direct",
+      "matched_chunk": 51,
+      "matched_field": "tactics",
+      "similarity": 0.616,
+      "report_passages": []
+    },
+    "T1132.001": {
+      "name": "Standard Encoding",
+      "definition": "Adversaries may encode data with a standard data encoding system to make the content of command and control traffic more difficult to detect.",
+      "retrieval_evidence": "type – command.",
+      "via": "both",
+      "matched_chunk": 51,
+      "matched_field": "tactics",
+      "similarity": 0.51,
+      "report_passages": []
+    },
+    "T1048.001": {
+      "name": "Exfiltration Over Symmetric Encrypted Non-C2 Protocol",
+      "definition": "Adversaries may steal data by exfiltrating it over a symmetrically encrypted network protocol other than that of the existing command and control channel.",
+      "retrieval_evidence": "Doesn’t use the same RC4 using dates as the key command and control (C&C) response decryption.",
+      "via": "direct",
+      "matched_chunk": 10,
+      "matched_field": "description",
+      "similarity": 0.506,
+      "report_passages": []
+    },
+    "T1059.001": {
+      "name": "PowerShell",
+      "definition": "Adversaries may abuse PowerShell commands and scripts for execution. PowerShell is a powerful interactive command-line interface and scripting environment included in the Windows operating system.",
+      "retrieval_evidence": "powershell - execute powershell.exe command.",
+      "via": "relationship",
+      "matched_chunk": 54,
+      "matched_field": "relationship.description",
+      "similarity": 1.0,
+      "report_passages": []
+    },
+    "T1027.013": {
+      "name": "Encrypted/Encoded File",
+      "definition": "Adversaries may encrypt or encode files to obfuscate strings, bytes, and other specific patterns to impede detection.",
+      "retrieval_evidence": "...strings String Encryption: Most of the strings used by the malware are encrypted when stored by using an XOR-based algorithm and a single key per string.",
+      "via": "relationship",
+      "matched_chunk": 17,
+      "matched_field": "relationship.description",
+      "similarity": 1.0,
+      "report_passages": []
+    },
+    "T1055.003": {
+      "name": "Thread Execution Hijacking",
+      "definition": "Adversaries may inject malicious code into hijacked processes in order to evade process-based defenses as well as possibly elevate privileges.",
+      "retrieval_evidence": "shellcode - inject shellcode into a process as a thread.",
+      "via": "relationship",
+      "matched_chunk": 55,
+      "matched_field": "relationship.description",
+      "similarity": 0.999,
+      "report_passages": []
+    },
+    "T1140": {
+      "name": "Deobfuscate/Decode Files or Information",
+      "definition": "Adversaries may use Obfuscated Files or Information to hide artifacts of an intrusion from analysis.",
+      "retrieval_evidence": "The C&C response can be decrypted by using this data along with some of the encrypted strings from the malware and some primitives from the Monocypher crypto...",
+      "via": "relationship",
+      "matched_chunk": 39,
+      "matched_field": "relationship.description",
+      "similarity": 0.998,
+      "report_passages": []
+    },
+    "T1027": {
+      "name": "Obfuscated Files or Information",
+      "definition": "Adversaries may attempt to make an executable or file difficult to discover or analyze by encrypting, encoding, or otherwise obfuscating its contents on the system or in transit.",
+      "retrieval_evidence": "...strings String Encryption: Most of the strings used by the malware are encrypted when stored by using an XOR-based algorithm and a single key per string.",
+      "via": "relationship",
+      "matched_chunk": 17,
+      "matched_field": "relationship.description",
+      "similarity": 0.998,
+      "report_passages": []
+    },
+    "T1095": {
+      "name": "Non-Application Layer Protocol",
+      "definition": "Adversaries may use an OSI non-application layer protocol for communication between host and C2 server or among infected hosts within a network. The list of possible protocols is extensive.",
+      "retrieval_evidence": "Makes use of JSON in C&C communications.",
+      "via": "relationship",
+      "matched_chunk": 11,
+      "matched_field": "relationship.description",
+      "similarity": 0.996,
+      "report_passages": []
+    },
+    "T1124": {
+      "name": "System Time Discovery",
+      "definition": "An adversary may gather the system time and/or time zone settings from a local or remote system.",
+      "retrieval_evidence": "Expiration Date: One of the encrypted strings is a Unix epoch timestamp and is used as an expiration date for the malware.",
+      "via": "relationship",
+      "matched_chunk": 32,
+      "matched_field": "relationship.description",
+      "similarity": 0.996,
+      "report_passages": []
+    },
+    "T1055": {
+      "name": "Process Injection",
+      "definition": "Adversaries may inject code into processes in order to evade process-based defenses as well as possibly elevate privileges.",
+      "retrieval_evidence": "shellcode - inject shellcode into a process as a thread.",
+      "via": "relationship",
+      "matched_chunk": 55,
+      "matched_field": "relationship.description",
+      "similarity": 0.995,
+      "report_passages": []
+    },
+    "T1027.007": {
+      "name": "Dynamic API Resolution",
+      "definition": "Adversaries may obfuscate then dynamically resolve API functions called by their malware in order to conceal malicious functionalities and impair defensive analysis.",
+      "retrieval_evidence": "...strings String Encryption: Most of the strings used by the malware are encrypted when stored by using an XOR-based algorithm and a single key per string.",
+      "via": "relationship",
+      "matched_chunk": 17,
+      "matched_field": "relationship.description",
+      "similarity": 0.995,
+      "report_passages": []
+    },
+    "T1071.001": {
+      "name": "Web Protocols",
+      "definition": "Adversaries may communicate using application layer protocols associated with web traffic to avoid detection/network filtering by blending in with existing traffic.",
+      "retrieval_evidence": "Command and Control: C&C is HTTPS based.",
+      "via": "relationship",
+      "matched_chunk": 36,
+      "matched_field": "relationship.description",
+      "similarity": 0.994,
+      "report_passages": []
+    },
+    "T1566.002": {
+      "name": "Spearphishing Link",
+      "definition": "Adversaries may send spearphishing emails with a malicious link in an attempt to gain access to victim systems. Spearphishing with a link is a specific variant of spearphishing.",
+      "retrieval_evidence": "The messages contained links, which in some cases were shortened links, purporting to be a link to a PDF preview, but instead linked to GetResponse (an email...",
+      "via": "relationship",
+      "matched_chunk": 13,
+      "matched_field": "relationship.description",
+      "similarity": 0.992,
+      "report_passages": []
+    },
+    "T1573": {
+      "name": "Encrypted Channel",
+      "definition": "Adversaries may employ an encryption algorithm to conceal command and control traffic rather than relying on any inherent protections provided by a communication protocol.",
+      "retrieval_evidence": "The initial beacon is called a “handshake” by the malware and an example looks like Figure 4: Figure 4: Example handshake request and response Encryption: The...",
+      "via": "relationship",
+      "matched_chunk": 37,
+      "matched_field": "relationship.description",
+      "similarity": 0.99,
+      "report_passages": []
+    },
+    "T1070.006": {
+      "name": "Timestomp",
+      "definition": "Adversaries may modify file time attributes to hide new files or changes to existing files.",
+      "retrieval_evidence": "Expiration Date: One of the encrypted strings is a Unix epoch timestamp and is used as an expiration date for the malware.",
+      "via": "relationship",
+      "matched_chunk": 32,
+      "matched_field": "relationship.description",
+      "similarity": 0.985,
+      "report_passages": []
+    },
+    "T1560.001": {
+      "name": "Archive via Utility",
+      "definition": "Adversaries may use utilities to compress and/or encrypt collected data prior to exfiltration.",
+      "retrieval_evidence": "job – base64 encoded job details.",
+      "via": "relationship",
+      "matched_chunk": 50,
+      "matched_field": "relationship.description",
+      "similarity": 0.984,
+      "report_passages": []
+    },
+    "T1204.002": {
+      "name": "Malicious File",
+      "definition": "An adversary may rely upon a user opening a malicious file in order to gain execution. Users may be subjected to social engineering to get them to open a file that will lead to code execution.",
+      "retrieval_evidence": "There has been some evidence suggesting NimzaLoader is being used to download and execute Cobalt Strike as its secondary payload, but it is unclear whether this...",
+      "via": "relationship",
+      "matched_chunk": 61,
+      "matched_field": "relationship.description",
+      "similarity": 0.98,
+      "report_passages": []
+    },
+    "T1588.002": {
+      "name": "Tool",
+      "definition": "Adversaries may buy, steal, or download software tools that can be used during targeting. Tools can be open or closed source, free or commercial.",
+      "retrieval_evidence": "TA800 continues to integrate different tactics into their campaigns, with the latest campaigns delivering Cobalt strike directly.",
+      "via": "relationship",
+      "matched_chunk": 62,
+      "matched_field": "relationship.description",
+      "similarity": 0.98,
+      "report_passages": []
+    },
+    "T1047": {
+      "name": "Windows Management Instrumentation",
+      "definition": "Adversaries may abuse Windows Management Instrumentation (WMI) to execute malicious commands and payloads.",
+      "retrieval_evidence": "powershell - execute powershell.exe command.",
+      "via": "relationship",
+      "matched_chunk": 54,
+      "matched_field": "relationship.description",
+      "similarity": 0.975,
+      "report_passages": []
+    },
+    "T1036": {
+      "name": "Masquerading",
+      "definition": "Adversaries may attempt to manipulate features of their artifacts to make them appear legitimate or benign to users and/or security tools.",
+      "retrieval_evidence": "The landing pages contained links to the “PDF” which was the NimzaLoader executable hosted on Slack and used a fake Adobe icon in an attempt to fool the user.",
+      "via": "relationship",
+      "matched_chunk": 13,
+      "matched_field": "relationship.description",
+      "similarity": 0.971,
+      "report_passages": []
+    },
+    "T1059.003": {
+      "name": "Windows Command Shell",
+      "definition": "Adversaries may abuse the Windows command shell for execution. The Windows command shell (cmd) is the primary command prompt on Windows systems.",
+      "retrieval_evidence": "Commands: The following commands have been identified in NimzaLoader: cmd - execute cmd.exe command.",
+      "via": "relationship",
+      "matched_chunk": 53,
+      "matched_field": "relationship.description",
+      "similarity": 0.971,
+      "report_passages": []
+    },
+    "T1090.001": {
+      "name": "Internal Proxy",
+      "definition": "Adversaries may use an internal proxy to direct command and control traffic between two or more systems in a compromised environment.",
+      "retrieval_evidence": "The key shared between the malware and C&C server via the key exchange will be used for future C&C communications.",
+      "via": "relationship",
+      "matched_chunk": 44,
+      "matched_field": "relationship.description",
+      "similarity": 0.97,
+      "report_passages": []
+    },
+    "T1620": {
+      "name": "Reflective Code Loading",
+      "definition": "Adversaries may reflectively load code into a process in order to conceal the execution of malicious payloads.",
+      "retrieval_evidence": "shellcode - inject shellcode into a process as a thread.",
+      "via": "relationship",
+      "matched_chunk": 55,
+      "matched_field": "relationship.description",
+      "similarity": 0.935,
+      "report_passages": []
+    },
+    "T1055.012": {
+      "name": "Process Hollowing",
+      "definition": "Adversaries may inject malicious code into suspended and hollowed processes in order to evade process-based defenses.",
+      "retrieval_evidence": "...C2s were already down, but a public malware sandbox run seems to show it receiving a “powershell” command that ultimately delivered a Cobalt Strike beacon.",
+      "via": "relationship",
+      "matched_chunk": 59,
+      "matched_field": "relationship.description",
+      "similarity": 0.926,
+      "report_passages": []
+    },
+    "T1574.001": {
+      "name": "DLL",
+      "definition": "Adversaries may abuse dynamic-link library files (DLLs) in order to achieve persistence, escalate privileges, and evade defenses.",
+      "retrieval_evidence": "There has been some initial analysis of the malware on Twitter indicating that it may just be another variant of BazaLoader, of which there are many variants.",
+      "via": "relationship",
+      "matched_chunk": 6,
+      "matched_field": "relationship.description",
+      "similarity": 0.85,
+      "report_passages": []
+    },
+    "T1055.001": {
+      "name": "Dynamic-link Library Injection",
+      "definition": "Adversaries may inject dynamic-link libraries (DLLs) into processes in order to evade process-based defenses as well as possibly elevate privileges.",
+      "retrieval_evidence": "prog - program to inject shellcode into.",
+      "via": "relationship",
+      "matched_chunk": 56,
+      "matched_field": "relationship.description",
+      "similarity": 0.832,
+      "report_passages": []
+    },
+    "T1027.002": {
+      "name": "Software Packing",
+      "definition": "Adversaries may perform software packing or virtual machine software protection to conceal their code. Software packing is a method of compressing or encrypting an executable.",
+      "retrieval_evidence": "Malware written in Nim are rare in the threat landscape.",
+      "via": "relationship",
+      "matched_chunk": 5,
+      "matched_field": "relationship.description",
+      "similarity": 0.802,
+      "report_passages": []
+    },
+    "T1573.002": {
+      "name": "Asymmetric Cryptography",
+      "definition": "Adversaries may employ a known asymmetric encryption algorithm to conceal command and control traffic rather than relying on any inherent protections provided by a communication protocol.",
+      "retrieval_evidence": "Command and Control: C&C is HTTPS based.",
+      "via": "relationship",
+      "matched_chunk": 36,
+      "matched_field": "relationship.description",
+      "similarity": 0.791,
+      "report_passages": []
+    },
+    "T1059.007": {
+      "name": "JavaScript",
+      "definition": "Adversaries may abuse various implementations of JavaScript for execution.",
+      "retrieval_evidence": "Once decrypted the response contains a JSON object that looks like Figure 5: Figure 5: Example handshake response JSON object It contains the following pieces:...",
+      "via": "relationship",
+      "matched_chunk": 40,
+      "matched_field": "relationship.description",
+      "similarity": 0.763,
+      "report_passages": []
+    },
+    "T1132": {
+      "name": "Data Encoding",
+      "definition": "Adversaries may encode data to make the content of command and control traffic more difficult to detect. Command and control (C2) information can be encoded using a standard data encoding system.",
+      "retrieval_evidence": "Configuration: The C&C URLs are stored as encrypted strings and in the analyzed sample were the following:",
+      "via": "relationship",
+      "matched_chunk": 33,
+      "matched_field": "relationship.description",
+      "similarity": 0.684,
+      "report_passages": []
+    },
+    "T1027.010": {
+      "name": "Command Obfuscation",
+      "definition": "Adversaries may obfuscate content during command execution to impede detection.",
+      "retrieval_evidence": "job – base64 encoded job details.",
+      "via": "relationship",
+      "matched_chunk": 50,
+      "matched_field": "relationship.description",
+      "similarity": 0.64,
+      "report_passages": []
+    },
+    "T1106": {
+      "name": "Native API",
+      "definition": "Adversaries may interact with the native OS application programming interface (API) to execute behaviors.",
+      "retrieval_evidence": "This actor has predominantly used BazaLoader since April of 2020, but on February 3rd, 2021 they distributed a new malware we are calling NimzaLoader.",
+      "via": "relationship",
+      "matched_chunk": 4,
+      "matched_field": "relationship.description",
+      "similarity": 0.63,
+      "report_passages": []
+    }
+  },
+  "raw_supported": 31,
+  "accepted_supported": 23,
+  "batch_stats": {
+    "batch_size": 5,
+    "batch_count": 10,
+    "batches": [
+      {
+        "batch": 1,
+        "candidate_ids": [
+          "T1036.012",
+          "T1583.004",
+          "T1584.004",
+          "T1587.001",
+          "T1588.001"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 2,
+        "candidate_ids": [
+          "T1568.002",
+          "T1606.001",
+          "T1572",
+          "T1550.004",
+          "T1608.001"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 3,
+        "candidate_ids": [
+          "T1134.005",
+          "T1053.002",
+          "T1090",
+          "T1059.006",
+          "T1573.001"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 4,
+        "candidate_ids": [
+          "T1071.004",
+          "T1132.001",
+          "T1048.001",
+          "T1059.001",
+          "T1027.013"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 5,
+        "candidate_ids": [
+          "T1055.003",
+          "T1140",
+          "T1027",
+          "T1095",
+          "T1124"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 6,
+        "candidate_ids": [
+          "T1055",
+          "T1027.007",
+          "T1071.001",
+          "T1566.002",
+          "T1573"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 7,
+        "candidate_ids": [
+          "T1070.006",
+          "T1560.001",
+          "T1204.002",
+          "T1588.002",
+          "T1047"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 8,
+        "candidate_ids": [
+          "T1036",
+          "T1059.003",
+          "T1090.001",
+          "T1620",
+          "T1055.012"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 9,
+        "candidate_ids": [
+          "T1574.001",
+          "T1055.001",
+          "T1027.002",
+          "T1573.002",
+          "T1059.007"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 10,
+        "candidate_ids": [
+          "T1132",
+          "T1027.010",
+          "T1106"
+        ],
+        "attempts": 1,
+        "issues": []
+      }
+    ]
+  }
+}

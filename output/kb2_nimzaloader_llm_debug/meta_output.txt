@@ -1,0 +1,53 @@
+{
+  "report_name": "NimzaLoader: TA800's New Initial Access Malware",
+  "malware": [
+    {
+      "name": "NimzaLoader",
+      "is_family": false
+    }
+  ],
+  "threat_actors": [
+    "TA800"
+  ],
+  "campaigns": [],
+  "iocs": [
+    {
+      "value": "540c91d46a1aa2bb306f9cc15b93bdab6c4784047d64b95561cf2759368d3d1d",
+      "belongs_to": "NimzaLoader",
+      "evidence": "The sample with a SHA-256 hash of 540c91d46a1aa2bb306f9cc15b93bdab6c4784047d64b95561cf2759368d3d1d was reverse engineered for this analysis."
+    },
+    {
+      "value": "e8cbd40fda2500cd496b55df43402d8ed077b8cd965701a205c17f2b0389fce1",
+      "belongs_to": "",
+      "evidence": "One of the encrypted strings is a Unix epoch timestamp and is used as an expiration date for the malware."
+    },
+    {
+      "value": "52bbe09c7150ea66269c71bac8d0237fb0e6b0cae4ca63ab19807c310d6a1a0b",
+      "belongs_to": "NimzaLoader",
+      "evidence": "The sample with a SHA-256 hash of 52bbe09c7150ea66269c71bac8d0237fb0e6b0cae4ca63ab19807c310d6a1a0b was reverse engineered for this analysis."
+    },
+    {
+      "value": "centralbancshares.com",
+      "belongs_to": "",
+      "evidence": "The C&C URLs are stored as encrypted strings and in the analyzed sample were the following: - hxxps://centralbancshares\\.com"
+    },
+    {
+      "value": "gariloy.com",
+      "belongs_to": "",
+      "evidence": "The C&C URLs are stored as encrypted strings and in the analyzed sample were the following: - hxxps://gariloy\\.com"
+    },
+    {
+      "value": "liqui-technik.com",
+      "belongs_to": "",
+      "evidence": "The C&C URLs are stored as encrypted strings and in the analyzed sample were the following: - hxxps://liqui-technik\\.com"
+    }
+  ],
+  "links": [
+    {
+      "source": "TA800",
+      "relationship": "uses",
+      "target": "NimzaLoader",
+      "evidence": "On February 3rd, 2021, Proofpoint observed a TA800 campaign distributing NimzaLoader."
+    }
+  ]
+}

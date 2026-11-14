@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1036.006",
+      "evidence": "We can see that the ZIP file and JS file names contained keywords separated by a space or an underscore, with five random numbers for the ZIP and three or five letters for the JS file, enclosed in parentheses and appended to the end of the file name.",
+      "shows": "Space after Filename",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1569",
+      "evidence": "The abuse of VLC Media Player, a legitimate product that was also used by APT10.",
+      "shows": "Abuse of System Services",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1136",
+      "evidence": "The goal of the first stage of infection is to set a scheduled task for persistence.",
+      "shows": "Create Account",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1598.003",
+      "evidence": "Upon accessing the site, the user is presented with a screen that has been made to look like a legitimate forum, as shown in Figure 3.",
+      "shows": "Spearphishing Link",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1562.001",
+      "evidence": "Legitimate tools themselves might be difficult to detect, but traditional antivirus software can detect the files containing malicious code, while extended detection and response (EDR) or human incident response can mitigate the impact by spotting it.",
+      "shows": "Disable or Modify Tools",
+      "supported": false,
+      "used_by": ""
+    }
+  ]
+}

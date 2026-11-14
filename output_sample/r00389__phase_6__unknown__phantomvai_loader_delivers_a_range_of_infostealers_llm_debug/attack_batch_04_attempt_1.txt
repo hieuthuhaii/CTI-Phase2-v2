@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1005",
+      "evidence": "We observed threat actors delivering Katz Stealer through phishing emails containing obfuscated JavaScript or VBS code, PowerShell scripts and a .NET loader.",
+      "shows": "search local system sources to find files of interest and sensitive data",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1027.010",
+      "evidence": "Figure 3 shows an example of obfuscated JavaScript from one of these files.",
+      "shows": "obfuscate content during command execution to impede detection",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1055",
+      "evidence": "It then injects this payload into a target process that is also defined by a command-line parameter, using the process hollowing technique.",
+      "shows": "inject code into processes in order to evade process-based defenses as well as possibly elevate privileges",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1566.002",
+      "evidence": "We observed threat actors delivering Katz Stealer through phishing emails containing obfuscated JavaScript or VBS code, PowerShell scripts and a .NET loader.",
+      "shows": "send spearphishing emails with a malicious link in an attempt to gain access to victim systems",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1055.012",
+      "evidence": "It then injects this payload into a target process that is also defined by a command-line parameter, using the process hollowing technique.",
+      "shows": "inject malicious code into suspended and hollowed processes in order to evade process-based defenses",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

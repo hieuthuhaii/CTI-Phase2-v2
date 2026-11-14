@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1518",
+      "evidence": "After a months-long absence, the malware loader JSSLoader returned in June 2021 campaigns rewritten from the .NET programming language to C++.",
+      "shows": "Adversaries may attempt to get a listing of software and software versions that are installed on a system or in a cloud environment.",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1059.007",
+      "evidence": "2019 Version of JSSLoader (.NET) JSSLoader is an initial access malware that was written in .NET and was named after its “JSS” namespace and “jssAdmin” command...",
+      "shows": "Adversaries may abuse various implementations of JavaScript for execution.",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1027.013",
+      "evidence": "2019 Version of JSSLoader (.NET) JSSLoader is an initial access malware that was written in .NET and was named after its “JSS” namespace and “jssAdmin” command...",
+      "shows": "Adversaries may encrypt or encode files to obfuscate strings, bytes, and other specific patterns to impede detection.",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1204.001",
+      "evidence": "The TDS would direct the user to the download another file, a VBS downloader, hosted on SharePoint.",
+      "shows": "An adversary may rely upon a user clicking a malicious link in order to gain execution.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1132.001",
+      "evidence": "Its C&C used HTTPS requests with base64-encoded data: Figure 2.",
+      "shows": "Adversaries may encode data with a standard data encoding system to make the content of command and control traffic more difficult to detect.",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

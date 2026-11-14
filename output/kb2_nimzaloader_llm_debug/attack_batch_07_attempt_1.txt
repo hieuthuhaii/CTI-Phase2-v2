@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1070.006",
+      "evidence": "One of the encrypted strings is a Unix epoch timestamp and is used as an expiration date for the malware.",
+      "shows": "modifying file time attributes to hide new files or changes to existing files",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1560.001",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1204.002",
+      "evidence": "There has been some evidence suggesting NimzaLoader is being used to download and execute Cobalt Strike as its secondary payload, but it is unclear whether this...",
+      "shows": "relying upon a user opening a malicious file in order to gain execution",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1588.002",
+      "evidence": "TA800 continues to integrate different tactics into their campaigns, with the latest campaigns delivering Cobalt strike directly.",
+      "shows": "buying, stealing, or downloading software tools that can be used during targeting",
+      "supported": true,
+      "used_by": "TA800"
+    },
+    {
+      "technique_id": "T1047",
+      "evidence": "powershell - execute powershell.exe command.",
+      "shows": "abusing Windows Management Instrumentation to execute malicious commands and payloads",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

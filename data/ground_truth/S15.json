@@ -1,0 +1,316 @@
+{
+  "report_id": "S15",
+  "source_file": "sample_loader/r00291__phase_1__unknown__chromeloader_new_stubborn_malware_campaign.txt",
+  "title": "ChromeLoader variants (Palo Alto Networks Unit 42)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "Malvertising, ISO / DMG droppers, scheduled PowerShell, malicious Chrome extension; Windows and macOS.",
+  "strict_gt": [
+    {
+      "technique_id": "T1583.008",
+      "name": "Acquire Infrastructure: Malvertising",
+      "evidence": [
+        {
+          "text": "a user is enticed to download a torrent or a cracked video game through malvertising campaigns on ad sites and social media platforms",
+          "source_lines": [
+            13
+          ]
+        }
+      ],
+      "reason": "Malvertising."
+    },
+    {
+      "technique_id": "T1204.002",
+      "name": "User Execution: Malicious File",
+      "evidence": [
+        {
+          "text": "The user downloads the ISO image, mounts it by double-clicking and executes content contained in the mounted ISO image.",
+          "source_lines": [
+            13
+          ]
+        },
+        {
+          "text": "The victim launches CS_installer.exe by double-clicking it.",
+          "source_lines": [
+            16
+          ]
+        }
+      ],
+      "reason": "User executes ISO content."
+    },
+    {
+      "technique_id": "T1564.001",
+      "name": "Hide Artifacts: Hidden Files and Directories",
+      "evidence": [
+        {
+          "text": "Most files in this directory are hidden",
+          "source_lines": [
+            15
+          ]
+        }
+      ],
+      "reason": "Hidden files in the ISO."
+    },
+    {
+      "technique_id": "T1053.005",
+      "name": "Scheduled Task/Job: Scheduled Task",
+      "evidence": [
+        {
+          "text": "This code creates a scheduled task configured to execute a malicious base64 encoded PowerShell command every ten minutes.",
+          "source_lines": [
+            17
+          ]
+        }
+      ],
+      "reason": "Scheduled task."
+    },
+    {
+      "technique_id": "T1059.001",
+      "name": "Command and Scripting Interpreter: PowerShell",
+      "evidence": [
+        {
+          "text": "This code creates a scheduled task configured to execute a malicious base64 encoded PowerShell command every ten minutes.",
+          "source_lines": [
+            17
+          ]
+        },
+        {
+          "text": "launching another encoded PowerShell command",
+          "source_lines": [
+            54
+          ]
+        }
+      ],
+      "reason": "PowerShell."
+    },
+    {
+      "technique_id": "T1027.010",
+      "name": "Obfuscated Files or Information: Command Obfuscation",
+      "evidence": [
+        {
+          "text": "execute a malicious base64 encoded PowerShell command",
+          "source_lines": [
+            17
+          ]
+        },
+        {
+          "text": "The URL hosting the Chrome extension is hardcoded in the obfuscated PowerShell command",
+          "source_lines": [
+            24
+          ]
+        }
+      ],
+      "reason": "Encoded / obfuscated commands."
+    },
+    {
+      "technique_id": "T1140",
+      "name": "Deobfuscate/Decode Files or Information",
+      "evidence": [
+        {
+          "text": "unscrambled by the following predefined function below in Figure 7, which applies simple character replacement",
+          "source_lines": [
+            18
+          ]
+        },
+        {
+          "text": "then decoded and executed by the bash script using OpenSSL",
+          "source_lines": [
+            47
+          ]
+        }
+      ],
+      "reason": "Descrambling / decoding."
+    },
+    {
+      "technique_id": "T1176.001",
+      "name": "Software Extensions: Browser Extensions",
+      "evidence": [
+        {
+          "text": "for downloading and loading a malicious browser extension into the user",
+          "source_lines": [
+            20
+          ]
+        }
+      ],
+      "reason": "Malicious Chrome extension."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "The scheduled task is using the malware to download a malicious Chrome extension",
+          "source_lines": [
+            24
+          ]
+        },
+        {
+          "text": "this dropper downloads a payload from its installation server",
+          "source_lines": [
+            64
+          ]
+        }
+      ],
+      "reason": "Downloads the extension."
+    },
+    {
+      "technique_id": "T1027",
+      "name": "Obfuscated Files or Information",
+      "evidence": [
+        {
+          "text": "This script uses various obfuscation techniques to hide its purpose and malicious code.",
+          "source_lines": [
+            29
+          ]
+        }
+      ],
+      "reason": "Obfuscated JavaScript."
+    },
+    {
+      "technique_id": "T1185",
+      "name": "Browser Session Hijacking",
+      "evidence": [
+        {
+          "text": "The extension installs a listener, which allows it to intercept every outgoing request",
+          "source_lines": [
+            40
+          ]
+        }
+      ],
+      "reason": "Intercepts browser requests."
+    },
+    {
+      "technique_id": "T1041",
+      "name": "Exfiltration Over C2 Channel",
+      "evidence": [
+        {
+          "text": "the extension will send the search details to the C2",
+          "source_lines": [
+            40
+          ]
+        }
+      ],
+      "reason": "Search data sent to C2."
+    },
+    {
+      "technique_id": "T1059.004",
+      "name": "Command and Scripting Interpreter: Unix Shell",
+      "evidence": [
+        {
+          "text": "containing several files, including one bash script",
+          "source_lines": [
+            46
+          ]
+        }
+      ],
+      "reason": "macOS bash dropper."
+    },
+    {
+      "technique_id": "T1059.003",
+      "name": "Command and Scripting Interpreter: Windows Command Shell",
+      "evidence": [
+        {
+          "text": "The .lnk file simply runs a batch script named resources.bat",
+          "source_lines": [
+            53
+          ]
+        }
+      ],
+      "reason": "Batch script."
+    },
+    {
+      "technique_id": "T1547.001",
+      "name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
+      "evidence": [
+        {
+          "text": "which is eventually stored into a registry run key by the batch script, making the infection persistent",
+          "source_lines": [
+            53
+          ]
+        }
+      ],
+      "reason": "Run key."
+    },
+    {
+      "technique_id": "T1047",
+      "name": "Windows Management Instrumentation",
+      "evidence": [
+        {
+          "text": "The PowerShell process executed WMI queries, used for installing a new scheduled task",
+          "source_lines": [
+            54
+          ]
+        }
+      ],
+      "reason": "WMI."
+    },
+    {
+      "technique_id": "T1059.010",
+      "name": "Command and Scripting Interpreter: AutoHotKey & AutoIT",
+      "evidence": [
+        {
+          "text": "It used AutoHotKey (AHK)-compiled executables",
+          "source_lines": [
+            8
+          ]
+        },
+        {
+          "text": "This malware was an executable file written using AutoHotKey (AHK)",
+          "source_lines": [
+            61
+          ]
+        }
+      ],
+      "reason": "AutoHotKey dropper."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1584.004",
+      "name": "Compromise Infrastructure: Server",
+      "evidence": [
+        {
+          "text": "is redirected to a compromised website that presents an ISO image",
+          "source_lines": [
+            13
+          ]
+        }
+      ],
+      "reason": "Who compromised the site is not stated."
+    },
+    {
+      "technique_id": "T1036.004",
+      "name": "Masquerading: Masquerade Task or Service",
+      "evidence": [
+        {
+          "text": "The task name is constructed from the Chrome string concatenated with a random suffix",
+          "source_lines": [
+            17
+          ]
+        }
+      ],
+      "reason": "Intent not stated."
+    },
+    {
+      "technique_id": "T1036",
+      "name": "Masquerading",
+      "evidence": [
+        {
+          "text": "the extension claims to be legitimate and harmless",
+          "source_lines": [
+            26
+          ]
+        }
+      ],
+      "reason": "Extension metadata disguise."
+    }
+  ]
+}

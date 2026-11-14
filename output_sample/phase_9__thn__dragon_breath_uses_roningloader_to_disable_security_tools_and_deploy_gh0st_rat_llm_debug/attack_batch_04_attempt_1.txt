@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1588.001",
+      "evidence": "The threat actor known as Dragon Breath has been observed making use of a multi-stage loader codenamed RONINGLOADER to deliver a modified variant of a remote access trojan called Gh0st RAT.",
+      "shows": "adversaries may buy, steal, or download malware that can be used during targeting",
+      "supported": true,
+      "used_by": "Dragon Breath"
+    },
+    {
+      "technique_id": "T1560.001",
+      "evidence": "The campaign, which is primarily aimed at Chinese-speaking users, employs trojanized NSIS installers masquerading as legitimate like Google Chrome and Microsoft Teams, according to Elastic Security Labs.",
+      "shows": "adversaries may use utilities to compress and/or encrypt collected data prior to exfiltration",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1007",
+      "evidence": "This involves delivering a DLL and an encrypted file (\"tp.png\"), with the former used to read the contents of the supposed PNG image and extract shellcode... ",
+      "shows": "adversaries may try to gather information about registered local system services",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1036.004",
+      "evidence": "The malware has also been observed using two techniques documented earlier this year by security researcher Zero Salarium that abuse PPL and the Windows Error Reporting (\"WerFaultSecure.exe\") system (aka EDR-Freeze) to disable Microsoft Defender Antivirus.",
+      "shows": "adversaries may attempt to manipulate the name of a task or service to make it appear legitimate or benign",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1569.002",
+      "evidence": "Once all security processes have been killed on the infected host, RONINGLOADER runs batch scripts to bypass User Account Control (UAC) and create firewall rules to block inbound and outbound connections associated with Qihoo 360 security software.",
+      "shows": "adversaries may abuse the Windows service control manager to execute malicious commands or payloads",
+      "supported": true,
+      "used_by": "Dragon Breath"
+    }
+  ]
+}

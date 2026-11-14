@@ -1,0 +1,1053 @@
+
+============================================================================
+CTI PHASE-2 NORMALIZATION / VALIDATION / REPAIR PIPELINE
+============================================================================
+Reports           : 1
+Output            : H:\CTI-Phase2-v2\output
+Schema            : H:\CTI-Phase2-v2\schemas\stix_lite_schema.json
+ATT&CK            : H:\CTI-Phase2-v2\enterprise-attack-18.1.json
+Profile           : final (rag=multigran, reranker=BAAI/bge-reranker-base)
+RAG top_k         : 3
+stix2 mode        : thesis-compatible allow_custom=True
+Repair            : deterministic only
+
+============================================================================
+PROCESSING: ohiiho_turf_wars_diicot_ssh_botnet.txt
+============================================================================
+
+[1] Loading CTI report...
+[OK] Characters: 18223
+
+[2] Extracting entities...
+{
+  "domains": [
+    "research.ohiiho.com",
+    "VMHeaven.io",
+    "arhivehaceru.com",
+    "www.wiz.io",
+    "www.darktrace.com",
+    "thehackernews.com",
+    "hackread.com",
+    "attack.mitre.org"
+  ],
+  "ips": [
+    "176.65.132.24",
+    "45.156.87.99",
+    "45.153.34.71",
+    "192.109.200.237",
+    "45.156.87.253",
+    "45.156.87.0/24",
+    "45.153.34.0/24",
+    "176.65.132.0/24",
+    "192.109.200.0/24",
+    "176.65.139.0/24",
+    "47.253.0.0/16",
+    "47.253.138.43",
+    "171.244.0.0/16",
+    "171.244.38.3",
+    "45.88.67.94"
+  ],
+  "hashes": {
+    "md5": [],
+    "sha1": [],
+    "sha256": [
+      "640c817722a4cd22251fcff100fdba167b7dfff885f36b5f64f2d59c52514180",
+      "5d900d297bd3a299b9a1f22dfeef5fedb6192dce0f03f0494aff9c27a384fa70",
+      "3069a2807dba34d1411de1150161047080cf630c106b6c406166a89b649f809d"
+    ]
+  },
+  "registry_keys": [],
+  "file_names": [],
+  "defanged_forms": {
+    "arhivehaceru.com": [
+      "arhivehaceru[.]com"
+    ],
+    "176.65.132.24": [
+      "176.65.132[.]24"
+    ],
+    "45.156.87.99": [
+      "45.156.87[.]99"
+    ],
+    "45.153.34.71": [
+      "45.153.34[.]71"
+    ],
+    "192.109.200.237": [
+      "192.109.200[.]237"
+    ],
+    "45.156.87.253": [
+      "45.156.87[.]253"
+    ],
+    "45.156.87.0/24": [
+      "45.156.87[.]0/24"
+    ],
+    "45.153.34.0/24": [
+      "45.153.34[.]0/24"
+    ],
+    "176.65.132.0/24": [
+      "176.65.132[.]0/24"
+    ],
+    "192.109.200.0/24": [
+      "192.109.200[.]0/24"
+    ],
+    "176.65.139.0/24": [
+      "176.65.139[.]0/24"
+    ],
+    "47.253.0.0/16": [
+      "47.253.0[.]0/16"
+    ],
+    "47.253.138.43": [
+      "47.253.138[.]43"
+    ],
+    "171.244.0.0/16": [
+      "171.244.0[.]0/16"
+    ],
+    "171.244.38.3": [
+      "171.244.38[.]3"
+    ],
+    "45.88.67.94": [
+      "45.88.67[.]94"
+    ]
+  }
+}
+
+[3] Retrieving MITRE ATT&CK context (top_k=3)...
+[RAG] Loading embedding model...
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 2281.46it/s]
+[RAG] Loading Chroma DB...
+[RAG] Loading original MITRE ATT&CK objects...
+[RAG] Ready.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (257 > 256). Running this sequence through the model will result in indexing errors
+[RERANK] Loading cross-encoder: BAAI/bge-reranker-base
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:  13%|█▎        | 26/201 [00:00<00:00, 220.98it/s]Loading weights:  24%|██▍       | 49/201 [00:00<00:01, 148.52it/s]Loading weights:  35%|███▍      | 70/201 [00:00<00:00, 166.50it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 419.21it/s]
+
+========== RAG CONTEXT ==========
+[RAG GROUNDING RULES]
+ATT&CK entries below are retrieval CANDIDATES; similarity is not evidence.
+Create an attack-pattern only if the ORIGINAL CTI REPORT itself shows the behaviour. Never create threat actors, malware, tools or campaigns from this context.
+via=direct: the report text matched the technique's own definition. via=relationship: it matched an ATT&CK procedure example that uses the technique (weaker, contextual). source_name is masked on purpose.
+
+[ATTACK PATTERNS]
+{"type":"attack-pattern","technique_id":"T1098","name":"Account Manipulation","via":"direct","matched_chunk":82,"matched_field":"name","similarity":0.998,"evidence":"MITRE ATT&CK T1098.004, Account Manipulation: https://attack.mitre.org/techniques/T1098/004/.","definition":"Adversaries may manipulate accounts to maintain and/or elevate access to victim systems."}
+{"type":"attack-pattern","technique_id":"T1496","name":"Resource Hijacking","via":"direct","matched_chunk":82,"matched_field":"name","similarity":0.996,"evidence":"MITRE ATT&CK T1496, Resource Hijacking: https://attack.mitre.org/techniques/T1496/.","definition":"Adversaries may leverage the resources of co-opted systems to complete resource-intensive tasks, which may impact system and/or hosted service availability."}
+{"type":"attack-pattern","technique_id":"T1587.001","name":"Malware","via":"both","matched_chunk":9,"matched_field":"name","similarity":0.98,"evidence":"It is the eviction script: a compact map of the malware ecosystem already present on internet-exposed servers — `Opera`, `xmrig`, `cnrig`, `java`,...","definition":"Adversaries may develop malware and malware components that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1588.001","name":"Malware","via":"both","matched_chunk":9,"matched_field":"name","similarity":0.98,"evidence":"It is the eviction script: a compact map of the malware ecosystem already present on internet-exposed servers — `Opera`, `xmrig`, `cnrig`, `java`,...","definition":"Adversaries may buy, steal, or download malware that can be used during targeting. Malicious software can include payloads, droppers, post-compromise tools, backdoors, packers, and C2 protocols."}
+{"type":"attack-pattern","technique_id":"T1583.005","name":"Botnet","via":"direct","matched_chunk":7,"matched_field":"name","similarity":0.93,"evidence":"A botnet that exposes its competitors through its own eviction logic.","definition":"Adversaries may buy, lease, or rent a network of compromised systems that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1584.005","name":"Botnet","via":"direct","matched_chunk":7,"matched_field":"name","similarity":0.93,"evidence":"A botnet that exposes its competitors through its own eviction logic.","definition":"Adversaries may compromise numerous third-party systems to form a botnet that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1021.004","name":"SSH","via":"direct","matched_chunk":37,"matched_field":"name","similarity":0.854,"evidence":"### Stage 1 — SSH brute force","definition":"Adversaries may use Valid Accounts to log into remote machines using Secure Shell (SSH). The adversary may then perform actions as the logged-on user."}
+{"type":"attack-pattern","technique_id":"T1110","name":"Brute Force","via":"both","matched_chunk":37,"matched_field":"name","similarity":0.84,"evidence":"### Stage 1 — SSH brute force","definition":"Adversaries may use brute force techniques to gain access to accounts when passwords are unknown or when password hashes are obtained."}
+{"type":"attack-pattern","technique_id":"T1590.005","name":"IP Addresses","via":"direct","matched_chunk":74,"matched_field":"name","similarity":0.779,"evidence":"`176.65.139[.]0/24` | ASN / IP ranges | 2026 campaign infrastructure | | `47.253.138[.]43` (Alibaba HKG), `171.244.38[.]3` (ISP-hosted) | IPs | Out-of-AS...","definition":"Adversaries may gather the victim's IP addresses that can be used during targeting. Public IP addresses may be allocated to organizations by block, or a range of sequential addresses."}
+{"type":"attack-pattern","technique_id":"T1098.004","name":"SSH Authorized Keys","via":"direct","matched_chunk":47,"matched_field":"name","similarity":0.768,"evidence":"Observed patterns: ```text contains: chattr -iae + /var/tmp/.update-logs contains: chattr -iae + ~/.ssh/authorized_keys contains: rm -rf + /dev/shm/rete...","definition":"Adversaries may modify the SSH authorized_keys file to maintain persistence on a victim host."}
+{"type":"attack-pattern","technique_id":"T1070.003","name":"Clear Command History","via":"direct","matched_chunk":73,"matched_field":"description","similarity":0.74,"evidence":"...Diicot install | | `./[8-alnum] [8-alnum] >/dev/null 2>&1 & disown` | Execution pattern | Loader launch | | `history -c; rm -rf .bash_history ~/.bash_history` |...","definition":"In addition to clearing system logs, an adversary may clear the command history of a compromised account to conceal the actions undertaken during an intrusion."}
+{"type":"attack-pattern","technique_id":"T1496.001","name":"Compute Hijacking","via":"both","matched_chunk":82,"matched_field":"name","similarity":0.64,"evidence":"MITRE ATT&CK T1496, Resource Hijacking: https://attack.mitre.org/techniques/T1496/.","definition":"Adversaries may leverage the compute resources of co-opted systems to complete resource-intensive tasks, which may impact system and/or hosted service availability."}
+{"type":"attack-pattern","technique_id":"T1070.006","name":"Timestomp","via":"direct","matched_chunk":3,"matched_field":"name","similarity":0.598,"evidence":"**Observation window:** 2026-04-30 00:36 UTC – 2026-05-02 11:16 UTC.","definition":"Adversaries may modify file time attributes to hide new files or changes to existing files."}
+{"type":"attack-pattern","technique_id":"T1589.001","name":"Credentials","via":"direct","matched_chunk":20,"matched_field":"name","similarity":0.572,"evidence":"The credential pairs cycled match the standard top-100 SSH brute-force wordlists circulated in commodity-bot ecosystems (no targeting indicators observed; the...","definition":"Adversaries may gather credentials that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1543.004","name":"Launch Daemon","via":"direct","matched_chunk":52,"matched_field":"name","similarity":0.523,"evidence":"### Stage 4 — Loader and payload daemonization Observed launch shape:","definition":"Adversaries may create or modify Launch Daemons to execute malicious payloads as part of persistence."}
+{"type":"attack-pattern","technique_id":"T1563.001","name":"SSH Hijacking","via":"relationship","matched_chunk":81,"matched_field":"relationship.description","similarity":0.998,"evidence":"The Hacker News, “Outlaw Group Uses SSH Brute-Force to Deploy Cryptojacking Malware,” April 2025:...","definition":"Adversaries may hijack a legitimate user's SSH session to move laterally within an environment. Secure Shell (SSH) is a standard means of remote access on Linux and macOS systems."}
+{"type":"attack-pattern","technique_id":"T1543.003","name":"Windows Service","via":"relationship","matched_chunk":8,"matched_field":"relationship.description","similarity":0.995,"evidence":"...sensors observed a cryptomining botnet compromise internet-exposed servers already occupied by rival miners, remove rival implants, kill competing miners, and...","definition":"Adversaries may create or modify Windows services to repeatedly execute malicious payloads as part of persistence."}
+{"type":"attack-pattern","technique_id":"T1133","name":"External Remote Services","via":"relationship","matched_chunk":81,"matched_field":"relationship.description","similarity":0.99,"evidence":"Hackread, “Diicot Hackers Target SSH Servers with Brute-Force Malware,” 2024: https://hackread.com/diicot-hackers-ssh-servers-brute-force-malware/.","definition":"Adversaries may leverage external-facing remote services to initially access and/or persist within a network."}
+{"type":"attack-pattern","technique_id":"T1059.003","name":"Windows Command Shell","via":"relationship","matched_chunk":9,"matched_field":"relationship.description","similarity":0.985,"evidence":"It is the eviction script: a compact map of the malware ecosystem already present on internet-exposed servers — `Opera`, `xmrig`, `cnrig`, `java`,...","definition":"Adversaries may abuse the Windows command shell for execution. The Windows command shell (cmd) is the primary command prompt on Windows systems."}
+{"type":"attack-pattern","technique_id":"T1057","name":"Process Discovery","via":"relationship","matched_chunk":8,"matched_field":"relationship.description","similarity":0.97,"evidence":"...sensors observed a cryptomining botnet compromise internet-exposed servers already occupied by rival miners, remove rival implants, kill competing miners, and...","definition":"Adversaries may attempt to get information about running processes on a system."}
+{"type":"attack-pattern","technique_id":"T1074.001","name":"Local Data Staging","via":"relationship","matched_chunk":44,"matched_field":"relationship.description","similarity":0.966,"evidence":"The report says the 31/75 detection on `/tmp/cache` is consistent with a sample that has circulated long enough for AV vendors to triage but not long enough for...","definition":"Adversaries may stage collected data in a central location or directory on the local system prior to Exfiltration."}
+{"type":"attack-pattern","technique_id":"T1027.002","name":"Software Packing","via":"relationship","matched_chunk":15,"matched_field":"relationship.description","similarity":0.952,"evidence":"The third binary in the loader/payload pair (`3069a28...`) has not been indexed in any public malware database as of the report date; it may represent a variant...","definition":"Adversaries may perform software packing or virtual machine software protection to conceal their code. Software packing is a method of compressing or encrypting an executable."}
+{"type":"attack-pattern","technique_id":"T1569.002","name":"Service Execution","via":"relationship","matched_chunk":17,"matched_field":"relationship.description","similarity":0.942,"evidence":"Every successful deployment followed the same shape: authenticate, upload `/tmp/cache`, remove competing malware, drop a loader/payload pair into `/var/tmp/`,...","definition":"Adversaries may abuse the Windows service control manager to execute malicious commands or payloads."}
+{"type":"attack-pattern","technique_id":"T1070","name":"Indicator Removal","via":"relationship","matched_chunk":17,"matched_field":"relationship.description","similarity":0.921,"evidence":"Every successful deployment followed the same shape: authenticate, upload `/tmp/cache`, remove competing malware, drop a loader/payload pair into `/var/tmp/`,...","definition":"Adversaries may delete or modify artifacts generated within systems to remove evidence of their presence or hinder defenses."}
+{"type":"attack-pattern","technique_id":"T1083","name":"File and Directory Discovery","via":"relationship","matched_chunk":80,"matched_field":"relationship.description","similarity":0.911,"evidence":"Wiz Research, “Diicot: An Emerging Romanian Threat Actor,” December 2024: https://www.wiz.io/blog/diicot-threat-group-malware-campaign.","definition":"Adversaries may enumerate files and directories or may search in specific locations of a host or network share for certain information within a file system."}
+{"type":"attack-pattern","technique_id":"T1552.003","name":"Shell History","via":"relationship","matched_chunk":73,"matched_field":"relationship.description","similarity":0.859,"evidence":"...Diicot install | | `./[8-alnum] [8-alnum] >/dev/null 2>&1 & disown` | Execution pattern | Loader launch | | `history -c; rm -rf .bash_history ~/.bash_history` |...","definition":"Adversaries may search the command history on compromised systems for insecurely stored credentials."}
+{"type":"attack-pattern","technique_id":"T1027.005","name":"Indicator Removal from Tools","via":"relationship","matched_chunk":71,"matched_field":"relationship.description","similarity":0.848,"evidence":"## Indicators of compromise","definition":"Adversaries may remove indicators from tools if they believe their malicious tool was detected, quarantined, or otherwise curtailed."}
+{"type":"attack-pattern","technique_id":"T1070.004","name":"File Deletion","via":"relationship","matched_chunk":17,"matched_field":"relationship.description","similarity":0.825,"evidence":"Every successful deployment followed the same shape: authenticate, upload `/tmp/cache`, remove competing malware, drop a loader/payload pair into `/var/tmp/`,...","definition":"Adversaries may delete files left behind by the actions of their intrusion activity."}
+{"type":"attack-pattern","technique_id":"T1553.002","name":"Code Signing","via":"relationship","matched_chunk":44,"matched_field":"relationship.description","similarity":0.82,"evidence":"The 6/75 loader detection is recent; the third payload is worth submitting to AV vendors because it did not appear in public malware databases at the time of...","definition":"Adversaries may create, acquire, or steal code signing materials to sign their malware or tools."}
+{"type":"attack-pattern","technique_id":"T1588.002","name":"Tool","via":"relationship","matched_chunk":48,"matched_field":"relationship.description","similarity":0.791,"evidence":"...toolchain artifacts; script evicts a prior install of the same family | | `xmrig`, `xmrig.1`, `.black` | XMRig variants | | `cnrig` | CNRig (a UPX’d XMRig fork)...","definition":"Adversaries may buy, steal, or download software tools that can be used during targeting. Tools can be open or closed source, free or commercial."}
+{"type":"attack-pattern","technique_id":"T1110.001","name":"Password Guessing","via":"relationship","matched_chunk":20,"matched_field":"relationship.description","similarity":0.76,"evidence":"...pairs cycled match the standard top-100 SSH brute-force wordlists circulated in commodity-bot ecosystems (no targeting indicators observed; the same lists hit...","definition":"Adversaries with no prior knowledge of legitimate credentials within the system or environment may guess passwords to attempt access to accounts."}
+{"type":"attack-pattern","technique_id":"T1016","name":"System Network Configuration Discovery","via":"relationship","matched_chunk":34,"matched_field":"relationship.description","similarity":0.636,"evidence":"The operator has rotated hosting while keeping the same toolchain — a strong signal that public attribution succeeded only in burning IPs, not in disrupting...","definition":"Adversaries may look for details about the network configuration and settings, such as IP and/or MAC addresses, of systems they access or through information discovery of remote systems."}
+{"type":"attack-pattern","technique_id":"T1071","name":"Application Layer Protocol","via":"relationship","matched_chunk":68,"matched_field":"relationship.description","similarity":0.587,"evidence":"Static analysis of the loader is ongoing; C2 details may follow in a separate post.","definition":"Adversaries may communicate using OSI application layer protocols to avoid detection/network filtering by blending in with existing traffic."}
+{"type":"attack-pattern","technique_id":"T1564","name":"Hide Artifacts","via":"relationship","matched_chunk":47,"matched_field":"relationship.description","similarity":0.544,"evidence":"Observed patterns: ```text contains: chattr -iae + /var/tmp/.update-logs contains: chattr -iae + ~/.ssh/authorized_keys contains: rm -rf + /dev/shm/rete...","definition":"Adversaries may attempt to hide artifacts associated with their behaviors to evade detection."}
+{"type":"attack-pattern","technique_id":"T1574.001","name":"DLL","via":"relationship","matched_chunk":15,"matched_field":"relationship.description","similarity":0.525,"evidence":"The third binary in the loader/payload pair (`3069a28...`) has not been indexed in any public malware database as of the report date; it may represent a variant...","definition":"Adversaries may abuse dynamic-link library files (DLLs) in order to achieve persistence, escalate privileges, and evade defenses."}
+{"type":"attack-pattern","technique_id":"T1082","name":"System Information Discovery","via":"relationship","matched_chunk":13,"matched_field":"relationship.description","similarity":0.512,"evidence":"...a Romanian-origin threat actor documented by Wiz Research (December 2024), Darktrace, and The Hacker News / Kaspersky (April 2025) under the overlapping name...","definition":"An adversary may attempt to get detailed information about the operating system and hardware, including version, patches, hotfixes, service packs, and architecture."}
+
+[RELATIONSHIPS]
+[]
+
+[4] Generating INITIAL STIX draft...
+[EXTRACT] ATT&CK candidates=36 | batch_size=5 | batches=8
+[LLM] metadata extraction | prompt_chars=21897
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 21897 characters (~5475 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=188
+[OLLAMA] streaming... elapsed=60s | received_chars=361
+[OLLAMA] streaming... elapsed=90s | received_chars=531
+[OLLAMA] streaming... elapsed=120s | received_chars=655
+[OLLAMA] streaming... elapsed=150s | received_chars=800
+[OLLAMA] streaming... elapsed=181s | received_chars=940
+[OLLAMA] streaming... elapsed=211s | received_chars=1090
+[OLLAMA] streaming... elapsed=241s | received_chars=1208
+[OLLAMA] streaming... elapsed=271s | received_chars=1316
+[OLLAMA] streaming... elapsed=301s | received_chars=1449
+[OLLAMA] streaming... elapsed=331s | received_chars=1687
+[OLLAMA] streaming... elapsed=362s | received_chars=1967
+[OLLAMA] streaming... elapsed=392s | received_chars=2232
+[OLLAMA] streaming... elapsed=422s | received_chars=2491
+[OLLAMA] streaming... elapsed=452s | received_chars=2681
+[OLLAMA] streaming... elapsed=482s | received_chars=2890
+[OLLAMA] streaming... elapsed=512s | received_chars=3064
+[OLLAMA] streaming... elapsed=542s | received_chars=3292
+[OLLAMA] streaming... elapsed=573s | received_chars=3468
+[OLLAMA] streaming... elapsed=603s | received_chars=3679
+[OLLAMA] streaming... elapsed=633s | received_chars=3863
+[OLLAMA] streaming... elapsed=663s | received_chars=4039
+[OLLAMA] streaming... elapsed=693s | received_chars=4272
+[OLLAMA] streaming... elapsed=723s | received_chars=4453
+[OLLAMA] streaming... elapsed=753s | received_chars=4660
+[OLLAMA] streaming... elapsed=784s | received_chars=4872
+[OLLAMA] streaming... elapsed=814s | received_chars=5004
+[OLLAMA] streaming... elapsed=845s | received_chars=5137
+[OLLAMA] streaming... elapsed=875s | received_chars=5273
+[OLLAMA] streaming... elapsed=905s | received_chars=5388
+[OLLAMA] prompt_tokens=6481 | generated_tokens=2452 | done_reason=stop
+[OLLAMA] total=1295.2s (model load 20.4s) | prompt 356.1s @ 18 tok/s | generation 918.6s @ 2.7 tok/s
+[OLLAMA] stream_chunks=2452 | stream_elapsed=918.66s
+[META] accepted: malware=3 actors=0 campaigns=0 iocs=18 links=0
+[LLM] ATT&CK batch 1/8 attempt 1/2 candidates=5 | prompt_chars=25592
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 25592 characters (~6399 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=339
+[OLLAMA] streaming... elapsed=60s | received_chars=697
+[OLLAMA] streaming... elapsed=90s | received_chars=1017
+[OLLAMA] streaming... elapsed=120s | received_chars=1328
+[OLLAMA] prompt_tokens=7166 | generated_tokens=416 | done_reason=stop
+[OLLAMA] total=543.2s (model load 0.0s) | prompt 395.0s @ 18 tok/s | generation 147.9s @ 2.8 tok/s
+[OLLAMA] stream_chunks=416 | stream_elapsed=147.98s
+[ATT&CK] batch 1/8 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 2/8 attempt 1/2 candidates=5 | prompt_chars=25530
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 25530 characters (~6383 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=352
+[OLLAMA] streaming... elapsed=60s | received_chars=644
+[OLLAMA] streaming... elapsed=90s | received_chars=991
+[OLLAMA] streaming... elapsed=120s | received_chars=1145
+[OLLAMA] streaming... elapsed=150s | received_chars=1472
+[OLLAMA] streaming... elapsed=181s | received_chars=1756
+[OLLAMA] prompt_tokens=7182 | generated_tokens=532 | done_reason=stop
+[OLLAMA] total=552.8s (model load 0.0s) | prompt 363.0s @ 20 tok/s | generation 189.4s @ 2.8 tok/s
+[OLLAMA] stream_chunks=532 | stream_elapsed=189.42s
+[ATT&CK] batch 2/8 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 3/8 attempt 1/2 candidates=5 | prompt_chars=25591
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 25591 characters (~6398 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=257
+[OLLAMA] streaming... elapsed=60s | received_chars=477
+[OLLAMA] streaming... elapsed=90s | received_chars=715
+[OLLAMA] streaming... elapsed=120s | received_chars=932
+[OLLAMA] prompt_tokens=7185 | generated_tokens=305 | done_reason=stop
+[OLLAMA] total=484.7s (model load 0.0s) | prompt 363.1s @ 20 tok/s | generation 121.1s @ 2.5 tok/s
+[OLLAMA] stream_chunks=305 | stream_elapsed=121.27s
+[ATT&CK] batch 3/8 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 4/8 attempt 1/2 candidates=5 | prompt_chars=25935
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 25935 characters (~6484 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=273
+[OLLAMA] streaming... elapsed=60s | received_chars=572
+[OLLAMA] streaming... elapsed=90s | received_chars=850
+[OLLAMA] streaming... elapsed=121s | received_chars=1121
+[OLLAMA] streaming... elapsed=151s | received_chars=1406
+[OLLAMA] streaming... elapsed=181s | received_chars=1808
+[OLLAMA] prompt_tokens=7188 | generated_tokens=477 | done_reason=stop
+[OLLAMA] total=553.7s (model load 0.0s) | prompt 365.2s @ 20 tok/s | generation 188.1s @ 2.5 tok/s
+[OLLAMA] stream_chunks=477 | stream_elapsed=188.2s
+[ATT&CK] batch 4/8 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 5/8 attempt 1/2 candidates=5 | prompt_chars=26049
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 26049 characters (~6513 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=286
+[OLLAMA] streaming... elapsed=60s | received_chars=541
+[OLLAMA] streaming... elapsed=90s | received_chars=788
+[OLLAMA] streaming... elapsed=120s | received_chars=1170
+[OLLAMA] streaming... elapsed=150s | received_chars=1519
+[OLLAMA] streaming... elapsed=181s | received_chars=1824
+[OLLAMA] prompt_tokens=7201 | generated_tokens=489 | done_reason=stop
+[OLLAMA] total=566.2s (model load 0.0s) | prompt 365.5s @ 20 tok/s | generation 200.4s @ 2.4 tok/s
+[OLLAMA] stream_chunks=489 | stream_elapsed=200.53s
+[ATT&CK] batch 5/8 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 6/8 attempt 1/2 candidates=5 | prompt_chars=25823
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 25823 characters (~6456 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=253
+[OLLAMA] streaming... elapsed=60s | received_chars=459
+[OLLAMA] streaming... elapsed=90s | received_chars=701
+[OLLAMA] streaming... elapsed=121s | received_chars=990
+[OLLAMA] prompt_tokens=7205 | generated_tokens=310 | done_reason=stop
+[OLLAMA] total=490.5s (model load 0.0s) | prompt 366.4s @ 20 tok/s | generation 123.6s @ 2.5 tok/s
+[OLLAMA] stream_chunks=310 | stream_elapsed=123.75s
+[ATT&CK] batch 6/8 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 7/8 attempt 1/2 candidates=5 | prompt_chars=26007
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 26007 characters (~6502 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=307
+[OLLAMA] streaming... elapsed=60s | received_chars=557
+[OLLAMA] streaming... elapsed=90s | received_chars=900
+[OLLAMA] streaming... elapsed=121s | received_chars=1142
+[OLLAMA] streaming... elapsed=151s | received_chars=1413
+[OLLAMA] prompt_tokens=7177 | generated_tokens=456 | done_reason=stop
+[OLLAMA] total=547.6s (model load 0.0s) | prompt 367.7s @ 20 tok/s | generation 178.8s @ 2.6 tok/s
+[OLLAMA] stream_chunks=456 | stream_elapsed=178.88s
+[ATT&CK] batch 7/8 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 8/8 attempt 1/2 candidates=1 | prompt_chars=24000
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 24000 characters (~6001 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=348
+[OLLAMA] prompt_tokens=6703 | generated_tokens=87 | done_reason=stop
+[OLLAMA] total=365.0s (model load 0.0s) | prompt 332.5s @ 20 tok/s | generation 32.2s @ 2.7 tok/s
+[OLLAMA] stream_chunks=87 | stream_elapsed=32.23s
+[ATT&CK] batch 8/8 attempt 1: accepted=1/1 | remaining=0
+[OK] extraction details saved: output\ohiiho_turf_wars_diicot_ssh_botnet_llm_debug\last_extraction.json
+[EXTRACT] ATT&CK evaluated=36/36 | model_supported=25 | accepted_supported=20
+[DRAFT] objects by type: attack-pattern=20, indicator=18, malware=3, relationship=3, report=1
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "640c817722a4cd22251fcff100fdba167b7dfff885f36b5f64f2d59c52514180", "belongs_to": "640c817722a4cd22251fcff100fdba167b7dfff885f36b5f64f2d59c52514180", "evidence": "The /tmp/cache miner has a 
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "5d900d297bd3a299b9a1f22dfeef5fedb6192dce0f03f0494aff9c27a384fa70", "belongs_to": "5d900d297bd3a299b9a1f22dfeef5fedb6192dce0f03f0494aff9c27a384fa70", "evidence": "The /var/tmp/<random8> load
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "3069a2807dba34d1411de1150161047080cf630c106b6c406166a89b649f809d", "belongs_to": "3069a2807dba34d1411de1150161047080cf630c106b6c406166a89b649f809d", "evidence": "The /var/tmp/<random8> payl
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "176.65.132.24", "belongs_to": "", "evidence": "The IP 176.65.132.24 is observed in the SSH brute-force attempts."}
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "45.156.87.99", "belongs_to": "", "evidence": "The IP 45.156.87.99 is observed in the SSH brute-force attempts."}
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "45.153.34.71", "belongs_to": "", "evidence": "The IP 45.153.34.71 is observed in the SSH brute-force attempts."}
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "192.109.200.237", "belongs_to": "", "evidence": "The IP 192.109.200.237 is observed in the SSH brute-force attempts."}
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "45.156.87.253", "belongs_to": "", "evidence": "The IP 45.156.87.253 is observed in the SSH brute-force attempts."}
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "45.156.87.0/24", "belongs_to": "", "evidence": "The IP range 45.156.87.0/24 is observed in the SSH brute-force attempts."}
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "45.153.34.0/24", "belongs_to": "", "evidence": "The IP range 45.153.34.0/24 is observed in the SSH brute-force attempts."}
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "176.65.132.0/24", "belongs_to": "", "evidence": "The IP range 176.65.132.0/24 is observed in the SSH brute-force attempts."}
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "192.109.200.0/24", "belongs_to": "", "evidence": "The IP range 192.109.200.0/24 is observed in the SSH brute-force attempts."}
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "176.65.139.0/24", "belongs_to": "", "evidence": "The IP range 176.65.139.0/24 is observed in the SSH brute-force attempts."}
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "47.253.0.0/16", "belongs_to": "", "evidence": "The IP range 47.253.0.0/16 is observed in the SSH brute-force attempts."}
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "47.253.138.43", "belongs_to": "", "evidence": "The IP 47.253.138.43 is observed in the SSH brute-force attempts."}
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "171.244.0.0/16", "belongs_to": "", "evidence": "The IP range 171.244.0.0/16 is observed in the SSH brute-force attempts."}
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "171.244.38.3", "belongs_to": "", "evidence": "The IP 171.244.38.3 is observed in the SSH brute-force attempts."}
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "45.88.67.94", "belongs_to": "", "evidence": "The IP 45.88.67.94 is observed in the SSH brute-force attempts."}
+[ADJUST] technique_decisions: technique kept; non-verbatim model evidence replaced with this candidate's exact grounded retrieval_evidence | {"technique_id": "T1098", "model_evidence": "Adversaries may manipulate accounts to maintain and/or elevate access to victim systems."}
+[ADJUST] technique_decisions: technique kept; non-verbatim model evidence replaced with this candidate's exact grounded retrieval_evidence | {"technique_id": "T1496", "model_evidence": "Adversaries may leverage the resources of co-opted systems to complete resource-intensive tasks, which may impact system and/or hosted service availability."}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1563.001", "original_evidence_words": 27}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1133", "original_evidence_words": 27}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1057", "original_evidence_words": 38}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1027.002", "original_evidence_words": 27}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1070", "original_evidence_words": 38}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1083", "original_evidence_words": 27}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1110.001", "original_evidence_words": 21}
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "scp -qt \"/tmp/cache\"", "belongs_to": "", "evidence": "The SCP upload signature is observed as scp -qt \"/tmp/cache\"."}
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "pkill Opera; rm -rf xmrig .diicot .black Opera", "belongs_to": "", "evidence": "The eviction script fingerprint is observed as pkill Opera; rm -rf xmrig .diicot .black Opera."}
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "chattr -iae /var/tmp/Documents/.diicot", "belongs_to": "", "evidence": "The immutable-attribute strip on prior Diicot install is observed as chattr -iae /var/tmp/Documents/.diicot."}
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "./[8-alnum] [8-alnum] >/dev/null 2>&1 & disown", "belongs_to": "", "evidence": "The loader launch pattern is observed as ./[8-alnum] [8-alnum] >/dev/null 2>&1 & disown."}
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "history -c; rm -rf .bash_history ~/.bash_history", "belongs_to": "", "evidence": "The post-install cleanup is observed as history -c; rm -rf .bash_history ~/.bash_history."}
+[REJECT] links: evidence is not a verbatim report passage | {"source": "640c817722a4cd22251fcff100fdba167b7dfff885f36b5f64f2d59c52514180", "relationship": "drops", "target": "5d900d297bd3a299b9a1f22dfeef5fedb6192dce0f03f0494aff9c27a384fa70", "evidence": "The /
+[REJECT] links: evidence is not a verbatim report passage | {"source": "5d900d297bd3a299b9a1f22dfeef5fedb6192dce0f03f0494aff9c27a384fa70", "relationship": "drops", "target": "3069a2807dba34d1411de1150161047080cf630c106b6c406166a89b649f809d", "evidence": "The /
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1590.005", "supported": true, "used_by": "", "evidence": "`176.65.139[.]0/24` | ASN / IP ranges | 2026 campaign infrastructure | | `47.253.138[.]43` (Alibaba HKG), `171.244.38[.]3` (ISP-hosted) | IPs |
+[REJECT] technique_decisions: evidence does not contain the literal utility/interpreter required by T1589.001 (Credentials) | {"technique_id": "T1589.001", "supported": true, "used_by": "", "evidence": "scp -qt \"/tmp/cache\""}
+[REJECT] technique_decisions: evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1070.004", "supported": true, "used_by": "", "evidence": "rm -rf + /dev/shm/rete*"}
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1588.002", "supported": true, "used_by": "", "evidence": "The 6/75 loader detection is recent; the third payload is worth submitting to AV vendors because it did not appear in public malware databases 
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1574.001", "supported": true, "used_by": "", "evidence": "The third binary in the loader/payload pair (`3069a28...`) has not been indexed in any public malware database as of the report date; it may re
+
+========== INITIAL STIX DRAFT ==========
+{
+  "type": "bundle",
+  "id": "bundle--tmp-0",
+  "spec_version": "2.1",
+  "objects": [
+    {
+      "type": "report",
+      "id": "report--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "Turf Wars at Scale: Botnets Fighting for the Same Servers",
+      "published": "2026-10-17T09:15:35Z",
+      "report_types": [
+        "threat-report"
+      ],
+      "object_refs": []
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "640c817722a4cd22251fcff100fdba167b7dfff885f36b5f64f2d59c52514180",
+      "is_family": false
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-2",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "5d900d297bd3a299b9a1f22dfeef5fedb6192dce0f03f0494aff9c27a384fa70",
+      "is_family": false
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-3",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "3069a2807dba34d1411de1150161047080cf630c106b6c406166a89b649f809d",
+      "is_family": false
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "Account Manipulation",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1098",
+          "url": "https://attack.mitre.org/techniques/T1098/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-2",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "Resource Hijacking",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1496",
+          "url": "https://attack.mitre.org/techniques/T1496/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-3",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "Botnet",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1583.005",
+          "url": "https://attack.mitre.org/techniques/T1583/005/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-4",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "Botnet",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1584.005",
+          "url": "https://attack.mitre.org/techniques/T1584/005/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-5",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "SSH",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1021.004",
+          "url": "https://attack.mitre.org/techniques/T1021/004/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-6",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "Brute Force",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1110",
+          "url": "https://attack.mitre.org/techniques/T1110/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-7",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "SSH Authorized Keys",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1098.004",
+          "url": "https://attack.mitre.org/techniques/T1098/004/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-8",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "Clear Command History",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1070.003",
+          "url": "https://attack.mitre.org/techniques/T1070/003/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-9",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "Timestomp",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1070.006",
+          "url": "https://attack.mitre.org/techniques/T1070/006/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-10",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "Launch Daemon",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1543.004",
+          "url": "https://attack.mitre.org/techniques/T1543/004/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-11",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "SSH Hijacking",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1563.001",
+          "url": "https://attack.mitre.org/techniques/T1563/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-12",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "External Remote Services",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1133",
+          "url": "https://attack.mitre.org/techniques/T1133/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-13",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "Process Discovery",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1057",
+          "url": "https://attack.mitre.org/techniques/T1057/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-14",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "Local Data Staging",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1074.001",
+          "url": "https://attack.mitre.org/techniques/T1074/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-15",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "Software Packing",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1027.002",
+          "url": "https://attack.mitre.org/techniques/T1027/002/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-16",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "Indicator Removal",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1070",
+          "url": "https://attack.mitre.org/techniques/T1070/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-17",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "File and Directory Discovery",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1083",
+          "url": "https://attack.mitre.org/techniques/T1083/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-18",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "Shell History",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1552.003",
+          "url": "https://attack.mitre.org/techniques/T1552/003/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-19",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "Password Guessing",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1110.001",
+          "url": "https://attack.mitre.org/techniques/T1110/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-20",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "Hide Artifacts",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1564",
+          "url": "https://attack.mitre.org/techniques/T1564/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "file: 640c817722a4cd22251fcff100fdba167b7dfff885f36b5f64f2d59c52514180",
+      "pattern": "[file:hashes.'SHA-256' = '640c817722a4cd22251fcff100fdba167b7dfff885f36b5f64f2d59c52514180']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-17T09:15:35Z",
+      "indicator_types": [
+        "malicious-activity"
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-2",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "file: 5d900d297bd3a299b9a1f22dfeef5fedb6192dce0f03f0494aff9c27a384fa70",
+      "pattern": "[file:hashes.'SHA-256' = '5d900d297bd3a299b9a1f22dfeef5fedb6192dce0f03f0494aff9c27a384fa70']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-17T09:15:35Z",
+      "indicator_types": [
+        "malicious-activity"
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-3",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "file: 3069a2807dba34d1411de1150161047080cf630c106b6c406166a89b649f809d",
+      "pattern": "[file:hashes.'SHA-256' = '3069a2807dba34d1411de1150161047080cf630c106b6c406166a89b649f809d']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-17T09:15:35Z",
+      "indicator_types": [
+        "malicious-activity"
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-4",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "ipv4-addr: 176.65.132.24",
+      "pattern": "[ipv4-addr:value = '176.65.132.24']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-17T09:15:35Z",
+      "indicator_types": [
+        "malicious-activity"
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-5",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "ipv4-addr: 45.156.87.99",
+      "pattern": "[ipv4-addr:value = '45.156.87.99']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-17T09:15:35Z",
+      "indicator_types": [
+        "malicious-activity"
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-6",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "ipv4-addr: 45.153.34.71",
+      "pattern": "[ipv4-addr:value = '45.153.34.71']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-17T09:15:35Z",
+      "indicator_types": [
+        "malicious-activity"
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-7",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "ipv4-addr: 192.109.200.237",
+      "pattern": "[ipv4-addr:value = '192.109.200.237']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-17T09:15:35Z",
+      "indicator_types": [
+        "malicious-activity"
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-8",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "ipv4-addr: 45.156.87.253",
+      "pattern": "[ipv4-addr:value = '45.156.87.253']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-17T09:15:35Z",
+      "indicator_types": [
+        "malicious-activity"
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-9",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "ipv4-addr: 45.156.87.0/24",
+      "pattern": "[ipv4-addr:value = '45.156.87.0/24']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-17T09:15:35Z",
+      "indicator_types": [
+        "malicious-activity"
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-10",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "ipv4-addr: 45.153.34.0/24",
+      "pattern": "[ipv4-addr:value = '45.153.34.0/24']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-17T09:15:35Z",
+      "indicator_types": [
+        "malicious-activity"
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-11",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "ipv4-addr: 176.65.132.0/24",
+      "pattern": "[ipv4-addr:value = '176.65.132.0/24']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-17T09:15:35Z",
+      "indicator_types": [
+        "malicious-activity"
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-12",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "ipv4-addr: 192.109.200.0/24",
+      "pattern": "[ipv4-addr:value = '192.109.200.0/24']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-17T09:15:35Z",
+      "indicator_types": [
+        "malicious-activity"
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-13",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "ipv4-addr: 176.65.139.0/24",
+      "pattern": "[ipv4-addr:value = '176.65.139.0/24']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-17T09:15:35Z",
+      "indicator_types": [
+        "malicious-activity"
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-14",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "ipv4-addr: 47.253.0.0/16",
+      "pattern": "[ipv4-addr:value = '47.253.0.0/16']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-17T09:15:35Z",
+      "indicator_types": [
+        "malicious-activity"
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-15",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "ipv4-addr: 47.253.138.43",
+      "pattern": "[ipv4-addr:value = '47.253.138.43']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-17T09:15:35Z",
+      "indicator_types": [
+        "malicious-activity"
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-16",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "ipv4-addr: 171.244.0.0/16",
+      "pattern": "[ipv4-addr:value = '171.244.0.0/16']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-17T09:15:35Z",
+      "indicator_types": [
+        "malicious-activity"
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-17",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "ipv4-addr: 171.244.38.3",
+      "pattern": "[ipv4-addr:value = '171.244.38.3']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-17T09:15:35Z",
+      "indicator_types": [
+        "malicious-activity"
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-18",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "name": "ipv4-addr: 45.88.67.94",
+      "pattern": "[ipv4-addr:value = '45.88.67.94']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-17T09:15:35Z",
+      "indicator_types": [
+        "malicious-activity"
+      ]
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-1",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-2",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-2",
+      "target_ref": "malware--tmp-2"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-3",
+      "spec_version": "2.1",
+      "created": "2026-10-17T09:15:35Z",
+      "modified": "2026-10-17T09:15:35Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-3",
+      "target_ref": "malware--tmp-3"
+    }
+  ]
+}
+
+[5] Assigning deterministic UUIDv5 IDs and rewriting references...
+========== ID MAPPING ==========
+report--tmp-1 -> report--cd6bd358-33b0-519e-9f71-93ef53106c88 [replaced]
+malware--tmp-1 -> malware--427ef1b1-eec8-5127-a378-889a1c341310 [replaced]
+malware--tmp-2 -> malware--e3a8d492-4824-5bac-baee-d0a5c8edbff8 [replaced]
+malware--tmp-3 -> malware--0505e4cc-c767-5e89-8af2-61d003e0fc23 [replaced]
+attack-pattern--tmp-1 -> attack-pattern--271cf788-4b5f-5131-a3d2-4b510dca3f1d [replaced]
+attack-pattern--tmp-2 -> attack-pattern--2a4f5eb4-a17a-5e2a-8c96-e8bc172400a4 [replaced]
+attack-pattern--tmp-3 -> attack-pattern--c85f27b1-8fa9-5304-ba5f-270d8e450581 [replaced]
+attack-pattern--tmp-4 -> attack-pattern--f20682cb-1f10-565a-ae17-47a935633eda [replaced]
+attack-pattern--tmp-5 -> attack-pattern--d47864a9-4412-5f5f-a177-2db5da490d7a [replaced]
+attack-pattern--tmp-6 -> attack-pattern--e7236517-5cb2-5829-ad5c-46f13423d9ba [replaced]
+attack-pattern--tmp-7 -> attack-pattern--a818d07d-ec3f-5ab7-9c84-f8552af34081 [replaced]
+attack-pattern--tmp-8 -> attack-pattern--5bcbcc45-ea8a-5973-9857-491a0fb65603 [replaced]
+attack-pattern--tmp-9 -> attack-pattern--fb1c3fc1-9bdf-52d9-a621-2919c9ece365 [replaced]
+attack-pattern--tmp-10 -> attack-pattern--28d59a98-4d35-552d-b66a-8bdb4597841e [replaced]
+attack-pattern--tmp-11 -> attack-pattern--2437f540-ae5b-5c07-96db-f4c8db99b563 [replaced]
+attack-pattern--tmp-12 -> attack-pattern--394b3097-697a-534e-b19f-fb9c84698d69 [replaced]
+attack-pattern--tmp-13 -> attack-pattern--bd70cec6-b9fa-5a99-9928-eda603f8dd77 [replaced]
+attack-pattern--tmp-14 -> attack-pattern--30b788f2-bcbc-54ca-bc57-546d25b1ab15 [replaced]
+attack-pattern--tmp-15 -> attack-pattern--6cd5c230-4f0b-5c20-959b-7f142f0bc850 [replaced]
+attack-pattern--tmp-16 -> attack-pattern--635bc995-32c6-558a-8ec7-33e78d6accd1 [replaced]
+attack-pattern--tmp-17 -> attack-pattern--4553098d-d134-534d-ad5c-5e386a7b8229 [replaced]
+attack-pattern--tmp-18 -> attack-pattern--957aa3eb-a5a6-5d0d-bd8f-6bf1474a5056 [replaced]
+attack-pattern--tmp-19 -> attack-pattern--273c0af5-e75d-57d6-afe0-313490141152 [replaced]
+attack-pattern--tmp-20 -> attack-pattern--6626b241-8706-5921-bf34-9f562a44bc4b [replaced]
+indicator--tmp-1 -> indicator--889e0b1f-2f5b-5ed5-97bd-b49539c6206a [replaced]
+indicator--tmp-2 -> indicator--f3f7b962-7e72-5e41-b960-3d953b3b2373 [replaced]
+indicator--tmp-3 -> indicator--22923646-5ccf-51d5-a407-5907f9946d67 [replaced]
+indicator--tmp-4 -> indicator--bf40636c-1dbf-5029-8add-620d11becb5f [replaced]
+indicator--tmp-5 -> indicator--a28e7b2e-f135-5504-834f-9b073d4d2712 [replaced]
+indicator--tmp-6 -> indicator--f5d20ebf-742d-5d57-931a-1371a5085f46 [replaced]
+indicator--tmp-7 -> indicator--e6577ce2-28e3-50dc-bed3-1a271d2733e7 [replaced]
+indicator--tmp-8 -> indicator--526f4bbc-6030-57d5-a956-8d4c606f2c1f [replaced]
+indicator--tmp-9 -> indicator--994a8489-8ae4-55fd-9278-5c80b38f9723 [replaced]
+indicator--tmp-10 -> indicator--a1c05cb7-7d5e-5773-ba42-9573329bdb6b [replaced]
+indicator--tmp-11 -> indicator--33d7278e-1a68-547b-871a-05389d108184 [replaced]
+indicator--tmp-12 -> indicator--b9a5e0ba-4935-5115-8508-29d12f7c4182 [replaced]
+indicator--tmp-13 -> indicator--061589fa-20fa-5faf-8164-0d8a853802ce [replaced]
+indicator--tmp-14 -> indicator--f3d7f381-47e8-5052-96bc-ef558443cd54 [replaced]
+indicator--tmp-15 -> indicator--a6ce59c3-5913-594c-9fa5-ec62e7982743 [replaced]
+indicator--tmp-16 -> indicator--7f47cb81-4df5-5889-ae24-e6136d576dae [replaced]
+indicator--tmp-17 -> indicator--bba7e599-5fdb-54fe-acf9-7ef23d1d6c4d [replaced]
+indicator--tmp-18 -> indicator--a63e8b12-a142-5037-ad6f-ef1c6d3cef80 [replaced]
+relationship--tmp-1 -> relationship--849251a3-7f96-5c74-b0cb-c814211f8174 [replaced]
+relationship--tmp-2 -> relationship--779385b4-d231-5ac2-af22-1c2a3afb9258 [replaced]
+relationship--tmp-3 -> relationship--8841f18f-1e69-5b27-be9c-f0d32902d843 [replaced]
+
+[6] Running deterministic normalization/post-processing...
+Normalization changes:
+  [FIX] report--cd6bd358-33b0-519e-9f71-93ef53106c88: rebuilt object_refs with 44 non-report object IDs.
+
+[7] Running layered STIX validation...
+
+========== INITIAL VALIDATION ==========
+Overall       : VALID
+Golden Schema : PASS
+ID / Refs     : PASS
+Project Rules : PASS
+stix2 Library : PASS (allow_custom=True)
+Patterns      : PASS
+
+[8] Validation passed directly; finalizing STIX...
+[OK] VALID_DIRECT: H:\CTI-Phase2-v2\output\ohiiho_turf_wars_diicot_ssh_botnet_stix.json
+
+============================================================================
+PIPELINE SUMMARY
+============================================================================
+TOTAL REPORTS                 : 1
+VALID DIRECT                  : 1
+VALID REPAIRED                : 0
+  ├─ deterministic            : 0
+  └─ with LLM                 : 0
+INVALID FINAL                 : 0
+PIPELINE FAILED               : 0
+SUCCESSFUL OUTPUTS            : 1
+OVERALL SUCCESS RATE          : 100.00%
+VALIDATION SUCCESS RATE       : 100.00%
+[OK] Summary saved: H:\CTI-Phase2-v2\output\ohiiho_turf_wars_diicot_ssh_botnet_summary.json

@@ -1,0 +1,280 @@
+{
+  "report_id": "S02",
+  "source_file": "sample_loader/Gootkit Loader Actively Targets Australian Healthcare Industry.txt",
+  "title": "Gootkit loader against Australian healthcare (Trend Micro)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "SEO poisoning, JS/scheduled task/PowerShell chain, DLL side-loading of Cobalt Strike, discovery and credential access.",
+  "strict_gt": [
+    {
+      "technique_id": "T1608.006",
+      "name": "Stage Capabilities: SEO Poisoning",
+      "evidence": [
+        {
+          "text": "Gootkit leveraged SEO poisoning for its initial access",
+          "source_lines": [
+            3
+          ]
+        }
+      ],
+      "reason": "SEO poisoning."
+    },
+    {
+      "technique_id": "T1584.004",
+      "name": "Compromise Infrastructure: Server",
+      "evidence": [
+        {
+          "text": "look like legitimate WordPress sites that have been compromised and abused",
+          "source_lines": [
+            26
+          ]
+        }
+      ],
+      "reason": "Compromised WordPress sites host the lure."
+    },
+    {
+      "technique_id": "T1204.002",
+      "name": "User Execution: Malicious File",
+      "evidence": [
+        {
+          "text": "After the user downloads the malicious ZIP file and the JS inside it is executed",
+          "source_lines": [
+            34
+          ]
+        }
+      ],
+      "reason": "User runs the JS."
+    },
+    {
+      "technique_id": "T1059.007",
+      "name": "Command and Scripting Interpreter: JavaScript",
+      "evidence": [
+        {
+          "text": "The JS file registered in the scheduled task will be called by wscript.exe",
+          "source_lines": [
+            34
+          ]
+        }
+      ],
+      "reason": "JavaScript via wscript."
+    },
+    {
+      "technique_id": "T1053.005",
+      "name": "Scheduled Task/Job: Scheduled Task",
+      "evidence": [
+        {
+          "text": "The goal of the first stage of infection is to set a scheduled task for persistence.",
+          "source_lines": [
+            33
+          ]
+        }
+      ],
+      "reason": "Scheduled task."
+    },
+    {
+      "technique_id": "T1059.001",
+      "name": "Command and Scripting Interpreter: PowerShell",
+      "evidence": [
+        {
+          "text": "A process launched from a scheduled task runs a PowerShell script",
+          "source_lines": [
+            42
+          ]
+        }
+      ],
+      "reason": "PowerShell."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "retrieves files for subsequent engagement from the server",
+          "source_lines": [
+            42
+          ]
+        }
+      ],
+      "reason": "Downloads next stage."
+    },
+    {
+      "technique_id": "T1027",
+      "name": "Obfuscated Files or Information",
+      "evidence": [
+        {
+          "text": "this newly dropped JS file is also heavily obfuscated",
+          "source_lines": [
+            36
+          ]
+        }
+      ],
+      "reason": "Obfuscated JS."
+    },
+    {
+      "technique_id": "T1027.001",
+      "name": "Obfuscated Files or Information: Binary Padding",
+      "evidence": [
+        {
+          "text": "The large number of bytes is filled with a string of characters.",
+          "source_lines": [
+            37
+          ]
+        }
+      ],
+      "reason": "Padded 50 MB script."
+    },
+    {
+      "technique_id": "T1574.001",
+      "name": "Hijack Execution Flow: DLL",
+      "evidence": [
+        {
+          "text": "loads libvlc.dll with its function as a module related to Cobalt Strike with the DLL sideloading technique",
+          "source_lines": [
+            49
+          ]
+        }
+      ],
+      "reason": "DLL side-loading."
+    },
+    {
+      "technique_id": "T1036.005",
+      "name": "Masquerading: Match Legitimate Resource Name or Location",
+      "evidence": [
+        {
+          "text": "The file name msdtc.exe impersonates the name of a legitimate Windows component",
+          "source_lines": [
+            48
+          ]
+        }
+      ],
+      "reason": "Masquerades as msdtc.exe."
+    },
+    {
+      "technique_id": "T1036.003",
+      "name": "Masquerading: Rename Legitimate Utilities",
+      "evidence": [
+        {
+          "text": "msdtc.exe (renamed “VLC Media Player” and a legitimate file)",
+          "source_lines": [
+            15
+          ]
+        }
+      ],
+      "reason": "Renamed legitimate VLC binary."
+    },
+    {
+      "technique_id": "T1055",
+      "name": "Process Injection",
+      "evidence": [
+        {
+          "text": "became the host to malicious code execution through process injection",
+          "source_lines": [
+            53
+          ]
+        }
+      ],
+      "reason": "Process injection."
+    },
+    {
+      "technique_id": "T1087.002",
+      "name": "Account Discovery: Domain Account",
+      "evidence": [
+        {
+          "text": "PSHound.ps1: Detected as HackTool.PS1.BloodHound.C for SharpHound and executed via Cobalt Strike.",
+          "source_lines": [
+            59
+          ]
+        }
+      ],
+      "reason": "SharpHound AD enumeration."
+    },
+    {
+      "technique_id": "T1558.003",
+      "name": "Steal or Forge Kerberos Tickets: Kerberoasting",
+      "evidence": [
+        {
+          "text": "contains Kerberos hashes for several accounts",
+          "source_lines": [
+            65
+          ]
+        }
+      ],
+      "reason": "Kerberos ticket hashes dumped."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1189",
+      "name": "Drive-by Compromise",
+      "evidence": [
+        {
+          "text": "Sites that direct users to download malicious files due to SEO poisoning",
+          "source_lines": [
+            26
+          ]
+        }
+      ],
+      "reason": "User-initiated download, not a drive-by exploit."
+    },
+    {
+      "technique_id": "T1071.001",
+      "name": "Application Layer Protocol: Web Protocols",
+      "evidence": [
+        {
+          "text": "Thereafter, C&C access is performed from the PowerShell.",
+          "source_lines": [
+            40
+          ]
+        }
+      ],
+      "reason": "Web C2 implied by WordPress servers."
+    },
+    {
+      "technique_id": "T1046",
+      "name": "Network Service Discovery",
+      "evidence": [
+        {
+          "text": "Multiple outbound connections to internal machines toward ports 389, 445, and 3268",
+          "source_lines": [
+            61
+          ]
+        }
+      ],
+      "reason": "Port connections; scanning not stated."
+    },
+    {
+      "technique_id": "T1588.002",
+      "name": "Obtain Capabilities: Tool",
+      "evidence": [
+        {
+          "text": "manipulated it as a part of Cobalt Strike",
+          "source_lines": [
+            14
+          ]
+        }
+      ],
+      "reason": "Cobalt Strike use."
+    },
+    {
+      "technique_id": "T1482",
+      "name": "Domain Trust Discovery",
+      "evidence": [
+        {
+          "text": "Port 389, 3268: LDAP ports",
+          "source_lines": [
+            63
+          ]
+        }
+      ],
+      "reason": "LDAP/GC access; trust discovery not stated."
+    }
+  ]
+}

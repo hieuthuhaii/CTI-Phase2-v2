@@ -1,0 +1,386 @@
+{
+  "report_id": "S14",
+  "source_file": "sample_loader/Out_of_the_Sandbox_WikiLoader_Digs_Sophisticated_Evasion.txt",
+  "title": "WikiLoader (Proofpoint)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "TA544/TA551 campaigns; macro/OneNote/JS delivery, packed loader, syscalls, Wikipedia check, Discord stages.",
+  "strict_gt": [
+    {
+      "technique_id": "T1566.001",
+      "name": "Phishing: Spearphishing Attachment",
+      "evidence": [
+        {
+          "text": "Campaigns began with emails containing either Microsoft Excel attachments, Microsoft OneNote attachments, or PDF attachments.",
+          "source_lines": [
+            12
+          ]
+        }
+      ],
+      "reason": "Phishing attachments."
+    },
+    {
+      "technique_id": "T1059.005",
+      "name": "Command and Scripting Interpreter: Visual Basic",
+      "evidence": [
+        {
+          "text": "The Microsoft Excel attachments contained characteristic VBA macros which, if enabled by the recipient, would download and execute",
+          "source_lines": [
+            14
+          ]
+        }
+      ],
+      "reason": "VBA macros."
+    },
+    {
+      "technique_id": "T1204.002",
+      "name": "User Execution: Malicious File",
+      "evidence": [
+        {
+          "text": "The Microsoft Excel attachments contained characteristic VBA macros which, if enabled by the recipient, would download and execute",
+          "source_lines": [
+            14
+          ]
+        },
+        {
+          "text": "If the JavaScript was executed by the recipient",
+          "source_lines": [
+            20
+          ]
+        }
+      ],
+      "reason": "Recipient runs the content."
+    },
+    {
+      "technique_id": "T1059.007",
+      "name": "Command and Scripting Interpreter: JavaScript",
+      "evidence": [
+        {
+          "text": "If the JavaScript was executed by the recipient, it led to the download and execution of the packed downloader, WikiLoader.",
+          "source_lines": [
+            20
+          ]
+        }
+      ],
+      "reason": "JavaScript stage."
+    },
+    {
+      "technique_id": "T1059.003",
+      "name": "Command and Scripting Interpreter: Windows Command Shell",
+      "evidence": [
+        {
+          "text": "The OneNote attachments contained a hidden CMD file behind an",
+          "source_lines": [
+            19
+          ]
+        }
+      ],
+      "reason": "CMD file in OneNote."
+    },
+    {
+      "technique_id": "T1656",
+      "name": "Impersonation",
+      "evidence": [
+        {
+          "text": "which began with emails containing a Microsoft Excel attachment spoofing the Italian Revenue Agency",
+          "source_lines": [
+            14
+          ]
+        },
+        {
+          "text": "The campaign spoofed an Italian courier service",
+          "source_lines": [
+            16
+          ]
+        }
+      ],
+      "reason": "Impersonation of agency / courier."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "would download and execute a new unidentified downloader",
+          "source_lines": [
+            14
+          ]
+        },
+        {
+          "text": "would lead to the installation of WikiLoader which subsequently downloaded Ursnif",
+          "source_lines": [
+            16
+          ]
+        }
+      ],
+      "reason": "Stages downloaded."
+    },
+    {
+      "technique_id": "T1027.002",
+      "name": "Obfuscated Files or Information: Software Packing",
+      "evidence": [
+        {
+          "text": "it led to the download and execution of the packed downloader, WikiLoader",
+          "source_lines": [
+            20
+          ]
+        },
+        {
+          "text": "Stage 1 is the packed DLL.",
+          "source_lines": [
+            27
+          ]
+        }
+      ],
+      "reason": "Packed loader."
+    },
+    {
+      "technique_id": "T1027",
+      "name": "Obfuscated Files or Information",
+      "evidence": [
+        {
+          "text": "The first stage of WikiLoader is highly obfuscated.",
+          "source_lines": [
+            29
+          ]
+        },
+        {
+          "text": "WikiLoader obfuscates its control flow",
+          "source_lines": [
+            31
+          ]
+        }
+      ],
+      "reason": "Control-flow obfuscation."
+    },
+    {
+      "technique_id": "T1106",
+      "name": "Native API",
+      "evidence": [
+        {
+          "text": "WikiLoader also uses indirect syscalls in an attempt to evade endpoint detection and response (EDR) solutions and sandbox hooks",
+          "source_lines": [
+            29
+          ]
+        }
+      ],
+      "reason": "Indirect syscalls."
+    },
+    {
+      "technique_id": "T1622",
+      "name": "Debugger Evasion",
+      "evidence": [
+        {
+          "text": "a flag is passed to hide the thread from a debugger",
+          "source_lines": [
+            35
+          ]
+        }
+      ],
+      "reason": "Hides thread from debugger."
+    },
+    {
+      "technique_id": "T1140",
+      "name": "Deobfuscate/Decode Files or Information",
+      "evidence": [
+        {
+          "text": "which was decrypted earlier via a single byte XOR key",
+          "source_lines": [
+            37
+          ]
+        },
+        {
+          "text": "decrypts it via the XOR key and transfers execution",
+          "source_lines": [
+            40
+          ]
+        },
+        {
+          "text": "The strings in the following steps are decoded by skipping over every even character",
+          "source_lines": [
+            44
+          ]
+        }
+      ],
+      "reason": "Decryption / decoding of stages."
+    },
+    {
+      "technique_id": "T1497.001",
+      "name": "Virtualization/Sandbox Evasion: System Checks",
+      "evidence": [
+        {
+          "text": "The loader makes an HTTPS request to Wikipedia.com",
+          "source_lines": [
+            44
+          ]
+        },
+        {
+          "text": "If a valid response is returned, the malware terminates.",
+          "source_lines": [
+            44
+          ]
+        }
+      ],
+      "reason": "Connectivity / fake-DNS checks."
+    },
+    {
+      "technique_id": "T1497.003",
+      "name": "Virtualization/Sandbox Evasion: Time Based Checks",
+      "evidence": [
+        {
+          "text": "additional stalling mechanisms used in an attempt to evade automated analysis",
+          "source_lines": [
+            16
+          ]
+        },
+        {
+          "text": "Implemented more busy loops",
+          "source_lines": [
+            74
+          ]
+        }
+      ],
+      "reason": "Stalling loops."
+    },
+    {
+      "technique_id": "T1608.001",
+      "name": "Stage Capabilities: Upload Malware",
+      "evidence": [
+        {
+          "text": "Rather the actors uploaded the sample in any Discord chat and copied the link to the attachment.",
+          "source_lines": [
+            48
+          ]
+        }
+      ],
+      "reason": "Next stage hosted on Discord CDN."
+    },
+    {
+      "technique_id": "T1071.001",
+      "name": "Application Layer Protocol: Web Protocols",
+      "evidence": [
+        {
+          "text": "host information is gathered and sent via HTTP cookies",
+          "source_lines": [
+            61
+          ]
+        }
+      ],
+      "reason": "HTTP(S) C2."
+    },
+    {
+      "technique_id": "T1041",
+      "name": "Exfiltration Over C2 Channel",
+      "evidence": [
+        {
+          "text": "Cookies are exfiltrated from the loader which contain basic host information",
+          "source_lines": [
+            81
+          ]
+        }
+      ],
+      "reason": "Host info sent over C2."
+    },
+    {
+      "technique_id": "T1071.005",
+      "name": "Application Layer Protocol: Publish/Subscribe Protocols",
+      "evidence": [
+        {
+          "text": "The second filename is pulled via the MQTT protocol rather than reaching the compromised webhosts",
+          "source_lines": [
+            80
+          ]
+        }
+      ],
+      "reason": "MQTT."
+    },
+    {
+      "technique_id": "T1070.004",
+      "name": "Indicator Removal: File Deletion",
+      "evidence": [
+        {
+          "text": "Started deleting artifacts from file download",
+          "source_lines": [
+            76
+          ]
+        }
+      ],
+      "reason": "Deletes download artefacts."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1055.003",
+      "name": "Process Injection: Thread Execution Hijacking",
+      "evidence": [
+        {
+          "text": "uses a combination of NtGetContextThread and NtSetContextThread to modify the instruction pointer to point to the decrypted shellcode",
+          "source_lines": [
+            35
+          ]
+        }
+      ],
+      "reason": "Own thread, not another process."
+    },
+    {
+      "technique_id": "T1102.001",
+      "name": "Web Service: Dead Drop Resolver",
+      "evidence": [
+        {
+          "text": "The response page has a comment containing the string",
+          "source_lines": [
+            48
+          ]
+        }
+      ],
+      "reason": "Encoded path on compromised hosts."
+    },
+    {
+      "technique_id": "T1584.004",
+      "name": "Compromise Infrastructure: Server",
+      "evidence": [
+        {
+          "text": "it appeared as if these sites were compromised hosts",
+          "source_lines": [
+            61
+          ]
+        }
+      ],
+      "reason": "Hedged."
+    },
+    {
+      "technique_id": "T1082",
+      "name": "System Information Discovery",
+      "evidence": [
+        {
+          "text": "These cookies contain basic host information",
+          "source_lines": [
+            61
+          ]
+        }
+      ],
+      "reason": "Content not detailed."
+    },
+    {
+      "technique_id": "T1620",
+      "name": "Reflective Code Loading",
+      "evidence": [
+        {
+          "text": "Shellcode stages are written byte by byte via NtWriteVirtualMemory rather than a single pass",
+          "source_lines": [
+            83
+          ]
+        }
+      ],
+      "reason": "In-memory shellcode."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "report_name": "Dragon Breath Uses RONINGLOADER to Disable Security Tools and Deploy Gh0st RAT",
+  "malware": [{"name": "Gh0st RAT", "is_family": false}],
+  "threat_actors": [{"name": "Dragon Breath"}, {"name": "APT-Q-27"}, {"name": "Golden Eye"}],
+  "campaigns": [{"name": "Campaign Trio"}, {"name": "Campaign Chorus"}],
+  "iocs": [
+    {
+      "value": "https://thehackernews.com/2025/11/dragon-breath-uses-roningloader-to.html",
+      "belongs_to": "",
+      "evidence": "URL: https://thehackernews.com/2025/11/dragon-breath-uses-roningloader-to.html [Source: thehackernews]"
+    }
+  ],
+  "links": [
+    {
+      "source": "Dragon Breath",
+      "relationship": "uses",
+      "target": "RONINGLOADER",
+      "evidence": "\"The threat actor known as Dragon Breath has been observed making use of a multi-stage loader codenamed RONINGLOADER\""
+    },
+    {
+      "source": "Dragon Breath",
+      "relationship": "uses",
+      "target": "Gh0st RAT",
+      "evidence": "\"The malware then proceeds to terminate those identified processes. In the event the identified process is associated with Qihoo 360 Total Security (e.g., \"360tray.exe,\" \"360Safe.exe,\" or \"ZhuDongFangYu.exe\"), it takes a different approach. This step involves the following sequence of actions - Block all network communication by changing the firewall Inject shellcode into the process (vssvc.exe) associated with the Volume Shadow Copy (VSS) service, but not before granting itself the SeDebugPrivilege token Start the VSS service and get its process ID Inject shellcode into the VSS service process using the technique called PoolParty Load and make use of a signed driver named \u201collama.sys\u201d to terminate the three processes by means of a temporary service called \u201cxererre1\u201d Restore the firewall settings For other security processes, the loader directly writes the driver to disk and creates a temporary service called \u201collama\u201d to load the driver, perform process termination, and stop and delete the service. Once all security processes have been killed on the infected host, RONINGLOADER runs batch scripts to bypass User Account Control (UAC) and create firewall rules to block inbound and outbound connections associated with Qihoo 360 security software. The end goal of the loader is to inject a rogue DLL into \u201cregsvr32.exe,\u201d a legitimate Windows binary, to conceal its activity and launch a next-stage payload into another legitimate, high-privilege system process like \u201ctrustedinstaller.exe\u201d or \u201celevation_service.exe.\u201d The final malware deployed is a modified version of Gh0st RAT."
+    },
+    {
+      "source": "Campaign Trio",
+      "relationship": "uses",
+      "target": "Gh0st RAT",
+      "evidence": "\"The disclosure comes as Palo Alto Networks Unit 42 said it identified two interconnected malware campaigns that have employed \u201clarge-scale brand impersonation\u201d to deliver Gh0st RAT to Chinese-speaking users.\""
+    },
+    {
+      "source": "Campaign Chorus",
+      "relationship": "uses",
+      "target": "Gh0st RAT",
+      "evidence": "\"While the first campaign – named Campaign Trio – took place between February and March 2025 by mimicking i4tools, Youdao, and DeepSeek across over 2,000 domains, the second campaign, detected in May 2025, is said to have been more sophisticated, impersonating more than 40 applications, including QQ Music and Sogou browser. The second wave has been codenamed Campaign Chorus.\""
+    }
+  ]
+}

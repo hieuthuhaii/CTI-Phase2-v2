@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1132",
+      "evidence": "Its C&C used HTTPS requests with base64-encoded data: Figure 2.",
+      "shows": "data encoding to make C2 traffic more difficult to detect",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1583.001",
+      "evidence": "The following sections describe and compare the original campaigns observed by Proofpoint in 2019 to the June 2021 campaigns.",
+      "shows": "acquiring domains for use in campaigns",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1589.002",
+      "evidence": "On June 8, 2021, Proofpoint analysts observed a TA543 campaign spoofing UPS branding (Figure 10).",
+      "shows": "gathering email addresses for use in campaigns",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1114.001",
+      "evidence": "A typical campaign contains thousands of email messages and targets several hundred organizations.",
+      "shows": "targeting user email on local systems to collect sensitive information",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1543.003",
+      "evidence": "It sets up “registry run” persistence using a value name of “AppJSSLoader” and has similar style of system information beacon as the later .NET versions: Figure...",
+      "shows": "creating or modifying Windows services to execute malicious payloads",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

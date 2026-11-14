@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1518",
+      "evidence": "clears Windows Event logs, download and execute files from provided URLs",
+      "shows": "attempt to get a listing of security software, configurations, defensive tools, and sensors",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1036.005",
+      "evidence": "masquerading as legitimate like Google Chrome and Microsoft Teams",
+      "shows": "match or approximate the name or location of legitimate files, Registry keys, or other resources",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1195.002",
+      "evidence": "trojanized NSIS installers for trusted applications act as a launchpad",
+      "shows": "manipulate application software prior to receipt by a final consumer",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1027.010",
+      "evidence": "terminates those identified processes",
+      "shows": "obfuscate content during command execution",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1518.001",
+      "evidence": "scans a list of running processes for hard-coded antivirus-related solutions",
+      "shows": "attempt to get a listing of security software, configurations, defensive tools, and sensors",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

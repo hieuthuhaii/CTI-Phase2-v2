@@ -1,0 +1,202 @@
+{
+  "report_id": "S07",
+  "source_file": "sample_loader/r00264__phase_1__securitycom__spyder_loader_malware_seen_in_recent_campaign_targeting_organizations_in_hong_kong.txt",
+  "title": "Spyder Loader in Operation CuckooBees (Symantec)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "Technical loader analysis; campaign background from earlier reports is not labelled strict.",
+  "strict_gt": [
+    {
+      "technique_id": "T1218.011",
+      "name": "System Binary Proxy Execution: Rundll32",
+      "evidence": [
+        {
+          "text": "whenever an export is executed by rundll32.exe",
+          "source_lines": [
+            11
+          ]
+        }
+      ],
+      "reason": "Loader export run through rundll32."
+    },
+    {
+      "technique_id": "T1027.013",
+      "name": "Obfuscated Files or Information: Encrypted/Encoded File",
+      "evidence": [
+        {
+          "text": "the content of encrypted_blob is encrypted using the AES algorithm in Ciphertext Feedback (CFB) mode",
+          "source_lines": [
+            12
+          ]
+        }
+      ],
+      "reason": "Payload blobs stored AES-encrypted."
+    },
+    {
+      "technique_id": "T1480.001",
+      "name": "Execution Guardrails: Environmental Keying",
+      "evidence": [
+        {
+          "text": "The encryption key is based on the name of an affected computer per GetComputerNameW() API",
+          "source_lines": [
+            13
+          ]
+        }
+      ],
+      "reason": "Decryption key derived from the host name."
+    },
+    {
+      "technique_id": "T1140",
+      "name": "Deobfuscate/Decode Files or Information",
+      "evidence": [
+        {
+          "text": "a copy of record storing blob_id 2, but decrypting the content of field encrypted_blob",
+          "source_lines": [
+            20
+          ]
+        }
+      ],
+      "reason": "Loader decrypts the blobs."
+    },
+    {
+      "technique_id": "T1489",
+      "name": "Service Stop",
+      "evidence": [
+        {
+          "text": "Then it checks the status of service IKEEXT and stops the service, if running.",
+          "source_lines": [
+            23
+          ]
+        }
+      ],
+      "reason": "Stops the IKEEXT service."
+    },
+    {
+      "technique_id": "T1027",
+      "name": "Obfuscated Files or Information",
+      "evidence": [
+        {
+          "text": "ChaCha20 algorithm encryption is also used to obfuscate one of the strings",
+          "source_lines": [
+            27
+          ]
+        }
+      ],
+      "reason": "Encrypted string."
+    },
+    {
+      "technique_id": "T1070.004",
+      "name": "Indicator Removal: File Deletion",
+      "evidence": [
+        {
+          "text": "overwriting the content of the dropped wlbsctrl.dll file before deleting it",
+          "source_lines": [
+            27
+          ]
+        }
+      ],
+      "reason": "Deletes dropped artefacts."
+    },
+    {
+      "technique_id": "T1543.003",
+      "name": "Create or Modify System Process: Windows Service",
+      "evidence": [
+        {
+          "text": "creates and starts a service named GeneralManintenanceWork for a file named data.dat",
+          "source_lines": [
+            36
+          ]
+        }
+      ],
+      "reason": "Creates a Windows service."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1574.001",
+      "name": "Hijack Execution Flow: DLL",
+      "evidence": [
+        {
+          "text": "drops the decrypted content of blob_id 1 as the following file, before starting the service",
+          "source_lines": [
+            24
+          ]
+        }
+      ],
+      "reason": "wlbsctrl.dll planted for IKEEXT; loading by the service only implied."
+    },
+    {
+      "technique_id": "T1569.002",
+      "name": "System Services: Service Execution",
+      "evidence": [
+        {
+          "text": "drops the decrypted content of blob_id 1 as the following file, before starting the service",
+          "source_lines": [
+            24
+          ]
+        }
+      ],
+      "reason": "Service started to run the dropped DLL; implied."
+    },
+    {
+      "technique_id": "T1003.001",
+      "name": "OS Credential Dumping: LSASS Memory",
+      "evidence": [
+        {
+          "text": "We also saw Mimikatz being executed on victim networks",
+          "source_lines": [
+            36
+          ]
+        }
+      ],
+      "reason": "Mimikatz run; dumping not described."
+    },
+    {
+      "technique_id": "T1036.005",
+      "name": "Masquerading: Match Legitimate Resource Name or Location",
+      "evidence": [
+        {
+          "text": "It is a modified copy of sqlite3.dll, with the following malicious export added",
+          "source_lines": [
+            9
+          ]
+        }
+      ],
+      "reason": "Trojanised legitimate DLL name; masquerade implied."
+    },
+    {
+      "technique_id": "T1040",
+      "name": "Network Sniffing",
+      "evidence": [
+        {
+          "text": "Another sample installs and runs the below component of winpcap as a service",
+          "source_lines": [
+            37
+          ]
+        }
+      ],
+      "reason": "WinPcap installed; sniffing not described."
+    },
+    {
+      "technique_id": "T1082",
+      "name": "System Information Discovery",
+      "evidence": [
+        {
+          "text": "collecting information about corrupted devices",
+          "source_lines": [
+            4
+          ]
+        }
+      ],
+      "reason": "Quoted background from an earlier report."
+    }
+  ]
+}

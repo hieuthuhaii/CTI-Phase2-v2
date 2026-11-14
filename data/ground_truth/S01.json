@@ -1,0 +1,358 @@
+{
+  "report_id": "S01",
+  "source_file": "sample_loader/Batloader Malware Abuses Legitimate Tools, Uses Obfuscated JavaScript Files in Q4 2022 Attacks.txt",
+  "title": "Batloader / Water Minyades Q4 2022 (Trend Micro)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "Long capability report; malvertising, MSI/JS/Python stages, defence evasion.",
+  "strict_gt": [
+    {
+      "technique_id": "T1583.008",
+      "name": "Acquire Infrastructure: Malvertising",
+      "evidence": [
+        {
+          "text": "Water Minyades actors create malicious advertisements that abuse legitimate services such as Google Ads and Keitaro TDS.",
+          "source_lines": [
+            76
+          ]
+        }
+      ],
+      "reason": "Malvertising."
+    },
+    {
+      "technique_id": "T1608.006",
+      "name": "Stage Capabilities: SEO Poisoning",
+      "evidence": [
+        {
+          "text": "distributed Batloader using SEO poisoning techniques",
+          "source_lines": [
+            40
+          ]
+        }
+      ],
+      "reason": "SEO poisoning."
+    },
+    {
+      "technique_id": "T1204.002",
+      "name": "User Execution: Malicious File",
+      "evidence": [
+        {
+          "text": "Victims are lured into installing a malicious file from the fake website.",
+          "source_lines": [
+            77
+          ]
+        }
+      ],
+      "reason": "User runs the installer."
+    },
+    {
+      "technique_id": "T1027.001",
+      "name": "Obfuscated Files or Information: Binary Padding",
+      "evidence": [
+        {
+          "text": "Batloader is usually inflated to a very large size by being bundled to a legitimate installer file.",
+          "source_lines": [
+            11
+          ]
+        }
+      ],
+      "reason": "Binary padding / inflated size."
+    },
+    {
+      "technique_id": "T1082",
+      "name": "System Information Discovery",
+      "evidence": [
+        {
+          "text": "It checks for environment artifacts such as the user, computer name, and if it is domain-joined.",
+          "source_lines": [
+            12
+          ]
+        }
+      ],
+      "reason": "Host fingerprinting."
+    },
+    {
+      "technique_id": "T1033",
+      "name": "System Owner/User Discovery",
+      "evidence": [
+        {
+          "text": "It checks for environment artifacts such as the user, computer name, and if it is domain-joined.",
+          "source_lines": [
+            12
+          ]
+        }
+      ],
+      "reason": "User check."
+    },
+    {
+      "technique_id": "T1562.001",
+      "name": "Impair Defenses: Disable or Modify Tools",
+      "evidence": [
+        {
+          "text": "attempt to stop services related to security software, such as Windows Defender",
+          "source_lines": [
+            14
+          ]
+        }
+      ],
+      "reason": "Stops security software."
+    },
+    {
+      "technique_id": "T1553.002",
+      "name": "Subvert Trust Controls: Code Signing",
+      "evidence": [
+        {
+          "text": "acquiring legitimate digital signatures for the MSI files",
+          "source_lines": [
+            16
+          ]
+        }
+      ],
+      "reason": "Signed MSI files."
+    },
+    {
+      "technique_id": "T1027",
+      "name": "Obfuscated Files or Information",
+      "evidence": [
+        {
+          "text": "the malicious actors behind it have obfuscated the JavaScript files as an additional detection evasion measure",
+          "source_lines": [
+            99
+          ]
+        }
+      ],
+      "reason": "Script obfuscation."
+    },
+    {
+      "technique_id": "T1140",
+      "name": "Deobfuscate/Decode Files or Information",
+      "evidence": [
+        {
+          "text": "to elevate privileges and decrypt malicious payloads",
+          "source_lines": [
+            21
+          ]
+        }
+      ],
+      "reason": "Gpg4win decrypts payloads."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "will be downloaded by these scripts",
+          "source_lines": [
+            17
+          ]
+        }
+      ],
+      "reason": "Scripts download further components."
+    },
+    {
+      "technique_id": "T1218.007",
+      "name": "System Binary Proxy Execution: Msiexec",
+      "evidence": [
+        {
+          "text": "the first-stage payload of the campaign is usually an MSI file bundled with custom action scripts",
+          "source_lines": [
+            17
+          ]
+        }
+      ],
+      "reason": "Malicious MSI packages."
+    },
+    {
+      "technique_id": "T1218.005",
+      "name": "System Binary Proxy Execution: Mshta",
+      "evidence": [
+        {
+          "text": "These scripts can be executed by MSHTA.exe",
+          "source_lines": [
+            78
+          ]
+        }
+      ],
+      "reason": "Mshta proxy execution."
+    },
+    {
+      "technique_id": "T1059.001",
+      "name": "Command and Scripting Interpreter: PowerShell",
+      "evidence": [
+        {
+          "text": "abuse a legitimate installer file via a custom action PowerShell script",
+          "source_lines": [
+            89
+          ]
+        }
+      ],
+      "reason": "PowerShell custom action."
+    },
+    {
+      "technique_id": "T1059.003",
+      "name": "Command and Scripting Interpreter: Windows Command Shell",
+      "evidence": [
+        {
+          "text": "the custom action \"checkforupdate.bat\" will be executed",
+          "source_lines": [
+            93
+          ]
+        }
+      ],
+      "reason": "Batch script."
+    },
+    {
+      "technique_id": "T1059.007",
+      "name": "Command and Scripting Interpreter: JavaScript",
+      "evidence": [
+        {
+          "text": "Water Minyades actors switched to using JavaScript files instead of MSI files as the initial Batloader payload",
+          "source_lines": [
+            95
+          ]
+        }
+      ],
+      "reason": "JavaScript first stage."
+    },
+    {
+      "technique_id": "T1059.006",
+      "name": "Command and Scripting Interpreter: Python",
+      "evidence": [
+        {
+          "text": "the malicious file that it executed in the end is a Python script protected with PyArmor",
+          "source_lines": [
+            108
+          ]
+        }
+      ],
+      "reason": "Python script."
+    },
+    {
+      "technique_id": "T1036.005",
+      "name": "Masquerading: Match Legitimate Resource Name or Location",
+      "evidence": [
+        {
+          "text": "a trojanized Chat Mapper installer masquerading as an Anydesk.msi installer",
+          "source_lines": [
+            109
+          ]
+        }
+      ],
+      "reason": "Masquerades as AnyDesk installer."
+    },
+    {
+      "technique_id": "T1219",
+      "name": "Remote Access Tools",
+      "evidence": [
+        {
+          "text": "It can also drop legitimate remote management tools, such as Syncro and Atera.",
+          "source_lines": [
+            18
+          ]
+        }
+      ],
+      "reason": "Remote management tools."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1656",
+      "name": "Impersonation",
+      "evidence": [
+        {
+          "text": "Batloader usually arrives via malicious websites that impersonate legitimate software or applications.",
+          "source_lines": [
+            46
+          ]
+        }
+      ],
+      "reason": "Brand impersonation via fake sites."
+    },
+    {
+      "technique_id": "T1134",
+      "name": "Access Token Manipulation",
+      "evidence": [
+        {
+          "text": "Batloader abuses legitimate tools like NirCmd.exe and Nsudo.exe to escalate privileges.",
+          "source_lines": [
+            15
+          ]
+        }
+      ],
+      "reason": "Privilege escalation method not detailed."
+    },
+    {
+      "technique_id": "T1608.001",
+      "name": "Stage Capabilities: Upload Malware",
+      "evidence": [
+        {
+          "text": "abusing legitimate file sharing services to host malware payloads",
+          "source_lines": [
+            16
+          ]
+        }
+      ],
+      "reason": "Payload staging on file sharing services."
+    },
+    {
+      "technique_id": "T1027.002",
+      "name": "Obfuscated Files or Information: Software Packing",
+      "evidence": [
+        {
+          "text": "Use of PyArmor tool to obfuscate Batloader Python script",
+          "source_lines": [
+            107
+          ]
+        }
+      ],
+      "reason": "PyArmor protection; packing vs obfuscation unclear."
+    },
+    {
+      "technique_id": "T1027.009",
+      "name": "Obfuscated Files or Information: Embedded Payloads",
+      "evidence": [
+        {
+          "text": "executing signed DLL files with appended malicious scripts",
+          "source_lines": [
+            40
+          ]
+        }
+      ],
+      "reason": "PE polyglot with appended script."
+    },
+    {
+      "technique_id": "T1583.001",
+      "name": "Acquire Infrastructure: Domains",
+      "evidence": [
+        {
+          "text": "Based on the distribution domains used in this campaign",
+          "source_lines": [
+            100
+          ]
+        }
+      ],
+      "reason": "Domains used; acquisition not described."
+    },
+    {
+      "technique_id": "T1486",
+      "name": "Data Encrypted for Impact",
+      "evidence": [
+        {
+          "text": "Initial Batloader infections were observed to have led to Cobalt Strike deployments and Royal ransomware infections.",
+          "source_lines": [
+            41
+          ]
+        }
+      ],
+      "reason": "Follow-on ransomware; encryption not described."
+    }
+  ]
+}

@@ -1,0 +1,2632 @@
+{
+  "type": "bundle",
+  "id": "bundle--tmp-0",
+  "spec_version": "2.1",
+  "objects": [
+    {
+      "type": "report",
+      "id": "report--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "name": "Gootkit Loader Actively Targets Australian Healthcare Industry",
+      "published": "2026-11-05T01:14:20Z",
+      "report_types": [
+        "threat-report"
+      ],
+      "object_refs": []
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "name": "Gootkit Loader",
+      "is_family": true
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9",
+      "created": "2019-11-27T14:58:00.429Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1053/005",
+          "external_id": "T1053.005"
+        },
+        {
+          "source_name": "ProofPoint Serpent",
+          "description": "Campbell, B. et al. (2022, March 21). Serpent, No Swiping! New Backdoor Targets French Entities with Unique Attack Chain. Retrieved April 11, 2022.",
+          "url": "https://www.proofpoint.com/us/blog/threat-insight/serpent-no-swiping-new-backdoor-targets-french-entities-unique-attack-chain"
+        },
+        {
+          "source_name": "Defending Against Scheduled Task Attacks in Windows Environments",
+          "description": "Harshal Tupsamudre. (2022, June 20). Defending Against Scheduled Tasks. Retrieved July 5, 2022.",
+          "url": "https://blog.qualys.com/vulnerabilities-threat-research/2022/06/20/defending-against-scheduled-task-attacks-in-windows-environments"
+        },
+        {
+          "source_name": "Twitter Leoloobeek Scheduled Task",
+          "description": "Loobeek, L. (2017, December 8). leoloobeek Status. Retrieved September 12, 2024.",
+          "url": "https://x.com/leoloobeek/status/939248813465853953"
+        },
+        {
+          "source_name": "Tarrask scheduled task",
+          "description": "Microsoft Threat Intelligence Team & Detection and Response Team . (2022, April 12). Tarrask malware uses scheduled tasks for defense evasion. Retrieved June 1, 2022.",
+          "url": "https://www.microsoft.com/security/blog/2022/04/12/tarrask-malware-uses-scheduled-tasks-for-defense-evasion/"
+        },
+        {
+          "source_name": "Microsoft Scheduled Task Events Win10",
+          "description": "Microsoft. (2017, May 28). Audit Other Object Access Events. Retrieved June 27, 2019.",
+          "url": "https://docs.microsoft.com/en-us/windows/security/threat-protection/auditing/audit-other-object-access-events"
+        },
+        {
+          "source_name": "TechNet Scheduled Task Events",
+          "description": "Microsoft. (n.d.). General Task Registration. Retrieved December 12, 2017.",
+          "url": "https://technet.microsoft.com/library/dd315590.aspx"
+        },
+        {
+          "source_name": "Red Canary - Atomic Red Team",
+          "description": "Red Canary - Atomic Red Team. (n.d.). T1053.005 - Scheduled Task/Job: Scheduled Task. Retrieved June 19, 2024.",
+          "url": "https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1053.005/T1053.005.md"
+        },
+        {
+          "source_name": "TechNet Autoruns",
+          "description": "Russinovich, M. (2016, January 4). Autoruns for Windows v13.51. Retrieved June 6, 2016.",
+          "url": "https://technet.microsoft.com/en-us/sysinternals/bb963902"
+        },
+        {
+          "source_name": "TechNet Forum Scheduled Task Operational Setting",
+          "description": "Satyajit321. (2015, November 3). Scheduled Tasks History Retention settings. Retrieved December 12, 2017.",
+          "url": "https://social.technet.microsoft.com/Forums/en-US/e5bca729-52e7-4fcb-ba12-3225c564674c/scheduled-tasks-history-retention-settings?forum=winserver8gen"
+        },
+        {
+          "source_name": "SigmaHQ",
+          "description": "Sittikorn S. (2022, April 15). Removal Of SD Value to Hide Schedule Task - Registry. Retrieved June 1, 2022.",
+          "url": "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_delete/registry_delete_schtasks_hide_task_via_sd_value_removal.yml"
+        },
+        {
+          "source_name": "Stack Overflow",
+          "description": "Stack Overflow. (n.d.). How to find the location of the Scheduled Tasks folder. Retrieved June 19, 2024.",
+          "url": "https://stackoverflow.com/questions/2913816/how-to-find-the-location-of-the-scheduled-tasks-folder"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:48:19.176Z",
+      "name": "Scheduled Task",
+      "description": "Adversaries may abuse the Windows Task Scheduler to perform task scheduling for initial or recurring execution of malicious code. There are multiple ways to access the Task Scheduler in Windows. The [schtasks](https://attack.mitre.org/software/S0111) utility can be run directly on the command line, or the Task Scheduler can be opened through the GUI within the Administrator Tools section of the Control Panel.(Citation: Stack Overflow) In some cases, adversaries have used a .NET wrapper for the Windows Task Scheduler, and alternatively, adversaries have used the Windows netapi32 library and [Windows Management Instrumentation](https://attack.mitre.org/techniques/T1047) (WMI) to create a scheduled task. Adversaries may also utilize the Powershell Cmdlet `Invoke-CimMethod`, which leverages WMI class `PS_ScheduledTask` to create a scheduled task via an XML path.(Citation: Red Canary - Atomic Red Team)\n\nAn adversary may use Windows Task Scheduler to execute programs at system startup or on a scheduled basis for persistence. The Windows Task Scheduler can also be abused to conduct remote Execution as part of Lateral Movement and/or to run a process under the context of a specified account (such as SYSTEM). Similar to [System Binary Proxy Execution](https://attack.mitre.org/techniques/T1218), adversaries have also abused the Windows Task Scheduler to potentially mask one-time execution under signed/trusted system processes.(Citation: ProofPoint Serpent)\n\nAdversaries may also create \"hidden\" scheduled tasks (i.e. [Hide Artifacts](https://attack.mitre.org/techniques/T1564)) that may not be visible to defender tools and manual queries used to enumerate tasks. Specifically, an adversary may hide a task from `schtasks /query` and the Task Scheduler by deleting the associated Security Descriptor (SD) registry value (where deletion of this value must be completed using SYSTEM permissions).(Citation: SigmaHQ)(Citation: Tarrask scheduled task) Adversaries may also employ alternate methods to hide tasks, such as altering the metadata (e.g., `Index` value) within associated registry keys.(Citation: Defending Against Scheduled Task Attacks in Windows Environments) ",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "execution"
+        },
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "persistence"
+        },
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "privilege-escalation"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.3.0",
+      "x_mitre_contributors": [
+        "Andrew Northern, @ex_raritas",
+        "Bryan Campbell, @bry_campbell",
+        "Selena Larson, @selenalarson",
+        "Sittikorn Sangrattanapitak",
+        "Zachary Abzug, @ZackDoesML"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": true,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "Windows"
+      ],
+      "x_mitre_version": "1.8",
+      "x_mitre_remote_support": false
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--e5d550f3-2202-4634-85f2-4a200a1d49b3",
+      "created": "2022-09-30T21:14:12.284Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1608/006",
+          "external_id": "T1608.006"
+        },
+        {
+          "source_name": "MalwareBytes SEO",
+          "description": "Arntz, P. (2018, May 29). SEO poisoning: Is it worth it?. Retrieved September 30, 2022.",
+          "url": "https://www.malwarebytes.com/blog/news/2018/05/seo-poisoning-is-it-worth-it"
+        },
+        {
+          "source_name": "Atlas SEO",
+          "description": "Atlas Cybersecurity. (2021, April 19). Threat Actors use Search-Engine-Optimization Tactics to Redirect Traffic and Install Malware. Retrieved September 30, 2022.",
+          "url": "https://atlas-cybersecurity.com/cyber-threats/threat-actors-use-search-engine-optimization-tactics-to-redirect-traffic-and-install-malware/"
+        },
+        {
+          "source_name": "Sophos Gootloader",
+          "description": "Szappanos, G. & Brandt, A. (2021, March 1). “Gootloader” expands its payload delivery options. Retrieved September 30, 2022.",
+          "url": "https://news.sophos.com/en-us/2021/03/01/gootloader-expands-its-payload-delivery-options/"
+        },
+        {
+          "source_name": "DFIR Report Gootloader",
+          "description": "The DFIR Report. (2022, May 9). SEO Poisoning – A Gootloader Story. Retrieved September 30, 2022.",
+          "url": "https://thedfirreport.com/2022/05/09/seo-poisoning-a-gootloader-story/"
+        },
+        {
+          "source_name": "ZScaler SEO",
+          "description": "Wang, J. (2018, October 17). Ubiquitous SEO Poisoning URLs. Retrieved September 30, 2022.",
+          "url": "https://www.zscaler.com/blogs/security-research/ubiquitous-seo-poisoning-urls-0"
+        },
+        {
+          "source_name": "Chexmarx-seo",
+          "description": "Yehuda Gelb. (2023, November 30). The GitHub Black Market: Gaming the Star Ranking Game. Retrieved June 18, 2024.",
+          "url": "https://zero.checkmarx.com/the-github-black-market-gaming-the-star-ranking-game-fc42f5913fb7"
+        },
+        {
+          "source_name": "Checkmarx-oss-seo",
+          "description": "Yehuda Gelb. (2024, April 10). New Technique to Trick Developers Detected in an Open Source Supply Chain Attack. Retrieved June 18, 2024.",
+          "url": "https://checkmarx.com/blog/new-technique-to-trick-developers-detected-in-an-open-source-supply-chain-attack/"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-04-15T23:01:38.651Z",
+      "name": "SEO Poisoning",
+      "description": "Adversaries may poison mechanisms that influence search engine optimization (SEO) to further lure staged capabilities towards potential victims. Search engines typically display results to users based on purchased ads as well as the site’s ranking/score/reputation calculated by their web crawlers and algorithms.(Citation: Atlas SEO)(Citation: MalwareBytes SEO)\n\nTo help facilitate [Drive-by Compromise](https://attack.mitre.org/techniques/T1189), adversaries may stage content that explicitly manipulates SEO rankings in order to promote sites hosting their malicious payloads (such as [Drive-by Target](https://attack.mitre.org/techniques/T1608/004)) within search engines. Poisoning SEO rankings may involve various tricks, such as stuffing keywords (including in the form of hidden text) into compromised sites. These keywords could be related to the interests/browsing habits of the intended victim(s) as well as more broad, seasonably popular topics (e.g. elections, trending news).(Citation: ZScaler SEO)(Citation: Atlas SEO)\n\nIn addition to internet search engines (such as Google), adversaries may also aim to manipulate specific in-site searches for developer platforms (such as GitHub) to deceive users towards [Supply Chain Compromise](https://attack.mitre.org/techniques/T1195) lures. In-site searches will rank search results according to their own algorithms and metrics such as popularity(Citation: Chexmarx-seo) which may be targeted and gamed by malicious actors.(Citation: Checkmarx-oss-seo)\n\nAdversaries may also purchase or plant incoming links to staged capabilities in order to boost the site’s calculated relevance and reputation.(Citation: MalwareBytes SEO)(Citation: DFIR Report Gootloader)\n\nSEO poisoning may also be combined with evasive redirects and other cloaking mechanisms (such as measuring mouse movements or serving content based on browser user agents, user language/localization settings, or HTTP headers) in order to feed SEO inputs while avoiding scrutiny from defenders.(Citation: ZScaler SEO)(Citation: Sophos Gootloader)",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "resource-development"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_contributors": [
+        "Menachem Goldstein",
+        "Vijay Lalwani",
+        "Will Thomas, Equinix Threat Analysis Center (ETAC)",
+        "Will Jolliffe",
+        "Hiroki Nagahama, NEC Corporation",
+        "Manikantan Srinivasan, NEC Corporation India",
+        "Pooja Natarajan, NEC Corporation India"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": true,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "PRE"
+      ],
+      "x_mitre_version": "1.1"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--b3d682b6-98f2-4fb0-aa3b-b4df007ca70a",
+      "created": "2017-05-31T21:30:32.662Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1027",
+          "external_id": "T1027"
+        },
+        {
+          "source_name": "Volexity PowerDuke November 2016",
+          "description": "Adair, S.. (2016, November 9). PowerDuke: Widespread Post-Election Spear Phishing Campaigns Targeting Think Tanks and NGOs. Retrieved January 11, 2017.",
+          "url": "https://www.volexity.com/blog/2016/11/09/powerduke-post-election-spear-phishing-campaigns-targeting-think-tanks-and-ngos/"
+        },
+        {
+          "source_name": "GitHub Revoke-Obfuscation",
+          "description": "Bohannon, D. (2017, July 27). Revoke-Obfuscation. Retrieved February 12, 2018.",
+          "url": "https://github.com/danielbohannon/Revoke-Obfuscation"
+        },
+        {
+          "source_name": "FireEye Obfuscation June 2017",
+          "description": "Bohannon, D. & Carr N. (2017, June 30). Obfuscation in the Wild: Targeted Attackers Lead the Way in Evasion Techniques. Retrieved February 12, 2018.",
+          "url": "https://web.archive.org/web/20170923102302/https://www.fireeye.com/blog/threat-research/2017/06/obfuscation-in-the-wild.html"
+        },
+        {
+          "source_name": "FireEye Revoke-Obfuscation July 2017",
+          "description": "Bohannon, D. & Holmes, L. (2017, July 27). Revoke-Obfuscation: PowerShell Obfuscation Detection Using Science. Retrieved November 17, 2024.",
+          "url": "https://www.blackhat.com/docs/us-17/thursday/us-17-Bohannon-Revoke-Obfuscation-PowerShell-Obfuscation-Detection-And%20Evasion-Using-Science-wp.pdf"
+        },
+        {
+          "source_name": "GitHub Office-Crackros Aug 2016",
+          "description": "Carr, N. (2016, August 14). OfficeCrackros. Retrieved February 12, 2018.",
+          "url": "https://github.com/itsreallynick/office-crackros"
+        },
+        {
+          "source_name": "Linux/Cdorked.A We Live Security Analysis",
+          "description": "Pierre-Marc Bureau. (2013, April 26). Linux/Cdorked.A: New Apache backdoor being used in the wild to serve Blackhole. Retrieved September 10, 2017.",
+          "url": "https://www.welivesecurity.com/2013/04/26/linuxcdorked-new-apache-backdoor-in-the-wild-serves-blackhole/"
+        },
+        {
+          "source_name": "Carbon Black Obfuscation Sept 2016",
+          "description": "Tedesco, B. (2016, September 23). Security Alert Summary. Retrieved February 12, 2018.",
+          "url": "https://www.carbonblack.com/2016/09/23/security-advisory-variants-well-known-adware-families-discovered-include-sophisticated-obfuscation-techniques-previously-associated-nation-state-attacks/"
+        },
+        {
+          "source_name": "PaloAlto EncodedCommand March 2017",
+          "description": "White, J. (2017, March 10). Pulling Back the Curtains on EncodedCommand PowerShell Attacks. Retrieved February 12, 2018.",
+          "url": "https://researchcenter.paloaltonetworks.com/2017/03/unit42-pulling-back-the-curtains-on-encodedcommand-powershell-attacks/"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:49:15.265Z",
+      "name": "Obfuscated Files or Information",
+      "description": "Adversaries may attempt to make an executable or file difficult to discover or analyze by encrypting, encoding, or otherwise obfuscating its contents on the system or in transit. This is common behavior that can be used across different platforms and the network to evade defenses. \n\nPayloads may be compressed, archived, or encrypted in order to avoid detection. These payloads may be used during Initial Access or later to mitigate detection. Sometimes a user's action may be required to open and [Deobfuscate/Decode Files or Information](https://attack.mitre.org/techniques/T1140) for [User Execution](https://attack.mitre.org/techniques/T1204). The user may also be required to input a password to open a password protected compressed/encrypted file that was provided by the adversary. (Citation: Volexity PowerDuke November 2016) Adversaries may also use compressed or archived scripts, such as JavaScript. \n\nPortions of files can also be encoded to hide the plain-text strings that would otherwise help defenders with discovery. (Citation: Linux/Cdorked.A We Live Security Analysis) Payloads may also be split into separate, seemingly benign files that only reveal malicious functionality when reassembled. (Citation: Carbon Black Obfuscation Sept 2016)\n\nAdversaries may also abuse [Command Obfuscation](https://attack.mitre.org/techniques/T1027/010) to obscure commands executed from payloads or directly via [Command and Scripting Interpreter](https://attack.mitre.org/techniques/T1059). Environment variables, aliases, characters, and other platform/language specific semantics can be used to evade signature based detections and application control mechanisms. (Citation: FireEye Obfuscation June 2017) (Citation: FireEye Revoke-Obfuscation July 2017)(Citation: PaloAlto EncodedCommand March 2017) ",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "defense-evasion"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_contributors": [
+        "Red Canary",
+        "Christiaan Beek, @ChristiaanBeek"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": false,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "ESXi",
+        "Linux",
+        "macOS",
+        "Network Devices",
+        "Windows"
+      ],
+      "x_mitre_version": "1.7"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--42e8de7b-37b2-4258-905a-6897815e58e0",
+      "created": "2017-05-31T21:30:38.511Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1036",
+          "external_id": "T1036"
+        },
+        {
+          "source_name": "Twitter ItsReallyNick Masquerading Update",
+          "description": "Carr, N.. (2018, October 25). Nick Carr Status Update Masquerading. Retrieved September 12, 2024.",
+          "url": "https://x.com/ItsReallyNick/status/1055321652777619457"
+        },
+        {
+          "source_name": "Elastic Masquerade Ball",
+          "description": "Ewing, P. (2016, October 31). How to Hunt: The Masquerade Ball. Retrieved October 31, 2016.",
+          "url": "https://www.elastic.co/blog/how-hunt-masquerade-ball"
+        },
+        {
+          "source_name": "LOLBAS Main Site",
+          "description": "LOLBAS. (n.d.). Living Off The Land Binaries and Scripts (and also Libraries). Retrieved February 10, 2020.",
+          "url": "https://lolbas-project.github.io/"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:48:42.609Z",
+      "name": "Masquerading",
+      "description": "Adversaries may attempt to manipulate features of their artifacts to make them appear legitimate or benign to users and/or security tools. Masquerading occurs when the name or location of an object, legitimate or malicious, is manipulated or abused for the sake of evading defenses and observation. This may include manipulating file metadata, tricking users into misidentifying the file type, and giving legitimate task or service names.\n\nRenaming abusable system utilities to evade security monitoring is also a form of [Masquerading](https://attack.mitre.org/techniques/T1036).(Citation: LOLBAS Main Site)",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "defense-evasion"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.3.0",
+      "x_mitre_contributors": [
+        "Oleg Kolesnikov, Securonix",
+        "Nick Carr, Mandiant",
+        "David Lu, Tripwire",
+        "Felipe Espósito, @Pr0teus",
+        "Elastic",
+        "Bartosz Jerzman",
+        "Menachem Goldstein"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": false,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "Containers",
+        "ESXi",
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "x_mitre_version": "1.8"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--35dd844a-b219-4e2b-a6bb-efa9a75995a9",
+      "created": "2017-05-31T21:30:46.977Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1053",
+          "external_id": "T1053"
+        },
+        {
+          "source_name": "ProofPoint Serpent",
+          "description": "Campbell, B. et al. (2022, March 21). Serpent, No Swiping! New Backdoor Targets French Entities with Unique Attack Chain. Retrieved April 11, 2022.",
+          "url": "https://www.proofpoint.com/us/blog/threat-insight/serpent-no-swiping-new-backdoor-targets-french-entities-unique-attack-chain"
+        },
+        {
+          "source_name": "TechNet Task Scheduler Security",
+          "description": "Microsoft. (2005, January 21). Task Scheduler and security. Retrieved June 8, 2016.",
+          "url": "https://technet.microsoft.com/en-us/library/cc785125.aspx"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:48:38.539Z",
+      "name": "Scheduled Task/Job",
+      "description": "Adversaries may abuse task scheduling functionality to facilitate initial or recurring execution of malicious code. Utilities exist within all major operating systems to schedule programs or scripts to be executed at a specified date and time. A task can also be scheduled on a remote system, provided the proper authentication is met (ex: RPC and file and printer sharing in Windows environments). Scheduling a task on a remote system typically may require being a member of an admin or otherwise privileged group on the remote system.(Citation: TechNet Task Scheduler Security)\n\nAdversaries may use task scheduling to execute programs at system startup or on a scheduled basis for persistence. These mechanisms can also be abused to run a process under the context of a specified account (such as one with elevated permissions/privileges). Similar to [System Binary Proxy Execution](https://attack.mitre.org/techniques/T1218), adversaries have also abused task scheduling to potentially mask one-time execution under a trusted system process.(Citation: ProofPoint Serpent)",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "execution"
+        },
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "persistence"
+        },
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "privilege-escalation"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_contributors": [
+        "Prashant Verma, Paladion",
+        "Leo Loobeek, @leoloobeek",
+        "Travis Smith, Tripwire",
+        "Alain Homewood, Insomnia Security",
+        "Andrew Northern, @ex_raritas",
+        "Bryan Campbell, @bry_campbell",
+        "Zachary Abzug, @ZackDoesML",
+        "Selena Larson, @selenalarson"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": false,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "Windows",
+        "Linux",
+        "macOS",
+        "Containers",
+        "ESXi"
+      ],
+      "x_mitre_version": "2.4",
+      "x_mitre_remote_support": false
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--e01be9c5-e763-4caf-aeb7-000b416aef67",
+      "created": "2017-12-14T16:46:06.044Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1136",
+          "external_id": "T1136"
+        },
+        {
+          "source_name": "Microsoft User Creation Event",
+          "description": "Lich, B., Miroshnikov, A. (2017, April 5). 4720(S): A user account was created. Retrieved June 30, 2017.",
+          "url": "https://docs.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4720"
+        },
+        {
+          "source_name": "Symantec WastedLocker June 2020",
+          "description": "Symantec Threat Intelligence. (2020, June 25). WastedLocker: Symantec Identifies Wave of Attacks Against U.S. Organizations. Retrieved May 20, 2021.",
+          "url": "https://symantec-enterprise-blogs.security.com/blogs/threat-intelligence/wastedlocker-ransomware-us"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:49:30.136Z",
+      "name": "Create Account",
+      "description": "Adversaries may create an account to maintain access to victim systems.(Citation: Symantec WastedLocker June 2020) With a sufficient level of access, creating such accounts may be used to establish secondary credentialed access that do not require persistent remote access tools to be deployed on the system.\n\nAccounts may be created on the local system or within a domain or cloud tenant. In cloud environments, adversaries may create accounts that only have access to specific services, which can reduce the chance of detection.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "persistence"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_contributors": [
+        "Microsoft Threat Intelligence Center (MSTIC)",
+        "Praetorian",
+        "Austin Clark, @c2defense"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": false,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "Windows",
+        "IaaS",
+        "Linux",
+        "macOS",
+        "Network Devices",
+        "Containers",
+        "SaaS",
+        "Office Suite",
+        "Identity Provider",
+        "ESXi"
+      ],
+      "x_mitre_version": "2.6"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--2d3f5b3c-54ca-4f4d-bb1f-849346d31230",
+      "created": "2020-10-02T17:09:50.723Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1598/003",
+          "external_id": "T1598.003"
+        },
+        {
+          "source_name": "ACSC Email Spoofing",
+          "description": "Australian Cyber Security Centre. (2012, December). Mitigating Spoofed Emails Using Sender Policy Framework. Retrieved November 17, 2024.",
+          "url": "https://web.archive.org/web/20210708014107/https://www.cyber.gov.au/sites/default/files/2019-03/spoof_email_sender_policy_framework.pdf"
+        },
+        {
+          "source_name": "TrendMictro Phishing",
+          "description": "Babon, P. (2020, September 3). Tricky 'Forms' of Phishing. Retrieved October 20, 2020.",
+          "url": "https://www.trendmicro.com/en_us/research/20/i/tricky-forms-of-phishing.html"
+        },
+        {
+          "source_name": "IAPP",
+          "description": "IAPP. (n.d.). Retrieved March 5, 2024.",
+          "url": "https://iapp.org/resources/article/web-beacon/"
+        },
+        {
+          "source_name": "QR-campaign-energy-firm",
+          "description": "Jonathan Greig. (2023, August 16). Phishing campaign used QR codes to target large energy company. Retrieved November 27, 2023.",
+          "url": "https://therecord.media/phishing-campaign-used-qr-codes-to-target-energy-firm"
+        },
+        {
+          "source_name": "PCMag FakeLogin",
+          "description": "Kan, M. (2019, October 24). Hackers Try to Phish United Nations Staffers With Fake Login Pages. Retrieved October 20, 2020.",
+          "url": "https://www.pcmag.com/news/hackers-try-to-phish-united-nations-staffers-with-fake-login-pages"
+        },
+        {
+          "source_name": "Microsoft Anti Spoofing",
+          "description": "Microsoft. (2020, October 13). Anti-spoofing protection in EOP. Retrieved October 19, 2020.",
+          "url": "https://docs.microsoft.com/en-us/microsoft-365/security/office-365-security/anti-spoofing-protection?view=o365-worldwide"
+        },
+        {
+          "source_name": "Mr. D0x BitB 2022",
+          "description": "mr.d0x. (2022, March 15). Browser In The Browser (BITB) Attack. Retrieved March 8, 2023.",
+          "url": "https://mrd0x.com/browser-in-the-browser-phishing-attack/"
+        },
+        {
+          "source_name": "Mandiant URL Obfuscation 2023",
+          "description": "Nick Simonian. (2023, May 22). Don't @ Me: URL Obfuscation Through Schema Abuse. Retrieved August 4, 2023.",
+          "url": "https://www.mandiant.com/resources/blog/url-obfuscation-schema-abuse"
+        },
+        {
+          "source_name": "NIST Web Bug",
+          "description": "NIST Information Technology Laboratory. (n.d.). web bug. Retrieved March 22, 2023.",
+          "url": "https://csrc.nist.gov/glossary/term/web_bug"
+        },
+        {
+          "source_name": "Proofpoint Human Factor",
+          "description": "Proofpoint. (n.d.). The Human Factor 2023: Analyzing the cyber attack chain. Retrieved July 20, 2023.",
+          "url": "https://www.proofpoint.com/sites/default/files/threat-reports/pfpt-us-tr-human-factor-report.pdf"
+        },
+        {
+          "source_name": "Ryte Wiki",
+          "description": "Ryte Wiki. (n.d.). Retrieved November 17, 2024.",
+          "url": "https://en.ryte.com/wiki/Tracking_Pixel/"
+        },
+        {
+          "source_name": "qr-phish-agriculture",
+          "description": "Tim Bedard and Tyler Johnson. (2023, October 4). QR Code Scams & Phishing. Retrieved November 27, 2023.",
+          "url": "https://www.proofpoint.com/us/blog/email-and-cloud-threats/cybersecurity-stop-month-qr-code-phishing"
+        },
+        {
+          "source_name": "ZScaler BitB 2020",
+          "description": "ZScaler. (2020, February 11). Fake Sites Stealing Steam Credentials. Retrieved March 8, 2023.",
+          "url": "https://www.zscaler.com/blogs/security-research/fake-sites-stealing-steam-credentials"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:48:34.880Z",
+      "name": "Spearphishing Link",
+      "description": "Adversaries may send spearphishing messages with a malicious link to elicit sensitive information that can be used during targeting. Spearphishing for information is an attempt to trick targets into divulging information, frequently credentials or other actionable information. Spearphishing for information frequently involves social engineering techniques, such as posing as a source with a reason to collect information (ex: [Establish Accounts](https://attack.mitre.org/techniques/T1585) or [Compromise Accounts](https://attack.mitre.org/techniques/T1586)) and/or sending multiple, seemingly urgent messages.\n\nAll forms of spearphishing are electronically delivered social engineering targeted at a specific individual, company, or industry. In this scenario, the malicious emails contain links generally accompanied by social engineering text to coax the user to actively click or copy and paste a URL into a browser.(Citation: TrendMictro Phishing)(Citation: PCMag FakeLogin) The given website may be a clone of a legitimate site (such as an online or corporate login portal) or may closely resemble a legitimate site in appearance and have a URL containing elements from the real site. URLs may also be obfuscated by taking advantage of quirks in the URL schema, such as the acceptance of integer- or hexadecimal-based hostname formats and the automatic discarding of text before an “@” symbol: for example, `hxxp://google.com@1157586937`.(Citation: Mandiant URL Obfuscation 2023)\n\nAdversaries may also embed “tracking pixels,” \"web bugs,\" or \"web beacons\" within phishing messages to verify the receipt of an email, while also potentially profiling and tracking victim information such as IP address.(Citation: NIST Web Bug)(Citation: Ryte Wiki) These mechanisms often appear as small images (typically one pixel in size) or otherwise obfuscated objects and are typically delivered as HTML code containing a link to a remote server.(Citation: Ryte Wiki)(Citation: IAPP)\n\nAdversaries may also be able to spoof a complete website using what is known as a \"browser-in-the-browser\" (BitB) attack. By generating a fake browser popup window with an HTML-based address bar that appears to contain a legitimate URL (such as an authentication portal), they may be able to prompt users to enter their credentials while bypassing typical URL verification methods.(Citation: ZScaler BitB 2020)(Citation: Mr. D0x BitB 2022)\n\nAdversaries can use phishing kits such as `EvilProxy` and `Evilginx2` to perform adversary-in-the-middle phishing by proxying the connection between the victim and the legitimate website. On a successful login, the victim is redirected to the legitimate website, while the adversary captures their session cookie (i.e., [Steal Web Session Cookie](https://attack.mitre.org/techniques/T1539)) in addition to their username and password. This may enable the adversary to then bypass MFA via [Web Session Cookie](https://attack.mitre.org/techniques/T1550/004).(Citation: Proofpoint Human Factor)\n\nAdversaries may also send a malicious link in the form of Quick Response (QR) Codes (also known as “quishing”). These links may direct a victim to a credential phishing page.(Citation: QR-campaign-energy-firm) By using a QR code, the URL may not be exposed in the email and may thus go undetected by most automated email security scans.(Citation: qr-phish-agriculture) These QR codes may be scanned by or delivered directly  to a user’s mobile device (i.e., [Phishing](https://attack.mitre.org/techniques/T1660)), which may be less secure in several relevant ways.(Citation: qr-phish-agriculture) For example, mobile users may not be able to notice minor differences between genuine and credential harvesting websites due to mobile’s smaller form factor.\n\nFrom the fake website, information is gathered in web forms and sent to the adversary. Adversaries may also use information from previous reconnaissance efforts (ex: [Search Open Websites/Domains](https://attack.mitre.org/techniques/T1593) or [Search Victim-Owned Websites](https://attack.mitre.org/techniques/T1594)) to craft persuasive and believable lures.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "reconnaissance"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_contributors": [
+        "Philip Winther",
+        "Sebastian Salla, McAfee",
+        "Menachem Goldstein",
+        "Robert Simmons, @MalwareUtkonos",
+        "Elpidoforos Maragkos, @emaragkos",
+        "Joas Antonio dos Santos, @C0d3Cr4zy",
+        "Austin Herrin",
+        "Obsidian Security",
+        "Sam Seabrook, Duke Energy"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": true,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "PRE"
+      ],
+      "x_mitre_version": "1.7"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--baf60e1a-afe5-4d31-830f-1b1ba2351884",
+      "created": "2020-10-02T16:42:17.482Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1592/002",
+          "external_id": "T1592.002"
+        },
+        {
+          "source_name": "ATT ScanBox",
+          "description": "Blasco, J. (2014, August 28). Scanbox: A Reconnaissance Framework Used with Watering Hole Attacks. Retrieved October 19, 2020.",
+          "url": "https://cybersecurity.att.com/blogs/labs-research/scanbox-a-reconnaissance-framework-used-on-watering-hole-attacks"
+        },
+        {
+          "source_name": "Outpost24",
+          "description": "Stijn Vande Casteele. (2025, March 31). How to analyze metadata and hide it from hackers. Retrieved July 2, 2025.",
+          "url": "https://outpost24.com/blog/metadata-hackers-best-friend/"
+        },
+        {
+          "source_name": "ThreatConnect Infrastructure Dec 2020",
+          "description": "ThreatConnect. (2020, December 15). Infrastructure Research and Hunting: Boiling the Domain Ocean. Retrieved October 12, 2021.",
+          "url": "https://threatconnect.com/blog/infrastructure-research-hunting/"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:49:17.631Z",
+      "name": "Software",
+      "description": "Adversaries may gather information about the victim's host software that can be used during targeting. Information about installed software may include a variety of details such as types and versions on specific hosts, as well as the presence of additional components that might be indicative of added defensive protections (ex: antivirus, SIEMs, etc.).\n\nAdversaries may gather this information in various ways, such as direct collection actions via [Active Scanning](https://attack.mitre.org/techniques/T1595) (ex: listening ports, server banners, user agent strings) or [Phishing for Information](https://attack.mitre.org/techniques/T1598). Adversaries may also compromise sites then include malicious content designed to collect host information from visitors.(Citation: ATT ScanBox) Information about the installed software may also be exposed to adversaries via online or other accessible data sets (ex: job postings, network maps, assessment reports, resumes, or purchase invoices). Additionally, adversaries may analyze metadata from victim-owned files (e.g., PDFs, DOCs, images, and sound files hosted on victim-owned websites) to extract information about the software and hardware used to create or process those files. Metadata may reveal software versions, configurations, or timestamps that indicate outdated or vulnerable software. This information can be cross-referenced with known CVEs to identify potential vectors for exploitation in future operations.(Citation: Outpost24)\n\nGathering this information may reveal opportunities for other forms of reconnaissance (ex: [Search Open Websites/Domains](https://attack.mitre.org/techniques/T1593) or [Search Open Technical Databases](https://attack.mitre.org/techniques/T1596)), establishing operational resources (ex: [Develop Capabilities](https://attack.mitre.org/techniques/T1587) or [Obtain Capabilities](https://attack.mitre.org/techniques/T1588)), and/or for initial access (ex: [Supply Chain Compromise](https://attack.mitre.org/techniques/T1195) or [External Remote Services](https://attack.mitre.org/techniques/T1133)).",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "reconnaissance"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.3.0",
+      "x_mitre_contributors": [
+        "Michal Biesiada"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": true,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "PRE"
+      ],
+      "x_mitre_version": "1.2"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--f4599aa0-4f85-4a32-80ea-fc39dc965945",
+      "created": "2020-01-14T01:26:08.145Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1055/001",
+          "external_id": "T1055.001"
+        },
+        {
+          "source_name": "Hiding Malicious Code with Module Stomping",
+          "description": "Aliz Hammond. (2019, August 15). Hiding Malicious Code with \"Module Stomping\": Part 1. Retrieved July 14, 2022.",
+          "url": "https://blog.f-secure.com/hiding-malicious-code-with-module-stomping/"
+        },
+        {
+          "source_name": "Elastic HuntingNMemory June 2017",
+          "description": "Desimone, J. (2017, June 13). Hunting in Memory. Retrieved December 7, 2017.",
+          "url": "https://www.endgame.com/blog/technical-blog/hunting-memory"
+        },
+        {
+          "source_name": "Elastic Process Injection July 2017",
+          "description": "Hosseini, A. (2017, July 18). Ten Process Injection Techniques: A Technical Survey Of Common And Trending Process Injection Techniques. Retrieved December 7, 2017.",
+          "url": "https://www.endgame.com/blog/technical-blog/ten-process-injection-techniques-technical-survey-common-and-trending-process"
+        },
+        {
+          "source_name": "Module Stomping for Shellcode Injection",
+          "description": "Red Teaming Experiments. (n.d.). Module Stomping for Shellcode Injection. Retrieved July 14, 2022.",
+          "url": "https://www.ired.team/offensive-security/code-injection-process-injection/modulestomping-dll-hollowing-shellcode-injection"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:49:36.680Z",
+      "name": "Dynamic-link Library Injection",
+      "description": "Adversaries may inject dynamic-link libraries (DLLs) into processes in order to evade process-based defenses as well as possibly elevate privileges. DLL injection is a method of executing arbitrary code in the address space of a separate live process.  \n\nDLL injection is commonly performed by writing the path to a DLL in the virtual address space of the target process before loading the DLL by invoking a new thread. The write can be performed with native Windows API calls such as <code>VirtualAllocEx</code> and <code>WriteProcessMemory</code>, then invoked with <code>CreateRemoteThread</code> (which calls the <code>LoadLibrary</code> API responsible for loading the DLL). (Citation: Elastic Process Injection July 2017) \n\nVariations of this method such as reflective DLL injection (writing a self-mapping DLL into a process) and memory module (map DLL when writing into process) overcome the address relocation issue as well as the additional APIs to invoke execution (since these methods load and execute the files in memory by manually preforming the function of <code>LoadLibrary</code>).(Citation: Elastic HuntingNMemory June 2017)(Citation: Elastic Process Injection July 2017) \n\nAnother variation of this method, often referred to as Module Stomping/Overloading or DLL Hollowing, may be leveraged to conceal injected code within a process. This method involves loading a legitimate DLL into a remote process then manually overwriting the module's <code>AddressOfEntryPoint</code> before starting a new thread in the target process.(Citation: Module Stomping for Shellcode Injection) This variation allows attackers to hide malicious injected code by potentially backing its execution with a legitimate DLL file on disk.(Citation: Hiding Malicious Code with Module Stomping) \n\nRunning code in the context of another process may allow access to the process's memory, system/network resources, and possibly elevated privileges. Execution via DLL injection may also evade detection from security products since the execution is masked under a legitimate process. ",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "defense-evasion"
+        },
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "privilege-escalation"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_contributors": [
+        "Boominathan Sundaram"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": true,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "Windows"
+      ],
+      "x_mitre_version": "1.4"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--ad255bfe-a9e6-4b52-a258-8d3462abe842",
+      "created": "2017-05-31T21:30:18.931Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1001",
+          "external_id": "T1001"
+        },
+        {
+          "source_name": "University of Birmingham C2",
+          "description": "Gardiner, J.,  Cova, M., Nagaraja, S. (2014, February). Command & Control Understanding, Denying and Detecting. Retrieved April 20, 2016.",
+          "url": "https://arxiv.org/ftp/arxiv/papers/1408/1408.1136.pdf"
+        },
+        {
+          "source_name": "Bitdefender FunnyDream Campaign November 2020",
+          "description": "Vrabie, V. (2020, November). Dissecting a Chinese APT Targeting South Eastern Asian Government Institutions. Retrieved September 19, 2022.",
+          "url": "https://www.bitdefender.com/files/News/CaseStudies/study/379/Bitdefender-Whitepaper-Chinese-APT.pdf"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:49:13.380Z",
+      "name": "Data Obfuscation",
+      "description": "Adversaries may obfuscate command and control traffic to make it more difficult to detect.(Citation: Bitdefender FunnyDream Campaign November 2020) Command and control (C2) communications are hidden (but not necessarily encrypted) in an attempt to make the content more difficult to discover or decipher and to make the communication less conspicuous and hide commands from being seen. This encompasses many methods, such as adding junk data to protocol traffic, using steganography, or impersonating legitimate protocols. ",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "command-and-control"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": false,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "ESXi",
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "x_mitre_version": "1.2"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--2fee9321-3e71-4cf4-af24-d4d40d355b34",
+      "created": "2020-03-13T18:11:08.357Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1574/001",
+          "external_id": "T1574.001"
+        },
+        {
+          "source_name": "Hijack DLLs CrowdStrike",
+          "description": " falcon.overwatch.team. (2022, December 30). 4 Ways Adversaries Hijack DLLs — and How CrowdStrike Falcon OverWatch Fights Back. Retrieved January 30, 2025.",
+          "url": "https://www.crowdstrike.com/en-us/blog/4-ways-adversaries-hijack-dlls/"
+        },
+        {
+          "source_name": "kroll bpl",
+          "description": "Dave Truman. (2024, June 24). Novel Technique Combination Used In IDATLOADER Distribution. Retrieved January 30, 2025.",
+          "url": "https://www.kroll.com/en/insights/publications/cyber/idatloader-distribution"
+        },
+        {
+          "source_name": "Sophos",
+          "description": "Gabor Szappanos. (2023, May 3). A doubled “Dragon Breath” adds new air to DLL sideloading attacks. Retrieved October 3, 2025.",
+          "url": "https://news.sophos.com/en-us/2023/05/03/doubled-dll-sideloading-dragon-breath/"
+        },
+        {
+          "source_name": "Hexacorn DLL Hijacking",
+          "description": "Hexacorn. (2013, December 8). Beyond good ol’ Run key, Part 5. Retrieved August 14, 2024.",
+          "url": "https://www.hexacorn.com/blog/2013/12/08/beyond-good-ol-run-key-part-5/"
+        },
+        {
+          "source_name": "microsoft remote preloading",
+          "description": "Microsoft. (2014, May 13). Microsoft Security Advisory 2269637: Insecure Library Loading Could Allow Remote Code Execution. Retrieved January 30, 2025.",
+          "url": "https://learn.microsoft.com/en-us/security-updates/securityadvisories/2010/2269637"
+        },
+        {
+          "source_name": "Microsoft - manifests/assembly",
+          "description": "Microsoft. (2021, January 7). Manifests. Retrieved January 30, 2025.",
+          "url": "https://learn.microsoft.com/en-us/windows/win32/sbscs/manifests?redirectedfrom=MSDN"
+        },
+        {
+          "source_name": "Microsoft redirection",
+          "description": "Microsoft. (2023, October 12). Dynamic-link library redirection. Retrieved January 30, 2025.",
+          "url": "https://learn.microsoft.com/en-us/windows/win32/dlls/dynamic-link-library-redirection?redirectedfrom=MSDN"
+        },
+        {
+          "source_name": "dll pre load owasp",
+          "description": "OWASP. (n.d.). Binary Planting. Retrieved January 30, 2025.",
+          "url": "https://owasp.org/www-community/attacks/Binary_planting"
+        },
+        {
+          "source_name": "Virus Bulletin",
+          "description": "Suguru Ishimaru, Hajime Yanagishita, Yusuke Niwa. (2023, October 5). Unveiling activities of Tropic Trooper 2023: deep analysis of Xiangoop Loader and EntryShell payload. Retrieved October 3, 2025.",
+          "url": "https://www.virusbulletin.com/conference/vb2023/abstracts/unveiling-activities-tropic-trooper-2023-deep-analysis-xiangoop-loader-and-entryshell-payload/"
+        },
+        {
+          "source_name": "unit 42",
+          "description": "Tom Fakterman, Chen Erlich, & Assaf Dahan. (2024, February 22). Intruders in the Library: Exploring DLL Hijacking. Retrieved January 30, 2025.",
+          "url": "https://unit42.paloaltonetworks.com/dll-hijacking-techniques/"
+        },
+        {
+          "source_name": "Wietze Beukema DLL Hijacking",
+          "description": "Wietze Beukema. (2020, June 22). Hijacking DLLs in Windows. Retrieved April 8, 2025.",
+          "url": "https://www.wietzebeukema.nl/blog/hijacking-dlls-in-windows"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-11-06T17:52:37.747Z",
+      "name": "DLL",
+      "description": "Adversaries may abuse dynamic-link library files (DLLs) in order to achieve persistence, escalate privileges, and evade defenses. DLLs are libraries that contain code and data that can be simultaneously utilized by multiple programs. While DLLs are not malicious by nature, they can be abused through mechanisms such as side-loading, hijacking search order, and phantom DLL hijacking.(Citation: unit 42)\n\nSpecific ways DLLs are abused by adversaries include:\n\n### DLL Sideloading\nAdversaries may execute their own malicious payloads by side-loading DLLs. Side-loading involves hijacking which DLL a program loads by planting and then invoking a legitimate application that executes their payload(s).\n\nSide-loading positions both the victim application and malicious payload(s) alongside each other. Adversaries likely use side-loading as a means of masking actions they perform under a legitimate, trusted, and potentially elevated system or software process. Benign executables used to side-load payloads may not be flagged during delivery and/or execution. Adversary payloads may also be encrypted/packed or otherwise obfuscated until loaded into the memory of the trusted process.\n\nAdversaries may also side-load other packages, such as BPLs (Borland Package Library).(Citation: kroll bpl)\n\nAdversaries may chain DLL sideloading multiple times to fragment functionality hindering analysis. Adversaries using multiple DLL files can split the loader functions across different DLLs, with a main DLL loading the separated export functions. (Citation: Virus Bulletin) Spreading loader functions across multiple DLLs makes analysis harder, since all files must be collected to fully understand the malware’s behavior.  Another method implements a “loader-for-a-loader”, where a malicious DLL’s sole role is to load a second DLL (or a chain of DLLs) that contain the real payload. (Citation: Sophos)\n\n### DLL Search Order Hijacking\nAdversaries may execute their own malicious payloads by hijacking the search order that Windows uses to load DLLs. This search order is a sequence of special and standard search locations that a program checks when loading a DLL. An adversary can plant a trojan DLL in a directory that will be prioritized by the DLL search order over the location of a legitimate library. This will cause Windows to load the malicious DLL when it is called for by the victim program.(Citation: unit 42)\n\n### DLL Redirection\nAdversaries may directly modify the search order via DLL redirection, which after being enabled (in the Registry or via the creation of a redirection file) may cause a program to load a DLL from a different location.(Citation: Microsoft redirection)(Citation: Microsoft - manifests/assembly)\n\n### Phantom DLL Hijacking\nAdversaries may leverage phantom DLL hijacking by targeting references to non-existent DLL files. They may be able to load their own malicious DLL by planting it with the correct name in the location of the missing module.(Citation: Hexacorn DLL Hijacking)(Citation: Hijack DLLs CrowdStrike)\n\n### DLL Substitution\nAdversaries may target existing, valid DLL files and substitute them with their own malicious DLLs, planting them with the same name and in the same location as the valid DLL file.(Citation: Wietze Beukema DLL Hijacking)\n\nPrograms that fall victim to DLL hijacking may appear to behave normally because malicious DLLs may be configured to also load the legitimate DLLs they were meant to replace, evading defenses.\n\nRemote DLL hijacking can occur when a program sets its current directory to a remote location, such as a Web share, before loading a DLL.(Citation: dll pre load owasp)(Citation: microsoft remote preloading)\n\nIf a valid DLL is configured to run at a higher privilege level, then the adversary-controlled DLL that is loaded will also be executed at the higher level. In this case, the technique could be used for privilege escalation.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "persistence"
+        },
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "privilege-escalation"
+        },
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "defense-evasion"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.3.0",
+      "x_mitre_contributors": [
+        "Travis Smith, Tripwire",
+        "Stefan Kanthak",
+        "Marina Liang",
+        "Ami Holeston, CrowdStrike",
+        "Will Alexander, CrowdStrike",
+        "Wietze Beukema @Wietze",
+        "Yusuke Niwa, ITOCHU Cyber & Intelligence Inc.",
+        "Suguru Ishimaru, ITOCHU Cyber & Intelligence Inc.",
+        "Hajime Yanagishita, Macnica, Inc."
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": true,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "Windows"
+      ],
+      "x_mitre_version": "2.1"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--d511a6f6-4a33-41d5-bc95-c343875d1377",
+      "created": "2023-03-14T17:36:01.022Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1027/010",
+          "external_id": "T1027.010"
+        },
+        {
+          "source_name": "Twitter Richard WMIC",
+          "description": "Ackroyd, R. (2023, March 24). Twitter. Retrieved September 12, 2024.",
+          "url": "https://x.com/rfackroyd/status/1639136000755765254"
+        },
+        {
+          "source_name": "Invoke-Obfuscation",
+          "description": "Bohannon, D. (2016, September 24). Invoke-Obfuscation. Retrieved March 17, 2023.",
+          "url": "https://github.com/danielbohannon/Invoke-Obfuscation"
+        },
+        {
+          "source_name": "Invoke-DOSfuscation",
+          "description": "Bohannon, D. (2018, March 19). Invoke-DOSfuscation. Retrieved March 17, 2023.",
+          "url": "https://github.com/danielbohannon/Invoke-DOSfuscation"
+        },
+        {
+          "source_name": "FireEye Obfuscation June 2017",
+          "description": "Bohannon, D. & Carr N. (2017, June 30). Obfuscation in the Wild: Targeted Attackers Lead the Way in Evasion Techniques. Retrieved February 12, 2018.",
+          "url": "https://web.archive.org/web/20170923102302/https://www.fireeye.com/blog/threat-research/2017/06/obfuscation-in-the-wild.html"
+        },
+        {
+          "source_name": "Malware Monday VBE",
+          "description": "Bromiley, M. (2016, December 27). Malware Monday: VBScript and VBE Files. Retrieved March 17, 2023.",
+          "url": "https://bromiley.medium.com/malware-monday-vbscript-and-vbe-files-292252c1a16"
+        },
+        {
+          "source_name": "Akamai JS",
+          "description": "Katz, O. (2020, October 26). Catch Me if You Can—JavaScript Obfuscation. Retrieved March 17, 2023.",
+          "url": "https://www.akamai.com/blog/security/catch-me-if-you-can-javascript-obfuscation"
+        },
+        {
+          "source_name": "Bashfuscator Command Obfuscators",
+          "description": "LeFevre, A. (n.d.). Bashfuscator Command Obfuscators. Retrieved March 17, 2023.",
+          "url": "https://bashfuscator.readthedocs.io/en/latest/Mutators/command_obfuscators/index.html"
+        },
+        {
+          "source_name": "Microsoft PowerShellB64",
+          "description": "Microsoft. (2023, February 8). about_PowerShell_exe: EncodedCommand. Retrieved March 17, 2023.",
+          "url": "https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_powershell_exe?view=powershell-5.1#-encodedcommand-base64encodedcommand"
+        },
+        {
+          "source_name": "RC PowerShell",
+          "description": "Red Canary. (n.d.). 2022 Threat Detection Report: PowerShell. Retrieved March 17, 2023.",
+          "url": "https://redcanary.com/threat-detection-report/techniques/powershell/"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-04-15T22:06:13.992Z",
+      "name": "Command Obfuscation",
+      "description": "Adversaries may obfuscate content during command execution to impede detection. Command-line obfuscation is a method of making strings and patterns within commands and scripts more difficult to signature and analyze. This type of obfuscation can be included within commands executed by delivered payloads (e.g., [Phishing](https://attack.mitre.org/techniques/T1566) and [Drive-by Compromise](https://attack.mitre.org/techniques/T1189)) or interactively via [Command and Scripting Interpreter](https://attack.mitre.org/techniques/T1059).(Citation: Akamai JS)(Citation: Malware Monday VBE)\n\nFor example, adversaries may abuse syntax that utilizes various symbols and escape characters (such as spacing,  `^`, `+`. `$`, and `%`) to make commands difficult to analyze while maintaining the same intended functionality.(Citation: RC PowerShell) Many languages support built-in obfuscation in the form of base64 or URL encoding.(Citation: Microsoft PowerShellB64) Adversaries may also manually implement command obfuscation via string splitting (`“Wor”+“d.Application”`), order and casing of characters (`rev <<<'dwssap/cte/ tac'`), globing (`mkdir -p '/tmp/:&$NiA'`), as well as various tricks involving passing strings through tokens/environment variables/input streams.(Citation: Bashfuscator Command Obfuscators)(Citation: FireEye Obfuscation June 2017)\n\nAdversaries may also use tricks such as directory traversals to obfuscate references to the binary being invoked by a command (`C:\\voi\\pcw\\..\\..\\Windows\\tei\\qs\\k\\..\\..\\..\\system32\\erool\\..\\wbem\\wg\\je\\..\\..\\wmic.exe shadowcopy delete`).(Citation: Twitter Richard WMIC)\n\nTools such as <code>Invoke-Obfuscation</code> and <code>Invoke-DOSfucation</code> have also been used to obfuscate commands.(Citation: Invoke-DOSfuscation)(Citation: Invoke-Obfuscation)",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "defense-evasion"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_contributors": [
+        "TruKno",
+        "Tim Peck",
+        "George Thomas"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": true,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "x_mitre_version": "1.0"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--0d91b3c0-5e50-47c3-949a-2a796f04d144",
+      "created": "2024-03-29T12:38:17.135Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1027/013",
+          "external_id": "T1027.013"
+        },
+        {
+          "source_name": "File obfuscation",
+          "description": "Aspen Lindblom, Joseph Goodwin, and Chris Sheldon. (2021, July 19). Shlayer Malvertising Campaigns Still Using Flash Update Disguise. Retrieved March 29, 2024.",
+          "url": "https://www.crowdstrike.com/blog/shlayer-malvertising-campaigns-still-using-flash-update-disguise/"
+        },
+        {
+          "source_name": "SFX - Encrypted/Encoded File",
+          "description": "Jai Minton. (2023, March 31). How Falcon OverWatch Investigates Malicious Self-Extracting Archives, Decoy Files and Their Hidden Payloads. Retrieved March 29, 2024.",
+          "url": "https://www.crowdstrike.com/blog/self-extracting-archives-decoy-files-and-their-hidden-payloads/"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-04-15T19:58:05.840Z",
+      "name": "Encrypted/Encoded File",
+      "description": "Adversaries may encrypt or encode files to obfuscate strings, bytes, and other specific patterns to impede detection. Encrypting and/or encoding file content aims to conceal malicious artifacts within a file used in an intrusion. Many other techniques, such as [Software Packing](https://attack.mitre.org/techniques/T1027/002), [Steganography](https://attack.mitre.org/techniques/T1027/003), and [Embedded Payloads](https://attack.mitre.org/techniques/T1027/009), share this same broad objective. Encrypting and/or encoding files could lead to a lapse in detection of static signatures, only for this malicious content to be revealed (i.e., [Deobfuscate/Decode Files or Information](https://attack.mitre.org/techniques/T1140)) at the time of execution/use.\n\nThis type of file obfuscation can be applied to many file artifacts present on victim hosts, such as malware log/configuration and payload files.(Citation: File obfuscation) Files can be encrypted with a hardcoded or user-supplied key, as well as otherwise obfuscated using standard encoding schemes such as Base64.\n\nThe entire content of a file may be obfuscated, or just specific functions or values (such as C2 addresses). Encryption and encoding may also be applied in redundant layers for additional protection.\n\nFor example, adversaries may abuse password-protected Word documents or self-extracting (SFX) archives as a method of encrypting/encoding a file such as a [Phishing](https://attack.mitre.org/techniques/T1566) payload. These files typically function by attaching the intended archived content to a decompressor stub that is executed when the file is invoked (e.g., [User Execution](https://attack.mitre.org/techniques/T1204)).(Citation: SFX - Encrypted/Encoded File) \n\nAdversaries may also abuse file-specific as well as custom encoding schemes. For example, Byte Order Mark (BOM) headers in text files may be abused to manipulate and obfuscate file content until [Command and Scripting Interpreter](https://attack.mitre.org/techniques/T1059) execution.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "defense-evasion"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_contributors": [
+        "David Galazin @themalwareman1",
+        "Andrew Northern, @ex_raritas",
+        "Jai Minton, @Cyberraiju"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": true,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "x_mitre_version": "1.1"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--ef67e13e-5598-4adc-bdb2-998225874fa9",
+      "created": "2020-03-11T14:43:31.706Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1204/001",
+          "external_id": "T1204.001"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:49:35.144Z",
+      "name": "Malicious Link",
+      "description": "An adversary may rely upon a user clicking a malicious link in order to gain execution. Users may be subjected to social engineering to get them to click on a link that will lead to code execution. This user action will typically be observed as follow-on behavior from [Spearphishing Link](https://attack.mitre.org/techniques/T1566/002). Clicking on a link may also lead to other execution techniques such as exploitation of a browser or application vulnerability via [Exploitation for Client Execution](https://attack.mitre.org/techniques/T1203). Links may also lead users to download files that require execution via [Malicious File](https://attack.mitre.org/techniques/T1204/002).",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "execution"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": true,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "x_mitre_version": "1.2",
+      "x_mitre_remote_support": false
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--43e7dc91-05b2-474c-b9ac-2ed4fe101f4d",
+      "created": "2017-05-31T21:30:47.843Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1055",
+          "external_id": "T1055"
+        },
+        {
+          "source_name": "GNU Acct",
+          "description": "GNU. (2010, February 5). The GNU Accounting Utilities. Retrieved December 20, 2017.",
+          "url": "https://www.gnu.org/software/acct/"
+        },
+        {
+          "source_name": "Elastic Process Injection July 2017",
+          "description": "Hosseini, A. (2017, July 18). Ten Process Injection Techniques: A Technical Survey Of Common And Trending Process Injection Techniques. Retrieved December 7, 2017.",
+          "url": "https://www.endgame.com/blog/technical-blog/ten-process-injection-techniques-technical-survey-common-and-trending-process"
+        },
+        {
+          "source_name": "RHEL auditd",
+          "description": "Jahoda, M. et al.. (2017, March 14). redhat Security Guide - Chapter 7 - System Auditing. Retrieved December 20, 2017.",
+          "url": "https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/security_guide/chap-system_auditing"
+        },
+        {
+          "source_name": "ArtOfMemoryForensics",
+          "description": "Ligh, M.H. et al.. (2014, July). The Art of Memory Forensics: Detecting Malware and Threats in Windows, Linux, and Mac Memory. Retrieved December 20, 2017."
+        },
+        {
+          "source_name": "Microsoft Sysmon v6 May 2017",
+          "description": "Russinovich, M. & Garnier, T. (2017, May 22). Sysmon v6.20. Retrieved December 13, 2017.",
+          "url": "https://docs.microsoft.com/sysinternals/downloads/sysmon"
+        },
+        {
+          "source_name": "Chokepoint preload rootkits",
+          "description": "stderr. (2014, February 14). Detecting Userland Preload Rootkits. Retrieved December 20, 2017.",
+          "url": "http://www.chokepoint.net/2014/02/detecting-userland-preload-rootkits.html"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:48:43.053Z",
+      "name": "Process Injection",
+      "description": "Adversaries may inject code into processes in order to evade process-based defenses as well as possibly elevate privileges. Process injection is a method of executing arbitrary code in the address space of a separate live process. Running code in the context of another process may allow access to the process's memory, system/network resources, and possibly elevated privileges. Execution via process injection may also evade detection from security products since the execution is masked under a legitimate process. \n\nThere are many different ways to inject code into a process, many of which abuse legitimate functionalities. These implementations exist for every major OS but are typically platform specific. \n\nMore sophisticated samples may perform multiple process injections to segment modules and further evade detection, utilizing named pipes or other inter-process communication (IPC) mechanisms as a communication channel. ",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "defense-evasion"
+        },
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "privilege-escalation"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_contributors": [
+        "Anastasios Pingios",
+        "Christiaan Beek, @ChristiaanBeek",
+        "Ryan Becwar"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": false,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "x_mitre_version": "1.4"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736",
+      "created": "2020-03-09T13:48:55.078Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1059/001",
+          "external_id": "T1059.001"
+        },
+        {
+          "source_name": "Microsoft PSfromCsharp APR 2014",
+          "description": "Babinec, K. (2014, April 28). Executing PowerShell scripts from C#. Retrieved April 22, 2019.",
+          "url": "https://blogs.msdn.microsoft.com/kebab/2014/04/28/executing-powershell-scripts-from-c/"
+        },
+        {
+          "source_name": "SilentBreak Offensive PS Dec 2015",
+          "description": "Christensen, L.. (2015, December 28). The Evolution of Offensive PowerShell Invocation. Retrieved December 8, 2018.",
+          "url": "https://web.archive.org/web/20190508170150/https://silentbreaksecurity.com/powershell-jobs-without-powershell-exe/"
+        },
+        {
+          "source_name": "FireEye PowerShell Logging 2016",
+          "description": "Dunwoody, M. (2016, February 11). GREATER VISIBILITY THROUGH POWERSHELL LOGGING. Retrieved February 16, 2016.",
+          "url": "https://www.fireeye.com/blog/threat-research/2016/02/greater_visibilityt.html"
+        },
+        {
+          "source_name": "Github PSAttack",
+          "description": "Haight, J. (2016, April 21). PS>Attack. Retrieved September 27, 2024.",
+          "url": "https://github.com/Exploit-install/PSAttack-1"
+        },
+        {
+          "source_name": "inv_ps_attacks",
+          "description": "Hastings, M. (2014, July 16). Investigating PowerShell Attacks. Retrieved December 1, 2021.",
+          "url": "https://powershellmagazine.com/2014/07/16/investigating-powershell-attacks/"
+        },
+        {
+          "source_name": "Malware Archaeology PowerShell Cheat Sheet",
+          "description": "Malware Archaeology. (2016, June). WINDOWS POWERSHELL LOGGING CHEAT SHEET - Win 7/Win 2008 or later. Retrieved June 24, 2016.",
+          "url": "http://www.malwarearchaeology.com/s/Windows-PowerShell-Logging-Cheat-Sheet-ver-June-2016-v2.pdf"
+        },
+        {
+          "source_name": "TechNet PowerShell",
+          "description": "Microsoft. (n.d.). Windows PowerShell Scripting. Retrieved April 28, 2016.",
+          "url": "https://technet.microsoft.com/en-us/scriptcenter/dd742419.aspx"
+        },
+        {
+          "source_name": "Sixdub PowerPick Jan 2016",
+          "description": "Warner, J.. (2015, January 6). Inexorable PowerShell – A Red Teamer’s Tale of Overcoming Simple AppLocker Policies. Retrieved December 8, 2018.",
+          "url": "https://web.archive.org/web/20160327101330/http://www.sixdub.net/?p=367"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:49:07.660Z",
+      "name": "PowerShell",
+      "description": "Adversaries may abuse PowerShell commands and scripts for execution. PowerShell is a powerful interactive command-line interface and scripting environment included in the Windows operating system.(Citation: TechNet PowerShell) Adversaries can use PowerShell to perform a number of actions, including discovery of information and execution of code. Examples include the <code>Start-Process</code> cmdlet which can be used to run an executable and the <code>Invoke-Command</code> cmdlet which runs a command locally or on a remote computer (though administrator permissions are required to use PowerShell to connect to remote systems).\n\nPowerShell may also be used to download and run executables from the Internet, which can be executed from disk or in memory without touching disk.\n\nA number of PowerShell-based offensive testing tools are available, including [Empire](https://attack.mitre.org/software/S0363),  [PowerSploit](https://attack.mitre.org/software/S0194), [PoshC2](https://attack.mitre.org/software/S0378), and PSAttack.(Citation: Github PSAttack)\n\nPowerShell commands/scripts can also be executed without directly invoking the <code>powershell.exe</code> binary through interfaces to PowerShell's underlying <code>System.Management.Automation</code> assembly DLL exposed through the .NET framework and Windows Common Language Interface (CLI).(Citation: Sixdub PowerPick Jan 2016)(Citation: SilentBreak Offensive PS Dec 2015)(Citation: Microsoft PSfromCsharp APR 2014)",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "execution"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_contributors": [
+        "Mayuresh Dani, Qualys",
+        "Praetorian",
+        "Ross Brittain"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": true,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "Windows"
+      ],
+      "x_mitre_version": "1.5",
+      "x_mitre_remote_support": false
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--1c4e5d32-1fe9-4116-9d9d-59e3925bd6a2",
+      "created": "2020-02-10T20:43:10.239Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1036/005",
+          "external_id": "T1036.005"
+        },
+        {
+          "source_name": "Twitter ItsReallyNick Masquerading Update",
+          "description": "Carr, N.. (2018, October 25). Nick Carr Status Update Masquerading. Retrieved September 12, 2024.",
+          "url": "https://x.com/ItsReallyNick/status/1055321652777619457"
+        },
+        {
+          "source_name": "Docker Images",
+          "description": "Docker. (n.d.). Docker Images. Retrieved April 6, 2021.",
+          "url": "https://docs.docker.com/engine/reference/commandline/images/"
+        },
+        {
+          "source_name": "Elastic Masquerade Ball",
+          "description": "Ewing, P. (2016, October 31). How to Hunt: The Masquerade Ball. Retrieved October 31, 2016.",
+          "url": "https://www.elastic.co/blog/how-hunt-masquerade-ball"
+        },
+        {
+          "source_name": "Aquasec Kubernetes Backdoor 2023",
+          "description": "Michael Katchinskiy and Assaf Morag. (2023, April 21). First-Ever Attack Leveraging Kubernetes RBAC to Backdoor Clusters. Retrieved March 24, 2025.",
+          "url": "https://www.aquasec.com/blog/leveraging-kubernetes-rbac-to-backdoor-clusters/"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:48:28.950Z",
+      "name": "Match Legitimate Resource Name or Location",
+      "description": "Adversaries may match or approximate the name or location of legitimate files, Registry keys, or other resources when naming/placing them. This is done for the sake of evading defenses and observation. \n\nThis may be done by placing an executable in a commonly trusted directory (ex: under System32) or giving it the name of a legitimate, trusted program (ex: `svchost.exe`). Alternatively, a Windows Registry key may be given a close approximation to a key used by a legitimate program. In containerized environments, a threat actor may create a resource in a trusted namespace or one that matches the naming convention of a container pod or cluster.(Citation: Aquasec Kubernetes Backdoor 2023)",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "defense-evasion"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_contributors": [
+        "Yossi Weizman, Azure Defender Research Team",
+        "Vishwas Manral, McAfee"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": true,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "Containers",
+        "ESXi",
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "x_mitre_version": "2.0"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--0533ab23-3f7d-463f-9bd8-634d27e4dee1",
+      "created": "2022-09-30T18:50:14.351Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1027/009",
+          "external_id": "T1027.009"
+        },
+        {
+          "source_name": "GitHub PSImage",
+          "description": "Barrett Adams . (n.d.). Invoke-PSImage . Retrieved September 30, 2022.",
+          "url": "https://github.com/peewpw/Invoke-PSImage"
+        },
+        {
+          "source_name": "Malware Analysis Report ComRAT",
+          "description": "CISA. (2020, October 29). Malware Analysis Report (AR20-303A) MAR-10310246-2.v1 – PowerShell Script: ComRAT. Retrieved September 30, 2022.",
+          "url": "https://www.cisa.gov/uscert/ncas/analysis-reports/ar20-303a"
+        },
+        {
+          "source_name": "Trend Micro",
+          "description": "Karen Victor. (2020, May 18). Reflective Loading Runs Netwalker Fileless Ransomware. Retrieved September 30, 2022.",
+          "url": "https://www.trendmicro.com/en_us/research/20/e/netwalker-fileless-ransomware-injected-via-reflective-loading.html"
+        },
+        {
+          "source_name": "Securelist Dtrack2",
+          "description": "KONSTANTIN ZYKOV. (2019, September 23). Hello! My name is Dtrack. Retrieved September 30, 2022.",
+          "url": "https://securelist.com/my-name-is-dtrack/93338/"
+        },
+        {
+          "source_name": "Microsoft Learn",
+          "description": "Microsoft. (2021, April 6). 2.5 ExtraData. Retrieved September 30, 2022.",
+          "url": "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-shllink/c41e062d-f764-4f13-bd4f-ea812ab9a4d1"
+        },
+        {
+          "source_name": "SentinelLabs reversing run-only applescripts 2021",
+          "description": "Phil Stokes. (2021, January 11). FADE DEAD | Adventures in Reversing Malicious Run-Only AppleScripts. Retrieved September 29, 2022.",
+          "url": "https://www.sentinelone.com/labs/fade-dead-adventures-in-reversing-malicious-run-only-applescripts/"
+        },
+        {
+          "source_name": "Sentinel Labs",
+          "description": "Phil Stokes. (2021, January 11). FADE DEAD | Adventures in Reversing Malicious Run-Only AppleScripts. Retrieved September 30, 2022.",
+          "url": "https://www.sentinelone.com/labs/fade-dead-adventures-in-reversing-malicious-run-only-applescripts/"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-04-15T19:58:03.051Z",
+      "name": "Embedded Payloads",
+      "description": "Adversaries may embed payloads within other files to conceal malicious content from defenses. Otherwise seemingly benign files (such as scripts and executables) may be abused to carry and obfuscate malicious payloads and content. In some cases, embedded payloads may also enable adversaries to [Subvert Trust Controls](https://attack.mitre.org/techniques/T1553) by not impacting execution controls such as digital signatures and notarization tickets.(Citation: Sentinel Labs) \n\nAdversaries may embed payloads in various file formats to hide payloads.(Citation: Microsoft Learn) This is similar to [Steganography](https://attack.mitre.org/techniques/T1027/003), though does not involve weaving malicious content into specific bytes and patterns related to legitimate digital media formats.(Citation: GitHub PSImage) \n\nFor example, adversaries have been observed embedding payloads within or as an overlay of an otherwise benign binary.(Citation: Securelist Dtrack2) Adversaries have also been observed nesting payloads (such as executables and run-only scripts) inside a file of the same format.(Citation: SentinelLabs reversing run-only applescripts 2021) \n\nEmbedded content may also be used as [Process Injection](https://attack.mitre.org/techniques/T1055) payloads used to infect benign system processes.(Citation: Trend Micro) These embedded then injected payloads may be used as part of the modules of malware designed to provide specific features such as encrypting C2 communications in support of an orchestrator module. For example, an embedded module may be injected into default browsers, allowing adversaries to then communicate via the network.(Citation: Malware Analysis Report ComRAT)",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "defense-evasion"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_contributors": [
+        "Nick Cairns, @grotezinfosec"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": true,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "x_mitre_version": "1.2"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--3ccef7ae-cb5e-48f6-8302-897105fbf55c",
+      "created": "2017-12-14T16:46:06.044Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1140",
+          "external_id": "T1140"
+        },
+        {
+          "source_name": "Volexity PowerDuke November 2016",
+          "description": "Adair, S.. (2016, November 9). PowerDuke: Widespread Post-Election Spear Phishing Campaigns Targeting Think Tanks and NGOs. Retrieved January 11, 2017.",
+          "url": "https://www.volexity.com/blog/2016/11/09/powerduke-post-election-spear-phishing-campaigns-targeting-think-tanks-and-ngos/"
+        },
+        {
+          "source_name": "Sentinel One Tainted Love 2023",
+          "description": "Aleksandar Milenkoski, Juan Andres Guerrero-Saade, and Joey Chen. (2023, March 23). Operation Tainted Love | Chinese APTs Target Telcos in New Attacks. Retrieved March 18, 2025.",
+          "url": "https://www.sentinelone.com/labs/operation-tainted-love-chinese-apts-target-telcos-in-new-attacks/"
+        },
+        {
+          "source_name": "Malwarebytes Targeted Attack against Saudi Arabia",
+          "description": "Malwarebytes Labs. (2017, March 27). New targeted attack against Saudi Arabia Government. Retrieved July 3, 2017.",
+          "url": "https://blog.malwarebytes.com/cybercrime/social-engineering-cybercrime/2017/03/new-targeted-attack-saudi-arabia-government/"
+        },
+        {
+          "source_name": "Carbon Black Obfuscation Sept 2016",
+          "description": "Tedesco, B. (2016, September 23). Security Alert Summary. Retrieved February 12, 2018.",
+          "url": "https://www.carbonblack.com/2016/09/23/security-advisory-variants-well-known-adware-families-discovered-include-sophisticated-obfuscation-techniques-previously-associated-nation-state-attacks/"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:48:40.925Z",
+      "name": "Deobfuscate/Decode Files or Information",
+      "description": "Adversaries may use [Obfuscated Files or Information](https://attack.mitre.org/techniques/T1027) to hide artifacts of an intrusion from analysis. They may require separate mechanisms to decode or deobfuscate that information depending on how they intend to use it. Methods for doing that include built-in functionality of malware or by using utilities present on the system.\n\nOne such example is the use of [certutil](https://attack.mitre.org/software/S0160) to decode a remote access tool portable executable file that has been hidden inside a certificate file.(Citation: Malwarebytes Targeted Attack against Saudi Arabia) Another example is using the Windows <code>copy /b</code> or <code>type</code> command to reassemble binary fragments into a malicious payload.(Citation: Carbon Black Obfuscation Sept 2016)(Citation: Sentinel One Tainted Love 2023)\n\nSometimes a user's action may be required to open it for deobfuscation or decryption as part of [User Execution](https://attack.mitre.org/techniques/T1204). The user may also be required to input a password to open a password protected compressed/encrypted file that was provided by the adversary.(Citation: Volexity PowerDuke November 2016)",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "defense-evasion"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_contributors": [
+        "Matthew Demaske, Adaptforward",
+        "Red Canary",
+        "Cristóbal Martínez Martín"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": false,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "ESXi",
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "x_mitre_version": "1.4"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--8f4a33ec-8b1f-4b80-a2f6-642b2e479580",
+      "created": "2017-05-31T21:30:48.728Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1057",
+          "external_id": "T1057"
+        },
+        {
+          "source_name": "show_processes_cisco_cmd",
+          "description": "Cisco. (2022, August 16). show processes - . Retrieved July 13, 2022.",
+          "url": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fundamentals/command/cf_command_ref/show_monitor_permit_list_through_show_process_memory.html#wp3599497760"
+        },
+        {
+          "source_name": "Crowdstrike Hypervisor Jackpotting Pt 2 2021",
+          "description": "Michael Dawson. (2021, August 30). Hypervisor Jackpotting, Part 2: eCrime Actors Increase Targeting of ESXi Servers with Ransomware. Retrieved March 26, 2025.",
+          "url": "https://www.crowdstrike.com/en-us/blog/hypervisor-jackpotting-ecrime-actors-increase-targeting-of-esxi-servers/"
+        },
+        {
+          "source_name": "US-CERT-TA18-106A",
+          "description": "US-CERT. (2018, April 20). Alert (TA18-106A) Russian State-Sponsored Cyber Actors Targeting Network Infrastructure Devices. Retrieved October 19, 2020.",
+          "url": "https://www.us-cert.gov/ncas/alerts/TA18-106A"
+        },
+        {
+          "source_name": "Sygnia ESXi Ransomware 2025",
+          "description": "Zhongyuan Hau (Aaron), Ren Jie Yow, and Yoav Mazor. (2025, January 21). ESXi Ransomware Attacks: Stealthy Persistence through. Retrieved March 27, 2025.",
+          "url": "https://www.sygnia.co/blog/esxi-ransomware-ssh-tunneling-defense-strategies/"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:49:05.839Z",
+      "name": "Process Discovery",
+      "description": "Adversaries may attempt to get information about running processes on a system. Information obtained could be used to gain an understanding of common software/applications running on systems within the network. Administrator or otherwise elevated access may provide better process details. Adversaries may use the information from [Process Discovery](https://attack.mitre.org/techniques/T1057) during automated discovery to shape follow-on behaviors, including whether or not the adversary fully infects the target and/or attempts specific actions.\n\nIn Windows environments, adversaries could obtain details on running processes using the [Tasklist](https://attack.mitre.org/software/S0057) utility via [cmd](https://attack.mitre.org/software/S0106) or <code>Get-Process</code> via [PowerShell](https://attack.mitre.org/techniques/T1059/001). Information about processes can also be extracted from the output of [Native API](https://attack.mitre.org/techniques/T1106) calls such as <code>CreateToolhelp32Snapshot</code>. In Mac and Linux, this is accomplished with the <code>ps</code> command. Adversaries may also opt to enumerate processes via `/proc`. ESXi also supports use of the `ps` command, as well as `esxcli system process list`.(Citation: Sygnia ESXi Ransomware 2025)(Citation: Crowdstrike Hypervisor Jackpotting Pt 2 2021)\n\nOn network devices, [Network Device CLI](https://attack.mitre.org/techniques/T1059/008) commands such as `show processes` can be used to display current running processes.(Citation: US-CERT-TA18-106A)(Citation: show_processes_cisco_cmd)",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "discovery"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_contributors": [
+        "Austin Clark, @c2defense"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": false,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "ESXi",
+        "Linux",
+        "macOS",
+        "Network Devices",
+        "Windows"
+      ],
+      "x_mitre_version": "1.6"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--3489cfc5-640f-4bb3-a103-9137b97de79f",
+      "created": "2017-12-14T16:46:06.044Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1135",
+          "external_id": "T1135"
+        },
+        {
+          "source_name": "TechNet Shared Folder",
+          "description": "Microsoft. (n.d.). Share a Folder or Drive. Retrieved June 30, 2017.",
+          "url": "https://technet.microsoft.com/library/cc770880.aspx"
+        },
+        {
+          "source_name": "Wikipedia Shared Resource",
+          "description": "Wikipedia. (2017, April 15). Shared resource. Retrieved June 30, 2017.",
+          "url": "https://en.wikipedia.org/wiki/Shared_resource"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:48:37.475Z",
+      "name": "Network Share Discovery",
+      "description": "Adversaries may look for folders and drives shared on remote systems as a means of identifying sources of information to gather as a precursor for Collection and to identify potential systems of interest for Lateral Movement. Networks often contain shared network drives and folders that enable users to access file directories on various systems across a network. \n\nFile sharing over a Windows network occurs over the SMB protocol. (Citation: Wikipedia Shared Resource) (Citation: TechNet Shared Folder) [Net](https://attack.mitre.org/software/S0039) can be used to query a remote system for available shared drives using the <code>net view \\\\\\\\remotesystem</code> command. It can also be used to query shared drives on the local system using <code>net share</code>. For macOS, the <code>sharing -l</code> command lists all shared points used for smb services.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "discovery"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_contributors": [
+        "Praetorian"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": false,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "x_mitre_version": "3.2"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--f2877f7f-9a4c-4251-879f-1224e3006bee",
+      "created": "2020-02-11T18:43:38.588Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1558/003",
+          "external_id": "T1558.003"
+        },
+        {
+          "source_name": "Microsoft Detecting Kerberoasting Feb 2018",
+          "description": "Bani, M. (2018, February 23). Detecting Kerberoasting activity using Azure Security Center. Retrieved March 23, 2018.",
+          "url": "https://blogs.technet.microsoft.com/motiba/2018/02/23/detecting-kerberoasting-activity-using-azure-security-center/"
+        },
+        {
+          "source_name": "Empire InvokeKerberoast Oct 2016",
+          "description": "EmpireProject. (2016, October 31). Invoke-Kerberoast.ps1. Retrieved March 22, 2018.",
+          "url": "https://github.com/EmpireProject/Empire/blob/master/data/module_source/credentials/Invoke-Kerberoast.ps1"
+        },
+        {
+          "source_name": "SANS Attacking Kerberos Nov 2014",
+          "description": "Medin, T. (2014, November). Attacking Kerberos - Kicking the Guard Dog of Hades. Retrieved March 22, 2018.",
+          "url": "https://redsiege.com/kerberoast-slides"
+        },
+        {
+          "source_name": "AdSecurity Cracking Kerberos Dec 2015",
+          "description": "Metcalf, S. (2015, December 31). Cracking Kerberos TGS Tickets Using Kerberoast – Exploiting Kerberos to Compromise the Active Directory Domain. Retrieved March 22, 2018.",
+          "url": "https://adsecurity.org/?p=2293"
+        },
+        {
+          "source_name": "Microsoft SetSPN",
+          "description": "Microsoft. (2010, April 13). Service Principal Names (SPNs) SetSPN Syntax (Setspn.exe). Retrieved March 22, 2018.",
+          "url": "https://social.technet.microsoft.com/wiki/contents/articles/717.service-principal-names-spns-setspn-syntax-setspn-exe.aspx"
+        },
+        {
+          "source_name": "Microsoft SPN",
+          "description": "Microsoft. (n.d.). Service Principal Names. Retrieved March 22, 2018.",
+          "url": "https://msdn.microsoft.com/library/ms677949.aspx"
+        },
+        {
+          "source_name": "Harmj0y Kerberoast Nov 2016",
+          "description": "Schroeder, W. (2016, November 1). Kerberoasting Without Mimikatz. Retrieved September 23, 2024.",
+          "url": "https://blog.harmj0y.net/powershell/kerberoasting-without-mimikatz/"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:49:36.038Z",
+      "name": "Kerberoasting",
+      "description": "Adversaries may abuse a valid Kerberos ticket-granting ticket (TGT) or sniff network traffic to obtain a ticket-granting service (TGS) ticket that may be vulnerable to [Brute Force](https://attack.mitre.org/techniques/T1110).(Citation: Empire InvokeKerberoast Oct 2016)(Citation: AdSecurity Cracking Kerberos Dec 2015) \n\nService principal names (SPNs) are used to uniquely identify each instance of a Windows service. To enable authentication, Kerberos requires that SPNs be associated with at least one service logon account (an account specifically tasked with running a service(Citation: Microsoft Detecting Kerberoasting Feb 2018)).(Citation: Microsoft SPN)(Citation: Microsoft SetSPN)(Citation: SANS Attacking Kerberos Nov 2014)(Citation: Harmj0y Kerberoast Nov 2016)\n\nAdversaries possessing a valid Kerberos ticket-granting ticket (TGT) may request one or more Kerberos ticket-granting service (TGS) service tickets for any SPN from a domain controller (DC).(Citation: Empire InvokeKerberoast Oct 2016)(Citation: AdSecurity Cracking Kerberos Dec 2015) Portions of these tickets may be encrypted with the RC4 algorithm, meaning the Kerberos 5 TGS-REP etype 23 hash of the service account associated with the SPN is used as the private key and is thus vulnerable to offline [Brute Force](https://attack.mitre.org/techniques/T1110) attacks that may expose plaintext credentials.(Citation: AdSecurity Cracking Kerberos Dec 2015)(Citation: Empire InvokeKerberoast Oct 2016) (Citation: Harmj0y Kerberoast Nov 2016)\n\nThis same behavior could be executed using service tickets captured from network traffic.(Citation: AdSecurity Cracking Kerberos Dec 2015)\n\nCracked hashes may enable [Persistence](https://attack.mitre.org/tactics/TA0003), [Privilege Escalation](https://attack.mitre.org/tactics/TA0004), and [Lateral Movement](https://attack.mitre.org/tactics/TA0008) via access to [Valid Accounts](https://attack.mitre.org/techniques/T1078).(Citation: SANS Attacking Kerberos Nov 2014)",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "credential-access"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_contributors": [
+        "Praetorian"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": true,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "Windows"
+      ],
+      "x_mitre_version": "1.3"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--7b211ac6-c815-4189-93a9-ab415deca926",
+      "created": "2020-01-30T17:03:43.072Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1550/003",
+          "external_id": "T1550.003"
+        },
+        {
+          "source_name": "CERT-EU Golden Ticket Protection",
+          "description": "Abolins, D., Boldea, C., Socha, K., Soria-Machado, M. (2016, April 26). Kerberos Golden Ticket Protection. Retrieved July 13, 2017.",
+          "url": "https://cert.europa.eu/static/WhitePapers/UPDATED%20-%20CERT-EU_Security_Whitepaper_2014-007_Kerberos_Golden_Ticket_Protection_v1_4.pdf"
+        },
+        {
+          "source_name": "Campbell 2014",
+          "description": "Campbell, C. (2014). The Secret Life of Krbtgt. Retrieved November 17, 2024.",
+          "url": "https://defcon.org/images/defcon-22/dc-22-presentations/Campbell/DEFCON-22-Christopher-Campbell-The-Secret-Life-of-Krbtgt.pdf"
+        },
+        {
+          "source_name": "GentilKiwi Pass the Ticket",
+          "description": "Deply, B. (2014, January 13). Pass the ticket. Retrieved September 12, 2024.",
+          "url": "https://web.archive.org/web/20210515214027/https://blog.gentilkiwi.com/securite/mimikatz/pass-the-ticket-kerberos"
+        },
+        {
+          "source_name": "ADSecurity AD Kerberos Attacks",
+          "description": "Metcalf, S. (2014, November 22). Mimikatz and Active Directory Kerberos Attacks. Retrieved June 2, 2016.",
+          "url": "https://adsecurity.org/?p=556"
+        },
+        {
+          "source_name": "Stealthbits Overpass-the-Hash",
+          "description": "Warren, J. (2019, February 26). How to Detect Overpass-the-Hash Attacks. Retrieved February 4, 2021.",
+          "url": "https://stealthbits.com/blog/how-to-detect-overpass-the-hash-attacks/"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:48:59.861Z",
+      "name": "Pass the Ticket",
+      "description": "Adversaries may “pass the ticket” using stolen Kerberos tickets to move laterally within an environment, bypassing normal system access controls. Pass the ticket (PtT) is a method of authenticating to a system using Kerberos tickets without having access to an account's password. Kerberos authentication can be used as the first step to lateral movement to a remote system.\n\nWhen preforming PtT, valid Kerberos tickets for [Valid Accounts](https://attack.mitre.org/techniques/T1078) are captured by [OS Credential Dumping](https://attack.mitre.org/techniques/T1003). A user's service tickets or ticket granting ticket (TGT) may be obtained, depending on the level of access. A service ticket allows for access to a particular resource, whereas a TGT can be used to request service tickets from the Ticket Granting Service (TGS) to access any resource the user has privileges to access.(Citation: ADSecurity AD Kerberos Attacks)(Citation: GentilKiwi Pass the Ticket)\n\nA [Silver Ticket](https://attack.mitre.org/techniques/T1558/002) can be obtained for services that use Kerberos as an authentication mechanism and are used to generate tickets to access that particular resource and the system that hosts the resource (e.g., SharePoint).(Citation: ADSecurity AD Kerberos Attacks)\n\nA [Golden Ticket](https://attack.mitre.org/techniques/T1558/001) can be obtained for the domain using the Key Distribution Service account KRBTGT account NTLM hash, which enables generation of TGTs for any account in Active Directory.(Citation: Campbell 2014)\n\nAdversaries may also create a valid Kerberos ticket using other user information, such as stolen password hashes or AES keys. For example, \"overpassing the hash\" involves using a NTLM password hash to authenticate as a user (i.e. [Pass the Hash](https://attack.mitre.org/techniques/T1550/002)) while also using the password hash to create a valid Kerberos ticket.(Citation: Stealthbits Overpass-the-Hash)",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "defense-evasion"
+        },
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "lateral-movement"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_contributors": [
+        "Vincent Le Toux",
+        "Ryan Becwar"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": true,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "Windows"
+      ],
+      "x_mitre_version": "1.2"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--7bdca9d5-d500-4d7d-8c52-5fd47baf4c0c",
+      "created": "2020-02-10T20:30:07.426Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1036/004",
+          "external_id": "T1036.004"
+        },
+        {
+          "source_name": "Fysbis Dr Web Analysis",
+          "description": "Doctor Web. (2014, November 21). Linux.BackDoor.Fysbis.1. Retrieved December 7, 2017.",
+          "url": "https://vms.drweb.com/virus/?i=4276269"
+        },
+        {
+          "source_name": "Palo Alto Shamoon Nov 2016",
+          "description": "Falcone, R.. (2016, November 30). Shamoon 2: Return of the Disttrack Wiper. Retrieved January 11, 2017.",
+          "url": "http://researchcenter.paloaltonetworks.com/2016/11/unit42-shamoon-2-return-disttrack-wiper/"
+        },
+        {
+          "source_name": "Systemd Service Units",
+          "description": "Freedesktop.org. (n.d.). systemd.service — Service unit configuration. Retrieved March 16, 2020.",
+          "url": "https://www.freedesktop.org/software/systemd/man/systemd.service.html"
+        },
+        {
+          "source_name": "TechNet Schtasks",
+          "description": "Microsoft. (n.d.). Schtasks. Retrieved April 28, 2016.",
+          "url": "https://technet.microsoft.com/en-us/library/bb490996.aspx"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:49:00.215Z",
+      "name": "Masquerade Task or Service",
+      "description": "Adversaries may attempt to manipulate the name of a task or service to make it appear legitimate or benign. Tasks/services executed by the Task Scheduler or systemd will typically be given a name and/or description.(Citation: TechNet Schtasks)(Citation: Systemd Service Units) Windows services will have a service name as well as a display name. Many benign tasks and services exist that have commonly associated names. Adversaries may give tasks or services names that are similar or identical to those of legitimate ones.\n\nTasks or services contain other fields, such as a description, that adversaries may attempt to make appear legitimate.(Citation: Palo Alto Shamoon Nov 2016)(Citation: Fysbis Dr Web Analysis)",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "defense-evasion"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": true,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "x_mitre_version": "1.2"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--0a3ead4e-6d47-4ccb-854c-a6a4f9d96b22",
+      "created": "2017-05-31T21:30:19.735Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1003",
+          "external_id": "T1003"
+        },
+        {
+          "source_name": "Medium Detecting Attempts to Steal Passwords from Memory",
+          "description": "French, D. (2018, October 2). Detecting Attempts to Steal Passwords from Memory. Retrieved October 11, 2019.",
+          "url": "https://medium.com/threatpunter/detecting-attempts-to-steal-passwords-from-memory-558f16dce4ea"
+        },
+        {
+          "source_name": "AdSecurity DCSync Sept 2015",
+          "description": "Metcalf, S. (2015, September 25). Mimikatz DCSync Usage, Exploitation, and Detection. Retrieved December 4, 2017.",
+          "url": "https://adsecurity.org/?p=1729"
+        },
+        {
+          "source_name": "Microsoft DRSR Dec 2017",
+          "description": "Microsoft. (2017, December 1). MS-DRSR Directory Replication Service (DRS) Remote Protocol. Retrieved December 4, 2017.",
+          "url": "https://msdn.microsoft.com/library/cc228086.aspx"
+        },
+        {
+          "source_name": "Microsoft NRPC Dec 2017",
+          "description": "Microsoft. (2017, December 1). MS-NRPC - Netlogon Remote Protocol. Retrieved December 6, 2017.",
+          "url": "https://msdn.microsoft.com/library/cc237008.aspx"
+        },
+        {
+          "source_name": "Microsoft GetNCCChanges",
+          "description": "Microsoft. (n.d.). IDL_DRSGetNCChanges (Opnum 3). Retrieved December 4, 2017.",
+          "url": "https://msdn.microsoft.com/library/dd207691.aspx"
+        },
+        {
+          "source_name": "Microsoft SAMR",
+          "description": "Microsoft. (n.d.). MS-SAMR Security Account Manager (SAM) Remote Protocol (Client-to-Server) - Transport. Retrieved December 4, 2017.",
+          "url": "https://msdn.microsoft.com/library/cc245496.aspx"
+        },
+        {
+          "source_name": "Powersploit",
+          "description": "PowerSploit. (n.d.). Retrieved December 4, 2014.",
+          "url": "https://github.com/mattifestation/PowerSploit"
+        },
+        {
+          "source_name": "Samba DRSUAPI",
+          "description": "SambaWiki. (n.d.). DRSUAPI. Retrieved December 4, 2017.",
+          "url": "https://wiki.samba.org/index.php/DRSUAPI"
+        },
+        {
+          "source_name": "Harmj0y DCSync Sept 2015",
+          "description": "Schroeder, W. (2015, September 22). Mimikatz and DCSync and ExtraSids, Oh My. Retrieved December 4, 2017.",
+          "url": "http://www.harmj0y.net/blog/redteaming/mimikatz-and-dcsync-and-extrasids-oh-my/"
+        },
+        {
+          "source_name": "Brining MimiKatz to Unix",
+          "description": "Tim Wadhwa-Brown. (2018, November). Where 2 worlds collide Bringing Mimikatz et al to UNIX. Retrieved October 13, 2021.",
+          "url": "https://labs.portcullis.co.uk/download/eu-18-Wadhwa-Brown-Where-2-worlds-collide-Bringing-Mimikatz-et-al-to-UNIX.pdf"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:48:22.201Z",
+      "name": "OS Credential Dumping",
+      "description": "Adversaries may attempt to dump credentials to obtain account login and credential material, normally in the form of a hash or a clear text password. Credentials can be obtained from OS caches, memory, or structures.(Citation: Brining MimiKatz to Unix) Credentials can then be used to perform [Lateral Movement](https://attack.mitre.org/tactics/TA0008) and access restricted information.\n\nSeveral of the tools mentioned in associated sub-techniques may be used by both adversaries and professional security testers. Additional custom tools likely exist as well.\n",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "credential-access"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.3.0",
+      "x_mitre_contributors": [
+        "Vincent Le Toux",
+        "Ed Williams, Trustwave, SpiderLabs",
+        "Tim (Wadhwa-)Brown",
+        "Yves Yonan"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": false,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "x_mitre_version": "2.2"
+    },
+    {
+      "modified": "2025-03-19T15:00:40.855Z",
+      "name": "The MITRE Corporation",
+      "description": "",
+      "identity_class": "organization",
+      "type": "identity",
+      "spec_version": "2.1",
+      "id": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "created": "2017-06-01T00:00:00.000Z",
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "x_mitre_attack_spec_version": "3.2.0"
+    },
+    {
+      "definition": {
+        "statement": "Copyright 2015-2025, The MITRE Corporation. MITRE ATT&CK and ATT&CK are registered trademarks of The MITRE Corporation."
+      },
+      "id": "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168",
+      "type": "marking-definition",
+      "spec_version": "2.1",
+      "created": "2017-06-01T00:00:00.000Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "definition_type": "statement"
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "name": "file: 7c2ea97f8fff301a03f36fb6b87d08dc81e948440c87c2805b9e4622eb4e1991",
+      "pattern": "[file:hashes.'SHA-256' = '7c2ea97f8fff301a03f36fb6b87d08dc81e948440c87c2805b9e4622eb4e1991']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-05T01:14:20Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "SHA-256 file hash of Gootkit Loader reported in the source CTI report. Evidence: \"| libvlc.dll | 7c2ea97f8fff301a03f36fb6b87d08dc81e948440c87c2805b9e4622eb4e1991 | Trojan.Win64.COBEACON.SWG |\""
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-2",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "name": "file: 6d549cd0b623f5623bb80cc344f6b73962d76b70a7cbd40ca8f1d96df7cce047",
+      "pattern": "[file:hashes.'SHA-256' = '6d549cd0b623f5623bb80cc344f6b73962d76b70a7cbd40ca8f1d96df7cce047']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-05T01:14:20Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "SHA-256 file hash of Gootkit Loader reported in the source CTI report. Evidence: \"| Object Relations.js | 6d549cd0b623f5623bb80cc344f6b73962d76b70a7cbd40ca8f1d96df7cce047 | Tro |\""
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-3",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "name": "file: a9d2a52e418f5cc9f6943db00a350a5588c11943898d3d6d275e1b636b3cd7c8",
+      "pattern": "[file:hashes.'SHA-256' = 'a9d2a52e418f5cc9f6943db00a350a5588c11943898d3d6d275e1b636b3cd7c8']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-05T01:14:20Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "SHA-256 file hash of Gootkit Loader reported in the source CTI report. Evidence: \"| PSHound.ps1 | a9d2a52e418f5cc9f6943db00a350a5588c11943898d3d6d275e1b636b3cd7c8 | HackTool.PS1.BloodHound.C |\""
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-4",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "name": "file: 57af5c9f715d5c516e1137b6d336bff7656e1b85695fff4c83fc5a78c11fdec6",
+      "pattern": "[file:hashes.'SHA-256' = '57af5c9f715d5c516e1137b6d336bff7656e1b85695fff4c83fc5a78c11fdec6']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-05T01:14:20Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "SHA-256 file hash of Gootkit Loader reported in the source CTI report. Evidence: \"| so.ps1 | 57af5c9f715d5c516e1137b6d336bff7656e1b85695fff4c83fc5a78c11fdec6 | Trojan.PS1.POWLOAD.TIAOENO |\""
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-5",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "name": "domain-name: www.studio-lapinternet.fr",
+      "pattern": "[domain-name:value = 'www.studio-lapinternet.fr']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-05T01:14:20Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "Domain of Gootkit Loader reported in the source CTI report. Evidence: \"- https://www.studio-lapinternet[.]fr/content.php\""
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-6",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "name": "ipv4-addr: 193.106.191.187",
+      "pattern": "[ipv4-addr:value = '193.106.191.187']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-05T01:14:20Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "C&C IPv4 address of Gootkit Loader reported in the source CTI report. Evidence: \"The result shows that C&C for this Cobalt Strike was 193[.]106[.]191[.]187 and spawns to dllhost.exe.\""
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-7",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "name": "url: http://bip.podkowalesna.pl/xmlrpc.php",
+      "pattern": "[url:value = 'http://bip.podkowalesna.pl/xmlrpc.php']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-05T01:14:20Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "URL of Gootkit Loader reported in the source CTI report. Evidence: \"- http://bip.podkowalesna [.] pl/xmlrpc.php\""
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-8",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "name": "url: http://blog.ddlab.net/xmlrpc.php",
+      "pattern": "[url:value = 'http://blog.ddlab.net/xmlrpc.php']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-05T01:14:20Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "URL of Gootkit Loader reported in the source CTI report. Evidence: \"- http://blog.ddlab [.] net/xmlrpc.php\""
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-9",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "name": "url: http://bodilbruun.dk/xmlrpc.php",
+      "pattern": "[url:value = 'http://bodilbruun.dk/xmlrpc.php']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-05T01:14:20Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "URL of Gootkit Loader reported in the source CTI report. Evidence: \"- http://bodilbruun [.] dk/xmlrpc.php\""
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-10",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "name": "url: http://clearchoiceairtreatment.com/xmlrpc.php",
+      "pattern": "[url:value = 'http://clearchoiceairtreatment.com/xmlrpc.php']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-05T01:14:20Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "URL of Gootkit Loader reported in the source CTI report. Evidence: \"- http://clearchoiceairtreatment [.] com/xmlrpc.php\""
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-11",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "name": "url: https://ahanpt.ir/xmlrpc.php",
+      "pattern": "[url:value = 'https://ahanpt.ir/xmlrpc.php']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-05T01:14:20Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "URL of Gootkit Loader reported in the source CTI report. Evidence: \"- https://ahanpt [.] ir/xmlrpc.php\""
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-12",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "name": "url: https://allthetech.com/xmlrpc.php",
+      "pattern": "[url:value = 'https://allthetech.com/xmlrpc.php']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-05T01:14:20Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "URL of Gootkit Loader reported in the source CTI report. Evidence: \"- https://allthetech [.] com/xmlrpc.php\""
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-13",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "name": "url: https://baban.ir/xmlrpc.php",
+      "pattern": "[url:value = 'https://baban.ir/xmlrpc.php']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-05T01:14:20Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "URL of Gootkit Loader reported in the source CTI report. Evidence: \"- https://baban [.] ir/xmlrpc.php\""
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-14",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "name": "url: https://centre-samekh.ch/xmlrpc.php",
+      "pattern": "[url:value = 'https://centre-samekh.ch/xmlrpc.php']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-05T01:14:20Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "URL of Gootkit Loader reported in the source CTI report. Evidence: \"- https://centre-samekh [.] ch/xmlrpc.php\""
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-15",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "name": "url: https://covid19.gov.gd/xmlrpc.php",
+      "pattern": "[url:value = 'https://covid19.gov.gd/xmlrpc.php']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-05T01:14:20Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "URL of Gootkit Loader reported in the source CTI report. Evidence: \"- https://covid19.gov[.]gd/xmlrpc.php\""
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-16",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "name": "url: https://educabla.com/xmlrpc.php",
+      "pattern": "[url:value = 'https://educabla.com/xmlrpc.php']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-05T01:14:20Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "URL of Gootkit Loader reported in the source CTI report. Evidence: \"- https://educabla [.] com/xmlrpc.php\""
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-17",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "name": "url: https://emitrablog.com/xmlrpc.php",
+      "pattern": "[url:value = 'https://emitrablog.com/xmlrpc.php']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-05T01:14:20Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "URL of Gootkit Loader reported in the source CTI report. Evidence: \"- https://emitrablog [.] com/xmlrpc.php\""
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-18",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "name": "url: https://fx-arabia.com/xmlrpc.php",
+      "pattern": "[url:value = 'https://fx-arabia.com/xmlrpc.php']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-05T01:14:20Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "URL of Gootkit Loader reported in the source CTI report. Evidence: \"- https://fx-arabia [.] com/xmlrpc.php\""
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-19",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "name": "url: https://mangayaro.com/xmlrpc.php",
+      "pattern": "[url:value = 'https://mangayaro.com/xmlrpc.php']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-05T01:14:20Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "URL of Gootkit Loader reported in the source CTI report. Evidence: \"- https://mangayaro [.] com/xmlrpc.php\""
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-20",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "name": "url: https://mgplastcutlery.com/xmlrpc.php",
+      "pattern": "[url:value = 'https://mgplastcutlery.com/xmlrpc.php']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-05T01:14:20Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "URL of Gootkit Loader reported in the source CTI report. Evidence: \"- https://mgplastcutlery [.] com/xmlrpc.php\""
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-21",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "name": "url: https://nmm.pl/xmlrpc.php",
+      "pattern": "[url:value = 'https://nmm.pl/xmlrpc.php']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-05T01:14:20Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "URL of Gootkit Loader reported in the source CTI report. Evidence: \"- https://nmm [.] pl/xmlrpc.php\""
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-22",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "name": "url: https://ntumatches.tw/xmlrpc.php",
+      "pattern": "[url:value = 'https://ntumatches.tw/xmlrpc.php']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-05T01:14:20Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "URL of Gootkit Loader reported in the source CTI report. Evidence: \"- https://ntumatches [.] tw/xmlrpc.php\""
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-23",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "name": "url: https://ruscred.site/xmlrpc.php",
+      "pattern": "[url:value = 'https://ruscred.site/xmlrpc.php']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-05T01:14:20Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "URL of Gootkit Loader reported in the source CTI report. Evidence: \"- https://ruscred [.] site/xmlrpc.php\""
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-24",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "name": "url: https://sayhueque.com/xmlrpc.php",
+      "pattern": "[url:value = 'https://sayhueque.com/xmlrpc.php']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-05T01:14:20Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "URL of Gootkit Loader reported in the source CTI report. Evidence: \"- https://sayhueque [.] com/xmlrpc.php\""
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-25",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "name": "url: https://thedinkpickleball.com/xmlrpc.php",
+      "pattern": "[url:value = 'https://thedinkpickleball.com/xmlrpc.php']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-05T01:14:20Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "URL of Gootkit Loader reported in the source CTI report. Evidence: \"- https://thedinkpickleball [.] com/xmlrpc.php\""
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-26",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "name": "url: https://www.slimdiet.eu/content.php",
+      "pattern": "[url:value = 'https://www.slimdiet.eu/content.php']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-05T01:14:20Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "URL of Gootkit Loader reported in the source CTI report. Evidence: \"- https://www.slimdiet [.] eu/content.php\""
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-27",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "name": "url: https://www.studio-lapinternet.fr/content.php",
+      "pattern": "[url:value = 'https://www.studio-lapinternet.fr/content.php']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-05T01:14:20Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "URL of Gootkit Loader reported in the source CTI report. Evidence: \"- https://www.studio-lapinternet[.]fr/content.php\""
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-28",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "name": "url: https://yespornplease.tv/xmlrpc.php",
+      "pattern": "[url:value = 'https://yespornplease.tv/xmlrpc.php']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-05T01:14:20Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "URL of Gootkit Loader reported in the source CTI report. Evidence: \"- https://yespornplease [.] tv/xmlrpc.php\""
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-1",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-2",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-2",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-3",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-3",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-4",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-4",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-5",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-5",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-6",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-6",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-7",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-7",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-8",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-8",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-9",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-9",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-10",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-10",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-11",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-11",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-12",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-12",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-13",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-13",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-14",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-14",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-15",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-15",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-16",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-16",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-17",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-17",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-18",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-18",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-19",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-19",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-20",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-20",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-21",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-21",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-22",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-22",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-23",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-23",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-24",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-24",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-25",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-25",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-26",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-26",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-27",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-27",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-28",
+      "spec_version": "2.1",
+      "created": "2026-11-05T01:14:20Z",
+      "modified": "2026-11-05T01:14:20Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-28",
+      "target_ref": "malware--tmp-1"
+    }
+  ]
+}

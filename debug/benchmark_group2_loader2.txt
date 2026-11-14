@@ -1,0 +1,72 @@
+[RAG] Loading embedding model...
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 2477.69it/s]
+[RERANK] Loading cross-encoder: BAAI/bge-reranker-base
+[RAG] Loading Chroma DB...
+[RAG] Loading original MITRE ATT&CK objects...
+[RAG] Ready.
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:   6%|▋         | 13/201 [00:00<00:01, 124.11it/s]Loading weights:  13%|█▎        | 26/201 [00:00<00:01, 101.72it/s]Loading weights:  19%|█▉        | 38/201 [00:00<00:01, 107.04it/s]Loading weights:  27%|██▋       | 54/201 [00:00<00:01, 119.89it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 391.91it/s]
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (280 > 256). Running this sequence through the model will result in indexing errors
+[REPORT] S11 AI-Assisted Fake GitHub Repositories Fuel SmartLoader and LummaStealer Distribution.txt  chunks=54 strict=13
+    baseline    cand= 36 pool= 52 omitted= 16 candRec=7/13 aligned=3 matched=0 21.3s
+    mg_all_floor0 cand= 37 pool= 51 omitted= 14 candRec=7/13 aligned=5 matched=3 1108.5s
+[REPORT] S12 BazarLoader Adds Compromised Installers, ISO to Arrival and Delivery Vectors.txt  chunks=21 strict=4
+    baseline    cand= 33 pool= 42 omitted=  9 candRec=2/4 aligned=2 matched=1 7.7s
+    mg_all_floor0 cand= 32 pool= 32 omitted=  0 candRec=3/4 aligned=3 matched=3 450.9s
+[REPORT] S13 JSSLoader_Recoded_and_Reloaded.txt  chunks=34 strict=10
+    baseline    cand= 34 pool= 41 omitted=  7 candRec=8/10 aligned=5 matched=2 11.9s
+    mg_all_floor0 cand= 28 pool= 28 omitted=  0 candRec=6/10 aligned=3 matched=3 479.0s
+[REPORT] S14 Out_of_the_Sandbox_WikiLoader_Digs_Sophisticated_Evasion.txt  chunks=75 strict=19
+    baseline    cand= 34 pool= 69 omitted= 35 candRec=11/19 aligned=4 matched=0 25.5s
+    mg_all_floor0 cand= 36 pool= 64 omitted= 28 candRec=12/19 aligned=4 matched=2 1266.6s
+[REPORT] S15 r00291__phase_1__unknown__chromeloader_new_stubborn_malware_campaign.txt  chunks=116 strict=17
+    baseline    cand= 38 pool= 89 omitted= 51 candRec=8/17 aligned=4 matched=1 40.6s
+    mg_all_floor0 cand= 35 pool= 43 omitted=  8 candRec=12/17 aligned=9 matched=4 1595.8s
+[REPORT] S16 Security_Brief_TA571_Delivers_IcedID_Forked_Loader.txt  chunks=14 strict=7
+    baseline    cand= 15 pool= 15 omitted=  0 candRec=4/7 aligned=0 matched=0 4.6s
+    mg_all_floor0 cand= 20 pool= 20 omitted=  0 candRec=5/7 aligned=2 matched=2 203.4s
+[REPORT] S17 phase_5__thn__castleloader_malware_infects_469_devices_using_fake_github_repos_and_clickfix_phishing.txt  chunks=15 strict=10
+    baseline    cand= 29 pool= 29 omitted=  0 candRec=5/10 aligned=2 matched=2 5.1s
+    mg_all_floor0 cand= 26 pool= 26 omitted=  0 candRec=7/10 aligned=6 matched=6 363.9s
+[REPORT] S18 phase_6__thn__hackers_using_new_quirkyloader_malware_to_spread_agent_tesla_asyncrat_and_snake_keylogger.txt  chunks=12 strict=5
+    baseline    cand= 24 pool= 24 omitted=  0 candRec=4/5 aligned=2 matched=2 4.1s
+    mg_all_floor0 cand= 25 pool= 25 omitted=  0 candRec=3/5 aligned=2 matched=2 270.6s
+[REPORT] S19 phase_9__thn__dragon_breath_uses_roningloader_to_disable_security_tools_and_deploy_gh0st_rat.txt  chunks=17 strict=18
+    baseline    cand= 25 pool= 25 omitted=  0 candRec=2/18 aligned=1 matched=1 5.9s
+    mg_all_floor0 cand= 30 pool= 30 omitted=  0 candRec=7/18 aligned=5 matched=5 463.6s
+[REPORT] S20 r00389__phase_6__unknown__phantomvai_loader_delivers_a_range_of_infostealers.txt  chunks=31 strict=13
+    baseline    cand= 34 pool= 39 omitted=  5 candRec=13/13 aligned=9 matched=8 10.7s
+    mg_all_floor0 cand= 35 pool= 42 omitted=  7 candRec=12/13 aligned=9 matched=5 534.2s
+
+CrossEncoder: BAAI/bge-reranker-base
+Per report: aligned_any / strict GT   (candidates in brackets)
+report       chunks  GT    baseline mg_all_floo
+S11              54  13   3/13 (36)   5/13 (37)
+S12              21   4    2/4 (33)    3/4 (32)
+S13              34  10   5/10 (34)   3/10 (28)
+S14              75  19   4/19 (34)   4/19 (36)
+S15             116  17   4/17 (38)   9/17 (35)
+S16              14   7    0/7 (15)    2/7 (20)
+S17              15  10   2/10 (29)   6/10 (26)
+S18              12   5    2/5 (24)    2/5 (25)
+S19              17  18   1/18 (25)   5/18 (30)
+S20              31  13   9/13 (34)   9/13 (35)
+
+Positive reports scored: 10, strict GT: 116
+Macro Candidate Recall                 58.7%       65.5%
+Macro Evidence-Aligned Recall          30.2%       44.3%
+Micro Candidate Recall                 55.2%       63.8%
+Micro Evidence-Aligned Recall          27.6%       41.4%
+Micro matched-chunk aligned            14.7%       30.2%
+Micro pool recall (no budget)          67.2%       68.1%
+Micro pool aligned (no budget)         30.2%       44.0%
+Mean candidates / report                30.2        30.4
+Total omitted by budget                  123          57
+REVIEW techniques retrieved               15          22
+Total retrieval seconds                  137        6736
+N01 candidates (neg. control)              -           -
+
+Missed strict techniques (not aligned) per config:
+  [baseline] 84: S11:T1608.001, S11:T1027, S11:T1105, S11:T1027.001, S11:T1059.010, S11:T1036.003, S11:T1518.001, S11:T1027.013, S11:T1140, S11:T1041, S12:T1036, S12:T1055, S13:T1547.001, S13:T1105, S13:T1059.005, S13:T1656, S13:T1608.001, S14:T1059.005, S14:T1059.007, S14:T1059.003, S14:T1656, S14:T1105, S14:T1027.002, S14:T1106, S14:T1622, S14:T1497.001, S14:T1497.003, S14:T1608.001, S14:T1071.001, S14:T1041, S14:T1071.005, S14:T1070.004, S15:T1583.008, S15:T1204.002, S15:T1564.001, S15:T1053.005, S15:T1059.001, S15:T1140, S15:T1105, S15:T1027, S15:T1185, S15:T1041, S15:T1059.004, S15:T1547.001, S15:T1047, S16:T1566.002, S16:T1027.013, S16:T1204.002, S16:T1059.005, S16:T1218.010, S16:T1027.009, S16:T1105, S17:T1059.001, S17:T1027.002, S17:T1027.016, S17:T1027.009, S17:T1608.001, S17:T1608.006, S17:T1497, S17:T1204.002, S18:T1566.001, S18:T1140, S18:T1027.013, S19:T1036, S19:T1027.009, S19:T1027.013, S19:T1620, S19:T1518.001, S19:T1562.004, S19:T1055, S19:T1055.001, S19:T1543.003, S19:T1059.003, S19:T1548.002, S19:T1112, S19:T1070.001, S19:T1105, S19:T1056.001, S19:T1115, S19:T1010, S20:T1059.007, S20:T1027, S20:T1105, S20:T1027.003
+  [mg_all_floor0] 68: S11:T1204.002, S11:T1027.001, S11:T1059.010, S11:T1036.003, S11:T1518.001, S11:T1027.013, S11:T1140, S11:T1041, S12:T1036, S13:T1566.002, S13:T1082, S13:T1547.001, S13:T1059.005, S13:T1656, S13:T1204.002, S13:T1608.001, S14:T1059.005, S14:T1204.002, S14:T1059.007, S14:T1059.003, S14:T1656, S14:T1105, S14:T1027.002, S14:T1106, S14:T1622, S14:T1497.001, S14:T1497.003, S14:T1608.001, S14:T1071.001, S14:T1041, S14:T1071.005, S15:T1583.008, S15:T1204.002, S15:T1053.005, S15:T1027, S15:T1185, S15:T1041, S15:T1059.004, S15:T1059.003, S16:T1566.002, S16:T1204.002, S16:T1059.005, S16:T1027.009, S16:T1105, S17:T1059.001, S17:T1608.001, S17:T1497, S17:T1204.002, S18:T1566.001, S18:T1140, S18:T1027.013, S19:T1036, S19:T1027.009, S19:T1027.013, S19:T1620, S19:T1562.004, S19:T1055, S19:T1055.001, S19:T1543.003, S19:T1059.003, S19:T1105, S19:T1056.001, S19:T1115, S19:T1010, S20:T1059.007, S20:T1027, S20:T1027.003, S20:T1614.001
+
+[OK] JSON saved: H:\CTI-Phase2-v2\debug\benchmark_group2_loader2.json

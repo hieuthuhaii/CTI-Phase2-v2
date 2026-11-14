@@ -1,0 +1,787 @@
+{
+  "meta_form": {
+    "report_name": "JSSLoader Malware Analysis and Campaign Details",
+    "malware": [
+      {
+        "name": "JSSLoader",
+        "is_family": true
+      }
+    ],
+    "threat_actors": [
+      {
+        "name": "TA543"
+      }
+    ],
+    "campaigns": [
+      {
+        "name": "TA543 campaigns using JSSLoader"
+      }
+    ],
+    "iocs": [
+      {
+        "value": "2033072",
+        "belongs_to": "JSSLoader",
+        "evidence": "ET Signatures 2033072 - ET TROJAN FIN7 JSSLoader Variant Activity (POST)"
+      },
+      {
+        "value": "2033074",
+        "belongs_to": "JSSLoader",
+        "evidence": "ET Signatures 2033074 - ET TROJAN FIN7 JSSLoader Variant Activity (GET)"
+      },
+      {
+        "value": "2838606",
+        "belongs_to": "JSSLoader",
+        "evidence": "ET Signatures 2838606 - ETPRO TROJAN Win32/jssLoader CnC Activity"
+      },
+      {
+        "value": "2838607",
+        "belongs_to": "JSSLoader",
+        "evidence": "ET Signatures 2838607 - ETPRO TROJAN Win32/jssLoader CnC Checkin"
+      },
+      {
+        "value": "2842028",
+        "belongs_to": "JSSLoader",
+        "evidence": "ET Signatures 2842028 - ETPRO TROJAN JSSLoader CnC Host Checkin"
+      }
+    ],
+    "links": [
+      {
+        "source": "TA543",
+        "relationship": "uses",
+        "target": "JSSLoader",
+        "evidence": "JSSLoader appears to be exclusive to several threat actors. In fact, Proofpoint has only observed two actors using it since the first email campaign in 2019."
+      }
+    ]
+  },
+  "meta_error": "",
+  "decisions": [
+    {
+      "technique_id": "T1587.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "JSSLoader is an initial access malware that was written in .NET and was named after its “JSS” namespace and “jssAdmin” command and control (C&C) panel login page"
+    },
+    {
+      "technique_id": "T1588.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": "JSSLoader had been redeveloped from using the .NET programming language to C++"
+    },
+    {
+      "technique_id": "T1070.010",
+      "supported": false,
+      "used_by": "",
+      "evidence": "The malware went through a redevelopment phase, according to Proofpoint’s visibility"
+    },
+    {
+      "technique_id": "T1586.002",
+      "supported": true,
+      "used_by": "TA543",
+      "evidence": "The threat actor used a likely compromised account for an email marketing service to send the malicious emails that purported to be invoices and contained URLs"
+    },
+    {
+      "technique_id": "T1566.002",
+      "supported": true,
+      "used_by": "TA543",
+      "evidence": "The threat actor used a likely compromised account for an email marketing service to send the malicious emails that purported to be invoices and contained URLs"
+    },
+    {
+      "technique_id": "T1518",
+      "supported": false,
+      "used_by": "",
+      "evidence": "After a months-long absence, the malware loader JSSLoader returned in June 2021 campaigns rewritten from the .NET programming language to C++."
+    },
+    {
+      "technique_id": "T1059.007",
+      "supported": false,
+      "used_by": "",
+      "evidence": "2019 Version of JSSLoader (.NET) JSSLoader is an initial access malware that was written in .NET and was named after its “JSS” namespace and “jssAdmin” command..."
+    },
+    {
+      "technique_id": "T1027.013",
+      "supported": false,
+      "used_by": "",
+      "evidence": "2019 Version of JSSLoader (.NET) JSSLoader is an initial access malware that was written in .NET and was named after its “JSS” namespace and “jssAdmin” command..."
+    },
+    {
+      "technique_id": "T1204.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The TDS would direct the user to the download another file, a VBS downloader, hosted on SharePoint."
+    },
+    {
+      "technique_id": "T1132.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Its C&C used HTTPS requests with base64-encoded data: Figure 2."
+    },
+    {
+      "technique_id": "T1105",
+      "supported": true,
+      "used_by": "",
+      "evidence": "JSSLoader returned in June 2021 campaigns rewritten from the .NET programming language to C++."
+    },
+    {
+      "technique_id": "T1566.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "In June 2021, email campaigns resumed, but the JSSLoader malware had been redeveloped from using the .NET programming language to C++."
+    },
+    {
+      "technique_id": "T1055",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1027.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Proofpoint researchers have not seen the .NET version in play. Instead, researchers anticipate seeing small refinements being made to the 2021 version in future campaigns."
+    },
+    {
+      "technique_id": "T1059.003",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The C++ version of JSSLoader analyzed here is from a June 8, 2021 email-based campaign. It sets up “registry run” persistence using a value name of “AppJSSLoader” and has similar style of system information beacon as the later .NET versions."
+    },
+    {
+      "technique_id": "T1553.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": "Rewriting the malware could be an effort by threat actors to evade current detections."
+    },
+    {
+      "technique_id": "T1489",
+      "supported": false,
+      "used_by": "",
+      "evidence": "Commands from December 14, 2020 version."
+    },
+    {
+      "technique_id": "T1071.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Its C&C used HTTPS requests with base64-encoded data: Figure 2."
+    },
+    {
+      "technique_id": "T1082",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Example system information (formatted and trimmed for readability) from June 8, 2021 C++ version."
+    },
+    {
+      "technique_id": "T1059.005",
+      "supported": false,
+      "used_by": "",
+      "evidence": "The VBS downloader would then download JSSLoader."
+    },
+    {
+      "technique_id": "T1132",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Its C&C used HTTPS requests with base64-encoded data: Figure 2."
+    },
+    {
+      "technique_id": "T1583.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": "The following sections describe and compare the original campaigns observed by Proofpoint in 2019 to the June 2021 campaigns."
+    },
+    {
+      "technique_id": "T1589.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": "On June 8, 2021, Proofpoint analysts observed a TA543 campaign spoofing UPS branding (Figure 10)."
+    },
+    {
+      "technique_id": "T1114.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": "A typical campaign contains thousands of email messages and targets several hundred organizations."
+    },
+    {
+      "technique_id": "T1543.003",
+      "supported": true,
+      "used_by": "",
+      "evidence": "It sets up “registry run” persistence using a value name of “AppJSSLoader” and has similar style of system information beacon as the later .NET versions: Figure..."
+    },
+    {
+      "technique_id": "T1574.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Fast forward nearly two years and Proofpoint has now identified this latest variant of the malware loader written in C++."
+    },
+    {
+      "technique_id": "T1570",
+      "supported": true,
+      "used_by": "",
+      "evidence": "In turn, the landing linked to the download of a Windows Scripting File (WSF) hosted on SharePoint."
+    },
+    {
+      "technique_id": "T1005",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    }
+  ],
+  "validated": {
+    "report_name": "JSSLoader Malware Analysis and Campaign Details",
+    "malware": [
+      {
+        "name": "JSSLoader",
+        "is_family": true
+      }
+    ],
+    "threat_actors": [
+      {
+        "name": "TA543"
+      }
+    ],
+    "campaigns": [],
+    "iocs": [],
+    "links": [],
+    "techniques": [
+      {
+        "technique_id": "T1586.002",
+        "name": "Email Accounts",
+        "used_by": "",
+        "evidence": "The threat actor used a likely compromised account for an email marketing service to send the malicious emails that purported",
+        "evidence_status": "model_trimmed",
+        "attribution": "dropped: evidence does not name TA543"
+      },
+      {
+        "technique_id": "T1566.002",
+        "name": "Spearphishing Link",
+        "used_by": "",
+        "evidence": "The threat actor used a likely compromised account for an email marketing service to send the malicious emails that purported",
+        "evidence_status": "model_trimmed",
+        "attribution": "dropped: evidence does not name TA543"
+      },
+      {
+        "technique_id": "T1204.001",
+        "name": "Malicious Link",
+        "used_by": "",
+        "evidence": "The TDS would direct the user to the download another file, a VBS downloader, hosted on SharePoint.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1132.001",
+        "name": "Standard Encoding",
+        "used_by": "",
+        "evidence": "Its C&C used HTTPS requests with base64-encoded data: Figure 2.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1566.001",
+        "name": "Spearphishing Attachment",
+        "used_by": "",
+        "evidence": "In June 2021, email campaigns resumed, but the JSSLoader malware had been redeveloped from using the .NET programming language to",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1027.002",
+        "name": "Software Packing",
+        "used_by": "",
+        "evidence": "Proofpoint researchers have not seen the .NET version in play. Instead, researchers anticipate seeing small refinements being made to the",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1071.001",
+        "name": "Web Protocols",
+        "used_by": "",
+        "evidence": "Its C&C used HTTPS requests with base64-encoded data: Figure 2.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1082",
+        "name": "System Information Discovery",
+        "used_by": "",
+        "evidence": "Example system information (formatted and trimmed for readability) from June 8, 2021 C++ version.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1132",
+        "name": "Data Encoding",
+        "used_by": "",
+        "evidence": "Its C&C used HTTPS requests with base64-encoded data: Figure 2.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1570",
+        "name": "Lateral Tool Transfer",
+        "used_by": "",
+        "evidence": "In turn, the landing linked to the download of a Windows Scripting File (WSF) hosted on SharePoint.",
+        "evidence_status": "model",
+        "attribution": "none"
+      }
+    ],
+    "source": {},
+    "dates": {
+      "published": "2021-06-08T00:00:00Z",
+      "published_source": "latest-date-in-text",
+      "observed": "2019-09-27T00:00:00Z"
+    }
+  },
+  "rejections": [
+    {
+      "kind": "campaigns",
+      "item": "{\"name\": \"TA543 campaigns using JSSLoader\"}",
+      "reason": "name does not occur in report with exact spelling"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"2033072\", \"belongs_to\": \"JSSLoader\", \"evidence\": \"ET Signatures 2033072 - ET TROJAN FIN7 JSSLoader Variant Activity (POST)\"}",
+      "reason": "value is not an extracted domain/IP/URL/hash"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"2033074\", \"belongs_to\": \"JSSLoader\", \"evidence\": \"ET Signatures 2033074 - ET TROJAN FIN7 JSSLoader Variant Activity (GET)\"}",
+      "reason": "value is not an extracted domain/IP/URL/hash"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"2838606\", \"belongs_to\": \"JSSLoader\", \"evidence\": \"ET Signatures 2838606 - ETPRO TROJAN Win32/jssLoader CnC Activity\"}",
+      "reason": "value is not an extracted domain/IP/URL/hash"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"2838607\", \"belongs_to\": \"JSSLoader\", \"evidence\": \"ET Signatures 2838607 - ETPRO TROJAN Win32/jssLoader CnC Checkin\"}",
+      "reason": "value is not an extracted domain/IP/URL/hash"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"2842028\", \"belongs_to\": \"JSSLoader\", \"evidence\": \"ET Signatures 2842028 - ETPRO TROJAN JSSLoader CnC Host Checkin\"}",
+      "reason": "value is not an extracted domain/IP/URL/hash"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"TA543\", \"relationship\": \"uses\", \"target\": \"JSSLoader\", \"evidence\": \"JSSLoader appears to be exclusive to several threat actors. In fact, Proofpoint has only observed two actors using it si",
+      "reason": "evidence exceeds 20 words and no <=20-word verbatim span names both endpoints"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1587.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"JSSLoader is an initial access malware that was written in .NET and was named after its “JSS” namespace and “jssAdmin” command and control (C&C",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1105\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"JSSLoader returned in June 2021 campaigns rewritten from the .NET programming language to C++.\"}",
+      "reason": "T1105 requires an inbound file/tool transfer (download/fetch/retrieve/transfer/pull); a distribution site, URL mention, or generic deployment statement alone is insufficient"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1059.003\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"The C++ version of JSSLoader analyzed here is from a June 8, 2021 email-based campaign. It sets up “registry run” persistence using a value nam",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1543.003\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"It sets up “registry run” persistence using a value name of “AppJSSLoader” and has similar style of system information beacon as the later .NET",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1574.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"Fast forward nearly two years and Proofpoint has now identified this latest variant of the malware loader written in C++.\"}",
+      "reason": "T1574.001 requires DLL hijacking/load-path abuse; merely downloading or executing a DLL is insufficient"
+    }
+  ],
+  "adjustments": [
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1586.002\", \"original_evidence_words\": 26}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1586.002\", \"used_by\": \"TA543\"}",
+      "action": "technique kept; dropped: evidence does not name TA543"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1566.002\", \"original_evidence_words\": 26}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1566.002\", \"used_by\": \"TA543\"}",
+      "action": "technique kept; dropped: evidence does not name TA543"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1566.001\", \"original_evidence_words\": 21}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1027.002\", \"original_evidence_words\": 25}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    }
+  ],
+  "candidates": 28,
+  "candidate_details": {
+    "T1587.001": {
+      "name": "Malware",
+      "definition": "Adversaries may develop malware and malware components that can be used during targeting.",
+      "retrieval_evidence": "2019 Version of JSSLoader (.NET) JSSLoader is an initial access malware that was written in .NET and was named after its “JSS” namespace and “jssAdmin” command...",
+      "via": "both",
+      "matched_chunk": 8,
+      "matched_field": "name",
+      "similarity": 0.972,
+      "report_passages": []
+    },
+    "T1588.001": {
+      "name": "Malware",
+      "definition": "Adversaries may buy, steal, or download malware that can be used during targeting. Malicious software can include payloads, droppers, post-compromise tools, backdoors, packers, and C2 protocols.",
+      "retrieval_evidence": "June 2021 JSSLoader (C++): In June 2021, email campaigns resumed, but the JSSLoader malware had been redeveloped from using the .NET programming language to C++...",
+      "via": "direct",
+      "matched_chunk": 17,
+      "matched_field": "name",
+      "similarity": 0.954,
+      "report_passages": []
+    },
+    "T1070.010": {
+      "name": "Relocate Malware",
+      "definition": "Once a payload is delivered, adversaries may reproduce copies of the same malware on the victim system to remove evidence of their presence and/or avoid defenses.",
+      "retrieval_evidence": "With the redevelopment of the malware into C++, which was possibly done to evade current detections and make analysis more difficult, Proofpoint researchers...",
+      "via": "direct",
+      "matched_chunk": 33,
+      "matched_field": "name",
+      "similarity": 0.884,
+      "report_passages": []
+    },
+    "T1586.002": {
+      "name": "Email Accounts",
+      "definition": "Adversaries may compromise email accounts that can be used during targeting.",
+      "retrieval_evidence": "The threat actor used a likely compromised account for an email marketing service to send the malicious emails that purported to be invoices and contained URLs...",
+      "via": "relationship",
+      "matched_chunk": 26,
+      "matched_field": "relationship.description",
+      "similarity": 0.996,
+      "report_passages": []
+    },
+    "T1566.002": {
+      "name": "Spearphishing Link",
+      "definition": "Adversaries may send spearphishing emails with a malicious link in an attempt to gain access to victim systems. Spearphishing with a link is a specific variant of spearphishing.",
+      "retrieval_evidence": "The threat actor used a likely compromised account for an email marketing service to send the malicious emails that purported to be invoices and contained URLs...",
+      "via": "relationship",
+      "matched_chunk": 26,
+      "matched_field": "relationship.description",
+      "similarity": 0.995,
+      "report_passages": []
+    },
+    "T1518": {
+      "name": "Software Discovery",
+      "definition": "Adversaries may attempt to get a listing of software and software versions that are installed on a system or in a cloud environment.",
+      "retrieval_evidence": "...malware into C++, which was possibly done to evade current detections and make analysis more difficult, Proofpoint researchers have not seen the .NET version in...",
+      "via": "relationship",
+      "matched_chunk": 33,
+      "matched_field": "relationship.description",
+      "similarity": 0.993,
+      "report_passages": []
+    },
+    "T1059.007": {
+      "name": "JavaScript",
+      "definition": "Adversaries may abuse various implementations of JavaScript for execution.",
+      "retrieval_evidence": "2019 Version of JSSLoader (.NET) JSSLoader is an initial access malware that was written in .NET and was named after its “JSS” namespace and “jssAdmin” command...",
+      "via": "relationship",
+      "matched_chunk": 8,
+      "matched_field": "relationship.description",
+      "similarity": 0.988,
+      "report_passages": []
+    },
+    "T1027.013": {
+      "name": "Encrypted/Encoded File",
+      "definition": "Adversaries may encrypt or encode files to obfuscate strings, bytes, and other specific patterns to impede detection.",
+      "retrieval_evidence": "2019 Version of JSSLoader (.NET) JSSLoader is an initial access malware that was written in .NET and was named after its “JSS” namespace and “jssAdmin” command...",
+      "via": "relationship",
+      "matched_chunk": 8,
+      "matched_field": "relationship.description",
+      "similarity": 0.984,
+      "report_passages": []
+    },
+    "T1204.001": {
+      "name": "Malicious Link",
+      "definition": "An adversary may rely upon a user clicking a malicious link in order to gain execution. Users may be subjected to social engineering to get them to click on a link that will lead to code execution.",
+      "retrieval_evidence": "The TDS would direct the user to the download another file, a VBS downloader, hosted on SharePoint.",
+      "via": "relationship",
+      "matched_chunk": 26,
+      "matched_field": "relationship.description",
+      "similarity": 0.981,
+      "report_passages": []
+    },
+    "T1132.001": {
+      "name": "Standard Encoding",
+      "definition": "Adversaries may encode data with a standard data encoding system to make the content of command and control traffic more difficult to detect.",
+      "retrieval_evidence": "Its C&C used HTTPS requests with base64-encoded data: Figure 2.",
+      "via": "relationship",
+      "matched_chunk": 9,
+      "matched_field": "relationship.description",
+      "similarity": 0.974,
+      "report_passages": []
+    },
+    "T1105": {
+      "name": "Ingress Tool Transfer",
+      "definition": "Adversaries may transfer tools or other files from an external system into a compromised environment.",
+      "retrieval_evidence": "The VBS downloader would then download JSSLoader.",
+      "via": "relationship",
+      "matched_chunk": 27,
+      "matched_field": "relationship.description",
+      "similarity": 0.972,
+      "report_passages": []
+    },
+    "T1566.001": {
+      "name": "Spearphishing Attachment",
+      "definition": "Adversaries may send spearphishing emails with a malicious attachment in an attempt to gain access to victim systems. Spearphishing attachment is a specific variant of spearphishing.",
+      "retrieval_evidence": "June 2021 JSSLoader (C++): In June 2021, email campaigns resumed, but the JSSLoader malware had been redeveloped from using the .NET programming language to C++...",
+      "via": "relationship",
+      "matched_chunk": 17,
+      "matched_field": "relationship.description",
+      "similarity": 0.958,
+      "report_passages": []
+    },
+    "T1055": {
+      "name": "Process Injection",
+      "definition": "Adversaries may inject code into processes in order to evade process-based defenses as well as possibly elevate privileges.",
+      "retrieval_evidence": "This version of the malware loader was rewritten from .NET to the C++ programming language.",
+      "via": "relationship",
+      "matched_chunk": 3,
+      "matched_field": "relationship.description",
+      "similarity": 0.943,
+      "report_passages": []
+    },
+    "T1027.002": {
+      "name": "Software Packing",
+      "definition": "Adversaries may perform software packing or virtual machine software protection to conceal their code. Software packing is a method of compressing or encrypting an executable.",
+      "retrieval_evidence": "...of the malware into C++, which was possibly done to evade current detections and make analysis more difficult, Proofpoint researchers have not seen the .NET...",
+      "via": "relationship",
+      "matched_chunk": 33,
+      "matched_field": "relationship.description",
+      "similarity": 0.94,
+      "report_passages": []
+    },
+    "T1059.003": {
+      "name": "Windows Command Shell",
+      "definition": "Adversaries may abuse the Windows command shell for execution. The Windows command shell (cmd) is the primary command prompt on Windows systems.",
+      "retrieval_evidence": "Commands from December 14, 2020 version.",
+      "via": "relationship",
+      "matched_chunk": 16,
+      "matched_field": "relationship.description",
+      "similarity": 0.938,
+      "report_passages": []
+    },
+    "T1553.002": {
+      "name": "Code Signing",
+      "definition": "Adversaries may create, acquire, or steal code signing materials to sign their malware or tools.",
+      "retrieval_evidence": "Rewriting the malware could be an effort by threat actors to evade current detections.",
+      "via": "relationship",
+      "matched_chunk": 1,
+      "matched_field": "relationship.description",
+      "similarity": 0.933,
+      "report_passages": []
+    },
+    "T1489": {
+      "name": "Service Stop",
+      "definition": "Adversaries may stop or disable services on a system to render those services unavailable to legitimate users.",
+      "retrieval_evidence": "Commands from December 14, 2020 version.",
+      "via": "relationship",
+      "matched_chunk": 16,
+      "matched_field": "relationship.description",
+      "similarity": 0.932,
+      "report_passages": []
+    },
+    "T1071.001": {
+      "name": "Web Protocols",
+      "definition": "Adversaries may communicate using application layer protocols associated with web traffic to avoid detection/network filtering by blending in with existing traffic.",
+      "retrieval_evidence": "Its C&C used HTTPS requests with base64-encoded data: Figure 2.",
+      "via": "relationship",
+      "matched_chunk": 9,
+      "matched_field": "relationship.description",
+      "similarity": 0.851,
+      "report_passages": []
+    },
+    "T1082": {
+      "name": "System Information Discovery",
+      "definition": "An adversary may attempt to get detailed information about the operating system and hardware, including version, patches, hotfixes, service packs, and architecture.",
+      "retrieval_evidence": "Example system information (formatted and trimmed for readability) from June 8, 2021 C++ version.",
+      "via": "relationship",
+      "matched_chunk": 20,
+      "matched_field": "relationship.description",
+      "similarity": 0.847,
+      "report_passages": []
+    },
+    "T1059.005": {
+      "name": "Visual Basic",
+      "definition": "Adversaries may abuse Visual Basic (VB) for execution.",
+      "retrieval_evidence": "The VBS downloader would then download JSSLoader.",
+      "via": "relationship",
+      "matched_chunk": 27,
+      "matched_field": "relationship.description",
+      "similarity": 0.821,
+      "report_passages": []
+    },
+    "T1132": {
+      "name": "Data Encoding",
+      "definition": "Adversaries may encode data to make the content of command and control traffic more difficult to detect. Command and control (C2) information can be encoded using a standard data encoding system.",
+      "retrieval_evidence": "Its C&C used HTTPS requests with base64-encoded data: Figure 2.",
+      "via": "relationship",
+      "matched_chunk": 9,
+      "matched_field": "relationship.description",
+      "similarity": 0.803,
+      "report_passages": []
+    },
+    "T1583.001": {
+      "name": "Domains",
+      "definition": "Adversaries may acquire domains that can be used during targeting. Domain names are the human readable names used to represent one or more IP addresses.",
+      "retrieval_evidence": "The following sections describe and compare the original campaigns observed by Proofpoint in 2019 to the June 2021 campaigns.",
+      "via": "relationship",
+      "matched_chunk": 25,
+      "matched_field": "relationship.description",
+      "similarity": 0.781,
+      "report_passages": []
+    },
+    "T1589.002": {
+      "name": "Email Addresses",
+      "definition": "Adversaries may gather email addresses that can be used during targeting. Even if internal instances exist, organizations may have public-facing email infrastructure and addresses for employees.",
+      "retrieval_evidence": "June 2021 Campaign Example: On June 8, 2021, Proofpoint analysts observed a TA543 campaign spoofing UPS branding (Figure 10).",
+      "via": "relationship",
+      "matched_chunk": 29,
+      "matched_field": "relationship.description",
+      "similarity": 0.743,
+      "report_passages": []
+    },
+    "T1114.001": {
+      "name": "Local Email Collection",
+      "definition": "Adversaries may target user email on local systems to collect sensitive information. Files containing email data can be acquired from a user’s local system, such as Outlook storage or cache files.",
+      "retrieval_evidence": "A typical campaign contains thousands of email messages and targets several hundred organizations.",
+      "via": "relationship",
+      "matched_chunk": 24,
+      "matched_field": "relationship.description",
+      "similarity": 0.743,
+      "report_passages": []
+    },
+    "T1543.003": {
+      "name": "Windows Service",
+      "definition": "Adversaries may create or modify Windows services to repeatedly execute malicious payloads as part of persistence.",
+      "retrieval_evidence": "It sets up “registry run” persistence using a value name of “AppJSSLoader” and has similar style of system information beacon as the later .NET versions: Figure...",
+      "via": "relationship",
+      "matched_chunk": 19,
+      "matched_field": "relationship.description",
+      "similarity": 0.647,
+      "report_passages": []
+    },
+    "T1574.001": {
+      "name": "DLL",
+      "definition": "Adversaries may abuse dynamic-link library files (DLLs) in order to achieve persistence, escalate privileges, and evade defenses.",
+      "retrieval_evidence": "Fast forward nearly two years and Proofpoint has now identified this latest variant of the malware loader written in C++.",
+      "via": "relationship",
+      "matched_chunk": 6,
+      "matched_field": "relationship.description",
+      "similarity": 0.602,
+      "report_passages": []
+    },
+    "T1570": {
+      "name": "Lateral Tool Transfer",
+      "definition": "Adversaries may transfer tools or other files between systems in a compromised environment.",
+      "retrieval_evidence": "In turn, the landing linked to the download of a Windows Scripting File (WSF) hosted on SharePoint.",
+      "via": "relationship",
+      "matched_chunk": 30,
+      "matched_field": "relationship.description",
+      "similarity": 0.568,
+      "report_passages": []
+    },
+    "T1005": {
+      "name": "Data from Local System",
+      "definition": "Adversaries may search local system sources, such as file systems, configuration files, local databases, virtual machine files, or process memory, to find files of interest and sensitive data prior...",
+      "retrieval_evidence": "Most of the campaigns were attributed to the threat actor tracked by Proofpoint as TA543.",
+      "via": "relationship",
+      "matched_chunk": 23,
+      "matched_field": "relationship.description",
+      "similarity": 0.565,
+      "report_passages": []
+    }
+  },
+  "raw_supported": 15,
+  "accepted_supported": 10,
+  "batch_stats": {
+    "batch_size": 5,
+    "batch_count": 6,
+    "batches": [
+      {
+        "batch": 1,
+        "candidate_ids": [
+          "T1587.001",
+          "T1588.001",
+          "T1070.010",
+          "T1586.002",
+          "T1566.002"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 2,
+        "candidate_ids": [
+          "T1518",
+          "T1059.007",
+          "T1027.013",
+          "T1204.001",
+          "T1132.001"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 3,
+        "candidate_ids": [
+          "T1105",
+          "T1566.001",
+          "T1055",
+          "T1027.002",
+          "T1059.003"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 4,
+        "candidate_ids": [
+          "T1553.002",
+          "T1489",
+          "T1071.001",
+          "T1082",
+          "T1059.005"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 5,
+        "candidate_ids": [
+          "T1132",
+          "T1583.001",
+          "T1589.002",
+          "T1114.001",
+          "T1543.003"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 6,
+        "candidate_ids": [
+          "T1574.001",
+          "T1570",
+          "T1005"
+        ],
+        "attempts": 1,
+        "issues": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,175 @@
+
+============================================================================
+CTI PHASE-2 NORMALIZATION / VALIDATION / REPAIR PIPELINE
+============================================================================
+Reports           : 1
+Output            : H:\CTI-Phase2-v2\debug\stix_mode_eval\P04
+Schema            : H:\CTI-Phase2-v2\schemas\stix_lite_schema.json
+ATT&CK            : H:\CTI-Phase2-v2\enterprise-attack-18.1.json
+Profile           : final (rag=multigran, reranker=BAAI/bge-reranker-base)
+RAG top_k         : 3
+stix2 mode        : thesis-compatible allow_custom=True
+Repair            : deterministic only
+
+============================================================================
+PROCESSING: a-look-at-the-20202022-atmpos-malware-landscape--securelist__6fa702ada6.txt
+============================================================================
+
+[1] Loading CTI report...
+[OK] Characters: 12326
+
+[2] Extracting entities...
+{
+  "domains": [],
+  "ips": [],
+  "urls": [],
+  "hashes": {
+    "md5": [],
+    "sha1": [],
+    "sha256": []
+  },
+  "registry_keys": [],
+  "file_names": [],
+  "defanged_forms": {}
+}
+
+[3] Retrieving MITRE ATT&CK context (top_k=3)...
+[RAG] Loading embedding model...
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 2526.85it/s]
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (263 > 256). Running this sequence through the model will result in indexing errors
+[RERANK] Loading cross-encoder: BAAI/bge-reranker-base
+[RAG] Loading Chroma DB...
+[RAG] Loading original MITRE ATT&CK objects...
+[RAG] Ready.
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:  10%|▉         | 20/201 [00:00<00:00, 193.14it/s]Loading weights:  20%|█▉        | 40/201 [00:00<00:01, 105.50it/s]Loading weights:  26%|██▋       | 53/201 [00:00<00:01, 88.13it/s] Loading weights: 100%|██████████| 201/201 [00:00<00:00, 359.98it/s]
+
+========== RAG CONTEXT ==========
+[RAG GROUNDING RULES]
+ATT&CK entries below are retrieval CANDIDATES; similarity is not evidence.
+Create an attack-pattern only if the ORIGINAL CTI REPORT itself shows the behaviour. Never create threat actors, malware, tools or campaigns from this context.
+via=direct: the report text matched the technique's own definition. via=relationship: it matched an ATT&CK procedure example that uses the technique (weaker, contextual). source_name is masked on purpose.
+
+[ATTACK PATTERNS]
+{"type":"attack-pattern","technique_id":"T1048.003","name":"Exfiltration Over Unencrypted Non-C2 Protocol","via":"direct","matched_chunk":27,"matched_field":"description","similarity":0.991,"evidence":"...of PoS malware with features such as anti-analysis, code obfuscation, persistence, location of credit card data, and a custom protocol for exfiltrating data.","definition":"Adversaries may steal data by exfiltrating it over an un-encrypted network protocol other than that of the existing command and control channel."}
+{"type":"attack-pattern","technique_id":"T1587.001","name":"Malware","via":"both","matched_chunk":25,"matched_field":"name","similarity":0.988,"evidence":"HydraPOS combines several pieces of malware, with hundreds of different builds and versions, and a handful of legitimate third-party tools.","definition":"Adversaries may develop malware and malware components that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1588.001","name":"Malware","via":"both","matched_chunk":25,"matched_field":"name","similarity":0.988,"evidence":"HydraPOS combines several pieces of malware, with hundreds of different builds and versions, and a handful of legitimate third-party tools.","definition":"Adversaries may buy, steal, or download malware that can be used during targeting. Malicious software can include payloads, droppers, post-compromise tools, backdoors, packers, and C2 protocols."}
+{"type":"attack-pattern","technique_id":"T1650","name":"Acquire Access","via":"direct","matched_chunk":41,"matched_field":"name","similarity":0.958,"evidence":"Request access online.","definition":"Adversaries may purchase or otherwise acquire an existing access to a target system or network."}
+{"type":"attack-pattern","technique_id":"T1027.009","name":"Embedded Payloads","via":"direct","matched_chunk":33,"matched_field":"name","similarity":0.556,"evidence":"Embedded systems used in ATMs and PoS terminals are there to help us with that.","definition":"Adversaries may embed payloads within other files to conceal malicious content from defenses."}
+{"type":"attack-pattern","technique_id":"T1489","name":"Service Stop","via":"relationship","matched_chunk":11,"matched_field":"relationship.description","similarity":0.997,"evidence":"In Latin America, one of the most “restless” regions in terms of ATM/POS malware activity, many devices were turned off during the lockdowns and official...","definition":"Adversaries may stop or disable services on a system to render those services unavailable to legitimate users."}
+{"type":"attack-pattern","technique_id":"T1543.003","name":"Windows Service","via":"relationship","matched_chunk":34,"matched_field":"relationship.description","similarity":0.996,"evidence":"...attackers have stepped up their activities again in the last two years: attacks and detections are on the rise, as new variants from well-known malware families...","definition":"Adversaries may create or modify Windows services to repeatedly execute malicious payloads as part of persistence."}
+{"type":"attack-pattern","technique_id":"T1185","name":"Browser Session Hijacking","via":"relationship","matched_chunk":1,"matched_field":"relationship.description","similarity":0.99,"evidence":"...visiting stores and withdrawing cash, and the threat of PoS/ATM malware is also making a comeback: the cybercriminals are already implementing new ways to steal...","definition":"Adversaries may take advantage of security vulnerabilities and inherent functionality in browser software to change content, modify user-behaviors, and intercept information as part of various..."}
+{"type":"attack-pattern","technique_id":"T1005","name":"Data from Local System","via":"relationship","matched_chunk":6,"matched_field":"relationship.description","similarity":0.989,"evidence":"Specifically, we looked at the number of affected ATMs and PoS terminals, geography of attacks and threat families used by cybercriminals to target victims.","definition":"Adversaries may search local system sources, such as file systems, configuration files, local databases, virtual machine files, or process memory, to find files of interest and sensitive data prior..."}
+{"type":"attack-pattern","technique_id":"T1007","name":"System Service Discovery","via":"relationship","matched_chunk":23,"matched_field":"relationship.description","similarity":0.985,"evidence":"| № | Family | Share of detections | | 1 | HydraPoS | 36% | | 2 | AbaddonPoS | 35% | | 3 | Ploutus | 3% | | 4 | RawPoS | 2% | | 5 | Prilex | 2% | The TOP-5...","definition":"Adversaries may try to gather information about registered local system services."}
+{"type":"attack-pattern","technique_id":"T1018","name":"Remote System Discovery","via":"relationship","matched_chunk":1,"matched_field":"relationship.description","similarity":0.983,"evidence":"During the pandemic, lockdowns forced people to stay at home and do their shopping online, which was mirrored in point-of-sale (PoS) and ATM malware activity,...","definition":"Adversaries may attempt to get a listing of other systems by IP address, hostname, or other logical identifier on a network that may be used for Lateral Movement from the current system."}
+{"type":"attack-pattern","technique_id":"T1041","name":"Exfiltration Over C2 Channel","via":"relationship","matched_chunk":27,"matched_field":"relationship.description","similarity":0.98,"evidence":"...of PoS malware with features such as anti-analysis, code obfuscation, persistence, location of credit card data, and a custom protocol for exfiltrating data.","definition":"Adversaries may steal data by exfiltrating it over an existing command and control channel."}
+{"type":"attack-pattern","technique_id":"T1134","name":"Access Token Manipulation","via":"relationship","matched_chunk":29,"matched_field":"relationship.description","similarity":0.976,"evidence":"The malware is used to modify legitimate software and execute privilege escalation to control the ATM and obtain administrative permissions, allowing criminals...","definition":"Adversaries may modify access tokens to operate under a different user or system security context to perform actions and bypass access controls."}
+{"type":"attack-pattern","technique_id":"T1614.001","name":"System Language Discovery","via":"relationship","matched_chunk":21,"matched_field":"relationship.description","similarity":0.973,"evidence":"TOP 10 countries by number of unique devices affected by ATM/PoS malware in 2020—2022 2020 | Country | Devices | | Russia | 952 | | Iran | 891 | | Brazil | 316...","definition":"Adversaries may attempt to gather information about the system language of a victim in order to infer the geographical location of that host."}
+{"type":"attack-pattern","technique_id":"T1068","name":"Exploitation for Privilege Escalation","via":"relationship","matched_chunk":29,"matched_field":"relationship.description","similarity":0.971,"evidence":"The malware is used to modify legitimate software and execute privilege escalation to control the ATM and obtain administrative permissions, allowing criminals...","definition":"Adversaries may exploit software vulnerabilities in an attempt to elevate privileges."}
+{"type":"attack-pattern","technique_id":"T1588.002","name":"Tool","via":"relationship","matched_chunk":25,"matched_field":"relationship.description","similarity":0.968,"evidence":"HydraPOS combines several pieces of malware, with hundreds of different builds and versions, and a handful of legitimate third-party tools.","definition":"Adversaries may buy, steal, or download software tools that can be used during targeting. Tools can be open or closed source, free or commercial."}
+{"type":"attack-pattern","technique_id":"T1082","name":"System Information Discovery","via":"relationship","matched_chunk":6,"matched_field":"relationship.description","similarity":0.949,"evidence":"For these purposes, we analyzed threat statistics from Kaspersky Security Network (KSN), a system for processing anonymized cyberthreat-related data shared...","definition":"An adversary may attempt to get detailed information about the operating system and hardware, including version, patches, hotfixes, service packs, and architecture."}
+{"type":"attack-pattern","technique_id":"T1584.004","name":"Server","via":"relationship","matched_chunk":16,"matched_field":"relationship.description","similarity":0.936,"evidence":"This country maintains a relatively outdated fleet of ATMs, making it a “piece of cake” for perpetrators to hack and a consistent target throughout the period...","definition":"Adversaries may compromise third-party servers that can be used during targeting. Use of servers allows an adversary to stage, launch, and execute an operation."}
+{"type":"attack-pattern","technique_id":"T1120","name":"Peripheral Device Discovery","via":"relationship","matched_chunk":14,"matched_field":"relationship.description","similarity":0.918,"evidence":"In 2021, the number of devices affected by ATM/PoS malware went up by 39% year on year.","definition":"Adversaries may attempt to gather information about attached peripheral devices and components connected to a computer system."}
+{"type":"attack-pattern","technique_id":"T1119","name":"Automated Collection","via":"relationship","matched_chunk":6,"matched_field":"relationship.description","similarity":0.913,"evidence":"For these purposes, we analyzed threat statistics from Kaspersky Security Network (KSN), a system for processing anonymized cyberthreat-related data shared...","definition":"Once established within a system or network, an adversary may use automated techniques for collecting internal data."}
+{"type":"attack-pattern","technique_id":"T1027.002","name":"Software Packing","via":"relationship","matched_chunk":24,"matched_field":"relationship.description","similarity":0.902,"evidence":"HydraPoS: HydraPoS has not been seen releasing new versions recently, yet it holds a strong leading position in our rankings of malware families.","definition":"Adversaries may perform software packing or virtual machine software protection to conceal their code. Software packing is a method of compressing or encrypting an executable."}
+{"type":"attack-pattern","technique_id":"T1571","name":"Non-Standard Port","via":"relationship","matched_chunk":15,"matched_field":"relationship.description","similarity":0.892,"evidence":"With these tendencies in mind, we expect further growth in ATM/PoS transactions and an associated increase in attacker activity.","definition":"Adversaries may communicate using a protocol and port pairing that are typically not associated. For example, HTTPS over port 8088 or port 587 as opposed to the traditional port 443."}
+{"type":"attack-pattern","technique_id":"T1518.001","name":"Security Software Discovery","via":"relationship","matched_chunk":40,"matched_field":"relationship.description","similarity":0.822,"evidence":"The Kaspersky Threat Intelligence Portal is a single point of access for the company’s TI, providing cyberattack data and insights gathered by Kaspersky over...","definition":"Adversaries may attempt to get a listing of security software, configurations, defensive tools, and sensors that are installed on a system or in a cloud environment."}
+{"type":"attack-pattern","technique_id":"T1569.002","name":"Service Execution","via":"relationship","matched_chunk":15,"matched_field":"relationship.description","similarity":0.804,"evidence":"With these tendencies in mind, we expect further growth in ATM/PoS transactions and an associated increase in attacker activity.","definition":"Adversaries may abuse the Windows service control manager to execute malicious commands or payloads."}
+{"type":"attack-pattern","technique_id":"T1025","name":"Data from Removable Media","via":"relationship","matched_chunk":30,"matched_field":"relationship.description","similarity":0.693,"evidence":"Initially targeting the hospitality sector, the malware comes in many modifications and is capable of extracting the full magnetic stripe data from volatile...","definition":"Adversaries may search connected removable media on computers they have compromised to find files of interest."}
+{"type":"attack-pattern","technique_id":"T1547.006","name":"Kernel Modules and Extensions","via":"relationship","matched_chunk":36,"matched_field":"relationship.description","similarity":0.58,"evidence":"...modules, such as the protection available in our Kaspersky SDK, which aims to prevent malicious code from tampering with transactions managed by those modules.","definition":"Adversaries may modify the kernel to automatically execute programs on system boot. Loadable Kernel Modules (LKMs) are pieces of code that can be loaded and unloaded into the kernel upon demand."}
+
+[RELATIONSHIPS]
+[]
+
+[4] Generating INITIAL STIX draft...
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 44537 characters (~11135 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=201
+[OLLAMA] streaming... elapsed=60s | received_chars=350
+[OLLAMA] prompt_tokens=9678 | generated_tokens=189 | done_reason=stop
+[OLLAMA] total=644.4s (model load 16.0s) | prompt 552.6s @ 18 tok/s | generation 75.6s @ 2.5 tok/s
+[OLLAMA] stream_chunks=189 | stream_elapsed=75.58s
+[DRAFT] objects by type: report=1
+
+========== INITIAL STIX DRAFT ==========
+{
+  "type": "bundle",
+  "id": "bundle--tmp-0",
+  "spec_version": "2.1",
+  "objects": [
+    {
+      "type": "report",
+      "id": "report--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-11-03T18:52:26Z",
+      "modified": "2026-11-03T18:52:26Z",
+      "name": "A Look at the 2020-2022 ATM/PoS Malware Landscape",
+      "published": "2026-11-03T18:52:26Z",
+      "report_types": [
+        "threat-report"
+      ],
+      "object_refs": []
+    }
+  ]
+}
+
+[5] Assigning deterministic UUIDv5 IDs and rewriting references...
+========== ID MAPPING ==========
+report--tmp-1 -> report--be121ed5-4e0c-54e9-be8c-7542f73a08f4 [replaced]
+
+[6] Running deterministic normalization/post-processing...
+
+[7] Running layered STIX validation...
+
+========== INITIAL VALIDATION ==========
+Overall       : INVALID
+Golden Schema : PASS
+ID / Refs     : PASS
+Project Rules : PASS
+stix2 Library : FAIL (allow_custom=True)
+Patterns      : PASS
+Errors:
+  - stix2-library [STIX2_PARSE] $: InvalidValueError: Invalid value for Bundle 'objects': No values for required properties for Report: (object_refs).
+
+[8] Initial validation failed; running controlled repair...
+Repair mode:
+  deterministic : enabled
+  LLM           : disabled
+
+========== REPAIR ACTIONS ==========
+[INFO] No repair mutation was accepted.
+
+========== REPAIR WARNINGS ==========
+[WARN] Deterministic repair was insufficient. LLM repair was not enabled.
+
+[9] Independently validating repaired candidate...
+
+========== FINAL VALIDATION ==========
+Overall       : INVALID
+Golden Schema : PASS
+ID / Refs     : PASS
+Project Rules : PASS
+stix2 Library : FAIL (allow_custom=True)
+Patterns      : PASS
+Errors:
+  - stix2-library [STIX2_PARSE] $: InvalidValueError: Invalid value for Bundle 'objects': No values for required properties for Report: (object_refs).
+
+[10] Finalizing pipeline result...
+[INVALID_FINAL] Repair did not produce a technically valid STIX bundle.
+[INFO] Repaired candidate : H:\CTI-Phase2-v2\debug\stix_mode_eval\P04\a-look-at-the-20202022-atmpos-malware-landscape--securelist__6fa702ada6_repaired.json
+[INFO] Repair report      : H:\CTI-Phase2-v2\debug\stix_mode_eval\P04\a-look-at-the-20202022-atmpos-malware-landscape--securelist__6fa702ada6_repair_report.json
+[INFO] Validation report  : H:\CTI-Phase2-v2\debug\stix_mode_eval\P04\a-look-at-the-20202022-atmpos-malware-landscape--securelist__6fa702ada6_validation_final.json
+
+============================================================================
+PIPELINE SUMMARY
+============================================================================
+TOTAL REPORTS                 : 1
+VALID DIRECT                  : 0
+VALID REPAIRED                : 0
+  ├─ deterministic            : 0
+  └─ with LLM                 : 0
+INVALID FINAL                 : 1
+PIPELINE FAILED               : 0
+SUCCESSFUL OUTPUTS            : 0
+OVERALL SUCCESS RATE          : 0.00%
+VALIDATION SUCCESS RATE       : 0.00%
+[OK] Summary saved: H:\CTI-Phase2-v2\debug\stix_mode_eval\P04\pipeline_summary.json

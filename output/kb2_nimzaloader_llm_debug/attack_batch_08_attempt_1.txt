@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1036",
+      "evidence": "The landing pages contained links to the “PDF” which was the NimzaLoader executable hosted on Slack and used a fake Adobe icon in an attempt to fool the user.",
+      "shows": "adversaries attempting to manipulate features of their artifacts to make them appear legitimate or benign to users",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1059.003",
+      "evidence": "Commands: The following commands have been identified in NimzaLoader: cmd - execute cmd.exe command.",
+      "shows": "adversaries abusing the Windows command shell for execution",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1090.001",
+      "evidence": "The key shared between the malware and C&C server via the key exchange will be used for future C&C communications.",
+      "shows": "adversaries using an internal proxy to direct command and control traffic between two or more systems in a compromised environment",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1620",
+      "evidence": "shellcode - inject shellcode into a process as a thread.",
+      "shows": "adversaries reflectively loading code into a process in order to conceal the execution of malicious payloads",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1055.012",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    }
+  ]
+}

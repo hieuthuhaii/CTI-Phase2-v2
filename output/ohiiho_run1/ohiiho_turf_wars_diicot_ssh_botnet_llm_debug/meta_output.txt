@@ -1,0 +1,164 @@
+{
+  "report_name": "Turf Wars at Scale: Botnets Fighting for the Same Servers",
+  "malware": [
+    {
+      "name": "Diicot",
+      "is_family": true
+    },
+    {
+      "name": "XMRig",
+      "is_family": false
+    },
+    {
+      "name": "CNRig",
+      "is_family": false
+    },
+    {
+      "name": "Rete",
+      "is_family": false
+    },
+    {
+      "name": "Kinsing",
+      "is_family": false
+    }
+  ],
+  "threat_actors": [
+    {
+      "name": "Diicot/Outlaw"
+    }
+  ],
+  "campaigns": [],
+  "iocs": [
+    {
+      "value": "640c817722a4cd22251fcff100fdba167b7dfff885f36b5f64f2d59c52514180",
+      "belongs_to": "Diicot",
+      "evidence": "The binaries captured (`/tmp/cache`, SHA256 `640c817722a4cd22251fcff100fdba167b7dfff885f36b5f64f2d59c52514180`) were first submitted to VirusTotal in August 2025 and currently score 31/75 engines."
+    },
+    {
+      "value": "5d900d297bd3a299b9a1f22dfeef5fedb6192dce0f03f0494aff9c27a384fa70",
+      "belongs_to": "Diicot",
+      "evidence": "The third binary in the loader/payload pair (`3069a2807dba34d1411de1150161047080cf630c106b6c406166a89b649f809d`) has not been indexed in any public malware database as of the report date; it may represent a variant or an updated loader that has not yet been submitted elsewhere."
+    },
+    {
+      "value": "3069a2807dba34d1411de1150161047080cf630c106b6c406166a89b649f809d",
+      "belongs_to": "",
+      "evidence": "The third binary in the loader/payload pair (`3069a2807dba34d1411de1150161047080cf630c106b6c406166a89b649f809d`) has not been indexed in any public malware database as of the report date; it may represent a variant or an updated loader that has not yet been submitted elsewhere."
+    },
+    {
+      "value": "scp -qt \"/tmp/cache\"",
+      "belongs_to": "",
+      "evidence": "Observed command signature:\n\n```\nscp -qt \"/tmp/cache\"\n```\n"
+    },
+    {
+      "value": "pkill Opera; rm -rf xmrig .diicot .black Opera",
+      "belongs_to": "",
+      "evidence": "Observed patterns:\n\n```\npkill Opera; rm -rf xmrig .diicot .black Opera\n```\n"
+    },
+    {
+      "value": "chattr -iae /var/tmp/Documents/.diicot",
+      "belongs_to": "",
+      "evidence": "Observed patterns:\n\n```\ncontains: chattr -iae + /var/tmp/.update-logs\ncontains: chattr -iae + ~/.ssh/authorized_keys\ncontains: rm -rf + /dev/shm/rete\ncontains: rm -rf + /tmp/.diicot + /tmp/kuak\ncontains: pkill + cnrig + xmrig\ncontains: crontab -r + mkdir /var/tmp/Documents\n```\n"
+    },
+    {
+      "value": "./[8-alnum] [8-alnum] >/dev/null 2>&1 & disown",
+      "belongs_to": "",
+      "evidence": "Observed launch shape:\n\n```\ncd /var/tmp && chmod 777 <PAYLOAD> && chmod 777 <LOADER> && \\\n  ./<LOADER> <PAYLOAD> >/dev/null 2>&1 & disown\n```\n"
+    },
+    {
+      "value": "history -c; rm -rf .bash_history ~/.bash_history",
+      "belongs_to": "",
+      "evidence": "Observed cleanup command:\n\n```\nhistory -c; rm -rf .bash_history ~/.bash_history\n```\n"
+    },
+    {
+      "value": "45.156.87[.]0/24",
+      "belongs_to": "",
+      "evidence": "The 13 IPs cluster into four infrastructure groups. Eleven sit on AS51396, registered to Pfcloud UG (haftungsbeschränkt) in Germany, with sub-allocations advertised under two RIPE org-names: VMHeaven.io (NL) and Storm Industries (PFCLOUD-NET)."
+    },
+    {
+      "value": "45.153.34[.]0/24",
+      "belongs_to": "",
+      "evidence": "The 13 IPs cluster into four infrastructure groups. Eleven sit on AS51396, registered to Pfcloud UG (haftungsbeschränkt) in Germany, with sub-allocations advertised under two RIPE org-names: VMHeaven.io (NL) and Storm Industries (PFCLOUD-NET)."
+    },
+    {
+      "value": "176.65.132[.]0/24",
+      "belongs_to": "",
+      "evidence": "The 13 IPs cluster into four infrastructure groups. Eleven sit on AS51396, registered to Pfcloud UG (haftungsbeschränkt) in Germany, with sub-allocations advertised under two RIPE org-names: VMHeaven.io (NL) and Storm Industries (PFCLOUD-NET)."
+    },
+    {
+      "value": "192.109.200[.]0/24",
+      "belongs_to": "",
+      "evidence": "The 13 IPs cluster into four infrastructure groups. Eleven sit on AS51396, registered to Pfcloud UG (haftungsbeschränkt) in Germany, with sub-allocations advertised under two RIPE org-names: VMHeaven.io (NL) and Storm Industries (PFCLOUD-NET)."
+    },
+    {
+      "value": "176.65.139[.]0/24",
+      "belongs_to": "",
+      "evidence": "The 13 IPs cluster into four infrastructure groups. Eleven sit on AS51396, registered to Pfcloud UG (haftungsbeschränkt) in Germany, with sub-allocations advertised under two RIPE org-names: VMHeaven.io (NL) and Storm Industries (PFCLOUD-NET)."
+    },
+    {
+      "value": "47.253.138[.]43",
+      "belongs_to": "",
+      "evidence": "An Alibaba HKG node and an ISP-hosted node are the interesting outliers. An Alibaba Cloud IP may evade blocklists tuned specifically for bulletproof hosting providers; the ISP-hosted node sits on a mainstream telco allocation. The report assesses both as likely abused customer accounts rather than directly rented operator nodes, potentially providing redundancy if most of the fleet is taken down on AS51396."
+    },
+    {
+      "value": "171.244.38[.]3",
+      "belongs_to": "",
+      "evidence": "An Alibaba HKG node and an ISP-hosted node are the interesting outliers. An Alibaba Cloud IP may evade blocklists tuned specifically for bulletproof hosting providers; the ISP-hosted node sits on a mainstream telco allocation. The report assesses both as likely abused customer accounts rather than directly rented operator nodes, potentially providing redundancy if most of the fleet is taken down on AS51396."
+    }
+  ],
+  "links": [
+    {
+      "source": "Diicot",
+      "relationship": "drops",
+      "target": "XMRig",
+      "evidence": "The eviction script that precedes each install maps the contested-infrastructure reality: Diicot self-eviction, XMRig, CNRig, Rete, and Kinsing artifacts competing on the same pools of exposed servers."
+    },
+    {
+      "source": "Diicot",
+      "relationship": "drops",
+      "target": "CNRig",
+      "evidence": "The eviction script that precedes each install maps the contested-infrastructure reality: Diicot self-eviction, XMRig, CNRig, Rete, and Kinsing artifacts competing on the same pools of exposed servers."
+    },
+    {
+      "source": "Diicot",
+      "relationship": "drops",
+      "target": "Rete",
+      "evidence": "The eviction script that precedes each install maps the contested-infrastructure reality: Diicot self-eviction, XMRig, CNRig, Rete, and Kinsing artifacts competing on the same pools of exposed servers."
+    },
+    {
+      "source": "Diicot",
+      "relationship": "drops",
+      "target": "Kinsing",
+      "evidence": "The eviction script that precedes each install maps the contested-infrastructure reality: Diicot self-eviction, XMRig, CNRig, Rete, and Kinsing artifacts competing on the same pools of exposed servers."
+    },
+    {
+      "source": "Diicot/Outlaw",
+      "relationship": "uses",
+      "target": "Diicot",
+      "evidence": "The binaries captured (`/tmp/cache`, SHA256 `640c817722a4cd22251fcff100fdba167b7dfff885f36b5f64f2d59c52514180`) were first submitted to VirusTotal in August 2025 and currently score 31/75 engines."
+    },
+    {
+      "source": "Diicot/Outlaw",
+      "relationship": "uses",
+      "target": "XMRig",
+      "evidence": "The eviction script that precedes each install maps the contested-infrastructure reality: Diicot self-eviction, XMRig, CNRig, Rete, and Kinsing artifacts competing on the same pools of exposed servers."
+    },
+    {
+      "source": "Diicot/Outlaw",
+      "relationship": "uses",
+      "target": "CNRig",
+      "evidence": "The eviction script that precedes each install maps the contested-infrastructure reality: Diicot self-eviction, XMRig, CNRig, Rete, and Kinsing artifacts competing on the same pools of exposed servers."
+    },
+    {
+      "source": "Diicot/Outlaw",
+      "relationship": "uses",
+      "target": "Rete",
+      "evidence": "The eviction script that precedes each install maps the contested-infrastructure reality: Diicot self-eviction, XMRig, CNRig, Rete, and Kinsing artifacts competing on the same pools of exposed servers."
+    },
+    {
+      "source": "Diicot/Outlaw",
+      "relationship": "uses",
+      "target": "Kinsing",
+      "evidence": "The eviction script that precedes each install maps the contested-infrastructure reality: Diicot self-eviction, XMRig, CNRig, Rete, and Kinsing artifacts competing on the same pools of exposed servers."
+    }
+  ]
+}

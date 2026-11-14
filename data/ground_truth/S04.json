@@ -1,0 +1,345 @@
+{
+  "report_id": "S04",
+  "source_file": "sample_loader/NetDooka Framework Distributed via PrivateLoader Malware as Part of Pay-Per-Install Service.txt",
+  "title": "NetDooka framework via PrivateLoader (Trend Micro)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "Loader, dropper, protection driver and RAT analysis.",
+  "strict_gt": [
+    {
+      "technique_id": "T1204.002",
+      "name": "User Execution: Malicious File",
+      "evidence": [
+        {
+          "text": "The infection starts when a user inadvertently downloads PrivateLoader, usually through pirated software downloads",
+          "source_lines": [
+            9
+          ]
+        }
+      ],
+      "reason": "User runs pirated software."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "after which it downloads another malware from the remote server",
+          "source_lines": [
+            10
+          ]
+        }
+      ],
+      "reason": "Downloads next stage."
+    },
+    {
+      "technique_id": "T1497.001",
+      "name": "Virtualization/Sandbox Evasion: System Checks",
+      "evidence": [
+        {
+          "text": "The loader then performs certain checks to ensure that it is not running in a virtual environment",
+          "source_lines": [
+            10
+          ]
+        }
+      ],
+      "reason": "VM checks."
+    },
+    {
+      "technique_id": "T1140",
+      "name": "Deobfuscate/Decode Files or Information",
+      "evidence": [
+        {
+          "text": "a dropper component that is responsible for decrypting and executing the loader component",
+          "source_lines": [
+            9
+          ]
+        }
+      ],
+      "reason": "Decrypts payloads."
+    },
+    {
+      "technique_id": "T1027.009",
+      "name": "Obfuscated Files or Information: Embedded Payloads",
+      "evidence": [
+        {
+          "text": "The dropper component is a small .NET binary responsible for decrypting and executing a payload it has embedded.",
+          "source_lines": [
+            43
+          ]
+        }
+      ],
+      "reason": "Embedded payloads."
+    },
+    {
+      "technique_id": "T1518.001",
+      "name": "Software Discovery: Security Software Discovery",
+      "evidence": [
+        {
+          "text": "queries the registry to automatically identify the antivirus products available in order to uninstall them",
+          "source_lines": [
+            33
+          ]
+        }
+      ],
+      "reason": "AV discovery."
+    },
+    {
+      "technique_id": "T1562.001",
+      "name": "Impair Defenses: Disable or Modify Tools",
+      "evidence": [
+        {
+          "text": "it blocks antivirus vendor domains by modifying the hosts file",
+          "source_lines": [
+            37
+          ]
+        }
+      ],
+      "reason": "Uninstalls AV, blocks AV domains."
+    },
+    {
+      "technique_id": "T1564.003",
+      "name": "Hide Artifacts: Hidden Window",
+      "evidence": [
+        {
+          "text": "CreateProcessA with the “create_no_window” flag",
+          "source_lines": [
+            33
+          ]
+        }
+      ],
+      "reason": "Hidden window / virtual desktop."
+    },
+    {
+      "technique_id": "T1070.004",
+      "name": "Indicator Removal: File Deletion",
+      "evidence": [
+        {
+          "text": "deletes itself using the following command",
+          "source_lines": [
+            37
+          ]
+        }
+      ],
+      "reason": "Self-deletion."
+    },
+    {
+      "technique_id": "T1543.003",
+      "name": "Create or Modify System Process: Windows Service",
+      "evidence": [
+        {
+          "text": "the loader creates a service to install the driver",
+          "source_lines": [
+            39
+          ]
+        }
+      ],
+      "reason": "Driver service."
+    },
+    {
+      "technique_id": "T1053.005",
+      "name": "Scheduled Task/Job: Scheduled Task",
+      "evidence": [
+        {
+          "text": "the loader creates the following scheduled task for the downloaded dropper",
+          "source_lines": [
+            40
+          ]
+        }
+      ],
+      "reason": "Scheduled task."
+    },
+    {
+      "technique_id": "T1480.002",
+      "name": "Execution Guardrails: Mutual Exclusion",
+      "evidence": [
+        {
+          "text": "In case it finds the same mutex in the system, it exits.",
+          "source_lines": [
+            60
+          ]
+        }
+      ],
+      "reason": "Mutex guardrail."
+    },
+    {
+      "technique_id": "T1095",
+      "name": "Non-Application Layer Protocol",
+      "evidence": [
+        {
+          "text": "NetDookaRAT uses a custom protocol to communicate with the C&C server",
+          "source_lines": [
+            63
+          ]
+        }
+      ],
+      "reason": "Custom TCP protocol."
+    },
+    {
+      "technique_id": "T1082",
+      "name": "System Information Discovery",
+      "evidence": [
+        {
+          "text": "gathering system information",
+          "source_lines": [
+            11
+          ]
+        }
+      ],
+      "reason": "System information."
+    },
+    {
+      "technique_id": "T1113",
+      "name": "Screen Capture",
+      "evidence": [
+        {
+          "text": "taking screenshots",
+          "source_lines": [
+            11
+          ]
+        }
+      ],
+      "reason": "Screenshots."
+    },
+    {
+      "technique_id": "T1056.001",
+      "name": "Input Capture: Keylogging",
+      "evidence": [
+        {
+          "text": "logging keystrokes on the infected machine",
+          "source_lines": [
+            58
+          ]
+        }
+      ],
+      "reason": "Keylogging."
+    },
+    {
+      "technique_id": "T1498",
+      "name": "Network Denial of Service",
+      "evidence": [
+        {
+          "text": "performing distributed denial-of-service (DDoS) attacks",
+          "source_lines": [
+            58
+          ]
+        }
+      ],
+      "reason": "DDoS."
+    },
+    {
+      "technique_id": "T1123",
+      "name": "Audio Capture",
+      "evidence": [
+        {
+          "text": "Microphone capture",
+          "source_lines": [
+            103
+          ]
+        }
+      ],
+      "reason": "Microphone."
+    },
+    {
+      "technique_id": "T1125",
+      "name": "Video Capture",
+      "evidence": [
+        {
+          "text": "Capture webcam",
+          "source_lines": [
+            109
+          ]
+        }
+      ],
+      "reason": "Webcam."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1014",
+      "name": "Rootkit",
+      "evidence": [
+        {
+          "text": "The driver component acts as a kernel-level protection for the RAT component.",
+          "source_lines": [
+            49
+          ]
+        }
+      ],
+      "reason": "Kernel protection of files/processes; hiding not described."
+    },
+    {
+      "technique_id": "T1059",
+      "name": "Command and Scripting Interpreter",
+      "evidence": [
+        {
+          "text": "starting a remote shell",
+          "source_lines": [
+            11
+          ]
+        }
+      ],
+      "reason": "Remote shell; interpreter not named."
+    },
+    {
+      "technique_id": "T1555.003",
+      "name": "Credentials from Password Stores: Credentials from Web Browsers",
+      "evidence": [
+        {
+          "text": "grabbing browser data",
+          "source_lines": [
+            11
+          ]
+        }
+      ],
+      "reason": "Browser data; credentials not explicit."
+    },
+    {
+      "technique_id": "T1219",
+      "name": "Remote Access Tools",
+      "evidence": [
+        {
+          "text": "Start virtual network computing (VNC)",
+          "source_lines": [
+            106
+          ]
+        }
+      ],
+      "reason": "VNC/HVNC remote control."
+    },
+    {
+      "technique_id": "T1036.005",
+      "name": "Masquerading: Match Legitimate Resource Name or Location",
+      "evidence": [
+        {
+          "text": "Downloads the dropper component and renames it to reloadbitex.exe",
+          "source_lines": [
+            27
+          ]
+        }
+      ],
+      "reason": "Benign-looking names; intent not stated."
+    },
+    {
+      "technique_id": "T1041",
+      "name": "Exfiltration Over C2 Channel",
+      "evidence": [
+        {
+          "text": "Send file",
+          "source_lines": [
+            85
+          ]
+        }
+      ],
+      "reason": "File sending over C2 implied."
+    }
+  ]
+}

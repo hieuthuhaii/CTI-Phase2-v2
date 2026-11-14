@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1204.002",
+      "evidence": "They contained a link to a malicious Microsoft Word or Excel document download that used macros to drop the new malware variant.",
+      "shows": "An adversary may rely upon a user opening a malicious file in order to gain execution.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1071.001",
+      "evidence": "The C2 functions are handled via HTTP(S) POST requests.",
+      "shows": "Adversaries may communicate using application layer protocols associated with web traffic to avoid detection/network filtering by blending in with existing traffic.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1547.001",
+      "evidence": "Once RustyBuer is dropped, it establishes persistence by using a shortcut (.LNK) file which runs at startup.",
+      "shows": "Adversaries may achieve persistence by adding a program to a startup folder or referencing it with a Registry run key.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1566",
+      "evidence": "The campaigns generally used DHL-themed phishing emails to distribute malicious Word or Excel documents.",
+      "shows": "Adversaries may send phishing messages to gain access to victim systems.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1588.002",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1049",
+      "evidence": "the malware may have been connecting to multiple IP addresses to download another malware which it will execute in the system.",
+      "shows": "Adversaries may attempt to get a listing of network connections to or from the compromised system they are currently accessing or from remote systems by querying for information over the network.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1566.001",
+      "evidence": "The typical Emotet infection chain begins with a spam email that contains a malicious document as an attachment.",
+      "shows": "Adversaries may send spearphishing emails with a malicious attachment in an attempt to gain access to victim systems.",
+      "supported": true,
+      "used_by": "Emotet"
+    },
+    {
+      "technique_id": "T1105",
+      "evidence": "Once the attachment is opened, a macro executes then eventually calls PowerShell to download another malware from a remote location.",
+      "shows": "Adversaries may transfer tools or other files from an external system into a compromised environment.",
+      "supported": true,
+      "used_by": "Emotet"
+    },
+    {
+      "technique_id": "T1588.002",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1083",
+      "evidence": "Emotet-related campaign hashes: indexerneutral.exe (updated) | D5CB1A67EC286E5E2527EF477AB2BEF6B5C8F8C4C505E880C902192334259211 | TrojanSpy.Win32.EMOTET.THBABAI",
+      "shows": "Adversaries may enumerate files and directories or may search in specific locations of a host or network share for certain information within a file system.",
+      "supported": false,
+      "used_by": ""
+    }
+  ]
+}

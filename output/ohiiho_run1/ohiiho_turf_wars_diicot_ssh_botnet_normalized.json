@@ -1,0 +1,505 @@
+{
+  "type": "bundle",
+  "id": "bundle--dd144d32-41ef-5f27-9998-9edfa9f04f82",
+  "spec_version": "2.1",
+  "objects": [
+    {
+      "type": "report",
+      "id": "report--cd6bd358-33b0-519e-9f71-93ef53106c88",
+      "spec_version": "2.1",
+      "created": "2026-10-17T05:22:05Z",
+      "modified": "2026-10-17T05:22:05Z",
+      "name": "Turf Wars at Scale: Botnets Fighting for the Same Servers",
+      "published": "2026-10-17T05:22:05Z",
+      "report_types": [
+        "threat-report"
+      ],
+      "object_refs": [
+        "malware--9db62535-9a34-52c1-97d5-727527dd94a1",
+        "malware--325cf760-22f2-51b2-b84e-731654fad1b6",
+        "malware--2fcdc339-acf6-5a75-980e-e613e9b80a4a",
+        "malware--d83423a7-ef3d-50aa-af97-fe0ecb4927a8",
+        "malware--fa015a1d-a07f-521f-b38f-503c26b26fff",
+        "threat-actor--be3d068f-d0ce-5b1b-b45c-7b6b4375f108",
+        "attack-pattern--271cf788-4b5f-5131-a3d2-4b510dca3f1d",
+        "attack-pattern--2a4f5eb4-a17a-5e2a-8c96-e8bc172400a4",
+        "attack-pattern--c85f27b1-8fa9-5304-ba5f-270d8e450581",
+        "attack-pattern--f20682cb-1f10-565a-ae17-47a935633eda",
+        "attack-pattern--d47864a9-4412-5f5f-a177-2db5da490d7a",
+        "attack-pattern--e7236517-5cb2-5829-ad5c-46f13423d9ba",
+        "attack-pattern--a818d07d-ec3f-5ab7-9c84-f8552af34081",
+        "attack-pattern--5bcbcc45-ea8a-5973-9857-491a0fb65603",
+        "attack-pattern--fb1c3fc1-9bdf-52d9-a621-2919c9ece365",
+        "attack-pattern--28d59a98-4d35-552d-b66a-8bdb4597841e",
+        "attack-pattern--2437f540-ae5b-5c07-96db-f4c8db99b563",
+        "attack-pattern--394b3097-697a-534e-b19f-fb9c84698d69",
+        "attack-pattern--6207e7ec-476d-5aef-b125-9554516b1c89",
+        "attack-pattern--bd70cec6-b9fa-5a99-9928-eda603f8dd77",
+        "attack-pattern--30b788f2-bcbc-54ca-bc57-546d25b1ab15",
+        "attack-pattern--635bc995-32c6-558a-8ec7-33e78d6accd1",
+        "attack-pattern--4553098d-d134-534d-ad5c-5e386a7b8229",
+        "attack-pattern--957aa3eb-a5a6-5d0d-bd8f-6bf1474a5056",
+        "attack-pattern--273c0af5-e75d-57d6-afe0-313490141152",
+        "attack-pattern--6626b241-8706-5921-bf34-9f562a44bc4b",
+        "attack-pattern--59d2d781-bb1e-5d8c-862c-0f256c237387",
+        "indicator--889e0b1f-2f5b-5ed5-97bd-b49539c6206a",
+        "indicator--f3f7b962-7e72-5e41-b960-3d953b3b2373",
+        "indicator--22923646-5ccf-51d5-a407-5907f9946d67",
+        "relationship--ca5c407d-f7a0-5a5c-9b9d-cfea0d906f34",
+        "relationship--0b0cb00d-8075-5d95-a7b6-44a9aed3e984",
+        "relationship--3d444f80-acdd-5bce-8b4e-3f78baca95f5",
+        "relationship--2ba2ae59-3a38-56c2-ba33-2324e83fe550"
+      ]
+    },
+    {
+      "type": "malware",
+      "id": "malware--9db62535-9a34-52c1-97d5-727527dd94a1",
+      "spec_version": "2.1",
+      "created": "2026-10-17T05:22:05Z",
+      "modified": "2026-10-17T05:22:05Z",
+      "name": "Diicot",
+      "is_family": true
+    },
+    {
+      "type": "malware",
+      "id": "malware--325cf760-22f2-51b2-b84e-731654fad1b6",
+      "spec_version": "2.1",
+      "created": "2026-10-17T05:22:05Z",
+      "modified": "2026-10-17T05:22:05Z",
+      "name": "XMRig",
+      "is_family": false
+    },
+    {
+      "type": "malware",
+      "id": "malware--2fcdc339-acf6-5a75-980e-e613e9b80a4a",
+      "spec_version": "2.1",
+      "created": "2026-10-17T05:22:05Z",
+      "modified": "2026-10-17T05:22:05Z",
+      "name": "CNRig",
+      "is_family": false
+    },
+    {
+      "type": "malware",
+      "id": "malware--d83423a7-ef3d-50aa-af97-fe0ecb4927a8",
+      "spec_version": "2.1",
+      "created": "2026-10-17T05:22:05Z",
+      "modified": "2026-10-17T05:22:05Z",
+      "name": "Rete",
+      "is_family": false
+    },
+    {
+      "type": "malware",
+      "id": "malware--fa015a1d-a07f-521f-b38f-503c26b26fff",
+      "spec_version": "2.1",
+      "created": "2026-10-17T05:22:05Z",
+      "modified": "2026-10-17T05:22:05Z",
+      "name": "Kinsing",
+      "is_family": false
+    },
+    {
+      "type": "threat-actor",
+      "id": "threat-actor--be3d068f-d0ce-5b1b-b45c-7b6b4375f108",
+      "spec_version": "2.1",
+      "created": "2026-10-17T05:22:05Z",
+      "modified": "2026-10-17T05:22:05Z",
+      "name": "Diicot/Outlaw"
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--271cf788-4b5f-5131-a3d2-4b510dca3f1d",
+      "spec_version": "2.1",
+      "created": "2026-10-17T05:22:05Z",
+      "modified": "2026-10-17T05:22:05Z",
+      "name": "Account Manipulation",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1098",
+          "url": "https://attack.mitre.org/techniques/T1098/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--2a4f5eb4-a17a-5e2a-8c96-e8bc172400a4",
+      "spec_version": "2.1",
+      "created": "2026-10-17T05:22:05Z",
+      "modified": "2026-10-17T05:22:05Z",
+      "name": "Resource Hijacking",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1496",
+          "url": "https://attack.mitre.org/techniques/T1496/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--c85f27b1-8fa9-5304-ba5f-270d8e450581",
+      "spec_version": "2.1",
+      "created": "2026-10-17T05:22:05Z",
+      "modified": "2026-10-17T05:22:05Z",
+      "name": "Botnet",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1583.005",
+          "url": "https://attack.mitre.org/techniques/T1583/005/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--f20682cb-1f10-565a-ae17-47a935633eda",
+      "spec_version": "2.1",
+      "created": "2026-10-17T05:22:05Z",
+      "modified": "2026-10-17T05:22:05Z",
+      "name": "Botnet",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1584.005",
+          "url": "https://attack.mitre.org/techniques/T1584/005/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--d47864a9-4412-5f5f-a177-2db5da490d7a",
+      "spec_version": "2.1",
+      "created": "2026-10-17T05:22:05Z",
+      "modified": "2026-10-17T05:22:05Z",
+      "name": "SSH",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1021.004",
+          "url": "https://attack.mitre.org/techniques/T1021/004/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--e7236517-5cb2-5829-ad5c-46f13423d9ba",
+      "spec_version": "2.1",
+      "created": "2026-10-17T05:22:05Z",
+      "modified": "2026-10-17T05:22:05Z",
+      "name": "Brute Force",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1110",
+          "url": "https://attack.mitre.org/techniques/T1110/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--a818d07d-ec3f-5ab7-9c84-f8552af34081",
+      "spec_version": "2.1",
+      "created": "2026-10-17T05:22:05Z",
+      "modified": "2026-10-17T05:22:05Z",
+      "name": "SSH Authorized Keys",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1098.004",
+          "url": "https://attack.mitre.org/techniques/T1098/004/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--5bcbcc45-ea8a-5973-9857-491a0fb65603",
+      "spec_version": "2.1",
+      "created": "2026-10-17T05:22:05Z",
+      "modified": "2026-10-17T05:22:05Z",
+      "name": "Clear Command History",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1070.003",
+          "url": "https://attack.mitre.org/techniques/T1070/003/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--fb1c3fc1-9bdf-52d9-a621-2919c9ece365",
+      "spec_version": "2.1",
+      "created": "2026-10-17T05:22:05Z",
+      "modified": "2026-10-17T05:22:05Z",
+      "name": "Timestomp",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1070.006",
+          "url": "https://attack.mitre.org/techniques/T1070/006/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--28d59a98-4d35-552d-b66a-8bdb4597841e",
+      "spec_version": "2.1",
+      "created": "2026-10-17T05:22:05Z",
+      "modified": "2026-10-17T05:22:05Z",
+      "name": "Launch Daemon",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1543.004",
+          "url": "https://attack.mitre.org/techniques/T1543/004/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--2437f540-ae5b-5c07-96db-f4c8db99b563",
+      "spec_version": "2.1",
+      "created": "2026-10-17T05:22:05Z",
+      "modified": "2026-10-17T05:22:05Z",
+      "name": "SSH Hijacking",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1563.001",
+          "url": "https://attack.mitre.org/techniques/T1563/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--394b3097-697a-534e-b19f-fb9c84698d69",
+      "spec_version": "2.1",
+      "created": "2026-10-17T05:22:05Z",
+      "modified": "2026-10-17T05:22:05Z",
+      "name": "External Remote Services",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1133",
+          "url": "https://attack.mitre.org/techniques/T1133/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--6207e7ec-476d-5aef-b125-9554516b1c89",
+      "spec_version": "2.1",
+      "created": "2026-10-17T05:22:05Z",
+      "modified": "2026-10-17T05:22:05Z",
+      "name": "Windows Command Shell",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1059.003",
+          "url": "https://attack.mitre.org/techniques/T1059/003/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--bd70cec6-b9fa-5a99-9928-eda603f8dd77",
+      "spec_version": "2.1",
+      "created": "2026-10-17T05:22:05Z",
+      "modified": "2026-10-17T05:22:05Z",
+      "name": "Process Discovery",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1057",
+          "url": "https://attack.mitre.org/techniques/T1057/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--30b788f2-bcbc-54ca-bc57-546d25b1ab15",
+      "spec_version": "2.1",
+      "created": "2026-10-17T05:22:05Z",
+      "modified": "2026-10-17T05:22:05Z",
+      "name": "Local Data Staging",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1074.001",
+          "url": "https://attack.mitre.org/techniques/T1074/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--635bc995-32c6-558a-8ec7-33e78d6accd1",
+      "spec_version": "2.1",
+      "created": "2026-10-17T05:22:05Z",
+      "modified": "2026-10-17T05:22:05Z",
+      "name": "Indicator Removal",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1070",
+          "url": "https://attack.mitre.org/techniques/T1070/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--4553098d-d134-534d-ad5c-5e386a7b8229",
+      "spec_version": "2.1",
+      "created": "2026-10-17T05:22:05Z",
+      "modified": "2026-10-17T05:22:05Z",
+      "name": "File and Directory Discovery",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1083",
+          "url": "https://attack.mitre.org/techniques/T1083/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--957aa3eb-a5a6-5d0d-bd8f-6bf1474a5056",
+      "spec_version": "2.1",
+      "created": "2026-10-17T05:22:05Z",
+      "modified": "2026-10-17T05:22:05Z",
+      "name": "Shell History",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1552.003",
+          "url": "https://attack.mitre.org/techniques/T1552/003/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--273c0af5-e75d-57d6-afe0-313490141152",
+      "spec_version": "2.1",
+      "created": "2026-10-17T05:22:05Z",
+      "modified": "2026-10-17T05:22:05Z",
+      "name": "Password Guessing",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1110.001",
+          "url": "https://attack.mitre.org/techniques/T1110/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--6626b241-8706-5921-bf34-9f562a44bc4b",
+      "spec_version": "2.1",
+      "created": "2026-10-17T05:22:05Z",
+      "modified": "2026-10-17T05:22:05Z",
+      "name": "Hide Artifacts",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1564",
+          "url": "https://attack.mitre.org/techniques/T1564/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--59d2d781-bb1e-5d8c-862c-0f256c237387",
+      "spec_version": "2.1",
+      "created": "2026-10-17T05:22:05Z",
+      "modified": "2026-10-17T05:22:05Z",
+      "name": "System Information Discovery",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1082",
+          "url": "https://attack.mitre.org/techniques/T1082/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--889e0b1f-2f5b-5ed5-97bd-b49539c6206a",
+      "spec_version": "2.1",
+      "created": "2026-10-17T05:22:05Z",
+      "modified": "2026-10-17T05:22:05Z",
+      "name": "file: 640c817722a4cd22251fcff100fdba167b7dfff885f36b5f64f2d59c52514180",
+      "pattern": "[file:hashes.'SHA-256' = '640c817722a4cd22251fcff100fdba167b7dfff885f36b5f64f2d59c52514180']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-17T05:22:05Z",
+      "indicator_types": [
+        "malicious-activity"
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--f3f7b962-7e72-5e41-b960-3d953b3b2373",
+      "spec_version": "2.1",
+      "created": "2026-10-17T05:22:05Z",
+      "modified": "2026-10-17T05:22:05Z",
+      "name": "file: 5d900d297bd3a299b9a1f22dfeef5fedb6192dce0f03f0494aff9c27a384fa70",
+      "pattern": "[file:hashes.'SHA-256' = '5d900d297bd3a299b9a1f22dfeef5fedb6192dce0f03f0494aff9c27a384fa70']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-17T05:22:05Z",
+      "indicator_types": [
+        "malicious-activity"
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--22923646-5ccf-51d5-a407-5907f9946d67",
+      "spec_version": "2.1",
+      "created": "2026-10-17T05:22:05Z",
+      "modified": "2026-10-17T05:22:05Z",
+      "name": "file: 3069a2807dba34d1411de1150161047080cf630c106b6c406166a89b649f809d",
+      "pattern": "[file:hashes.'SHA-256' = '3069a2807dba34d1411de1150161047080cf630c106b6c406166a89b649f809d']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-17T05:22:05Z",
+      "indicator_types": [
+        "malicious-activity"
+      ]
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--ca5c407d-f7a0-5a5c-9b9d-cfea0d906f34",
+      "spec_version": "2.1",
+      "created": "2026-10-17T05:22:05Z",
+      "modified": "2026-10-17T05:22:05Z",
+      "relationship_type": "drops",
+      "source_ref": "malware--9db62535-9a34-52c1-97d5-727527dd94a1",
+      "target_ref": "malware--325cf760-22f2-51b2-b84e-731654fad1b6"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--0b0cb00d-8075-5d95-a7b6-44a9aed3e984",
+      "spec_version": "2.1",
+      "created": "2026-10-17T05:22:05Z",
+      "modified": "2026-10-17T05:22:05Z",
+      "relationship_type": "drops",
+      "source_ref": "malware--9db62535-9a34-52c1-97d5-727527dd94a1",
+      "target_ref": "malware--2fcdc339-acf6-5a75-980e-e613e9b80a4a"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--3d444f80-acdd-5bce-8b4e-3f78baca95f5",
+      "spec_version": "2.1",
+      "created": "2026-10-17T05:22:05Z",
+      "modified": "2026-10-17T05:22:05Z",
+      "relationship_type": "drops",
+      "source_ref": "malware--9db62535-9a34-52c1-97d5-727527dd94a1",
+      "target_ref": "malware--d83423a7-ef3d-50aa-af97-fe0ecb4927a8"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--2ba2ae59-3a38-56c2-ba33-2324e83fe550",
+      "spec_version": "2.1",
+      "created": "2026-10-17T05:22:05Z",
+      "modified": "2026-10-17T05:22:05Z",
+      "relationship_type": "drops",
+      "source_ref": "malware--9db62535-9a34-52c1-97d5-727527dd94a1",
+      "target_ref": "malware--fa015a1d-a07f-521f-b38f-503c26b26fff"
+    }
+  ]
+}

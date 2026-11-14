@@ -1,0 +1,1291 @@
+{
+  "meta_form": {
+    "report_name": "Emotet, Nymaim, and Nozelesn Malware Campaign",
+    "malware": [
+      {
+        "name": "Emotet",
+        "is_family": false
+      },
+      {
+        "name": "Nymaim",
+        "is_family": false
+      },
+      {
+        "name": "Nozelesn",
+        "is_family": false
+      }
+    ],
+    "threat_actors": [],
+    "campaigns": [],
+    "iocs": [
+      {
+        "value": "38e695287e8f00318c9009714baa096011bc690bf697d4f318a11af808d2f4a0",
+        "belongs_to": "Emotet",
+        "evidence": "Trojan.W97M.POWLOAD.THBABAI"
+      },
+      {
+        "value": "A091F487CF8544D5877BF14462D1BB1C419DAF360A7E915A112703DDD4E6A16E",
+        "belongs_to": "Emotet",
+        "evidence": "TrojanSpy.Win32.EMOTET.THBABAI"
+      },
+      {
+        "value": "D5CB1A67EC286E5E2527EF477AB2BEF6B5C8F8C4C505E880C902192334259211",
+        "belongs_to": "Emotet",
+        "evidence": "TrojanSpy.Win32.EMOTET.THBABAI"
+      },
+      {
+        "value": "885DDE202F4E912AE4453F3BB1929F216707A217CB32FEC3B9C59D7A755F4D48",
+        "belongs_to": "Nozelesn",
+        "evidence": "Ransom.Win32.NOZELESN.AA"
+      },
+      {
+        "value": "23c98f174d4f7ed059b534294f99e130fdf16a04bccf07de626519458c845ea2",
+        "belongs_to": "Nozelesn",
+        "evidence": "TROJ_GEN.R020C0WBH19"
+      }
+    ],
+    "links": [
+      {
+        "source": "Emotet",
+        "relationship": "drops",
+        "target": "Nymaim",
+        "evidence": "The primary detected component, indexerneutral.exe, was actually 942.exe moved to a different location and is Emotet’s main component. It remained memory-resident through explorer.exe process injection. Based on its behavior, the malware may have been connecting to multiple IP addresses to download another malware which it will execute in the system. In this case, we noticed that it was also continuously downloading an update of itself, contacting a new set of command-and-control (C&C) servers each time. In addition to the updated Emotet variants, it also created two files with random filenames (as shown in our initial set of indicators in Table 1), which we identified as the secondary payload."
+      },
+      {
+        "source": "Nymaim",
+        "relationship": "drops",
+        "target": "Nozelesn",
+        "evidence": "We noted that the secondary payloads share file naming and behavioral similarities with Nymaim, which our and other security researchers’ analyses in 2018 have linked to the Nozelesn ransomware. The Nozelesn ransomware, which was used in a campaign targeting Poland in July 2018, encrypted files with the file extension “.nozelesn” and included a ransom note with the file name HOW_FIX_NOZELESN_FILES.htm. While no Nozelesn ransomware samples were found, data from the Trend Micro™ Smart Protection Network™ security infrastructure linked the campaign to Nymaim, which is a known malware downloader."
+      }
+    ]
+  },
+  "meta_error": "",
+  "decisions": [
+    {
+      "technique_id": "T1587.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Based on its behavior, the malware may have been connecting to multiple IP addresses to download another malware which it will execute in the system."
+    },
+    {
+      "technique_id": "T1588.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Based on its behavior, the malware may have been connecting to multiple IP addresses to download another malware which it will execute in the system."
+    },
+    {
+      "technique_id": "T1590.005",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Indicators of Compromise: There were numerous files, domains, and IP addresses that were involved in this attack, and Trend Micro has provided detection for the..."
+    },
+    {
+      "technique_id": "T1027.013",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The Nozelesn ransomware, which was used in a campaign targeting Poland in July 2018, encrypted files with the file extension “.nozelesn” and included a ransom note with the file name HOW_FIX_NOZELESN_FILES.htm."
+    },
+    {
+      "technique_id": "T1027.004",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1059.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "PowerShell.exe was spawned. This connected to various IP addresses and eventually created another file in the system named 942.exe."
+    },
+    {
+      "technique_id": "T1204.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": "Emotet-related campaign hashes include 942.exe and indexerneutral.exe."
+    },
+    {
+      "technique_id": "T1027.009",
+      "supported": true,
+      "used_by": "",
+      "evidence": "It also created two files with random filenames (as shown in our initial set of indicators in Table 1), which we identified as the secondary payload."
+    },
+    {
+      "technique_id": "T1583.004",
+      "supported": false,
+      "used_by": "",
+      "evidence": "Emotet was successfully copied and executed to S01 via administrative share."
+    },
+    {
+      "technique_id": "T1584.004",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Emotet was successfully copied and executed to S01 via administrative share."
+    },
+    {
+      "technique_id": "T1049",
+      "supported": true,
+      "used_by": "",
+      "evidence": "the malware may have been connecting to multiple IP addresses to download another malware which it will execute in the system."
+    },
+    {
+      "technique_id": "T1566.001",
+      "supported": true,
+      "used_by": "Emotet",
+      "evidence": "The typical Emotet infection chain begins with a spam email that contains a malicious document as an attachment."
+    },
+    {
+      "technique_id": "T1105",
+      "supported": true,
+      "used_by": "Emotet",
+      "evidence": "Once the attachment is opened, a macro executes then eventually calls PowerShell to download another malware from a remote location."
+    },
+    {
+      "technique_id": "T1588.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1083",
+      "supported": false,
+      "used_by": "",
+      "evidence": "Emotet-related campaign hashes: indexerneutral.exe (updated) | D5CB1A67EC286E5E2527EF477AB2BEF6B5C8F8C4C505E880C902192334259211 | TrojanSpy.Win32.EMOTET.THBABAI"
+    },
+    {
+      "technique_id": "T1036",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Based on the RCA, the malicious document file was opened in Microsoft Word and was..."
+    },
+    {
+      "technique_id": "T1486",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The Nozelesn ransomware, which was used in a campaign targeting Poland in July 2018, encrypted files with the file extension “.nozelesn” and included a ransom note with the file name HOW_FIX_NOZELESN_FILES.htm."
+    },
+    {
+      "technique_id": "T1564.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "This variant has the ability to hide from antimalware software by embedding malicious macros that are used to drop the main payloads inside XML files disguised..."
+    },
+    {
+      "technique_id": "T1570",
+      "supported": true,
+      "used_by": "",
+      "evidence": "A copy of indexerneutral.exe was being distributed as [8-digits].exe to \\{host}\\\\[ADMIN$\\\\[."
+    },
+    {
+      "technique_id": "T1218.011",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1620",
+      "supported": true,
+      "used_by": "",
+      "evidence": "After that, the copied Emotet in S01 downloaded the Nymaim malware, which in turn loaded the Nozelesn ransomware in memory, or"
+    },
+    {
+      "technique_id": "T1140",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Secondary Payloads |: C:\\ProgramData\\blvds-45\\blvds-38.exe | C:\\Users\\{username}\\AppData\\Roaming\\flywheel-7\\flywheel-3.exe |"
+    },
+    {
+      "technique_id": "T1070.006",
+      "supported": true,
+      "used_by": "",
+      "evidence": "During our initial investigation, we noted the following suspicious files: | EP01 | 2/11/19 11:10 a.m. CST | C:\\Users\\{username}\\Downloads\\636493431.doc | Powload |"
+    },
+    {
+      "technique_id": "T1566",
+      "supported": true,
+      "used_by": "",
+      "evidence": "This shifted in February to more familiar email subjects such as “latest invoice,” “shipping details,” “wire sent out today,” and “urgent delivery.”"
+    },
+    {
+      "technique_id": "T1124",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1005",
+      "supported": false,
+      "used_by": "",
+      "evidence": "Emotet infection does not stop at the initially affected endpoint. It may spread to other connected computers in the network."
+    },
+    {
+      "technique_id": "T1027",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Emotet downloads and executes multiple files that are not initially visible unless it successfully connects to its C&C server."
+    },
+    {
+      "technique_id": "T1574.001",
+      "supported": true,
+      "used_by": "Emotet",
+      "evidence": "In this campaign, however, it downloaded Emotet, which served as a loader for another malware."
+    },
+    {
+      "technique_id": "T1007",
+      "supported": false,
+      "used_by": "",
+      "evidence": "Based on the RCA, the malicious document file was opened in Microsoft Word and was downloaded via Google Chrome."
+    },
+    {
+      "technique_id": "T1518.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": "They are also able to properly utilize and maximize advanced endpoint detection and response (EDR) tools to swiftly and accurately analyze threats and their..."
+    },
+    {
+      "technique_id": "T1055.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "This connected to various IP addresses and creating 942.exe."
+    },
+    {
+      "technique_id": "T1112",
+      "supported": false,
+      "used_by": "",
+      "evidence": "PowerShell.exe was spawned."
+    },
+    {
+      "technique_id": "T1027.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": "Emotet’s main component, indexerneutral.exe, was actually 942.exe moved to a different location and is Emotet’s main component."
+    },
+    {
+      "technique_id": "T1491.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": "Nymaim loaded the Nozelesn ransomware in EP01 then encrypted files in S01 via shared folders."
+    },
+    {
+      "technique_id": "T1114.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": "Emotet downloads and executes multiple files that are not initially visible unless it successfully connects to its C&C server."
+    },
+    {
+      "technique_id": "T1071.003",
+      "supported": true,
+      "used_by": "",
+      "evidence": "This shifted in February to more familiar email subjects such as “latest invoice,” “shipping details,” “wire sent out today,” and “urgent delivery.”"
+    },
+    {
+      "technique_id": "T1055",
+      "supported": true,
+      "used_by": "",
+      "evidence": "It remained memory-resident through explorer.exe process injection."
+    },
+    {
+      "technique_id": "T1203",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1071.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "A partial list of the notable items are listed below: Emotet-related campaign hashes: | File Name | SHA-256 | Detection | | 636493431.doc |..."
+    },
+    {
+      "technique_id": "T1074.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "CST | C:\\Users\\{username}\\AppData\\Local\\indexerneutral\\indexerneutral.exe | Emotet | | EP01 | 2/11/19 11:17 a.m."
+    },
+    {
+      "technique_id": "T1590.006",
+      "supported": false,
+      "used_by": "",
+      "evidence": "Emotet spam emails continue to evolve. In a span of just one month (January 9, 2019 to February 7, 2019), our telemetry had over 14,000 detections of similar spam emails all over the world."
+    },
+    {
+      "technique_id": "T1059.003",
+      "supported": true,
+      "used_by": "",
+      "evidence": "C:\\Users\\{username}\\942.exe | Emotet"
+    },
+    {
+      "technique_id": "T1589.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": "In a span of just one month (January 9, 2019 to February 7, 2019), our telemetry had over 14,000 detections of similar spam emails all over the world."
+    },
+    {
+      "technique_id": "T1080",
+      "supported": false,
+      "used_by": "",
+      "evidence": "Emotet downloads and executes multiple files that are not initially visible unless it successfully connects to its C&C server."
+    },
+    {
+      "technique_id": "T1569.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": "indexerneutral.exe was actually 942.exe moved to a different location and is Emotet’s main component. It remained memory-resident through explorer.exe process injection."
+    },
+    {
+      "technique_id": "T1106",
+      "supported": true,
+      "used_by": "",
+      "evidence": "PowerShell.exe was spawned. This connected to various IP addresses and eventually created another file in the system named 942.exe."
+    }
+  ],
+  "validated": {
+    "report_name": "Emotet, Nymaim, and Nozelesn Malware Campaign",
+    "malware": [
+      {
+        "name": "Emotet",
+        "is_family": true
+      },
+      {
+        "name": "Nymaim",
+        "is_family": false
+      },
+      {
+        "name": "Nozelesn",
+        "is_family": true
+      }
+    ],
+    "threat_actors": [],
+    "campaigns": [],
+    "iocs": [
+      {
+        "path": "file:hashes.'SHA-256'",
+        "value": "38e695287e8f00318c9009714baa096011bc690bf697d4f318a11af808d2f4a0",
+        "belongs_to": "",
+        "evidence": "| 636493431.doc | 38e695287e8f00318c9009714baa096011bc690bf697d4f318a11af808d2f4a0 | Trojan.W97M.POWLOAD.THBABAI |"
+      },
+      {
+        "path": "file:hashes.'SHA-256'",
+        "value": "A091F487CF8544D5877BF14462D1BB1C419DAF360A7E915A112703DDD4E6A16E",
+        "belongs_to": "Emotet",
+        "evidence": "| 942.exe | A091F487CF8544D5877BF14462D1BB1C419DAF360A7E915A112703DDD4E6A16E | TrojanSpy.Win32.EMOTET.THBABAI |"
+      },
+      {
+        "path": "file:hashes.'SHA-256'",
+        "value": "D5CB1A67EC286E5E2527EF477AB2BEF6B5C8F8C4C505E880C902192334259211",
+        "belongs_to": "Emotet",
+        "evidence": "| indexerneutral.exe (updated) | D5CB1A67EC286E5E2527EF477AB2BEF6B5C8F8C4C505E880C902192334259211 | TrojanSpy.Win32.EMOTET.THBABAI |"
+      }
+    ],
+    "links": [
+      {
+        "source": "Nymaim",
+        "target": "Nozelesn",
+        "relationship": "drops",
+        "evidence": "naming and behavioral similarities with Nymaim, which our and other security researchers’ analyses in 2018 have linked to the Nozelesn",
+        "source_type": "malware",
+        "target_type": "malware"
+      }
+    ],
+    "techniques": [
+      {
+        "technique_id": "T1590.005",
+        "name": "IP Addresses",
+        "used_by": "",
+        "evidence": "There were numerous files, domains, and IP addresses that were involved in this attack, and Trend Micro has provided detection",
+        "evidence_status": "model_window",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1027.013",
+        "name": "Encrypted/Encoded File",
+        "used_by": "",
+        "evidence": "in a campaign targeting Poland in July 2018, encrypted files with the file extension “.nozelesn” and included a ransom note",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1059.001",
+        "name": "PowerShell",
+        "used_by": "",
+        "evidence": "PowerShell.exe was spawned. This connected to various IP addresses and eventually created another file in the system named 942.exe.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1027.009",
+        "name": "Embedded Payloads",
+        "used_by": "",
+        "evidence": "created two files with random filenames (as shown in our initial set of indicators in Table 1), which we identified",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1049",
+        "name": "System Network Connections Discovery",
+        "used_by": "",
+        "evidence": "the malware may have been connecting to multiple IP addresses to download another malware which it will execute in the",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1566.001",
+        "name": "Spearphishing Attachment",
+        "used_by": "Emotet",
+        "evidence": "The typical Emotet infection chain begins with a spam email that contains a malicious document as an attachment.",
+        "evidence_status": "model",
+        "attribution": "stated"
+      },
+      {
+        "technique_id": "T1105",
+        "name": "Ingress Tool Transfer",
+        "used_by": "",
+        "evidence": "Once the attachment is opened, a macro executes then eventually calls PowerShell to download another malware from a remote location.",
+        "evidence_status": "model",
+        "attribution": "dropped: evidence does not name Emotet"
+      },
+      {
+        "technique_id": "T1036",
+        "name": "Masquerading",
+        "used_by": "",
+        "evidence": "Based on the RCA, the malicious document file was opened in Microsoft Word and was...",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1486",
+        "name": "Data Encrypted for Impact",
+        "used_by": "",
+        "evidence": "in a campaign targeting Poland in July 2018, encrypted files with the file extension “.nozelesn” and included a ransom note",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1564.001",
+        "name": "Hidden Files and Directories",
+        "used_by": "",
+        "evidence": "ability to hide from antimalware software by embedding malicious macros that are used to drop the main payloads inside XML",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1570",
+        "name": "Lateral Tool Transfer",
+        "used_by": "",
+        "evidence": "A copy of indexerneutral.exe was being distributed as [8-digits].exe to",
+        "evidence_status": "model_window",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1620",
+        "name": "Reflective Code Loading",
+        "used_by": "",
+        "evidence": "After that, the copied Emotet in S01 downloaded the Nymaim malware, which in turn loaded the Nozelesn ransomware in memory,",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1070.006",
+        "name": "Timestomp",
+        "used_by": "",
+        "evidence": "During our initial investigation, we noted the following suspicious files: |",
+        "evidence_status": "model_window",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1027",
+        "name": "Obfuscated Files or Information",
+        "used_by": "",
+        "evidence": "Emotet downloads and executes multiple files that are not initially visible unless it successfully connects to its C&C server.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1071.003",
+        "name": "Mail Protocols",
+        "used_by": "",
+        "evidence": "This shifted in February to more familiar email subjects such as “latest invoice,” “shipping details,” “wire sent out today,” and",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1055",
+        "name": "Process Injection",
+        "used_by": "",
+        "evidence": "It remained memory-resident through explorer.exe process injection.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1071.002",
+        "name": "File Transfer Protocols",
+        "used_by": "",
+        "evidence": "of the notable items are listed below: Emotet-related campaign hashes: | File Name | SHA-256 | Detection | | 636493431.doc",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1074.001",
+        "name": "Local Data Staging",
+        "used_by": "",
+        "evidence": "CST | C:\\Users\\{username}\\AppData\\Local\\indexerneutral\\indexerneutral.exe | Emotet | | EP01 | 2/11/19 11:17 a.m.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1106",
+        "name": "Native API",
+        "used_by": "",
+        "evidence": "PowerShell.exe was spawned. This connected to various IP addresses and eventually created another file in the system named 942.exe.",
+        "evidence_status": "model",
+        "attribution": "none"
+      }
+    ],
+    "source": {},
+    "dates": {
+      "published": "2019-02-07T00:00:00Z",
+      "published_source": "latest-date-in-text",
+      "observed": "2019-01-09T00:00:00Z"
+    }
+  },
+  "rejections": [
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"885DDE202F4E912AE4453F3BB1929F216707A217CB32FEC3B9C59D7A755F4D48\", \"belongs_to\": \"Nozelesn\", \"evidence\": \"Ransom.Win32.NOZELESN.AA\"}",
+      "reason": "hex string is not described as a file hash in the report (no SHA/MD5/hash context)"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"23c98f174d4f7ed059b534294f99e130fdf16a04bccf07de626519458c845ea2\", \"belongs_to\": \"Nozelesn\", \"evidence\": \"TROJ_GEN.R020C0WBH19\"}",
+      "reason": "hex string is not described as a file hash in the report (no SHA/MD5/hash context)"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"Emotet\", \"relationship\": \"drops\", \"target\": \"Nymaim\", \"evidence\": \"The primary detected component, indexerneutral.exe, was actually 942.exe moved to a different location and is Emotet’s ma",
+      "reason": "evidence exceeds 20 words and no <=20-word verbatim span names both endpoints"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1587.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"Based on its behavior, the malware may have been connecting to multiple IP addresses to download another malware which it will execute in the s",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1588.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"Based on its behavior, the malware may have been connecting to multiple IP addresses to download another malware which it will execute in the s",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1584.004\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"Emotet was successfully copied and executed to S01 via administrative share.\"}",
+      "reason": "evidence does not contain the literal utility/interpreter required by T1584.004 (Server)"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1140\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"Secondary Payloads |: C:\\\\ProgramData\\\\blvds-45\\\\blvds-38.exe | C:\\\\Users\\\\{username}\\\\AppData\\\\Roaming\\\\flywheel-7\\\\flywheel-3.exe |\"}",
+      "reason": "evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1566\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"This shifted in February to more familiar email subjects such as “latest invoice,” “shipping details,” “wire sent out today,” and “urgent delivery.",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1574.001\", \"supported\": true, \"used_by\": \"Emotet\", \"evidence\": \"In this campaign, however, it downloaded Emotet, which served as a loader for another malware.\"}",
+      "reason": "T1574.001 requires DLL hijacking/load-path abuse; merely downloading or executing a DLL is insufficient"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1055.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"This connected to various IP addresses and creating 942.exe.\"}",
+      "reason": "evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1059.003\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"C:\\\\Users\\\\{username}\\\\942.exe | Emotet\"}",
+      "reason": "T1059.003 (Windows Command Shell) requires evidence naming its defining mechanism"
+    }
+  ],
+  "adjustments": [
+    {
+      "kind": "malware",
+      "item": "{\"name\": \"Emotet\", \"is_family\": false}",
+      "action": "is_family set to True: report describes it as a family/variant/fork/class"
+    },
+    {
+      "kind": "malware",
+      "item": "{\"name\": \"Nozelesn\", \"is_family\": false}",
+      "action": "is_family set to True: report describes it as a family/variant/fork/class"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"38e695287e8f00318c9009714baa096011bc690bf697d4f318a11af808d2f4a0\", \"belongs_to\": \"Emotet\", \"evidence\": \"Trojan.W97M.POWLOAD.THBABAI\"}",
+      "action": "IOC kept; evidence normalized from report"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"38e695287e8f00318c9009714baa096011bc690bf697d4f318a11af808d2f4a0\", \"belongs_to\": \"Emotet\", \"evidence\": \"Trojan.W97M.POWLOAD.THBABAI\"}",
+      "action": "IOC kept; ungrounded belongs_to removed"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"A091F487CF8544D5877BF14462D1BB1C419DAF360A7E915A112703DDD4E6A16E\", \"belongs_to\": \"Emotet\", \"evidence\": \"TrojanSpy.Win32.EMOTET.THBABAI\"}",
+      "action": "IOC kept; evidence normalized from report"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"D5CB1A67EC286E5E2527EF477AB2BEF6B5C8F8C4C505E880C902192334259211\", \"belongs_to\": \"Emotet\", \"evidence\": \"TrojanSpy.Win32.EMOTET.THBABAI\"}",
+      "action": "IOC kept; evidence normalized from report"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"Nymaim\", \"relationship\": \"drops\", \"target\": \"Nozelesn\", \"evidence\": \"We noted that the secondary payloads share file naming and behavioral similarities with Nymaim, which our and other sec",
+      "action": "link kept; evidence shortened to a <=20-word verbatim span"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1590.005\", \"model_evidence\": \"Indicators of Compromise: There were numerous files, domains, and IP addresses that were involved in this attack, and Trend Micro has provided detection for the...\"}",
+      "action": "technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1027.013\", \"original_evidence_words\": 31}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1027.009\", \"original_evidence_words\": 26}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1049\", \"original_evidence_words\": 21}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1105\", \"used_by\": \"Emotet\"}",
+      "action": "technique kept; dropped: evidence does not name Emotet"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1486\", \"original_evidence_words\": 31}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1564.001\", \"original_evidence_words\": 26}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1570\", \"model_evidence\": \"A copy of indexerneutral.exe was being distributed as [8-digits].exe to \\\\{host}\\\\\\\\[ADMIN$\\\\\\\\[.\"}",
+      "action": "technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1620\", \"original_evidence_words\": 21}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1070.006\", \"model_evidence\": \"During our initial investigation, we noted the following suspicious files: | EP01 | 2/11/19 11:10 a.m. CST | C:\\\\Users\\\\{username}\\\\Downloads\\\\636493431.doc | Powload |\"}",
+      "action": "technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1071.003\", \"original_evidence_words\": 22}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1071.002\", \"original_evidence_words\": 24}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    }
+  ],
+  "candidates": 46,
+  "candidate_details": {
+    "T1587.001": {
+      "name": "Malware",
+      "definition": "Adversaries may develop malware and malware components that can be used during targeting.",
+      "retrieval_evidence": "Based on its behavior, the malware may have been connecting to multiple IP addresses to download another malware which it will execute in the system.",
+      "via": "direct",
+      "matched_chunk": 14,
+      "matched_field": "name",
+      "similarity": 0.989,
+      "report_passages": []
+    },
+    "T1588.001": {
+      "name": "Malware",
+      "definition": "Adversaries may buy, steal, or download malware that can be used during targeting. Malicious software can include payloads, droppers, post-compromise tools, backdoors, packers, and C2 protocols.",
+      "retrieval_evidence": "Based on its behavior, the malware may have been connecting to multiple IP addresses to download another malware which it will execute in the system.",
+      "via": "direct",
+      "matched_chunk": 14,
+      "matched_field": "name",
+      "similarity": 0.989,
+      "report_passages": []
+    },
+    "T1590.005": {
+      "name": "IP Addresses",
+      "definition": "Adversaries may gather the victim's IP addresses that can be used during targeting. Public IP addresses may be allocated to organizations by block, or a range of sequential addresses.",
+      "retrieval_evidence": "Indicators of Compromise: There were numerous files, domains, and IP addresses that were involved in this attack, and Trend Micro has provided detection for the...",
+      "via": "direct",
+      "matched_chunk": 44,
+      "matched_field": "name",
+      "similarity": 0.986,
+      "report_passages": []
+    },
+    "T1027.013": {
+      "name": "Encrypted/Encoded File",
+      "definition": "Adversaries may encrypt or encode files to obfuscate strings, bytes, and other specific patterns to impede detection.",
+      "retrieval_evidence": "...which was used in a campaign targeting Poland in July 2018, encrypted files with the file extension “.nozelesn” and included a ransom note with the file name...",
+      "via": "direct",
+      "matched_chunk": 17,
+      "matched_field": "name",
+      "similarity": 0.98,
+      "report_passages": []
+    },
+    "T1027.004": {
+      "name": "Compile After Delivery",
+      "definition": "Adversaries may attempt to make payloads difficult to discover and analyze by delivering files to victims as uncompiled code.",
+      "retrieval_evidence": "Examples of secondary payloads We noted that the secondary payloads share file naming and behavioral similarities with Nymaim, which our and other security...",
+      "via": "direct",
+      "matched_chunk": 16,
+      "matched_field": "description",
+      "similarity": 0.98,
+      "report_passages": []
+    },
+    "T1059.001": {
+      "name": "PowerShell",
+      "definition": "Adversaries may abuse PowerShell commands and scripts for execution. PowerShell is a powerful interactive command-line interface and scripting environment included in the Windows operating system.",
+      "retrieval_evidence": "PowerShell is a management framework that is on our list of abused system administration tools.",
+      "via": "both",
+      "matched_chunk": 40,
+      "matched_field": "name",
+      "similarity": 0.97,
+      "report_passages": []
+    },
+    "T1204.002": {
+      "name": "Malicious File",
+      "definition": "An adversary may rely upon a user opening a malicious file in order to gain execution. Users may be subjected to social engineering to get them to open a file that will lead to code execution.",
+      "retrieval_evidence": "During our initial investigation, we noted the following suspicious files: | Host | Timestamp | File Path | Remarks | | EP01 | 2/11/19 11:10 a.m.",
+      "via": "both",
+      "matched_chunk": 3,
+      "matched_field": "name",
+      "similarity": 0.847,
+      "report_passages": []
+    },
+    "T1027.009": {
+      "name": "Embedded Payloads",
+      "definition": "Adversaries may embed payloads within other files to conceal malicious content from defenses.",
+      "retrieval_evidence": "...variants, it also created two files with random filenames (as shown in our initial set of indicators in Table 1), which we identified as the secondary payload.",
+      "via": "direct",
+      "matched_chunk": 15,
+      "matched_field": "name",
+      "similarity": 0.773,
+      "report_passages": []
+    },
+    "T1583.004": {
+      "name": "Server",
+      "definition": "Adversaries may buy, lease, rent, or obtain physical servers that can be used during targeting. Use of servers allows an adversary to stage, launch, and execute an operation.",
+      "retrieval_evidence": "For the purpose of this discussion, we’re calling the server S01.",
+      "via": "direct",
+      "matched_chunk": 8,
+      "matched_field": "name",
+      "similarity": 0.53,
+      "report_passages": []
+    },
+    "T1584.004": {
+      "name": "Server",
+      "definition": "Adversaries may compromise third-party servers that can be used during targeting. Use of servers allows an adversary to stage, launch, and execute an operation.",
+      "retrieval_evidence": "For the purpose of this discussion, we’re calling the server S01.",
+      "via": "direct",
+      "matched_chunk": 8,
+      "matched_field": "name",
+      "similarity": 0.53,
+      "report_passages": []
+    },
+    "T1049": {
+      "name": "System Network Connections Discovery",
+      "definition": "Adversaries may attempt to get a listing of network connections to or from the compromised system they are currently accessing or from remote systems by querying for information over the network.",
+      "retrieval_evidence": "Based on its behavior, the malware may have been connecting to multiple IP addresses to download another malware which it will execute in the system.",
+      "via": "relationship",
+      "matched_chunk": 14,
+      "matched_field": "relationship.description",
+      "similarity": 0.996,
+      "report_passages": []
+    },
+    "T1566.001": {
+      "name": "Spearphishing Attachment",
+      "definition": "Adversaries may send spearphishing emails with a malicious attachment in an attempt to gain access to victim systems. Spearphishing attachment is a specific variant of spearphishing.",
+      "retrieval_evidence": "The typical Emotet infection chain begins with a spam email that contains a malicious document as an attachment.",
+      "via": "relationship",
+      "matched_chunk": 31,
+      "matched_field": "relationship.description",
+      "similarity": 0.995,
+      "report_passages": []
+    },
+    "T1105": {
+      "name": "Ingress Tool Transfer",
+      "definition": "Adversaries may transfer tools or other files from an external system into a compromised environment.",
+      "retrieval_evidence": "Once the attachment is opened, a macro executes then eventually calls PowerShell to download another malware from a remote location.",
+      "via": "relationship",
+      "matched_chunk": 32,
+      "matched_field": "relationship.description",
+      "similarity": 0.991,
+      "report_passages": []
+    },
+    "T1588.002": {
+      "name": "Tool",
+      "definition": "Adversaries may buy, steal, or download software tools that can be used during targeting. Tools can be open or closed source, free or commercial.",
+      "retrieval_evidence": "They are also able to properly utilize and maximize advanced endpoint detection and response (EDR) tools to swiftly and accurately analyze threats and their...",
+      "via": "relationship",
+      "matched_chunk": 43,
+      "matched_field": "relationship.description",
+      "similarity": 0.991,
+      "report_passages": []
+    },
+    "T1083": {
+      "name": "File and Directory Discovery",
+      "definition": "Adversaries may enumerate files and directories or may search in specific locations of a host or network share for certain information within a file system.",
+      "retrieval_evidence": "...which was used in a campaign targeting Poland in July 2018, encrypted files with the file extension “.nozelesn” and included a ransom note with the file name...",
+      "via": "relationship",
+      "matched_chunk": 17,
+      "matched_field": "relationship.description",
+      "similarity": 0.991,
+      "report_passages": []
+    },
+    "T1036": {
+      "name": "Masquerading",
+      "definition": "Adversaries may attempt to manipulate features of their artifacts to make them appear legitimate or benign to users and/or security tools.",
+      "retrieval_evidence": "Diagram based on a root cause analysis of the Emotet malware infection Based on the RCA, the malicious document file was opened in Microsoft Word and was...",
+      "via": "relationship",
+      "matched_chunk": 10,
+      "matched_field": "relationship.description",
+      "similarity": 0.99,
+      "report_passages": []
+    },
+    "T1486": {
+      "name": "Data Encrypted for Impact",
+      "definition": "Adversaries may encrypt data on target systems or on large numbers of systems in a network to interrupt availability to system and network resources.",
+      "retrieval_evidence": "...which was used in a campaign targeting Poland in July 2018, encrypted files with the file extension “.nozelesn” and included a ransom note with the file name...",
+      "via": "relationship",
+      "matched_chunk": 17,
+      "matched_field": "relationship.description",
+      "similarity": 0.989,
+      "report_passages": []
+    },
+    "T1564.001": {
+      "name": "Hidden Files and Directories",
+      "definition": "Adversaries may set files and directories to be hidden to evade detection mechanisms.",
+      "retrieval_evidence": "This variant has the ability to hide from antimalware software by embedding malicious macros that are used to drop the main payloads inside XML files disguised...",
+      "via": "relationship",
+      "matched_chunk": 34,
+      "matched_field": "relationship.description",
+      "similarity": 0.983,
+      "report_passages": []
+    },
+    "T1570": {
+      "name": "Lateral Tool Transfer",
+      "definition": "Adversaries may transfer tools or other files between systems in a compromised environment.",
+      "retrieval_evidence": "Another notable highlight of the RCA is Emotet’s ability to copy itself into multiple machines within the network via administrative share.",
+      "via": "relationship",
+      "matched_chunk": 18,
+      "matched_field": "relationship.description",
+      "similarity": 0.979,
+      "report_passages": []
+    },
+    "T1218.011": {
+      "name": "Rundll32",
+      "definition": "Adversaries may abuse rundll32.exe to proxy execution of malicious code.",
+      "retrieval_evidence": "Secondary Payloads |: C:\\ProgramData\\blvds-45\\blvds-38.exe | C:\\Users\\{username}\\AppData\\Roaming\\flywheel-7\\flywheel-3.exe |...",
+      "via": "relationship",
+      "matched_chunk": 16,
+      "matched_field": "relationship.description",
+      "similarity": 0.976,
+      "report_passages": []
+    },
+    "T1620": {
+      "name": "Reflective Code Loading",
+      "definition": "Adversaries may reflectively load code into a process in order to conceal the execution of malicious payloads.",
+      "retrieval_evidence": "After that, the copied Emotet in S01 downloaded the Nymaim malware, which in turn loaded the Nozelesn ransomware in memory, or.",
+      "via": "relationship",
+      "matched_chunk": 20,
+      "matched_field": "relationship.description",
+      "similarity": 0.975,
+      "report_passages": []
+    },
+    "T1140": {
+      "name": "Deobfuscate/Decode Files or Information",
+      "definition": "Adversaries may use Obfuscated Files or Information to hide artifacts of an intrusion from analysis.",
+      "retrieval_evidence": "Secondary Payloads |: C:\\ProgramData\\blvds-45\\blvds-38.exe | C:\\Users\\{username}\\AppData\\Roaming\\flywheel-7\\flywheel-3.exe |...",
+      "via": "relationship",
+      "matched_chunk": 16,
+      "matched_field": "relationship.description",
+      "similarity": 0.972,
+      "report_passages": []
+    },
+    "T1070.006": {
+      "name": "Timestomp",
+      "definition": "Adversaries may modify file time attributes to hide new files or changes to existing files.",
+      "retrieval_evidence": "During our initial investigation, we noted the following suspicious files: | Host | Timestamp | File Path | Remarks | | EP01 | 2/11/19 11:10 a.m.",
+      "via": "relationship",
+      "matched_chunk": 3,
+      "matched_field": "relationship.description",
+      "similarity": 0.963,
+      "report_passages": []
+    },
+    "T1566": {
+      "name": "Phishing",
+      "definition": "Adversaries may send phishing messages to gain access to victim systems. All forms of phishing are electronically delivered social engineering. Phishing can be targeted, known as spearphishing.",
+      "retrieval_evidence": "This shifted in February to more familiar email subjects such as “latest invoice,” “shipping details,” “wire sent out today,” and “urgent delivery.”",
+      "via": "relationship",
+      "matched_chunk": 25,
+      "matched_field": "relationship.description",
+      "similarity": 0.956,
+      "report_passages": []
+    },
+    "T1124": {
+      "name": "System Time Discovery",
+      "definition": "An adversary may gather the system time and/or time zone settings from a local or remote system.",
+      "retrieval_evidence": "...the environment for possible re-infection, we received a report that files called How_Fix_Nozelesn_files.htm were found on another endpoint — this time a...",
+      "via": "relationship",
+      "matched_chunk": 7,
+      "matched_field": "relationship.description",
+      "similarity": 0.933,
+      "report_passages": []
+    },
+    "T1005": {
+      "name": "Data from Local System",
+      "definition": "Adversaries may search local system sources, such as file systems, configuration files, local databases, virtual machine files, or process memory, to find files of interest and sensitive data prior...",
+      "retrieval_evidence": "Indicators of Compromise: There were numerous files, domains, and IP addresses that were involved in this attack, and Trend Micro has provided detection for the...",
+      "via": "relationship",
+      "matched_chunk": 44,
+      "matched_field": "relationship.description",
+      "similarity": 0.922,
+      "report_passages": []
+    },
+    "T1027": {
+      "name": "Obfuscated Files or Information",
+      "definition": "Adversaries may attempt to make an executable or file difficult to discover or analyze by encrypting, encoding, or otherwise obfuscating its contents on the system or in transit.",
+      "retrieval_evidence": "This makes it particularly difficult to analyze.",
+      "via": "relationship",
+      "matched_chunk": 36,
+      "matched_field": "relationship.description",
+      "similarity": 0.917,
+      "report_passages": []
+    },
+    "T1574.001": {
+      "name": "DLL",
+      "definition": "Adversaries may abuse dynamic-link library files (DLLs) in order to achieve persistence, escalate privileges, and evade defenses.",
+      "retrieval_evidence": "In this campaign, however, it downloaded Emotet, which served as a loader for another malware.",
+      "via": "relationship",
+      "matched_chunk": 33,
+      "matched_field": "relationship.description",
+      "similarity": 0.916,
+      "report_passages": []
+    },
+    "T1007": {
+      "name": "System Service Discovery",
+      "definition": "Adversaries may try to gather information about registered local system services.",
+      "retrieval_evidence": "They are also able to properly utilize and maximize advanced endpoint detection and response (EDR) tools to swiftly and accurately analyze threats and their...",
+      "via": "relationship",
+      "matched_chunk": 43,
+      "matched_field": "relationship.description",
+      "similarity": 0.916,
+      "report_passages": []
+    },
+    "T1518.001": {
+      "name": "Security Software Discovery",
+      "definition": "Adversaries may attempt to get a listing of security software, configurations, defensive tools, and sensors that are installed on a system or in a cloud environment.",
+      "retrieval_evidence": "They are also able to properly utilize and maximize advanced endpoint detection and response (EDR) tools to swiftly and accurately analyze threats and their...",
+      "via": "relationship",
+      "matched_chunk": 43,
+      "matched_field": "relationship.description",
+      "similarity": 0.91,
+      "report_passages": []
+    },
+    "T1055.001": {
+      "name": "Dynamic-link Library Injection",
+      "definition": "Adversaries may inject dynamic-link libraries (DLLs) into processes in order to evade process-based defenses as well as possibly elevate privileges.",
+      "retrieval_evidence": "...various IP addresses and creating 942.exe The primary detected component, indexerneutral.exe, was actually 942.exe moved to a different location and is Emotet’s...",
+      "via": "relationship",
+      "matched_chunk": 13,
+      "matched_field": "relationship.description",
+      "similarity": 0.881,
+      "report_passages": []
+    },
+    "T1112": {
+      "name": "Modify Registry",
+      "definition": "Adversaries may interact with the Windows Registry as part of a variety of other techniques to aid in defense evasion, persistence, and execution.",
+      "retrieval_evidence": "Immediately after the malicious document was opened, PowerShell.exe was spawned.",
+      "via": "relationship",
+      "matched_chunk": 11,
+      "matched_field": "relationship.description",
+      "similarity": 0.852,
+      "report_passages": []
+    },
+    "T1027.002": {
+      "name": "Software Packing",
+      "definition": "Adversaries may perform software packing or virtual machine software protection to conceal their code. Software packing is a method of compressing or encrypting an executable.",
+      "retrieval_evidence": "This makes it particularly difficult to analyze.",
+      "via": "relationship",
+      "matched_chunk": 36,
+      "matched_field": "relationship.description",
+      "similarity": 0.829,
+      "report_passages": []
+    },
+    "T1491.001": {
+      "name": "Internal Defacement",
+      "definition": "An adversary may deface systems internal to an organization in an attempt to intimidate or mislead users, thus discrediting the integrity of the systems.",
+      "retrieval_evidence": "Nymaim loaded the Nozelesn ransomware in EP01 then encrypted files in S01 via shared folders.",
+      "via": "relationship",
+      "matched_chunk": 21,
+      "matched_field": "relationship.description",
+      "similarity": 0.822,
+      "report_passages": []
+    },
+    "T1114.001": {
+      "name": "Local Email Collection",
+      "definition": "Adversaries may target user email on local systems to collect sensitive information. Files containing email data can be acquired from a user’s local system, such as Outlook storage or cache files.",
+      "retrieval_evidence": "Investigation Highlights: The following are highlights from our investigation, including data we gathered from our telemetry after the MDR customer detection.",
+      "via": "relationship",
+      "matched_chunk": 22,
+      "matched_field": "relationship.description",
+      "similarity": 0.798,
+      "report_passages": []
+    },
+    "T1071.003": {
+      "name": "Mail Protocols",
+      "definition": "Adversaries may communicate using application layer protocols associated with electronic mail delivery to avoid detection/network filtering by blending in with existing traffic.",
+      "retrieval_evidence": "This shifted in February to more familiar email subjects such as “latest invoice,” “shipping details,” “wire sent out today,” and “urgent delivery.”",
+      "via": "relationship",
+      "matched_chunk": 25,
+      "matched_field": "relationship.description",
+      "similarity": 0.769,
+      "report_passages": []
+    },
+    "T1055": {
+      "name": "Process Injection",
+      "definition": "Adversaries may inject code into processes in order to evade process-based defenses as well as possibly elevate privileges.",
+      "retrieval_evidence": "It remained memory-resident through explorer.exe process injection.",
+      "via": "relationship",
+      "matched_chunk": 13,
+      "matched_field": "relationship.description",
+      "similarity": 0.766,
+      "report_passages": []
+    },
+    "T1203": {
+      "name": "Exploitation for Client Execution",
+      "definition": "Adversaries may exploit software vulnerabilities in client applications to execute code. Vulnerabilities can exist in software due to unsecure coding practices that can lead to unanticipated behavior.",
+      "retrieval_evidence": "...which we discovered in 2014, is a perfect example of a resilient threat that is able to adapt and adjust to cybersecurity defenses in delivering its payload and...",
+      "via": "relationship",
+      "matched_chunk": 38,
+      "matched_field": "relationship.description",
+      "similarity": 0.747,
+      "report_passages": []
+    },
+    "T1071.002": {
+      "name": "File Transfer Protocols",
+      "definition": "Adversaries may communicate using application layer protocols associated with transferring files to avoid detection/network filtering by blending in with existing traffic.",
+      "retrieval_evidence": "A partial list of the notable items are listed below: Emotet-related campaign hashes: | File Name | SHA-256 | Detection | | 636493431.doc |...",
+      "via": "relationship",
+      "matched_chunk": 45,
+      "matched_field": "relationship.description",
+      "similarity": 0.739,
+      "report_passages": []
+    },
+    "T1074.001": {
+      "name": "Local Data Staging",
+      "definition": "Adversaries may stage collected data in a central location or directory on the local system prior to Exfiltration.",
+      "retrieval_evidence": "CST | C:\\Users\\{username}\\AppData\\Local\\indexerneutral\\indexerneutral.exe | Emotet | | EP01 | 2/11/19 11:17 a.m.",
+      "via": "relationship",
+      "matched_chunk": 5,
+      "matched_field": "relationship.description",
+      "similarity": 0.734,
+      "report_passages": []
+    },
+    "T1590.006": {
+      "name": "Network Security Appliances",
+      "definition": "Adversaries may gather information about the victim's network security appliances that can be used during targeting.",
+      "retrieval_evidence": "...threats continue to emerge in great volumes and evolve using sophisticated techniques, organizations need to stay on top of their endpoint and network security.",
+      "via": "relationship",
+      "matched_chunk": 38,
+      "matched_field": "relationship.description",
+      "similarity": 0.712,
+      "report_passages": []
+    },
+    "T1059.003": {
+      "name": "Windows Command Shell",
+      "definition": "Adversaries may abuse the Windows command shell for execution. The Windows command shell (cmd) is the primary command prompt on Windows systems.",
+      "retrieval_evidence": "CST | C:\\Users\\{username}\\AppData\\Local\\indexerneutral\\indexerneutral.exe | Emotet | | EP01 | 2/11/19 11:17 a.m.",
+      "via": "relationship",
+      "matched_chunk": 5,
+      "matched_field": "relationship.description",
+      "similarity": 0.658,
+      "report_passages": []
+    },
+    "T1589.002": {
+      "name": "Email Addresses",
+      "definition": "Adversaries may gather email addresses that can be used during targeting. Even if internal instances exist, organizations may have public-facing email infrastructure and addresses for employees.",
+      "retrieval_evidence": "In a span of just one month (January 9, 2019 to February 7, 2019), our telemetry had over 14,000 detections of similar spam emails all over the world.",
+      "via": "relationship",
+      "matched_chunk": 23,
+      "matched_field": "relationship.description",
+      "similarity": 0.634,
+      "report_passages": []
+    },
+    "T1080": {
+      "name": "Taint Shared Content",
+      "definition": "Adversaries may deliver payloads to remote systems by adding content to shared storage locations, such as network drives or internal code repositories.",
+      "retrieval_evidence": "It may spread to other connected computers in the network.",
+      "via": "relationship",
+      "matched_chunk": 37,
+      "matched_field": "relationship.description",
+      "similarity": 0.621,
+      "report_passages": []
+    },
+    "T1569.002": {
+      "name": "Service Execution",
+      "definition": "Adversaries may abuse the Windows service control manager to execute malicious commands or payloads.",
+      "retrieval_evidence": "For this case, we suspect that Nymaim might have downloaded Nozelesn ransomware and used fileless execution to load the ransomware to the machine’s memory.",
+      "via": "relationship",
+      "matched_chunk": 18,
+      "matched_field": "relationship.description",
+      "similarity": 0.612,
+      "report_passages": []
+    },
+    "T1106": {
+      "name": "Native API",
+      "definition": "Adversaries may interact with the native OS application programming interface (API) to execute behaviors.",
+      "retrieval_evidence": "CST | C:\\Users\\{username}\\AppData\\Local\\indexerneutral\\indexerneutral.exe | Emotet | | EP01 | 2/11/19 11:17 a.m.",
+      "via": "relationship",
+      "matched_chunk": 5,
+      "matched_field": "relationship.description",
+      "similarity": 0.568,
+      "report_passages": []
+    }
+  },
+  "raw_supported": 27,
+  "accepted_supported": 19,
+  "batch_stats": {
+    "batch_size": 5,
+    "batch_count": 10,
+    "batches": [
+      {
+        "batch": 1,
+        "candidate_ids": [
+          "T1587.001",
+          "T1588.001",
+          "T1590.005",
+          "T1027.013",
+          "T1027.004"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 2,
+        "candidate_ids": [
+          "T1059.001",
+          "T1204.002",
+          "T1027.009",
+          "T1583.004",
+          "T1584.004"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 3,
+        "candidate_ids": [
+          "T1049",
+          "T1566.001",
+          "T1105",
+          "T1588.002",
+          "T1083"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 4,
+        "candidate_ids": [
+          "T1036",
+          "T1486",
+          "T1564.001",
+          "T1570",
+          "T1218.011"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 5,
+        "candidate_ids": [
+          "T1620",
+          "T1140",
+          "T1070.006",
+          "T1566",
+          "T1124"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 6,
+        "candidate_ids": [
+          "T1005",
+          "T1027",
+          "T1574.001",
+          "T1007",
+          "T1518.001"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 7,
+        "candidate_ids": [
+          "T1055.001",
+          "T1112",
+          "T1027.002",
+          "T1491.001",
+          "T1114.001"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 8,
+        "candidate_ids": [
+          "T1071.003",
+          "T1055",
+          "T1203",
+          "T1071.002",
+          "T1074.001"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 9,
+        "candidate_ids": [
+          "T1590.006",
+          "T1059.003",
+          "T1589.002",
+          "T1080",
+          "T1569.002"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 10,
+        "candidate_ids": [
+          "T1106"
+        ],
+        "attempts": 1,
+        "issues": []
+      }
+    ]
+  }
+}

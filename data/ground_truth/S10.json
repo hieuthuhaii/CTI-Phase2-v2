@@ -1,0 +1,280 @@
+{
+  "report_id": "S10",
+  "source_file": "sample_loader/ZLoader_Loads_Again_New_ZLoader_Variant_Returns.txt",
+  "title": "New ZLoader variant (Proofpoint)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "Banking malware/loader report with anti-analysis, C2, DGA and campaign delivery details.",
+  "strict_gt": [
+    {
+      "technique_id": "T1566.001",
+      "name": "Phishing: Spearphishing Attachment",
+      "evidence": [
+        {
+          "text": "The messages contained PDF attachments",
+          "source_lines": [
+            86
+          ]
+        }
+      ],
+      "reason": "Email attachments."
+    },
+    {
+      "technique_id": "T1566.002",
+      "name": "Phishing: Spearphishing Link",
+      "evidence": [
+        {
+          "text": "These emails contained URLs linking to a landing page",
+          "source_lines": [
+            92
+          ]
+        }
+      ],
+      "reason": "Email links."
+    },
+    {
+      "technique_id": "T1204.002",
+      "name": "User Execution: Malicious File",
+      "evidence": [
+        {
+          "text": "The document contained macros that, if enabled, would then download ZLoader",
+          "source_lines": [
+            92
+          ]
+        }
+      ],
+      "reason": "User must enable macros."
+    },
+    {
+      "technique_id": "T1059.005",
+      "name": "Command and Scripting Interpreter: Visual Basic",
+      "evidence": [
+        {
+          "text": "The document utilized macros to download and execute ZLoader",
+          "source_lines": [
+            88
+          ]
+        }
+      ],
+      "reason": "Office macros."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "The “loader” component of ZLoader downloads the main component",
+          "source_lines": [
+            52
+          ]
+        }
+      ],
+      "reason": "Downloads main component and modules."
+    },
+    {
+      "technique_id": "T1027",
+      "name": "Obfuscated Files or Information",
+      "evidence": [
+        {
+          "text": "junk code, constant obfuscation, Windows API function hashing, encrypted strings",
+          "source_lines": [
+            14
+          ]
+        }
+      ],
+      "reason": "Obfuscation."
+    },
+    {
+      "technique_id": "T1027.007",
+      "name": "Obfuscated Files or Information: Dynamic API Resolution",
+      "evidence": [
+        {
+          "text": "Another anti-analysis mechanism is Windows API (Application Programming Interface) function hashing.",
+          "source_lines": [
+            17
+          ]
+        }
+      ],
+      "reason": "API hashing."
+    },
+    {
+      "technique_id": "T1027.016",
+      "name": "Obfuscated Files or Information: Junk Code Insertion",
+      "evidence": [
+        {
+          "text": "An example of junk code and constant obfuscation can be seen in Figure 1",
+          "source_lines": [
+            14
+          ]
+        }
+      ],
+      "reason": "Junk code."
+    },
+    {
+      "technique_id": "T1140",
+      "name": "Deobfuscate/Decode Files or Information",
+      "evidence": [
+        {
+          "text": "Figure 2 shows an example of the BaseConfig decryption function",
+          "source_lines": [
+            22
+          ]
+        }
+      ],
+      "reason": "Config decryption."
+    },
+    {
+      "technique_id": "T1071.001",
+      "name": "Application Layer Protocol: Web Protocols",
+      "evidence": [
+        {
+          "text": "ZLoader uses HTTP(S) POST requests for command and control.",
+          "source_lines": [
+            34
+          ]
+        }
+      ],
+      "reason": "HTTP(S) C2."
+    },
+    {
+      "technique_id": "T1573.001",
+      "name": "Encrypted Channel: Symmetric Cryptography",
+      "evidence": [
+        {
+          "text": "The first layer is RC4 using the key from the BaseConfig.",
+          "source_lines": [
+            34
+          ]
+        }
+      ],
+      "reason": "RC4-encrypted C2."
+    },
+    {
+      "technique_id": "T1568.002",
+      "name": "Dynamic Resolution: Domain Generation Algorithms",
+      "evidence": [
+        {
+          "text": "a backup domain generation algorithm (DGA) was added",
+          "source_lines": [
+            80
+          ]
+        }
+      ],
+      "reason": "DGA."
+    },
+    {
+      "technique_id": "T1539",
+      "name": "Steal Web Session Cookie",
+      "evidence": [
+        {
+          "text": "user_cookies_get – steal cookies from web browsers",
+          "source_lines": [
+            70
+          ]
+        }
+      ],
+      "reason": "Cookie theft."
+    },
+    {
+      "technique_id": "T1555.003",
+      "name": "Credentials from Password Stores: Credentials from Web Browsers",
+      "evidence": [
+        {
+          "text": "The malware can also steal passwords and cookies stored in victim’s web browsers.",
+          "source_lines": [
+            2
+          ]
+        }
+      ],
+      "reason": "Browser password theft."
+    },
+    {
+      "technique_id": "T1185",
+      "name": "Browser Session Hijacking",
+      "evidence": [
+        {
+          "text": "person-in-the-browser mechanism to manipulate and steal user credentials",
+          "source_lines": [
+            77
+          ]
+        }
+      ],
+      "reason": "Webinjects."
+    },
+    {
+      "technique_id": "T1219",
+      "name": "Remote Access Tools",
+      "evidence": [
+        {
+          "text": "the malware can use the VNC (Virtual Network Computing) client it downloads to allow threat actors to connect to the victim’s system",
+          "source_lines": [
+            2
+          ]
+        }
+      ],
+      "reason": "VNC remote access."
+    },
+    {
+      "technique_id": "T1005",
+      "name": "Data from Local System",
+      "evidence": [
+        {
+          "text": "user_files_get – steal files",
+          "source_lines": [
+            73
+          ]
+        }
+      ],
+      "reason": "Steals local files."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1204.001",
+      "name": "User Execution: Malicious Link",
+      "evidence": [
+        {
+          "text": "The PDFs contained URLs linking to a Microsoft Word document",
+          "source_lines": [
+            88
+          ]
+        }
+      ],
+      "reason": "User clicks a link inside the PDF; implied."
+    },
+    {
+      "technique_id": "T1070.004",
+      "name": "Indicator Removal: File Deletion",
+      "evidence": [
+        {
+          "text": "bot_uninstall – remove self",
+          "source_lines": [
+            69
+          ]
+        }
+      ],
+      "reason": "Self-removal command; deletion not detailed."
+    },
+    {
+      "technique_id": "T1656",
+      "name": "Impersonation",
+      "evidence": [
+        {
+          "text": "utilized the branding of several invoicing software companies",
+          "source_lines": [
+            86
+          ]
+        }
+      ],
+      "reason": "Brand impersonation in lures."
+    }
+  ]
+}

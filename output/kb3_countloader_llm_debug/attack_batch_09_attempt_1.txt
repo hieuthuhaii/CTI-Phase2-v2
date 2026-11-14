@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1543.001",
+      "evidence": "Payload Launcher creates a scheduled task which executes “mshata.exe {domain}/{name}“ every 60 minutes.",
+      "shows": "Launcher creates a scheduled task that runs every 60 minutes",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1027.013",
+      "evidence": "All communications between the client and the server are encrypted, with slightly different encryption schemes used for each direction:",
+      "shows": "Communications are encrypted",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1560.001",
+      "evidence": "The payload execution chain consists of several stages: Launcher: A secondary JavaScript component creates another scheduled task that runs every 60 minutes, ensuring long term persistence.",
+      "shows": "Launcher creates a scheduled task that runs every 60 minutes",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1046",
+      "evidence": "The script then attempts to contact C2 servers, iterating through the list in reverse order.",
+      "shows": "Contacts C2 servers",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1005",
+      "evidence": "The final payload is executed under the process systeminfo.exe. In this campaign, the deployed payload was identified as a cryptocurrency clipper malware, which monitors clipboard activity and replaces copied cryptocurrency wallet addresses with attacker controlled addresses.",
+      "shows": "Monitors clipboard activity and replaces copied cryptocurrency wallet addresses",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

@@ -1,0 +1,5503 @@
+{
+  "rerank_model": "BAAI/bge-reranker-base",
+  "configs": [
+    "baseline",
+    "mg_all_floor0"
+  ],
+  "summaries": {
+    "baseline": {
+      "reports_scored": 10,
+      "gt_total": 116,
+      "micro": {
+        "candidate": 0.5517241379310345,
+        "aligned_any": 0.27586206896551724,
+        "aligned_matched": 0.14655172413793102,
+        "in_pool": 0.6724137931034483,
+        "pool_aligned_any": 0.3017241379310345
+      },
+      "macro": {
+        "candidate": 0.5870536824716391,
+        "aligned_any": 0.3024452912069011,
+        "aligned_matched": 0.17797637003519357,
+        "in_pool": 0.6693113628717344,
+        "pool_aligned_any": 0.3194731549839909
+      },
+      "candidates_mean": 30.2,
+      "omitted_total": 123,
+      "seconds_total": 137.4,
+      "review_candidates_total": 15,
+      "negative_control": {}
+    },
+    "mg_all_floor0": {
+      "reports_scored": 10,
+      "gt_total": 116,
+      "micro": {
+        "candidate": 0.6379310344827587,
+        "aligned_any": 0.41379310344827586,
+        "aligned_matched": 0.3017241379310345,
+        "in_pool": 0.6810344827586207,
+        "pool_aligned_any": 0.4396551724137931
+      },
+      "macro": {
+        "candidate": 0.6552174365022662,
+        "aligned_any": 0.4430353220910496,
+        "aligned_matched": 0.35694339544184744,
+        "in_pool": 0.6852007658664006,
+        "pool_aligned_any": 0.461253945572831
+      },
+      "candidates_mean": 30.4,
+      "omitted_total": 57,
+      "seconds_total": 6736.5,
+      "review_candidates_total": 22,
+      "negative_control": {}
+    }
+  },
+  "reports": [
+    {
+      "id": "S11",
+      "role": "positive",
+      "in_recall": true,
+      "path": "H:\\CTI-Phase2-v2\\data\\sample_loader\\AI-Assisted Fake GitHub Repositories Fuel SmartLoader and LummaStealer Distribution.txt",
+      "review": {
+        "T1036": [
+          {
+            "text": "These repositories disguise malware as gaming cheats, cracked software, and system tools to deceive users.",
+            "source_lines": [
+              4
+            ]
+          }
+        ],
+        "T1036.008": [
+          {
+            "text": "runs an encrypted AutoIt script hidden within Excel files",
+            "source_lines": [
+              47
+            ]
+          }
+        ],
+        "T1185": [
+          {
+            "text": "it will perform browser debugging using this command before reaching out to its C&C server:",
+            "source_lines": [
+              54
+            ]
+          }
+        ],
+        "T1555.003": [
+          {
+            "text": "threat actors can steal sensitive information like cryptocurrency wallets, two-factor authentication (2FA) extensions, login credentials",
+            "source_lines": [
+              6
+            ]
+          }
+        ],
+        "T1053.005": [
+          {
+            "text": "It establishes persistence via scheduled tasks while collecting system information.",
+            "source_lines": [
+              32
+            ]
+          }
+        ],
+        "T1082": [
+          {
+            "text": "It establishes persistence via scheduled tasks while collecting system information.",
+            "source_lines": [
+              32
+            ]
+          }
+        ],
+        "T1588.007": [
+          {
+            "text": "using AI-generated content to make fake repositories appear legitimate",
+            "source_lines": [
+              3
+            ]
+          }
+        ]
+      },
+      "chunks": 54,
+      "gt": {
+        "T1608.001": [
+          1,
+          2,
+          16
+        ],
+        "T1204.002": [
+          8
+        ],
+        "T1027": [
+          4,
+          13
+        ],
+        "T1059.003": [
+          19,
+          36
+        ],
+        "T1059.011": [
+          19
+        ],
+        "T1105": [
+          33,
+          35
+        ],
+        "T1027.001": [
+          34
+        ],
+        "T1059.010": [
+          34,
+          36
+        ],
+        "T1036.003": [
+          36
+        ],
+        "T1518.001": [
+          36
+        ],
+        "T1027.013": [
+          34
+        ],
+        "T1140": [
+          36
+        ],
+        "T1041": [
+          37
+        ]
+      },
+      "results": {
+        "baseline": {
+          "seconds": 21.3,
+          "candidates": 36,
+          "pool_size": 52,
+          "omitted": 16,
+          "context_chars": 23680,
+          "candidate_ids": [
+            "T1608.001",
+            "T1059.011",
+            "T1195.001",
+            "T1027.015",
+            "T1127",
+            "T1588.007",
+            "T1213.002",
+            "T1593.003",
+            "T1597.002",
+            "T1070",
+            "T1681",
+            "T1213.003",
+            "T1592.002",
+            "T1588.001",
+            "T1562.011",
+            "T1200",
+            "T1668",
+            "T1059.003",
+            "T1583.006",
+            "T1008",
+            "T1102",
+            "T1140",
+            "T1027.013",
+            "T1204.002",
+            "T1053.005",
+            "T1555.003",
+            "T1070.004",
+            "T1560",
+            "T1003",
+            "T1115",
+            "T1105",
+            "T1005",
+            "T1083",
+            "T1090",
+            "T1059.005",
+            "T1204.001"
+          ],
+          "review_candidates": [
+            "T1053.005",
+            "T1555.003",
+            "T1588.007"
+          ],
+          "rows": {
+            "T1608.001": {
+              "evidence_chunks": [
+                1,
+                2,
+                16
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 27,
+              "provenance_chunks": [
+                5,
+                6,
+                15,
+                27,
+                29,
+                43
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "both"
+            },
+            "T1204.002": {
+              "evidence_chunks": [
+                8
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": false,
+              "matched_chunk": 7,
+              "provenance_chunks": [
+                7,
+                8,
+                15,
+                34
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1027": {
+              "evidence_chunks": [
+                4,
+                13
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1059.003": {
+              "evidence_chunks": [
+                19,
+                36
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": false,
+              "matched_chunk": 22,
+              "provenance_chunks": [
+                9,
+                14,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                33,
+                35,
+                36,
+                37,
+                43,
+                45,
+                50
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1059.011": {
+              "evidence_chunks": [
+                19
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": false,
+              "matched_chunk": 21,
+              "provenance_chunks": [
+                8,
+                18,
+                19,
+                20,
+                21,
+                22,
+                25,
+                32,
+                33,
+                35,
+                37
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "both"
+            },
+            "T1105": {
+              "evidence_chunks": [
+                33,
+                35
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 5,
+              "provenance_chunks": [
+                5,
+                16,
+                26,
+                40,
+                41,
+                46
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1027.001": {
+              "evidence_chunks": [
+                34
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1059.010": {
+              "evidence_chunks": [
+                34,
+                36
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1036.003": {
+              "evidence_chunks": [
+                36
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1518.001": {
+              "evidence_chunks": [
+                36
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [
+                44
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1027.013": {
+              "evidence_chunks": [
+                34
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 7,
+              "provenance_chunks": [
+                7
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1140": {
+              "evidence_chunks": [
+                36
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 7,
+              "provenance_chunks": [
+                7,
+                23
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1041": {
+              "evidence_chunks": [
+                37
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [
+                25
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            }
+          }
+        },
+        "mg_all_floor0": {
+          "seconds": 1108.5,
+          "candidates": 37,
+          "pool_size": 51,
+          "omitted": 14,
+          "context_chars": 23866,
+          "candidate_ids": [
+            "T1587.001",
+            "T1588.001",
+            "T1204.005",
+            "T1204.002",
+            "T1021.007",
+            "T1583.004",
+            "T1592.002",
+            "T1574",
+            "T1569.002",
+            "T1589.001",
+            "T1204",
+            "T1059.011",
+            "T1555.003",
+            "T1583.006",
+            "T1588.002",
+            "T1053.005",
+            "T1608.001",
+            "T1102",
+            "T1083",
+            "T1497.001",
+            "T1217",
+            "T1005",
+            "T1059.007",
+            "T1560.001",
+            "T1027.001",
+            "T1213",
+            "T1588.007",
+            "T1074.001",
+            "T1105",
+            "T1055",
+            "T1059.003",
+            "T1027.010",
+            "T1027",
+            "T1027.015",
+            "T1204.001",
+            "T1059.009",
+            "T1566.002"
+          ],
+          "review_candidates": [
+            "T1053.005",
+            "T1555.003",
+            "T1588.007"
+          ],
+          "rows": {
+            "T1608.001": {
+              "evidence_chunks": [
+                1,
+                2,
+                16
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": false,
+              "matched_chunk": 52,
+              "provenance_chunks": [
+                1,
+                12,
+                16,
+                29,
+                52
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1204.002": {
+              "evidence_chunks": [
+                8
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 27,
+              "provenance_chunks": [
+                4,
+                7,
+                15,
+                27,
+                36
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "both"
+            },
+            "T1027": {
+              "evidence_chunks": [
+                4,
+                13
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 13,
+              "provenance_chunks": [
+                13,
+                23
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1059.003": {
+              "evidence_chunks": [
+                19,
+                36
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 36,
+              "provenance_chunks": [
+                18,
+                19,
+                36
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1059.011": {
+              "evidence_chunks": [
+                19
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": false,
+              "matched_chunk": 4,
+              "provenance_chunks": [
+                4,
+                18,
+                19,
+                20,
+                21,
+                22,
+                30,
+                31,
+                32,
+                33,
+                35
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1105": {
+              "evidence_chunks": [
+                33,
+                35
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 35,
+              "provenance_chunks": [
+                2,
+                32,
+                35
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1027.001": {
+              "evidence_chunks": [
+                34
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 23,
+              "provenance_chunks": [
+                23
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1059.010": {
+              "evidence_chunks": [
+                34,
+                36
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1036.003": {
+              "evidence_chunks": [
+                36
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1518.001": {
+              "evidence_chunks": [
+                36
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1027.013": {
+              "evidence_chunks": [
+                34
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1140": {
+              "evidence_chunks": [
+                36
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1041": {
+              "evidence_chunks": [
+                37
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [
+                37
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "S12",
+      "role": "positive",
+      "in_recall": true,
+      "path": "H:\\CTI-Phase2-v2\\data\\sample_loader\\BazarLoader Adds Compromised Installers, ISO to Arrival and Delivery Vectors.txt",
+      "review": {
+        "T1195.002": [
+          {
+            "text": "we found compromised versions of VLC and TeamViewer packages bundled with BazarLoader",
+            "source_lines": [
+              4
+            ]
+          }
+        ],
+        "T1055.012": [
+          {
+            "text": "injects a copy of itself into a new suspended MS Edge process",
+            "source_lines": [
+              6
+            ]
+          }
+        ]
+      },
+      "chunks": 21,
+      "gt": {
+        "T1204.002": [
+          5,
+          7
+        ],
+        "T1036": [
+          7
+        ],
+        "T1055": [
+          6,
+          8
+        ],
+        "T1218.011": [
+          8
+        ]
+      },
+      "results": {
+        "baseline": {
+          "seconds": 7.7,
+          "candidates": 33,
+          "pool_size": 42,
+          "omitted": 9,
+          "context_chars": 23511,
+          "candidate_ids": [
+            "T1027.012",
+            "T1204.002",
+            "T1608.001",
+            "T1595.002",
+            "T1526",
+            "T1525",
+            "T1218.011",
+            "T1055.001",
+            "T1204",
+            "T1657",
+            "T1486",
+            "T1129",
+            "T1574.001",
+            "T1620",
+            "T1036.005",
+            "T1027",
+            "T1105",
+            "T1027.001",
+            "T1114.001",
+            "T1566.001",
+            "T1189",
+            "T1074.001",
+            "T1195",
+            "T1030",
+            "T1048.003",
+            "T1204.001",
+            "T1553.005",
+            "T1560",
+            "T1055.012",
+            "T1074",
+            "T1083",
+            "T1005",
+            "T1090.001"
+          ],
+          "review_candidates": [
+            "T1055.012"
+          ],
+          "rows": {
+            "T1204.002": {
+              "evidence_chunks": [
+                5,
+                7
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": false,
+              "matched_chunk": 13,
+              "provenance_chunks": [
+                2,
+                7,
+                13,
+                17
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "both"
+            },
+            "T1036": {
+              "evidence_chunks": [
+                7
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1055": {
+              "evidence_chunks": [
+                6,
+                8
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1218.011": {
+              "evidence_chunks": [
+                8
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 8,
+              "provenance_chunks": [
+                6,
+                8
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            }
+          }
+        },
+        "mg_all_floor0": {
+          "seconds": 450.9,
+          "candidates": 32,
+          "pool_size": 32,
+          "omitted": 0,
+          "context_chars": 22432,
+          "candidate_ids": [
+            "T1588.001",
+            "T1587.001",
+            "T1072",
+            "T1526",
+            "T1586",
+            "T1671",
+            "T1546.016",
+            "T1218.011",
+            "T1059.007",
+            "T1055.001",
+            "T1007",
+            "T1566.001",
+            "T1566",
+            "T1574.001",
+            "T1027.001",
+            "T1569.002",
+            "T1005",
+            "T1030",
+            "T1566.002",
+            "T1027.009",
+            "T1090",
+            "T1497.001",
+            "T1218.005",
+            "T1055",
+            "T1105",
+            "T1057",
+            "T1204.002",
+            "T1574.005",
+            "T1046",
+            "T1560",
+            "T1588.002",
+            "T1027"
+          ],
+          "review_candidates": [],
+          "rows": {
+            "T1204.002": {
+              "evidence_chunks": [
+                5,
+                7
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 7,
+              "provenance_chunks": [
+                2,
+                7
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1036": {
+              "evidence_chunks": [
+                7
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1055": {
+              "evidence_chunks": [
+                6,
+                8
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 8,
+              "provenance_chunks": [
+                6,
+                8
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1218.011": {
+              "evidence_chunks": [
+                8
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 8,
+              "provenance_chunks": [
+                8
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "S13",
+      "role": "positive",
+      "in_recall": true,
+      "path": "H:\\CTI-Phase2-v2\\data\\sample_loader\\JSSLoader_Recoded_and_Reloaded.txt",
+      "review": {
+        "T1059.007": [
+          {
+            "text": "Its commands and functionality focused on executing a next stage executable or JavaScript:",
+            "source_lines": [
+              17
+            ]
+          }
+        ],
+        "T1586": [
+          {
+            "text": "The threat actor used a likely compromised account for an email marketing service",
+            "source_lines": [
+              37
+            ]
+          }
+        ],
+        "T1204.001": [
+          {
+            "text": "The TDS would direct the user to the download another file",
+            "source_lines": [
+              37
+            ]
+          }
+        ]
+      },
+      "chunks": 34,
+      "gt": {
+        "T1566.002": [
+          2,
+          30
+        ],
+        "T1071.001": [
+          9
+        ],
+        "T1132.001": [
+          9
+        ],
+        "T1082": [
+          4,
+          10
+        ],
+        "T1547.001": [
+          19
+        ],
+        "T1105": [
+          27,
+          31
+        ],
+        "T1059.005": [
+          26
+        ],
+        "T1656": [
+          25,
+          29
+        ],
+        "T1204.002": [
+          31
+        ],
+        "T1608.001": [
+          26,
+          30
+        ]
+      },
+      "results": {
+        "baseline": {
+          "seconds": 11.9,
+          "candidates": 34,
+          "pool_size": 41,
+          "omitted": 7,
+          "context_chars": 23780,
+          "candidate_ids": [
+            "T1134.001",
+            "T1218.001",
+            "T1055",
+            "T1218.011",
+            "T1620",
+            "T1566.002",
+            "T1574.001",
+            "T1074.002",
+            "T1059.003",
+            "T1566.001",
+            "T1027.002",
+            "T1132.001",
+            "T1071.001",
+            "T1518",
+            "T1059.007",
+            "T1057",
+            "T1027",
+            "T1574",
+            "T1105",
+            "T1005",
+            "T1027.015",
+            "T1204.002",
+            "T1053.005",
+            "T1070.006",
+            "T1204.001",
+            "T1059.005",
+            "T1082",
+            "T1608.001",
+            "T1588.001",
+            "T1588.002",
+            "T1553.002",
+            "T1036.001",
+            "T1598.002",
+            "T1095"
+          ],
+          "review_candidates": [
+            "T1059.007",
+            "T1204.001"
+          ],
+          "rows": {
+            "T1566.002": {
+              "evidence_chunks": [
+                2,
+                30
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": false,
+              "matched_chunk": 26,
+              "provenance_chunks": [
+                26,
+                30
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1071.001": {
+              "evidence_chunks": [
+                9
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 9,
+              "provenance_chunks": [
+                9
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1132.001": {
+              "evidence_chunks": [
+                9
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 9,
+              "provenance_chunks": [
+                9
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1082": {
+              "evidence_chunks": [
+                4,
+                10
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": false,
+              "matched_chunk": 14,
+              "provenance_chunks": [
+                10,
+                14,
+                20
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1547.001": {
+              "evidence_chunks": [
+                19
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1105": {
+              "evidence_chunks": [
+                27,
+                31
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 23,
+              "provenance_chunks": [
+                22,
+                23
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1059.005": {
+              "evidence_chunks": [
+                26
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 11,
+              "provenance_chunks": [
+                4,
+                11
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1656": {
+              "evidence_chunks": [
+                25,
+                29
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1204.002": {
+              "evidence_chunks": [
+                31
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": false,
+              "matched_chunk": 32,
+              "provenance_chunks": [
+                22,
+                31,
+                32
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1608.001": {
+              "evidence_chunks": [
+                26,
+                30
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 5,
+              "provenance_chunks": [
+                5
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            }
+          }
+        },
+        "mg_all_floor0": {
+          "seconds": 479.0,
+          "candidates": 28,
+          "pool_size": 28,
+          "omitted": 0,
+          "context_chars": 19342,
+          "candidate_ids": [
+            "T1587.001",
+            "T1588.001",
+            "T1070.010",
+            "T1586.002",
+            "T1566.002",
+            "T1518",
+            "T1059.007",
+            "T1027.013",
+            "T1204.001",
+            "T1132.001",
+            "T1105",
+            "T1566.001",
+            "T1055",
+            "T1027.002",
+            "T1059.003",
+            "T1553.002",
+            "T1489",
+            "T1071.001",
+            "T1082",
+            "T1059.005",
+            "T1132",
+            "T1583.001",
+            "T1589.002",
+            "T1114.001",
+            "T1543.003",
+            "T1574.001",
+            "T1570",
+            "T1005"
+          ],
+          "review_candidates": [
+            "T1059.007",
+            "T1204.001"
+          ],
+          "rows": {
+            "T1566.002": {
+              "evidence_chunks": [
+                2,
+                30
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 26,
+              "provenance_chunks": [
+                26
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1071.001": {
+              "evidence_chunks": [
+                9
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 9,
+              "provenance_chunks": [
+                9
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1132.001": {
+              "evidence_chunks": [
+                9
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 9,
+              "provenance_chunks": [
+                9
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1082": {
+              "evidence_chunks": [
+                4,
+                10
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 20,
+              "provenance_chunks": [
+                14,
+                20
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1547.001": {
+              "evidence_chunks": [
+                19
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1105": {
+              "evidence_chunks": [
+                27,
+                31
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 27,
+              "provenance_chunks": [
+                4,
+                27
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1059.005": {
+              "evidence_chunks": [
+                26
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 27,
+              "provenance_chunks": [
+                27
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1656": {
+              "evidence_chunks": [
+                25,
+                29
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1204.002": {
+              "evidence_chunks": [
+                31
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1608.001": {
+              "evidence_chunks": [
+                26,
+                30
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "S14",
+      "role": "positive",
+      "in_recall": true,
+      "path": "H:\\CTI-Phase2-v2\\data\\sample_loader\\Out_of_the_Sandbox_WikiLoader_Digs_Sophisticated_Evasion.txt",
+      "review": {
+        "T1055.003": [
+          {
+            "text": "uses a combination of NtGetContextThread and NtSetContextThread to modify the instruction pointer to point to the decrypted shellcode",
+            "source_lines": [
+              35
+            ]
+          }
+        ],
+        "T1102.001": [
+          {
+            "text": "The response page has a comment containing the string",
+            "source_lines": [
+              48
+            ]
+          }
+        ],
+        "T1584.004": [
+          {
+            "text": "it appeared as if these sites were compromised hosts",
+            "source_lines": [
+              61
+            ]
+          }
+        ],
+        "T1082": [
+          {
+            "text": "These cookies contain basic host information",
+            "source_lines": [
+              61
+            ]
+          }
+        ],
+        "T1620": [
+          {
+            "text": "Shellcode stages are written byte by byte via NtWriteVirtualMemory rather than a single pass",
+            "source_lines": [
+              83
+            ]
+          }
+        ]
+      },
+      "chunks": 75,
+      "gt": {
+        "T1566.001": [
+          7
+        ],
+        "T1059.005": [
+          11
+        ],
+        "T1204.002": [
+          11,
+          17
+        ],
+        "T1059.007": [
+          17
+        ],
+        "T1059.003": [
+          15
+        ],
+        "T1656": [
+          10,
+          13
+        ],
+        "T1105": [
+          11,
+          13
+        ],
+        "T1027.002": [
+          17,
+          21
+        ],
+        "T1027": [
+          24,
+          26
+        ],
+        "T1106": [
+          25
+        ],
+        "T1622": [
+          32
+        ],
+        "T1140": [
+          34,
+          36,
+          39
+        ],
+        "T1497.001": [
+          40,
+          42
+        ],
+        "T1497.003": [
+          13,
+          67
+        ],
+        "T1608.001": [
+          50
+        ],
+        "T1071.001": [
+          61
+        ],
+        "T1041": [
+          70
+        ],
+        "T1071.005": [
+          69
+        ],
+        "T1070.004": [
+          68
+        ]
+      },
+      "results": {
+        "baseline": {
+          "seconds": 25.5,
+          "candidates": 34,
+          "pool_size": 69,
+          "omitted": 35,
+          "context_chars": 23949,
+          "candidate_ids": [
+            "T1027",
+            "T1606.001",
+            "T1592",
+            "T1104",
+            "T1665",
+            "T1622",
+            "T1106",
+            "T1620",
+            "T1055.003",
+            "T1055",
+            "T1105",
+            "T1140",
+            "T1036",
+            "T1055.012",
+            "T1480",
+            "T1005",
+            "T1027.013",
+            "T1566.001",
+            "T1056.004",
+            "T1497",
+            "T1574.001",
+            "T1482",
+            "T1027.007",
+            "T1082",
+            "T1204.002",
+            "T1027.010",
+            "T1016",
+            "T1124",
+            "T1033",
+            "T1071.001",
+            "T1059.003",
+            "T1041",
+            "T1608.001",
+            "T1036.005"
+          ],
+          "review_candidates": [
+            "T1055.003",
+            "T1082",
+            "T1620"
+          ],
+          "rows": {
+            "T1566.001": {
+              "evidence_chunks": [
+                7
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": false,
+              "matched_chunk": 3,
+              "provenance_chunks": [
+                1,
+                3,
+                7,
+                8,
+                10,
+                11,
+                14,
+                73
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1059.005": {
+              "evidence_chunks": [
+                11
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [
+                13
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1204.002": {
+              "evidence_chunks": [
+                11,
+                17
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": false,
+              "matched_chunk": 73,
+              "provenance_chunks": [
+                4,
+                11,
+                13,
+                15,
+                41,
+                46,
+                73,
+                74
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1059.007": {
+              "evidence_chunks": [
+                17
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [
+                17,
+                37
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1059.003": {
+              "evidence_chunks": [
+                15
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 13,
+              "provenance_chunks": [
+                11,
+                13,
+                62
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1656": {
+              "evidence_chunks": [
+                10,
+                13
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1105": {
+              "evidence_chunks": [
+                11,
+                13
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 57,
+              "provenance_chunks": [
+                5,
+                19,
+                23,
+                37,
+                45,
+                46,
+                53,
+                54,
+                55,
+                57,
+                71,
+                72,
+                75
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1027.002": {
+              "evidence_chunks": [
+                17,
+                21
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [
+                22
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1027": {
+              "evidence_chunks": [
+                24,
+                26
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": false,
+              "matched_chunk": 22,
+              "provenance_chunks": [
+                22,
+                24,
+                26,
+                34,
+                39,
+                48,
+                51,
+                54,
+                63,
+                64,
+                65,
+                67,
+                68
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "both"
+            },
+            "T1106": {
+              "evidence_chunks": [
+                25
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 29,
+              "provenance_chunks": [
+                29,
+                30,
+                33,
+                45,
+                65
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1622": {
+              "evidence_chunks": [
+                32
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 29,
+              "provenance_chunks": [
+                29,
+                30
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1140": {
+              "evidence_chunks": [
+                34,
+                36,
+                39
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": false,
+              "matched_chunk": 32,
+              "provenance_chunks": [
+                22,
+                24,
+                27,
+                28,
+                32,
+                34,
+                35,
+                36,
+                37,
+                39,
+                51,
+                54,
+                63,
+                64,
+                67,
+                68
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1497.001": {
+              "evidence_chunks": [
+                40,
+                42
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [
+                31
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1497.003": {
+              "evidence_chunks": [
+                13,
+                67
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [
+                47
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1608.001": {
+              "evidence_chunks": [
+                50
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 58,
+              "provenance_chunks": [
+                58
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1071.001": {
+              "evidence_chunks": [
+                61
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 16,
+              "provenance_chunks": [
+                9,
+                16,
+                40,
+                52,
+                71,
+                75
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1041": {
+              "evidence_chunks": [
+                70
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 16,
+              "provenance_chunks": [
+                16,
+                69
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1071.005": {
+              "evidence_chunks": [
+                69
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1070.004": {
+              "evidence_chunks": [
+                68
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [
+                19,
+                27
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            }
+          }
+        },
+        "mg_all_floor0": {
+          "seconds": 1266.6,
+          "candidates": 36,
+          "pool_size": 64,
+          "omitted": 28,
+          "context_chars": 23894,
+          "candidate_ids": [
+            "T1608.001",
+            "T1672",
+            "T1587.001",
+            "T1588.001",
+            "T1059.005",
+            "T1681",
+            "T1027.010",
+            "T1590.005",
+            "T1574.001",
+            "T1589.002",
+            "T1497.001",
+            "T1071.001",
+            "T1083",
+            "T1566.001",
+            "T1049",
+            "T1566",
+            "T1140",
+            "T1036",
+            "T1620",
+            "T1071.004",
+            "T1005",
+            "T1204.002",
+            "T1569.002",
+            "T1053.005",
+            "T1105",
+            "T1560.001",
+            "T1055.003",
+            "T1055",
+            "T1007",
+            "T1041",
+            "T1559.001",
+            "T1027",
+            "T1057",
+            "T1070.004",
+            "T1027.013",
+            "T1106"
+          ],
+          "review_candidates": [
+            "T1055.003",
+            "T1620"
+          ],
+          "rows": {
+            "T1566.001": {
+              "evidence_chunks": [
+                7
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": false,
+              "matched_chunk": 10,
+              "provenance_chunks": [
+                7,
+                10
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1059.005": {
+              "evidence_chunks": [
+                11
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 13,
+              "provenance_chunks": [
+                13,
+                71
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "both"
+            },
+            "T1204.002": {
+              "evidence_chunks": [
+                11,
+                17
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 73,
+              "provenance_chunks": [
+                8,
+                15,
+                73,
+                74
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1059.007": {
+              "evidence_chunks": [
+                17
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [
+                17
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1059.003": {
+              "evidence_chunks": [
+                15
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1656": {
+              "evidence_chunks": [
+                10,
+                13
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1105": {
+              "evidence_chunks": [
+                11,
+                13
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 72,
+              "provenance_chunks": [
+                5,
+                52,
+                71,
+                72
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1027.002": {
+              "evidence_chunks": [
+                17,
+                21
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [
+                21,
+                56,
+                62
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1027": {
+              "evidence_chunks": [
+                24,
+                26
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": false,
+              "matched_chunk": 13,
+              "provenance_chunks": [
+                13,
+                26,
+                34,
+                64
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1106": {
+              "evidence_chunks": [
+                25
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 30,
+              "provenance_chunks": [
+                29,
+                30,
+                33,
+                52
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1622": {
+              "evidence_chunks": [
+                32
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1140": {
+              "evidence_chunks": [
+                34,
+                36,
+                39
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 34,
+              "provenance_chunks": [
+                34,
+                64,
+                68
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1497.001": {
+              "evidence_chunks": [
+                40,
+                42
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 45,
+              "provenance_chunks": [
+                45
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "direct"
+            },
+            "T1497.003": {
+              "evidence_chunks": [
+                13,
+                67
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1608.001": {
+              "evidence_chunks": [
+                50
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 74,
+              "provenance_chunks": [
+                74
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "direct"
+            },
+            "T1071.001": {
+              "evidence_chunks": [
+                61
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 16,
+              "provenance_chunks": [
+                16,
+                52,
+                71
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1041": {
+              "evidence_chunks": [
+                70
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 16,
+              "provenance_chunks": [
+                16
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1071.005": {
+              "evidence_chunks": [
+                69
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1070.004": {
+              "evidence_chunks": [
+                68
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 68,
+              "provenance_chunks": [
+                59,
+                68
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "S15",
+      "role": "positive",
+      "in_recall": true,
+      "path": "H:\\CTI-Phase2-v2\\data\\sample_loader\\r00291__phase_1__unknown__chromeloader_new_stubborn_malware_campaign.txt",
+      "review": {
+        "T1584.004": [
+          {
+            "text": "is redirected to a compromised website that presents an ISO image",
+            "source_lines": [
+              13
+            ]
+          }
+        ],
+        "T1036.004": [
+          {
+            "text": "The task name is constructed from the Chrome string concatenated with a random suffix",
+            "source_lines": [
+              17
+            ]
+          }
+        ],
+        "T1036": [
+          {
+            "text": "the extension claims to be legitimate and harmless",
+            "source_lines": [
+              26
+            ]
+          }
+        ]
+      },
+      "chunks": 116,
+      "gt": {
+        "T1583.008": [
+          14
+        ],
+        "T1204.002": [
+          15,
+          17
+        ],
+        "T1564.001": [
+          16
+        ],
+        "T1053.005": [
+          19
+        ],
+        "T1059.001": [
+          19,
+          58
+        ],
+        "T1027.010": [
+          19,
+          26
+        ],
+        "T1140": [
+          20,
+          49
+        ],
+        "T1176.001": [
+          22
+        ],
+        "T1105": [
+          26,
+          66
+        ],
+        "T1027": [
+          30
+        ],
+        "T1185": [
+          44
+        ],
+        "T1041": [
+          44
+        ],
+        "T1059.004": [
+          49
+        ],
+        "T1059.003": [
+          55
+        ],
+        "T1547.001": [
+          56
+        ],
+        "T1047": [
+          58
+        ],
+        "T1059.010": [
+          7,
+          64
+        ]
+      },
+      "results": {
+        "baseline": {
+          "seconds": 40.6,
+          "candidates": 38,
+          "pool_size": 89,
+          "omitted": 51,
+          "context_chars": 23931,
+          "candidate_ids": [
+            "T1059.010",
+            "T1553.002",
+            "T1189",
+            "T1027.008",
+            "T1176.001",
+            "T1176",
+            "T1027.007",
+            "T1134.003",
+            "T1505.004",
+            "T1574.013",
+            "T1678",
+            "T1674",
+            "T1578.004",
+            "T1679",
+            "T1673",
+            "T1574.008",
+            "T1668",
+            "T1574",
+            "T1059.001",
+            "T1053.005",
+            "T1055.001",
+            "T1059.005",
+            "T1027.010",
+            "T1059.006",
+            "T1071.001",
+            "T1059.003",
+            "T1027",
+            "T1140",
+            "T1027.016",
+            "T1518.001",
+            "T1566.001",
+            "T1036.005",
+            "T1027.002",
+            "T1082",
+            "T1083",
+            "T1012",
+            "T1005",
+            "T1564.003"
+          ],
+          "review_candidates": [],
+          "rows": {
+            "T1583.008": {
+              "evidence_chunks": [
+                14
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [
+                53
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1204.002": {
+              "evidence_chunks": [
+                15,
+                17
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [
+                54,
+                55,
+                56,
+                59
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1564.001": {
+              "evidence_chunks": [
+                16
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1053.005": {
+              "evidence_chunks": [
+                19
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 26,
+              "provenance_chunks": [
+                20,
+                26
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1059.001": {
+              "evidence_chunks": [
+                19,
+                58
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 23,
+              "provenance_chunks": [
+                9,
+                21,
+                23,
+                24,
+                60,
+                63,
+                66
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1027.010": {
+              "evidence_chunks": [
+                19,
+                26
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 19,
+              "provenance_chunks": [
+                9,
+                19,
+                21,
+                30,
+                33,
+                36,
+                41,
+                49,
+                58,
+                66
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1140": {
+              "evidence_chunks": [
+                20,
+                49
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 40,
+              "provenance_chunks": [
+                4,
+                5,
+                11,
+                15,
+                16,
+                19,
+                32,
+                35,
+                36,
+                37,
+                39,
+                40,
+                54,
+                74,
+                77,
+                80,
+                88,
+                91,
+                96,
+                98,
+                99,
+                100,
+                103,
+                110
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1176.001": {
+              "evidence_chunks": [
+                22
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": false,
+              "matched_chunk": 28,
+              "provenance_chunks": [
+                11,
+                13,
+                22,
+                27,
+                28,
+                43,
+                52,
+                67,
+                70,
+                76,
+                116
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "both"
+            },
+            "T1105": {
+              "evidence_chunks": [
+                26,
+                66
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [
+                5,
+                53
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1027": {
+              "evidence_chunks": [
+                30
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 40,
+              "provenance_chunks": [
+                18,
+                33,
+                34,
+                40,
+                62,
+                71,
+                75
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1185": {
+              "evidence_chunks": [
+                44
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1041": {
+              "evidence_chunks": [
+                44
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [
+                73
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1059.004": {
+              "evidence_chunks": [
+                49
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [
+                49
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1059.003": {
+              "evidence_chunks": [
+                55
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": false,
+              "matched_chunk": 57,
+              "provenance_chunks": [
+                26,
+                55,
+                57
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1547.001": {
+              "evidence_chunks": [
+                56
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1047": {
+              "evidence_chunks": [
+                58
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [
+                58
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1059.010": {
+              "evidence_chunks": [
+                7,
+                64
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": false,
+              "matched_chunk": 65,
+              "provenance_chunks": [
+                64,
+                65
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "both"
+            }
+          }
+        },
+        "mg_all_floor0": {
+          "seconds": 1595.8,
+          "candidates": 35,
+          "pool_size": 43,
+          "omitted": 8,
+          "context_chars": 23662,
+          "candidate_ids": [
+            "T1059.010",
+            "T1587.001",
+            "T1588.001",
+            "T1059.007",
+            "T1176.001",
+            "T1564.014",
+            "T1593.002",
+            "T1110",
+            "T1053.005",
+            "T1217",
+            "T1027.010",
+            "T1518.001",
+            "T1059.003",
+            "T1059.001",
+            "T1140",
+            "T1204.002",
+            "T1189",
+            "T1559.001",
+            "T1592.002",
+            "T1027.002",
+            "T1543.003",
+            "T1071.001",
+            "T1047",
+            "T1036.004",
+            "T1027.009",
+            "T1036.012",
+            "T1082",
+            "T1036",
+            "T1105",
+            "T1564.001",
+            "T1057",
+            "T1059.005",
+            "T1005",
+            "T1547.001",
+            "T1547.009"
+          ],
+          "review_candidates": [
+            "T1036",
+            "T1036.004"
+          ],
+          "rows": {
+            "T1583.008": {
+              "evidence_chunks": [
+                14
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [
+                53
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1204.002": {
+              "evidence_chunks": [
+                15,
+                17
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 72,
+              "provenance_chunks": [
+                16,
+                55,
+                72
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1564.001": {
+              "evidence_chunks": [
+                16
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 16,
+              "provenance_chunks": [
+                16
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1053.005": {
+              "evidence_chunks": [
+                19
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 26,
+              "provenance_chunks": [
+                21,
+                26,
+                58,
+                75
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1059.001": {
+              "evidence_chunks": [
+                19,
+                58
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": false,
+              "matched_chunk": 57,
+              "provenance_chunks": [
+                9,
+                19,
+                21,
+                23,
+                24,
+                49,
+                57,
+                60,
+                63
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1027.010": {
+              "evidence_chunks": [
+                19,
+                26
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 19,
+              "provenance_chunks": [
+                9,
+                19,
+                30,
+                36,
+                41,
+                58,
+                65
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1140": {
+              "evidence_chunks": [
+                20,
+                49
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": false,
+              "matched_chunk": 40,
+              "provenance_chunks": [
+                19,
+                30,
+                37,
+                40,
+                49
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1176.001": {
+              "evidence_chunks": [
+                22
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": false,
+              "matched_chunk": 4,
+              "provenance_chunks": [
+                1,
+                4,
+                22,
+                28,
+                70,
+                76,
+                116
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "both"
+            },
+            "T1105": {
+              "evidence_chunks": [
+                26,
+                66
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": false,
+              "matched_chunk": 23,
+              "provenance_chunks": [
+                23,
+                53,
+                66
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1027": {
+              "evidence_chunks": [
+                30
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [
+                34,
+                36,
+                37
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1185": {
+              "evidence_chunks": [
+                44
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1041": {
+              "evidence_chunks": [
+                44
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1059.004": {
+              "evidence_chunks": [
+                49
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1059.003": {
+              "evidence_chunks": [
+                55
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 57,
+              "provenance_chunks": [
+                17,
+                57
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1547.001": {
+              "evidence_chunks": [
+                56
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 56,
+              "provenance_chunks": [
+                56
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1047": {
+              "evidence_chunks": [
+                58
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": false,
+              "matched_chunk": 57,
+              "provenance_chunks": [
+                9,
+                57,
+                58
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1059.010": {
+              "evidence_chunks": [
+                7,
+                64
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 64,
+              "provenance_chunks": [
+                7,
+                64
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "direct"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "S16",
+      "role": "positive",
+      "in_recall": true,
+      "path": "H:\\CTI-Phase2-v2\\data\\sample_loader\\Security_Brief_TA571_Delivers_IcedID_Forked_Loader.txt",
+      "review": {
+        "T1586.002": [
+          {
+            "text": "Emails in the campaigns purported to be replies to existing threads. This is known as thread hijacking.",
+            "source_lines": [
+              3
+            ]
+          }
+        ],
+        "T1204.001": [
+          {
+            "text": "URLs linking to the download",
+            "source_lines": [
+              3
+            ]
+          }
+        ]
+      },
+      "chunks": 14,
+      "gt": {
+        "T1566.002": [
+          3
+        ],
+        "T1027.013": [
+          3
+        ],
+        "T1204.002": [
+          5
+        ],
+        "T1059.005": [
+          4
+        ],
+        "T1218.010": [
+          5
+        ],
+        "T1027.009": [
+          5
+        ],
+        "T1105": [
+          5
+        ]
+      },
+      "results": {
+        "baseline": {
+          "seconds": 4.6,
+          "candidates": 15,
+          "pool_size": 15,
+          "omitted": 0,
+          "context_chars": 10690,
+          "candidate_ids": [
+            "T1498",
+            "T1090",
+            "T1589.002",
+            "T1553.002",
+            "T1105",
+            "T1497",
+            "T1566.001",
+            "T1586.002",
+            "T1566.002",
+            "T1059.005",
+            "T1090.004",
+            "T1204.002",
+            "T1140",
+            "T1090.003",
+            "T1560.001"
+          ],
+          "review_candidates": [
+            "T1586.002"
+          ],
+          "rows": {
+            "T1566.002": {
+              "evidence_chunks": [
+                3
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 2,
+              "provenance_chunks": [
+                2,
+                10
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1027.013": {
+              "evidence_chunks": [
+                3
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1204.002": {
+              "evidence_chunks": [
+                5
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 7,
+              "provenance_chunks": [
+                7
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1059.005": {
+              "evidence_chunks": [
+                4
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 5,
+              "provenance_chunks": [
+                5
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1218.010": {
+              "evidence_chunks": [
+                5
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1027.009": {
+              "evidence_chunks": [
+                5
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1105": {
+              "evidence_chunks": [
+                5
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 14,
+              "provenance_chunks": [
+                14
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            }
+          }
+        },
+        "mg_all_floor0": {
+          "seconds": 203.4,
+          "candidates": 20,
+          "pool_size": 20,
+          "omitted": 0,
+          "context_chars": 13345,
+          "candidate_ids": [
+            "T1587.001",
+            "T1588.001",
+            "T1218.010",
+            "T1665",
+            "T1204.001",
+            "T1566.002",
+            "T1566.001",
+            "T1055.003",
+            "T1589.002",
+            "T1586.002",
+            "T1033",
+            "T1555.003",
+            "T1204.002",
+            "T1486",
+            "T1608.001",
+            "T1584.001",
+            "T1505.003",
+            "T1553.002",
+            "T1059.005",
+            "T1027.013"
+          ],
+          "review_candidates": [
+            "T1204.001",
+            "T1586.002"
+          ],
+          "rows": {
+            "T1566.002": {
+              "evidence_chunks": [
+                3
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 10,
+              "provenance_chunks": [
+                10
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1027.013": {
+              "evidence_chunks": [
+                3
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 3,
+              "provenance_chunks": [
+                3
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1204.002": {
+              "evidence_chunks": [
+                5
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 7,
+              "provenance_chunks": [
+                7,
+                14
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1059.005": {
+              "evidence_chunks": [
+                4
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 5,
+              "provenance_chunks": [
+                5
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1218.010": {
+              "evidence_chunks": [
+                5
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 5,
+              "provenance_chunks": [
+                5
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "direct"
+            },
+            "T1027.009": {
+              "evidence_chunks": [
+                5
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1105": {
+              "evidence_chunks": [
+                5
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "S17",
+      "role": "positive",
+      "in_recall": true,
+      "path": "H:\\CTI-Phase2-v2\\data\\sample_loader\\phase_5__thn__castleloader_malware_infects_469_devices_using_fake_github_repos_and_clickfix_phishing.txt",
+      "review": {
+        "T1036": [
+          {
+            "text": "fake GitHub repositories opened under the names of legitimate applications",
+            "source_lines": [
+              8
+            ]
+          }
+        ],
+        "T1583.001": [
+          {
+            "text": "domains posing as software development libraries, videoconferencing platforms, browser update notifications",
+            "source_lines": [
+              13
+            ]
+          }
+        ],
+        "T1140": [
+          {
+            "text": "After unpacking itself at runtime",
+            "source_lines": [
+              10
+            ]
+          }
+        ],
+        "T1082": [
+          {
+            "text": "Information gathered from the infected machine allows operators to easily filter victims",
+            "source_lines": [
+              26
+            ]
+          }
+        ]
+      },
+      "chunks": 15,
+      "gt": {
+        "T1204.004": [
+          6
+        ],
+        "T1059.001": [
+          6
+        ],
+        "T1027.002": [
+          3
+        ],
+        "T1027.016": [
+          3
+        ],
+        "T1105": [
+          4,
+          5
+        ],
+        "T1027.009": [
+          5
+        ],
+        "T1608.001": [
+          7
+        ],
+        "T1608.006": [
+          6,
+          13
+        ],
+        "T1497": [
+          10
+        ],
+        "T1204.002": [
+          14
+        ]
+      },
+      "results": {
+        "baseline": {
+          "seconds": 5.1,
+          "candidates": 29,
+          "pool_size": 29,
+          "omitted": 0,
+          "context_chars": 20201,
+          "candidate_ids": [
+            "T1204.004",
+            "T1204.005",
+            "T1195.001",
+            "T1129",
+            "T1574.001",
+            "T1650",
+            "T1574.006",
+            "T1608.001",
+            "T1055",
+            "T1204.001",
+            "T1082",
+            "T1104",
+            "T1218.011",
+            "T1005",
+            "T1102.002",
+            "T1105",
+            "T1008",
+            "T1090",
+            "T1566.002",
+            "T1059.001",
+            "T1041",
+            "T1583.006",
+            "T1036.005",
+            "T1027.002",
+            "T1027.013",
+            "T1584.004",
+            "T1588.002",
+            "T1218.015",
+            "T1567"
+          ],
+          "review_candidates": [
+            "T1082"
+          ],
+          "rows": {
+            "T1204.004": {
+              "evidence_chunks": [
+                6
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 6,
+              "provenance_chunks": [
+                6
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "direct"
+            },
+            "T1059.001": {
+              "evidence_chunks": [
+                6
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 11,
+              "provenance_chunks": [
+                11
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1027.002": {
+              "evidence_chunks": [
+                3
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 1,
+              "provenance_chunks": [
+                1
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1027.016": {
+              "evidence_chunks": [
+                3
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1105": {
+              "evidence_chunks": [
+                4,
+                5
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 5,
+              "provenance_chunks": [
+                5
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1027.009": {
+              "evidence_chunks": [
+                5
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1608.001": {
+              "evidence_chunks": [
+                7
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 13,
+              "provenance_chunks": [
+                13
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "direct"
+            },
+            "T1608.006": {
+              "evidence_chunks": [
+                6,
+                13
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1497": {
+              "evidence_chunks": [
+                10
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1204.002": {
+              "evidence_chunks": [
+                14
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            }
+          }
+        },
+        "mg_all_floor0": {
+          "seconds": 363.9,
+          "candidates": 26,
+          "pool_size": 26,
+          "omitted": 0,
+          "context_chars": 18250,
+          "candidate_ids": [
+            "T1587.001",
+            "T1588.001",
+            "T1027.009",
+            "T1656",
+            "T1027.016",
+            "T1608.006",
+            "T1005",
+            "T1059.001",
+            "T1082",
+            "T1583.001",
+            "T1583.006",
+            "T1105",
+            "T1007",
+            "T1204.004",
+            "T1102",
+            "T1027.002",
+            "T1057",
+            "T1104",
+            "T1071.001",
+            "T1055",
+            "T1008",
+            "T1036",
+            "T1102.002",
+            "T1584.004",
+            "T1090.001",
+            "T1059.003"
+          ],
+          "review_candidates": [
+            "T1036",
+            "T1082",
+            "T1583.001"
+          ],
+          "rows": {
+            "T1204.004": {
+              "evidence_chunks": [
+                6
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 6,
+              "provenance_chunks": [
+                6
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1059.001": {
+              "evidence_chunks": [
+                6
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 11,
+              "provenance_chunks": [
+                5,
+                11
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1027.002": {
+              "evidence_chunks": [
+                3
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 3,
+              "provenance_chunks": [
+                3
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1027.016": {
+              "evidence_chunks": [
+                3
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 3,
+              "provenance_chunks": [
+                3
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "direct"
+            },
+            "T1105": {
+              "evidence_chunks": [
+                4,
+                5
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 5,
+              "provenance_chunks": [
+                4,
+                5,
+                14
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1027.009": {
+              "evidence_chunks": [
+                5
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 5,
+              "provenance_chunks": [
+                5
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "direct"
+            },
+            "T1608.001": {
+              "evidence_chunks": [
+                7
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1608.006": {
+              "evidence_chunks": [
+                6,
+                13
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 13,
+              "provenance_chunks": [
+                13
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "direct"
+            },
+            "T1497": {
+              "evidence_chunks": [
+                10
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1204.002": {
+              "evidence_chunks": [
+                14
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "S18",
+      "role": "positive",
+      "in_recall": true,
+      "path": "H:\\CTI-Phase2-v2\\data\\sample_loader\\phase_6__thn__hackers_using_new_quirkyloader_malware_to_spread_agent_tesla_asyncrat_and_snake_keylogger.txt",
+      "review": {
+        "T1204.002": [
+          {
+            "text": "launching the legitimate executable also loads the malicious DLL",
+            "source_lines": [
+              10
+            ]
+          }
+        ],
+        "T1027": [
+          {
+            "text": "making the resulting binary appear as though it were written in C or C++",
+            "source_lines": [
+              15
+            ]
+          }
+        ],
+        "T1056.001": [
+          {
+            "text": "which is capable of stealing sensitive information from popular web browsers, keystrokes, and clipboard content",
+            "source_lines": [
+              13
+            ]
+          }
+        ],
+        "T1566.002": [
+          {
+            "text": "PoisonSeed employs spear-phishing emails embedding malicious links",
+            "source_lines": [
+              21
+            ]
+          }
+        ],
+        "T1056.003": [
+          {
+            "text": "allowing the threat actors to capture submitted credentials and then relay them to the service",
+            "source_lines": [
+              22
+            ]
+          }
+        ]
+      },
+      "chunks": 12,
+      "gt": {
+        "T1566.001": [
+          2,
+          3
+        ],
+        "T1574.001": [
+          4
+        ],
+        "T1055.012": [
+          5
+        ],
+        "T1140": [
+          4
+        ],
+        "T1027.013": [
+          3
+        ]
+      },
+      "results": {
+        "baseline": {
+          "seconds": 4.1,
+          "candidates": 24,
+          "pool_size": 24,
+          "omitted": 0,
+          "context_chars": 16944,
+          "candidate_ids": [
+            "T1598.003",
+            "T1056.003",
+            "T1056",
+            "T1598",
+            "T1114",
+            "T1055.012",
+            "T1218.011",
+            "T1574.001",
+            "T1620",
+            "T1129",
+            "T1027.013",
+            "T1656",
+            "T1586.002",
+            "T1585.002",
+            "T1102",
+            "T1105",
+            "T1071.003",
+            "T1560",
+            "T1566.002",
+            "T1140",
+            "T1528",
+            "T1204.001",
+            "T1114.001",
+            "T1588.001"
+          ],
+          "review_candidates": [
+            "T1056.003",
+            "T1566.002"
+          ],
+          "rows": {
+            "T1566.001": {
+              "evidence_chunks": [
+                2,
+                3
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1574.001": {
+              "evidence_chunks": [
+                4
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 4,
+              "provenance_chunks": [
+                4,
+                7
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1055.012": {
+              "evidence_chunks": [
+                5
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 5,
+              "provenance_chunks": [
+                5
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1140": {
+              "evidence_chunks": [
+                4
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 2,
+              "provenance_chunks": [
+                2
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1027.013": {
+              "evidence_chunks": [
+                3
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 1,
+              "provenance_chunks": [
+                1
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            }
+          }
+        },
+        "mg_all_floor0": {
+          "seconds": 270.6,
+          "candidates": 25,
+          "pool_size": 25,
+          "omitted": 0,
+          "context_chars": 18422,
+          "candidate_ids": [
+            "T1587.001",
+            "T1588.001",
+            "T1574.001",
+            "T1056.001",
+            "T1204.001",
+            "T1598.003",
+            "T1560",
+            "T1566",
+            "T1566.002",
+            "T1055.012",
+            "T1204.002",
+            "T1055.001",
+            "T1071.003",
+            "T1583.004",
+            "T1656",
+            "T1566.001",
+            "T1585.002",
+            "T1489",
+            "T1056",
+            "T1620",
+            "T1218.011",
+            "T1133",
+            "T1078",
+            "T1102",
+            "T1114.001"
+          ],
+          "review_candidates": [
+            "T1056.001",
+            "T1204.002",
+            "T1566.002"
+          ],
+          "rows": {
+            "T1566.001": {
+              "evidence_chunks": [
+                2,
+                3
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 8,
+              "provenance_chunks": [
+                8
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1574.001": {
+              "evidence_chunks": [
+                4
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 4,
+              "provenance_chunks": [
+                4,
+                5,
+                7
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1055.012": {
+              "evidence_chunks": [
+                5
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 5,
+              "provenance_chunks": [
+                5
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1140": {
+              "evidence_chunks": [
+                4
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1027.013": {
+              "evidence_chunks": [
+                3
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "S19",
+      "role": "positive",
+      "in_recall": true,
+      "path": "H:\\CTI-Phase2-v2\\data\\sample_loader\\phase_9__thn__dragon_breath_uses_roningloader_to_disable_security_tools_and_deploy_gh0st_rat.txt",
+      "review": {
+        "T1204.002": [
+          {
+            "text": "employs trojanized NSIS installers masquerading as legitimate like Google Chrome and Microsoft Teams",
+            "source_lines": [
+              8
+            ]
+          }
+        ],
+        "T1036.008": [
+          {
+            "text": "the supposed PNG image",
+            "source_lines": [
+              13
+            ]
+          }
+        ],
+        "T1057": [
+          {
+            "text": "scans a list of running processes for hard-coded antivirus-related solutions",
+            "source_lines": [
+              14
+            ]
+          }
+        ],
+        "T1134": [
+          {
+            "text": "granting itself the SeDebugPrivilege token",
+            "source_lines": [
+              17
+            ]
+          }
+        ],
+        "T1583.001": [
+          {
+            "text": "mimicking i4tools, Youdao, and DeepSeek across over 2,000 domains",
+            "source_lines": [
+              29
+            ]
+          }
+        ],
+        "T1059.005": [
+          {
+            "text": "also runs an embedded Visual Basic Script that's responsible for decrypting and launching the final payload",
+            "source_lines": [
+              32
+            ]
+          }
+        ],
+        "T1574.001": [
+          {
+            "text": "by means of DLL side-loading",
+            "source_lines": [
+              32
+            ]
+          }
+        ]
+      },
+      "chunks": 17,
+      "gt": {
+        "T1036": [
+          2
+        ],
+        "T1027.009": [
+          5
+        ],
+        "T1027.013": [
+          6
+        ],
+        "T1620": [
+          6
+        ],
+        "T1562.001": [
+          6,
+          7,
+          9
+        ],
+        "T1518.001": [
+          6
+        ],
+        "T1562.004": [
+          8
+        ],
+        "T1055": [
+          8
+        ],
+        "T1055.001": [
+          10
+        ],
+        "T1543.003": [
+          8
+        ],
+        "T1059.003": [
+          8,
+          11
+        ],
+        "T1548.002": [
+          8
+        ],
+        "T1112": [
+          11
+        ],
+        "T1070.001": [
+          11
+        ],
+        "T1105": [
+          11
+        ],
+        "T1056.001": [
+          11
+        ],
+        "T1115": [
+          11
+        ],
+        "T1010": [
+          11
+        ]
+      },
+      "results": {
+        "baseline": {
+          "seconds": 5.9,
+          "candidates": 25,
+          "pool_size": 25,
+          "omitted": 0,
+          "context_chars": 18375,
+          "candidate_ids": [
+            "T1665",
+            "T1584.007",
+            "T1562.001",
+            "T1218.010",
+            "T1057",
+            "T1055",
+            "T1218.011",
+            "T1140",
+            "T1218.007",
+            "T1588.001",
+            "T1047",
+            "T1195.002",
+            "T1574.005",
+            "T1490",
+            "T1036.005",
+            "T1055.012",
+            "T1584.001",
+            "T1027",
+            "T1608.001",
+            "T1553.002",
+            "T1070.004",
+            "T1596.005",
+            "T1033",
+            "T1599",
+            "T1190"
+          ],
+          "review_candidates": [
+            "T1057"
+          ],
+          "rows": {
+            "T1036": {
+              "evidence_chunks": [
+                2
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1027.009": {
+              "evidence_chunks": [
+                5
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1027.013": {
+              "evidence_chunks": [
+                6
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1620": {
+              "evidence_chunks": [
+                6
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1562.001": {
+              "evidence_chunks": [
+                6,
+                7,
+                9
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 7,
+              "provenance_chunks": [
+                7,
+                8,
+                9
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1518.001": {
+              "evidence_chunks": [
+                6
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1562.004": {
+              "evidence_chunks": [
+                8
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1055": {
+              "evidence_chunks": [
+                8
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 11,
+              "provenance_chunks": [
+                11
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1055.001": {
+              "evidence_chunks": [
+                10
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1543.003": {
+              "evidence_chunks": [
+                8
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1059.003": {
+              "evidence_chunks": [
+                8,
+                11
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1548.002": {
+              "evidence_chunks": [
+                8
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1112": {
+              "evidence_chunks": [
+                11
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1070.001": {
+              "evidence_chunks": [
+                11
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1105": {
+              "evidence_chunks": [
+                11
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1056.001": {
+              "evidence_chunks": [
+                11
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1115": {
+              "evidence_chunks": [
+                11
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1010": {
+              "evidence_chunks": [
+                11
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            }
+          }
+        },
+        "mg_all_floor0": {
+          "seconds": 463.6,
+          "candidates": 30,
+          "pool_size": 30,
+          "omitted": 0,
+          "context_chars": 21648,
+          "candidate_ids": [
+            "T1656",
+            "T1489",
+            "T1583.001",
+            "T1584.001",
+            "T1218.010",
+            "T1070.001",
+            "T1562.001",
+            "T1057",
+            "T1543.003",
+            "T1027.002",
+            "T1548.002",
+            "T1574.001",
+            "T1055",
+            "T1112",
+            "T1218.011",
+            "T1588.001",
+            "T1560.001",
+            "T1007",
+            "T1036.004",
+            "T1569.002",
+            "T1518",
+            "T1036.005",
+            "T1195.002",
+            "T1027.010",
+            "T1518.001",
+            "T1218.007",
+            "T1553.002",
+            "T1140",
+            "T1102",
+            "T1566"
+          ],
+          "review_candidates": [
+            "T1057",
+            "T1574.001",
+            "T1583.001"
+          ],
+          "rows": {
+            "T1036": {
+              "evidence_chunks": [
+                2
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1027.009": {
+              "evidence_chunks": [
+                5
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1027.013": {
+              "evidence_chunks": [
+                6
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1620": {
+              "evidence_chunks": [
+                6
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1562.001": {
+              "evidence_chunks": [
+                6,
+                7,
+                9
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 9,
+              "provenance_chunks": [
+                6,
+                9
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1518.001": {
+              "evidence_chunks": [
+                6
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 6,
+              "provenance_chunks": [
+                6
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1562.004": {
+              "evidence_chunks": [
+                8
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1055": {
+              "evidence_chunks": [
+                8
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 11,
+              "provenance_chunks": [
+                11
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1055.001": {
+              "evidence_chunks": [
+                10
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1543.003": {
+              "evidence_chunks": [
+                8
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 7,
+              "provenance_chunks": [
+                7
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1059.003": {
+              "evidence_chunks": [
+                8,
+                11
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1548.002": {
+              "evidence_chunks": [
+                8
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 8,
+              "provenance_chunks": [
+                8
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1112": {
+              "evidence_chunks": [
+                11
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 11,
+              "provenance_chunks": [
+                9,
+                11
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1070.001": {
+              "evidence_chunks": [
+                11
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 11,
+              "provenance_chunks": [
+                11
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1105": {
+              "evidence_chunks": [
+                11
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1056.001": {
+              "evidence_chunks": [
+                11
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1115": {
+              "evidence_chunks": [
+                11
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            },
+            "T1010": {
+              "evidence_chunks": [
+                11
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "S20",
+      "role": "positive",
+      "in_recall": true,
+      "path": "H:\\CTI-Phase2-v2\\data\\sample_loader\\r00389__phase_6__unknown__phantomvai_loader_delivers_a_range_of_infostealers.txt",
+      "review": {
+        "T1620": [
+          {
+            "text": "the PowerShell script decodes the text and loads the DLL",
+            "source_lines": [
+              16
+            ]
+          }
+        ],
+        "T1480": [
+          {
+            "text": "If it finds a match, Katz Stealer stops executing.",
+            "source_lines": [
+              26
+            ]
+          }
+        ]
+      },
+      "chunks": 31,
+      "gt": {
+        "T1566.001": [
+          9
+        ],
+        "T1204.002": [
+          10
+        ],
+        "T1059.007": [
+          11
+        ],
+        "T1059.005": [
+          11
+        ],
+        "T1027": [
+          12
+        ],
+        "T1059.001": [
+          13
+        ],
+        "T1027.010": [
+          13
+        ],
+        "T1105": [
+          13,
+          22
+        ],
+        "T1027.003": [
+          14
+        ],
+        "T1140": [
+          19
+        ],
+        "T1497.001": [
+          21
+        ],
+        "T1055.012": [
+          23
+        ],
+        "T1614.001": [
+          25
+        ]
+      },
+      "results": {
+        "baseline": {
+          "seconds": 10.7,
+          "candidates": 34,
+          "pool_size": 39,
+          "omitted": 5,
+          "context_chars": 23910,
+          "candidate_ids": [
+            "T1001.002",
+            "T1588.001",
+            "T1659",
+            "T1055",
+            "T1674",
+            "T1566.001",
+            "T1140",
+            "T1059.007",
+            "T1027.010",
+            "T1059.001",
+            "T1059.005",
+            "T1027.003",
+            "T1105",
+            "T1204.002",
+            "T1036.002",
+            "T1027",
+            "T1569.002",
+            "T1055.012",
+            "T1546",
+            "T1497.001",
+            "T1104",
+            "T1480",
+            "T1614",
+            "T1190",
+            "T1588.002",
+            "T1078",
+            "T1614.001",
+            "T1482",
+            "T1595.002",
+            "T1559.001",
+            "T1057",
+            "T1586.002",
+            "T1027.013",
+            "T1189"
+          ],
+          "review_candidates": [
+            "T1480"
+          ],
+          "rows": {
+            "T1566.001": {
+              "evidence_chunks": [
+                9
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 9,
+              "provenance_chunks": [
+                9,
+                11,
+                27
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1204.002": {
+              "evidence_chunks": [
+                10
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 10,
+              "provenance_chunks": [
+                6,
+                8,
+                10,
+                27
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1059.007": {
+              "evidence_chunks": [
+                11
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 12,
+              "provenance_chunks": [
+                12
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1059.005": {
+              "evidence_chunks": [
+                11
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 11,
+              "provenance_chunks": [
+                11
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1027": {
+              "evidence_chunks": [
+                12
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 16,
+              "provenance_chunks": [
+                16,
+                18
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1059.001": {
+              "evidence_chunks": [
+                13
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 13,
+              "provenance_chunks": [
+                13,
+                14,
+                20,
+                22
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1027.010": {
+              "evidence_chunks": [
+                13
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 13,
+              "provenance_chunks": [
+                12,
+                13,
+                17
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1105": {
+              "evidence_chunks": [
+                13,
+                22
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 1,
+              "provenance_chunks": [
+                1,
+                6,
+                20,
+                28
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1027.003": {
+              "evidence_chunks": [
+                14
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 15,
+              "provenance_chunks": [
+                15,
+                17,
+                18
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1140": {
+              "evidence_chunks": [
+                19
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": false,
+              "matched_chunk": 13,
+              "provenance_chunks": [
+                13,
+                16,
+                18,
+                19
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1497.001": {
+              "evidence_chunks": [
+                21
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 21,
+              "provenance_chunks": [
+                21
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1055.012": {
+              "evidence_chunks": [
+                23
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 23,
+              "provenance_chunks": [
+                23
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1614.001": {
+              "evidence_chunks": [
+                25
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 25,
+              "provenance_chunks": [
+                25
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            }
+          }
+        },
+        "mg_all_floor0": {
+          "seconds": 534.2,
+          "candidates": 35,
+          "pool_size": 42,
+          "omitted": 7,
+          "context_chars": 23439,
+          "candidate_ids": [
+            "T1587.001",
+            "T1588.001",
+            "T1566",
+            "T1001.002",
+            "T1027.003",
+            "T1574.001",
+            "T1673",
+            "T1598",
+            "T1204.004",
+            "T1620",
+            "T1059.007",
+            "T1059.001",
+            "T1566.001",
+            "T1204.002",
+            "T1497.001",
+            "T1005",
+            "T1027.010",
+            "T1055",
+            "T1566.002",
+            "T1055.012",
+            "T1546.003",
+            "T1140",
+            "T1543.003",
+            "T1560.001",
+            "T1218.013",
+            "T1480.001",
+            "T1105",
+            "T1027.002",
+            "T1132",
+            "T1027",
+            "T1071.001",
+            "T1059.005",
+            "T1586.002",
+            "T1480",
+            "T1132.001"
+          ],
+          "review_candidates": [
+            "T1480",
+            "T1620"
+          ],
+          "rows": {
+            "T1566.001": {
+              "evidence_chunks": [
+                9
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": false,
+              "matched_chunk": 10,
+              "provenance_chunks": [
+                9,
+                10,
+                11
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1204.002": {
+              "evidence_chunks": [
+                10
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 10,
+              "provenance_chunks": [
+                10
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1059.007": {
+              "evidence_chunks": [
+                11
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 12,
+              "provenance_chunks": [
+                12
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1059.005": {
+              "evidence_chunks": [
+                11
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 11,
+              "provenance_chunks": [
+                11
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1027": {
+              "evidence_chunks": [
+                12
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 16,
+              "provenance_chunks": [
+                16,
+                17
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "relationship"
+            },
+            "T1059.001": {
+              "evidence_chunks": [
+                13
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": false,
+              "matched_chunk": 22,
+              "provenance_chunks": [
+                6,
+                13,
+                14,
+                20,
+                22
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1027.010": {
+              "evidence_chunks": [
+                13
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": false,
+              "matched_chunk": 12,
+              "provenance_chunks": [
+                12,
+                13,
+                27
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1105": {
+              "evidence_chunks": [
+                13,
+                22
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 22,
+              "provenance_chunks": [
+                22,
+                28,
+                29
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1027.003": {
+              "evidence_chunks": [
+                14
+              ],
+              "candidate": true,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": 15,
+              "provenance_chunks": [
+                15,
+                17,
+                18
+              ],
+              "in_pool": true,
+              "pool_aligned_any": false,
+              "via": "both"
+            },
+            "T1140": {
+              "evidence_chunks": [
+                19
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": false,
+              "matched_chunk": 12,
+              "provenance_chunks": [
+                12,
+                13,
+                14,
+                19
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1497.001": {
+              "evidence_chunks": [
+                21
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 21,
+              "provenance_chunks": [
+                21,
+                26
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1055.012": {
+              "evidence_chunks": [
+                23
+              ],
+              "candidate": true,
+              "aligned_any": true,
+              "aligned_matched": true,
+              "matched_chunk": 23,
+              "provenance_chunks": [
+                23
+              ],
+              "in_pool": true,
+              "pool_aligned_any": true,
+              "via": "relationship"
+            },
+            "T1614.001": {
+              "evidence_chunks": [
+                25
+              ],
+              "candidate": false,
+              "aligned_any": false,
+              "aligned_matched": false,
+              "matched_chunk": null,
+              "provenance_chunks": [],
+              "in_pool": false,
+              "pool_aligned_any": false,
+              "via": null
+            }
+          }
+        }
+      }
+    }
+  ]
+}

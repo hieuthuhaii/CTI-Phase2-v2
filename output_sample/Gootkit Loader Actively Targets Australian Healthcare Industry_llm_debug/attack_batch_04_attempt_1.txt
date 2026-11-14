@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1102",
+      "evidence": "A process launched from a scheduled task runs a PowerShell script and retrieves files for subsequent engagement from the server that abused WordPress on the legitimate site.",
+      "shows": "Adversaries may use an existing, legitimate external Web service as a means for relaying data to/from a compromised system.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1592.002",
+      "evidence": "VLC Media Player is one of the most popular pieces of software with over 3.5 billion downloads for Windows alone.",
+      "shows": "Adversaries may gather information about the victim's host software that can be used during targeting.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1055.001",
+      "evidence": "The legitimate file, msdtc.exe (which is VLC Media Player renamed) loads libvlc.dll with its function as a module related to Cobalt Strike with the DLL sideloading technique.",
+      "shows": "Adversaries may inject dynamic-link libraries (DLLs) into processes in order to evade process-based defenses as well as possibly elevate privileges.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1001",
+      "evidence": "The second anonymous function uses numbers, lowercase letters (from a to z), and uppercase letters (from A to Z) for obfuscation, with a few numbers and no readable words.",
+      "shows": "Adversaries may obfuscate command and control traffic to make it more difficult to detect.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1574.001",
+      "evidence": "msdtc.exe (renamed “VLC Media Player” and a legitimate file) loads libvlc.dll with its function as a module related to Cobalt Strike with the DLL sideloading technique.",
+      "shows": "Adversaries may abuse dynamic-link library files (DLLs) in order to achieve persistence, escalate privileges, and evade defenses.",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "report_name": "Newly Discovered Signed Rootkit",
+  "malware": [
+    {
+      "name": "FiveSys",
+      "is_family": false
+    },
+    {
+      "name": "signed rootkit",
+      "is_family": false
+    }
+  ],
+  "threat_actors": [
+    "unknown threat actor",
+    "FiveSys"
+  ],
+  "campaigns": [],
+  "iocs": [
+    {
+      "value": "4dpyplftay8g90qb7l.kkvgsytcw4hsn3g0nc5r.xyz",
+      "belongs_to": "",
+      "evidence": "It uses a Domain Generating Algorithm (DGA) algorithm to generate different domains (Figure 16)."
+    },
+    {
+      "value": "nt32vn1-redyf.gj2oydber4xfa6c.com",
+      "belongs_to": "",
+      "evidence": "It connects directly to fallout IPs that are hard coded inside the driver. It connects to the driver on port 80 and creates a TCP socket for communication."
+    },
+    {
+      "value": "ybqjb6.ady4111523.com",
+      "belongs_to": "",
+      "evidence": "It connects directly to fallout IPs that are hard coded inside the driver. It connects to the driver on port 80 and creates a TCP socket for communication."
+    },
+    {
+      "value": "www.68chuanqi.com",
+      "belongs_to": "",
+      "evidence": "Here are some of the monitored domains:"
+    },
+    {
+      "value": "www.ooyy.com",
+      "belongs_to": "",
+      "evidence": "Here are some of the monitored domains:"
+    },
+    {
+      "value": "www.v8cq.com",
+      "belongs_to": "",
+      "evidence": "Here are some of the monitored domains:"
+    },
+    {
+      "value": "www.bairimen.com",
+      "belongs_to": "",
+      "evidence": "Here are some of the monitored domains:"
+    },
+    {
+      "value": "www.980cq.cn",
+      "belongs_to": "",
+      "evidence": "Here are some of the monitored domains:"
+    },
+    {
+      "value": "www.baidu.com",
+      "belongs_to": "",
+      "evidence": "It also excludes the following domains (Figure 42):"
+    },
+    {
+      "value": "e.so.com",
+      "belongs_to": "",
+      "evidence": "It also excludes the following domains (Figure 42):"
+    },
+    {
+      "value": "www.sogou.com",
+      "belongs_to": "",
+      "evidence": "It also excludes the following domains (Figure 42):"
+    },
+    {
+      "value": "Angdao.com.cn",
+      "belongs_to": "",
+      "evidence": "Based on this, we believe that the attacker is optimizing their filter mechanism to reduce noise."
+    },
+    {
+      "value": "www.newsensation.com.cn",
+      "belongs_to": "",
+      "evidence": "Based on this, we believe that the attacker is optimizing their filter mechanism to reduce noise."
+    },
+    {
+      "value": "103.45.162.204",
+      "belongs_to": "",
+      "evidence": "HTTP were now redirected to: 103.45[.]162[.]204:10252;"
+    },
+    {
+      "value": "103.45.162.217",
+      "belongs_to": "",
+      "evidence": "HTTPS were now redirected to: 103.45[.]162[.]217:10252;"
+    }
+  ],
+  "links": [
+    {
+      "source": "unknown threat actor",
+      "relationship": "attributed-to",
+      "target": "FiveSys",
+      "evidence": "Upon analysis, we have discovered that the drivers and the well-known FiveSys rootkit exhibit numerous similarities in terms of functionality, code similarity, infrastructure, and victimology."
+    }
+  ]
+}

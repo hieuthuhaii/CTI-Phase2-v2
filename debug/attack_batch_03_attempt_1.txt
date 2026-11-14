@@ -1,28 +1,39 @@
 {
   "technique_decisions": [
     {
-      "technique_id": "T1036.005",
-      "supported": false
-    },
-    {
-      "technique_id": "T1055.001",
+      "technique_id": "T1583.006",
+      "evidence": "Alternatively, CastleLoader leverages fake GitHub repositories mimicking legitimate tools as a distribution vector, causing users who unknowingly download them...",
+      "shows": "register for web services that can be used during targeting",
       "supported": true,
-      "used_by": "GachiLoader",
-      "evidence": "\"This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload.\""
+      "used_by": "CastleLoader"
     },
     {
-      "technique_id": "T1569.002",
-      "supported": false
-    },
-    {
-      "technique_id": "T1059.003",
-      "supported": false
-    },
-    {
-      "technique_id": "T1574.001",
+      "technique_id": "T1105",
+      "evidence": "Attacks distributing the malware have relied on the prevalent ClickFix technique on domains posing as software development libraries, videoconferencing...",
+      "shows": "transfer tools or other files from an external system into a compromised environment",
       "supported": true,
-      "used_by": "GachiLoader",
-      "evidence": "\"This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload.\""
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1007",
+      "evidence": "Information gathered from the infected machine allows operators to easily filter victims, manage ongoing infections and deploy malware to high-value targets...",
+      "shows": "try to gather information about registered local system services",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1204.004",
+      "evidence": "Attacks distributing the malware have relied on the prevalent ClickFix technique on domains posing as software development libraries, videoconferencing...",
+      "shows": "rely upon a user copying and pasting code in order to gain execution",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1102",
+      "evidence": "Victims are directed to the bogus domains through Google searches, at which point they are served pages containing fake error messages and CAPTCHA verification...",
+      "shows": "use an existing, legitimate external Web service as a means for relaying data to/from a compromised system",
+      "supported": false,
+      "used_by": ""
     }
   ]
 }

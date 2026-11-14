@@ -1,34 +1,39 @@
 {
   "technique_decisions": [
     {
-      "technique_id": "T1218.011",
+      "technique_id": "T1587.001",
+      "evidence": "\"It employs dead code injection and packing techniques to hinder analysis,\" the company said.",
+      "shows": "employs dead code injection and packing techniques",
       "supported": true,
-      "used_by": "",
-      "evidence": "Download a DLL from a provided URL and run it via \"rundll32.exe\"."
+      "used_by": ""
     },
     {
-      "technique_id": "T1053.005",
+      "technique_id": "T1588.001",
+      "evidence": "CastleLoader Malware Infects 469 Devices Using Fake GitHub Repos and ClickFix Phishing",
+      "shows": "buys, steals, or downloads malware",
       "supported": true,
-      "used_by": "",
-      "evidence": "To establish persistence, the malware creates a scheduled task that mimics Google by using the name \"GoogleTaskSystem136.0.7023.12\""
+      "used_by": ""
     },
     {
-      "technique_id": "T1218.005",
+      "technique_id": "T1027.009",
+      "evidence": "CastleLoader payloads are distributed as portable executables containing an embedded shellcode, which then invokes the main module of the loader that, in turn,...",
+      "shows": "embeds payloads within other files",
       "supported": true,
-      "used_by": "",
-      "evidence": "spread via removable media by creating malicious shortcuts (LNK) next to their hidden original counterparts that, when launched, execute the original file and run the malware via \"mshta.exe\""
+      "used_by": ""
     },
     {
-      "technique_id": "T1548.002",
-      "supported": false,
-      "used_by": "",
-      "evidence": ""
+      "technique_id": "T1656",
+      "evidence": "Combined with PowerShell abuse, GitHub impersonation, and dynamic unpacking, CastleLoader reflects a growing trend in stealth-first malware loaders that operate...",
+      "shows": "impersonates a trusted person or organization",
+      "supported": true,
+      "used_by": ""
     },
     {
-      "technique_id": "T1218.007",
+      "technique_id": "T1027.016",
+      "evidence": "\"It employs dead code injection and packing techniques to hinder analysis,\" the company said.",
+      "shows": "uses junk code insertion",
       "supported": true,
-      "used_by": "",
-      "evidence": "Spread via removable media by creating malicious shortcuts (LNK) next to their hidden original counterparts that, when launched, execute the original file and run the malware via \"mshta.exe\""
+      "used_by": ""
     }
   ]
 }

@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1564.003",
+      "evidence": "It starts by hiding the mshta window to ensure that the malicious activity runs silently in the background without alerting the user.",
+      "shows": "Adversaries may use hidden windows to conceal malicious activity from the plain sight of users.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1120",
+      "evidence": "The malware also spreads through USB drives, with approximately 9,000 infections attributed to removable media.",
+      "shows": "Adversaries may attempt to gather information about attached peripheral devices and components connected to a computer system.",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1543.003",
+      "evidence": "Establishes persistence by creating a scheduled task that runs every 30 minutes.",
+      "shows": "Adversaries may create or modify Windows services to repeatedly execute malicious payloads as part of persistence.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1041",
+      "evidence": "Finally, the malware gets commands from the C2 server, which is then executed on the compromised system.",
+      "shows": "Adversaries may steal data by exfiltrating it over an existing command and control channel.",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1496.001",
+      "evidence": "The final payload deployed in this campaign is a cryptocurrency clipper malware that hijacks clipboard data to redirect cryptocurrency transactions.",
+      "shows": "Adversaries may leverage the compute resources of co-opted systems to complete resource-intensive tasks, which may impact system and/or hosted service availability.",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1185",
+      "evidence": "The malware can also steal passwords and cookies stored in victim’s web browsers.",
+      "shows": "steal passwords and cookies from web browsers",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1071.001",
+      "evidence": "Command and Control: ZLoader uses HTTP(S) POST requests for command and control.",
+      "shows": "use HTTP(S) POST requests for command and control",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1566.001",
+      "evidence": "In December 2019, Proofpoint researchers observed email campaigns widely distributing a new version of the ZLoader banking malware, which appears to be under active development.",
+      "shows": "send spearphishing emails with a malicious attachment",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1497.001",
+      "evidence": "While it varies based on the campaign, we noticed aggressive blacklisting of sandboxes and malware analysis systems and significant blocking based on geography... ",
+      "shows": "blacklist sandboxes and malware analysis systems",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1219",
+      "evidence": "With the stolen information in hand, the malware can use the VNC (Virtual Network Computing) client it downloads to allow threat actors to connect to the... ",
+      "shows": "use VNC client to establish remote access",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

@@ -1,0 +1,1466 @@
+{
+  "meta_form": {
+    "report_name": "RustyBuer: New Buer Variant in Rust",
+    "malware": [
+      {
+        "name": "RustyBuer",
+        "is_family": false
+      },
+      {
+        "name": "Buer",
+        "is_family": true
+      }
+    ],
+    "threat_actors": [],
+    "campaigns": [],
+    "iocs": [
+      {
+        "value": "3abed86f46c8be754239f8c878f035efaae91c33b8eb8818c5bbed98c4d9a3ac",
+        "belongs_to": "RustyBuer",
+        "evidence": "OfficeVerifySign.exe (3abed86f46c8be754239f8c878f035efaae91c33b8eb8818c5bbed98c4d9a3ac)"
+      },
+      {
+        "value": "423790a4a722f3549d1dfc1026fa627d829c6dd8c26546d45f2ca4b6d6626acb",
+        "belongs_to": "RustyBuer",
+        "evidence": "Office_WorkForWestBank.exe (423790a4a722f3549d1dfc1026fa627d829c6dd8c26546d45f2ca4b6d6626acb)"
+      },
+      {
+        "value": "b3d510ef04275ca8e698e5b3cbb0ece3949ef9252f0cdc839e9ee347409a2209",
+        "belongs_to": "RustyBuer",
+        "evidence": "OfficeReleaseFix.exe (b3d510ef04275ca8e698e5b3cbb0ece3949ef9252f0cdc839e9ee347409a2209)"
+      },
+      {
+        "value": "299bc0beffe830d0871f8f6d7cadb40117208ea59f59cadd08b220b903f4e31c",
+        "belongs_to": "RustyBuer",
+        "evidence": "299bc0beffe830d0871f8f6d7cadb40117208ea59f59cadd08b220b903f4e31c|e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855|Windows 7 Ultimate|x64|4|Admin|[Computer Name]|133/238|[AD Domain]|[User Name]|1"
+      },
+      {
+        "value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "belongs_to": "RustyBuer",
+        "evidence": "299bc0beffe830d0871f8f6d7cadb40117208ea59f59cadd08b220b903f4e31c|e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855|Windows 7 Ultimate|x64|4|Admin|[Computer Name]|133/238|[AD Domain]|[User Name]|1"
+      }
+    ],
+    "links": [
+      {
+        "source": "RustyBuer",
+        "relationship": "drops",
+        "target": "Cobalt Strike Beacon",
+        "evidence": "Proofpoint observed RustyBuer distributing Cobalt Strike Beacon as a second-stage payload in some instances, like previous Buer campaigns."
+      },
+      {
+        "source": "RustyBuer",
+        "relationship": "drops",
+        "target": "Cobalt Strike",
+        "evidence": "Proofpoint observed RustyBuer distributing Cobalt Strike Beacon as a second-stage payload in some instances, like previous Buer campaigns."
+      }
+    ]
+  },
+  "meta_error": "",
+  "decisions": [
+    {
+      "technique_id": "T1587.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Proofpoint researchers identified a new variant of the Buer malware loader distributed via emails masquerading as shipping notices in early April."
+    },
+    {
+      "technique_id": "T1588.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": "Proofpoint researchers identified a new variant of the Buer malware loader distributed via emails masquerading as shipping notices in early April."
+    },
+    {
+      "technique_id": "T1583.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "AD Domain."
+    },
+    {
+      "technique_id": "T1584.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": "AD Domain."
+    },
+    {
+      "technique_id": "T1132.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "RustyBuer as a rewritten version in Rust based on present anti-analysis features, strings, and encoding and format of the command and control (C2) requests."
+    },
+    {
+      "technique_id": "T1087.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": "Adversaries may attempt to get a listing of domain accounts."
+    },
+    {
+      "technique_id": "T1132.001",
+      "supported": true,
+      "used_by": "RustyBuer",
+      "evidence": "strings, and encoding and format of the command and control"
+    },
+    {
+      "technique_id": "T1129",
+      "supported": true,
+      "used_by": "RustyBuer",
+      "evidence": "modules."
+    },
+    {
+      "technique_id": "T1047",
+      "supported": false,
+      "used_by": "",
+      "evidence": "Windows Management Instrumentation (WMI) to execute malicious commands and payloads."
+    },
+    {
+      "technique_id": "T1674",
+      "supported": false,
+      "used_by": "",
+      "evidence": "method - method of execution."
+    },
+    {
+      "technique_id": "T1569.003",
+      "supported": true,
+      "used_by": "",
+      "evidence": "rundll32.exe shell32.dll,ShellExec_RunDLL C:\\ProgramData\\OfficeSignCheck.exe"
+    },
+    {
+      "technique_id": "T1221",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1592.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Bot ID (SHA-256 hex digest of various system parameters such as hardware profile GUID and name, computer name, volume serial number, and CPUID)"
+    },
+    {
+      "technique_id": "T1037.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1059.003",
+      "supported": true,
+      "used_by": "",
+      "evidence": "cmd.exe"
+    },
+    {
+      "technique_id": "T1070.010",
+      "supported": true,
+      "used_by": "",
+      "evidence": "It is unclear why the threat actors took the time and effort to rewrite the malware in a new programming language, however Proofpoint researchers identify two..."
+    },
+    {
+      "technique_id": "T1497.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Figure 4: Virtual machine checks Figure 5: Locale check"
+    },
+    {
+      "technique_id": "T1592.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1547.012",
+      "supported": false,
+      "used_by": "",
+      "evidence": "Number of processors."
+    },
+    {
+      "technique_id": "T1218.011",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Example Script execution: rundll32.exe shell32.dll,ShellExec_RunDLL C:\\ProgramData\\OfficeSignCheck.exe"
+    },
+    {
+      "technique_id": "T1204.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "They contained a link to a malicious Microsoft Word or Excel document download that used macros to drop the new malware variant."
+    },
+    {
+      "technique_id": "T1071.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The C2 functions are handled via HTTP(S) POST requests."
+    },
+    {
+      "technique_id": "T1547.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Once RustyBuer is dropped, it establishes persistence by using a shortcut (.LNK) file which runs at startup."
+    },
+    {
+      "technique_id": "T1566",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The campaigns generally used DHL-themed phishing emails to distribute malicious Word or Excel documents."
+    },
+    {
+      "technique_id": "T1588.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1547.009",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Once RustyBuer is dropped, it establishes persistence by using a shortcut (.LNK) file which runs at startup."
+    },
+    {
+      "technique_id": "T1566.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The campaigns generally used DHL-themed phishing emails to distribute malicious Word or Excel documents."
+    },
+    {
+      "technique_id": "T1036",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The emails purported to be from DHL Support. They contained a link to a malicious Microsoft Word or Excel document download that used macros to drop the new malware variant."
+    },
+    {
+      "technique_id": "T1566.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1105",
+      "supported": true,
+      "used_by": "",
+      "evidence": "RustyBuer and the original Buer loader have been observed as a first-stage loader for additional payloads including Cobalt Strike and multiple ransomware..."
+    },
+    {
+      "technique_id": "T1562.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Rewriting the malware in Rust can enable the threat actor to better evade existing Buer detections that are based on features of the malware written in C."
+    },
+    {
+      "technique_id": "T1574.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1560.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1140",
+      "supported": true,
+      "used_by": "",
+      "evidence": "These request parameters are encrypted. They can be decrypted by: Base64 decoding"
+    },
+    {
+      "technique_id": "T1008",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The malware authors have programmed it in a way that it should maintain compatibility with existing Buer backend C2 servers and panels."
+    },
+    {
+      "technique_id": "T1027.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Rewriting the malware in Rust can enable the threat actor to better evade existing Buer detection capabilities."
+    },
+    {
+      "technique_id": "T1005",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Checks locale to make sure the malware is not running in specific countries (Figure 8)."
+    },
+    {
+      "technique_id": "T1569.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": "This is known as “access-as-a-service.”"
+    },
+    {
+      "technique_id": "T1082",
+      "supported": true,
+      "used_by": "",
+      "evidence": "data consisting of: Bot ID (SHA-256 hex digest of various system parameters such as hardware profile GUID and name, computer name, volume serial number, and..."
+    },
+    {
+      "technique_id": "T1007",
+      "supported": false,
+      "used_by": "",
+      "evidence": "This is known as “access-as-a-service.”"
+    },
+    {
+      "technique_id": "T1027.013",
+      "supported": true,
+      "used_by": "",
+      "evidence": "It can be decrypted by: Base64 decoding."
+    },
+    {
+      "technique_id": "T1027.005",
+      "supported": true,
+      "used_by": "",
+      "evidence": "attempting to appear more legitimate, suggest threat actors leveraging RustyBuer are evolving techniques in multiple ways to both evade detection and attempt to"
+    },
+    {
+      "technique_id": "T1550.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1027.010",
+      "supported": true,
+      "used_by": "",
+      "evidence": "It is unusual to see common malware written in a completely different way."
+    },
+    {
+      "technique_id": "T1041",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The C2 functions are handled via HTTP(S) POST requests."
+    },
+    {
+      "technique_id": "T1053.005",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Once RustyBuer is dropped, it establishes persistence by using a shortcut (.LNK) file which runs at startup."
+    },
+    {
+      "technique_id": "T1553.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1074.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1036.004",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Both the Rust and C versions of the malware followed this same pattern including: OfficeVerifySign.exe"
+    },
+    {
+      "technique_id": "T1055.012",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Proofpoint researchers observed RustyBuer distributing Cobalt Strike Beacon as a second-stage payload in some instances, like previous Buer campaigns."
+    },
+    {
+      "technique_id": "T1680",
+      "supported": true,
+      "used_by": "",
+      "evidence": "It contains pipe-delimited data consisting of: Bot ID (SHA-256 hex digest of various system parameters such as hardware profile GUID and name, computer..."
+    },
+    {
+      "technique_id": "T1112",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The POST request contains both pseudorandom characters and encrypted information about the compromised system."
+    },
+    {
+      "technique_id": "T1055.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "rundll32.exe shell32.dll,ShellExec_RunDLL C:\\ProgramData\\OfficeSignCheck.exe"
+    },
+    {
+      "technique_id": "T1562",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    }
+  ],
+  "validated": {
+    "report_name": "RustyBuer: New Buer Variant in Rust",
+    "malware": [
+      {
+        "name": "RustyBuer",
+        "is_family": true
+      },
+      {
+        "name": "Buer",
+        "is_family": true
+      }
+    ],
+    "threat_actors": [],
+    "campaigns": [],
+    "iocs": [
+      {
+        "path": "file:hashes.'SHA-256'",
+        "value": "b3d510ef04275ca8e698e5b3cbb0ece3949ef9252f0cdc839e9ee347409a2209",
+        "belongs_to": "",
+        "evidence": "OfficeReleaseFix.exe (b3d510ef04275ca8e698e5b3cbb0ece3949ef9252f0cdc839e9ee347409a2209)"
+      }
+    ],
+    "links": [],
+    "techniques": [
+      {
+        "technique_id": "T1132.002",
+        "name": "Non-Standard Encoding",
+        "used_by": "",
+        "evidence": "a rewritten version in Rust based on present anti-analysis features, strings, and encoding and format of the command and control",
+        "evidence_status": "model_window",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1132.001",
+        "name": "Standard Encoding",
+        "used_by": "",
+        "evidence": "strings, and encoding and format of the command and control",
+        "evidence_status": "model",
+        "attribution": "dropped: evidence does not name RustyBuer"
+      },
+      {
+        "technique_id": "T1070.010",
+        "name": "Relocate Malware",
+        "used_by": "",
+        "evidence": "threat actors took the time and effort to rewrite the malware in a new programming language, however Proofpoint researchers identify",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1497.001",
+        "name": "System Checks",
+        "used_by": "",
+        "evidence": "Figure 4: Virtual machine checks Figure 5: Locale check",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1218.011",
+        "name": "Rundll32",
+        "used_by": "",
+        "evidence": "Example Script execution: rundll32.exe shell32.dll,ShellExec_RunDLL C:\\ProgramData\\OfficeSignCheck.exe",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1071.001",
+        "name": "Web Protocols",
+        "used_by": "",
+        "evidence": "The C2 functions are handled via HTTP(S) POST requests.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1547.001",
+        "name": "Registry Run Keys / Startup Folder",
+        "used_by": "",
+        "evidence": "Once RustyBuer is dropped, it establishes persistence by using a shortcut (.LNK) file which runs at startup.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1566",
+        "name": "Phishing",
+        "used_by": "",
+        "evidence": "The campaigns generally used DHL-themed phishing emails to distribute malicious Word or Excel documents.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1547.009",
+        "name": "Shortcut Modification",
+        "used_by": "",
+        "evidence": "Once RustyBuer is dropped, it establishes persistence by using a shortcut (.LNK) file which runs at startup.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1566.001",
+        "name": "Spearphishing Attachment",
+        "used_by": "",
+        "evidence": "The campaigns generally used DHL-themed phishing emails to distribute malicious Word or Excel documents.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1036",
+        "name": "Masquerading",
+        "used_by": "",
+        "evidence": "They contained a link to a malicious Microsoft Word or Excel document download that used macros to drop the new",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1562.001",
+        "name": "Disable or Modify Tools",
+        "used_by": "",
+        "evidence": "evade existing Buer detections that are based on features of the malware written in C.",
+        "evidence_status": "model_window",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1140",
+        "name": "Deobfuscate/Decode Files or Information",
+        "used_by": "",
+        "evidence": "These request parameters are encrypted. They can be decrypted by:",
+        "evidence_status": "model_window",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1008",
+        "name": "Fallback Channels",
+        "used_by": "",
+        "evidence": "authors have programmed it in a way that it should maintain compatibility with existing Buer backend C2 servers and panels.",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1027.002",
+        "name": "Software Packing",
+        "used_by": "",
+        "evidence": "the threat actor to better evade existing Buer detection capabilities.",
+        "evidence_status": "model_window",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1005",
+        "name": "Data from Local System",
+        "used_by": "",
+        "evidence": "Checks locale to make sure the malware is not running in specific countries (Figure 8).",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1082",
+        "name": "System Information Discovery",
+        "used_by": "",
+        "evidence": "Bot ID (SHA-256 hex digest of various system parameters such as hardware profile GUID and name, computer name, volume serial",
+        "evidence_status": "model_window",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1027.005",
+        "name": "Indicator Removal from Tools",
+        "used_by": "",
+        "evidence": "attempting to appear more legitimate, suggest threat actors leveraging RustyBuer are evolving techniques in multiple ways to both evade detection",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1027.010",
+        "name": "Command Obfuscation",
+        "used_by": "",
+        "evidence": "It is unusual to see common malware written in a completely different way.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1041",
+        "name": "Exfiltration Over C2 Channel",
+        "used_by": "",
+        "evidence": "The C2 functions are handled via HTTP(S) POST requests.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1053.005",
+        "name": "Scheduled Task",
+        "used_by": "",
+        "evidence": "Once RustyBuer is dropped, it establishes persistence by using a shortcut (.LNK) file which runs at startup.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1036.004",
+        "name": "Masquerade Task or Service",
+        "used_by": "",
+        "evidence": "Both the Rust and C versions of the malware followed this same pattern including:",
+        "evidence_status": "model_window",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1055.012",
+        "name": "Process Hollowing",
+        "used_by": "",
+        "evidence": "Proofpoint researchers observed RustyBuer distributing Cobalt Strike Beacon as a second-stage payload in some instances, like previous Buer campaigns.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1680",
+        "name": "Local Storage Discovery",
+        "used_by": "",
+        "evidence": "Bot ID (SHA-256 hex digest of various system parameters such as hardware profile GUID and name, computer...",
+        "evidence_status": "model_window",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1001",
+        "name": "Data Obfuscation",
+        "used_by": "",
+        "evidence": "The POST request contains both pseudorandom characters and encrypted information about the compromised system.",
+        "evidence_status": "model",
+        "attribution": "none"
+      }
+    ],
+    "source": {},
+    "dates": {}
+  },
+  "rejections": [
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"3abed86f46c8be754239f8c878f035efaae91c33b8eb8818c5bbed98c4d9a3ac\", \"belongs_to\": \"RustyBuer\", \"evidence\": \"OfficeVerifySign.exe (3abed86f46c8be754239f8c878f035efaae91c33b8eb8818c5bbed98c4d9",
+      "reason": "hex string is not described as a file hash in the report (no SHA/MD5/hash context)"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"423790a4a722f3549d1dfc1026fa627d829c6dd8c26546d45f2ca4b6d6626acb\", \"belongs_to\": \"RustyBuer\", \"evidence\": \"Office_WorkForWestBank.exe (423790a4a722f3549d1dfc1026fa627d829c6dd8c26546d45f2ca4",
+      "reason": "hex string is not described as a file hash in the report (no SHA/MD5/hash context)"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"299bc0beffe830d0871f8f6d7cadb40117208ea59f59cadd08b220b903f4e31c\", \"belongs_to\": \"RustyBuer\", \"evidence\": \"299bc0beffe830d0871f8f6d7cadb40117208ea59f59cadd08b220b903f4e31c|e3b0c44298fc1c149",
+      "reason": "hex string is not described as a file hash in the report (no SHA/MD5/hash context)"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"belongs_to\": \"RustyBuer\", \"evidence\": \"299bc0beffe830d0871f8f6d7cadb40117208ea59f59cadd08b220b903f4e31c|e3b0c44298fc1c149",
+      "reason": "hex string is not described as a file hash in the report (no SHA/MD5/hash context)"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"RustyBuer\", \"relationship\": \"drops\", \"target\": \"Cobalt Strike Beacon\", \"evidence\": \"Proofpoint observed RustyBuer distributing Cobalt Strike Beacon as a second-stage payload in some instan",
+      "reason": "link endpoint missing, unknown, or identical"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"RustyBuer\", \"relationship\": \"drops\", \"target\": \"Cobalt Strike\", \"evidence\": \"Proofpoint observed RustyBuer distributing Cobalt Strike Beacon as a second-stage payload in some instances, li",
+      "reason": "link endpoint missing, unknown, or identical"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1587.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"Proofpoint researchers identified a new variant of the Buer malware loader distributed via emails masquerading as shipping notices in early Apr",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1583.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"AD Domain.\"}",
+      "reason": "evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1129\", \"supported\": true, \"used_by\": \"RustyBuer\", \"evidence\": \"modules.\"}",
+      "reason": "evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1569.003\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"rundll32.exe shell32.dll,ShellExec_RunDLL C:\\\\ProgramData\\\\OfficeSignCheck.exe\"}",
+      "reason": "evidence does not contain the literal utility/interpreter required by T1569.003 (Systemctl)"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1592.002\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"Bot ID (SHA-256 hex digest of various system parameters such as hardware profile GUID and name, computer name, volume serial number, and CPUID)",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1059.003\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"cmd.exe\"}",
+      "reason": "evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1204.002\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"They contained a link to a malicious Microsoft Word or Excel document download that used macros to drop the new malware variant.\"}",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1105\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"RustyBuer and the original Buer loader have been observed as a first-stage loader for additional payloads including Cobalt Strike and multiple rans",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1027.013\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"It can be decrypted by: Base64 decoding.\"}",
+      "reason": "evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1055.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"rundll32.exe shell32.dll,ShellExec_RunDLL C:\\\\ProgramData\\\\OfficeSignCheck.exe\"}",
+      "reason": "T1055.001 requires DLL injection/loading into a process; merely loading, executing, replacing, or mentioning a DLL is insufficient"
+    }
+  ],
+  "adjustments": [
+    {
+      "kind": "malware",
+      "item": "{\"name\": \"RustyBuer\", \"is_family\": false}",
+      "action": "is_family set to True: report describes it as a family/variant/fork/class"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"b3d510ef04275ca8e698e5b3cbb0ece3949ef9252f0cdc839e9ee347409a2209\", \"belongs_to\": \"RustyBuer\", \"evidence\": \"OfficeReleaseFix.exe (b3d510ef04275ca8e698e5b3cbb0ece3949ef9252f0cdc839e9ee347409a",
+      "action": "IOC kept; ungrounded belongs_to removed"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1132.002\", \"model_evidence\": \"RustyBuer as a rewritten version in Rust based on present anti-analysis features, strings, and encoding and format of the command and control (C2) requests.\"}",
+      "action": "technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1132.001\", \"used_by\": \"RustyBuer\"}",
+      "action": "technique kept; dropped: evidence does not name RustyBuer"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1070.010\", \"original_evidence_words\": 26}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1036\", \"original_evidence_words\": 30}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1562.001\", \"model_evidence\": \"Rewriting the malware in Rust can enable the threat actor to better evade existing Buer detections that are based on features of the malware written in C.\"}",
+      "action": "technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1140\", \"model_evidence\": \"These request parameters are encrypted. They can be decrypted by: Base64 decoding\"}",
+      "action": "technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1008\", \"original_evidence_words\": 22}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1027.002\", \"model_evidence\": \"Rewriting the malware in Rust can enable the threat actor to better evade existing Buer detection capabilities.\"}",
+      "action": "technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1082\", \"model_evidence\": \"data consisting of: Bot ID (SHA-256 hex digest of various system parameters such as hardware profile GUID and name, computer name, volume serial number, and...\"}",
+      "action": "technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1027.005\", \"original_evidence_words\": 23}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1036.004\", \"model_evidence\": \"Both the Rust and C versions of the malware followed this same pattern including: OfficeVerifySign.exe\"}",
+      "action": "technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1680\", \"model_evidence\": \"It contains pipe-delimited data consisting of: Bot ID (SHA-256 hex digest of various system parameters such as hardware profile GUID and name, computer...\"}",
+      "action": "technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used"
+    }
+  ],
+  "candidates": 55,
+  "candidate_details": {
+    "T1587.001": {
+      "name": "Malware",
+      "definition": "Adversaries may develop malware and malware components that can be used during targeting.",
+      "retrieval_evidence": "Overview: Proofpoint researchers identified a new variant of the Buer malware loader distributed via emails masquerading as shipping notices in early April.",
+      "via": "both",
+      "matched_chunk": 1,
+      "matched_field": "name",
+      "similarity": 0.977,
+      "report_passages": []
+    },
+    "T1588.001": {
+      "name": "Malware",
+      "definition": "Adversaries may buy, steal, or download malware that can be used during targeting. Malicious software can include payloads, droppers, post-compromise tools, backdoors, packers, and C2 protocols.",
+      "retrieval_evidence": "Overview: Proofpoint researchers identified a new variant of the Buer malware loader distributed via emails masquerading as shipping notices in early April.",
+      "via": "both",
+      "matched_chunk": 1,
+      "matched_field": "name",
+      "similarity": 0.977,
+      "report_passages": []
+    },
+    "T1583.001": {
+      "name": "Domains",
+      "definition": "Adversaries may acquire domains that can be used during targeting. Domain names are the human readable names used to represent one or more IP addresses.",
+      "retrieval_evidence": "AD Domain.",
+      "via": "direct",
+      "matched_chunk": 37,
+      "matched_field": "name",
+      "similarity": 0.964,
+      "report_passages": []
+    },
+    "T1584.001": {
+      "name": "Domains",
+      "definition": "Adversaries may hijack domains and/or subdomains that can be used during targeting.",
+      "retrieval_evidence": "AD Domain.",
+      "via": "direct",
+      "matched_chunk": 37,
+      "matched_field": "name",
+      "similarity": 0.964,
+      "report_passages": []
+    },
+    "T1132.002": {
+      "name": "Non-Standard Encoding",
+      "definition": "Adversaries may encode data with a non-standard data encoding system to make the content of command and control traffic more difficult to detect.",
+      "retrieval_evidence": "...(RustyBuer) as a rewritten version in Rust based on present anti-analysis features, strings, and encoding and format of the command and control (C2) requests.",
+      "via": "direct",
+      "matched_chunk": 20,
+      "matched_field": "description",
+      "similarity": 0.956,
+      "report_passages": []
+    },
+    "T1087.002": {
+      "name": "Domain Account",
+      "definition": "Adversaries may attempt to get a listing of domain accounts.",
+      "retrieval_evidence": "AD Domain.",
+      "via": "direct",
+      "matched_chunk": 37,
+      "matched_field": "name",
+      "similarity": 0.93,
+      "report_passages": []
+    },
+    "T1132.001": {
+      "name": "Standard Encoding",
+      "definition": "Adversaries may encode data with a standard data encoding system to make the content of command and control traffic more difficult to detect.",
+      "retrieval_evidence": "...variant of Buer (RustyBuer) as a rewritten version in Rust based on present anti-analysis features, strings, and encoding and format of the command and control...",
+      "via": "direct",
+      "matched_chunk": 20,
+      "matched_field": "description",
+      "similarity": 0.93,
+      "report_passages": []
+    },
+    "T1129": {
+      "name": "Shared Modules",
+      "definition": "Adversaries may execute malicious payloads via loading shared modules.",
+      "retrieval_evidence": "modules.",
+      "via": "direct",
+      "matched_chunk": 45,
+      "matched_field": "name",
+      "similarity": 0.91,
+      "report_passages": []
+    },
+    "T1047": {
+      "name": "Windows Management Instrumentation",
+      "definition": "Adversaries may abuse Windows Management Instrumentation (WMI) to execute malicious commands and payloads.",
+      "retrieval_evidence": "method - method of execution.",
+      "via": "direct",
+      "matched_chunk": 43,
+      "matched_field": "tactics",
+      "similarity": 0.868,
+      "report_passages": []
+    },
+    "T1674": {
+      "name": "Input Injection",
+      "definition": "Adversaries may simulate keystrokes on a victim’s computer by various means to perform any type of action on behalf of the user, such as launching the command interpreter using keyboard shortcuts...",
+      "retrieval_evidence": "method - method of execution.",
+      "via": "direct",
+      "matched_chunk": 43,
+      "matched_field": "tactics",
+      "similarity": 0.839,
+      "report_passages": []
+    },
+    "T1569.003": {
+      "name": "Systemctl",
+      "definition": "Adversaries may abuse systemctl to execute commands or programs. Systemctl is the primary interface for systemd, the Linux init system and service manager.",
+      "retrieval_evidence": "method - method of execution.",
+      "via": "direct",
+      "matched_chunk": 43,
+      "matched_field": "tactics",
+      "similarity": 0.784,
+      "report_passages": []
+    },
+    "T1221": {
+      "name": "Template Injection",
+      "definition": "Adversaries may create or modify references in user document templates to conceal malicious code or force authentication attempts.",
+      "retrieval_evidence": "Windows version.",
+      "via": "direct",
+      "matched_chunk": 34,
+      "matched_field": "platforms",
+      "similarity": 0.742,
+      "report_passages": []
+    },
+    "T1592.002": {
+      "name": "Software",
+      "definition": "Adversaries may gather information about the victim's host software that can be used during targeting.",
+      "retrieval_evidence": "autorun - indicates whether to setup Registry RunOnce persistence for the payload.",
+      "via": "direct",
+      "matched_chunk": 45,
+      "matched_field": "name",
+      "similarity": 0.731,
+      "report_passages": []
+    },
+    "T1037.001": {
+      "name": "Logon Script (Windows)",
+      "definition": "Adversaries may use Windows logon scripts automatically executed at logon initialization to establish persistence.",
+      "retrieval_evidence": "User privileges.",
+      "via": "direct",
+      "matched_chunk": 36,
+      "matched_field": "platforms",
+      "similarity": 0.727,
+      "report_passages": []
+    },
+    "T1059.003": {
+      "name": "Windows Command Shell",
+      "definition": "Adversaries may abuse the Windows command shell for execution. The Windows command shell (cmd) is the primary command prompt on Windows systems.",
+      "retrieval_evidence": "User privileges.",
+      "via": "both",
+      "matched_chunk": 36,
+      "matched_field": "platforms",
+      "similarity": 0.69,
+      "report_passages": []
+    },
+    "T1070.010": {
+      "name": "Relocate Malware",
+      "definition": "Once a payload is delivered, adversaries may reproduce copies of the same malware on the victim system to remove evidence of their presence and/or avoid defenses.",
+      "retrieval_evidence": "It is unclear why the threat actors took the time and effort to rewrite the malware in a new programming language, however Proofpoint researchers identify two...",
+      "via": "direct",
+      "matched_chunk": 21,
+      "matched_field": "name",
+      "similarity": 0.688,
+      "report_passages": []
+    },
+    "T1497.001": {
+      "name": "System Checks",
+      "definition": "Adversaries may employ various system checks to detect and avoid virtualization and analysis environments.",
+      "retrieval_evidence": "Figure 4: Virtual machine checks Figure 5: Locale check",
+      "via": "both",
+      "matched_chunk": 26,
+      "matched_field": "name",
+      "similarity": 0.682,
+      "report_passages": []
+    },
+    "T1592.001": {
+      "name": "Hardware",
+      "definition": "Adversaries may gather information about the victim's host hardware that can be used during targeting.",
+      "retrieval_evidence": "autorun - indicates whether to setup Registry RunOnce persistence for the payload.",
+      "via": "direct",
+      "matched_chunk": 45,
+      "matched_field": "name",
+      "similarity": 0.669,
+      "report_passages": []
+    },
+    "T1547.012": {
+      "name": "Print Processors",
+      "definition": "Adversaries may abuse print processors to run malicious DLLs during system boot for persistence and/or privilege escalation.",
+      "retrieval_evidence": "Number of processors.",
+      "via": "direct",
+      "matched_chunk": 35,
+      "matched_field": "name",
+      "similarity": 0.612,
+      "report_passages": []
+    },
+    "T1218.011": {
+      "name": "Rundll32",
+      "definition": "Adversaries may abuse rundll32.exe to proxy execution of malicious code.",
+      "retrieval_evidence": "Example Script execution:: rundll32.exe shell32.dll,ShellExec_RunDLL C:\\ProgramData\\OfficeSignCheck.exe",
+      "via": "relationship",
+      "matched_chunk": 13,
+      "matched_field": "relationship.description",
+      "similarity": 1.0,
+      "report_passages": []
+    },
+    "T1204.002": {
+      "name": "Malicious File",
+      "definition": "An adversary may rely upon a user opening a malicious file in order to gain execution. Users may be subjected to social engineering to get them to open a file that will lead to code execution.",
+      "retrieval_evidence": "They contained a link to a malicious Microsoft Word or Excel document download that used macros to drop the new malware variant.",
+      "via": "relationship",
+      "matched_chunk": 3,
+      "matched_field": "relationship.description",
+      "similarity": 0.999,
+      "report_passages": []
+    },
+    "T1071.001": {
+      "name": "Web Protocols",
+      "definition": "Adversaries may communicate using application layer protocols associated with web traffic to avoid detection/network filtering by blending in with existing traffic.",
+      "retrieval_evidence": "The C2 functions are handled via HTTP(S) POST requests.",
+      "via": "relationship",
+      "matched_chunk": 27,
+      "matched_field": "relationship.description",
+      "similarity": 0.999,
+      "report_passages": []
+    },
+    "T1547.001": {
+      "name": "Registry Run Keys / Startup Folder",
+      "definition": "Adversaries may achieve persistence by adding a program to a startup folder or referencing it with a Registry run key.",
+      "retrieval_evidence": "Once RustyBuer is dropped, it establishes persistence by using a shortcut (.LNK) file which runs at startup.",
+      "via": "relationship",
+      "matched_chunk": 14,
+      "matched_field": "relationship.description",
+      "similarity": 0.997,
+      "report_passages": []
+    },
+    "T1566": {
+      "name": "Phishing",
+      "definition": "Adversaries may send phishing messages to gain access to victim systems. All forms of phishing are electronically delivered social engineering. Phishing can be targeted, known as spearphishing.",
+      "retrieval_evidence": "The campaigns generally used DHL-themed phishing emails to distribute malicious Word or Excel documents.",
+      "via": "relationship",
+      "matched_chunk": 9,
+      "matched_field": "relationship.description",
+      "similarity": 0.997,
+      "report_passages": []
+    },
+    "T1588.002": {
+      "name": "Tool",
+      "definition": "Adversaries may buy, steal, or download software tools that can be used during targeting. Tools can be open or closed source, free or commercial.",
+      "retrieval_evidence": "Cobalt Strike is a legitimate security tool used by penetration testers to emulate adversary activity in a network that is becoming increasingly popular as a...",
+      "via": "relationship",
+      "matched_chunk": 18,
+      "matched_field": "relationship.description",
+      "similarity": 0.995,
+      "report_passages": []
+    },
+    "T1547.009": {
+      "name": "Shortcut Modification",
+      "definition": "Adversaries may create or modify shortcuts that can execute a program during system boot or user login.",
+      "retrieval_evidence": "Once RustyBuer is dropped, it establishes persistence by using a shortcut (.LNK) file which runs at startup.",
+      "via": "relationship",
+      "matched_chunk": 14,
+      "matched_field": "relationship.description",
+      "similarity": 0.993,
+      "report_passages": []
+    },
+    "T1566.001": {
+      "name": "Spearphishing Attachment",
+      "definition": "Adversaries may send spearphishing emails with a malicious attachment in an attempt to gain access to victim systems. Spearphishing attachment is a specific variant of spearphishing.",
+      "retrieval_evidence": "The campaigns generally used DHL-themed phishing emails to distribute malicious Word or Excel documents.",
+      "via": "relationship",
+      "matched_chunk": 9,
+      "matched_field": "relationship.description",
+      "similarity": 0.992,
+      "report_passages": []
+    },
+    "T1036": {
+      "name": "Masquerading",
+      "definition": "Adversaries may attempt to manipulate features of their artifacts to make them appear legitimate or benign to users and/or security tools.",
+      "retrieval_evidence": "They contained a link to a malicious Microsoft Word or Excel document download that used macros to drop the new malware variant.",
+      "via": "relationship",
+      "matched_chunk": 3,
+      "matched_field": "relationship.description",
+      "similarity": 0.992,
+      "report_passages": []
+    },
+    "T1566.002": {
+      "name": "Spearphishing Link",
+      "definition": "Adversaries may send spearphishing emails with a malicious link in an attempt to gain access to victim systems. Spearphishing with a link is a specific variant of spearphishing.",
+      "retrieval_evidence": "The campaigns generally used DHL-themed phishing emails to distribute malicious Word or Excel documents.",
+      "via": "relationship",
+      "matched_chunk": 9,
+      "matched_field": "relationship.description",
+      "similarity": 0.991,
+      "report_passages": []
+    },
+    "T1105": {
+      "name": "Ingress Tool Transfer",
+      "definition": "Adversaries may transfer tools or other files from an external system into a compromised environment.",
+      "retrieval_evidence": "RustyBuer and the original Buer loader have been observed as a first-stage loader for additional payloads including Cobalt Strike and multiple ransomware...",
+      "via": "relationship",
+      "matched_chunk": 47,
+      "matched_field": "relationship.description",
+      "similarity": 0.987,
+      "report_passages": []
+    },
+    "T1562.001": {
+      "name": "Disable or Modify Tools",
+      "definition": "Adversaries may modify and/or disable security tools to avoid possible detection of their malware/tools and activities.",
+      "retrieval_evidence": "Learn about Malware Prevention.",
+      "via": "relationship",
+      "matched_chunk": 50,
+      "matched_field": "relationship.description",
+      "similarity": 0.985,
+      "report_passages": []
+    },
+    "T1574.001": {
+      "name": "DLL",
+      "definition": "Adversaries may abuse dynamic-link library files (DLLs) in order to achieve persistence, escalate privileges, and evade defenses.",
+      "retrieval_evidence": "RustyBuer and the original Buer loader have been observed as a first-stage loader for additional payloads including Cobalt Strike and multiple ransomware...",
+      "via": "relationship",
+      "matched_chunk": 47,
+      "matched_field": "relationship.description",
+      "similarity": 0.985,
+      "report_passages": []
+    },
+    "T1560.001": {
+      "name": "Archive via Utility",
+      "definition": "Adversaries may use utilities to compress and/or encrypt collected data prior to exfiltration.",
+      "retrieval_evidence": "They can be decrypted by: Base64 decoding.",
+      "via": "relationship",
+      "matched_chunk": 31,
+      "matched_field": "relationship.description",
+      "similarity": 0.974,
+      "report_passages": []
+    },
+    "T1140": {
+      "name": "Deobfuscate/Decode Files or Information",
+      "definition": "Adversaries may use Obfuscated Files or Information to hide artifacts of an intrusion from analysis.",
+      "retrieval_evidence": "They can be decrypted by: Base64 decoding.",
+      "via": "relationship",
+      "matched_chunk": 31,
+      "matched_field": "relationship.description",
+      "similarity": 0.97,
+      "report_passages": []
+    },
+    "T1008": {
+      "name": "Fallback Channels",
+      "definition": "Adversaries may use fallback or alternate communication channels if the primary channel is compromised or inaccessible in order to maintain reliable command and control and to avoid data transfer...",
+      "retrieval_evidence": "The malware authors have programmed it in a way that it should maintain compatibility with existing Buer backend C2 servers and panels.",
+      "via": "relationship",
+      "matched_chunk": 23,
+      "matched_field": "relationship.description",
+      "similarity": 0.965,
+      "report_passages": []
+    },
+    "T1027.002": {
+      "name": "Software Packing",
+      "definition": "Adversaries may perform software packing or virtual machine software protection to conceal their code. Software packing is a method of compressing or encrypting an executable.",
+      "retrieval_evidence": "Rewriting the malware in Rust can enable the threat actor to evade existing Buer detections that are based on features of the malware written in C.",
+      "via": "relationship",
+      "matched_chunk": 22,
+      "matched_field": "relationship.description",
+      "similarity": 0.961,
+      "report_passages": []
+    },
+    "T1005": {
+      "name": "Data from Local System",
+      "definition": "Adversaries may search local system sources, such as file systems, configuration files, local databases, virtual machine files, or process memory, to find files of interest and sensitive data prior...",
+      "retrieval_evidence": "Checks locale to make sure the malware is not running in specific countries (Figure 8).",
+      "via": "relationship",
+      "matched_chunk": 25,
+      "matched_field": "relationship.description",
+      "similarity": 0.952,
+      "report_passages": []
+    },
+    "T1569.002": {
+      "name": "Service Execution",
+      "definition": "Adversaries may abuse the Windows service control manager to execute malicious commands or payloads.",
+      "retrieval_evidence": "This is known as “access-as-a-service.”",
+      "via": "relationship",
+      "matched_chunk": 8,
+      "matched_field": "relationship.description",
+      "similarity": 0.942,
+      "report_passages": []
+    },
+    "T1082": {
+      "name": "System Information Discovery",
+      "definition": "An adversary may attempt to get detailed information about the operating system and hardware, including version, patches, hotfixes, service packs, and architecture.",
+      "retrieval_evidence": "...data consisting of: Bot ID (SHA-256 hex digest of various system parameters such as hardware profile GUID and name, computer name, volume serial number, and...",
+      "via": "relationship",
+      "matched_chunk": 33,
+      "matched_field": "relationship.description",
+      "similarity": 0.935,
+      "report_passages": []
+    },
+    "T1007": {
+      "name": "System Service Discovery",
+      "definition": "Adversaries may try to gather information about registered local system services.",
+      "retrieval_evidence": "This is known as “access-as-a-service.”",
+      "via": "relationship",
+      "matched_chunk": 8,
+      "matched_field": "relationship.description",
+      "similarity": 0.924,
+      "report_passages": []
+    },
+    "T1027.013": {
+      "name": "Encrypted/Encoded File",
+      "definition": "Adversaries may encrypt or encode files to obfuscate strings, bytes, and other specific patterns to impede detection.",
+      "retrieval_evidence": "They can be decrypted by: Base64 decoding.",
+      "via": "relationship",
+      "matched_chunk": 31,
+      "matched_field": "relationship.description",
+      "similarity": 0.922,
+      "report_passages": []
+    },
+    "T1027.005": {
+      "name": "Indicator Removal from Tools",
+      "definition": "Adversaries may remove indicators from tools if they believe their malicious tool was detected, quarantined, or otherwise curtailed.",
+      "retrieval_evidence": "...attempting to appear more legitimate, suggest threat actors leveraging RustyBuer are evolving techniques in multiple ways to both evade detection and attempt to...",
+      "via": "relationship",
+      "matched_chunk": 11,
+      "matched_field": "relationship.description",
+      "similarity": 0.92,
+      "report_passages": []
+    },
+    "T1550.002": {
+      "name": "Pass the Hash",
+      "definition": "Adversaries may “pass the hash” using stolen password hashes to move laterally within an environment, bypassing normal system access controls.",
+      "retrieval_evidence": "An SHA-256 hash of its own executable image.",
+      "via": "relationship",
+      "matched_chunk": 34,
+      "matched_field": "relationship.description",
+      "similarity": 0.863,
+      "report_passages": []
+    },
+    "T1027.010": {
+      "name": "Command Obfuscation",
+      "definition": "Adversaries may obfuscate content during command execution to impede detection.",
+      "retrieval_evidence": "It is unusual to see common malware written in a completely different way.",
+      "via": "relationship",
+      "matched_chunk": 5,
+      "matched_field": "relationship.description",
+      "similarity": 0.855,
+      "report_passages": []
+    },
+    "T1041": {
+      "name": "Exfiltration Over C2 Channel",
+      "definition": "Adversaries may steal data by exfiltrating it over an existing command and control channel.",
+      "retrieval_evidence": "The C2 functions are handled via HTTP(S) POST requests.",
+      "via": "relationship",
+      "matched_chunk": 27,
+      "matched_field": "relationship.description",
+      "similarity": 0.831,
+      "report_passages": []
+    },
+    "T1053.005": {
+      "name": "Scheduled Task",
+      "definition": "Adversaries may abuse the Windows Task Scheduler to perform task scheduling for initial or recurring execution of malicious code. There are multiple ways to access the Task Scheduler in Windows.",
+      "retrieval_evidence": "Once RustyBuer is dropped, it establishes persistence by using a shortcut (.LNK) file which runs at startup.",
+      "via": "relationship",
+      "matched_chunk": 14,
+      "matched_field": "relationship.description",
+      "similarity": 0.793,
+      "report_passages": []
+    },
+    "T1553.002": {
+      "name": "Code Signing",
+      "definition": "Adversaries may create, acquire, or steal code signing materials to sign their malware or tools.",
+      "retrieval_evidence": "...existing since 2019, the new variant of Buer loader malware suggests threat actors continue to modify their payloads in a likely attempt to evade detection.",
+      "via": "relationship",
+      "matched_chunk": 46,
+      "matched_field": "relationship.description",
+      "similarity": 0.789,
+      "report_passages": []
+    },
+    "T1074.001": {
+      "name": "Local Data Staging",
+      "definition": "Adversaries may stage collected data in a central location or directory on the local system prior to Exfiltration.",
+      "retrieval_evidence": "RC4 decryption (the key used in the analyzed samples was “kpM5WOtfo”).",
+      "via": "relationship",
+      "matched_chunk": 32,
+      "matched_field": "relationship.description",
+      "similarity": 0.738,
+      "report_passages": []
+    },
+    "T1036.004": {
+      "name": "Masquerade Task or Service",
+      "definition": "Adversaries may attempt to manipulate the name of a task or service to make it appear legitimate or benign.",
+      "retrieval_evidence": "Both the Rust and C versions of the malware followed this same pattern including: OfficeVerifySign.exe...",
+      "via": "relationship",
+      "matched_chunk": 15,
+      "matched_field": "relationship.description",
+      "similarity": 0.731,
+      "report_passages": []
+    },
+    "T1055.012": {
+      "name": "Process Hollowing",
+      "definition": "Adversaries may inject malicious code into suspended and hollowed processes in order to evade process-based defenses.",
+      "retrieval_evidence": "Proofpoint researchers observed RustyBuer distributing Cobalt Strike Beacon as a second-stage payload in some instances, like previous Buer campaigns.",
+      "via": "relationship",
+      "matched_chunk": 17,
+      "matched_field": "relationship.description",
+      "similarity": 0.638,
+      "report_passages": []
+    },
+    "T1680": {
+      "name": "Local Storage Discovery",
+      "definition": "Adversaries may enumerate local drives, disks, and/or volumes and their attributes like total or free space and volume serial number.",
+      "retrieval_evidence": "...Name]|1 It contains pipe-delimited data consisting of: Bot ID (SHA-256 hex digest of various system parameters such as hardware profile GUID and name, computer...",
+      "via": "relationship",
+      "matched_chunk": 33,
+      "matched_field": "relationship.description",
+      "similarity": 0.632,
+      "report_passages": []
+    },
+    "T1112": {
+      "name": "Modify Registry",
+      "definition": "Adversaries may interact with the Windows Registry as part of a variety of other techniques to aid in defense evasion, persistence, and execution.",
+      "retrieval_evidence": "(Microsoft, for example, is increasingly using it in its products and joined the Rust Foundation in February 2021.)",
+      "via": "relationship",
+      "matched_chunk": 22,
+      "matched_field": "relationship.description",
+      "similarity": 0.625,
+      "report_passages": []
+    },
+    "T1001": {
+      "name": "Data Obfuscation",
+      "definition": "Adversaries may obfuscate command and control traffic to make it more difficult to detect.",
+      "retrieval_evidence": "The POST request contains both pseudorandom characters and encrypted information about the compromised system.",
+      "via": "relationship",
+      "matched_chunk": 28,
+      "matched_field": "relationship.description",
+      "similarity": 0.624,
+      "report_passages": []
+    },
+    "T1055.001": {
+      "name": "Dynamic-link Library Injection",
+      "definition": "Adversaries may inject dynamic-link libraries (DLLs) into processes in order to evade process-based defenses as well as possibly elevate privileges.",
+      "retrieval_evidence": "Example Script execution:: rundll32.exe shell32.dll,ShellExec_RunDLL C:\\ProgramData\\OfficeSignCheck.exe",
+      "via": "relationship",
+      "matched_chunk": 13,
+      "matched_field": "relationship.description",
+      "similarity": 0.59,
+      "report_passages": []
+    },
+    "T1562": {
+      "name": "Impair Defenses",
+      "definition": "Adversaries may maliciously modify components of a victim environment in order to hinder or disable defensive mechanisms.",
+      "retrieval_evidence": "(Microsoft, for example, is increasingly using it in its products and joined the Rust Foundation in February 2021.)",
+      "via": "relationship",
+      "matched_chunk": 22,
+      "matched_field": "relationship.description",
+      "similarity": 0.541,
+      "report_passages": []
+    }
+  },
+  "raw_supported": 35,
+  "accepted_supported": 25,
+  "batch_stats": {
+    "batch_size": 5,
+    "batch_count": 11,
+    "batches": [
+      {
+        "batch": 1,
+        "candidate_ids": [
+          "T1587.001",
+          "T1588.001",
+          "T1583.001",
+          "T1584.001",
+          "T1132.002"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 2,
+        "candidate_ids": [
+          "T1087.002",
+          "T1132.001",
+          "T1129",
+          "T1047",
+          "T1674"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 3,
+        "candidate_ids": [
+          "T1569.003",
+          "T1221",
+          "T1592.002",
+          "T1037.001",
+          "T1059.003"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 4,
+        "candidate_ids": [
+          "T1070.010",
+          "T1497.001",
+          "T1592.001",
+          "T1547.012",
+          "T1218.011"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 5,
+        "candidate_ids": [
+          "T1204.002",
+          "T1071.001",
+          "T1547.001",
+          "T1566",
+          "T1588.002"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 6,
+        "candidate_ids": [
+          "T1547.009",
+          "T1566.001",
+          "T1036",
+          "T1566.002",
+          "T1105"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 7,
+        "candidate_ids": [
+          "T1562.001",
+          "T1574.001",
+          "T1560.001",
+          "T1140",
+          "T1008"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 8,
+        "candidate_ids": [
+          "T1027.002",
+          "T1005",
+          "T1569.002",
+          "T1082",
+          "T1007"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 9,
+        "candidate_ids": [
+          "T1027.013",
+          "T1027.005",
+          "T1550.002",
+          "T1027.010",
+          "T1041"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 10,
+        "candidate_ids": [
+          "T1053.005",
+          "T1553.002",
+          "T1074.001",
+          "T1036.004",
+          "T1055.012"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 11,
+        "candidate_ids": [
+          "T1680",
+          "T1112",
+          "T1001",
+          "T1055.001",
+          "T1562"
+        ],
+        "attempts": 1,
+        "issues": []
+      }
+    ]
+  }
+}

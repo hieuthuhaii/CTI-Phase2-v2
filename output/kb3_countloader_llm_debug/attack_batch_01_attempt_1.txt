@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1620",
+      "evidence": "The injected shellcode unpacks the final payload directly in memory.",
+      "shows": "Reflective code loading into a process",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1027.011",
+      "evidence": "fileless-storage-s3[.]cc | globalsnn1-new[.]cc",
+      "shows": "Storing data in fileless formats",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1587.001",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1588.001",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1583.004",
+      "evidence": "A handshake process is performed to verify connectivity with the server.",
+      "shows": "Performing a handshake with a server",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1005",
+      "evidence": "Emotet infection does not stop at the initially affected endpoint. It may spread to other connected computers in the network.",
+      "shows": "search local system sources to find files of interest and sensitive data",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1027",
+      "evidence": "Emotet downloads and executes multiple files that are not initially visible unless it successfully connects to its C&C server.",
+      "shows": "attempt to make an executable or file difficult to discover or analyze by encrypting, encoding, or otherwise obfuscating its contents on the system or in transit",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1574.001",
+      "evidence": "In this campaign, however, it downloaded Emotet, which served as a loader for another malware.",
+      "shows": "abuse dynamic-link library files (DLLs) in order to achieve persistence, escalate privileges, and evade defenses",
+      "supported": true,
+      "used_by": "Emotet"
+    },
+    {
+      "technique_id": "T1007",
+      "evidence": "Based on the RCA, the malicious document file was opened in Microsoft Word and was downloaded via Google Chrome.",
+      "shows": "try to gather information about registered local system services",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1518.001",
+      "evidence": "They are also able to properly utilize and maximize advanced endpoint detection and response (EDR) tools to swiftly and accurately analyze threats and their...",
+      "shows": "attempt to get a listing of security software, configurations, defensive tools, and sensors that are installed on a system or in a cloud environment",
+      "supported": false,
+      "used_by": ""
+    }
+  ]
+}

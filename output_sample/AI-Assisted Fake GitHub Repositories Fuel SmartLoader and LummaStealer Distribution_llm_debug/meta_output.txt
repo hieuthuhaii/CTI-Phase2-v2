@@ -1,0 +1,43 @@
+{
+  "report_name": "AI-Assisted Fake GitHub Repositories Fuel SmartLoader and LummaStealer Distribution",
+  "malware": [
+    {
+      "name": "SmartLoader",
+      "is_family": false
+    },
+    {
+      "name": "Lumma Stealer",
+      "is_family": false
+    }
+  ],
+  "threat_actors": [
+    "Water Kurita"
+  ],
+  "campaigns": [],
+  "iocs": [
+    {
+      "value": "Research.com",
+      "belongs_to": "SmartLoader",
+      "evidence": "During its routine execution, the loader delivers the LummaStealer malware as its final payload. It retrieves a file from GitHub, saving it as search.exe, which then executes LummaStealer. This executable drops the necessary files and runs an encrypted AutoIt script hidden within Excel files."
+    },
+    {
+      "value": "pasteflawwed.world",
+      "belongs_to": "LummaStealer",
+      "evidence": "Finally, LummaStealer reaches out to its C&C) server at pasteflawwed[.]world. This communication channel is used to exfiltrate logs and other sensitive information harvested from the infected system."
+    }
+  ],
+  "links": [
+    {
+      "source": "SmartLoader",
+      "relationship": "delivers",
+      "target": "LummaStealer",
+      "evidence": "During its routine execution, the loader delivers the LummaStealer malware as its final payload. It retrieves a file from GitHub, saving it as search.exe, which then executes LummaStealer."
+    },
+    {
+      "source": "Water Kurita",
+      "relationship": "attributed-to",
+      "target": "LummaStealer",
+      "evidence": "Cybercriminals are adapting from using GitHub file attachments to creating entire repositories, incorporating social engineering tactics and AI-assisted deception. The Trend Micro Threat Hunting team identified an ongoing campaign that uses these repositories to deploy SmartLoader, which is then subsequently used to deliver other malware such as Lumma Stealer, an information stealer being distributed via the Malware-as-a-Service (MaaS) model by its creators (which we track as Water Kurita)."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1070.004",
+      "evidence": "The script then attempts to delete its own file in case it was executed locally.",
+      "shows": "File Deletion",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1059.003",
+      "evidence": "Finally, the malware gets commands from the C2 server, which is then executed on the compromised system.",
+      "shows": "Windows Command Shell",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1105",
+      "evidence": "Wait for the C2 server to issue commands to download and execute payloads.",
+      "shows": "Ingress Tool Transfer",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1562.001",
+      "evidence": "Before performing the injection, the script disables AMSI (Antimalware Scan Interface) using script from GitHub – S3cur3Th1sSh1t/Amsi-Bypass-Powershell.",
+      "shows": "Disable or Modify Tools",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1204.002",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    }
+  ]
+}

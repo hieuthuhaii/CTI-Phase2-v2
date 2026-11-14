@@ -1,0 +1,137 @@
+{
+  "report_id": "S09",
+  "source_file": "sample_loader/URSNIF, EMOTET, DRIDEX and BitPaymer Linked by Loader.txt",
+  "title": "Shared loader of URSNIF, EMOTET, DRIDEX and BitPaymer (Trend Micro)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "Short report; most behaviours are family background.",
+  "strict_gt": [
+    {
+      "technique_id": "T1140",
+      "name": "Deobfuscate/Decode Files or Information",
+      "evidence": [
+        {
+          "text": "the four payload decryption procedures were identical in data structures’ overview on the way they decrypted the actual PE payloads",
+          "source_lines": [
+            13
+          ]
+        }
+      ],
+      "reason": "Loaders decrypt the PE payload."
+    },
+    {
+      "technique_id": "T1027.002",
+      "name": "Obfuscated Files or Information: Software Packing",
+      "evidence": [
+        {
+          "text": "the first figure of the disassembled PE packers had small differences",
+          "source_lines": [
+            13
+          ]
+        }
+      ],
+      "reason": "Payloads are packed."
+    },
+    {
+      "technique_id": "T1056.001",
+      "name": "Input Capture: Keylogging",
+      "evidence": [
+        {
+          "text": "features a keylogger",
+          "source_lines": [
+            6
+          ]
+        }
+      ],
+      "reason": "URSNIF keylogger."
+    },
+    {
+      "technique_id": "T1555.003",
+      "name": "Credentials from Password Stores: Credentials from Web Browsers",
+      "evidence": [
+        {
+          "text": "steals credentials stored in browsers and applications",
+          "source_lines": [
+            6
+          ]
+        }
+      ],
+      "reason": "Browser credential theft."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1185",
+      "name": "Browser Session Hijacking",
+      "evidence": [
+        {
+          "text": "through malicious attachments and HTML injections",
+          "source_lines": [
+            8
+          ]
+        }
+      ],
+      "reason": "Web injects implied by 'HTML injections'."
+    },
+    {
+      "technique_id": "T1566.001",
+      "name": "Phishing: Spearphishing Attachment",
+      "evidence": [
+        {
+          "text": "through malicious attachments and HTML injections",
+          "source_lines": [
+            8
+          ]
+        }
+      ],
+      "reason": "Malicious attachments; phishing not described."
+    },
+    {
+      "technique_id": "T1021.001",
+      "name": "Remote Services: Remote Desktop Protocol",
+      "evidence": [
+        {
+          "text": "via remote desktop protocol and other email-related techniques",
+          "source_lines": [
+            12
+          ]
+        }
+      ],
+      "reason": "RDP mentioned as access vector without detail."
+    },
+    {
+      "technique_id": "T1486",
+      "name": "Data Encrypted for Impact",
+      "evidence": [
+        {
+          "text": "momentarily shutting down routine services for a high ransom",
+          "source_lines": [
+            12
+          ]
+        }
+      ],
+      "reason": "Ransomware; encryption not described."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "not only was DRIDEX dropping BitPaymer",
+          "source_lines": [
+            12
+          ]
+        }
+      ],
+      "reason": "Payload delivery between families."
+    }
+  ]
+}

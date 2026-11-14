@@ -1,0 +1,2595 @@
+
+============================================================================
+CTI PHASE-2 NORMALIZATION / VALIDATION / REPAIR PIPELINE
+============================================================================
+Reports           : 1
+Output            : H:\CTI-Phase2-v2\output
+Schema            : H:\CTI-Phase2-v2\schemas\stix_lite_schema.json
+ATT&CK            : H:\CTI-Phase2-v2\enterprise-attack-18.1.json
+Profile           : final (rag=multigran, reranker=BAAI/bge-reranker-base)
+RAG top_k         : 3
+stix2 mode        : thesis-compatible allow_custom=True
+Repair            : deterministic only
+
+============================================================================
+PROCESSING: kb3_countloader.txt
+============================================================================
+
+[1] Loading CTI report...
+[OK] Characters: 13974
+
+[2] Extracting entities...
+{
+  "domains": [
+    "www.mcafee.com",
+    "hell1-kitty.cc",
+    "hell10-kitty.cc",
+    "memory-scanner.cc",
+    "alphazero1-endscape.cc",
+    "api-microservice-us1.com",
+    "bucket-aws-s1.com",
+    "bucket-aws-s2.com",
+    "fileless-storage-s3.cc",
+    "globalsnn1-new.cc",
+    "globalsnn2-new.cc",
+    "globalsnn3-new.cc",
+    "handle-me-sv1.com",
+    "hardware-office.cc",
+    "health-smooth-eu1.com",
+    "health-smooth-eu2.com",
+    "health-smooth-eu3.com",
+    "holiday-updateservice.com",
+    "memory-protection-layer1.cc",
+    "memory-protection-layer2.cc",
+    "microservice-update-s1-bucket.cc",
+    "microservice-update-s2-bucket.cc",
+    "my-smart-house1.com",
+    "polystore9-servicebucket.cc",
+    "s3-updatehub.cc",
+    "edr-security-bucket1.cc"
+  ],
+  "ips": [],
+  "urls": [
+    "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/",
+    "https://memory-scanner.cc/Presentation.pdf",
+    "https://memory-scanner.cc/",
+    "https://hell1-kitty.cc/update1_usb_usb_usb.VOcx4wEV8",
+    "https://hell1-kitty.cc/gamecenter.fileManager",
+    "https://hardware-office.cc/foundation.halflife",
+    "https://edr-security-bucket1.cc/"
+  ],
+  "hashes": {
+    "md5": [],
+    "sha1": [],
+    "sha256": [
+      "5f9ff671955a6d551595f9838aed063c496da5039be0d222fe84f96cb3e1d32a",
+      "3c278499c5e3ced3bf1a6a7287808c5267075f1dec0aa5c7be2c4c444f33f2bc",
+      "c68e436d4cb984db026210806f50d0c81eec5f6e4860197dab91fab6f31ef796",
+      "e2faad8111e7d47349cbc549b85e62231b8678057906bc813aad7242fa95ae63",
+      "e5e1d8ec4cd109df290752ee3d4b2cbc9de6df4360e9983548f1bc6b1d088540",
+      "10593dbe9edfde7943fdaadd7882f190216b2f6502667daf701088a6e810deaf",
+      "0a69a9cc75d65774e5eb90a4a739bd4335d33b176dc4923acb691bd45af66bdf",
+      "27c6a6bda2c0ef3ecb78dad9c6bb7c3abaf2e32b3ad96f372a0102c0c9c0f08d",
+      "2cd449f1bb24f05d2e240812a74bd62f2583bbbe4d0ccc9ae5736240e29a0068",
+      "30dcd5c71beb76d2f8df768d5fd9e9145cb8fbbfc951a63b969d26d3b64002b9",
+      "dd4c7f5aae404816cf447b8090b620c1a1971a35c6791116aa3f871f00ae011b",
+      "42a1fc74334c9a3b8720c79df55f84c7398bd31609eb10581e8c7155835498e3",
+      "9c0d334aac5a6f66016dc5ce8df75c46d519a4e6d16c68cf2b1405c81189186d",
+      "44f6313e9542c0d51937a70160fe4137012905d8c79ad27ccc0021788ecfaa4e",
+      "cbdfb46b9265a3dfb3bc6b0aade472dde28b1660dbd3ded3b67b1530b4497cca",
+      "4a5e1d6ee1217e1fbacf54fc6017fbf9d24a25078266b02358d56a9c7437ceb7",
+      "05becb67d8bf1e49fcfccb0d346b82368a2b1c2bf07316078c364c7b020154de",
+      "44daa1b68737b55a711963eec211c7c018bcba4cb6d68c286a4b45ea781a7d73",
+      "dc602cb53a9c24abfcdaadf0ca8256b5fb5cac6d91d20ed8431bdaaf51c0cafe"
+    ]
+  },
+  "registry_keys": [],
+  "file_names": [
+    "mshta.exe",
+    "systeminfo.exe",
+    "mshata.exe"
+  ],
+  "defanged_forms": {
+    "hell1-kitty.cc": [
+      "hell1-kitty[.]cc"
+    ],
+    "hell10-kitty.cc": [
+      "hell10-kitty[.]cc"
+    ],
+    "memory-scanner.cc": [
+      "memory-scanner[.]cc"
+    ],
+    "alphazero1-endscape.cc": [
+      "alphazero1-endscape[.]cc"
+    ],
+    "api-microservice-us1.com": [
+      "api-microservice-us1[.]com"
+    ],
+    "bucket-aws-s1.com": [
+      "bucket-aws-s1[.]com"
+    ],
+    "bucket-aws-s2.com": [
+      "bucket-aws-s2[.]com"
+    ],
+    "fileless-storage-s3.cc": [
+      "fileless-storage-s3[.]cc"
+    ],
+    "globalsnn1-new.cc": [
+      "globalsnn1-new[.]cc"
+    ],
+    "globalsnn2-new.cc": [
+      "globalsnn2-new[.]cc"
+    ],
+    "globalsnn3-new.cc": [
+      "globalsnn3-new[.]cc"
+    ],
+    "handle-me-sv1.com": [
+      "handle-me-sv1[.]com"
+    ],
+    "hardware-office.cc": [
+      "hardware-office[.]cc"
+    ],
+    "health-smooth-eu1.com": [
+      "health-smooth-eu1[.]com"
+    ],
+    "health-smooth-eu2.com": [
+      "health-smooth-eu2[.]com"
+    ],
+    "health-smooth-eu3.com": [
+      "health-smooth-eu3[.]com"
+    ],
+    "holiday-updateservice.com": [
+      "holiday-updateservice[.]com"
+    ],
+    "memory-protection-layer1.cc": [
+      "memory-protection-layer1[.]cc"
+    ],
+    "memory-protection-layer2.cc": [
+      "memory-protection-layer2[.]cc"
+    ],
+    "microservice-update-s1-bucket.cc": [
+      "microservice-update-s1-bucket[.]cc"
+    ],
+    "microservice-update-s2-bucket.cc": [
+      "microservice-update-s2-bucket[.]cc"
+    ],
+    "my-smart-house1.com": [
+      "my-smart-house1[.]com"
+    ],
+    "polystore9-servicebucket.cc": [
+      "polystore9-servicebucket[.]cc"
+    ],
+    "s3-updatehub.cc": [
+      "s3-updatehub[.]cc"
+    ],
+    "edr-security-bucket1.cc": [
+      "edr-security-bucket1[.]cc"
+    ],
+    "https://memory-scanner.cc/presentation.pdf": [
+      "https://memory-scanner[.]cc/Presentation[.]pdf"
+    ],
+    "https://memory-scanner.cc/": [
+      "https://memory-scanner[.]cc/"
+    ],
+    "https://hell1-kitty.cc/update1_usb_usb_usb.vocx4wev8": [
+      "https://hell1-kitty[.]cc/update1_usb_usb_usb[.]VOcx4wEV8"
+    ],
+    "https://hell1-kitty.cc/gamecenter.filemanager": [
+      "https://hell1-kitty[.]cc/gamecenter[.]fileManager"
+    ],
+    "https://hardware-office.cc/foundation.halflife": [
+      "https://hardware-office[.]cc/foundation[.]halflife"
+    ],
+    "https://edr-security-bucket1.cc/": [
+      "https://edr-security-bucket1[.]cc/"
+    ]
+  }
+}
+
+[3] Retrieving MITRE ATT&CK context (top_k=3)...
+[RAG] Loading embedding model...
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 2018.97it/s]
+[RERANK] Loading cross-encoder: BAAI/bge-reranker-base
+[RAG] Loading Chroma DB...
+[RAG] Loading original MITRE ATT&CK objects...
+[RAG] Ready.
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:  11%|█▏        | 23/201 [00:00<00:00, 218.19it/s]Loading weights:  22%|██▏       | 45/201 [00:00<00:01, 139.32it/s]Loading weights:  30%|███       | 61/201 [00:00<00:01, 133.59it/s]Loading weights:  39%|███▉      | 79/201 [00:00<00:00, 143.40it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 348.22it/s]
+
+========== RAG CONTEXT ==========
+[RAG GROUNDING RULES]
+ATT&CK entries below are retrieval CANDIDATES; similarity is not evidence.
+Create an attack-pattern only if the ORIGINAL CTI REPORT itself shows the behaviour. Never create threat actors, malware, tools or campaigns from this context.
+via=direct: the report text matched the technique's own definition. via=relationship: it matched an ATT&CK procedure example that uses the technique (weaker, contextual). source_name is masked on purpose.
+
+[ATTACK PATTERNS]
+{"type":"attack-pattern","technique_id":"T1620","name":"Reflective Code Loading","via":"direct","matched_chunk":22,"matched_field":"description","similarity":0.982,"evidence":"Shellcode Execution: The injected shellcode unpacks the final payload directly in memory.","definition":"Adversaries may reflectively load code into a process in order to conceal the execution of malicious payloads."}
+{"type":"attack-pattern","technique_id":"T1027.011","name":"Fileless Storage","via":"direct","matched_chunk":56,"matched_field":"name","similarity":0.968,"evidence":"| | fileless-storage-s3[.]cc | | | globalsnn1-new[.]cc |","definition":"Adversaries may store data in \"fileless\" formats to conceal malicious activity from defenses. Fileless storage can be broadly defined as any format other than a file."}
+{"type":"attack-pattern","technique_id":"T1587.001","name":"Malware","via":"direct","matched_chunk":6,"matched_field":"name","similarity":0.962,"evidence":"Sinkholing: Sinkholing is a defensive technique in which researchers take control of malicious domains or infrastructure used by malware.","definition":"Adversaries may develop malware and malware components that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1588.001","name":"Malware","via":"direct","matched_chunk":6,"matched_field":"name","similarity":0.962,"evidence":"Sinkholing: Sinkholing is a defensive technique in which researchers take control of malicious domains or infrastructure used by malware.","definition":"Adversaries may buy, steal, or download malware that can be used during targeting. Malicious software can include payloads, droppers, post-compromise tools, backdoors, packers, and C2 protocols."}
+{"type":"attack-pattern","technique_id":"T1583.004","name":"Server","via":"direct","matched_chunk":28,"matched_field":"name","similarity":0.954,"evidence":"A handshake process is performed to verify connectivity with the server.","definition":"Adversaries may buy, lease, rent, or obtain physical servers that can be used during targeting. Use of servers allows an adversary to stage, launch, and execute an operation."}
+{"type":"attack-pattern","technique_id":"T1584.004","name":"Server","via":"direct","matched_chunk":28,"matched_field":"name","similarity":0.954,"evidence":"A handshake process is performed to verify connectivity with the server.","definition":"Adversaries may compromise third-party servers that can be used during targeting. Use of servers allows an adversary to stage, launch, and execute an operation."}
+{"type":"attack-pattern","technique_id":"T1027.010","name":"Command Obfuscation","via":"both","matched_chunk":24,"matched_field":"description","similarity":0.952,"evidence":"...an unusual obfuscation technique, where the variable names are crafted to resemble the highlighted pattern, making the script harder to read and analyze.","definition":"Adversaries may obfuscate content during command execution to impede detection."}
+{"type":"attack-pattern","technique_id":"T1055","name":"Process Injection","via":"both","matched_chunk":22,"matched_field":"name","similarity":0.843,"evidence":"Final Payload: The final payload is executed under the process systeminfo.exe.","definition":"Adversaries may inject code into processes in order to evade process-based defenses as well as possibly elevate privileges."}
+{"type":"attack-pattern","technique_id":"T1584.001","name":"Domains","via":"direct","matched_chunk":53,"matched_field":"name","similarity":0.718,"evidence":"| | e5e1d8ec4cd109df290752ee3d4b2cbc9de6df4360e9983548f1bc6b1d088540 | | CountLoader C2 Domains | hell1-kitty[.]cc |","definition":"Adversaries may hijack domains and/or subdomains that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1059.007","name":"JavaScript","via":"both","matched_chunk":21,"matched_field":"tactics","similarity":0.578,"evidence":"This script decrypts and launches the next stage.","definition":"Adversaries may abuse various implementations of JavaScript for execution."}
+{"type":"attack-pattern","technique_id":"T1221","name":"Template Injection","via":"direct","matched_chunk":71,"matched_field":"name","similarity":0.536,"evidence":"| injector | 05becb67d8bf1e49fcfccb0d346b82368a2b1c2bf07316078c364c7b020154de | | shellcode | 44daa1b68737b55a711963eec211c7c018bcba4cb6d68c286a4b45ea781a7d73 |","definition":"Adversaries may create or modify references in user document templates to conceal malicious code or force authentication attempts."}
+{"type":"attack-pattern","technique_id":"T1053.005","name":"Scheduled Task","via":"relationship","matched_chunk":31,"matched_field":"relationship.description","similarity":1.0,"evidence":"To maintain persistence on the infected system, the malware creates a scheduled task if one does not already exist.","definition":"Adversaries may abuse the Windows Task Scheduler to perform task scheduling for initial or recurring execution of malicious code. There are multiple ways to access the Task Scheduler in Windows."}
+{"type":"attack-pattern","technique_id":"T1218.005","name":"Mshta","via":"relationship","matched_chunk":17,"matched_field":"relationship.description","similarity":1.0,"evidence":"The loader is executed using mshta.exe, a legitimate Windows utility often abused by malware to run scripts.","definition":"Adversaries may abuse mshta.exe to proxy execution of malicious .hta files and Javascript or VBScript through a trusted Windows utility."}
+{"type":"attack-pattern","technique_id":"T1565.002","name":"Transmitted Data Manipulation","via":"relationship","matched_chunk":23,"matched_field":"relationship.description","similarity":1.0,"evidence":"...as a cryptocurrency clipper malware, which monitors clipboard activity and replaces copied cryptocurrency wallet addresses with attacker controlled addresses.","definition":"Adversaries may alter data en route to storage or other systems in order to manipulate external outcomes or hide activity, thus threatening the integrity of the data."}
+{"type":"attack-pattern","technique_id":"T1091","name":"Replication Through Removable Media","via":"relationship","matched_chunk":9,"matched_field":"relationship.description","similarity":1.0,"evidence":"The malware also spreads through USB drives, with approximately 9,000 infections attributed to removable media.","definition":"Adversaries may move onto systems, possibly those on disconnected or air-gapped networks, by copying malware to removable media and taking advantage of Autorun features when the media is inserted..."}
+{"type":"attack-pattern","technique_id":"T1115","name":"Clipboard Data","via":"relationship","matched_chunk":10,"matched_field":"relationship.description","similarity":0.999,"evidence":"The final payload deployed in this campaign is cryptocurrency clipper malware that hijacks clipboard data to redirect cryptocurrency transactions.","definition":"Adversaries may collect data stored in the clipboard from users copying information within or between applications."}
+{"type":"attack-pattern","technique_id":"T1059.001","name":"PowerShell","via":"relationship","matched_chunk":23,"matched_field":"relationship.description","similarity":0.999,"evidence":"Stage 1– Exe: The infection chain begins with the execution of a malicious EXE file, it immediately runs a PowerShell one-liner as shown in the below image.","definition":"Adversaries may abuse PowerShell commands and scripts for execution. PowerShell is a powerful interactive command-line interface and scripting environment included in the Windows operating system."}
+{"type":"attack-pattern","technique_id":"T1082","name":"System Information Discovery","via":"relationship","matched_chunk":32,"matched_field":"relationship.description","similarity":0.999,"evidence":"The get_jwt_token function sends system information about the infected host to the server.","definition":"An adversary may attempt to get detailed information about the operating system and hardware, including version, patches, hotfixes, service packs, and architecture."}
+{"type":"attack-pattern","technique_id":"T1573","name":"Encrypted Channel","via":"relationship","matched_chunk":4,"matched_field":"relationship.description","similarity":0.999,"evidence":"The attackers employ a custom encrypted communication protocol to interact with their C2 servers.","definition":"Adversaries may employ an encryption algorithm to conceal command and control traffic rather than relying on any inherent protections provided by a communication protocol."}
+{"type":"attack-pattern","technique_id":"T1140","name":"Deobfuscate/Decode Files or Information","via":"relationship","matched_chunk":4,"matched_field":"relationship.description","similarity":0.999,"evidence":"The infection process relies on several layers of loaders, including PowerShell scripts, obfuscated JavaScript executed through mshta.exe, and in memory...","definition":"Adversaries may use Obfuscated Files or Information to hide artifacts of an intrusion from analysis."}
+{"type":"attack-pattern","technique_id":"T1070.004","name":"File Deletion","via":"relationship","matched_chunk":26,"matched_field":"relationship.description","similarity":0.999,"evidence":"The script then attempts to delete its own file in case it was executed locally.","definition":"Adversaries may delete files left behind by the actions of their intrusion activity."}
+{"type":"attack-pattern","technique_id":"T1059.003","name":"Windows Command Shell","via":"relationship","matched_chunk":33,"matched_field":"relationship.description","similarity":0.998,"evidence":"Finally, the malware gets commands from the C2 server, which is then executed on the compromised system.","definition":"Adversaries may abuse the Windows command shell for execution. The Windows command shell (cmd) is the primary command prompt on Windows systems."}
+{"type":"attack-pattern","technique_id":"T1105","name":"Ingress Tool Transfer","via":"relationship","matched_chunk":19,"matched_field":"relationship.description","similarity":0.998,"evidence":"Wait for the C2 server to issue commands to download and execute payloads.","definition":"Adversaries may transfer tools or other files from an external system into a compromised environment."}
+{"type":"attack-pattern","technique_id":"T1562.001","name":"Disable or Modify Tools","via":"relationship","matched_chunk":42,"matched_field":"relationship.description","similarity":0.998,"evidence":"Before performing the injection, the script disables AMSI (Antimalware Scan Interface) using script from GitHub – S3cur3Th1sSh1t/Amsi-Bypass-Powershell.","definition":"Adversaries may modify and/or disable security tools to avoid possible detection of their malware/tools and activities."}
+{"type":"attack-pattern","technique_id":"T1204.002","name":"Malicious File","via":"relationship","matched_chunk":35,"matched_field":"relationship.description","similarity":0.998,"evidence":"These shortcuts are crafted so that when a user opens them, the malware executes while simultaneously opening the original file to avoid suspicion.","definition":"An adversary may rely upon a user opening a malicious file in order to gain execution. Users may be subjected to social engineering to get them to open a file that will lead to code execution."}
+{"type":"attack-pattern","technique_id":"T1564.003","name":"Hidden Window","via":"relationship","matched_chunk":26,"matched_field":"relationship.description","similarity":0.998,"evidence":"It starts by hiding the mshta window to ensure that the malicious activity runs silently in the background without alerting the user.","definition":"Adversaries may use hidden windows to conceal malicious activity from the plain sight of users."}
+{"type":"attack-pattern","technique_id":"T1120","name":"Peripheral Device Discovery","via":"relationship","matched_chunk":9,"matched_field":"relationship.description","similarity":0.997,"evidence":"The malware also spreads through USB drives, with approximately 9,000 infections attributed to removable media.","definition":"Adversaries may attempt to gather information about attached peripheral devices and components connected to a computer system."}
+{"type":"attack-pattern","technique_id":"T1543.003","name":"Windows Service","via":"relationship","matched_chunk":18,"matched_field":"relationship.description","similarity":0.996,"evidence":"Establishes persistence by creating a scheduled task that runs every 30 minutes.","definition":"Adversaries may create or modify Windows services to repeatedly execute malicious payloads as part of persistence."}
+{"type":"attack-pattern","technique_id":"T1041","name":"Exfiltration Over C2 Channel","via":"relationship","matched_chunk":33,"matched_field":"relationship.description","similarity":0.996,"evidence":"Finally, the malware gets commands from the C2 server, which is then executed on the compromised system.","definition":"Adversaries may steal data by exfiltrating it over an existing command and control channel."}
+{"type":"attack-pattern","technique_id":"T1496.001","name":"Compute Hijacking","via":"relationship","matched_chunk":10,"matched_field":"relationship.description","similarity":0.992,"evidence":"The final payload deployed in this campaign is cryptocurrency clipper malware that hijacks clipboard data to redirect cryptocurrency transactions.","definition":"Adversaries may leverage the compute resources of co-opted systems to complete resource-intensive tasks, which may impact system and/or hosted service availability."}
+{"type":"attack-pattern","technique_id":"T1083","name":"File and Directory Discovery","via":"relationship","matched_chunk":36,"matched_field":"relationship.description","similarity":0.992,"evidence":"Targeted file types are exe , pdf , doc and docx.","definition":"Adversaries may enumerate files and directories or may search in specific locations of a host or network share for certain information within a file system."}
+{"type":"attack-pattern","technique_id":"T1071.001","name":"Web Protocols","via":"relationship","matched_chunk":45,"matched_field":"relationship.description","similarity":0.99,"evidence":"It starts by fetching the C2 server address, which it gets by a technique called EtherHiding, where the C2 server address is fetched from Ethereum blockchain.","definition":"Adversaries may communicate using application layer protocols associated with web traffic to avoid detection/network filtering by blending in with existing traffic."}
+{"type":"attack-pattern","technique_id":"T1569.002","name":"Service Execution","via":"relationship","matched_chunk":37,"matched_field":"relationship.description","similarity":0.988,"evidence":"...payload using powershell (taskType – 11) The CountLoader is capable of running many types of executable files, In this campaign, it deploys a separate execution...","definition":"Adversaries may abuse the Windows service control manager to execute malicious commands or payloads."}
+{"type":"attack-pattern","technique_id":"T1008","name":"Fallback Channels","via":"relationship","matched_chunk":8,"matched_field":"relationship.description","similarity":0.987,"evidence":"Researchers successfully sinkholed malware communication using a backup C2 domain, enabling visibility into the campaign’s infrastructure and infected hosts.","definition":"Adversaries may use fallback or alternate communication channels if the primary channel is compromised or inaccessible in order to maintain reliable command and control and to avoid data transfer..."}
+{"type":"attack-pattern","technique_id":"T1027.002","name":"Software Packing","via":"relationship","matched_chunk":44,"matched_field":"relationship.description","similarity":0.985,"evidence":"Final Payload: The payload observed in this campaign is a clipper malware.","definition":"Adversaries may perform software packing or virtual machine software protection to conceal their code. Software packing is a method of compressing or encrypting an executable."}
+{"type":"attack-pattern","technique_id":"T1583.001","name":"Domains","via":"relationship","matched_chunk":53,"matched_field":"relationship.description","similarity":0.98,"evidence":"| | e5e1d8ec4cd109df290752ee3d4b2cbc9de6df4360e9983548f1bc6b1d088540 | | CountLoader C2 Domains | hell1-kitty[.]cc |","definition":"Adversaries may acquire domains that can be used during targeting. Domain names are the human readable names used to represent one or more IP addresses."}
+{"type":"attack-pattern","technique_id":"T1568.002","name":"Domain Generation Algorithms","via":"relationship","matched_chunk":8,"matched_field":"relationship.description","similarity":0.963,"evidence":"Researchers successfully sinkholed malware communication using a backup C2 domain, enabling visibility into the campaign’s infrastructure and infected hosts.","definition":"Adversaries may make use of Domain Generation Algorithms (DGAs) to dynamically identify a destination domain for command and control traffic rather than relying on a list of static IP addresses or..."}
+{"type":"attack-pattern","technique_id":"T1559.001","name":"Component Object Model","via":"relationship","matched_chunk":39,"matched_field":"relationship.description","similarity":0.935,"evidence":"For persistence, it creates a scheduled task which executes “mshata.exe {domain}/{name}“ every 60 minutes.","definition":"Adversaries may use the Windows Component Object Model (COM) for local code execution."}
+{"type":"attack-pattern","technique_id":"T1090","name":"Proxy","via":"relationship","matched_chunk":6,"matched_field":"relationship.description","similarity":0.931,"evidence":"Sinkholing: Sinkholing is a defensive technique in which researchers take control of malicious domains or infrastructure used by malware.","definition":"Adversaries may use a connection proxy to direct network traffic between systems or act as an intermediary for network communications to a command and control server to avoid direct connections to..."}
+{"type":"attack-pattern","technique_id":"T1104","name":"Multi-Stage Channels","via":"relationship","matched_chunk":13,"matched_field":"relationship.description","similarity":0.917,"evidence":"Conclusion: CountLoader is a multistage malware loader that uses obfuscated JavaScript and trusted Windows utilities to deliver additional payloads.","definition":"Adversaries may create multiple stages for command and control that are employed under different conditions or for certain functions."}
+{"type":"attack-pattern","technique_id":"T1543.001","name":"Launch Agent","via":"relationship","matched_chunk":20,"matched_field":"relationship.description","similarity":0.896,"evidence":"The payload execution chain consists of several stages: Launcher: A secondary JavaScript component creates another scheduled task that runs every 60 minutes,...","definition":"Adversaries may create or modify launch agents to repeatedly execute malicious payloads as part of persistence."}
+{"type":"attack-pattern","technique_id":"T1027.013","name":"Encrypted/Encoded File","via":"relationship","matched_chunk":72,"matched_field":"relationship.description","similarity":0.868,"evidence":"| payload | dc602cb53a9c24abfcdaadf0ca8256b5fb5cac6d91d20ed8431bdaaf51c0cafe | | payload C2 | https://edr-security-bucket1[.]cc/ |","definition":"Adversaries may encrypt or encode files to obfuscate strings, bytes, and other specific patterns to impede detection."}
+{"type":"attack-pattern","technique_id":"T1560.001","name":"Archive via Utility","via":"relationship","matched_chunk":29,"matched_field":"relationship.description","similarity":0.834,"evidence":"Client to Server: text → (key+(base64encode(utf16le(xor(text, key))))).","definition":"Adversaries may use utilities to compress and/or encrypt collected data prior to exfiltration."}
+{"type":"attack-pattern","technique_id":"T1046","name":"Network Service Discovery","via":"relationship","matched_chunk":7,"matched_field":"relationship.description","similarity":0.774,"evidence":"This approach enables researchers to monitor infected hosts, collect telemetry, measure the scale and spread of a campaign.","definition":"Adversaries may attempt to get a listing of services running on remote hosts and local network infrastructure devices, including those that may be vulnerable to remote software exploitation."}
+{"type":"attack-pattern","technique_id":"T1005","name":"Data from Local System","via":"relationship","matched_chunk":7,"matched_field":"relationship.description","similarity":0.735,"evidence":"This approach enables researchers to monitor infected hosts, collect telemetry, measure the scale and spread of a campaign.","definition":"Adversaries may search local system sources, such as file systems, configuration files, local databases, virtual machine files, or process memory, to find files of interest and sensitive data prior..."}
+{"type":"attack-pattern","technique_id":"T1553.002","name":"Code Signing","via":"relationship","matched_chunk":3,"matched_field":"relationship.description","similarity":0.705,"evidence":"...McAfee Labs has recently uncovered a large scale CountLoader campaign that uses multiple layers of obfuscation and staged payload delivery to evade detection...","definition":"Adversaries may create, acquire, or steal code signing materials to sign their malware or tools."}
+{"type":"attack-pattern","technique_id":"T1069.002","name":"Domain Groups","via":"relationship","matched_chunk":53,"matched_field":"relationship.description","similarity":0.667,"evidence":"| | e5e1d8ec4cd109df290752ee3d4b2cbc9de6df4360e9983548f1bc6b1d088540 | | CountLoader C2 Domains | hell1-kitty[.]cc |","definition":"Adversaries may attempt to find domain-level groups and permission settings."}
+{"type":"attack-pattern","technique_id":"T1095","name":"Non-Application Layer Protocol","via":"relationship","matched_chunk":30,"matched_field":"relationship.description","similarity":0.594,"evidence":"If the handshake is successful, the corresponding domain is selected as the active C2 server, which is used for all subsequent communications.","definition":"Adversaries may use an OSI non-application layer protocol for communication between host and C2 server or among infected hosts within a network. The list of possible protocols is extensive."}
+
+[RELATIONSHIPS]
+[]
+
+[4] Generating INITIAL STIX draft...
+[EXTRACT] ATT&CK candidates=48 | batch_size=5 | batches=10
+[LLM] metadata extraction | prompt_chars=20771
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 20771 characters (~5193 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=247
+[OLLAMA] streaming... elapsed=60s | received_chars=373
+[OLLAMA] streaming... elapsed=90s | received_chars=478
+[OLLAMA] streaming... elapsed=120s | received_chars=605
+[OLLAMA] streaming... elapsed=151s | received_chars=708
+[OLLAMA] streaming... elapsed=181s | received_chars=839
+[OLLAMA] streaming... elapsed=211s | received_chars=946
+[OLLAMA] streaming... elapsed=241s | received_chars=1089
+[OLLAMA] streaming... elapsed=272s | received_chars=1193
+[OLLAMA] streaming... elapsed=302s | received_chars=1327
+[OLLAMA] streaming... elapsed=332s | received_chars=1494
+[OLLAMA] streaming... elapsed=362s | received_chars=1761
+[OLLAMA] streaming... elapsed=392s | received_chars=1999
+[OLLAMA] streaming... elapsed=423s | received_chars=2291
+[OLLAMA] streaming... elapsed=453s | received_chars=2520
+[OLLAMA] streaming... elapsed=483s | received_chars=2654
+[OLLAMA] streaming... elapsed=514s | received_chars=2762
+[OLLAMA] streaming... elapsed=544s | received_chars=2896
+[OLLAMA] streaming... elapsed=574s | received_chars=3006
+[OLLAMA] streaming... elapsed=604s | received_chars=3138
+[OLLAMA] streaming... elapsed=635s | received_chars=3238
+[OLLAMA] streaming... elapsed=665s | received_chars=3368
+[OLLAMA] streaming... elapsed=695s | received_chars=3472
+[OLLAMA] streaming... elapsed=726s | received_chars=3602
+[OLLAMA] streaming... elapsed=756s | received_chars=3700
+[OLLAMA] streaming... elapsed=786s | received_chars=3829
+[OLLAMA] streaming... elapsed=817s | received_chars=3924
+[OLLAMA] streaming... elapsed=847s | received_chars=4051
+[OLLAMA] streaming... elapsed=877s | received_chars=4143
+[OLLAMA] streaming... elapsed=908s | received_chars=4253
+[OLLAMA] streaming... elapsed=938s | received_chars=4339
+[OLLAMA] streaming... elapsed=968s | received_chars=4431
+[OLLAMA] streaming... elapsed=999s | received_chars=4546
+[OLLAMA] streaming... elapsed=1029s | received_chars=4647
+[OLLAMA] streaming... elapsed=1059s | received_chars=4778
+[OLLAMA] streaming... elapsed=1089s | received_chars=4875
+[OLLAMA] streaming... elapsed=1119s | received_chars=4992
+[OLLAMA] streaming... elapsed=1150s | received_chars=5088
+[OLLAMA] streaming... elapsed=1180s | received_chars=5204
+[OLLAMA] streaming... elapsed=1210s | received_chars=5294
+[OLLAMA] streaming... elapsed=1240s | received_chars=5404
+[OLLAMA] streaming... elapsed=1271s | received_chars=5486
+[OLLAMA] streaming... elapsed=1301s | received_chars=5603
+[OLLAMA] streaming... elapsed=1331s | received_chars=5723
+[OLLAMA] streaming... elapsed=1361s | received_chars=5994
+[OLLAMA] streaming... elapsed=1391s | received_chars=6275
+[OLLAMA] streaming... elapsed=1421s | received_chars=6540
+[OLLAMA] streaming... elapsed=1451s | received_chars=6816
+[OLLAMA] prompt_tokens=6395 | generated_tokens=3395 | done_reason=stop
+[OLLAMA] total=1845.7s (model load 22.6s) | prompt 347.5s @ 18 tok/s | generation 1475.5s @ 2.3 tok/s
+[OLLAMA] stream_chunks=3395 | stream_elapsed=1475.44s
+[META] accepted: malware=1 actors=0 campaigns=0 iocs=49 links=0
+[LLM] ATT&CK batch 1/10 attempt 1/2 candidates=5 | prompt_chars=21227
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 21227 characters (~5307 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=292
+[OLLAMA] streaming... elapsed=60s | received_chars=513
+[OLLAMA] streaming... elapsed=90s | received_chars=760
+[OLLAMA] prompt_tokens=5545 | generated_tokens=295 | done_reason=stop
+[OLLAMA] total=415.2s (model load 0.0s) | prompt 298.7s @ 19 tok/s | generation 116.0s @ 2.5 tok/s
+[OLLAMA] stream_chunks=295 | stream_elapsed=116.03s
+[ATT&CK] batch 1/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 2/10 attempt 1/2 candidates=5 | prompt_chars=20990
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 20990 characters (~5248 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=257
+[OLLAMA] streaming... elapsed=60s | received_chars=556
+[OLLAMA] streaming... elapsed=90s | received_chars=885
+[OLLAMA] streaming... elapsed=121s | received_chars=1161
+[OLLAMA] streaming... elapsed=151s | received_chars=1430
+[OLLAMA] prompt_tokens=5532 | generated_tokens=385 | done_reason=stop
+[OLLAMA] total=408.4s (model load 0.0s) | prompt 256.0s @ 22 tok/s | generation 152.1s @ 2.5 tok/s
+[OLLAMA] stream_chunks=385 | stream_elapsed=152.14s
+[ATT&CK] batch 2/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 3/10 attempt 1/2 candidates=5 | prompt_chars=21604
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 21604 characters (~5402 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=345
+[OLLAMA] streaming... elapsed=60s | received_chars=663
+[OLLAMA] streaming... elapsed=90s | received_chars=962
+[OLLAMA] streaming... elapsed=121s | received_chars=1264
+[OLLAMA] streaming... elapsed=151s | received_chars=1707
+[OLLAMA] streaming... elapsed=181s | received_chars=2057
+[OLLAMA] prompt_tokens=5649 | generated_tokens=488 | done_reason=stop
+[OLLAMA] total=455.4s (model load 0.0s) | prompt 262.9s @ 21 tok/s | generation 192.0s @ 2.5 tok/s
+[OLLAMA] stream_chunks=488 | stream_elapsed=192.06s
+[ATT&CK] batch 3/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 4/10 attempt 1/2 candidates=5 | prompt_chars=21539
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 21539 characters (~5385 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=280
+[OLLAMA] streaming... elapsed=60s | received_chars=596
+[OLLAMA] streaming... elapsed=90s | received_chars=927
+[OLLAMA] streaming... elapsed=120s | received_chars=1238
+[OLLAMA] prompt_tokens=5523 | generated_tokens=317 | done_reason=stop
+[OLLAMA] total=379.7s (model load 0.0s) | prompt 256.1s @ 22 tok/s | generation 123.4s @ 2.6 tok/s
+[OLLAMA] stream_chunks=317 | stream_elapsed=123.42s
+[ATT&CK] batch 4/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 5/10 attempt 1/2 candidates=5 | prompt_chars=21356
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 21356 characters (~5340 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=281
+[OLLAMA] streaming... elapsed=60s | received_chars=549
+[OLLAMA] streaming... elapsed=90s | received_chars=832
+[OLLAMA] streaming... elapsed=120s | received_chars=1084
+[OLLAMA] prompt_tokens=5543 | generated_tokens=340 | done_reason=stop
+[OLLAMA] total=392.9s (model load 0.0s) | prompt 258.2s @ 21 tok/s | generation 134.4s @ 2.5 tok/s
+[OLLAMA] stream_chunks=340 | stream_elapsed=134.44s
+[ATT&CK] batch 5/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 6/10 attempt 1/2 candidates=5 | prompt_chars=21322
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 21322 characters (~5331 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=326
+[OLLAMA] streaming... elapsed=60s | received_chars=648
+[OLLAMA] streaming... elapsed=90s | received_chars=950
+[OLLAMA] streaming... elapsed=120s | received_chars=1277
+[OLLAMA] streaming... elapsed=150s | received_chars=1592
+[OLLAMA] prompt_tokens=5506 | generated_tokens=437 | done_reason=stop
+[OLLAMA] total=430.4s (model load 0.0s) | prompt 257.4s @ 21 tok/s | generation 172.8s @ 2.5 tok/s
+[OLLAMA] stream_chunks=437 | stream_elapsed=172.83s
+[ATT&CK] batch 6/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 7/10 attempt 1/2 candidates=5 | prompt_chars=21545
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 21545 characters (~5387 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=265
+[OLLAMA] streaming... elapsed=60s | received_chars=552
+[OLLAMA] streaming... elapsed=90s | received_chars=843
+[OLLAMA] streaming... elapsed=120s | received_chars=1156
+[OLLAMA] prompt_tokens=5549 | generated_tokens=337 | done_reason=stop
+[OLLAMA] total=391.7s (model load 0.0s) | prompt 258.4s @ 21 tok/s | generation 133.0s @ 2.5 tok/s
+[OLLAMA] stream_chunks=337 | stream_elapsed=133.11s
+[ATT&CK] batch 7/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 8/10 attempt 1/2 candidates=5 | prompt_chars=21571
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 21571 characters (~5393 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=246
+[OLLAMA] streaming... elapsed=60s | received_chars=491
+[OLLAMA] streaming... elapsed=90s | received_chars=784
+[OLLAMA] streaming... elapsed=120s | received_chars=1108
+[OLLAMA] streaming... elapsed=151s | received_chars=1432
+[OLLAMA] prompt_tokens=5607 | generated_tokens=381 | done_reason=stop
+[OLLAMA] total=415.7s (model load 0.0s) | prompt 263.6s @ 21 tok/s | generation 151.8s @ 2.5 tok/s
+[OLLAMA] stream_chunks=381 | stream_elapsed=151.88s
+[ATT&CK] batch 8/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 9/10 attempt 1/2 candidates=5 | prompt_chars=21476
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 21476 characters (~5370 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=279
+[OLLAMA] streaming... elapsed=60s | received_chars=607
+[OLLAMA] streaming... elapsed=90s | received_chars=942
+[OLLAMA] streaming... elapsed=120s | received_chars=1231
+[OLLAMA] streaming... elapsed=150s | received_chars=1616
+[OLLAMA] prompt_tokens=5594 | generated_tokens=411 | done_reason=stop
+[OLLAMA] total=425.5s (model load 0.0s) | prompt 263.9s @ 21 tok/s | generation 161.3s @ 2.5 tok/s
+[OLLAMA] stream_chunks=411 | stream_elapsed=161.31s
+[ATT&CK] batch 9/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 10/10 attempt 1/2 candidates=3 | prompt_chars=20471
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 20471 characters (~5118 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=345
+[OLLAMA] streaming... elapsed=60s | received_chars=678
+[OLLAMA] streaming... elapsed=90s | received_chars=1023
+[OLLAMA] prompt_tokens=5364 | generated_tokens=291 | done_reason=stop
+[OLLAMA] total=361.5s (model load 0.0s) | prompt 249.2s @ 22 tok/s | generation 112.0s @ 2.6 tok/s
+[OLLAMA] stream_chunks=291 | stream_elapsed=112.03s
+[ATT&CK] batch 10/10 attempt 1: accepted=3/3 | remaining=0
+[OK] extraction details saved: H:\CTI-Phase2-v2\debug\last_extraction.json
+[EXTRACT] ATT&CK evaluated=48/48 | model_supported=37 | accepted_supported=31
+[DRAFT] objects by type: attack-pattern=31, indicator=49, malware=1, relationship=37, report=1
+[ADJUST] iocs: IOC kept; ungrounded belongs_to removed | {"value": "5f9ff671955a6d551595f9838aed063c496da5039be0d222fe84f96cb3e1d32a", "belongs_to": "CountLoader", "evidence": "EXE (stage 1) | 5f9ff671955a6d551595f9838aed063c496da5039be0d222fe84f96cb3e1d32a
+[ADJUST] iocs: IOC kept; ungrounded belongs_to removed | {"value": "3c278499c5e3ced3bf1a6a7287808c5267075f1dec0aa5c7be2c4c444f33f2bc", "belongs_to": "CountLoader", "evidence": "PS (stage 2) | 3c278499c5e3ced3bf1a6a7287808c5267075f1dec0aa5c7be2c4c444f33f2bc"
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "e5e1d8ec4cd109df290752ee3d4b2cbc9de6df4360e9983548f1bc6b1d088540", "belongs_to": "CountLoader", "evidence": "CountLoader v4.1 | e5e1d8ec4cd109df290752ee3d4b2cbc9de6df4360e9983548f1bc6b1d088
+[ADJUST] iocs: IOC kept; ungrounded belongs_to removed | {"value": "e5e1d8ec4cd109df290752ee3d4b2cbc9de6df4360e9983548f1bc6b1d088540", "belongs_to": "CountLoader", "evidence": "CountLoader v4.1 | e5e1d8ec4cd109df290752ee3d4b2cbc9de6df4360e9983548f1bc6b1d088
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "https://hell1-kitty.cc/update1_usb_usb_usb.VOcx4wEV8", "belongs_to": "", "evidence": "CountLoader download URLs | https://hell1-kitty[.]cc/update1_usb_usb_usb[.]VOcx4wEV8"}
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "https://hardware-office.cc/foundation.halflife", "belongs_to": "", "evidence": "payload launcher url | https://hardware-office[.]cc/foundation[.]halflife"}
+[ADJUST] iocs: IOC kept; ungrounded belongs_to removed | {"value": "10593dbe9edfde7943fdaadd7882f190216b2f6502667daf701088a6e810deaf", "belongs_to": "CountLoader", "evidence": "usb lnk files | 10593dbe9edfde7943fdaadd7882f190216b2f6502667daf701088a6e810deaf
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "0a69a9cc75d65774e5eb90a4a739bd4335d33b176dc4923acb691bd45af66bdf", "belongs_to": "CountLoader", "evidence": "usb lnk files | 0a69a9cc75d65774e5eb90a4a739bd4335d33b176dc4923acb691bd45af66bdf
+[ADJUST] iocs: IOC kept; ungrounded belongs_to removed | {"value": "0a69a9cc75d65774e5eb90a4a739bd4335d33b176dc4923acb691bd45af66bdf", "belongs_to": "CountLoader", "evidence": "usb lnk files | 0a69a9cc75d65774e5eb90a4a739bd4335d33b176dc4923acb691bd45af66bdf
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "27c6a6bda2c0ef3ecb78dad9c6bb7c3abaf2e32b3ad96f372a0102c0c9c0f08d", "belongs_to": "CountLoader", "evidence": "usb lnk files | 27c6a6bda2c0ef3ecb78dad9c6bb7c3abaf2e32b3ad96f372a0102c0c9c0f08d
+[ADJUST] iocs: IOC kept; ungrounded belongs_to removed | {"value": "27c6a6bda2c0ef3ecb78dad9c6bb7c3abaf2e32b3ad96f372a0102c0c9c0f08d", "belongs_to": "CountLoader", "evidence": "usb lnk files | 27c6a6bda2c0ef3ecb78dad9c6bb7c3abaf2e32b3ad96f372a0102c0c9c0f08d
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "2cd449f1bb24f05d2e240812a74bd62f2583bbbe4d0ccc9ae5736240e29a0068", "belongs_to": "CountLoader", "evidence": "usb lnk files | 2cd449f1bb24f05d2e240812a74bd62f2583bbbe4d0ccc9ae5736240e29a0068
+[ADJUST] iocs: IOC kept; ungrounded belongs_to removed | {"value": "2cd449f1bb24f05d2e240812a74bd62f2583bbbe4d0ccc9ae5736240e29a0068", "belongs_to": "CountLoader", "evidence": "usb lnk files | 2cd449f1bb24f05d2e240812a74bd62f2583bbbe4d0ccc9ae5736240e29a0068
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "30dcd5c71beb76d2f8df768d5fd9e9145cb8fbbfc951a63b969d26d3b64002b9", "belongs_to": "CountLoader", "evidence": "usb lnk files | 30dcd5c71beb76d2f8df768d5fd9e9145cb8fbbfc951a63b969d26d3b64002b9
+[ADJUST] iocs: IOC kept; ungrounded belongs_to removed | {"value": "30dcd5c71beb76d2f8df768d5fd9e9145cb8fbbfc951a63b969d26d3b64002b9", "belongs_to": "CountLoader", "evidence": "usb lnk files | 30dcd5c71beb76d2f8df768d5fd9e9145cb8fbbfc951a63b969d26d3b64002b9
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "dd4c7f5aae404816cf447b8090b620c1a1971a35c6791116aa3f871f00ae011b", "belongs_to": "CountLoader", "evidence": "usb lnk files | dd4c7f5aae404816cf447b8090b620c1a1971a35c6791116aa3f871f00ae011b
+[ADJUST] iocs: IOC kept; ungrounded belongs_to removed | {"value": "dd4c7f5aae404816cf447b8090b620c1a1971a35c6791116aa3f871f00ae011b", "belongs_to": "CountLoader", "evidence": "usb lnk files | dd4c7f5aae404816cf447b8090b620c1a1971a35c6791116aa3f871f00ae011b
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "42a1fc74334c9a3b8720c79df55f84c7398bd31609eb10581e8c7155835498e3", "belongs_to": "CountLoader", "evidence": "usb lnk files | 42a1fc74334c9a3b8720c79df55f84c7398bd31609eb10581e8c7155835498e3
+[ADJUST] iocs: IOC kept; ungrounded belongs_to removed | {"value": "42a1fc74334c9a3b8720c79df55f84c7398bd31609eb10581e8c7155835498e3", "belongs_to": "CountLoader", "evidence": "usb lnk files | 42a1fc74334c9a3b8720c79df55f84c7398bd31609eb10581e8c7155835498e3
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "9c0d334aac5a6f66016dc5ce8df75c46d519a4e6d16c68cf2b1405c81189186d", "belongs_to": "CountLoader", "evidence": "usb lnk files | 9c0d334aac5a6f66016dc5ce8df75c46d519a4e6d16c68cf2b1405c81189186d
+[ADJUST] iocs: IOC kept; ungrounded belongs_to removed | {"value": "9c0d334aac5a6f66016dc5ce8df75c46d519a4e6d16c68cf2b1405c81189186d", "belongs_to": "CountLoader", "evidence": "usb lnk files | 9c0d334aac5a6f66016dc5ce8df75c46d519a4e6d16c68cf2b1405c81189186d
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "44f6313e9542c0d51937a70160fe4137012905d8c79ad27ccc0021788ecfaa4e", "belongs_to": "CountLoader", "evidence": "usb lnk files | 44f6313e9542c0d51937a70160fe4137012905d8c79ad27ccc0021788ecfaa4e
+[ADJUST] iocs: IOC kept; ungrounded belongs_to removed | {"value": "44f6313e9542c0d51937a70160fe4137012905d8c79ad27ccc0021788ecfaa4e", "belongs_to": "CountLoader", "evidence": "usb lnk files | 44f6313e9542c0d51937a70160fe4137012905d8c79ad27ccc0021788ecfaa4e
+[ADJUST] iocs: IOC kept; ungrounded belongs_to removed | {"value": "cbdfb46b9265a3dfb3bc6b0aade472dde28b1660dbd3ded3b67b1530b4497cca", "belongs_to": "CountLoader", "evidence": "payload launcher | cbdfb46b9265a3dfb3bc6b0aade472dde28b1660dbd3ded3b67b1530b4497
+[ADJUST] iocs: IOC kept; ungrounded belongs_to removed | {"value": "4a5e1d6ee1217e1fbacf54fc6017fbf9d24a25078266b02358d56a9c7437ceb7", "belongs_to": "CountLoader", "evidence": "packer | 4a5e1d6ee1217e1fbacf54fc6017fbf9d24a25078266b02358d56a9c7437ceb7"}
+[ADJUST] iocs: IOC kept; ungrounded belongs_to removed | {"value": "05becb67d8bf1e49fcfccb0d346b82368a2b1c2bf07316078c364c7b020154de", "belongs_to": "CountLoader", "evidence": "injector | 05becb67d8bf1e49fcfccb0d346b82368a2b1c2bf07316078c364c7b020154de"}
+[ADJUST] iocs: IOC kept; ungrounded belongs_to removed | {"value": "44daa1b68737b55a711963eec211c7c018bcba4cb6d68c286a4b45ea781a7d73", "belongs_to": "CountLoader", "evidence": "shellcode | 44daa1b68737b55a711963eec211c7c018bcba4cb6d68c286a4b45ea781a7d73"}
+[ADJUST] iocs: IOC kept; ungrounded belongs_to removed | {"value": "dc602cb53a9c24abfcdaadf0ca8256b5fb5cac6d91d20ed8431bdaaf51c0cafe", "belongs_to": "CountLoader", "evidence": "payload | dc602cb53a9c24abfcdaadf0ca8256b5fb5cac6d91d20ed8431bdaaf51c0cafe"}
+[ADJUST] iocs: IOC added: the report presents it as an IoC (IoC table / C&C context) but the model omitted it | {"value": "hell1-kitty.cc"}
+[ADJUST] iocs: IOC added: the report presents it as an IoC (IoC table / C&C context) but the model omitted it | {"value": "memory-scanner.cc"}
+[ADJUST] iocs: IOC added: the report presents it as an IoC (IoC table / C&C context) but the model omitted it | {"value": "alphazero1-endscape.cc"}
+[ADJUST] iocs: IOC added: the report presents it as an IoC (IoC table / C&C context) but the model omitted it | {"value": "api-microservice-us1.com"}
+[ADJUST] iocs: IOC added: the report presents it as an IoC (IoC table / C&C context) but the model omitted it | {"value": "bucket-aws-s1.com"}
+[ADJUST] iocs: IOC added: the report presents it as an IoC (IoC table / C&C context) but the model omitted it | {"value": "bucket-aws-s2.com"}
+[ADJUST] iocs: IOC added: the report presents it as an IoC (IoC table / C&C context) but the model omitted it | {"value": "fileless-storage-s3.cc"}
+[ADJUST] iocs: IOC added: the report presents it as an IoC (IoC table / C&C context) but the model omitted it | {"value": "globalsnn1-new.cc"}
+[ADJUST] iocs: IOC added: the report presents it as an IoC (IoC table / C&C context) but the model omitted it | {"value": "globalsnn2-new.cc"}
+[ADJUST] iocs: IOC added: the report presents it as an IoC (IoC table / C&C context) but the model omitted it | {"value": "globalsnn3-new.cc"}
+[ADJUST] iocs: IOC added: the report presents it as an IoC (IoC table / C&C context) but the model omitted it | {"value": "handle-me-sv1.com"}
+[ADJUST] iocs: IOC added: the report presents it as an IoC (IoC table / C&C context) but the model omitted it | {"value": "hardware-office.cc"}
+[ADJUST] iocs: IOC added: the report presents it as an IoC (IoC table / C&C context) but the model omitted it | {"value": "health-smooth-eu1.com"}
+[ADJUST] iocs: IOC added: the report presents it as an IoC (IoC table / C&C context) but the model omitted it | {"value": "health-smooth-eu2.com"}
+[ADJUST] iocs: IOC added: the report presents it as an IoC (IoC table / C&C context) but the model omitted it | {"value": "health-smooth-eu3.com"}
+[ADJUST] iocs: IOC added: the report presents it as an IoC (IoC table / C&C context) but the model omitted it | {"value": "holiday-updateservice.com"}
+[ADJUST] iocs: IOC added: the report presents it as an IoC (IoC table / C&C context) but the model omitted it | {"value": "memory-protection-layer1.cc"}
+[ADJUST] iocs: IOC added: the report presents it as an IoC (IoC table / C&C context) but the model omitted it | {"value": "memory-protection-layer2.cc"}
+[ADJUST] iocs: IOC added: the report presents it as an IoC (IoC table / C&C context) but the model omitted it | {"value": "microservice-update-s1-bucket.cc"}
+[ADJUST] iocs: IOC added: the report presents it as an IoC (IoC table / C&C context) but the model omitted it | {"value": "microservice-update-s2-bucket.cc"}
+[ADJUST] iocs: IOC added: the report presents it as an IoC (IoC table / C&C context) but the model omitted it | {"value": "my-smart-house1.com"}
+[ADJUST] iocs: IOC added: the report presents it as an IoC (IoC table / C&C context) but the model omitted it | {"value": "polystore9-servicebucket.cc"}
+[ADJUST] iocs: IOC added: the report presents it as an IoC (IoC table / C&C context) but the model omitted it | {"value": "s3-updatehub.cc"}
+[ADJUST] iocs: IOC added: the report presents it as an IoC (IoC table / C&C context) but the model omitted it | {"value": "edr-security-bucket1.cc"}
+[ADJUST] iocs: IOC linked to CountLoader: the IoC's own report line names it | {"value": "e5e1d8ec4cd109df290752ee3d4b2cbc9de6df4360e9983548f1bc6b1d088540"}
+[ADJUST] iocs: IOC linked to CountLoader: the IoC's own report line names it | {"value": "https://memory-scanner.cc/"}
+[ADJUST] iocs: IOC linked to CountLoader: the IoC's own report line names it | {"value": "https://hell1-kitty.cc/update1_usb_usb_usb.VOcx4wEV8"}
+[ADJUST] iocs: IOC linked to CountLoader: the report names a single malware | {"value": "10593dbe9edfde7943fdaadd7882f190216b2f6502667daf701088a6e810deaf"}
+[ADJUST] iocs: IOC linked to CountLoader: the report names a single malware | {"value": "0a69a9cc75d65774e5eb90a4a739bd4335d33b176dc4923acb691bd45af66bdf"}
+[ADJUST] iocs: IOC linked to CountLoader: the report names a single malware | {"value": "27c6a6bda2c0ef3ecb78dad9c6bb7c3abaf2e32b3ad96f372a0102c0c9c0f08d"}
+[ADJUST] iocs: IOC linked to CountLoader: the report names a single malware | {"value": "2cd449f1bb24f05d2e240812a74bd62f2583bbbe4d0ccc9ae5736240e29a0068"}
+[ADJUST] iocs: IOC linked to CountLoader: the report names a single malware | {"value": "30dcd5c71beb76d2f8df768d5fd9e9145cb8fbbfc951a63b969d26d3b64002b9"}
+[ADJUST] iocs: IOC linked to CountLoader: the report names a single malware | {"value": "dd4c7f5aae404816cf447b8090b620c1a1971a35c6791116aa3f871f00ae011b"}
+[ADJUST] iocs: IOC linked to CountLoader: the report names a single malware | {"value": "42a1fc74334c9a3b8720c79df55f84c7398bd31609eb10581e8c7155835498e3"}
+[ADJUST] iocs: IOC linked to CountLoader: the report names a single malware | {"value": "9c0d334aac5a6f66016dc5ce8df75c46d519a4e6d16c68cf2b1405c81189186d"}
+[ADJUST] iocs: IOC linked to CountLoader: the report names a single malware | {"value": "44f6313e9542c0d51937a70160fe4137012905d8c79ad27ccc0021788ecfaa4e"}
+[ADJUST] iocs: IOC linked to CountLoader: the IoC's own report line names it | {"value": "hell1-kitty.cc"}
+[ADJUST] iocs: IOC linked to CountLoader: the IoC's own report line names it | {"value": "memory-scanner.cc"}
+[ADJUST] iocs: IOC linked to CountLoader: the IoC's own report line names it | {"value": "alphazero1-endscape.cc"}
+[ADJUST] iocs: IOC linked to CountLoader: the IoC's own report line names it | {"value": "api-microservice-us1.com"}
+[ADJUST] iocs: IOC linked to CountLoader: the IoC's own report line names it | {"value": "bucket-aws-s1.com"}
+[ADJUST] iocs: IOC linked to CountLoader: the IoC's own report line names it | {"value": "bucket-aws-s2.com"}
+[ADJUST] iocs: IOC linked to CountLoader: the IoC's own report line names it | {"value": "fileless-storage-s3.cc"}
+[ADJUST] iocs: IOC linked to CountLoader: the IoC's own report line names it | {"value": "globalsnn1-new.cc"}
+[ADJUST] iocs: IOC linked to CountLoader: the IoC's own report line names it | {"value": "globalsnn2-new.cc"}
+[ADJUST] iocs: IOC linked to CountLoader: the IoC's own report line names it | {"value": "globalsnn3-new.cc"}
+[ADJUST] iocs: IOC linked to CountLoader: the IoC's own report line names it | {"value": "handle-me-sv1.com"}
+[ADJUST] iocs: IOC linked to CountLoader: the IoC's own report line names it | {"value": "hardware-office.cc"}
+[ADJUST] iocs: IOC linked to CountLoader: the IoC's own report line names it | {"value": "health-smooth-eu1.com"}
+[ADJUST] iocs: IOC linked to CountLoader: the IoC's own report line names it | {"value": "health-smooth-eu2.com"}
+[ADJUST] iocs: IOC linked to CountLoader: the IoC's own report line names it | {"value": "health-smooth-eu3.com"}
+[ADJUST] iocs: IOC linked to CountLoader: the IoC's own report line names it | {"value": "holiday-updateservice.com"}
+[ADJUST] iocs: IOC linked to CountLoader: the IoC's own report line names it | {"value": "memory-protection-layer1.cc"}
+[ADJUST] iocs: IOC linked to CountLoader: the IoC's own report line names it | {"value": "memory-protection-layer2.cc"}
+[ADJUST] iocs: IOC linked to CountLoader: the IoC's own report line names it | {"value": "microservice-update-s1-bucket.cc"}
+[ADJUST] iocs: IOC linked to CountLoader: the IoC's own report line names it | {"value": "microservice-update-s2-bucket.cc"}
+[ADJUST] iocs: IOC linked to CountLoader: the IoC's own report line names it | {"value": "my-smart-house1.com"}
+[ADJUST] iocs: IOC linked to CountLoader: the IoC's own report line names it | {"value": "polystore9-servicebucket.cc"}
+[ADJUST] iocs: IOC linked to CountLoader: the IoC's own report line names it | {"value": "s3-updatehub.cc"}
+[ADJUST] technique_decisions: technique kept; non-verbatim model evidence replaced with this candidate's exact grounded retrieval_evidence | {"technique_id": "T1027.011", "model_evidence": "fileless-storage-s3[.]cc | globalsnn1-new[.]cc"}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1027.010", "original_evidence_words": 26}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1565.002", "original_evidence_words": 36}
+[ADJUST] technique_decisions: technique kept; non-verbatim model evidence replaced with this candidate's exact grounded retrieval_evidence | {"technique_id": "T1115", "model_evidence": "It continuously monitors the clipboard contents."}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1059.001", "original_evidence_words": 24}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1564.003", "original_evidence_words": 22}
+[ADJUST] technique_decisions: technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used | {"technique_id": "T1496.001", "model_evidence": "The final payload deployed in this campaign is a cryptocurrency clipper malware that hijacks clipboard data to redirect cryptocurrency transactions."}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1071.001", "original_evidence_words": 26}
+[ADJUST] technique_decisions: technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used | {"technique_id": "T1543.001", "model_evidence": "Payload Launcher creates a scheduled task which executes “mshata.exe {domain}/{name}“ every 60 minutes."}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1560.001", "original_evidence_words": 26}
+[ADJUST] technique_decisions: technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used | {"technique_id": "T1046", "model_evidence": "The script then attempts to contact C2 servers, iterating through the list in reverse order."}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1005", "original_evidence_words": 36}
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "CountLoader", "relationship": "drops", "target": "payload", "evidence": "The payload observed in this campaign is a clipper malware. This type of malware changes cryptocurrency address in 
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "CountLoader", "relationship": "drops", "target": "injector", "evidence": "The next stage is another PowerShell script responsible for injecting shellcode into a running process."}
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "CountLoader", "relationship": "drops", "target": "shellcode", "evidence": "The injected shellcode unpacks and loads the final payload directly into memory,"}
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "CountLoader", "relationship": "drops", "target": "payload launcher", "evidence": "Payload Launcher is very similar to CountLoader in terms of both functionality and obfuscation techniques.
+[REJECT] links: link endpoint missing, unknown, or identical | {"source": "CountLoader", "relationship": "drops", "target": "packer", "evidence": "The PowerShell script executed by the launcher acts as a simple packer. It is obfuscated using the same obfuscation 
+[REJECT] technique_decisions: evidence does not contain the literal utility/interpreter required by T1584.004 (Server) | {"technique_id": "T1584.004", "supported": true, "used_by": "", "evidence": "CountLoader C2 Domains | hell1-kitty[.]cc"}
+[REJECT] technique_decisions: T1543.003 requires Windows service behavior; scheduled-task evidence does not demonstrate a Windows service | {"technique_id": "T1543.003", "supported": true, "used_by": "", "evidence": "Establishes persistence by creating a scheduled task that runs every 30 minutes."}
+[REJECT] technique_decisions: evidence does not contain the literal utility/interpreter required by T1569.002 (Service Execution) | {"technique_id": "T1569.002", "supported": true, "used_by": "", "evidence": "The CountLoader is capable of running many types of executable files, In this campaign, it deploys a separate execution..."}
+[REJECT] technique_decisions: evidence does not contain the literal utility/interpreter required by T1583.001 (Domains) | {"technique_id": "T1583.001", "supported": true, "used_by": "", "evidence": "hell1-kitty[.]cc was used by attackers, we were able to register hell10-kitty[.]cc and were able to gain insights into the campaign."}
+[REJECT] technique_decisions: evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1090", "supported": true, "used_by": "", "evidence": "Sinkholing: Sinkholing is a defensive technique in which researchers take control of malicious domains or infrastructure used by malware."}
+[REJECT] technique_decisions: evidence does not contain the literal utility/interpreter required by T1553.002 (Code Signing) | {"technique_id": "T1553.002", "supported": true, "used_by": "", "evidence": "All communications between the client and the server are encrypted, with slightly different encryption schemes used for each direction:"}
+
+========== INITIAL STIX DRAFT ==========
+{
+  "type": "bundle",
+  "id": "bundle--tmp-0",
+  "spec_version": "2.1",
+  "objects": [
+    {
+      "type": "report",
+      "id": "report--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "Sinkholing CountLoader: Insights into Its Recent Campaign",
+      "published": "2026-10-23T19:27:56Z",
+      "report_types": [
+        "threat-report"
+      ],
+      "object_refs": [],
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "CountLoader",
+      "is_family": false
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "Reflective Code Loading",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1620",
+          "url": "https://attack.mitre.org/techniques/T1620/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-2",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "Fileless Storage",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1027.011",
+          "url": "https://attack.mitre.org/techniques/T1027/011/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-3",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "Server",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1583.004",
+          "url": "https://attack.mitre.org/techniques/T1583/004/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-4",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "Command Obfuscation",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1027.010",
+          "url": "https://attack.mitre.org/techniques/T1027/010/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-5",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "Process Injection",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1055",
+          "url": "https://attack.mitre.org/techniques/T1055/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-6",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "Domains",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1584.001",
+          "url": "https://attack.mitre.org/techniques/T1584/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-7",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "Scheduled Task",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1053.005",
+          "url": "https://attack.mitre.org/techniques/T1053/005/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-8",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "Mshta",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1218.005",
+          "url": "https://attack.mitre.org/techniques/T1218/005/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-9",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "Transmitted Data Manipulation",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1565.002",
+          "url": "https://attack.mitre.org/techniques/T1565/002/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-10",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "Replication Through Removable Media",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1091",
+          "url": "https://attack.mitre.org/techniques/T1091/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-11",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "Clipboard Data",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1115",
+          "url": "https://attack.mitre.org/techniques/T1115/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-12",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "PowerShell",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1059.001",
+          "url": "https://attack.mitre.org/techniques/T1059/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-13",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "System Information Discovery",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1082",
+          "url": "https://attack.mitre.org/techniques/T1082/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-14",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "Encrypted Channel",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1573",
+          "url": "https://attack.mitre.org/techniques/T1573/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-15",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "File Deletion",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1070.004",
+          "url": "https://attack.mitre.org/techniques/T1070/004/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-16",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "Windows Command Shell",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1059.003",
+          "url": "https://attack.mitre.org/techniques/T1059/003/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-17",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "Ingress Tool Transfer",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1105",
+          "url": "https://attack.mitre.org/techniques/T1105/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-18",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "Disable or Modify Tools",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1562.001",
+          "url": "https://attack.mitre.org/techniques/T1562/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-19",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "Hidden Window",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1564.003",
+          "url": "https://attack.mitre.org/techniques/T1564/003/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-20",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "Compute Hijacking",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1496.001",
+          "url": "https://attack.mitre.org/techniques/T1496/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-21",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "File and Directory Discovery",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1083",
+          "url": "https://attack.mitre.org/techniques/T1083/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-22",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "Web Protocols",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1071.001",
+          "url": "https://attack.mitre.org/techniques/T1071/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-23",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "Fallback Channels",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1008",
+          "url": "https://attack.mitre.org/techniques/T1008/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-24",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "Component Object Model",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1559.001",
+          "url": "https://attack.mitre.org/techniques/T1559/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-25",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "Multi-Stage Channels",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1104",
+          "url": "https://attack.mitre.org/techniques/T1104/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-26",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "Launch Agent",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1543.001",
+          "url": "https://attack.mitre.org/techniques/T1543/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-27",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "Encrypted/Encoded File",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1027.013",
+          "url": "https://attack.mitre.org/techniques/T1027/013/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-28",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "Archive via Utility",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1560.001",
+          "url": "https://attack.mitre.org/techniques/T1560/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-29",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "Network Service Discovery",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1046",
+          "url": "https://attack.mitre.org/techniques/T1046/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-30",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "Data from Local System",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1005",
+          "url": "https://attack.mitre.org/techniques/T1005/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-31",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "Non-Application Layer Protocol",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1095",
+          "url": "https://attack.mitre.org/techniques/T1095/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "file: 5f9ff671955a6d551595f9838aed063c496da5039be0d222fe84f96cb3e1d32a",
+      "pattern": "[file:hashes.'SHA-256' = '5f9ff671955a6d551595f9838aed063c496da5039be0d222fe84f96cb3e1d32a']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "SHA-256 file hash reported in the source CTI report. Evidence: \"EXE (stage 1) | 5f9ff671955a6d551595f9838aed063c496da5039be0d222fe84f96cb3e1d32a\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-2",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "file: 3c278499c5e3ced3bf1a6a7287808c5267075f1dec0aa5c7be2c4c444f33f2bc",
+      "pattern": "[file:hashes.'SHA-256' = '3c278499c5e3ced3bf1a6a7287808c5267075f1dec0aa5c7be2c4c444f33f2bc']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "SHA-256 file hash reported in the source CTI report. Evidence: \"PS (stage 2) | 3c278499c5e3ced3bf1a6a7287808c5267075f1dec0aa5c7be2c4c444f33f2bc\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-3",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "file: c68e436d4cb984db026210806f50d0c81eec5f6e4860197dab91fab6f31ef796",
+      "pattern": "[file:hashes.'SHA-256' = 'c68e436d4cb984db026210806f50d0c81eec5f6e4860197dab91fab6f31ef796']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "SHA-256 file hash of CountLoader reported in the source CTI report. Evidence: \"CountLoader v3.3 | c68e436d4cb984db026210806f50d0c81eec5f6e4860197dab91fab6f31ef796\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-4",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "file: e2faad8111e7d47349cbc549b85e62231b8678057906bc813aad7242fa95ae63",
+      "pattern": "[file:hashes.'SHA-256' = 'e2faad8111e7d47349cbc549b85e62231b8678057906bc813aad7242fa95ae63']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "SHA-256 file hash of CountLoader reported in the source CTI report. Evidence: \"CountLoader v4.1 | e2faad8111e7d47349cbc549b85e62231b8678057906bc813aad7242fa95ae63\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-5",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "file: e5e1d8ec4cd109df290752ee3d4b2cbc9de6df4360e9983548f1bc6b1d088540",
+      "pattern": "[file:hashes.'SHA-256' = 'e5e1d8ec4cd109df290752ee3d4b2cbc9de6df4360e9983548f1bc6b1d088540']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "SHA-256 file hash of CountLoader reported in the source CTI report. Evidence: \"| | e5e1d8ec4cd109df290752ee3d4b2cbc9de6df4360e9983548f1bc6b1d088540 |\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-6",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "url: https://memory-scanner.cc/Presentation.pdf",
+      "pattern": "[url:value = 'https://memory-scanner.cc/Presentation.pdf']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "URL reported in the source CTI report. Evidence: \"PS url (stage 2) | https://memory-scanner[.]cc/Presentation[.]pdf\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-7",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "url: https://memory-scanner.cc/",
+      "pattern": "[url:value = 'https://memory-scanner.cc/']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "URL of CountLoader reported in the source CTI report. Evidence: \"CountLoader download URLs | https://memory-scanner[.]cc/\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-8",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "url: https://hell1-kitty.cc/update1_usb_usb_usb.VOcx4wEV8",
+      "pattern": "[url:value = 'https://hell1-kitty.cc/update1_usb_usb_usb.VOcx4wEV8']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "URL of CountLoader reported in the source CTI report. Evidence: \"| | https://hell1-kitty[.]cc/update1_usb_usb_usb[.]VOcx4wEV8 |\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-9",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "url: https://hell1-kitty.cc/gamecenter.fileManager",
+      "pattern": "[url:value = 'https://hell1-kitty.cc/gamecenter.fileManager']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "URL reported in the source CTI report. Evidence: \"payload launcher url | https://hell1-kitty[.]cc/gamecenter[.]fileManager\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-10",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "url: https://hardware-office.cc/foundation.halflife",
+      "pattern": "[url:value = 'https://hardware-office.cc/foundation.halflife']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "URL reported in the source CTI report. Evidence: \"| | https://hardware-office[.]cc/foundation[.]halflife |\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-11",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "url: https://edr-security-bucket1.cc/",
+      "pattern": "[url:value = 'https://edr-security-bucket1.cc/']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "C&C URL reported in the source CTI report. Evidence: \"payload C2 | https://edr-security-bucket1[.]cc/\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-12",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "file: 10593dbe9edfde7943fdaadd7882f190216b2f6502667daf701088a6e810deaf",
+      "pattern": "[file:hashes.'SHA-256' = '10593dbe9edfde7943fdaadd7882f190216b2f6502667daf701088a6e810deaf']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "SHA-256 file hash of CountLoader reported in the source CTI report. Evidence: \"usb lnk files | 10593dbe9edfde7943fdaadd7882f190216b2f6502667daf701088a6e810deaf\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-13",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "file: 0a69a9cc75d65774e5eb90a4a739bd4335d33b176dc4923acb691bd45af66bdf",
+      "pattern": "[file:hashes.'SHA-256' = '0a69a9cc75d65774e5eb90a4a739bd4335d33b176dc4923acb691bd45af66bdf']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "SHA-256 file hash of CountLoader reported in the source CTI report. Evidence: \"| | 0a69a9cc75d65774e5eb90a4a739bd4335d33b176dc4923acb691bd45af66bdf |\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-14",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "file: 27c6a6bda2c0ef3ecb78dad9c6bb7c3abaf2e32b3ad96f372a0102c0c9c0f08d",
+      "pattern": "[file:hashes.'SHA-256' = '27c6a6bda2c0ef3ecb78dad9c6bb7c3abaf2e32b3ad96f372a0102c0c9c0f08d']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "SHA-256 file hash of CountLoader reported in the source CTI report. Evidence: \"| | 27c6a6bda2c0ef3ecb78dad9c6bb7c3abaf2e32b3ad96f372a0102c0c9c0f08d |\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-15",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "file: 2cd449f1bb24f05d2e240812a74bd62f2583bbbe4d0ccc9ae5736240e29a0068",
+      "pattern": "[file:hashes.'SHA-256' = '2cd449f1bb24f05d2e240812a74bd62f2583bbbe4d0ccc9ae5736240e29a0068']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "SHA-256 file hash of CountLoader reported in the source CTI report. Evidence: \"| | 2cd449f1bb24f05d2e240812a74bd62f2583bbbe4d0ccc9ae5736240e29a0068 |\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-16",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "file: 30dcd5c71beb76d2f8df768d5fd9e9145cb8fbbfc951a63b969d26d3b64002b9",
+      "pattern": "[file:hashes.'SHA-256' = '30dcd5c71beb76d2f8df768d5fd9e9145cb8fbbfc951a63b969d26d3b64002b9']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "SHA-256 file hash of CountLoader reported in the source CTI report. Evidence: \"| | 30dcd5c71beb76d2f8df768d5fd9e9145cb8fbbfc951a63b969d26d3b64002b9 |\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-17",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "file: dd4c7f5aae404816cf447b8090b620c1a1971a35c6791116aa3f871f00ae011b",
+      "pattern": "[file:hashes.'SHA-256' = 'dd4c7f5aae404816cf447b8090b620c1a1971a35c6791116aa3f871f00ae011b']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "SHA-256 file hash of CountLoader reported in the source CTI report. Evidence: \"| | dd4c7f5aae404816cf447b8090b620c1a1971a35c6791116aa3f871f00ae011b |\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-18",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "file: 42a1fc74334c9a3b8720c79df55f84c7398bd31609eb10581e8c7155835498e3",
+      "pattern": "[file:hashes.'SHA-256' = '42a1fc74334c9a3b8720c79df55f84c7398bd31609eb10581e8c7155835498e3']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "SHA-256 file hash of CountLoader reported in the source CTI report. Evidence: \"| | 42a1fc74334c9a3b8720c79df55f84c7398bd31609eb10581e8c7155835498e3 |\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-19",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "file: 9c0d334aac5a6f66016dc5ce8df75c46d519a4e6d16c68cf2b1405c81189186d",
+      "pattern": "[file:hashes.'SHA-256' = '9c0d334aac5a6f66016dc5ce8df75c46d519a4e6d16c68cf2b1405c81189186d']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "SHA-256 file hash of CountLoader reported in the source CTI report. Evidence: \"| | 9c0d334aac5a6f66016dc5ce8df75c46d519a4e6d16c68cf2b1405c81189186d |\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-20",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "file: 44f6313e9542c0d51937a70160fe4137012905d8c79ad27ccc0021788ecfaa4e",
+      "pattern": "[file:hashes.'SHA-256' = '44f6313e9542c0d51937a70160fe4137012905d8c79ad27ccc0021788ecfaa4e']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "SHA-256 file hash of CountLoader reported in the source CTI report. Evidence: \"| | 44f6313e9542c0d51937a70160fe4137012905d8c79ad27ccc0021788ecfaa4e |\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-21",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "file: cbdfb46b9265a3dfb3bc6b0aade472dde28b1660dbd3ded3b67b1530b4497cca",
+      "pattern": "[file:hashes.'SHA-256' = 'cbdfb46b9265a3dfb3bc6b0aade472dde28b1660dbd3ded3b67b1530b4497cca']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "SHA-256 file hash reported in the source CTI report. Evidence: \"payload launcher | cbdfb46b9265a3dfb3bc6b0aade472dde28b1660dbd3ded3b67b1530b4497cca\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-22",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "file: 4a5e1d6ee1217e1fbacf54fc6017fbf9d24a25078266b02358d56a9c7437ceb7",
+      "pattern": "[file:hashes.'SHA-256' = '4a5e1d6ee1217e1fbacf54fc6017fbf9d24a25078266b02358d56a9c7437ceb7']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "SHA-256 file hash reported in the source CTI report. Evidence: \"packer | 4a5e1d6ee1217e1fbacf54fc6017fbf9d24a25078266b02358d56a9c7437ceb7\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-23",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "file: 05becb67d8bf1e49fcfccb0d346b82368a2b1c2bf07316078c364c7b020154de",
+      "pattern": "[file:hashes.'SHA-256' = '05becb67d8bf1e49fcfccb0d346b82368a2b1c2bf07316078c364c7b020154de']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "SHA-256 file hash reported in the source CTI report. Evidence: \"injector | 05becb67d8bf1e49fcfccb0d346b82368a2b1c2bf07316078c364c7b020154de\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-24",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "file: 44daa1b68737b55a711963eec211c7c018bcba4cb6d68c286a4b45ea781a7d73",
+      "pattern": "[file:hashes.'SHA-256' = '44daa1b68737b55a711963eec211c7c018bcba4cb6d68c286a4b45ea781a7d73']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "SHA-256 file hash reported in the source CTI report. Evidence: \"shellcode | 44daa1b68737b55a711963eec211c7c018bcba4cb6d68c286a4b45ea781a7d73\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-25",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "file: dc602cb53a9c24abfcdaadf0ca8256b5fb5cac6d91d20ed8431bdaaf51c0cafe",
+      "pattern": "[file:hashes.'SHA-256' = 'dc602cb53a9c24abfcdaadf0ca8256b5fb5cac6d91d20ed8431bdaaf51c0cafe']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "SHA-256 file hash reported in the source CTI report. Evidence: \"payload | dc602cb53a9c24abfcdaadf0ca8256b5fb5cac6d91d20ed8431bdaaf51c0cafe\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-26",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "domain-name: hell1-kitty.cc",
+      "pattern": "[domain-name:value = 'hell1-kitty.cc']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "C&C domain of CountLoader reported in the source CTI report. Evidence: \"As the malware contacts the C2 servers in the reverse order and only hell1-kitty[.]cc was used by attackers, we were\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-27",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "domain-name: memory-scanner.cc",
+      "pattern": "[domain-name:value = 'memory-scanner.cc']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "Domain of CountLoader reported in the source CTI report. Evidence: \"| PS url (stage 2) | https://memory-scanner[.]cc/Presentation[.]pdf |\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-28",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "domain-name: alphazero1-endscape.cc",
+      "pattern": "[domain-name:value = 'alphazero1-endscape.cc']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "Domain of CountLoader reported in the source CTI report. Evidence: \"| | alphazero1-endscape[.]cc |\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-29",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "domain-name: api-microservice-us1.com",
+      "pattern": "[domain-name:value = 'api-microservice-us1.com']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "Domain of CountLoader reported in the source CTI report. Evidence: \"| | api-microservice-us1[.]com |\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-30",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "domain-name: bucket-aws-s1.com",
+      "pattern": "[domain-name:value = 'bucket-aws-s1.com']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "Domain of CountLoader reported in the source CTI report. Evidence: \"| | bucket-aws-s1[.]com |\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-31",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "domain-name: bucket-aws-s2.com",
+      "pattern": "[domain-name:value = 'bucket-aws-s2.com']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "Domain of CountLoader reported in the source CTI report. Evidence: \"| | bucket-aws-s2[.]com |\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-32",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "domain-name: fileless-storage-s3.cc",
+      "pattern": "[domain-name:value = 'fileless-storage-s3.cc']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "Domain of CountLoader reported in the source CTI report. Evidence: \"| | fileless-storage-s3[.]cc |\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-33",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "domain-name: globalsnn1-new.cc",
+      "pattern": "[domain-name:value = 'globalsnn1-new.cc']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "Domain of CountLoader reported in the source CTI report. Evidence: \"| | globalsnn1-new[.]cc |\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-34",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "domain-name: globalsnn2-new.cc",
+      "pattern": "[domain-name:value = 'globalsnn2-new.cc']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "Domain of CountLoader reported in the source CTI report. Evidence: \"| | globalsnn2-new[.]cc |\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-35",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "domain-name: globalsnn3-new.cc",
+      "pattern": "[domain-name:value = 'globalsnn3-new.cc']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "Domain of CountLoader reported in the source CTI report. Evidence: \"| | globalsnn3-new[.]cc |\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-36",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "domain-name: handle-me-sv1.com",
+      "pattern": "[domain-name:value = 'handle-me-sv1.com']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "Domain of CountLoader reported in the source CTI report. Evidence: \"| | handle-me-sv1[.]com |\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-37",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "domain-name: hardware-office.cc",
+      "pattern": "[domain-name:value = 'hardware-office.cc']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "Domain of CountLoader reported in the source CTI report. Evidence: \"| | hardware-office[.]cc |\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-38",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "domain-name: health-smooth-eu1.com",
+      "pattern": "[domain-name:value = 'health-smooth-eu1.com']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "Domain of CountLoader reported in the source CTI report. Evidence: \"| | health-smooth-eu1[.]com |\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-39",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "domain-name: health-smooth-eu2.com",
+      "pattern": "[domain-name:value = 'health-smooth-eu2.com']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "Domain of CountLoader reported in the source CTI report. Evidence: \"| | health-smooth-eu2[.]com |\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-40",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "domain-name: health-smooth-eu3.com",
+      "pattern": "[domain-name:value = 'health-smooth-eu3.com']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "Domain of CountLoader reported in the source CTI report. Evidence: \"| | health-smooth-eu3[.]com |\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-41",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "domain-name: holiday-updateservice.com",
+      "pattern": "[domain-name:value = 'holiday-updateservice.com']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "Domain of CountLoader reported in the source CTI report. Evidence: \"| | holiday-updateservice[.]com |\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-42",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "domain-name: memory-protection-layer1.cc",
+      "pattern": "[domain-name:value = 'memory-protection-layer1.cc']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "Domain of CountLoader reported in the source CTI report. Evidence: \"| | memory-protection-layer1[.]cc |\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-43",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "domain-name: memory-protection-layer2.cc",
+      "pattern": "[domain-name:value = 'memory-protection-layer2.cc']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "Domain of CountLoader reported in the source CTI report. Evidence: \"| | memory-protection-layer2[.]cc |\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-44",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "domain-name: microservice-update-s1-bucket.cc",
+      "pattern": "[domain-name:value = 'microservice-update-s1-bucket.cc']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "Domain of CountLoader reported in the source CTI report. Evidence: \"| | microservice-update-s1-bucket[.]cc |\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-45",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "domain-name: microservice-update-s2-bucket.cc",
+      "pattern": "[domain-name:value = 'microservice-update-s2-bucket.cc']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "Domain of CountLoader reported in the source CTI report. Evidence: \"| | microservice-update-s2-bucket[.]cc |\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-46",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "domain-name: my-smart-house1.com",
+      "pattern": "[domain-name:value = 'my-smart-house1.com']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "Domain of CountLoader reported in the source CTI report. Evidence: \"| | my-smart-house1[.]com |\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-47",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "domain-name: polystore9-servicebucket.cc",
+      "pattern": "[domain-name:value = 'polystore9-servicebucket.cc']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "Domain of CountLoader reported in the source CTI report. Evidence: \"| | polystore9-servicebucket[.]cc |\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-48",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "domain-name: s3-updatehub.cc",
+      "pattern": "[domain-name:value = 's3-updatehub.cc']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "Domain of CountLoader reported in the source CTI report. Evidence: \"| | s3-updatehub[.]cc |\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-49",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "name": "domain-name: edr-security-bucket1.cc",
+      "pattern": "[domain-name:value = 'edr-security-bucket1.cc']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-23T19:27:56Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "C&C domain reported in the source CTI report. Evidence: \"| payload C2 | https://edr-security-bucket1[.]cc/ |\"",
+      "external_references": [
+        {
+          "source_name": "McAfee Labs",
+          "url": "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/sinkholing-countloader-insights-into-its-recent-campaign/"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-3",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-2",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-4",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-3",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-5",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-4",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-7",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-5",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-8",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-6",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-12",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-7",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-13",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-8",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-14",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-9",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-15",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-10",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-16",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-11",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-17",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-12",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-18",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-13",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-19",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-14",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-20",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-15",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-26",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-16",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-27",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-17",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-28",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-18",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-29",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-19",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-30",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-20",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-31",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-21",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-32",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-22",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-33",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-23",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-34",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-24",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-35",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-25",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-36",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-26",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-37",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-27",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-38",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-28",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-39",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-29",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-40",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-30",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-41",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-31",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-42",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-32",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-43",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-33",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-44",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-34",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-45",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-35",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-46",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-36",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-47",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-37",
+      "spec_version": "2.1",
+      "created": "2026-10-23T19:27:56Z",
+      "modified": "2026-10-23T19:27:56Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-48",
+      "target_ref": "malware--tmp-1"
+    }
+  ]
+}
+
+[5] Assigning deterministic UUIDv5 IDs and rewriting references...
+========== ID MAPPING ==========
+report--tmp-1 -> report--de0e5139-aa3e-53f7-a5d1-24f16c88c6fa [replaced]
+malware--tmp-1 -> malware--45091049-9e6c-5eae-8cdc-0c77fb0ccb36 [replaced]
+attack-pattern--tmp-1 -> attack-pattern--8c742015-bdde-51ef-b7dd-4e06eabe7fe8 [replaced]
+attack-pattern--tmp-2 -> attack-pattern--5f910f8d-e536-531a-8e48-9970a716aa0d [replaced]
+attack-pattern--tmp-3 -> attack-pattern--9f99afe1-1a40-53cf-ac8e-5d675e5b89e3 [replaced]
+attack-pattern--tmp-4 -> attack-pattern--239ab0f9-70e0-5b04-98c5-8cbef613a525 [replaced]
+attack-pattern--tmp-5 -> attack-pattern--9f618e90-d070-5d29-af5e-c5c5b1aab05c [replaced]
+attack-pattern--tmp-6 -> attack-pattern--6ec88f50-53f1-5f28-81fd-8797089f6567 [replaced]
+attack-pattern--tmp-7 -> attack-pattern--f4603a93-7ea2-5b15-9075-70c35e7ecf31 [replaced]
+attack-pattern--tmp-8 -> attack-pattern--0508037f-7bc4-5b61-a63f-e9591202ec45 [replaced]
+attack-pattern--tmp-9 -> attack-pattern--70e61d72-232c-5690-8086-461e9bdf051e [replaced]
+attack-pattern--tmp-10 -> attack-pattern--0c519e66-dd44-5345-85ad-4989932b1e90 [replaced]
+attack-pattern--tmp-11 -> attack-pattern--43e5e47f-b865-5351-9489-329cb1e7c34c [replaced]
+attack-pattern--tmp-12 -> attack-pattern--dd4ad494-d3bb-53f4-9f32-9972f6c563a3 [replaced]
+attack-pattern--tmp-13 -> attack-pattern--59d2d781-bb1e-5d8c-862c-0f256c237387 [replaced]
+attack-pattern--tmp-14 -> attack-pattern--a84f0afc-167b-5942-b22d-cf917e19476b [replaced]
+attack-pattern--tmp-15 -> attack-pattern--7f1cc58f-1eb8-5d23-9765-d09ab5636247 [replaced]
+attack-pattern--tmp-16 -> attack-pattern--6207e7ec-476d-5aef-b125-9554516b1c89 [replaced]
+attack-pattern--tmp-17 -> attack-pattern--319bb3a3-a9f1-5fb1-88ab-6b428a5743b9 [replaced]
+attack-pattern--tmp-18 -> attack-pattern--24d8d2b6-ce1a-5ec0-977d-7434ed8648ea [replaced]
+attack-pattern--tmp-19 -> attack-pattern--9c484cec-0d12-504f-98ce-4fc0f59bd4ab [replaced]
+attack-pattern--tmp-20 -> attack-pattern--47b0016e-9798-5284-8db5-aaf57498f760 [replaced]
+attack-pattern--tmp-21 -> attack-pattern--4553098d-d134-534d-ad5c-5e386a7b8229 [replaced]
+attack-pattern--tmp-22 -> attack-pattern--3377f691-62d0-50e7-ae7c-6480fb756ddd [replaced]
+attack-pattern--tmp-23 -> attack-pattern--f24fc56f-a903-5e8f-8086-450b58863ccc [replaced]
+attack-pattern--tmp-24 -> attack-pattern--3cb1f0b3-f511-5ab5-bdd6-d9421dc29c59 [replaced]
+attack-pattern--tmp-25 -> attack-pattern--d10242d6-5dfa-547b-b290-5a0dab054bf6 [replaced]
+attack-pattern--tmp-26 -> attack-pattern--cf7d2fa6-2c9e-5967-a4fd-ab7dfeff5c12 [replaced]
+attack-pattern--tmp-27 -> attack-pattern--3f306108-ae06-5de3-a965-8914082c2af6 [replaced]
+attack-pattern--tmp-28 -> attack-pattern--54e3a1b3-f50b-59d7-9391-3073d47c7eff [replaced]
+attack-pattern--tmp-29 -> attack-pattern--a7ac23ca-f4a3-5858-b93b-163d39f83a15 [replaced]
+attack-pattern--tmp-30 -> attack-pattern--c751de5b-e77d-53fb-ba46-26e84c0636c6 [replaced]
+attack-pattern--tmp-31 -> attack-pattern--8c32d9ed-bab7-5f60-a4d8-10ab43bb1bb7 [replaced]
+indicator--tmp-1 -> indicator--fb8baf9b-0567-51be-9949-93513a243a1e [replaced]
+indicator--tmp-2 -> indicator--550f6d16-18e5-5e42-b827-8d1104873963 [replaced]
+indicator--tmp-3 -> indicator--f9fab4b0-0adb-5514-8a83-55cc4f8a6aa6 [replaced]
+indicator--tmp-4 -> indicator--f9719ea1-cd81-5f53-8a17-70ac33cf3a73 [replaced]
+indicator--tmp-5 -> indicator--b0972830-31cd-5077-8c16-b68cbfb5ca71 [replaced]
+indicator--tmp-6 -> indicator--6cfd56c3-f300-575d-9848-18944d0682c0 [replaced]
+indicator--tmp-7 -> indicator--37e437f3-c3dd-5c5a-b2d9-cee2204212df [replaced]
+indicator--tmp-8 -> indicator--7c9cf9b8-e32d-5afa-878e-0c99a75352e7 [replaced]
+indicator--tmp-9 -> indicator--0bee4305-ac97-5003-adb0-a1ce6f52b717 [replaced]
+indicator--tmp-10 -> indicator--6523e87e-4087-5e60-8549-0eb611462273 [replaced]
+indicator--tmp-11 -> indicator--105a4973-6a9e-5c6c-b498-543787f4d8ad [replaced]
+indicator--tmp-12 -> indicator--f6167e49-3d47-5746-a06c-ab613d500e27 [replaced]
+indicator--tmp-13 -> indicator--6308b645-997f-574c-a141-a22ce252a55e [replaced]
+indicator--tmp-14 -> indicator--e07035fa-d8e1-5a6e-a2ce-5ff05f0b128d [replaced]
+indicator--tmp-15 -> indicator--c18c3690-d144-5733-b03b-d78ae201c789 [replaced]
+indicator--tmp-16 -> indicator--864eade0-b929-555a-ac46-f0b470d9a9bb [replaced]
+indicator--tmp-17 -> indicator--262a2ab7-8ecf-52f4-9f40-10c3dd66a180 [replaced]
+indicator--tmp-18 -> indicator--13cdc231-3259-5791-8376-72cd8cabe4b1 [replaced]
+indicator--tmp-19 -> indicator--dd96065d-f74b-531e-aa0e-ca30a48639fc [replaced]
+indicator--tmp-20 -> indicator--c3f3963b-8126-5bc2-b83e-17a775801f32 [replaced]
+indicator--tmp-21 -> indicator--dbf61b56-2153-50ce-8379-c8ac89d230a2 [replaced]
+indicator--tmp-22 -> indicator--5758c886-97f2-5a1a-8991-f47ef3a2065f [replaced]
+indicator--tmp-23 -> indicator--a81bd563-fa78-5f3c-a2cb-bb511bb60e6c [replaced]
+indicator--tmp-24 -> indicator--1ad7905c-439a-5e36-87d5-d9491e2dde46 [replaced]
+indicator--tmp-25 -> indicator--42841d3b-1965-5c79-8bb4-e20713cb4597 [replaced]
+indicator--tmp-26 -> indicator--ffc1950c-e4c5-54f6-926b-a24be47fbaf5 [replaced]
+indicator--tmp-27 -> indicator--9887ff27-7d8f-573f-9a44-abf3abeaa691 [replaced]
+indicator--tmp-28 -> indicator--574222ef-ea39-53eb-b628-a6794a2720d8 [replaced]
+indicator--tmp-29 -> indicator--fffcbf13-357c-53f6-9e29-1ec4994301f7 [replaced]
+indicator--tmp-30 -> indicator--25646a57-a29c-50a1-ae2e-1efef2925c12 [replaced]
+indicator--tmp-31 -> indicator--043aa67a-9ce5-564a-9d71-69fd8d1d995d [replaced]
+indicator--tmp-32 -> indicator--d6a608ba-2136-561d-bb26-f154bb2eab73 [replaced]
+indicator--tmp-33 -> indicator--d9b8c39d-03aa-581d-9b19-2ff9e8ac35e1 [replaced]
+indicator--tmp-34 -> indicator--63d9880d-1028-512a-9f5f-1a40a82a1616 [replaced]
+indicator--tmp-35 -> indicator--507ee964-a43c-514e-926b-bb02890784ac [replaced]
+indicator--tmp-36 -> indicator--bf1b0c53-3770-5b3a-a6f4-e176639e4527 [replaced]
+indicator--tmp-37 -> indicator--e8920f3d-8337-5d7e-9f1e-37f7ab42db98 [replaced]
+indicator--tmp-38 -> indicator--25b2df3b-65db-56ae-831c-dd916fad6a36 [replaced]
+indicator--tmp-39 -> indicator--58470787-a44b-56fb-bdbe-f5a764b944fc [replaced]
+indicator--tmp-40 -> indicator--fecdca24-f57b-508b-8a44-ce6564efd7d8 [replaced]
+indicator--tmp-41 -> indicator--6e389ebb-e8b9-520c-be1b-c65f09f280f0 [replaced]
+indicator--tmp-42 -> indicator--94d0f3ca-3634-5a5c-8378-edf9fa71146e [replaced]
+indicator--tmp-43 -> indicator--2da88bd7-eb05-543d-9439-de5945e8a2e6 [replaced]
+indicator--tmp-44 -> indicator--fe2cd45b-f594-5a1a-8464-96c488388e57 [replaced]
+indicator--tmp-45 -> indicator--7b36880b-ba63-57ca-b4d3-2859a758b300 [replaced]
+indicator--tmp-46 -> indicator--28f19ea3-45cb-5cbb-a15c-c935ad989fe3 [replaced]
+indicator--tmp-47 -> indicator--037ad7c4-8b0f-5145-8cb0-78c142ac8898 [replaced]
+indicator--tmp-48 -> indicator--30b4ac6e-172e-5379-8d2c-18e121b0128a [replaced]
+indicator--tmp-49 -> indicator--f1b518b8-7a0f-532f-9db2-8903db2d6b23 [replaced]
+relationship--tmp-1 -> relationship--1aab49de-4935-5422-b180-95aacfc2d956 [replaced]
+relationship--tmp-2 -> relationship--8a694b88-9e93-5a62-a04c-956830d1466f [replaced]
+relationship--tmp-3 -> relationship--f64db31a-deeb-5a19-93dd-a47637260ae5 [replaced]
+relationship--tmp-4 -> relationship--eeb15dd0-b7e9-521a-b291-ffd0e557bb64 [replaced]
+relationship--tmp-5 -> relationship--4228eea8-13be-59b8-bf1c-2291b8cf4d7a [replaced]
+relationship--tmp-6 -> relationship--a196dd83-13be-503d-a70e-652119fbed17 [replaced]
+relationship--tmp-7 -> relationship--91f414b6-8516-5c0b-8311-3b4e236229df [replaced]
+relationship--tmp-8 -> relationship--ed51921b-7401-5f04-9e4a-c6e98f4e0532 [replaced]
+relationship--tmp-9 -> relationship--39b10ba3-ec6b-5027-b2a0-e11914e7070c [replaced]
+relationship--tmp-10 -> relationship--91d4cb87-0e52-582a-8990-ce158cf20694 [replaced]
+relationship--tmp-11 -> relationship--0f2146b9-2ac2-5eab-aa4d-9acafd0b2b24 [replaced]
+relationship--tmp-12 -> relationship--26e27e97-e128-50d1-9a8f-9e26b71c697a [replaced]
+relationship--tmp-13 -> relationship--7abd5cb0-6a17-5217-8170-135c512b5946 [replaced]
+relationship--tmp-14 -> relationship--a1a4d983-915c-58b6-9b02-16c5aa8b9cf6 [replaced]
+relationship--tmp-15 -> relationship--6afed78a-0d5a-57c7-acd1-46aa65da123d [replaced]
+relationship--tmp-16 -> relationship--900fcad7-963e-50f8-b6ab-ef18a3810d92 [replaced]
+relationship--tmp-17 -> relationship--109489a9-6844-5a53-861a-5f4020c0c2a9 [replaced]
+relationship--tmp-18 -> relationship--9466f8d0-22a4-58b3-8015-4ab9a0df0f4a [replaced]
+relationship--tmp-19 -> relationship--978b9c67-344d-5066-b4f4-5c51c0aeb080 [replaced]
+relationship--tmp-20 -> relationship--4dec6057-c57e-5836-8e6f-1f3a35ea618a [replaced]
+relationship--tmp-21 -> relationship--1a932be0-6b64-5f52-997a-72c903189935 [replaced]
+relationship--tmp-22 -> relationship--bc9a0911-2906-56dd-938d-5b9c252b3f61 [replaced]
+relationship--tmp-23 -> relationship--d12eaff4-77b9-5e18-b284-4528a517044f [replaced]
+relationship--tmp-24 -> relationship--89960222-5f59-52ff-b170-53e6ba6a7582 [replaced]
+relationship--tmp-25 -> relationship--443b670b-8e11-5980-9076-7d4c771cae0c [replaced]
+relationship--tmp-26 -> relationship--bb0f9ce3-7293-51f8-9b51-7c6e10aa2dc2 [replaced]
+relationship--tmp-27 -> relationship--9efdd644-1904-577d-b1a0-81931cd98b61 [replaced]
+relationship--tmp-28 -> relationship--0e108e72-f40d-5c07-898e-b1a96b244cee [replaced]
+relationship--tmp-29 -> relationship--119eb3c8-ee4d-5544-93ea-ea50464fcbbb [replaced]
+relationship--tmp-30 -> relationship--12091ad4-83c8-5c3a-942a-cfa7c277c37a [replaced]
+relationship--tmp-31 -> relationship--04013013-e2ed-50e0-9075-cd4af1b9e62a [replaced]
+relationship--tmp-32 -> relationship--e160e056-f24e-5166-9d04-84fc70a79c1f [replaced]
+relationship--tmp-33 -> relationship--05eed2de-4d22-5e2b-8184-48ea96c59b79 [replaced]
+relationship--tmp-34 -> relationship--b42e544c-7daa-5934-bfe1-f6605abda2ac [replaced]
+relationship--tmp-35 -> relationship--bd8d2f19-1985-5961-8aaf-518a93f5ae34 [replaced]
+relationship--tmp-36 -> relationship--99863368-ec32-5a47-a540-df29cb518c6b [replaced]
+relationship--tmp-37 -> relationship--da67adec-5cd5-5139-b81b-2a6895a52de1 [replaced]
+
+[6] Running deterministic normalization/post-processing...
+Normalization changes:
+  [FIX] report--de0e5139-aa3e-53f7-a5d1-24f16c88c6fa: rebuilt object_refs with 118 non-report object IDs.
+
+[7] Running layered STIX validation...
+
+========== INITIAL VALIDATION ==========
+Overall       : VALID
+Golden Schema : PASS
+ID / Refs     : PASS
+Project Rules : PASS
+stix2 Library : PASS (allow_custom=True)
+Patterns      : PASS
+
+[8] Validation passed directly; finalizing STIX...
+[OK] VALID_DIRECT: H:\CTI-Phase2-v2\output\kb3_countloader_stix.json
+
+============================================================================
+PIPELINE SUMMARY
+============================================================================
+TOTAL REPORTS                 : 1
+VALID DIRECT                  : 1
+VALID REPAIRED                : 0
+  ├─ deterministic            : 0
+  └─ with LLM                 : 0
+INVALID FINAL                 : 0
+PIPELINE FAILED               : 0
+SUCCESSFUL OUTPUTS            : 1
+OVERALL SUCCESS RATE          : 100.00%
+VALIDATION SUCCESS RATE       : 100.00%
+[OK] Summary saved: H:\CTI-Phase2-v2\output\pipeline_summary.json

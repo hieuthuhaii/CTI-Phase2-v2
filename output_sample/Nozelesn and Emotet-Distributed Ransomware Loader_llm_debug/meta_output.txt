@@ -1,0 +1,51 @@
+{
+  "report_name": "Emotet, Nymaim, and Nozelesn Malware Campaign",
+  "malware": [
+    {"name": "Emotet", "is_family": false},
+    {"name": "Nymaim", "is_family": false},
+    {"name": "Nozelesn", "is_family": false}
+  ],
+  "threat_actors": [],
+  "campaigns": [],
+  "iocs": [
+    {
+      "value": "38e695287e8f00318c9009714baa096011bc690bf697d4f318a11af808d2f4a0",
+      "belongs_to": "Emotet",
+      "evidence": "Trojan.W97M.POWLOAD.THBABAI"
+    },
+    {
+      "value": "A091F487CF8544D5877BF14462D1BB1C419DAF360A7E915A112703DDD4E6A16E",
+      "belongs_to": "Emotet",
+      "evidence": "TrojanSpy.Win32.EMOTET.THBABAI"
+    },
+    {
+      "value": "D5CB1A67EC286E5E2527EF477AB2BEF6B5C8F8C4C505E880C902192334259211",
+      "belongs_to": "Emotet",
+      "evidence": "TrojanSpy.Win32.EMOTET.THBABAI"
+    },
+    {
+      "value": "885DDE202F4E912AE4453F3BB1929F216707A217CB32FEC3B9C59D7A755F4D48",
+      "belongs_to": "Nozelesn",
+      "evidence": "Ransom.Win32.NOZELESN.AA"
+    },
+    {
+      "value": "23c98f174d4f7ed059b534294f99e130fdf16a04bccf07de626519458c845ea2",
+      "belongs_to": "Nozelesn",
+      "evidence": "TROJ_GEN.R020C0WBH19"
+    }
+  ],
+  "links": [
+    {
+      "source": "Emotet",
+      "relationship": "drops",
+      "target": "Nymaim",
+      "evidence": "The primary detected component, indexerneutral.exe, was actually 942.exe moved to a different location and is Emotet’s main component. It remained memory-resident through explorer.exe process injection. Based on its behavior, the malware may have been connecting to multiple IP addresses to download another malware which it will execute in the system. In this case, we noticed that it was also continuously downloading an update of itself, contacting a new set of command-and-control (C&C) servers each time. In addition to the updated Emotet variants, it also created two files with random filenames (as shown in our initial set of indicators in Table 1), which we identified as the secondary payload."
+    },
+    {
+      "source": "Nymaim",
+      "relationship": "drops",
+      "target": "Nozelesn",
+      "evidence": "We noted that the secondary payloads share file naming and behavioral similarities with Nymaim, which our and other security researchers’ analyses in 2018 have linked to the Nozelesn ransomware. The Nozelesn ransomware, which was used in a campaign targeting Poland in July 2018, encrypted files with the file extension “.nozelesn” and included a ransom note with the file name HOW_FIX_NOZELESN_FILES.htm. While no Nozelesn ransomware samples were found, data from the Trend Micro™ Smart Protection Network™ security infrastructure linked the campaign to Nymaim, which is a known malware downloader."
+    }
+  ]
+}

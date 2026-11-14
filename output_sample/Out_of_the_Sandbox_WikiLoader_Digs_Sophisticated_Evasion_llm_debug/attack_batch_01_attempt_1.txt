@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1608.001",
+      "evidence": "Proofpoint identified a new malware we call WikiLoader. It has been observed delivered in multiple campaigns conducted by threat actors targeting Italian organizations.",
+      "shows": "Upload malware to third-party or adversary controlled infrastructure",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1672",
+      "evidence": "Proofpoint observed multiple subsequent campaigns, the majority of which targeted Italian organizations.",
+      "shows": "Email spoofing to establish contact with victims under false pretenses",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1587.001",
+      "evidence": "WikiLoader is a sophisticated downloader with the objective of installing a second malware payload.",
+      "shows": "Develop malware and malware components",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1588.001",
+      "evidence": "The malware contains interesting evasion techniques and custom implementation of code designed to make detection and analysis challenging.",
+      "shows": "Buy, steal, or download malware that can be used during targeting",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1059.005",
+      "evidence": "The second stage of WikiLoader serves the purpose of decrypting the next stage of shellcode.",
+      "shows": "Abuse Visual Basic (VB) for execution",
+      "supported": false,
+      "used_by": ""
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1588.001",
+      "evidence": "Both the FiveSys rootkit and the second stage of the signed rootkit are functionality focused on redirecting web browsing traffic to a custom proxy server controlled by the attacker.",
+      "shows": "buy, steal, or download malware that can be used during targeting",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1553.004",
+      "evidence": "Both the FiveSys rootkit and the second stage of the signed rootkit are functionality focused on redirecting web browsing traffic to a custom proxy server controlled by the attacker. Additionally, they both have the capability to install a custom root certificate to redirect HTTPS traffic.",
+      "shows": "install a root certificate on a compromised system to avoid warnings when connecting to adversary controlled web servers",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1566.003",
+      "evidence": "The main objective of this driver is to stop Windows Defender software. It first disables the anti-spyware detection from the registry key “HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows Defender” (Figure 30), disables the “SecurityHealthService” service (Figure 31), and stops antivirus checks (Figure 32).",
+      "shows": "send spearphishing messages via third-party services in an attempt to gain access to victim systems",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1583.001",
+      "evidence": "Here are some of the monitored domains: Angdao[.]com[.]cn.",
+      "shows": "acquire domains that can be used during targeting",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1584.001",
+      "evidence": "Here are some of the monitored domains: Angdao[.]com[.]cn.",
+      "shows": "hijack domains and/or subdomains that can be used during targeting",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

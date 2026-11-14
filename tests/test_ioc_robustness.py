@@ -219,6 +219,19 @@ def test_url_stops_at_typographic_quote():
                                                    "https://ooygvpxrb.pw/wp-config.php"}
 
 
+def test_bare_ioc_lists_are_read_as_proposed_iocs():
+    # ChromeLoader: the model echoed the entity lists instead of the form and was cut mid-list.
+    raw = '{\n  "domains": [\n    "krestinaful.com",\n    "tobepartou.com"\n  ],\n  "ips": [],\n  "sha256": [\n    "0bc3516e327'
+    form = er.parse_meta_output(raw, extract_json_strict)
+    assert form["_salvaged"] and form["malware"] == []
+    assert [i["value"] for i in form["iocs"]] == ["krestinaful.com", "tobepartou.com"]
+    try:
+        er.parse_meta_output('{"ips": []}', extract_json_strict)
+        raise AssertionError("empty IoC lists must not count as a metadata form")
+    except ValueError:
+        pass
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     failed = 0

@@ -1,0 +1,1513 @@
+{
+  "meta_form": {
+    "report_name": "ZLoader Banking Malware Analysis and Campaigns",
+    "malware": [
+      {
+        "name": "ZLoader",
+        "is_family": true
+      }
+    ],
+    "threat_actors": [],
+    "campaigns": [],
+    "iocs": [
+      {
+        "value": "xyajbocpggsr.site",
+        "belongs_to": "ZLoader",
+        "evidence": "hxxps://xyajbocpggsr\\.site/wp-config.php"
+      },
+      {
+        "value": "ooygvpxrb.pw",
+        "belongs_to": "ZLoader",
+        "evidence": "hxxps://ooygvpxrb\\.pw/wp-config.php"
+      }
+    ],
+    "links": []
+  },
+  "meta_error": "",
+  "decisions": [
+    {
+      "technique_id": "T1587.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "ZLoader employs several anti-analysis mechanisms to make it more difficult to detect and reverse engineer. These include junk code, constant obfuscation, Windows API function hashing, encrypted strings, and C&C blacklisting."
+    },
+    {
+      "technique_id": "T1588.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1204",
+      "supported": true,
+      "used_by": "",
+      "evidence": "user_execute – download and execute."
+    },
+    {
+      "technique_id": "T1583.005",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1584.005",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1568.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Domain Generation Algorithm: Starting in version 1.1.22.0 (March 2020) a backup domain generation algorithm (DGA) was added."
+    },
+    {
+      "technique_id": "T1606.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "user_cookies_get – steal cookies from web browsers."
+    },
+    {
+      "technique_id": "T1021.005",
+      "supported": true,
+      "used_by": "",
+      "evidence": "VNC (Virtual Network Computing) client it downloads to allow threat actors to connect to the victim’s system and make illicit financial transactions from the banking user’s legitimate device."
+    },
+    {
+      "technique_id": "T1059.007",
+      "supported": true,
+      "used_by": "",
+      "evidence": "user_execute – download and execute."
+    },
+    {
+      "technique_id": "T1565",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1602",
+      "supported": true,
+      "used_by": "",
+      "evidence": "DynamicConfigs include a variety of data including: user_passwords_get – steal passwords"
+    },
+    {
+      "technique_id": "T1573",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The POST data is encrypted in two layers."
+    },
+    {
+      "technique_id": "T1071.003",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Figure 5 Example email used in December 6, 2019 campaign The messages contained PDF attachments (Figure 6) that utilized the branding of several invoicing..."
+    },
+    {
+      "technique_id": "T1555.003",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The malware can also steal passwords and cookies stored in victim’s web browsers."
+    },
+    {
+      "technique_id": "T1027.013",
+      "supported": true,
+      "used_by": "",
+      "evidence": "ZLoader employs several anti-analysis mechanisms to make it more difficult to detect and reverse engineer. These include junk code, constant obfuscation, Windows API function hashing, encrypted strings, and C&C blacklisting."
+    },
+    {
+      "technique_id": "T1185",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The malware can also steal passwords and cookies stored in victim’s web browsers."
+    },
+    {
+      "technique_id": "T1071.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Command and Control: ZLoader uses HTTP(S) POST requests for command and control."
+    },
+    {
+      "technique_id": "T1566.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "In December 2019, Proofpoint researchers observed email campaigns widely distributing a new version of the ZLoader banking malware, which appears to be under active development."
+    },
+    {
+      "technique_id": "T1497.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "While it varies based on the campaign, we noticed aggressive blacklisting of sandboxes and malware analysis systems and significant blocking based on geography..."
+    },
+    {
+      "technique_id": "T1219",
+      "supported": true,
+      "used_by": "",
+      "evidence": "With the stolen information in hand, the malware can use the VNC (Virtual Network Computing) client it downloads to allow threat actors to connect to the..."
+    },
+    {
+      "technique_id": "T1539",
+      "supported": true,
+      "used_by": "",
+      "evidence": "steal passwords and cookies stored in victim’s web browsers."
+    },
+    {
+      "technique_id": "T1056.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "prompt users for credentials with a seemingly legitimate prompt."
+    },
+    {
+      "technique_id": "T1204.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "In December 2019, Proofpoint researchers observed email campaigns widely distributing a new version of the ZLoader banking malware, which appears to be under..."
+    },
+    {
+      "technique_id": "T1497",
+      "supported": true,
+      "used_by": "",
+      "evidence": "aggressive blacklisting of sandboxes and malware analysis systems and significant blocking based on geography of the connecting source IP address."
+    },
+    {
+      "technique_id": "T1566",
+      "supported": true,
+      "used_by": "",
+      "evidence": "In December 2019, Proofpoint researchers observed email campaigns widely distributing a new version of the ZLoader banking malware, which appears to be under..."
+    },
+    {
+      "technique_id": "T1059.006",
+      "supported": true,
+      "used_by": "",
+      "evidence": "A Python implementation of the algorithm is available on our GitHub."
+    },
+    {
+      "technique_id": "T1566.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "In this post, we analyze the new malware version and provide several examples of the most interesting email campaigns spreading it."
+    },
+    {
+      "technique_id": "T1105",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The “loader” part of its name is due to its distinguishing feature: it was distributed as a downloader component, which would download and run the main banking malware component and other modules from its command and control (C&C) server."
+    },
+    {
+      "technique_id": "T1104",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The “loader” part of its name is due to its distinguishing feature: it was distributed as a downloader component, which would download and run the main banking malware component and other modules from its command and control (C&C) server."
+    },
+    {
+      "technique_id": "T1005",
+      "supported": true,
+      "used_by": "",
+      "evidence": "user_files_get – steal files."
+    },
+    {
+      "technique_id": "T1057",
+      "supported": false,
+      "used_by": "",
+      "evidence": "user_execute – download and execute."
+    },
+    {
+      "technique_id": "T1070.004",
+      "supported": true,
+      "used_by": "",
+      "evidence": "user_execute – download and execute."
+    },
+    {
+      "technique_id": "T1059.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": "Commands to execute."
+    },
+    {
+      "technique_id": "T1550.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": "user_passwords_get – steal passwords."
+    },
+    {
+      "technique_id": "T1056.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": "user_passwords_get – steal passwords."
+    },
+    {
+      "technique_id": "T1176.001",
+      "supported": true,
+      "used_by": "ZLoader",
+      "evidence": "user_cookies_get – steal cookies from web browsers."
+    },
+    {
+      "technique_id": "T1059.003",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Commands to execute."
+    },
+    {
+      "technique_id": "T1039",
+      "supported": true,
+      "used_by": "",
+      "evidence": "user_files_get – steal files."
+    },
+    {
+      "technique_id": "T1106",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Table 2 lists some example Windows API functions and their hash values: Table 2 Example Windows API functions and their hash value The next anti-analysis..."
+    },
+    {
+      "technique_id": "T1573.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "RC4 key used in C&C communications (e.g. “41997b4a729e1a0175208305170752dd”)."
+    },
+    {
+      "technique_id": "T1608.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "However, during our analysis we noticed that it was missing the code obfuscation, string encryption, and a few other advanced features of the original ZLoader."
+    },
+    {
+      "technique_id": "T1047",
+      "supported": false,
+      "used_by": "",
+      "evidence": "ZLoader employs several anti-analysis mechanisms to make it more difficult to detect and reverse engineer. These include junk code, constant obfuscation, Windows API function hashing, encrypted strings, and C&C blacklisting."
+    },
+    {
+      "technique_id": "T1027.016",
+      "supported": true,
+      "used_by": "",
+      "evidence": "ZLoader employs several anti-analysis mechanisms to make it more difficult to detect and reverse engineer. These include junk code, constant obfuscation, Windows API function hashing, encrypted strings, and C&C blacklisting."
+    },
+    {
+      "technique_id": "T1132",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The last request we’ll look at is the configuration update request—this is generally known as the “DynamicConfig” in Zeus’ parlance. It uses a BinStorage containing the items from Table 5:"
+    },
+    {
+      "technique_id": "T1583.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Starting in version 1.1.22.0 (March 2020) a backup domain generation algorithm (DGA) was added. If ZLoader is unable to connect to the C&Cs from the BaseConfig or DynamicConfig it will generate 32 “.com” domains to try."
+    },
+    {
+      "technique_id": "T1589.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The emails contained password-protected Excel sheets (Figure 12)."
+    },
+    {
+      "technique_id": "T1030",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Random data (20-bytes)."
+    },
+    {
+      "technique_id": "T1560.003",
+      "supported": true,
+      "used_by": "",
+      "evidence": "It is only RC4 encrypted using the key from the BaseConfig."
+    },
+    {
+      "technique_id": "T1518",
+      "supported": false,
+      "used_by": "",
+      "evidence": "From June 2016 to February 2018, a banking malware known as ZLoader (also known as DELoader or Terdot) spread in the wild."
+    },
+    {
+      "technique_id": "T1027.007",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Another anti-analysis mechanism is Windows API (Application Programming Interface) function hashing."
+    },
+    {
+      "technique_id": "T1140",
+      "supported": true,
+      "used_by": "",
+      "evidence": "It uses RC4 with a hardcoded key (e.g. “quxrfjxtmedqretawrxg”)."
+    },
+    {
+      "technique_id": "T1027.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The rest of the code is superfluous and is used to distract the analyst."
+    },
+    {
+      "technique_id": "T1518.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    }
+  ],
+  "validated": {
+    "report_name": "ZLoader Banking Malware Analysis and Campaigns",
+    "malware": [
+      {
+        "name": "ZLoader",
+        "is_family": true
+      }
+    ],
+    "threat_actors": [],
+    "campaigns": [],
+    "iocs": [
+      {
+        "path": "domain-name:value",
+        "value": "xyajbocpggsr.site",
+        "belongs_to": "ZLoader",
+        "evidence": "hxxps://xyajbocpggsr\\.site/wp-config.php"
+      },
+      {
+        "path": "domain-name:value",
+        "value": "ooygvpxrb.pw",
+        "belongs_to": "ZLoader",
+        "evidence": "hxxps://ooygvpxrb\\.pw/wp-config.php"
+      },
+      {
+        "path": "url:value",
+        "value": "https://xyajbocpggsr.site/wp-config.php”",
+        "belongs_to": "ZLoader",
+        "evidence": "“hxxps://xyajbocpggsr\\.site/wp-config.php” and “hxxps://ooygvpxrb\\.pw/wp-config.php”)"
+      },
+      {
+        "path": "url:value",
+        "value": "https://ooygvpxrb.pw/wp-config.php”",
+        "belongs_to": "ZLoader",
+        "evidence": "“hxxps://xyajbocpggsr\\.site/wp-config.php” and “hxxps://ooygvpxrb\\.pw/wp-config.php”)"
+      }
+    ],
+    "links": [],
+    "techniques": [
+      {
+        "technique_id": "T1587.001",
+        "name": "Malware",
+        "used_by": "",
+        "evidence": "to detect and reverse engineer. These include junk code, constant obfuscation, Windows API function hashing, encrypted strings, and C&C blacklisting.",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1204",
+        "name": "User Execution",
+        "used_by": "",
+        "evidence": "user_execute – download and execute.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1568.002",
+        "name": "Domain Generation Algorithms",
+        "used_by": "",
+        "evidence": "Starting in version 1.1.22.0 (March 2020) a backup domain generation algorithm (DGA) was added.",
+        "evidence_status": "model_window",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1606.001",
+        "name": "Web Cookies",
+        "used_by": "",
+        "evidence": "user_cookies_get – steal cookies from web browsers.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1021.005",
+        "name": "VNC",
+        "used_by": "",
+        "evidence": "VNC (Virtual Network Computing) client it downloads to allow threat actors to connect to the victim’s system and make illicit",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1602",
+        "name": "Data from Configuration Repository",
+        "used_by": "",
+        "evidence": "a BinStorage containing the items from Table 5: Table 5 Configuration update request DynamicConfigs include a variety of data including:",
+        "evidence_status": "rag_fallback_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1573",
+        "name": "Encrypted Channel",
+        "used_by": "",
+        "evidence": "The POST data is encrypted in two layers.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1071.003",
+        "name": "Mail Protocols",
+        "used_by": "",
+        "evidence": "5 Example email used in December 6, 2019 campaign The messages contained PDF attachments (Figure 6) that utilized the branding",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1555.003",
+        "name": "Credentials from Web Browsers",
+        "used_by": "",
+        "evidence": "The malware can also steal passwords and cookies stored in victim’s web browsers.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1027.013",
+        "name": "Encrypted/Encoded File",
+        "used_by": "",
+        "evidence": "to detect and reverse engineer. These include junk code, constant obfuscation, Windows API function hashing, encrypted strings, and C&C blacklisting.",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1185",
+        "name": "Browser Session Hijacking",
+        "used_by": "",
+        "evidence": "The malware can also steal passwords and cookies stored in victim’s web browsers.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1071.001",
+        "name": "Web Protocols",
+        "used_by": "",
+        "evidence": "ZLoader uses HTTP(S) POST requests for command and control.",
+        "evidence_status": "model_window",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1566.001",
+        "name": "Spearphishing Attachment",
+        "used_by": "",
+        "evidence": "In December 2019, Proofpoint researchers observed email campaigns widely distributing a new version of the ZLoader banking malware, which appears",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1219",
+        "name": "Remote Access Tools",
+        "used_by": "",
+        "evidence": "stolen information in hand, the malware can use the VNC (Virtual Network Computing) client it downloads to allow threat actors",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1539",
+        "name": "Steal Web Session Cookie",
+        "used_by": "",
+        "evidence": "steal passwords and cookies stored in victim’s web browsers.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1204.001",
+        "name": "Malicious Link",
+        "used_by": "",
+        "evidence": "In December 2019, Proofpoint researchers observed email campaigns widely distributing a new version of the ZLoader banking malware, which appears",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1497",
+        "name": "Virtualization/Sandbox Evasion",
+        "used_by": "",
+        "evidence": "aggressive blacklisting of sandboxes and malware analysis systems and significant blocking based on geography of the connecting source IP address.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1059.006",
+        "name": "Python",
+        "used_by": "",
+        "evidence": "A Python implementation of the algorithm is available on our GitHub.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1566.002",
+        "name": "Spearphishing Link",
+        "used_by": "",
+        "evidence": "In this post, we analyze the new malware version and provide several examples of the most interesting email campaigns spreading",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1105",
+        "name": "Ingress Tool Transfer",
+        "used_by": "",
+        "evidence": "downloader component, which would download and run the main banking malware component and other modules from its command and control",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1104",
+        "name": "Multi-Stage Channels",
+        "used_by": "",
+        "evidence": "due to its distinguishing feature: it was distributed as a downloader component, which would download and run the main banking",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1005",
+        "name": "Data from Local System",
+        "used_by": "",
+        "evidence": "user_files_get – steal files.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1070.004",
+        "name": "File Deletion",
+        "used_by": "",
+        "evidence": "user_execute – download and execute.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1176.001",
+        "name": "Browser Extensions",
+        "used_by": "",
+        "evidence": "user_cookies_get – steal cookies from web browsers.",
+        "evidence_status": "model",
+        "attribution": "dropped: evidence does not name ZLoader"
+      },
+      {
+        "technique_id": "T1039",
+        "name": "Data from Network Shared Drive",
+        "used_by": "",
+        "evidence": "user_files_get – steal files.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1106",
+        "name": "Native API",
+        "used_by": "",
+        "evidence": "Windows API functions and their hash values: Table 2 Example Windows API functions and their hash value The next anti-analysis...",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1573.001",
+        "name": "Symmetric Cryptography",
+        "used_by": "",
+        "evidence": "RC4 key used in C&C communications (e.g. “41997b4a729e1a0175208305170752dd”).",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1027.016",
+        "name": "Junk Code Insertion",
+        "used_by": "",
+        "evidence": "ZLoader employs several anti-analysis mechanisms to make it more difficult to detect and reverse engineer. These include junk code, constant",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1132",
+        "name": "Data Encoding",
+        "used_by": "",
+        "evidence": "The last request we’ll look at is the configuration update request—this is generally known as the “DynamicConfig” in Zeus’ parlance.",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1589.002",
+        "name": "Email Addresses",
+        "used_by": "",
+        "evidence": "The emails contained password-protected Excel sheets (Figure 12).",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1030",
+        "name": "Data Transfer Size Limits",
+        "used_by": "",
+        "evidence": "Random data (20-bytes).",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1560.003",
+        "name": "Archive via Custom Method",
+        "used_by": "",
+        "evidence": "It is only RC4 encrypted using the key from the BaseConfig.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1027.007",
+        "name": "Dynamic API Resolution",
+        "used_by": "",
+        "evidence": "Another anti-analysis mechanism is Windows API (Application Programming Interface) function hashing.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1140",
+        "name": "Deobfuscate/Decode Files or Information",
+        "used_by": "",
+        "evidence": "It uses RC4 with a hardcoded key (e.g. “quxrfjxtmedqretawrxg”).",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1027.002",
+        "name": "Software Packing",
+        "used_by": "",
+        "evidence": "The rest of the code is superfluous and is used to distract the analyst.",
+        "evidence_status": "model",
+        "attribution": "none"
+      }
+    ],
+    "source": {},
+    "dates": {
+      "published": "2020-04-08T00:00:00Z",
+      "published_source": "latest-date-in-text",
+      "observed": "2019-12-06T00:00:00Z"
+    }
+  },
+  "rejections": [
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1059.007\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"user_execute – download and execute.\"}",
+      "reason": "evidence does not contain the literal utility/interpreter required by T1059.007 (JavaScript)"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1497.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"While it varies based on the campaign, we noticed aggressive blacklisting of sandboxes and malware analysis systems and significant blocking ba",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1056.002\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"prompt users for credentials with a seemingly legitimate prompt.\"}",
+      "reason": "evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1566\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"In December 2019, Proofpoint researchers observed email campaigns widely distributing a new version of the ZLoader banking malware, which appears t",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1059.003\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"Commands to execute.\"}",
+      "reason": "T1059.003 (Windows Command Shell) requires evidence naming its defining mechanism"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1608.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"However, during our analysis we noticed that it was missing the code obfuscation, string encryption, and a few other advanced features of the o",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1583.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"Starting in version 1.1.22.0 (March 2020) a backup domain generation algorithm (DGA) was added. If ZLoader is unable to connect to the C&Cs fro",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    }
+  ],
+  "adjustments": [
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"xyajbocpggsr.site\", \"belongs_to\": \"ZLoader\", \"evidence\": \"hxxps://xyajbocpggsr\\\\.site/wp-config.php\"}",
+      "action": "IOC kept; ungrounded belongs_to removed"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"ooygvpxrb.pw\", \"belongs_to\": \"ZLoader\", \"evidence\": \"hxxps://ooygvpxrb\\\\.pw/wp-config.php\"}",
+      "action": "IOC kept; ungrounded belongs_to removed"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"https://xyajbocpggsr.site/wp-config.php”\"}",
+      "action": "IOC added: the report presents it as an IoC (IoC table / C&C context) but the model omitted it"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"https://ooygvpxrb.pw/wp-config.php”\"}",
+      "action": "IOC added: the report presents it as an IoC (IoC table / C&C context) but the model omitted it"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"xyajbocpggsr.site\"}",
+      "action": "IOC linked to ZLoader: the report names a single malware"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"ooygvpxrb.pw\"}",
+      "action": "IOC linked to ZLoader: the report names a single malware"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"https://xyajbocpggsr.site/wp-config.php”\"}",
+      "action": "IOC linked to ZLoader: the report names a single malware"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"https://ooygvpxrb.pw/wp-config.php”\"}",
+      "action": "IOC linked to ZLoader: the report names a single malware"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1587.001\", \"original_evidence_words\": 30}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1568.002\", \"model_evidence\": \"Domain Generation Algorithm: Starting in version 1.1.22.0 (March 2020) a backup domain generation algorithm (DGA) was added.\"}",
+      "action": "technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1021.005\", \"original_evidence_words\": 28}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1602\", \"model_evidence\": \"DynamicConfigs include a variety of data including: user_passwords_get – steal passwords\"}",
+      "action": "technique kept; non-verbatim model evidence replaced with this candidate's exact grounded retrieval_evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1602\"}",
+      "action": "retrieval_evidence fallback shortened to a <=20-word contiguous verbatim span"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1071.003\", \"original_evidence_words\": 24}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1027.013\", \"original_evidence_words\": 30}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1071.001\", \"model_evidence\": \"Command and Control: ZLoader uses HTTP(S) POST requests for command and control.\"}",
+      "action": "technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1566.001\", \"original_evidence_words\": 25}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1219\", \"original_evidence_words\": 26}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1204.001\", \"original_evidence_words\": 23}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1566.002\", \"original_evidence_words\": 21}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1105\", \"original_evidence_words\": 39}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1104\", \"original_evidence_words\": 39}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1176.001\", \"used_by\": \"ZLoader\"}",
+      "action": "technique kept; dropped: evidence does not name ZLoader"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1106\", \"original_evidence_words\": 25}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1027.016\", \"original_evidence_words\": 30}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1132\", \"original_evidence_words\": 30}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    }
+  ],
+  "candidates": 53,
+  "candidate_details": {
+    "T1587.001": {
+      "name": "Malware",
+      "definition": "Adversaries may develop malware and malware components that can be used during targeting.",
+      "retrieval_evidence": "These include junk code, constant obfuscation, Windows API function hashing, encrypted strings, and C&C blacklisting.",
+      "via": "both",
+      "matched_chunk": 13,
+      "matched_field": "name",
+      "similarity": 0.997,
+      "report_passages": []
+    },
+    "T1588.001": {
+      "name": "Malware",
+      "definition": "Adversaries may buy, steal, or download malware that can be used during targeting. Malicious software can include payloads, droppers, post-compromise tools, backdoors, packers, and C2 protocols.",
+      "retrieval_evidence": "These include junk code, constant obfuscation, Windows API function hashing, encrypted strings, and C&C blacklisting.",
+      "via": "both",
+      "matched_chunk": 13,
+      "matched_field": "name",
+      "similarity": 0.997,
+      "report_passages": []
+    },
+    "T1204": {
+      "name": "User Execution",
+      "definition": "An adversary may rely upon specific actions by a user in order to gain execution.",
+      "retrieval_evidence": "user_execute – download and execute.",
+      "via": "direct",
+      "matched_chunk": 43,
+      "matched_field": "name",
+      "similarity": 0.995,
+      "report_passages": []
+    },
+    "T1583.005": {
+      "name": "Botnet",
+      "definition": "Adversaries may buy, lease, or rent a network of compromised systems that can be used during targeting.",
+      "retrieval_evidence": "Botnet name (e.g. “1”).",
+      "via": "direct",
+      "matched_chunk": 21,
+      "matched_field": "name",
+      "similarity": 0.982,
+      "report_passages": []
+    },
+    "T1584.005": {
+      "name": "Botnet",
+      "definition": "Adversaries may compromise numerous third-party systems to form a botnet that can be used during targeting.",
+      "retrieval_evidence": "Botnet name (e.g. “1”).",
+      "via": "direct",
+      "matched_chunk": 21,
+      "matched_field": "name",
+      "similarity": 0.982,
+      "report_passages": []
+    },
+    "T1568.002": {
+      "name": "Domain Generation Algorithms",
+      "definition": "Adversaries may make use of Domain Generation Algorithms (DGAs) to dynamically identify a destination domain for command and control traffic rather than relying on a list of static IP addresses or...",
+      "retrieval_evidence": "Figure 4 Example snippet of a parsed webinject Domain Generation Algorithm: Starting in version 1.1.22.0 (March 2020) a backup domain generation algorithm (DGA)...",
+      "via": "both",
+      "matched_chunk": 48,
+      "matched_field": "name",
+      "similarity": 0.947,
+      "report_passages": []
+    },
+    "T1606.001": {
+      "name": "Web Cookies",
+      "definition": "Adversaries may forge web cookies that can be used to gain access to web applications or Internet services.",
+      "retrieval_evidence": "user_cookies_get – steal cookies from web browsers.",
+      "via": "direct",
+      "matched_chunk": 44,
+      "matched_field": "name",
+      "similarity": 0.912,
+      "report_passages": []
+    },
+    "T1021.005": {
+      "name": "VNC",
+      "definition": "Adversaries may use Valid Accounts to remotely control machines using Virtual Network Computing (VNC).",
+      "retrieval_evidence": "Modules include OpenSSL, SQLite, Zlib, Certutil, and VNC.",
+      "via": "both",
+      "matched_chunk": 35,
+      "matched_field": "name",
+      "similarity": 0.822,
+      "report_passages": []
+    },
+    "T1059.007": {
+      "name": "JavaScript",
+      "definition": "Adversaries may abuse various implementations of JavaScript for execution.",
+      "retrieval_evidence": "user_execute – download and execute.",
+      "via": "direct",
+      "matched_chunk": 43,
+      "matched_field": "tactics",
+      "similarity": 0.743,
+      "report_passages": []
+    },
+    "T1565": {
+      "name": "Data Manipulation",
+      "definition": "Adversaries may insert, delete, or manipulate data in order to influence external outcomes or hide activity, thus threatening the integrity of the data.",
+      "retrieval_evidence": "Random data (20-bytes).",
+      "via": "direct",
+      "matched_chunk": 27,
+      "matched_field": "name",
+      "similarity": 0.71,
+      "report_passages": []
+    },
+    "T1602": {
+      "name": "Data from Configuration Repository",
+      "definition": "Adversaries may collect data related to managed devices from configuration repositories.",
+      "retrieval_evidence": "It uses a BinStorage containing the items from Table 5: Table 5 Configuration update request DynamicConfigs include a variety of data including:",
+      "via": "direct",
+      "matched_chunk": 41,
+      "matched_field": "name",
+      "similarity": 0.684,
+      "report_passages": []
+    },
+    "T1573": {
+      "name": "Encrypted Channel",
+      "definition": "Adversaries may employ an encryption algorithm to conceal command and control traffic rather than relying on any inherent protections provided by a communication protocol.",
+      "retrieval_evidence": "The POST data is encrypted in two layers.",
+      "via": "direct",
+      "matched_chunk": 24,
+      "matched_field": "name",
+      "similarity": 0.659,
+      "report_passages": []
+    },
+    "T1071.003": {
+      "name": "Mail Protocols",
+      "definition": "Adversaries may communicate using application layer protocols associated with electronic mail delivery to avoid detection/network filtering by blending in with existing traffic.",
+      "retrieval_evidence": "Figure 5 Example email used in December 6, 2019 campaign The messages contained PDF attachments (Figure 6) that utilized the branding of several invoicing...",
+      "via": "direct",
+      "matched_chunk": 54,
+      "matched_field": "name",
+      "similarity": 0.554,
+      "report_passages": []
+    },
+    "T1555.003": {
+      "name": "Credentials from Web Browsers",
+      "definition": "Adversaries may acquire credentials from web browsers by reading files specific to the target browser.",
+      "retrieval_evidence": "The malware can also steal passwords and cookies stored in victim’s web browsers.",
+      "via": "relationship",
+      "matched_chunk": 3,
+      "matched_field": "relationship.description",
+      "similarity": 1.0,
+      "report_passages": []
+    },
+    "T1027.013": {
+      "name": "Encrypted/Encoded File",
+      "definition": "Adversaries may encrypt or encode files to obfuscate strings, bytes, and other specific patterns to impede detection.",
+      "retrieval_evidence": "These include junk code, constant obfuscation, Windows API function hashing, encrypted strings, and C&C blacklisting.",
+      "via": "relationship",
+      "matched_chunk": 13,
+      "matched_field": "relationship.description",
+      "similarity": 0.999,
+      "report_passages": []
+    },
+    "T1185": {
+      "name": "Browser Session Hijacking",
+      "definition": "Adversaries may take advantage of security vulnerabilities and inherent functionality in browser software to change content, modify user-behaviors, and intercept information as part of various...",
+      "retrieval_evidence": "The malware can also steal passwords and cookies stored in victim’s web browsers.",
+      "via": "relationship",
+      "matched_chunk": 3,
+      "matched_field": "relationship.description",
+      "similarity": 0.999,
+      "report_passages": []
+    },
+    "T1071.001": {
+      "name": "Web Protocols",
+      "definition": "Adversaries may communicate using application layer protocols associated with web traffic to avoid detection/network filtering by blending in with existing traffic.",
+      "retrieval_evidence": "Command and Control: ZLoader uses HTTP(S) POST requests for command and control.",
+      "via": "relationship",
+      "matched_chunk": 23,
+      "matched_field": "relationship.description",
+      "similarity": 0.999,
+      "report_passages": []
+    },
+    "T1566.001": {
+      "name": "Spearphishing Attachment",
+      "definition": "Adversaries may send spearphishing emails with a malicious attachment in an attempt to gain access to victim systems. Spearphishing attachment is a specific variant of spearphishing.",
+      "retrieval_evidence": "In December 2019, Proofpoint researchers observed email campaigns widely distributing a new version of the ZLoader banking malware, which appears to be under...",
+      "via": "relationship",
+      "matched_chunk": 1,
+      "matched_field": "relationship.description",
+      "similarity": 0.998,
+      "report_passages": []
+    },
+    "T1497.001": {
+      "name": "System Checks",
+      "definition": "Adversaries may employ various system checks to detect and avoid virtualization and analysis environments.",
+      "retrieval_evidence": "While it varies based on the campaign, we noticed aggressive blacklisting of sandboxes and malware analysis systems and significant blocking based on geography...",
+      "via": "relationship",
+      "matched_chunk": 17,
+      "matched_field": "relationship.description",
+      "similarity": 0.998,
+      "report_passages": []
+    },
+    "T1219": {
+      "name": "Remote Access Tools",
+      "definition": "An adversary may use legitimate remote access tools to establish an interactive command and control channel within a network.",
+      "retrieval_evidence": "With the stolen information in hand, the malware can use the VNC (Virtual Network Computing) client it downloads to allow threat actors to connect to the...",
+      "via": "relationship",
+      "matched_chunk": 4,
+      "matched_field": "relationship.description",
+      "similarity": 0.998,
+      "report_passages": []
+    },
+    "T1539": {
+      "name": "Steal Web Session Cookie",
+      "definition": "An adversary may steal web application or service session cookies and use them to gain access to web applications or Internet services as an authenticated user without needing credentials.",
+      "retrieval_evidence": "The malware can also steal passwords and cookies stored in victim’s web browsers.",
+      "via": "relationship",
+      "matched_chunk": 3,
+      "matched_field": "relationship.description",
+      "similarity": 0.997,
+      "report_passages": []
+    },
+    "T1056.002": {
+      "name": "GUI Input Capture",
+      "definition": "Adversaries may mimic common operating system GUI components to prompt users for credentials with a seemingly legitimate prompt.",
+      "retrieval_evidence": "It uses typical banking malware functionality such as webinjects, password and cookie theft, and access to devices via VNC to steal credentials, personally...",
+      "via": "relationship",
+      "matched_chunk": 60,
+      "matched_field": "relationship.description",
+      "similarity": 0.995,
+      "report_passages": []
+    },
+    "T1204.001": {
+      "name": "Malicious Link",
+      "definition": "An adversary may rely upon a user clicking a malicious link in order to gain execution. Users may be subjected to social engineering to get them to click on a link that will lead to code execution.",
+      "retrieval_evidence": "In December 2019, Proofpoint researchers observed email campaigns widely distributing a new version of the ZLoader banking malware, which appears to be under...",
+      "via": "relationship",
+      "matched_chunk": 1,
+      "matched_field": "relationship.description",
+      "similarity": 0.993,
+      "report_passages": []
+    },
+    "T1497": {
+      "name": "Virtualization/Sandbox Evasion",
+      "definition": "Adversaries may employ various means to detect and avoid virtualization and analysis environments.",
+      "retrieval_evidence": "While it varies based on the campaign, we noticed aggressive blacklisting of sandboxes and malware analysis systems and significant blocking based on geography...",
+      "via": "relationship",
+      "matched_chunk": 17,
+      "matched_field": "relationship.description",
+      "similarity": 0.991,
+      "report_passages": []
+    },
+    "T1566": {
+      "name": "Phishing",
+      "definition": "Adversaries may send phishing messages to gain access to victim systems. All forms of phishing are electronically delivered social engineering. Phishing can be targeted, known as spearphishing.",
+      "retrieval_evidence": "In December 2019, Proofpoint researchers observed email campaigns widely distributing a new version of the ZLoader banking malware, which appears to be under...",
+      "via": "relationship",
+      "matched_chunk": 1,
+      "matched_field": "relationship.description",
+      "similarity": 0.989,
+      "report_passages": []
+    },
+    "T1059.006": {
+      "name": "Python",
+      "definition": "Adversaries may abuse Python commands and scripts for execution. Python is a very popular scripting/programming language, with capabilities to perform many functions.",
+      "retrieval_evidence": "A Python implementation of the algorithm is available on our GitHub.",
+      "via": "relationship",
+      "matched_chunk": 50,
+      "matched_field": "relationship.description",
+      "similarity": 0.981,
+      "report_passages": []
+    },
+    "T1566.002": {
+      "name": "Spearphishing Link",
+      "definition": "Adversaries may send spearphishing emails with a malicious link in an attempt to gain access to victim systems. Spearphishing with a link is a specific variant of spearphishing.",
+      "retrieval_evidence": "In this post, we analyze the new malware version and provide several examples of the most interesting email campaigns spreading it.",
+      "via": "relationship",
+      "matched_chunk": 6,
+      "matched_field": "relationship.description",
+      "similarity": 0.978,
+      "report_passages": []
+    },
+    "T1105": {
+      "name": "Ingress Tool Transfer",
+      "definition": "Adversaries may transfer tools or other files from an external system into a compromised environment.",
+      "retrieval_evidence": "...as a downloader component, which would download and run the main banking malware component and other modules from its command and control (C&C) server.",
+      "via": "relationship",
+      "matched_chunk": 8,
+      "matched_field": "relationship.description",
+      "similarity": 0.973,
+      "report_passages": []
+    },
+    "T1104": {
+      "name": "Multi-Stage Channels",
+      "definition": "Adversaries may create multiple stages for command and control that are employed under different conditions or for certain functions.",
+      "retrieval_evidence": "The “loader” part of its name is due to its distinguishing feature: it was distributed as a downloader component, which would download and run the main banking...",
+      "via": "relationship",
+      "matched_chunk": 8,
+      "matched_field": "relationship.description",
+      "similarity": 0.972,
+      "report_passages": []
+    },
+    "T1005": {
+      "name": "Data from Local System",
+      "definition": "Adversaries may search local system sources, such as file systems, configuration files, local databases, virtual machine files, or process memory, to find files of interest and sensitive data prior...",
+      "retrieval_evidence": "user_files_get – steal files.",
+      "via": "relationship",
+      "matched_chunk": 45,
+      "matched_field": "relationship.description",
+      "similarity": 0.97,
+      "report_passages": []
+    },
+    "T1057": {
+      "name": "Process Discovery",
+      "definition": "Adversaries may attempt to get information about running processes on a system.",
+      "retrieval_evidence": "The last email campaign we saw using the original ZLoader was in February 2018.",
+      "via": "relationship",
+      "matched_chunk": 10,
+      "matched_field": "relationship.description",
+      "similarity": 0.969,
+      "report_passages": []
+    },
+    "T1070.004": {
+      "name": "File Deletion",
+      "definition": "Adversaries may delete files left behind by the actions of their intrusion activity.",
+      "retrieval_evidence": "user_execute – download and execute.",
+      "via": "relationship",
+      "matched_chunk": 43,
+      "matched_field": "relationship.description",
+      "similarity": 0.966,
+      "report_passages": []
+    },
+    "T1059.001": {
+      "name": "PowerShell",
+      "definition": "Adversaries may abuse PowerShell commands and scripts for execution. PowerShell is a powerful interactive command-line interface and scripting environment included in the Windows operating system.",
+      "retrieval_evidence": "Commands to execute.",
+      "via": "relationship",
+      "matched_chunk": 42,
+      "matched_field": "relationship.description",
+      "similarity": 0.956,
+      "report_passages": []
+    },
+    "T1550.002": {
+      "name": "Pass the Hash",
+      "definition": "Adversaries may “pass the hash” using stolen password hashes to move laterally within an environment, bypassing normal system access controls.",
+      "retrieval_evidence": "Table 2 lists some example Windows API functions and their hash values: Table 2 Example Windows API functions and their hash value The next anti-analysis...",
+      "via": "relationship",
+      "matched_chunk": 15,
+      "matched_field": "relationship.description",
+      "similarity": 0.945,
+      "report_passages": []
+    },
+    "T1056.001": {
+      "name": "Keylogging",
+      "definition": "Adversaries may log user keystrokes to intercept credentials as the user types them.",
+      "retrieval_evidence": "user_passwords_get – steal passwords.",
+      "via": "relationship",
+      "matched_chunk": 45,
+      "matched_field": "relationship.description",
+      "similarity": 0.942,
+      "report_passages": []
+    },
+    "T1176.001": {
+      "name": "Browser Extensions",
+      "definition": "Adversaries may abuse internet browser extensions to establish persistent access to victim systems.",
+      "retrieval_evidence": "user_cookies_get – steal cookies from web browsers.",
+      "via": "relationship",
+      "matched_chunk": 44,
+      "matched_field": "relationship.description",
+      "similarity": 0.935,
+      "report_passages": []
+    },
+    "T1059.003": {
+      "name": "Windows Command Shell",
+      "definition": "Adversaries may abuse the Windows command shell for execution. The Windows command shell (cmd) is the primary command prompt on Windows systems.",
+      "retrieval_evidence": "Commands to execute.",
+      "via": "relationship",
+      "matched_chunk": 42,
+      "matched_field": "relationship.description",
+      "similarity": 0.933,
+      "report_passages": []
+    },
+    "T1039": {
+      "name": "Data from Network Shared Drive",
+      "definition": "Adversaries may search network shares on computers they have compromised to find files of interest.",
+      "retrieval_evidence": "user_files_get – steal files.",
+      "via": "relationship",
+      "matched_chunk": 45,
+      "matched_field": "relationship.description",
+      "similarity": 0.904,
+      "report_passages": []
+    },
+    "T1106": {
+      "name": "Native API",
+      "definition": "Adversaries may interact with the native OS application programming interface (API) to execute behaviors.",
+      "retrieval_evidence": "Table 2 lists some example Windows API functions and their hash values: Table 2 Example Windows API functions and their hash value The next anti-analysis...",
+      "via": "relationship",
+      "matched_chunk": 15,
+      "matched_field": "relationship.description",
+      "similarity": 0.896,
+      "report_passages": []
+    },
+    "T1573.001": {
+      "name": "Symmetric Cryptography",
+      "definition": "Adversaries may employ a known symmetric encryption algorithm to conceal command and control traffic rather than relying on any inherent protections provided by a communication protocol.",
+      "retrieval_evidence": "RC4 key used in C&C communications (e.g. “41997b4a729e1a0175208305170752dd”).",
+      "via": "relationship",
+      "matched_chunk": 22,
+      "matched_field": "relationship.description",
+      "similarity": 0.895,
+      "report_passages": []
+    },
+    "T1608.001": {
+      "name": "Upload Malware",
+      "definition": "Adversaries may upload malware to third-party or adversary controlled infrastructure to make it accessible during targeting.",
+      "retrieval_evidence": "In approximately November 2017, TA511 switched from ZLoader to Panda Banker.",
+      "via": "relationship",
+      "matched_chunk": 9,
+      "matched_field": "relationship.description",
+      "similarity": 0.887,
+      "report_passages": []
+    },
+    "T1047": {
+      "name": "Windows Management Instrumentation",
+      "definition": "Adversaries may abuse Windows Management Instrumentation (WMI) to execute malicious commands and payloads.",
+      "retrieval_evidence": "Commands to execute.",
+      "via": "relationship",
+      "matched_chunk": 42,
+      "matched_field": "relationship.description",
+      "similarity": 0.88,
+      "report_passages": []
+    },
+    "T1027.016": {
+      "name": "Junk Code Insertion",
+      "definition": "Adversaries may use junk code / dead code to obfuscate a malware’s functionality. Junk code is code that either does not execute, or if it does execute, does not change the functionality of the code.",
+      "retrieval_evidence": "However, during our analysis we noticed that it was missing the code obfuscation, string encryption, and a few other advanced features of the original ZLoader.",
+      "via": "relationship",
+      "matched_chunk": 5,
+      "matched_field": "relationship.description",
+      "similarity": 0.845,
+      "report_passages": []
+    },
+    "T1132": {
+      "name": "Data Encoding",
+      "definition": "Adversaries may encode data to make the content of command and control traffic more difficult to detect. Command and control (C2) information can be encoded using a standard data encoding system.",
+      "retrieval_evidence": "Up to 10 C&C URLs (e.g. “hxxps://xyajbocpggsr\\.site/wp-config.php” and “hxxps://ooygvpxrb\\.pw/wp-config.php”).",
+      "via": "relationship",
+      "matched_chunk": 22,
+      "matched_field": "relationship.description",
+      "similarity": 0.826,
+      "report_passages": []
+    },
+    "T1583.001": {
+      "name": "Domains",
+      "definition": "Adversaries may acquire domains that can be used during targeting. Domain names are the human readable names used to represent one or more IP addresses.",
+      "retrieval_evidence": "At the time of writing, we are documenting at least one ZLoader campaign per day by a variety of actors primarily targeting organizations in the United States,...",
+      "via": "relationship",
+      "matched_chunk": 52,
+      "matched_field": "relationship.description",
+      "similarity": 0.806,
+      "report_passages": []
+    },
+    "T1589.002": {
+      "name": "Email Addresses",
+      "definition": "Adversaries may gather email addresses that can be used during targeting. Even if internal instances exist, organizations may have public-facing email infrastructure and addresses for employees.",
+      "retrieval_evidence": "Figure 11 Example email used in April 4th, 2020 campaign The emails contained password-protected Excel sheets (Figure 12).",
+      "via": "relationship",
+      "matched_chunk": 58,
+      "matched_field": "relationship.description",
+      "similarity": 0.77,
+      "report_passages": []
+    },
+    "T1030": {
+      "name": "Data Transfer Size Limits",
+      "definition": "An adversary may exfiltrate data in fixed size chunks instead of whole files or limit packet sizes below certain thresholds.",
+      "retrieval_evidence": "Random data (20-bytes).",
+      "via": "relationship",
+      "matched_chunk": 27,
+      "matched_field": "relationship.description",
+      "similarity": 0.757,
+      "report_passages": []
+    },
+    "T1560.003": {
+      "name": "Archive via Custom Method",
+      "definition": "An adversary may compress or encrypt data that is collected prior to exfiltration using a custom method.",
+      "retrieval_evidence": "It is only RC4 encrypted using the key from the BaseConfig.",
+      "via": "relationship",
+      "matched_chunk": 36,
+      "matched_field": "relationship.description",
+      "similarity": 0.728,
+      "report_passages": []
+    },
+    "T1518": {
+      "name": "Software Discovery",
+      "definition": "Adversaries may attempt to get a listing of software and software versions that are installed on a system or in a cloud environment.",
+      "retrieval_evidence": "Background: From June 2016 to February 2018, a banking malware known as ZLoader (also known as DELoader or Terdot) spread in the wild.",
+      "via": "relationship",
+      "matched_chunk": 7,
+      "matched_field": "relationship.description",
+      "similarity": 0.71,
+      "report_passages": []
+    },
+    "T1027.007": {
+      "name": "Dynamic API Resolution",
+      "definition": "Adversaries may obfuscate then dynamically resolve API functions called by their malware in order to conceal malicious functionalities and impair defensive analysis.",
+      "retrieval_evidence": "Another anti-analysis mechanism is Windows API (Application Programming Interface) function hashing.",
+      "via": "relationship",
+      "matched_chunk": 14,
+      "matched_field": "relationship.description",
+      "similarity": 0.672,
+      "report_passages": []
+    },
+    "T1140": {
+      "name": "Deobfuscate/Decode Files or Information",
+      "definition": "Adversaries may use Obfuscated Files or Information to hide artifacts of an intrusion from analysis.",
+      "retrieval_evidence": "Figure 2 Example of a BaseConfig decryption function: It uses RC4 with a hardcoded key (e.g. “quxrfjxtmedqretawrxg”).",
+      "via": "relationship",
+      "matched_chunk": 19,
+      "matched_field": "relationship.description",
+      "similarity": 0.656,
+      "report_passages": []
+    },
+    "T1027.002": {
+      "name": "Software Packing",
+      "definition": "Adversaries may perform software packing or virtual machine software protection to conceal their code. Software packing is a method of compressing or encrypting an executable.",
+      "retrieval_evidence": "The rest of the code is superfluous and is used to distract the analyst.",
+      "via": "relationship",
+      "matched_chunk": 14,
+      "matched_field": "relationship.description",
+      "similarity": 0.652,
+      "report_passages": []
+    },
+    "T1518.001": {
+      "name": "Security Software Discovery",
+      "definition": "Adversaries may attempt to get a listing of security software, configurations, defensive tools, and sensors that are installed on a system or in a cloud environment.",
+      "retrieval_evidence": "Learn about Malware Attacks & Protection.",
+      "via": "relationship",
+      "matched_chunk": 62,
+      "matched_field": "relationship.description",
+      "similarity": 0.641,
+      "report_passages": []
+    }
+  },
+  "raw_supported": 42,
+  "accepted_supported": 35,
+  "batch_stats": {
+    "batch_size": 5,
+    "batch_count": 11,
+    "batches": [
+      {
+        "batch": 1,
+        "candidate_ids": [
+          "T1587.001",
+          "T1588.001",
+          "T1204",
+          "T1583.005",
+          "T1584.005"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 2,
+        "candidate_ids": [
+          "T1568.002",
+          "T1606.001",
+          "T1021.005",
+          "T1059.007",
+          "T1565"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 3,
+        "candidate_ids": [
+          "T1602",
+          "T1573",
+          "T1071.003",
+          "T1555.003",
+          "T1027.013"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 4,
+        "candidate_ids": [
+          "T1185",
+          "T1071.001",
+          "T1566.001",
+          "T1497.001",
+          "T1219"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 5,
+        "candidate_ids": [
+          "T1539",
+          "T1056.002",
+          "T1204.001",
+          "T1497",
+          "T1566"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 6,
+        "candidate_ids": [
+          "T1059.006",
+          "T1566.002",
+          "T1105",
+          "T1104",
+          "T1005"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 7,
+        "candidate_ids": [
+          "T1057",
+          "T1070.004",
+          "T1059.001",
+          "T1550.002",
+          "T1056.001"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 8,
+        "candidate_ids": [
+          "T1176.001",
+          "T1059.003",
+          "T1039",
+          "T1106",
+          "T1573.001"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 9,
+        "candidate_ids": [
+          "T1608.001",
+          "T1047",
+          "T1027.016",
+          "T1132",
+          "T1583.001"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 10,
+        "candidate_ids": [
+          "T1589.002",
+          "T1030",
+          "T1560.003",
+          "T1518",
+          "T1027.007"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 11,
+        "candidate_ids": [
+          "T1140",
+          "T1027.002",
+          "T1518.001"
+        ],
+        "attempts": 1,
+        "issues": []
+      }
+    ]
+  }
+}

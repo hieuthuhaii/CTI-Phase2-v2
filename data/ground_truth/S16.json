@@ -1,0 +1,137 @@
+{
+  "report_id": "S16",
+  "source_file": "sample_loader/Security_Brief_TA571_Delivers_IcedID_Forked_Loader.txt",
+  "title": "TA571 delivers the Forked IcedID loader (Proofpoint)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "Very short brief; 404 TDS links, password-protected zip, VBS, regsvr32.",
+  "strict_gt": [
+    {
+      "technique_id": "T1566.002",
+      "name": "Phishing: Spearphishing Link",
+      "evidence": [
+        {
+          "text": "The emails contained 404 TDS URLs linking to the download of a password-protected zip archive with the password listed in the email.",
+          "source_lines": [
+            3
+          ]
+        }
+      ],
+      "reason": "Phishing links."
+    },
+    {
+      "technique_id": "T1027.013",
+      "name": "Obfuscated Files or Information: Encrypted/Encoded File",
+      "evidence": [
+        {
+          "text": "a password-protected zip archive with the password listed in the email",
+          "source_lines": [
+            3
+          ]
+        }
+      ],
+      "reason": "Password-protected archive."
+    },
+    {
+      "technique_id": "T1204.002",
+      "name": "User Execution: Malicious File",
+      "evidence": [
+        {
+          "text": "The VBS script, if double clicked by the user",
+          "source_lines": [
+            5
+          ]
+        }
+      ],
+      "reason": "User runs the VBS."
+    },
+    {
+      "technique_id": "T1059.005",
+      "name": "Command and Scripting Interpreter: Visual Basic",
+      "evidence": [
+        {
+          "text": "The zip file contained a VBS script and a benign text file.",
+          "source_lines": [
+            5
+          ]
+        }
+      ],
+      "reason": "VBS."
+    },
+    {
+      "technique_id": "T1218.010",
+      "name": "System Binary Proxy Execution: Regsvr32",
+      "evidence": [
+        {
+          "text": "ran an embedded IcedID Forked loader with regsvr32",
+          "source_lines": [
+            5
+          ]
+        }
+      ],
+      "reason": "regsvr32."
+    },
+    {
+      "technique_id": "T1027.009",
+      "name": "Obfuscated Files or Information: Embedded Payloads",
+      "evidence": [
+        {
+          "text": "ran an embedded IcedID Forked loader",
+          "source_lines": [
+            5
+          ]
+        }
+      ],
+      "reason": "Embedded loader."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "The loader in turn downloaded the IcedID bot.",
+          "source_lines": [
+            5
+          ]
+        }
+      ],
+      "reason": "Downloads the bot."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1586.002",
+      "name": "Compromise Accounts: Email Accounts",
+      "evidence": [
+        {
+          "text": "Emails in the campaigns purported to be replies to existing threads. This is known as thread hijacking.",
+          "source_lines": [
+            3
+          ]
+        }
+      ],
+      "reason": "Thread hijacking; compromised mailboxes not stated."
+    },
+    {
+      "technique_id": "T1204.001",
+      "name": "User Execution: Malicious Link",
+      "evidence": [
+        {
+          "text": "URLs linking to the download",
+          "source_lines": [
+            3
+          ]
+        }
+      ],
+      "reason": "Click implied."
+    }
+  ]
+}

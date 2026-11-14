@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1055.003",
+      "evidence": "shellcode - inject shellcode into a process as a thread.",
+      "shows": "inject shellcode into a process as a thread",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1140",
+      "evidence": "The C&C response can be decrypted by using this data along with some of the encrypted strings from the malware and some primitives from the Monocypher crypto...",
+      "shows": "decrypt C&C response",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1027",
+      "evidence": "Most of the strings used by the malware are encrypted when stored by using an XOR-based algorithm and a single key per string.",
+      "shows": "encrypt strings",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1095",
+      "evidence": "Makes use of JSON in C&C communications.",
+      "shows": "use JSON in C&C communications",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1124",
+      "evidence": "Expiration Date: One of the encrypted strings is a Unix epoch timestamp and is used as an expiration date for the malware.",
+      "shows": "gather system time",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

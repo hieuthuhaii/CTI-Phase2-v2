@@ -1,0 +1,57 @@
+{
+  "report_name": "PhantomVAI Loader and Katz Stealer Campaigns",
+  "malware": [
+    {"name": "PhantomVAI Loader", "is_family": false},
+    {"name": "Katz Stealer", "is_family": false},
+    {"name": "AsyncRAT", "is_family": false},
+    {"name": "XWorm", "is_family": false},
+    {"name": "FormBook", "is_family": false},
+    {"name": "DCRat", "is_family": false}
+  ],
+  "threat_actors": [],
+  "campaigns": [],
+  "iocs": [
+    {
+      "value": "exploit.in",
+      "belongs_to": "PhantomVAI Loader",
+      "evidence": "The user called katzadmin posted about a new infostealer named Katz Stealer. The user uploaded these posts to the BreachForums underground forum, and later to the exploit[.]in and xss[.]is forums as well."
+    },
+    {
+      "value": "xss.is",
+      "belongs_to": "PhantomVAI Loader",
+      "evidence": "The user called katzadmin posted about a new infostealer named Katz Stealer. The user uploaded these posts to the BreachForums underground forum, and later to the exploit[.]in and xss[.]is forums as well."
+    }
+  ],
+  "links": [
+    {
+      "source": "PhantomVAI Loader",
+      "relationship": "drops",
+      "target": "Katz Stealer",
+      "evidence": "Initially called Katz Stealer Loader — and also known as VMDetectLoader — this loader now delivers infostealers such as AsyncRAT , XWorm , FormBook and DCRat . We track this loader under a new name: PhantomVAI Loader."
+    },
+    {
+      "source": "PhantomVAI Loader",
+      "relationship": "drops",
+      "target": "AsyncRAT",
+      "evidence": "Initially called Katz Stealer Loader — and also known as VMDetectLoader — this loader now delivers infostealers such as AsyncRAT , XWorm , FormBook and DCRat . We track this loader under a new name: PhantomVAI Loader."
+    },
+    {
+      "source": "PhantomVAI Loader",
+      "relationship": "drops",
+      "target": "XWorm",
+      "evidence": "Initially called Katz Stealer Loader — and also known as VMDetectLoader — this loader now delivers infostealers such as AsyncRAT , XWorm , FormBook and DCRat . We track this loader under a new name: PhantomVAI Loader."
+    },
+    {
+      "source": "PhantomVAI Loader",
+      "relationship": "drops",
+      "target": "FormBook",
+      "evidence": "Initially called Katz Stealer Loader — and also known as VMDetectLoader — this loader now delivers infostealers such as AsyncRAT , XWorm , FormBook and DCRat . We track this loader under a new name: PhantomVAI Loader."
+    },
+    {
+      "source": "PhantomVAI Loader",
+      "relationship": "drops",
+      "target": "DCRat",
+      "evidence": "Initially called Katz Stealer Loader — and also known as VMDetectLoader — this loader now delivers infostealers such as AsyncRAT , XWorm , FormBook and DCRat . We track this loader under a new name: PhantomVAI Loader."
+    }
+  ]
+}

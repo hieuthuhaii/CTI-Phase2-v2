@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1552.003",
+      "evidence": "history -c; rm -rf .bash_history ~/.bash_history",
+      "shows": "clears shell history",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1027.005",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1070.004",
+      "evidence": "rm -rf + /dev/shm/rete*",
+      "shows": "deletes files",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1553.002",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1588.002",
+      "evidence": "The 6/75 loader detection is recent; the third payload is worth submitting to AV vendors because it did not appear in public malware databases at the time of...",
+      "shows": "obtains or develops capabilities",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

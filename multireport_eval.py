@@ -178,6 +178,7 @@ def main() -> int:
     parser.add_argument("--tag", default="msmarco", help="suffix of the output JSON")
     parser.add_argument("--include-dev", action="store_true", help="also run thesis_report.txt (not averaged)")
     parser.add_argument("--dev", action="store_true", help="run only the dev report")
+    parser.add_argument("--reports", help="comma list of report ids to run (default: all in the manifest)")
     args = parser.parse_args()
 
     if args.rerank_model:
@@ -192,6 +193,9 @@ def main() -> int:
         rag_rerank._predict_logits([("warm up", "warm up")])
 
     reports = load_benchmark(args.include_dev, args.dev)
+    if args.reports:
+        wanted = {r.strip() for r in args.reports.split(",") if r.strip()}
+        reports = [r for r in reports if r["id"] in wanted]
     for report in reports:
         text = report["path"].read_text(encoding="utf-8", errors="replace")
         chunks = rag.split_cti_chunks(text, rag.SENTENCES_PER_CHUNK)

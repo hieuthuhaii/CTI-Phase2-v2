@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1204",
+      "evidence": "The malware campaign begins with a fake GitHub repository designed to appear legitimate, often mimicking popular tools or software.",
+      "shows": "user execution of a fake repository",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1059.011",
+      "evidence": "Malicious ZIP files contain obfuscated Lua scripts that execute harmful payloads upon extraction.",
+      "shows": "execution of Lua scripts",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1555.003",
+      "evidence": "Cybercriminals are adapting from using GitHub file attachments to creating entire repositories, incorporating social engineering tactics and AI-assisted deception.",
+      "shows": "acquiring credentials from web browsers",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1583.006",
+      "evidence": "The ongoing campaign using fake GitHub repositories to distribute SmartLoader and Lumma Stealer highlights the evolving tactics of cybercriminals.",
+      "shows": "registering for web services",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1588.002",
+      "evidence": "Threat actors may exploit this by pretending to be researchers themselves.",
+      "shows": "buying, stealing, or downloading software tools",
+      "supported": false,
+      "used_by": ""
+    }
+  ]
+}

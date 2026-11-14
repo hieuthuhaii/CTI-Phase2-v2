@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1566",
+      "evidence": "Proofpoint researchers observed a high-volume malicious email campaign targeting companies in Italy, which began with emails containing a Microsoft Excel attachment spoofing the Italian Revenue Agency.",
+      "shows": "Adversaries may send phishing messages to gain access to victim systems.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1140",
+      "evidence": "The second stage of WikiLoader serves the purpose of decrypting the next stage of shellcode.",
+      "shows": "Adversaries may use Obfuscated Files or Information to hide artifacts of an intrusion from analysis.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1036",
+      "evidence": "The malware starts by finding the address of NtCreateThreadEx which allows it to spawn a thread pointing to GetModuleFileNameA.",
+      "shows": "Adversaries may attempt to manipulate features of their artifacts to make them appear legitimate or benign to users and/or security tools.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1620",
+      "evidence": "The newly created thread is started in a suspended state and a flag is passed to hide the thread from a debugger.",
+      "shows": "Adversaries may reflectively load code into a process in order to conceal the execution of malicious payloads.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1071.004",
+      "evidence": "This is another evasive maneuver as some automated analysis environments are programmed to automatically return a valid response to all DNS queries by default...",
+      "shows": "Adversaries may communicate using the Domain Name System (DNS) application layer protocol to avoid detection/network filtering by blending in with existing traffic.",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

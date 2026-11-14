@@ -1,0 +1,41 @@
+{
+  "report_name": "JSSLoader Malware Analysis and Campaign Details",
+  "malware": [{"name": "JSSLoader", "is_family": true}],
+  "threat_actors": [{"name": "TA543"}],
+  "campaigns": [{"name": "TA543 campaigns using JSSLoader"}],
+  "iocs": [
+    {
+      "value": "2033072",
+      "belongs_to": "JSSLoader",
+      "evidence": "ET Signatures 2033072 - ET TROJAN FIN7 JSSLoader Variant Activity (POST)"
+    },
+    {
+      "value": "2033074",
+      "belongs_to": "JSSLoader",
+      "evidence": "ET Signatures 2033074 - ET TROJAN FIN7 JSSLoader Variant Activity (GET)"
+    },
+    {
+      "value": "2838606",
+      "belongs_to": "JSSLoader",
+      "evidence": "ET Signatures 2838606 - ETPRO TROJAN Win32/jssLoader CnC Activity"
+    },
+    {
+      "value": "2838607",
+      "belongs_to": "JSSLoader",
+      "evidence": "ET Signatures 2838607 - ETPRO TROJAN Win32/jssLoader CnC Checkin"
+    },
+    {
+      "value": "2842028",
+      "belongs_to": "JSSLoader",
+      "evidence": "ET Signatures 2842028 - ETPRO TROJAN JSSLoader CnC Host Checkin"
+    }
+  ],
+  "links": [
+    {
+      "source": "TA543",
+      "relationship": "uses",
+      "target": "JSSLoader",
+      "evidence": "JSSLoader appears to be exclusive to several threat actors. In fact, Proofpoint has only observed two actors using it since the first email campaign in 2019."
+    }
+  ]
+}

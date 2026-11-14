@@ -1,22 +1,11 @@
 {
   "technique_decisions": [
     {
-      "technique_id": "T1027.003",
-      "supported": false
-    },
-    {
-      "technique_id": "T1584.008",
-      "supported": false
-    },
-    {
-      "technique_id": "T1020",
-      "supported": false
-    },
-    {
-      "technique_id": "T1584",
+      "technique_id": "T1059.003",
+      "evidence": "\"After unpacking itself at runtime, it connects to a C2 (command-and-control) server, downloads target modules, and executes them.\"",
+      "shows": "executes commands or scripts via the Windows command shell",
       "supported": true,
-      "used_by": "",
-      "evidence": "These videos were uploaded from 39 compromised accounts, with the first video dating back to December 22, 2024."
+      "used_by": ""
     }
   ]
 }

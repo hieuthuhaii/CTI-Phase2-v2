@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1087.002",
+      "evidence": "Adversaries may attempt to get a listing of domain accounts.",
+      "shows": "attempt to get a listing of domain accounts",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1132.001",
+      "evidence": "strings, and encoding and format of the command and control",
+      "shows": "encode data with a standard data encoding system",
+      "supported": true,
+      "used_by": "RustyBuer"
+    },
+    {
+      "technique_id": "T1129",
+      "evidence": "modules.",
+      "shows": "execute malicious payloads via loading shared modules",
+      "supported": true,
+      "used_by": "RustyBuer"
+    },
+    {
+      "technique_id": "T1047",
+      "evidence": "Windows Management Instrumentation (WMI) to execute malicious commands and payloads.",
+      "shows": "abuse Windows Management Instrumentation to execute malicious commands and payloads",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1674",
+      "evidence": "method - method of execution.",
+      "shows": "simulate keystrokes on a victim’s computer",
+      "supported": false,
+      "used_by": ""
+    }
+  ]
+}

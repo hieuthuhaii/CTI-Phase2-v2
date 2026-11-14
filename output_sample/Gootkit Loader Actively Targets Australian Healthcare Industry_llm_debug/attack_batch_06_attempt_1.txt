@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1518.001",
+      "evidence": "The samples we examined targeted the keywords “hospital”, “health”, “medical”, and “enterprise agreement”, paired with Australian city names.",
+      "shows": "Adversaries may attempt to get a listing of security software, configurations, defensive tools, and sensors that are installed on a system or in a cloud environment.",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1055.012",
+      "evidence": "The process has top-level domains for various countries and has the file name xmlrpc.php directly under it. It appears to have 10 URLs per script, all of which are potential destinations.",
+      "shows": "Adversaries may inject malicious code into suspended and hollowed processes in order to evade process-based defenses.",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1027.015",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1059.001",
+      "evidence": "Scheduled task → wscript.exe → cscript.exe→ PowerShell.",
+      "shows": "Adversaries may abuse PowerShell commands and scripts for execution.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1036.005",
+      "evidence": "The malware authors sideloaded the following malicious DLL to abuse VLC Media Player and manipulated it as a part of Cobalt Strike: · msdtc.exe (renamed “VLC...",
+      "shows": "Adversaries may match or approximate the name or location of legitimate files, Registry keys, or other resources when naming/placing them.",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

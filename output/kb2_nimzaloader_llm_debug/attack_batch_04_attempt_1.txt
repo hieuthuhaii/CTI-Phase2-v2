@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1071.004",
+      "evidence": "hxxps://centralbancshares\\.com",
+      "shows": "adversary uses HTTPS for C2",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1132.001",
+      "evidence": "doesn’t use the same RC4 using dates as the key command and control (C&C) response decryption",
+      "shows": "adversary uses non-standard encoding for C2",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1048.001",
+      "evidence": "Most of the strings used by the malware are encrypted when stored by using an XOR-based algorithm and a single key per string",
+      "shows": "adversary uses symmetric encryption for exfiltration",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1059.001",
+      "evidence": "execute powershell.exe command",
+      "shows": "adversary uses PowerShell for execution",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1027.013",
+      "evidence": "Most of the strings used by the malware are encrypted when stored by using an XOR-based algorithm and a single key per string",
+      "shows": "adversary uses encoding for obfuscation",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

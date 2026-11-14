@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1681",
+      "evidence": "Threat actors may seek information/indicators from closed or open threat intelligence sources gathered about their own campaigns, as well as those conducted by other adversaries that may align with... ",
+      "shows": "Threat actors seek information from threat intelligence sources",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1027.010",
+      "evidence": "WikiLoader obfuscates its control flow by first pushing the address of the function it wants to call from RCX onto the stack (push RCX). Then, it calculates an address that is in the middle of the instruction at address 0x1800E2F41, five bytes into the 'sub RAX, 22C3246E' instruction, which is the location of the byte 'C3'. When interpreted as an x86 assembly instruction, 'C3' is ret, which is the return instruction normally called at the end of a function. Calling ret will treat the address on the top of the stack as the address to return to, effectively jumping to the function whose address was pushed just a few instructions ago while completely confusing programs used for disassembly and analysis.",
+      "shows": "Adversaries may obfuscate content during command execution to impede detection",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1590.005",
+      "evidence": "Depending on whether WikiLoader is sending a ‘?id=1’ or a ‘?id=2’ request determines which IP is used.",
+      "shows": "Adversaries may gather the victim's IP addresses that can be used during targeting",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1574.001",
+      "evidence": "The first stage of WikiLoader is highly obfuscated. Most of the call instructions have been replaced with a combination of push/jmp instructions to recreate the actions of a return without having to explicitly use the return instruction. This causes issues with common analysis tools such as IDA Pro and Ghidra.",
+      "shows": "Adversaries may abuse dynamic-link library files (DLLs) in order to achieve persistence, escalate privileges, and evade defenses",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1589.002",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    }
+  ]
+}

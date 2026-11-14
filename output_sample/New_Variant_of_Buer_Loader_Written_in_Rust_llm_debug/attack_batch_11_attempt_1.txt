@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1680",
+      "evidence": "It contains pipe-delimited data consisting of: Bot ID (SHA-256 hex digest of various system parameters such as hardware profile GUID and name, computer...",
+      "shows": "local drives, disks, and/or volumes and their attributes like total or free space and volume serial number",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1112",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1001",
+      "evidence": "The POST request contains both pseudorandom characters and encrypted information about the compromised system.",
+      "shows": "obfuscate command and control traffic to make it more difficult to detect",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1055.001",
+      "evidence": "rundll32.exe shell32.dll,ShellExec_RunDLL C:\\ProgramData\\OfficeSignCheck.exe",
+      "shows": "inject dynamic-link libraries into processes",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1562",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    }
+  ]
+}

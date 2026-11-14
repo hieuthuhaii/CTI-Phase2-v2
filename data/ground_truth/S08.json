@@ -1,0 +1,150 @@
+{
+  "report_id": "S08",
+  "source_file": "sample_loader/TA416_Goes_to_Ground_and_Returns_with_a_Golang_PlugX_Malware_Loader.txt",
+  "title": "TA416 Golang PlugX loader (Proofpoint)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "APT loader report: phishing, DLL side-loading, encrypted payload, run-key persistence, HTTP C2.",
+  "strict_gt": [
+    {
+      "technique_id": "T1566",
+      "name": "Phishing",
+      "evidence": [
+        {
+          "text": "renewed phishing activity that can be attributed to the Chinese APT group TA416",
+          "source_lines": [
+            4
+          ]
+        }
+      ],
+      "reason": "Phishing campaign resumed."
+    },
+    {
+      "technique_id": "T1672",
+      "name": "Email Spoofing",
+      "evidence": [
+        {
+          "text": "spoofed email header from fields were observed that appear to imitate journalists",
+          "source_lines": [
+            4
+          ]
+        }
+      ],
+      "reason": "Spoofed sender headers."
+    },
+    {
+      "technique_id": "T1574.001",
+      "name": "Hijack Execution Flow: DLL",
+      "evidence": [
+        {
+          "text": "A legitimate Adobe executable used in the DLL Side-Loading of Hex.dll.",
+          "source_lines": [
+            9
+          ]
+        }
+      ],
+      "reason": "DLL side-loading of hex.dll."
+    },
+    {
+      "technique_id": "T1027.013",
+      "name": "Obfuscated Files or Information: Encrypted/Encoded File",
+      "evidence": [
+        {
+          "text": "The encrypted PlugX malware payload.",
+          "source_lines": [
+            18
+          ]
+        }
+      ],
+      "reason": "Payload stored encrypted on disk."
+    },
+    {
+      "technique_id": "T1140",
+      "name": "Deobfuscate/Decode Files or Information",
+      "evidence": [
+        {
+          "text": "It then decrypts the payload, and finally executes the decrypted adobeupdate.dat.",
+          "source_lines": [
+            21
+          ]
+        }
+      ],
+      "reason": "Loader decrypts the payload."
+    },
+    {
+      "technique_id": "T1547.001",
+      "name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
+      "evidence": [
+        {
+          "text": "The following registry key is also created during this process which runs at startup establishing the malware’s persistence.",
+          "source_lines": [
+            21
+          ]
+        }
+      ],
+      "reason": "Registry key run at startup."
+    },
+    {
+      "technique_id": "T1620",
+      "name": "Reflective Code Loading",
+      "evidence": [
+        {
+          "text": "The function of this shellcode is to write the PE DLL into RWX memory and begin execution at the beginning of the file.",
+          "source_lines": [
+            30
+          ]
+        }
+      ],
+      "reason": "PE DLL loaded and run from memory."
+    },
+    {
+      "technique_id": "T1071.001",
+      "name": "Application Layer Protocol: Web Protocols",
+      "evidence": [
+        {
+          "text": "hxxp://45.248.87[.]162/756d1598",
+          "source_lines": [
+            36
+          ]
+        }
+      ],
+      "reason": "HTTP C2 URLs."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1036.005",
+      "name": "Masquerading: Match Legitimate Resource Name or Location",
+      "evidence": [
+        {
+          "text": "regularly named adobeupdate.dat, as it is in this case",
+          "source_lines": [
+            20
+          ]
+        }
+      ],
+      "reason": "Adobe-like file names; intent not stated."
+    },
+    {
+      "technique_id": "T1204.002",
+      "name": "User Execution: Malicious File",
+      "evidence": [
+        {
+          "text": "the portable executable Adobelm.exe is executed",
+          "source_lines": [
+            6
+          ]
+        }
+      ],
+      "reason": "User execution implied; delivery vector unknown."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1587.001",
+      "evidence": "Threat actors use Katz Stealer to steal data from infected machines, such as",
+      "shows": "steal data from infected machines",
+      "supported": true,
+      "used_by": "Katz Stealer"
+    },
+    {
+      "technique_id": "T1588.001",
+      "evidence": "Hackers are selling this new infostealer on underground forums as malware as a service (MaaS)",
+      "shows": "buy, steal, or download malware",
+      "supported": true,
+      "used_by": "Katz Stealer"
+    },
+    {
+      "technique_id": "T1566",
+      "evidence": "The infection chain starts with a phishing email that contains a malicious attachment",
+      "shows": "send phishing messages to gain access to victim systems",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1001.002",
+      "evidence": "The script embeds a Base64-encoded PowerShell script and executes it to download and deliver the next stage of the infection",
+      "shows": "use steganographic techniques to hide command and control traffic",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1027.003",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    }
+  ]
+}

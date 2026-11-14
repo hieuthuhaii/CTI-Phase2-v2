@@ -1,0 +1,166 @@
+
+============================================================================
+CTI PHASE-2 NORMALIZATION / VALIDATION / REPAIR PIPELINE
+============================================================================
+Reports           : 1
+Output            : H:\CTI-Phase2-v2\debug\stix_mode_eval\P05
+Schema            : H:\CTI-Phase2-v2\schemas\stix_lite_schema.json
+ATT&CK            : H:\CTI-Phase2-v2\enterprise-attack-18.1.json
+Profile           : final (rag=multigran, reranker=BAAI/bge-reranker-base)
+RAG top_k         : 3
+stix2 mode        : thesis-compatible allow_custom=True
+Repair            : deterministic only
+
+============================================================================
+PROCESSING: andoryu-botnet-exploits-critical-ruckus__072f90dd96.txt
+============================================================================
+
+[1] Loading CTI report...
+[OK] Characters: 3367
+
+[2] Extracting entities...
+{
+  "domains": [],
+  "ips": [],
+  "urls": [],
+  "hashes": {
+    "md5": [],
+    "sha1": [],
+    "sha256": []
+  },
+  "registry_keys": [],
+  "file_names": [],
+  "defanged_forms": {}
+}
+
+[3] Retrieving MITRE ATT&CK context (top_k=3)...
+[RAG] Loading embedding model...
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 3202.76it/s]
+[RERANK] Loading cross-encoder: BAAI/bge-reranker-base
+[RAG] Loading Chroma DB...
+[RAG] Loading original MITRE ATT&CK objects...
+[RAG] Ready.
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:   5%|▍         | 10/201 [00:00<00:01, 97.78it/s]Loading weights:  15%|█▍        | 30/201 [00:00<00:01, 138.45it/s]Loading weights:  23%|██▎       | 46/201 [00:00<00:01, 139.74it/s]Loading weights:  30%|██▉       | 60/201 [00:00<00:01, 133.49it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 444.69it/s]
+
+========== RAG CONTEXT ==========
+[RAG GROUNDING RULES]
+ATT&CK entries below are retrieval CANDIDATES; similarity is not evidence.
+Create an attack-pattern only if the ORIGINAL CTI REPORT itself shows the behaviour. Never create threat actors, malware, tools or campaigns from this context.
+via=direct: the report text matched the technique's own definition. via=relationship: it matched an ATT&CK procedure example that uses the technique (weaker, contextual). source_name is masked on purpose.
+
+[ATTACK PATTERNS]
+{"type":"attack-pattern","technique_id":"T1583.005","name":"Botnet","via":"direct","matched_chunk":1,"matched_field":"name","similarity":0.895,"evidence":"A nascent botnet called Andoryu has been found to exploit a now-patched critical security flaw in the Ruckus Wireless Admin panel to break into vulnerable...","definition":"Adversaries may buy, lease, or rent a network of compromised systems that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1584.005","name":"Botnet","via":"direct","matched_chunk":1,"matched_field":"name","similarity":0.895,"evidence":"A nascent botnet called Andoryu has been found to exploit a now-patched critical security flaw in the Ruckus Wireless Admin panel to break into vulnerable...","definition":"Adversaries may compromise numerous third-party systems to form a botnet that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1090","name":"Proxy","via":"relationship","matched_chunk":3,"matched_field":"relationship.description","similarity":0.998,"evidence":"\"It contains DDoS attack modules for different protocols and communicates with its command-and-control server using SOCKS5 proxies,\" Fortinet FortiGuard Labs...","definition":"Adversaries may use a connection proxy to direct network traffic between systems or act as an intermediary for network communications to a command and control server to avoid direct connections to..."}
+{"type":"attack-pattern","technique_id":"T1095","name":"Non-Application Layer Protocol","via":"relationship","matched_chunk":4,"matched_field":"relationship.description","similarity":0.998,"evidence":"...contact with a C2 server and awaits further instructions to launch a DDoS attack against targets of interest using protocols like ICMP, TCP, and UDP.","definition":"Adversaries may use an OSI non-application layer protocol for communication between host and C2 server or among infected hosts within a network. The list of possible protocols is extensive."}
+{"type":"attack-pattern","technique_id":"T1059.003","name":"Windows Command Shell","via":"relationship","matched_chunk":6,"matched_field":"relationship.description","similarity":0.997,"evidence":"...of the RapperBot miner activity in January 2023, with the attacks delivering a Bash shell script that, in turn, is capable of downloading and executing separate...","definition":"Adversaries may abuse the Windows command shell for execution. The Windows command shell (cmd) is the primary command prompt on Windows systems."}
+{"type":"attack-pattern","technique_id":"T1071.001","name":"Web Protocols","via":"relationship","matched_chunk":4,"matched_field":"relationship.description","similarity":0.997,"evidence":"The malware, for its part, also establishes contact with a C2 server and awaits further instructions to launch a DDoS attack against targets of interest using...","definition":"Adversaries may communicate using application layer protocols associated with web traffic to avoid detection/network filtering by blending in with existing traffic."}
+{"type":"attack-pattern","technique_id":"T1496.001","name":"Compute Hijacking","via":"relationship","matched_chunk":5,"matched_field":"relationship.description","similarity":0.996,"evidence":"RapperBot Botnet Adds Crypto Mining to its List of Capabilities: The alert follows the discovery of new versions of the RapperBot DDoS botnet that incorporate...","definition":"Adversaries may leverage the compute resources of co-opted systems to complete resource-intensive tasks, which may impact system and/or hosted service availability."}
+{"type":"attack-pattern","technique_id":"T1110","name":"Brute Force","via":"relationship","matched_chunk":5,"matched_field":"relationship.description","similarity":0.994,"evidence":"...have primarily focused on brute-forcing IoT devices with weak or default SSH or Telnet credentials to expand the botnet's footprint for launching DDoS attacks.","definition":"Adversaries may use brute force techniques to gain access to accounts when passwords are unknown or when password hashes are obtained."}
+{"type":"attack-pattern","technique_id":"T1203","name":"Exploitation for Client Execution","via":"relationship","matched_chunk":1,"matched_field":"relationship.description","similarity":0.994,"evidence":"The flaw, tracked as CVE-2023-25717 (CVSS score: 9.8), stems from improper handling of HTTP requests, leading to unauthenticated remote code execution and a...","definition":"Adversaries may exploit software vulnerabilities in client applications to execute code. Vulnerabilities can exist in software due to unsecure coding practices that can lead to unanticipated behavior."}
+{"type":"attack-pattern","technique_id":"T1543.003","name":"Windows Service","via":"relationship","matched_chunk":5,"matched_field":"relationship.description","similarity":0.991,"evidence":"...of the RapperBot DDoS botnet that incorporate cryptojacking functionality to profit off compromised Intel x64 systems by dropping a Monero crypto miner.","definition":"Adversaries may create or modify Windows services to repeatedly execute malicious payloads as part of persistence."}
+{"type":"attack-pattern","technique_id":"T1008","name":"Fallback Channels","via":"relationship","matched_chunk":4,"matched_field":"relationship.description","similarity":0.991,"evidence":"The malware, for its part, also establishes contact with a C2 server and awaits further instructions to launch a DDoS attack against targets of interest using...","definition":"Adversaries may use fallback or alternate communication channels if the primary channel is compromised or inaccessible in order to maintain reliable command and control and to avoid data transfer..."}
+{"type":"attack-pattern","technique_id":"T1057","name":"Process Discovery","via":"relationship","matched_chunk":6,"matched_field":"relationship.description","similarity":0.988,"evidence":"Fortinet said it detected the latest iteration of the RapperBot miner activity in January 2023, with the attacks delivering a Bash shell script that, in turn,...","definition":"Adversaries may attempt to get information about running processes on a system."}
+{"type":"attack-pattern","technique_id":"T1588.002","name":"Tool","via":"relationship","matched_chunk":7,"matched_field":"relationship.description","similarity":0.986,"evidence":"Interestingly, none of the new RapperBot samples with the integrated XMRig miner incorporate self-propagation capabilities, raising the possibility of an...","definition":"Adversaries may buy, steal, or download software tools that can be used during targeting. Tools can be open or closed source, free or commercial."}
+{"type":"attack-pattern","technique_id":"T1105","name":"Ingress Tool Transfer","via":"relationship","matched_chunk":6,"matched_field":"relationship.description","similarity":0.969,"evidence":"Fortinet said it detected the latest iteration of the RapperBot miner activity in January 2023, with the attacks delivering a Bash shell script that, in turn,...","definition":"Adversaries may transfer tools or other files from an external system into a compromised environment."}
+{"type":"attack-pattern","technique_id":"T1090.002","name":"External Proxy","via":"relationship","matched_chunk":3,"matched_field":"relationship.description","similarity":0.905,"evidence":"\"It contains DDoS attack modules for different protocols and communicates with its command-and-control server using SOCKS5 proxies,\" Fortinet FortiGuard Labs...","definition":"Adversaries may use an external proxy to act as an intermediary for network communications to a command and control server to avoid direct connections to their infrastructure."}
+{"type":"attack-pattern","technique_id":"T1090.001","name":"Internal Proxy","via":"relationship","matched_chunk":3,"matched_field":"relationship.description","similarity":0.895,"evidence":"\"It contains DDoS attack modules for different protocols and communicates with its command-and-control server using SOCKS5 proxies,\" Fortinet FortiGuard Labs...","definition":"Adversaries may use an internal proxy to direct command and control traffic between two or more systems in a compromised environment."}
+{"type":"attack-pattern","technique_id":"T1486","name":"Data Encrypted for Impact","via":"relationship","matched_chunk":8,"matched_field":"relationship.description","similarity":0.859,"evidence":"...cryptojacking is yet another indication that financially motivated threat operators leave no stone unturned to \"extract the maximum value from machines infected...","definition":"Adversaries may encrypt data on target systems or on large numbers of systems in a network to interrupt availability to system and network resources."}
+{"type":"attack-pattern","technique_id":"T1021.002","name":"SMB/Windows Admin Shares","via":"relationship","matched_chunk":7,"matched_field":"relationship.description","similarity":0.723,"evidence":"...of an external loader operated by the threat actor that abuses the credentials collected by other RapperBot samples with brute forcing capabilities and infects...","definition":"Adversaries may use Valid Accounts to interact with a remote network share using Server Message Block (SMB). The adversary may then perform actions as the logged-on user."}
+
+[RELATIONSHIPS]
+[]
+
+[4] Generating INITIAL STIX draft...
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 32081 characters (~8021 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=235
+[OLLAMA] streaming... elapsed=60s | received_chars=449
+[OLLAMA] prompt_tokens=6666 | generated_tokens=188 | done_reason=stop
+[OLLAMA] total=392.6s (model load 0.0s) | prompt 330.0s @ 20 tok/s | generation 62.0s @ 3.0 tok/s
+[OLLAMA] stream_chunks=188 | stream_elapsed=62.06s
+[DRAFT] objects by type: report=1
+
+========== INITIAL STIX DRAFT ==========
+{
+  "type": "bundle",
+  "id": "bundle--tmp-0",
+  "spec_version": "2.1",
+  "objects": [
+    {
+      "type": "report",
+      "id": "report--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-11-03T19:07:28Z",
+      "modified": "2026-11-03T19:07:28Z",
+      "name": "Andoryu and RapperBot Botnets Exploiting New Flaw",
+      "published": "2026-11-03T19:07:28Z",
+      "report_types": [
+        "threat-report"
+      ],
+      "object_refs": []
+    }
+  ]
+}
+
+[5] Assigning deterministic UUIDv5 IDs and rewriting references...
+========== ID MAPPING ==========
+report--tmp-1 -> report--9d9624b4-a67c-5f32-b44c-f1c196613e16 [replaced]
+
+[6] Running deterministic normalization/post-processing...
+
+[7] Running layered STIX validation...
+
+========== INITIAL VALIDATION ==========
+Overall       : INVALID
+Golden Schema : PASS
+ID / Refs     : PASS
+Project Rules : PASS
+stix2 Library : FAIL (allow_custom=True)
+Patterns      : PASS
+Errors:
+  - stix2-library [STIX2_PARSE] $: InvalidValueError: Invalid value for Bundle 'objects': No values for required properties for Report: (object_refs).
+
+[8] Initial validation failed; running controlled repair...
+Repair mode:
+  deterministic : enabled
+  LLM           : disabled
+
+========== REPAIR ACTIONS ==========
+[INFO] No repair mutation was accepted.
+
+========== REPAIR WARNINGS ==========
+[WARN] Deterministic repair was insufficient. LLM repair was not enabled.
+
+[9] Independently validating repaired candidate...
+
+========== FINAL VALIDATION ==========
+Overall       : INVALID
+Golden Schema : PASS
+ID / Refs     : PASS
+Project Rules : PASS
+stix2 Library : FAIL (allow_custom=True)
+Patterns      : PASS
+Errors:
+  - stix2-library [STIX2_PARSE] $: InvalidValueError: Invalid value for Bundle 'objects': No values for required properties for Report: (object_refs).
+
+[10] Finalizing pipeline result...
+[INVALID_FINAL] Repair did not produce a technically valid STIX bundle.
+[INFO] Repaired candidate : H:\CTI-Phase2-v2\debug\stix_mode_eval\P05\andoryu-botnet-exploits-critical-ruckus__072f90dd96_repaired.json
+[INFO] Repair report      : H:\CTI-Phase2-v2\debug\stix_mode_eval\P05\andoryu-botnet-exploits-critical-ruckus__072f90dd96_repair_report.json
+[INFO] Validation report  : H:\CTI-Phase2-v2\debug\stix_mode_eval\P05\andoryu-botnet-exploits-critical-ruckus__072f90dd96_validation_final.json
+
+============================================================================
+PIPELINE SUMMARY
+============================================================================
+TOTAL REPORTS                 : 1
+VALID DIRECT                  : 0
+VALID REPAIRED                : 0
+  ├─ deterministic            : 0
+  └─ with LLM                 : 0
+INVALID FINAL                 : 1
+PIPELINE FAILED               : 0
+SUCCESSFUL OUTPUTS            : 0
+OVERALL SUCCESS RATE          : 0.00%
+VALIDATION SUCCESS RATE       : 0.00%
+[OK] Summary saved: H:\CTI-Phase2-v2\debug\stix_mode_eval\P05\pipeline_summary.json

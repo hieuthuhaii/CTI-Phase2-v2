@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1486",
+      "evidence": "Furthermore, threat actors can exploit this stolen data even further by selling it to other cybercriminals for profit, further amplifying the risks to victims.",
+      "shows": "Adversaries may encrypt data on target systems or on large numbers of systems in a network to interrupt availability to system and network resources.",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1566.001",
+      "evidence": "SmartLoader to Lumma Stealer: Figure 2 illustrates the complete attack chain—from the initial lure all the way to payload delivery.",
+      "shows": "Adversaries may send spearphishing emails with a malicious attachment in an attempt to gain access to victim systems.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1059.005",
+      "evidence": "The primary goal of these repositories is to lure users into unknowingly downloading ZIP files that contain the SmartLoader payload.",
+      "shows": "Adversaries may abuse Visual Basic (VB) for execution.",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1218.011",
+      "evidence": "During its routine execution, the loader delivers the LummaStealer malware as its final payload.",
+      "shows": "Adversaries may abuse rundll32.exe to proxy execution of malicious code.",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1584.006",
+      "evidence": "Enforce application control policies: Apply measures to prevent execution of unauthorized applications and scripts.",
+      "shows": "Adversaries may compromise access to third-party web services that can be used during targeting.",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

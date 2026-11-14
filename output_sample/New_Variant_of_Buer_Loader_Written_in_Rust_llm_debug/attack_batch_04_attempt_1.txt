@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1070.010",
+      "evidence": "It is unclear why the threat actors took the time and effort to rewrite the malware in a new programming language, however Proofpoint researchers identify two...",
+      "shows": "adversaries may reproduce copies of the same malware on the victim system",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1497.001",
+      "evidence": "Figure 4: Virtual machine checks Figure 5: Locale check",
+      "shows": "Adversaries may employ various system checks to detect and avoid virtualization and analysis environments",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1592.001",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1547.012",
+      "evidence": "Number of processors.",
+      "shows": "Adversaries may abuse print processors to run malicious DLLs during system boot for persistence and/or privilege escalation",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1218.011",
+      "evidence": "Example Script execution: rundll32.exe shell32.dll,ShellExec_RunDLL C:\\ProgramData\\OfficeSignCheck.exe",
+      "shows": "Adversaries may abuse rundll32.exe to proxy execution of malicious code",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

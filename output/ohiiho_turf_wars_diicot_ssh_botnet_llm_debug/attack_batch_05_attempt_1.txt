@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1074.001",
+      "evidence": "Every successful deployment followed the same shape: authenticate, upload `/tmp/cache`, remove competing malware, drop a loader/payload pair into `/var/tmp/`,...",
+      "shows": "staging collected data in a central location",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1027.002",
+      "evidence": "The third binary in the loader/payload pair (`3069a28...`) has not been indexed in any public malware database as of the report date; it may represent a variant...",
+      "shows": "performing software packing",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1569.002",
+      "evidence": "Each session runs the same semicolon-separated one-liner in four moves: strip immutable and append-only attributes left by prior installs, wipe competitor and prior-install paths, kill competing miner processes, then clear the crontab and recreate its own working directory.",
+      "shows": "abusing the Windows service control manager to execute malicious commands or payloads",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1070",
+      "evidence": "Each session runs the same semicolon-separated one-liner in four moves: strip immutable and append-only attributes left by prior installs, wipe competitor and prior-install paths, kill competing miner processes, then clear the crontab and recreate its own working directory.",
+      "shows": "deleting or modifying artifacts generated within systems",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1083",
+      "evidence": "The eviction script that precedes each install maps the contested-infrastructure reality: Diicot self-eviction, XMRig, CNRig, Rete, and Kinsing artifacts competing on the same pools of exposed servers.",
+      "shows": "enumerating files and directories",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

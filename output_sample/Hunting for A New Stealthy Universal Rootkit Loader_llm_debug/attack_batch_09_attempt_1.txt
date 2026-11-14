@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1059.002",
+      "evidence": "It uses a Domain Generating Algorithm (DGA) algorithm to generate different domains (Figure 16).",
+      "shows": "Adversaries may abuse AppleScript for execution.",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1087.002",
+      "evidence": "Here are some of the monitored domains: Angdao[.]com[.]cn.",
+      "shows": "Adversaries may attempt to get a listing of domain accounts.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1588.003",
+      "evidence": "Using leaked and stolen certificates.",
+      "shows": "Adversaries may buy and/or steal code signing certificates that can be used during targeting.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1485",
+      "evidence": "It deletes the file “C:\\Users\\Administrator\\Desktop\\111111111.exe” from the disk (Figure 37).",
+      "shows": "Adversaries may destroy data and files on specific systems or in large numbers on a network to interrupt availability to systems, services, and network resources.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1059.004",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1105",
+      "evidence": "JSSLoader returned in June 2021 campaigns rewritten from the .NET programming language to C++.",
+      "shows": "Ingress Tool Transfer",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1566.001",
+      "evidence": "In June 2021, email campaigns resumed, but the JSSLoader malware had been redeveloped from using the .NET programming language to C++.",
+      "shows": "Spearphishing Attachment",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1055",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1027.002",
+      "evidence": "Proofpoint researchers have not seen the .NET version in play. Instead, researchers anticipate seeing small refinements being made to the 2021 version in future campaigns.",
+      "shows": "Software Packing",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1059.003",
+      "evidence": "The C++ version of JSSLoader analyzed here is from a June 8, 2021 email-based campaign. It sets up “registry run” persistence using a value name of “AppJSSLoader” and has similar style of system information beacon as the later .NET versions.",
+      "shows": "Windows Command Shell",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

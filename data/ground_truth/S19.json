@@ -1,0 +1,375 @@
+{
+  "report_id": "S19",
+  "source_file": "sample_loader/phase_9__thn__dragon_breath_uses_roningloader_to_disable_security_tools_and_deploy_gh0st_rat.txt",
+  "title": "Dragon Breath RONINGLOADER and Gh0st RAT (The Hacker News, Elastic)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "News article; trojanized NSIS, AV killing via driver/firewall/WDAC, injection, Gh0st capabilities. Unit 42 section (27-33) is review.",
+  "strict_gt": [
+    {
+      "technique_id": "T1036",
+      "name": "Masquerading",
+      "evidence": [
+        {
+          "text": "employs trojanized NSIS installers masquerading as legitimate like Google Chrome and Microsoft Teams",
+          "source_lines": [
+            8
+          ]
+        }
+      ],
+      "reason": "Masquerading installers."
+    },
+    {
+      "technique_id": "T1027.009",
+      "name": "Obfuscated Files or Information: Embedded Payloads",
+      "evidence": [
+        {
+          "text": "act as a launchpad for two more embedded NSIS installers",
+          "source_lines": [
+            12
+          ]
+        }
+      ],
+      "reason": "Embedded installers."
+    },
+    {
+      "technique_id": "T1027.013",
+      "name": "Obfuscated Files or Information: Encrypted/Encoded File",
+      "evidence": [
+        {
+          "text": "This involves delivering a DLL and an encrypted file",
+          "source_lines": [
+            13
+          ]
+        }
+      ],
+      "reason": "Encrypted payload file."
+    },
+    {
+      "technique_id": "T1620",
+      "name": "Reflective Code Loading",
+      "evidence": [
+        {
+          "text": "with the former used to read the contents of the supposed PNG image and extract shellcode designed to launch another binary in memory",
+          "source_lines": [
+            13
+          ]
+        }
+      ],
+      "reason": "In-memory loading."
+    },
+    {
+      "technique_id": "T1562.001",
+      "name": "Impair Defenses: Disable or Modify Tools",
+      "evidence": [
+        {
+          "text": "attempting to remove any userland hooks by loading a fresh new",
+          "source_lines": [
+            14
+          ]
+        },
+        {
+          "text": "The malware then proceeds to terminate those identified processes.",
+          "source_lines": [
+            15
+          ]
+        },
+        {
+          "text": "to disable Microsoft Defender Antivirus",
+          "source_lines": [
+            24
+          ]
+        }
+      ],
+      "reason": "Kills / blinds security tools."
+    },
+    {
+      "technique_id": "T1518.001",
+      "name": "Software Discovery: Security Software Discovery",
+      "evidence": [
+        {
+          "text": "scans a list of running processes for hard-coded antivirus-related solutions",
+          "source_lines": [
+            14
+          ]
+        }
+      ],
+      "reason": "AV discovery."
+    },
+    {
+      "technique_id": "T1562.004",
+      "name": "Impair Defenses: Disable or Modify System Firewall",
+      "evidence": [
+        {
+          "text": "Block all network communication by changing the firewall",
+          "source_lines": [
+            16
+          ]
+        },
+        {
+          "text": "create firewall rules to block inbound and outbound connections associated with Qihoo 360 security software",
+          "source_lines": [
+            23
+          ]
+        }
+      ],
+      "reason": "Firewall changes."
+    },
+    {
+      "technique_id": "T1055",
+      "name": "Process Injection",
+      "evidence": [
+        {
+          "text": "Inject shellcode into the process (vssvc.exe)",
+          "source_lines": [
+            17
+          ]
+        },
+        {
+          "text": "Inject shellcode into the VSS service process using the technique called PoolParty",
+          "source_lines": [
+            19
+          ]
+        }
+      ],
+      "reason": "Shellcode injection."
+    },
+    {
+      "technique_id": "T1055.001",
+      "name": "Process Injection: Dynamic-link Library Injection",
+      "evidence": [
+        {
+          "text": "The end goal of the loader is to inject a rogue DLL into",
+          "source_lines": [
+            25
+          ]
+        }
+      ],
+      "reason": "DLL injection into regsvr32."
+    },
+    {
+      "technique_id": "T1543.003",
+      "name": "Create or Modify System Process: Windows Service",
+      "evidence": [
+        {
+          "text": "creates a temporary service called",
+          "source_lines": [
+            22
+          ]
+        }
+      ],
+      "reason": "Service to load the driver."
+    },
+    {
+      "technique_id": "T1059.003",
+      "name": "Command and Scripting Interpreter: Windows Command Shell",
+      "evidence": [
+        {
+          "text": "RONINGLOADER runs batch scripts to bypass User Account Control (UAC)",
+          "source_lines": [
+            23
+          ]
+        },
+        {
+          "text": "run commands via",
+          "source_lines": [
+            26
+          ]
+        }
+      ],
+      "reason": "Batch / cmd."
+    },
+    {
+      "technique_id": "T1548.002",
+      "name": "Abuse Elevation Control Mechanism: Bypass User Account Control",
+      "evidence": [
+        {
+          "text": "RONINGLOADER runs batch scripts to bypass User Account Control (UAC)",
+          "source_lines": [
+            23
+          ]
+        }
+      ],
+      "reason": "UAC bypass."
+    },
+    {
+      "technique_id": "T1112",
+      "name": "Modify Registry",
+      "evidence": [
+        {
+          "text": "configure Windows Registry keys",
+          "source_lines": [
+            26
+          ]
+        }
+      ],
+      "reason": "Gh0st registry command."
+    },
+    {
+      "technique_id": "T1070.001",
+      "name": "Indicator Removal: Clear Windows Event Logs",
+      "evidence": [
+        {
+          "text": "clear Windows Event logs",
+          "source_lines": [
+            26
+          ]
+        }
+      ],
+      "reason": "Gh0st log clearing."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "download and execute files from provided URLs",
+          "source_lines": [
+            26
+          ]
+        }
+      ],
+      "reason": "Gh0st download."
+    },
+    {
+      "technique_id": "T1056.001",
+      "name": "Input Capture: Keylogging",
+      "evidence": [
+        {
+          "text": "The variant also implements a module that captures keystrokes, clipboard contents, and foreground window titles.",
+          "source_lines": [
+            26
+          ]
+        }
+      ],
+      "reason": "Keylogging."
+    },
+    {
+      "technique_id": "T1115",
+      "name": "Clipboard Data",
+      "evidence": [
+        {
+          "text": "The variant also implements a module that captures keystrokes, clipboard contents, and foreground window titles.",
+          "source_lines": [
+            26
+          ]
+        }
+      ],
+      "reason": "Clipboard."
+    },
+    {
+      "technique_id": "T1010",
+      "name": "Application Window Discovery",
+      "evidence": [
+        {
+          "text": "The variant also implements a module that captures keystrokes, clipboard contents, and foreground window titles.",
+          "source_lines": [
+            26
+          ]
+        }
+      ],
+      "reason": "Window titles."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1204.002",
+      "name": "User Execution: Malicious File",
+      "evidence": [
+        {
+          "text": "employs trojanized NSIS installers masquerading as legitimate like Google Chrome and Microsoft Teams",
+          "source_lines": [
+            8
+          ]
+        }
+      ],
+      "reason": "User launch implied."
+    },
+    {
+      "technique_id": "T1036.008",
+      "name": "Masquerading: Masquerade File Type",
+      "evidence": [
+        {
+          "text": "the supposed PNG image",
+          "source_lines": [
+            13
+          ]
+        }
+      ],
+      "reason": "Encrypted file with .png name."
+    },
+    {
+      "technique_id": "T1057",
+      "name": "Process Discovery",
+      "evidence": [
+        {
+          "text": "scans a list of running processes for hard-coded antivirus-related solutions",
+          "source_lines": [
+            14
+          ]
+        }
+      ],
+      "reason": "Covered by security software discovery."
+    },
+    {
+      "technique_id": "T1134",
+      "name": "Access Token Manipulation",
+      "evidence": [
+        {
+          "text": "granting itself the SeDebugPrivilege token",
+          "source_lines": [
+            17
+          ]
+        }
+      ],
+      "reason": "Privilege adjustment."
+    },
+    {
+      "technique_id": "T1583.001",
+      "name": "Acquire Infrastructure: Domains",
+      "evidence": [
+        {
+          "text": "mimicking i4tools, Youdao, and DeepSeek across over 2,000 domains",
+          "source_lines": [
+            29
+          ]
+        }
+      ],
+      "reason": "Related Unit 42 campaign."
+    },
+    {
+      "technique_id": "T1059.005",
+      "name": "Command and Scripting Interpreter: Visual Basic",
+      "evidence": [
+        {
+          "text": "also runs an embedded Visual Basic Script that's responsible for decrypting and launching the final payload",
+          "source_lines": [
+            32
+          ]
+        }
+      ],
+      "reason": "Related Unit 42 campaign."
+    },
+    {
+      "technique_id": "T1574.001",
+      "name": "Hijack Execution Flow: DLL",
+      "evidence": [
+        {
+          "text": "by means of DLL side-loading",
+          "source_lines": [
+            32
+          ]
+        }
+      ],
+      "reason": "Related Unit 42 campaign."
+    }
+  ]
+}

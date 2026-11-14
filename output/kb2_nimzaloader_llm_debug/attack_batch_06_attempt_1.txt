@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1055",
+      "evidence": "shellcode - inject shellcode into a process as a thread.",
+      "shows": "inject shellcode into a process as a thread",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1027.007",
+      "evidence": "Most of the strings used by the malware are encrypted when stored by using an XOR-based algorithm and a single key per string.",
+      "shows": "obfuscate then dynamically resolve API functions called by its malware",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1071.001",
+      "evidence": "C&C is HTTPS based.",
+      "shows": "communicate using application layer protocols associated with web traffic",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1566.002",
+      "evidence": "The messages contained links, which in some cases were shortened links, purporting to be a link to a PDF preview, but instead linked to GetResponse (an email...",
+      "shows": "send spearphishing emails with a malicious link",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1573",
+      "evidence": "The handshake is used to do a X2551 key exchange with the C&C server and retrieve some configuration items.",
+      "shows": "employ an encryption algorithm to conceal command and control traffic",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1059.007",
+      "evidence": "Figure 3 shows an example of obfuscated JavaScript from one of these files.",
+      "shows": "adversaries may abuse various implementations of JavaScript for execution",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1059.001",
+      "evidence": "The script embeds a Base64-encoded PowerShell script and executes it to download and deliver the next stage of the infection.",
+      "shows": "adversaries may abuse PowerShell commands and scripts for execution",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1566.001",
+      "evidence": "The emails contain themes like sales, payments and legal actions to trick the targeted users into opening the malicious attachment.",
+      "shows": "adversaries may send spearphishing emails with a malicious attachment in an attempt to gain access to victim systems",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1204.002",
+      "evidence": "The emails contain themes like sales, payments and legal actions to trick the targeted users into opening the malicious attachment.",
+      "shows": "an adversary may rely upon a user opening a malicious file in order to gain execution",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1497.001",
+      "evidence": "When PhantomVAI Loader is executed, it performs checks to determine whether it is running on a virtual machine, as the code below shows.",
+      "shows": "adversaries may employ various system checks to detect and avoid virtualization and analysis environments",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

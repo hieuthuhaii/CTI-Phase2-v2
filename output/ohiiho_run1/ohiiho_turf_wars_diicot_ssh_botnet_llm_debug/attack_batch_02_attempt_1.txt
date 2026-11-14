@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1584.005",
+      "evidence": "A botnet that exposes its competitors through its own eviction logic.",
+      "shows": "Adversaries may compromise numerous third-party systems to form a botnet that can be used during targeting.",
+      "supported": true,
+      "used_by": "Diicot/Outlaw"
+    },
+    {
+      "technique_id": "T1021.004",
+      "evidence": "### Stage 1 — SSH brute force",
+      "shows": "Adversaries may use Valid Accounts to log into remote machines using Secure Shell (SSH).",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1110",
+      "evidence": "19,742 password attempts against the honeypot during this window, of which 189 succeeded — a 0.96% conversion rate.",
+      "shows": "Adversaries may use brute force techniques to gain access to accounts when passwords are unknown or when password hashes are obtained.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1590.005",
+      "evidence": "`176.65.139[.]0/24` | ASN / IP ranges | 2026 campaign infrastructure | | `47.253.138[.]43` (Alibaba HKG), `171.244.38[.]3` (ISP-hosted) | IPs | Out-of-AS...",
+      "shows": "Adversaries may gather the victim's IP addresses that can be used during targeting.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1098.004",
+      "evidence": "Observed patterns: ```text contains: chattr -iae + /var/tmp/.update-logs contains: chattr -iae + ~/.ssh/authorized_keys contains: rm -rf + /dev/shm/rete...",
+      "shows": "Adversaries may modify the SSH authorized_keys file to maintain persistence on a victim host.",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

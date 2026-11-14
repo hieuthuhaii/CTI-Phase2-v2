@@ -1,0 +1,1563 @@
+{
+  "type": "bundle",
+  "id": "bundle--27c60ddb-b061-5083-90e1-9528534c3468",
+  "spec_version": "2.1",
+  "objects": [
+    {
+      "type": "report",
+      "id": "report--cd6bd358-33b0-519e-9f71-93ef53106c88",
+      "spec_version": "2.1",
+      "created": "2026-10-21T08:51:58Z",
+      "modified": "2026-10-24T00:26:43Z",
+      "name": "Turf Wars at Scale: Botnets Fighting for the Same Servers",
+      "published": "2026-05-04T00:00:00Z",
+      "report_types": [
+        "threat-report"
+      ],
+      "object_refs": [
+        "malware--9db62535-9a34-52c1-97d5-727527dd94a1",
+        "malware--325cf760-22f2-51b2-b84e-731654fad1b6",
+        "malware--2fcdc339-acf6-5a75-980e-e613e9b80a4a",
+        "malware--d83423a7-ef3d-50aa-af97-fe0ecb4927a8",
+        "malware--fa015a1d-a07f-521f-b38f-503c26b26fff",
+        "malware--eaad8a81-f23f-518b-8f59-4478a2dc0563",
+        "threat-actor--be3d068f-d0ce-5b1b-b45c-7b6b4375f108",
+        "attack-pattern--a10641f4-87b4-45a3-a906-92a149cb2c27",
+        "attack-pattern--2db31dcd-54da-405d-acef-b9129b816ed6",
+        "attack-pattern--a93494bb-4b80-4ea1-8695-3236a49916fd",
+        "attack-pattern--6b57dc31-b814-4a03-8706-28bc20d739c4",
+        "attack-pattern--3aef9463-9a7a-43ba-8957-a867e07c1e6a",
+        "attack-pattern--47f2d673-ca62-47e9-929b-1b0be9657611",
+        "attack-pattern--4d2a5b3e-340d-4600-9123-309dd63c9bf8",
+        "attack-pattern--10d51417-ee35-4589-b1ff-b6df1c334e8d",
+        "attack-pattern--8f4a33ec-8b1f-4b80-a2f6-642b2e479580",
+        "attack-pattern--1c34f7aa-9341-4a48-bfab-af22e51aca6c",
+        "attack-pattern--deb98323-e13f-4b0c-8d94-175379069062",
+        "attack-pattern--799ace7f-e227-4411-baa0-8868704f2a69",
+        "attack-pattern--8187bd2a-866f-4457-9009-86b0ddedffa3",
+        "attack-pattern--09c4c11e-4fa1-4f8c-8dad-3cf8e69ad119",
+        "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8",
+        "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+        "indicator--889e0b1f-2f5b-5ed5-97bd-b49539c6206a",
+        "indicator--f3f7b962-7e72-5e41-b960-3d953b3b2373",
+        "indicator--22923646-5ccf-51d5-a407-5907f9946d67",
+        "indicator--bf40636c-1dbf-5029-8add-620d11becb5f",
+        "indicator--a28e7b2e-f135-5504-834f-9b073d4d2712",
+        "indicator--f5d20ebf-742d-5d57-931a-1371a5085f46",
+        "indicator--e6577ce2-28e3-50dc-bed3-1a271d2733e7",
+        "indicator--526f4bbc-6030-57d5-a956-8d4c606f2c1f",
+        "indicator--994a8489-8ae4-55fd-9278-5c80b38f9723",
+        "indicator--a1c05cb7-7d5e-5773-ba42-9573329bdb6b",
+        "indicator--33d7278e-1a68-547b-871a-05389d108184",
+        "indicator--b9a5e0ba-4935-5115-8508-29d12f7c4182",
+        "indicator--061589fa-20fa-5faf-8164-0d8a853802ce",
+        "indicator--f3d7f381-47e8-5052-96bc-ef558443cd54",
+        "indicator--a6ce59c3-5913-594c-9fa5-ec62e7982743",
+        "indicator--7f47cb81-4df5-5889-ae24-e6136d576dae",
+        "indicator--bba7e599-5fdb-54fe-acf9-7ef23d1d6c4d",
+        "indicator--a63e8b12-a142-5037-ad6f-ef1c6d3cef80"
+      ],
+      "external_references": [
+        {
+          "source_name": "OHIIHO Research",
+          "url": "https://research.ohiiho.com/reports/2026-05-turf-wars-diicot-ssh-botnet/"
+        }
+      ]
+    },
+    {
+      "type": "malware",
+      "id": "malware--9db62535-9a34-52c1-97d5-727527dd94a1",
+      "spec_version": "2.1",
+      "created": "2026-10-21T08:51:58Z",
+      "modified": "2026-10-21T08:51:58Z",
+      "name": "Diicot",
+      "is_family": true
+    },
+    {
+      "type": "malware",
+      "id": "malware--325cf760-22f2-51b2-b84e-731654fad1b6",
+      "spec_version": "2.1",
+      "created": "2026-10-21T08:51:58Z",
+      "modified": "2026-10-21T08:51:58Z",
+      "name": "XMRig",
+      "is_family": true
+    },
+    {
+      "type": "malware",
+      "id": "malware--2fcdc339-acf6-5a75-980e-e613e9b80a4a",
+      "spec_version": "2.1",
+      "created": "2026-10-21T08:51:58Z",
+      "modified": "2026-10-21T08:51:58Z",
+      "name": "CNRig",
+      "is_family": true
+    },
+    {
+      "type": "malware",
+      "id": "malware--d83423a7-ef3d-50aa-af97-fe0ecb4927a8",
+      "spec_version": "2.1",
+      "created": "2026-10-21T08:51:58Z",
+      "modified": "2026-10-21T08:51:58Z",
+      "name": "Rete",
+      "is_family": true
+    },
+    {
+      "type": "malware",
+      "id": "malware--fa015a1d-a07f-521f-b38f-503c26b26fff",
+      "spec_version": "2.1",
+      "created": "2026-10-21T08:51:58Z",
+      "modified": "2026-10-21T08:51:58Z",
+      "name": "Kinsing",
+      "is_family": true
+    },
+    {
+      "type": "malware",
+      "id": "malware--eaad8a81-f23f-518b-8f59-4478a2dc0563",
+      "spec_version": "2.1",
+      "created": "2026-10-21T08:51:58Z",
+      "modified": "2026-10-21T08:51:58Z",
+      "name": "Opera",
+      "is_family": false
+    },
+    {
+      "type": "threat-actor",
+      "id": "threat-actor--be3d068f-d0ce-5b1b-b45c-7b6b4375f108",
+      "spec_version": "2.1",
+      "created": "2026-10-21T08:51:58Z",
+      "modified": "2026-10-21T08:51:58Z",
+      "name": "Diicot/Outlaw"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--a10641f4-87b4-45a3-a906-92a149cb2c27",
+      "created": "2017-05-31T21:31:12.196000Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1098",
+          "external_id": "T1098"
+        },
+        {
+          "source_name": "FireEye SMOKEDHAM June 2021",
+          "description": "FireEye. (2021, June 16). Smoking Out a DARKSIDE Affiliate’s Supply Chain Software Compromise. Retrieved September 22, 2021.",
+          "url": "https://www.fireeye.com/blog/threat-research/2021/06/darkside-affiliate-supply-chain-software-compromise.html"
+        },
+        {
+          "source_name": "Microsoft Security Event 4670",
+          "description": "Franklin Smith, R. (n.d.). Windows Security Log Event ID 4670. Retrieved November 4, 2019.",
+          "url": "https://www.ultimatewindowssecurity.com/securitylog/encyclopedia/event.aspx?eventID=4670"
+        },
+        {
+          "source_name": "Microsoft User Modified Event",
+          "description": "Lich, B., Miroshnikov, A. (2017, April 5). 4738(S): A user account was changed. Retrieved June 30, 2017.",
+          "url": "https://docs.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4738"
+        },
+        {
+          "source_name": "InsiderThreat ChangeNTLM July 2017",
+          "description": "Warren, J. (2017, July 11). Manipulating User Passwords with Mimikatz. Retrieved December 4, 2017.",
+          "url": "https://blog.stealthbits.com/manipulating-user-passwords-with-mimikatz-SetNTLM-ChangeNTLM"
+        },
+        {
+          "source_name": "GitHub Mimikatz Issue 92 June 2017",
+          "description": "Warren, J. (2017, June 22). lsadump::changentlm and lsadump::setntlm work, but generate Windows events #92. Retrieved December 4, 2017.",
+          "url": "https://github.com/gentilkiwi/mimikatz/issues/92"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:49:10.273000Z",
+      "name": "Account Manipulation",
+      "description": "Adversaries may manipulate accounts to maintain and/or elevate access to victim systems. Account manipulation may consist of any action that preserves or modifies adversary access to a compromised account, such as modifying credentials or permission groups.(Citation: FireEye SMOKEDHAM June 2021) These actions could also include account activity designed to subvert security policies, such as performing iterative password updates to bypass password duration policies and preserve the life of compromised credentials. \n\nIn order to create or manipulate accounts, the adversary must already have sufficient permissions on systems or the domain. However, account manipulation may also lead to privilege escalation where modifications grant access to additional roles, permissions, or higher-privileged [Valid Accounts](https://attack.mitre.org/techniques/T1078).",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "persistence"
+        },
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "privilege-escalation"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_contributors": [
+        "Jannie Li, Microsoft Threat Intelligence Center (MSTIC)",
+        "Praetorian",
+        "Tim MalcomVetter",
+        "Wojciech Lesicki",
+        "Arad Inbar, Fidelis Security"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": false,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "Containers",
+        "ESXi",
+        "IaaS",
+        "Identity Provider",
+        "Linux",
+        "macOS",
+        "Network Devices",
+        "Office Suite",
+        "SaaS",
+        "Windows"
+      ],
+      "x_mitre_version": "2.8"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--2db31dcd-54da-405d-acef-b9129b816ed6",
+      "created": "2020-02-11T18:27:15.774000Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1021/004",
+          "external_id": "T1021.004"
+        },
+        {
+          "source_name": "Sygnia Abyss Locker 2025",
+          "description": "Abigail See, Zhongyuan (Aaron) Hau, Ren Jie Yow, Yoav Mazor, Omer Kidron, and Oren Biderman. (2025, February 4). The Anatomy of Abyss Locker Ransomware Attack. Retrieved April 4, 2025.",
+          "url": "https://www.sygnia.co/blog/abyss-locker-ransomware-attack-analysis/"
+        },
+        {
+          "source_name": "TrendMicro ESXI Ransomware",
+          "description": "Junestherry Dela Cruz. (2022, January 24). Analysis and Impact of LockBit Ransomware’s First Linux and VMware ESXi Variant. Retrieved March 26, 2025.",
+          "url": "https://www.trendmicro.com/en_us/research/22/a/analysis-and-Impact-of-lockbit-ransomwares-first-linux-and-vmware-esxi-variant.html"
+        },
+        {
+          "source_name": "Apple Unified Log Analysis Remote Login and Screen Sharing",
+          "description": "Sarah Edwards. (2020, April 30). Analysis of Apple Unified Logs: Quarantine Edition [Entry 6] – Working From Home? Remote Logins. Retrieved August 19, 2021.",
+          "url": "https://sarah-edwards-xzkc.squarespace.com/blog/2020/4/30/analysis-of-apple-unified-logs-quarantine-edition-entry-6-working-from-home-remote-logins"
+        },
+        {
+          "source_name": "Sygnia ESXi Ransomware 2025",
+          "description": "Zhongyuan Hau (Aaron), Ren Jie Yow, and Yoav Mazor. (2025, January 21). ESXi Ransomware Attacks: Stealthy Persistence through. Retrieved March 27, 2025.",
+          "url": "https://www.sygnia.co/blog/esxi-ransomware-ssh-tunneling-defense-strategies/"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:48:34.985000Z",
+      "name": "SSH",
+      "description": "Adversaries may use [Valid Accounts](https://attack.mitre.org/techniques/T1078) to log into remote machines using Secure Shell (SSH). The adversary may then perform actions as the logged-on user.\n\nSSH is a protocol that allows authorized users to open remote shells on other computers. Many Linux and macOS versions come with SSH installed by default, although typically disabled until the user enables it. On ESXi, SSH can be enabled either directly on the host (e.g., via `vim-cmd hostsvc/enable_ssh`) or via vCenter.(Citation: Sygnia ESXi Ransomware 2025)(Citation: TrendMicro ESXI Ransomware)(Citation: Sygnia Abyss Locker 2025) The SSH server can be configured to use standard password authentication or public-private keypairs in lieu of or in addition to a password. In this authentication scenario, the user’s public key must be in a special file on the computer running the server that lists which keypairs are allowed to login as that user (i.e., [SSH Authorized Keys](https://attack.mitre.org/techniques/T1098/004)).",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "lateral-movement"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_contributors": [
+        "Janantha Marasinghe"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": true,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "ESXi",
+        "Linux",
+        "macOS"
+      ],
+      "x_mitre_version": "1.3"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--a93494bb-4b80-4ea1-8695-3236a49916fd",
+      "created": "2017-05-31T21:31:22.767000Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1110",
+          "external_id": "T1110"
+        },
+        {
+          "source_name": "TrendMicro Pawn Storm Dec 2020",
+          "description": "Hacquebord, F., Remorin, L. (2020, December 17). Pawn Storm’s Lack of Sophistication as a Strategy. Retrieved January 13, 2021.",
+          "url": "https://www.trendmicro.com/en_us/research/20/l/pawn-storm-lack-of-sophistication-as-a-strategy.html"
+        },
+        {
+          "source_name": "ReliaQuest Health Care Social Engineering Campaign 2024",
+          "description": "Hayden Evans. (2024, April 4). Health Care Social Engineering Campaign. Retrieved May 22, 2025.",
+          "url": "https://www.reliaquest.com/blog/health-care-social-engineering-campaign/"
+        },
+        {
+          "source_name": "Dragos Crashoverride 2018",
+          "description": "Joe Slowik. (2018, October 12). Anatomy of an Attack: Detecting and Defeating CRASHOVERRIDE. Retrieved December 18, 2020.",
+          "url": "https://www.dragos.com/wp-content/uploads/CRASHOVERRIDE2018.pdf"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:49:12.218000Z",
+      "name": "Brute Force",
+      "description": "Adversaries may use brute force techniques to gain access to accounts when passwords are unknown or when password hashes are obtained.(Citation: TrendMicro Pawn Storm Dec 2020) Without knowledge of the password for an account or set of accounts, an adversary may systematically guess the password using a repetitive or iterative mechanism.(Citation: Dragos Crashoverride 2018) Brute forcing passwords can take place via interaction with a service that will check the validity of those credentials or offline against previously acquired credential data, such as password hashes.\n\nBrute forcing credentials may take place at various points during a breach. For example, adversaries may attempt to brute force access to [Valid Accounts](https://attack.mitre.org/techniques/T1078) within a victim environment leveraging knowledge gathered from other post-compromise behaviors such as [OS Credential Dumping](https://attack.mitre.org/techniques/T1003), [Account Discovery](https://attack.mitre.org/techniques/T1087), or [Password Policy Discovery](https://attack.mitre.org/techniques/T1201). Adversaries may also combine brute forcing activity with behaviors such as [External Remote Services](https://attack.mitre.org/techniques/T1133) as part of Initial Access. \n\nIf an adversary guesses the correct password but fails to login to a compromised account due to location-based conditional access policies, they may change their infrastructure until they match the victim’s location and therefore bypass those policies.(Citation: ReliaQuest Health Care Social Engineering Campaign 2024)",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "credential-access"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.3.0",
+      "x_mitre_contributors": [
+        "David Fiser, @anu4is, Trend Micro",
+        "Alfredo Oliveira, Trend Micro",
+        "Magno Logan, @magnologan, Trend Micro",
+        "Yossi Weizman, Azure Defender Research Team",
+        "Ed Williams, Trustwave, SpiderLabs",
+        "Mohamed Kmal",
+        "ReliaQuest"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": false,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "Containers",
+        "ESXi",
+        "IaaS",
+        "Identity Provider",
+        "Linux",
+        "macOS",
+        "Network Devices",
+        "Office Suite",
+        "SaaS",
+        "Windows"
+      ],
+      "x_mitre_version": "2.8"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--6b57dc31-b814-4a03-8706-28bc20d739c4",
+      "created": "2020-06-24T12:42:35.144000Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1098/004",
+          "external_id": "T1098.004"
+        },
+        {
+          "source_name": "Venafi SSH Key Abuse",
+          "description": "Blachman, Y. (2020, April 22). Growing Abuse of SSH Keys: Commodity Malware Campaigns Now Equipped with SSH Capabilities. Retrieved June 24, 2020.",
+          "url": "https://www.venafi.com/blog/growing-abuse-ssh-keys-commodity-malware-campaigns-now-equipped-ssh-capabilities"
+        },
+        {
+          "source_name": "Broadcom ESXi SSH",
+          "description": "Broadcom. (2024, December 12). Allowing SSH access to VMware vSphere ESXi/ESX hosts with public/private key authentication. Retrieved March 26, 2025.",
+          "url": "https://knowledge.broadcom.com/external/article/313767/allowing-ssh-access-to-vmware-vsphere-es.html"
+        },
+        {
+          "source_name": "Google Cloud Privilege Escalation",
+          "description": "Chris Moberly. (2020, February 12). Tutorial on privilege escalation and post exploitation tactics in Google Cloud Platform environments. Retrieved April 1, 2022.",
+          "url": "https://about.gitlab.com/blog/2020/02/12/plundering-gcp-escalating-privileges-in-google-cloud-platform/"
+        },
+        {
+          "source_name": "cisco_ip_ssh_pubkey_ch_cmd",
+          "description": "Cisco. (2021, August 23). ip ssh pubkey-chain. Retrieved July 13, 2022.",
+          "url": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/security/d1/sec-d1-cr-book/sec-cr-i3.html#wp1254331478"
+        },
+        {
+          "source_name": "Cybereason Linux Exim Worm",
+          "description": "Cybereason Nocturnus. (2019, June 13). New Pervasive Worm Exploiting Linux Exim Server Vulnerability. Retrieved June 24, 2020.",
+          "url": "https://www.cybereason.com/blog/new-pervasive-worm-exploiting-linux-exim-server-vulnerability"
+        },
+        {
+          "source_name": "Google Cloud Add Metadata",
+          "description": "Google Cloud. (2022, March 31). gcloud compute instances add-metadata. Retrieved April 1, 2022.",
+          "url": "https://cloud.google.com/sdk/gcloud/reference/compute/instances/add-metadata"
+        },
+        {
+          "source_name": "Azure Update Virtual Machines",
+          "description": "Microsoft. (n.d.). Virtual Machines - Update. Retrieved April 1, 2022.",
+          "url": "https://docs.microsoft.com/en-us/rest/api/compute/virtual-machines/update"
+        },
+        {
+          "source_name": "SSH Authorized Keys",
+          "description": "ssh.com. (n.d.). Authorized_keys File in SSH. Retrieved June 24, 2020.",
+          "url": "https://www.ssh.com/ssh/authorized_keys/"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:48:55.005000Z",
+      "name": "SSH Authorized Keys",
+      "description": "Adversaries may modify the SSH <code>authorized_keys</code> file to maintain persistence on a victim host. Linux distributions, macOS, and ESXi hypervisors commonly use key-based authentication to secure the authentication process of SSH sessions for remote management. The <code>authorized_keys</code> file in SSH specifies the SSH keys that can be used for logging into the user account for which the file is configured. This file is usually found in the user's home directory under <code>&lt;user-home&gt;/.ssh/authorized_keys</code> (or, on ESXi, `/etc/ssh/keys-<username>/authorized_keys`).(Citation: SSH Authorized Keys) Users may edit the system’s SSH config file to modify the directives `PubkeyAuthentication` and `RSAAuthentication` to the value `yes` to ensure public key and RSA authentication are enabled, as well as modify the directive `PermitRootLogin` to the value `yes` to enable root authentication via SSH.(Citation: Broadcom ESXi SSH) The SSH config file is usually located under <code>/etc/ssh/sshd_config</code>.\n\nAdversaries may modify SSH <code>authorized_keys</code> files directly with scripts or shell commands to add their own adversary-supplied public keys. In cloud environments, adversaries may be able to modify the SSH authorized_keys file of a particular virtual machine via the command line interface or rest API. For example, by using the Google Cloud CLI’s “add-metadata” command an adversary may add SSH keys to a user account.(Citation: Google Cloud Add Metadata)(Citation: Google Cloud Privilege Escalation) Similarly, in Azure, an adversary may update the authorized_keys file of a virtual machine via a PATCH request to the API.(Citation: Azure Update Virtual Machines) This ensures that an adversary possessing the corresponding private key may log in as an existing user via SSH.(Citation: Venafi SSH Key Abuse)(Citation: Cybereason Linux Exim Worm) It may also lead to privilege escalation where the virtual machine or instance has distinct permissions from the requesting user.\n\nWhere authorized_keys files are modified via cloud APIs or command line interfaces, an adversary may achieve privilege escalation on the target virtual machine if they add a key to a higher-privileged user. \n\nSSH keys can also be added to accounts on network devices, such as with the `ip ssh pubkey-chain` [Network Device CLI](https://attack.mitre.org/techniques/T1059/008) command.(Citation: cisco_ip_ssh_pubkey_ch_cmd)",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "persistence"
+        },
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "privilege-escalation"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_contributors": [
+        "Tony Lambert, Red Canary",
+        "Dror Alon, Palo Alto Networks",
+        "Or Kliger, Palo Alto Networks",
+        "Austin Clark, @c2defense",
+        "Arad Inbar, Fidelis Security"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": true,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "Linux",
+        "macOS",
+        "IaaS",
+        "Network Devices",
+        "ESXi"
+      ],
+      "x_mitre_version": "1.4"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--3aef9463-9a7a-43ba-8957-a867e07c1e6a",
+      "created": "2020-01-31T12:32:08.228000Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1070/003",
+          "external_id": "T1070.003"
+        },
+        {
+          "source_name": "Broadcom ESXi Shell Audit",
+          "description": "Broadcom. (2025, February 20). Auditing ESXi Shell logins and commands. Retrieved March 26, 2025.",
+          "url": "https://knowledge.broadcom.com/external/article/321910/auditing-esxi-shell-logins-and-commands.html"
+        },
+        {
+          "source_name": "Sophos PowerShell command audit",
+          "description": "jak. (2020, June 27). Live Discover - PowerShell command audit. Retrieved August 21, 2020.",
+          "url": "https://community.sophos.com/products/intercept/early-access-program/f/live-discover-response-queries/121529/live-discover---powershell-command-audit"
+        },
+        {
+          "source_name": "Microsoft PowerShell Command History",
+          "description": "Microsoft. (2020, May 13). About History. Retrieved September 4, 2020.",
+          "url": "https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_history?view=powershell-7"
+        },
+        {
+          "source_name": "US-CERT-TA18-106A",
+          "description": "US-CERT. (2018, April 20). Alert (TA18-106A) Russian State-Sponsored Cyber Actors Targeting Network Infrastructure Devices. Retrieved October 19, 2020.",
+          "url": "https://www.us-cert.gov/ncas/alerts/TA18-106A"
+        },
+        {
+          "source_name": "Sophos PowerShell Command History Forensics",
+          "description": "Vikas, S. (2020, August 26). PowerShell Command History Forensics. Retrieved November 17, 2024.",
+          "url": "https://community.sophos.com/sophos-labs/b/blog/posts/powershell-command-history-forensics"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:48:40.313000Z",
+      "name": "Clear Command History",
+      "description": "In addition to clearing system logs, an adversary may clear the command history of a compromised account to conceal the actions undertaken during an intrusion. Various command interpreters keep track of the commands users type in their terminal so that users can retrace what they've done.\n\nOn Linux and macOS, these command histories can be accessed in a few different ways. While logged in, this command history is tracked in a file pointed to by the environment variable <code>HISTFILE</code>. When a user logs off a system, this information is flushed to a file in the user's home directory called <code>~/.bash_history</code>. The benefit of this is that it allows users to go back to commands they've used before in different sessions. Adversaries may delete their commands from these logs by manually clearing the history (<code>history -c</code>) or deleting the bash history file <code>rm ~/.bash_history</code>.  \n\nAdversaries may also leverage a [Network Device CLI](https://attack.mitre.org/techniques/T1059/008) on network devices to clear command history data (<code>clear logging</code> and/or <code>clear history</code>).(Citation: US-CERT-TA18-106A) On ESXi servers, command history may be manually removed from the `/var/log/shell.log` file.(Citation: Broadcom ESXi Shell Audit)\n\nOn Windows hosts, PowerShell has two different command history providers: the built-in history and the command history managed by the <code>PSReadLine</code> module. The built-in history only tracks the commands used in the current session. This command history is not available to other sessions and is deleted when the session ends.\n\nThe <code>PSReadLine</code> command history tracks the commands used in all PowerShell sessions and writes them to a file (<code>$env:APPDATA\\Microsoft\\Windows\\PowerShell\\PSReadLine\\ConsoleHost_history.txt</code> by default). This history file is available to all sessions and contains all past history since the file is not deleted when the session ends.(Citation: Microsoft PowerShell Command History)\n\nAdversaries may run the PowerShell command <code>Clear-History</code> to flush the entire command history from a current PowerShell session. This, however, will not delete/flush the <code>ConsoleHost_history.txt</code> file. Adversaries may also delete the <code>ConsoleHost_history.txt</code> file or edit its contents to hide PowerShell commands they have run.(Citation: Sophos PowerShell command audit)(Citation: Sophos PowerShell Command History Forensics)",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "defense-evasion"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_contributors": [
+        "Vikas Singh, Sophos",
+        "Emile Kenning, Sophos",
+        "Austin Clark, @c2defense"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": true,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "ESXi",
+        "Linux",
+        "macOS",
+        "Network Devices",
+        "Windows"
+      ],
+      "x_mitre_version": "1.6"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--47f2d673-ca62-47e9-929b-1b0be9657611",
+      "created": "2020-01-31T12:42:44.103000Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1070/006",
+          "external_id": "T1070.006"
+        },
+        {
+          "source_name": "Juniper Networks ESXi Backdoor 2022",
+          "description": "Asher Langton. (2022, December 9). A Custom Python Backdoor for VMWare ESXi Servers. Retrieved March 26, 2025.",
+          "url": "https://blogs.juniper.net/en-us/threat-research/a-custom-python-backdoor-for-vmware-esxi-servers"
+        },
+        {
+          "source_name": "WindowsIR Anti-Forensic Techniques",
+          "description": "Carvey, H. (2013, July 23). HowTo: Determine/Detect the use of Anti-Forensics Techniques. Retrieved June 3, 2016.",
+          "url": "http://windowsir.blogspot.com/2013/07/howto-determinedetect-use-of-anti.html"
+        },
+        {
+          "source_name": "Inversecos Linux Timestomping",
+          "description": "inversecos. (2022, August 4). Detecting Linux Anti-Forensics: Timestomping. Retrieved March 26, 2025.",
+          "url": "https://www.inversecos.com/2022/08/detecting-linux-anti-forensics.html"
+        },
+        {
+          "source_name": "Inversecos Timestomping 2022",
+          "description": "Lina Lau. (2022, April 28). Defence Evasion Technique: Timestomping Detection – NTFS Forensics. Retrieved September 30, 2024.",
+          "url": "https://www.inversecos.com/2022/04/defence-evasion-technique-timestomping.html"
+        },
+        {
+          "source_name": "Magnet Forensics",
+          "description": "Magnet Forensics. (2020, August 24). Expose Evidence of Timestomping with the NTFS Timestamp Mismatch Artifact. Retrieved June 20, 2024.",
+          "url": "https://www.magnetforensics.com/blog/expose-evidence-of-timestomping-with-the-ntfs-timestamp-mismatch-artifact-in-magnet-axiom-4-4/"
+        },
+        {
+          "source_name": "Double Timestomping",
+          "description": "Matthew Dunwoody. (2022, April 28). I have seen double-timestomping ITW, including by APT29. Stay sharp out there.. Retrieved June 20, 2024.",
+          "url": "https://x.com/matthewdunwoody/status/1519846657646604289"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:48:43.937000Z",
+      "name": "Timestomp",
+      "description": "Adversaries may modify file time attributes to hide new files or changes to existing files. Timestomping is a technique that modifies the timestamps of a file (the modify, access, create, and change times), often to mimic files that are in the same folder and blend malicious files with legitimate files.\n\nIn Windows systems, both the `$STANDARD_INFORMATION` (`$SI`) and `$FILE_NAME` (`$FN`) attributes record times in a Master File Table (MFT) file.(Citation: Inversecos Timestomping 2022) `$SI` (dates/time stamps) is displayed to the end user, including in the File System view, while `$FN` is dealt with by the kernel.(Citation: Magnet Forensics)\n\nModifying the `$SI` attribute is the most common method of timestomping because it can be modified at the user level using API calls. `$FN` timestomping, however, typically requires interacting with the system kernel or moving or renaming a file.(Citation: Inversecos Timestomping 2022)\n\nAdversaries modify timestamps on files so that they do not appear conspicuous to forensic investigators or file analysis tools. In order to evade detections that rely on identifying discrepancies between the `$SI` and `$FN` attributes, adversaries may also engage in “double timestomping” by modifying times on both attributes simultaneously.(Citation: Double Timestomping)\n\nIn Linux systems and on ESXi servers, threat actors may attempt to perform timestomping using commands such as `touch -a -m -t <timestamp> <filename>` (which sets access and modification times to a specific value) or `touch -r <filename> <filename>` (which sets access and modification times to match those of another file).(Citation: Inversecos Linux Timestomping)(Citation: Juniper Networks ESXi Backdoor 2022)\n\nTimestomping may be used along with file name [Masquerading](https://attack.mitre.org/techniques/T1036) to hide malware and tools.(Citation: WindowsIR Anti-Forensic Techniques)",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "defense-evasion"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_contributors": [
+        "Romain Dumont, ESET",
+        "Mike Hartley @mikehartley10"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": true,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "ESXi",
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "x_mitre_version": "1.2"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--4d2a5b3e-340d-4600-9123-309dd63c9bf8",
+      "created": "2020-02-25T18:34:38.290000Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1563/001",
+          "external_id": "T1563.001"
+        },
+        {
+          "source_name": "SSHjack Blackhat",
+          "description": "Adam Boileau. (2005, August 5). Trust Transience:  Post Intrusion SSH Hijacking. Retrieved December 19, 2017.",
+          "url": "https://www.blackhat.com/presentations/bh-usa-05/bh-us-05-boileau.pdf"
+        },
+        {
+          "source_name": "Clockwork SSH Agent Hijacking",
+          "description": "Beuchler, B. (2012, September 28). SSH Agent Hijacking. Retrieved November 17, 2024.",
+          "url": "https://web.archive.org/web/20210311184303/https://www.clockwork.com/news/2012/09/28/602/ssh_agent_hijacking/"
+        },
+        {
+          "source_name": "Slideshare Abusing SSH",
+          "description": "Duarte, H., Morrison, B. (2012). (Mis)trusting and (ab)using ssh. Retrieved January 8, 2018.",
+          "url": "https://www.slideshare.net/morisson/mistrusting-and-abusing-ssh-13526219"
+        },
+        {
+          "source_name": "Breach Post-mortem SSH Hijack",
+          "description": "Hodgson, M. (2019, May 8). Post-mortem and remediations for Apr 11 security incident. Retrieved November 17, 2024.",
+          "url": "https://matrix.org/blog/2019/05/08/post-mortem-and-remediations-for-apr-11-security-incident/"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:48:45.240000Z",
+      "name": "SSH Hijacking",
+      "description": "Adversaries may hijack a legitimate user's SSH session to move laterally within an environment. Secure Shell (SSH) is a standard means of remote access on Linux and macOS systems. It allows a user to connect to another system via an encrypted tunnel, commonly authenticating through a password, certificate or the use of an asymmetric encryption key pair.\n\nIn order to move laterally from a compromised host, adversaries may take advantage of trust relationships established with other systems via public key authentication in active SSH sessions by hijacking an existing connection to another system. This may occur through compromising the SSH agent itself or by having access to the agent's socket. If an adversary is able to obtain root access, then hijacking SSH sessions is likely trivial.(Citation: Slideshare Abusing SSH)(Citation: SSHjack Blackhat)(Citation: Clockwork SSH Agent Hijacking)(Citation: Breach Post-mortem SSH Hijack)\n\n[SSH Hijacking](https://attack.mitre.org/techniques/T1563/001) differs from use of [SSH](https://attack.mitre.org/techniques/T1021/004) because it hijacks an existing SSH session rather than creating a new session using [Valid Accounts](https://attack.mitre.org/techniques/T1078).",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "lateral-movement"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_contributors": [
+        "Anastasios Pingios"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": true,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "Linux",
+        "macOS"
+      ],
+      "x_mitre_version": "1.1"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--10d51417-ee35-4589-b1ff-b6df1c334e8d",
+      "created": "2017-05-31T21:31:44.421000Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1133",
+          "external_id": "T1133"
+        },
+        {
+          "source_name": "Volexity Virtual Private Keylogging",
+          "description": "Adair, S. (2015, October 7). Virtual Private Keylogging: Cisco Web VPNs Leveraged for Access and Persistence. Retrieved March 20, 2017.",
+          "url": "https://www.volexity.com/blog/2015/10/07/virtual-private-keylogging-cisco-web-vpns-leveraged-for-access-and-persistence/"
+        },
+        {
+          "source_name": "MacOS VNC software for Remote Desktop",
+          "description": "Apple Support. (n.d.). Set up a computer running VNC software for Remote Desktop. Retrieved August 18, 2021.",
+          "url": "https://support.apple.com/guide/remote-desktop/set-up-a-computer-running-vnc-software-apdbed09830/mac"
+        },
+        {
+          "source_name": "Unit 42 Hildegard Malware",
+          "description": "Chen, J. et al. (2021, February 3). Hildegard: New TeamTNT Cryptojacking Malware Targeting Kubernetes. Retrieved April 5, 2021.",
+          "url": "https://unit42.paloaltonetworks.com/hildegard-malware-teamtnt/"
+        },
+        {
+          "source_name": "Russian threat actors dig in, prepare to seize on war fatigue",
+          "description": "Microsoft Threat Intelligence. (2023, December 7). Russian threat actors dig in, prepare to seize on war fatigue. Retrieved June 18, 2025.",
+          "url": "https://www.microsoft.com/en-us/security/security-insider/intelligence-reports/russian-threat-actors-dig-in-prepare-to-seize-on-war-fatigue"
+        },
+        {
+          "source_name": "The BadPilot campaign",
+          "description": "Microsoft Threat Intelligence. (2025, February 12). The BadPilot campaign: Seashell Blizzard subgroup conducts multiyear global access operation. Retrieved June 18, 2025.",
+          "url": "https://www.microsoft.com/en-us/security/blog/2025/02/12/the-badpilot-campaign-seashell-blizzard-subgroup-conducts-multiyear-global-access-operation/?ref=thestack.technology"
+        },
+        {
+          "source_name": "Trend Micro Exposed Docker Server",
+          "description": "Remillano II, A., et al. (2020, June 20). XORDDoS, Kaiji Variants Target Exposed Docker Servers. Retrieved April 5, 2021.",
+          "url": "https://www.trendmicro.com/en_us/research/20/f/xorddos-kaiji-botnet-malware-variants-target-exposed-docker-servers.html"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:48:24.982000Z",
+      "name": "External Remote Services",
+      "description": "Adversaries may leverage external-facing remote services to initially access and/or persist within a network. Remote services such as VPNs, Citrix, and other access mechanisms allow users to connect to internal enterprise network resources from external locations. There are often remote service gateways that manage connections and credential authentication for these services. Services such as [Windows Remote Management](https://attack.mitre.org/techniques/T1021/006) and [VNC](https://attack.mitre.org/techniques/T1021/005) can also be used externally.(Citation: MacOS VNC software for Remote Desktop)\n\nAccess to [Valid Accounts](https://attack.mitre.org/techniques/T1078) to use the service is often a requirement, which could be obtained through credential pharming or by obtaining the credentials from users after compromising the enterprise network.(Citation: Volexity Virtual Private Keylogging) Access to remote services may be used as a redundant or persistent access mechanism during an operation.\n\nAccess may also be gained through an exposed service that doesn’t require authentication. In containerized environments, this may include an exposed Docker API, Kubernetes API server, kubelet, or web application such as the Kubernetes dashboard.(Citation: Trend Micro Exposed Docker Server)(Citation: Unit 42 Hildegard Malware)\n\nAdversaries may also establish persistence on network by configuring a Tor hidden service on a compromised system. Adversaries may utilize the tool `ShadowLink` to facilitate the installation and configuration of the Tor hidden service. Tor hidden service is then accessible via the Tor network because `ShadowLink` sets up a .onion address on the compromised system. `ShadowLink` may be used to forward any inbound connections to RDP, allowing the adversaries to have remote access.(Citation: The BadPilot campaign) Adversaries may get `ShadowLink` to persist on a system by masquerading it as an MS Defender application.(Citation: Russian threat actors dig in, prepare to seize on war fatigue)",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "persistence"
+        },
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "initial-access"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.3.0",
+      "x_mitre_contributors": [
+        "ExtraHop",
+        "David Fiser, @anu4is, Trend Micro",
+        "Alfredo Oliveira, Trend Micro",
+        "Idan Frimark, Cisco",
+        "Rory McCune, Aqua Security",
+        "Yuval Avrahami, Palo Alto Networks",
+        "Jay Chen, Palo Alto Networks",
+        "Brad Geesaman, @bradgeesaman",
+        "Magno Logan, @magnologan, Trend Micro",
+        "Ariel Shuper, Cisco",
+        "Yossi Weizman, Azure Defender Research Team",
+        "Vishwas Manral, McAfee",
+        "Daniel Oakley",
+        "Travis Smith, Tripwire",
+        "David Tayouri",
+        "Liran Ravich, CardinalOps"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": false,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "Containers",
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "x_mitre_version": "2.5"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--8f4a33ec-8b1f-4b80-a2f6-642b2e479580",
+      "created": "2017-05-31T21:30:48.728000Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1057",
+          "external_id": "T1057"
+        },
+        {
+          "source_name": "show_processes_cisco_cmd",
+          "description": "Cisco. (2022, August 16). show processes - . Retrieved July 13, 2022.",
+          "url": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fundamentals/command/cf_command_ref/show_monitor_permit_list_through_show_process_memory.html#wp3599497760"
+        },
+        {
+          "source_name": "Crowdstrike Hypervisor Jackpotting Pt 2 2021",
+          "description": "Michael Dawson. (2021, August 30). Hypervisor Jackpotting, Part 2: eCrime Actors Increase Targeting of ESXi Servers with Ransomware. Retrieved March 26, 2025.",
+          "url": "https://www.crowdstrike.com/en-us/blog/hypervisor-jackpotting-ecrime-actors-increase-targeting-of-esxi-servers/"
+        },
+        {
+          "source_name": "US-CERT-TA18-106A",
+          "description": "US-CERT. (2018, April 20). Alert (TA18-106A) Russian State-Sponsored Cyber Actors Targeting Network Infrastructure Devices. Retrieved October 19, 2020.",
+          "url": "https://www.us-cert.gov/ncas/alerts/TA18-106A"
+        },
+        {
+          "source_name": "Sygnia ESXi Ransomware 2025",
+          "description": "Zhongyuan Hau (Aaron), Ren Jie Yow, and Yoav Mazor. (2025, January 21). ESXi Ransomware Attacks: Stealthy Persistence through. Retrieved March 27, 2025.",
+          "url": "https://www.sygnia.co/blog/esxi-ransomware-ssh-tunneling-defense-strategies/"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:49:05.839000Z",
+      "name": "Process Discovery",
+      "description": "Adversaries may attempt to get information about running processes on a system. Information obtained could be used to gain an understanding of common software/applications running on systems within the network. Administrator or otherwise elevated access may provide better process details. Adversaries may use the information from [Process Discovery](https://attack.mitre.org/techniques/T1057) during automated discovery to shape follow-on behaviors, including whether or not the adversary fully infects the target and/or attempts specific actions.\n\nIn Windows environments, adversaries could obtain details on running processes using the [Tasklist](https://attack.mitre.org/software/S0057) utility via [cmd](https://attack.mitre.org/software/S0106) or <code>Get-Process</code> via [PowerShell](https://attack.mitre.org/techniques/T1059/001). Information about processes can also be extracted from the output of [Native API](https://attack.mitre.org/techniques/T1106) calls such as <code>CreateToolhelp32Snapshot</code>. In Mac and Linux, this is accomplished with the <code>ps</code> command. Adversaries may also opt to enumerate processes via `/proc`. ESXi also supports use of the `ps` command, as well as `esxcli system process list`.(Citation: Sygnia ESXi Ransomware 2025)(Citation: Crowdstrike Hypervisor Jackpotting Pt 2 2021)\n\nOn network devices, [Network Device CLI](https://attack.mitre.org/techniques/T1059/008) commands such as `show processes` can be used to display current running processes.(Citation: US-CERT-TA18-106A)(Citation: show_processes_cisco_cmd)",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "discovery"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_contributors": [
+        "Austin Clark, @c2defense"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": false,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "ESXi",
+        "Linux",
+        "macOS",
+        "Network Devices",
+        "Windows"
+      ],
+      "x_mitre_version": "1.6"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--1c34f7aa-9341-4a48-bfab-af22e51aca6c",
+      "created": "2020-03-13T21:13:10.467000Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1074/001",
+          "external_id": "T1074.001"
+        },
+        {
+          "source_name": "Prevailion DarkWatchman 2021",
+          "description": "Smith, S., Stafford, M. (2021, December 14). DarkWatchman: A new evolution in fileless techniques. Retrieved January 10, 2022.",
+          "url": "https://web.archive.org/web/20220629230035/https://www.prevailion.com/darkwatchman-new-fileless-techniques/"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:48:28.868000Z",
+      "name": "Local Data Staging",
+      "description": "Adversaries may stage collected data in a central location or directory on the local system prior to Exfiltration. Data may be kept in separate files or combined into one file through techniques such as [Archive Collected Data](https://attack.mitre.org/techniques/T1560). Interactive command shells may be used, and common functionality within [cmd](https://attack.mitre.org/software/S0106) and bash may be used to copy data into a staging location.\n\nAdversaries may also stage collected data in various available formats/locations of a system, including local storage databases/repositories or the Windows Registry.(Citation: Prevailion DarkWatchman 2021)",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "collection"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_contributors": [
+        "Massimiliano Romano, BT Security"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": true,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "ESXi",
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "x_mitre_version": "1.2"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--deb98323-e13f-4b0c-8d94-175379069062",
+      "created": "2020-02-05T14:17:46.686000Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1027/002",
+          "external_id": "T1027.002"
+        },
+        {
+          "source_name": "Awesome Executable Packing",
+          "description": "Alexandre D'Hondt. (n.d.). Awesome Executable Packing. Retrieved March 11, 2022.",
+          "url": "https://github.com/dhondta/awesome-executable-packing"
+        },
+        {
+          "source_name": "ESET FinFisher Jan 2018",
+          "description": "Kafka, F. (2018, January). ESET's Guide to Deobfuscating and Devirtualizing FinFisher. Retrieved August 12, 2019.",
+          "url": "https://www.welivesecurity.com/wp-content/uploads/2018/01/WP-FinFisher.pdf"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:49:29.503000Z",
+      "name": "Software Packing",
+      "description": "Adversaries may perform software packing or virtual machine software protection to conceal their code. Software packing is a method of compressing or encrypting an executable. Packing an executable changes the file signature in an attempt to avoid signature-based detection. Most decompression techniques decompress the executable code in memory. Virtual machine software protection translates an executable's original code into a special format that only a special virtual machine can run. A virtual machine is then called to run this code.(Citation: ESET FinFisher Jan 2018) \n\nUtilities used to perform software packing are called packers. Example packers are MPRESS and UPX. A more comprehensive list of known packers is available, but adversaries may create their own packing techniques that do not leave the same artifacts as well-known packers to evade defenses.(Citation: Awesome Executable Packing)  ",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "defense-evasion"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_contributors": [
+        "Filip Kafka, ESET"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": true,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "x_mitre_version": "1.3"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--799ace7f-e227-4411-baa0-8868704f2a69",
+      "created": "2017-05-31T21:30:55.892000Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1070",
+          "external_id": "T1070"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:48:59.237000Z",
+      "name": "Indicator Removal",
+      "description": "Adversaries may delete or modify artifacts generated within systems to remove evidence of their presence or hinder defenses. Various artifacts may be created by an adversary or something that can be attributed to an adversary’s actions. Typically these artifacts are used as defensive indicators related to monitored events, such as strings from downloaded files, logs that are generated from user actions, and other data analyzed by defenders. Location, format, and type of artifact (such as command or login history) are often specific to each platform.\n\nRemoval of these indicators may interfere with event collection, reporting, or other processes used to detect intrusion activity. This may compromise the integrity of security solutions by causing notable events to go unreported. This activity may also impede forensic analysis and incident response, due to lack of sufficient data to determine what occurred.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "defense-evasion"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_contributors": [
+        "Brad Geesaman, @bradgeesaman",
+        "Ed Williams, Trustwave, SpiderLabs",
+        "Blake Strom, Microsoft 365 Defender"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": false,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "Containers",
+        "ESXi",
+        "Linux",
+        "macOS",
+        "Network Devices",
+        "Office Suite",
+        "Windows"
+      ],
+      "x_mitre_version": "2.4"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--8187bd2a-866f-4457-9009-86b0ddedffa3",
+      "created": "2020-02-04T13:02:11.685000Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1552/003",
+          "external_id": "T1552.003"
+        },
+        {
+          "source_name": "External to DA, the OS X Way",
+          "description": "Alex Rymdeko-Harvey, Steve Borosh. (2016, May 14). External to DA, the OS X Way. Retrieved September 12, 2024.",
+          "url": "https://www.slideshare.net/slideshow/external-to-da-the-os-x-way/62021418"
+        },
+        {
+          "source_name": "Medium",
+          "description": "Michael Koczwara. (2021, March 14). Windows privilege escalation via PowerShell History. Retrieved June 13, 2025.",
+          "url": "https://michaelkoczwara.medium.com/windows-privilege-escalation-dbb908cce8d4"
+        },
+        {
+          "source_name": "Microsoft about_History",
+          "description": "Microsoft. (2024, January 19). about_History. Retrieved June 13, 2025.",
+          "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_history?view=powershell-7.5"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:49:02.375000Z",
+      "name": "Shell History",
+      "description": "Adversaries may search the command history on compromised systems for insecurely stored credentials.\n\nOn Linux and macOS systems, shells such as Bash and Zsh keep track of the commands users type on the command-line with the \"history\" utility. Once a user logs out, the history is flushed to the user's history file. For each user, this file resides at the same location: for example, `~/.bash_history` or `~/.zsh_history`. Typically, these files keeps track of the user's last 1000 commands.\n\nOn Windows, PowerShell has both a command history that is wiped after the session ends, and one that contains commands used in all sessions and is persistent. The default location for persistent history can be found in `%userprofile%\\AppData\\Roaming\\Microsoft\\Windows\\PowerShell\\PSReadline\\ConsoleHost_history.txt`, but command history can also be accessed with `Get-History`. Command Prompt (CMD) on Windows does not have persistent history.(Citation: Microsoft about_History)(Citation: Medium)\n\nUsers often type usernames and passwords on the command-line as parameters to programs, which then get saved to this file when they log out. Adversaries can abuse this by looking through the file for potential credentials.(Citation: External to DA, the OS X Way)",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "credential-access"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.3.0",
+      "x_mitre_contributors": [
+        "Raja Singh (raja-singh-r3v-sh3ll)",
+        "Avioo360"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": true,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "x_mitre_version": "2.0"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--09c4c11e-4fa1-4f8c-8dad-3cf8e69ad119",
+      "created": "2020-02-11T18:38:22.617000Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1110/001",
+          "external_id": "T1110.001"
+        },
+        {
+          "source_name": "Trend Micro Emotet 2020",
+          "description": "Cybercrime & Digital Threat Team. (2020, February 13). Emotet Now Spreads via Wi-Fi. Retrieved February 16, 2022.",
+          "url": "https://www.trendmicro.com/vinfo/us/security/news/cybercrime-and-digital-threats/emotet-now-spreads-via-wi-fi"
+        },
+        {
+          "source_name": "Cylance Cleaver",
+          "description": "Cylance. (2014, December). Operation Cleaver. Retrieved September 14, 2017.",
+          "url": "https://web.archive.org/web/20200302085133/https://www.cylance.com/content/dam/cylance/pages/operation-cleaver/Cylance_Operation_Cleaver_Report.pdf"
+        },
+        {
+          "source_name": "US-CERT TA18-068A 2018",
+          "description": "US-CERT. (2018, March 27). TA18-068A Brute Force Attacks Conducted by Cyber Actors. Retrieved October 2, 2019.",
+          "url": "https://www.us-cert.gov/ncas/alerts/TA18-086A"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:48:21.929000Z",
+      "name": "Password Guessing",
+      "description": "Adversaries with no prior knowledge of legitimate credentials within the system or environment may guess passwords to attempt access to accounts. Without knowledge of the password for an account, an adversary may opt to systematically guess the password using a repetitive or iterative mechanism. An adversary may guess login credentials without prior knowledge of system or environment passwords during an operation by using a list of common passwords. Password guessing may or may not take into account the target's policies on password complexity or use policies that may lock accounts out after a number of failed attempts.\n\nGuessing passwords can be a risky option because it could cause numerous authentication failures and account lockouts, depending on the organization's login failure policies. (Citation: Cylance Cleaver)\n\nTypically, management services over commonly used ports are used when guessing passwords. Commonly targeted services include the following:\n\n* SSH (22/TCP)\n* Telnet (23/TCP)\n* FTP (21/TCP)\n* NetBIOS / SMB / Samba (139/TCP & 445/TCP)\n* LDAP (389/TCP)\n* Kerberos (88/TCP)\n* RDP / Terminal Services (3389/TCP)\n* HTTP/HTTP Management Services (80/TCP & 443/TCP)\n* MSSQL (1433/TCP)\n* Oracle (1521/TCP)\n* MySQL (3306/TCP)\n* VNC (5900/TCP)\n* SNMP (161/UDP and 162/TCP/UDP)\n\nIn addition to management services, adversaries may \"target single sign-on (SSO) and cloud-based applications utilizing federated authentication protocols,\" as well as externally facing email applications, such as Office 365.(Citation: US-CERT TA18-068A 2018). Further, adversaries may abuse network device interfaces (such as `wlanAPI`) to brute force accessible wifi-router(s) via wireless authentication protocols.(Citation: Trend Micro Emotet 2020)\n\nIn default environments, LDAP and Kerberos connection attempts are less likely to trigger events over SMB, which creates Windows \"logon failure\" event ID 4625.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "credential-access"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_contributors": [
+        "Microsoft Threat Intelligence Center (MSTIC)",
+        "Mohamed Kmal"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": true,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "Windows",
+        "SaaS",
+        "IaaS",
+        "Linux",
+        "macOS",
+        "Containers",
+        "Network Devices",
+        "Office Suite",
+        "Identity Provider",
+        "ESXi"
+      ],
+      "x_mitre_version": "1.7"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8",
+      "created": "2020-02-26T17:41:25.933000Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1564",
+          "external_id": "T1564"
+        },
+        {
+          "source_name": "Cybereason OSX Pirrit",
+          "description": "Amit Serper. (2016). Cybereason Lab Analysis OSX.Pirrit. Retrieved December 10, 2021.",
+          "url": "https://cdn2.hubspot.net/hubfs/3354902/Content%20PDFs/Cybereason-Lab-Analysis-OSX-Pirrit-4-6-16.pdf"
+        },
+        {
+          "source_name": "MalwareBytes ADS July 2015",
+          "description": "Arntz, P. (2015, July 22). Introduction to Alternate Data Streams. Retrieved March 21, 2018.",
+          "url": "https://blog.malwarebytes.com/101/2015/07/introduction-to-alternate-data-streams/"
+        },
+        {
+          "source_name": "Sofacy Komplex Trojan",
+          "description": "Dani Creus, Tyler Halfpop, Robert Falcone. (2016, September 26). Sofacy's 'Komplex' OS X Trojan. Retrieved July 8, 2017.",
+          "url": "https://researchcenter.paloaltonetworks.com/2016/09/unit42-sofacys-komplex-os-x-trojan/"
+        },
+        {
+          "source_name": "Sophos Ragnar May 2020",
+          "description": "SophosLabs. (2020, May 21). Ragnar Locker ransomware deploys virtual machine to dodge security. Retrieved June 29, 2020.",
+          "url": "https://news.sophos.com/en-us/2020/05/21/ragnar-locker-ransomware-deploys-virtual-machine-to-dodge-security/"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:48:31.407000Z",
+      "name": "Hide Artifacts",
+      "description": "Adversaries may attempt to hide artifacts associated with their behaviors to evade detection. Operating systems may have features to hide various artifacts, such as important system files and administrative task execution, to avoid disrupting user work environments and prevent users from changing files or features on the system. Adversaries may abuse these features to hide artifacts such as files, directories, user accounts, or other system activity to evade detection.(Citation: Sofacy Komplex Trojan)(Citation: Cybereason OSX Pirrit)(Citation: MalwareBytes ADS July 2015)\n\nAdversaries may also attempt to hide artifacts associated with malicious behavior by creating computing regions that are isolated from common security instrumentation, such as through the use of virtualization technology.(Citation: Sophos Ragnar May 2020)",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "defense-evasion"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": false,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "Linux",
+        "Office Suite",
+        "Windows",
+        "macOS",
+        "ESXi"
+      ],
+      "x_mitre_version": "1.4"
+    },
+    {
+      "modified": "2025-03-19T15:00:40.855000Z",
+      "name": "The MITRE Corporation",
+      "description": "",
+      "identity_class": "organization",
+      "type": "identity",
+      "spec_version": "2.1",
+      "id": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "created": "2017-06-01T00:00:00Z",
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "x_mitre_attack_spec_version": "3.2.0"
+    },
+    {
+      "definition": {
+        "statement": "Copyright 2015-2025, The MITRE Corporation. MITRE ATT&CK and ATT&CK are registered trademarks of The MITRE Corporation."
+      },
+      "id": "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168",
+      "type": "marking-definition",
+      "spec_version": "2.1",
+      "created": "2017-06-01T00:00:00Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "definition_type": "statement"
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--889e0b1f-2f5b-5ed5-97bd-b49539c6206a",
+      "spec_version": "2.1",
+      "created": "2026-10-21T08:51:58Z",
+      "modified": "2026-10-21T08:51:58Z",
+      "name": "file: 640c817722a4cd22251fcff100fdba167b7dfff885f36b5f64f2d59c52514180",
+      "pattern": "[file:hashes.'SHA-256' = '640c817722a4cd22251fcff100fdba167b7dfff885f36b5f64f2d59c52514180']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-27T00:00:00Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "SHA-256 file hash reported in the source CTI report. Evidence: \"| `/tmp/cache` miner | `640c817722a4cd22251fcff100fdba167b7dfff885f36b5f64f2d59c52514180` | ~1 MB | 31/75 (first seen Aug 2025) |\"",
+      "external_references": [
+        {
+          "source_name": "OHIIHO Research",
+          "url": "https://research.ohiiho.com/reports/2026-05-turf-wars-diicot-ssh-botnet/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--f3f7b962-7e72-5e41-b960-3d953b3b2373",
+      "spec_version": "2.1",
+      "created": "2026-10-21T08:51:58Z",
+      "modified": "2026-10-21T08:51:58Z",
+      "name": "file: 5d900d297bd3a299b9a1f22dfeef5fedb6192dce0f03f0494aff9c27a384fa70",
+      "pattern": "[file:hashes.'SHA-256' = '5d900d297bd3a299b9a1f22dfeef5fedb6192dce0f03f0494aff9c27a384fa70']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-27T00:00:00Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "SHA-256 file hash reported in the source CTI report. Evidence: \"| `/var/tmp/<random8>` loader | `5d900d297bd3a299b9a1f22dfeef5fedb6192dce0f03f0494aff9c27a384fa70` | 15.6 MB | 6/75 (first seen Apr 27 2026) |\"",
+      "external_references": [
+        {
+          "source_name": "OHIIHO Research",
+          "url": "https://research.ohiiho.com/reports/2026-05-turf-wars-diicot-ssh-botnet/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--22923646-5ccf-51d5-a407-5907f9946d67",
+      "spec_version": "2.1",
+      "created": "2026-10-21T08:51:58Z",
+      "modified": "2026-10-21T08:51:58Z",
+      "name": "file: 3069a2807dba34d1411de1150161047080cf630c106b6c406166a89b649f809d",
+      "pattern": "[file:hashes.'SHA-256' = '3069a2807dba34d1411de1150161047080cf630c106b6c406166a89b649f809d']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-27T00:00:00Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "SHA-256 file hash reported in the source CTI report. Evidence: \"| `/var/tmp/<random8>` payload | `3069a2807dba34d1411de1150161047080cf630c106b6c406166a89b649f809d` | 12.1 MB | not indexed |\"",
+      "external_references": [
+        {
+          "source_name": "OHIIHO Research",
+          "url": "https://research.ohiiho.com/reports/2026-05-turf-wars-diicot-ssh-botnet/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--bf40636c-1dbf-5029-8add-620d11becb5f",
+      "spec_version": "2.1",
+      "created": "2026-10-21T08:51:58Z",
+      "modified": "2026-10-21T08:51:58Z",
+      "name": "ipv4-addr: 176.65.132.24",
+      "pattern": "[ipv4-addr:value = '176.65.132.24']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-27T00:00:00Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "IPv4 address reported in the source CTI report. Evidence: \"| 176.65.132[.]24 | 3,359 | 37 | 1.10% |\"",
+      "external_references": [
+        {
+          "source_name": "OHIIHO Research",
+          "url": "https://research.ohiiho.com/reports/2026-05-turf-wars-diicot-ssh-botnet/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--a28e7b2e-f135-5504-834f-9b073d4d2712",
+      "spec_version": "2.1",
+      "created": "2026-10-21T08:51:58Z",
+      "modified": "2026-10-21T08:51:58Z",
+      "name": "ipv4-addr: 45.156.87.99",
+      "pattern": "[ipv4-addr:value = '45.156.87.99']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-27T00:00:00Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "IPv4 address reported in the source CTI report. Evidence: \"| 45.156.87[.]99 | 3,300 | 24 | 0.73% |\"",
+      "external_references": [
+        {
+          "source_name": "OHIIHO Research",
+          "url": "https://research.ohiiho.com/reports/2026-05-turf-wars-diicot-ssh-botnet/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--f5d20ebf-742d-5d57-931a-1371a5085f46",
+      "spec_version": "2.1",
+      "created": "2026-10-21T08:51:58Z",
+      "modified": "2026-10-21T08:51:58Z",
+      "name": "ipv4-addr: 45.153.34.71",
+      "pattern": "[ipv4-addr:value = '45.153.34.71']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-27T00:00:00Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "IPv4 address reported in the source CTI report. Evidence: \"| 45.153.34[.]71 | 3,173 | 35 | 1.10% |\"",
+      "external_references": [
+        {
+          "source_name": "OHIIHO Research",
+          "url": "https://research.ohiiho.com/reports/2026-05-turf-wars-diicot-ssh-botnet/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--e6577ce2-28e3-50dc-bed3-1a271d2733e7",
+      "spec_version": "2.1",
+      "created": "2026-10-21T08:51:58Z",
+      "modified": "2026-10-21T08:51:58Z",
+      "name": "ipv4-addr: 192.109.200.237",
+      "pattern": "[ipv4-addr:value = '192.109.200.237']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-27T00:00:00Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "IPv4 address reported in the source CTI report. Evidence: \"| 192.109.200[.]237 | 1,961 | 20 | 1.02% |\"",
+      "external_references": [
+        {
+          "source_name": "OHIIHO Research",
+          "url": "https://research.ohiiho.com/reports/2026-05-turf-wars-diicot-ssh-botnet/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--526f4bbc-6030-57d5-a956-8d4c606f2c1f",
+      "spec_version": "2.1",
+      "created": "2026-10-21T08:51:58Z",
+      "modified": "2026-10-21T08:51:58Z",
+      "name": "ipv4-addr: 45.156.87.253",
+      "pattern": "[ipv4-addr:value = '45.156.87.253']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-27T00:00:00Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "IPv4 address reported in the source CTI report. Evidence: \"| 45.156.87[.]253 | 1,730 | 13 | 0.75% |\"",
+      "external_references": [
+        {
+          "source_name": "OHIIHO Research",
+          "url": "https://research.ohiiho.com/reports/2026-05-turf-wars-diicot-ssh-botnet/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--994a8489-8ae4-55fd-9278-5c80b38f9723",
+      "spec_version": "2.1",
+      "created": "2026-10-21T08:51:58Z",
+      "modified": "2026-10-21T08:51:58Z",
+      "name": "ipv4-addr: 45.156.87.0/24",
+      "pattern": "[ipv4-addr:value = '45.156.87.0/24']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-27T00:00:00Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "IPv4 range reported in the source CTI report. Evidence: \"| 45.156.87[.]0/24 | VMHeaven.io | NL | 99, 204, 253, 254 |\"",
+      "external_references": [
+        {
+          "source_name": "OHIIHO Research",
+          "url": "https://research.ohiiho.com/reports/2026-05-turf-wars-diicot-ssh-botnet/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--a1c05cb7-7d5e-5773-ba42-9573329bdb6b",
+      "spec_version": "2.1",
+      "created": "2026-10-21T08:51:58Z",
+      "modified": "2026-10-21T08:51:58Z",
+      "name": "ipv4-addr: 45.153.34.0/24",
+      "pattern": "[ipv4-addr:value = '45.153.34.0/24']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-27T00:00:00Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "IPv4 range reported in the source CTI report. Evidence: \"| 45.153.34[.]0/24 | VMHeaven.io | NL | 71, 112 |\"",
+      "external_references": [
+        {
+          "source_name": "OHIIHO Research",
+          "url": "https://research.ohiiho.com/reports/2026-05-turf-wars-diicot-ssh-botnet/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--33d7278e-1a68-547b-871a-05389d108184",
+      "spec_version": "2.1",
+      "created": "2026-10-21T08:51:58Z",
+      "modified": "2026-10-21T08:51:58Z",
+      "name": "ipv4-addr: 176.65.132.0/24",
+      "pattern": "[ipv4-addr:value = '176.65.132.0/24']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-27T00:00:00Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "IPv4 range reported in the source CTI report. Evidence: \"| 176.65.132[.]0/24 | VMHeaven.io | DE | 17, 24 |\"",
+      "external_references": [
+        {
+          "source_name": "OHIIHO Research",
+          "url": "https://research.ohiiho.com/reports/2026-05-turf-wars-diicot-ssh-botnet/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--b9a5e0ba-4935-5115-8508-29d12f7c4182",
+      "spec_version": "2.1",
+      "created": "2026-10-21T08:51:58Z",
+      "modified": "2026-10-21T08:51:58Z",
+      "name": "ipv4-addr: 192.109.200.0/24",
+      "pattern": "[ipv4-addr:value = '192.109.200.0/24']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-27T00:00:00Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "IPv4 range reported in the source CTI report. Evidence: \"| 192.109.200[.]0/24 | AS51396, no inetnum org | BG/NL | 78, 237 |\"",
+      "external_references": [
+        {
+          "source_name": "OHIIHO Research",
+          "url": "https://research.ohiiho.com/reports/2026-05-turf-wars-diicot-ssh-botnet/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--061589fa-20fa-5faf-8164-0d8a853802ce",
+      "spec_version": "2.1",
+      "created": "2026-10-21T08:51:58Z",
+      "modified": "2026-10-21T08:51:58Z",
+      "name": "ipv4-addr: 176.65.139.0/24",
+      "pattern": "[ipv4-addr:value = '176.65.139.0/24']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-27T00:00:00Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "IPv4 range reported in the source CTI report. Evidence: \"| 176.65.139[.]0/24 | Storm Industries (PFCLOUD-NET) | LU | 95 |\"",
+      "external_references": [
+        {
+          "source_name": "OHIIHO Research",
+          "url": "https://research.ohiiho.com/reports/2026-05-turf-wars-diicot-ssh-botnet/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--f3d7f381-47e8-5052-96bc-ef558443cd54",
+      "spec_version": "2.1",
+      "created": "2026-10-21T08:51:58Z",
+      "modified": "2026-10-21T08:51:58Z",
+      "name": "ipv4-addr: 47.253.0.0/16",
+      "pattern": "[ipv4-addr:value = '47.253.0.0/16']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-27T00:00:00Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "IPv4 range reported in the source CTI report. Evidence: \"| 47.253.0[.]0/16 | Alibaba US Technology Co., Ltd.\"",
+      "external_references": [
+        {
+          "source_name": "OHIIHO Research",
+          "url": "https://research.ohiiho.com/reports/2026-05-turf-wars-diicot-ssh-botnet/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--a6ce59c3-5913-594c-9fa5-ec62e7982743",
+      "spec_version": "2.1",
+      "created": "2026-10-21T08:51:58Z",
+      "modified": "2026-10-21T08:51:58Z",
+      "name": "ipv4-addr: 47.253.138.43",
+      "pattern": "[ipv4-addr:value = '47.253.138.43']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-27T00:00:00Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "IPv4 address reported in the source CTI report. Evidence: \"| HKG | 47.253.138[.]43 |\"",
+      "external_references": [
+        {
+          "source_name": "OHIIHO Research",
+          "url": "https://research.ohiiho.com/reports/2026-05-turf-wars-diicot-ssh-botnet/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--7f47cb81-4df5-5889-ae24-e6136d576dae",
+      "spec_version": "2.1",
+      "created": "2026-10-21T08:51:58Z",
+      "modified": "2026-10-21T08:51:58Z",
+      "name": "ipv4-addr: 171.244.0.0/16",
+      "pattern": "[ipv4-addr:value = '171.244.0.0/16']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-27T00:00:00Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "IPv4 range reported in the source CTI report. Evidence: \"| 171.244.0[.]0/16 | ISP-hosted | — | 171.244.38[.]3 |\"",
+      "external_references": [
+        {
+          "source_name": "OHIIHO Research",
+          "url": "https://research.ohiiho.com/reports/2026-05-turf-wars-diicot-ssh-botnet/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--bba7e599-5fdb-54fe-acf9-7ef23d1d6c4d",
+      "spec_version": "2.1",
+      "created": "2026-10-21T08:51:58Z",
+      "modified": "2026-10-21T08:51:58Z",
+      "name": "ipv4-addr: 171.244.38.3",
+      "pattern": "[ipv4-addr:value = '171.244.38.3']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-27T00:00:00Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "IPv4 address reported in the source CTI report. Evidence: \"| 171.244.0[.]0/16 | ISP-hosted | — | 171.244.38[.]3 |\"",
+      "external_references": [
+        {
+          "source_name": "OHIIHO Research",
+          "url": "https://research.ohiiho.com/reports/2026-05-turf-wars-diicot-ssh-botnet/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--a63e8b12-a142-5037-ad6f-ef1c6d3cef80",
+      "spec_version": "2.1",
+      "created": "2026-10-21T08:51:58Z",
+      "modified": "2026-10-21T08:51:58Z",
+      "name": "ipv4-addr: 45.88.67.94",
+      "pattern": "[ipv4-addr:value = '45.88.67.94']",
+      "pattern_type": "stix",
+      "valid_from": "2026-04-27T00:00:00Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "description": "IPv4 address reported in the source CTI report. Evidence: \"This footprint differs from the original Diicot infrastructure (`arhivehaceru[.]com`, `45.88.67[.]94`) documented in 2024.\"",
+      "external_references": [
+        {
+          "source_name": "OHIIHO Research",
+          "url": "https://research.ohiiho.com/reports/2026-05-turf-wars-diicot-ssh-botnet/"
+        }
+      ]
+    }
+  ]
+}

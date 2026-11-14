@@ -1,0 +1,1442 @@
+{
+  "meta_form": {
+    "report_name": "Gootkit Loader Actively Targets Australian Healthcare Industry",
+    "malware": [
+      {
+        "name": "Gootkit Loader",
+        "is_family": true
+      }
+    ],
+    "threat_actors": [],
+    "campaigns": [],
+    "iocs": [
+      {
+        "value": "7c2ea97f8fff301a03f36fb6b87d08dc81e948440c87c2805b9e4622eb4e1991",
+        "belongs_to": "Gootkit Loader",
+        "evidence": "The file name libvlc.dll (sha256: 7c2ea97f8fff301a03f36fb6b87d08dc81e948440c87c2805b9e4622eb4e1991) was sideloaded by VLC Media Player and used as a module related to Cobalt Strike."
+      },
+      {
+        "value": "6d549cd0b623f5623bb80cc344f6b73962d76b70a7cbd40ca8f1d96df7cce047",
+        "belongs_to": "Gootkit Loader",
+        "evidence": "The file name Object Relations.js (sha256: 6d549cd0b623f5623bb80cc344f6b73962d76b70a7cbd40ca8f1d96df7cce047) was used in the infection chain."
+      },
+      {
+        "value": "a9d2a52e418f5cc9f6943db00a350a5588c11943898d3d6d275e1b636b3cd7c8",
+        "belongs_to": "Gootkit Loader",
+        "evidence": "The file name PSHound.ps1 (sha256: a9d2a52e418f5cc9f6943db00a350a5588c11943898d3d6d275e1b636b3cd7c8) was detected as HackTool.PS1.BloodHound.C for SharpHound and executed via Cobalt Strike."
+      },
+      {
+        "value": "57af5c9f715d5c516e1137b6d336bff7656e1b85695fff4c83fc5a78c11fdec6",
+        "belongs_to": "Gootkit Loader",
+        "evidence": "The file name soo.ps1 (sha256: 57af5c9f715d5c516e1137b6d336bff7656e1b85695fff4c83fc5a78c11fdec6) was detected as Trojan.PS1.POWLOAD.TIAOENO."
+      }
+    ],
+    "links": [
+      {
+        "source": "Gootkit Loader",
+        "relationship": "drops",
+        "target": "Cobalt Strike",
+        "evidence": "The legitimate file, msdtc.exe (which is VLC Media Player renamed) loads libvlc.dll with its function as a module related to Cobalt Strike with the DLL sideloading technique."
+      }
+    ]
+  },
+  "meta_error": "",
+  "decisions": [
+    {
+      "technique_id": "T1053.005",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Initial access: Malicious file download by SEO poisoning"
+    },
+    {
+      "technique_id": "T1608.006",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Known for using search engine optimization (SEO) poisoning for its initial access, Gootkit loader (aka Gootloader) resurfaced in a recent spate of attacks on organizations in the Australian healthcare industry."
+    },
+    {
+      "technique_id": "T1027",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Like the initial JavaScript that was executed, this newly dropped JS file is also heavily obfuscated."
+    },
+    {
+      "technique_id": "T1204.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Initial access: Malicious file download by SEO poisoning As previously reported by Red Canary, the malicious ZIP file name and the JavaScript (JS) file..."
+    },
+    {
+      "technique_id": "T1036",
+      "supported": true,
+      "used_by": "",
+      "evidence": "search engine results might be contaminated to download malicious files by SEO poisoning, and legitimate tools might perform malicious behavior because they have been abused."
+    },
+    {
+      "technique_id": "T1059.007",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Adversaries may abuse various implementations of JavaScript for execution."
+    },
+    {
+      "technique_id": "T1587.001",
+      "supported": true,
+      "used_by": "Gootkit Loader",
+      "evidence": "Malware Gootkit Loader Actively Targets Australian Healthcare Industry"
+    },
+    {
+      "technique_id": "T1588.001",
+      "supported": true,
+      "used_by": "Gootkit Loader",
+      "evidence": "Malware Gootkit Loader Actively Targets Australian Healthcare Industry"
+    },
+    {
+      "technique_id": "T1059.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1053",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Scheduled task → wscript.exe → cscript.exe→ PowerShell"
+    },
+    {
+      "technique_id": "T1036.006",
+      "supported": true,
+      "used_by": "",
+      "evidence": "We can see that the ZIP file and JS file names contained keywords separated by a space or an underscore, with five random numbers for the ZIP and three or five letters for the JS file, enclosed in parentheses and appended to the end of the file name."
+    },
+    {
+      "technique_id": "T1569",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The abuse of VLC Media Player, a legitimate product that was also used by APT10."
+    },
+    {
+      "technique_id": "T1136",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The goal of the first stage of infection is to set a scheduled task for persistence."
+    },
+    {
+      "technique_id": "T1598.003",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Upon accessing the site, the user is presented with a screen that has been made to look like a legitimate forum, as shown in Figure 3."
+    },
+    {
+      "technique_id": "T1562.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": "Legitimate tools themselves might be difficult to detect, but traditional antivirus software can detect the files containing malicious code, while extended detection and response (EDR) or human incident response can mitigate the impact by spotting it."
+    },
+    {
+      "technique_id": "T1102",
+      "supported": true,
+      "used_by": "",
+      "evidence": "A process launched from a scheduled task runs a PowerShell script and retrieves files for subsequent engagement from the server that abused WordPress on the legitimate site."
+    },
+    {
+      "technique_id": "T1592.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "VLC Media Player is one of the most popular pieces of software with over 3.5 billion downloads for Windows alone."
+    },
+    {
+      "technique_id": "T1055.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The legitimate file, msdtc.exe (which is VLC Media Player renamed) loads libvlc.dll with its function as a module related to Cobalt Strike with the DLL sideloading technique."
+    },
+    {
+      "technique_id": "T1001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The second anonymous function uses numbers, lowercase letters (from a to z), and uppercase letters (from A to Z) for obfuscation, with a few numbers and no readable words."
+    },
+    {
+      "technique_id": "T1574.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "msdtc.exe (renamed “VLC Media Player” and a legitimate file) loads libvlc.dll with its function as a module related to Cobalt Strike with the DLL sideloading technique."
+    },
+    {
+      "technique_id": "T1027.010",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Like the initial JavaScript that was executed, this newly dropped JS file is also heavily obfuscated."
+    },
+    {
+      "technique_id": "T1584.006",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Sites that direct users to download malicious files due to SEO poisoning look like legitimate WordPress sites that have been compromised and abused."
+    },
+    {
+      "technique_id": "T1027.013",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The second anonymous function uses numbers, lowercase letters (from a to z), and uppercase letters (from A to Z) for obfuscation, with a few numbers and no readable words."
+    },
+    {
+      "technique_id": "T1204.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Users are led to access the link so that the malicious ZIP file can be downloaded."
+    },
+    {
+      "technique_id": "T1055",
+      "supported": true,
+      "used_by": "",
+      "evidence": "We took a closer look at the processes, particularly dllhost.exe and wabmig.exe, and found that they were spawned from the abused VLC Media Player that became the host to malicious code execution through process injection and then became a beacon for Cobalt Strike and its subsequent activities."
+    },
+    {
+      "technique_id": "T1518.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": "The samples we examined targeted the keywords “hospital”, “health”, “medical”, and “enterprise agreement”, paired with Australian city names."
+    },
+    {
+      "technique_id": "T1055.012",
+      "supported": false,
+      "used_by": "",
+      "evidence": "The process has top-level domains for various countries and has the file name xmlrpc.php directly under it. It appears to have 10 URLs per script, all of which are potential destinations."
+    },
+    {
+      "technique_id": "T1027.015",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1059.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Scheduled task → wscript.exe → cscript.exe→ PowerShell."
+    },
+    {
+      "technique_id": "T1036.005",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The malware authors sideloaded the following malicious DLL to abuse VLC Media Player and manipulated it as a part of Cobalt Strike: · msdtc.exe (renamed “VLC..."
+    },
+    {
+      "technique_id": "T1027.009",
+      "supported": true,
+      "used_by": "",
+      "evidence": "· msdtc.exe (renamed “VLC Media Player” and a legitimate file)"
+    },
+    {
+      "technique_id": "T1046",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1083",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The samples we examined targeted the keywords “hospital”, “health”, “medical”, and “enterprise agreement”, paired with Australian city names."
+    },
+    {
+      "technique_id": "T1016",
+      "supported": false,
+      "used_by": "",
+      "evidence": "Upon accessing the site, the user is presented with a screen that has been made to look like a legitimate forum, as shown in Figure 3."
+    },
+    {
+      "technique_id": "T1113",
+      "supported": false,
+      "used_by": "",
+      "evidence": "The process has top-level domains for various countries and has the file name xmlrpc.php directly under it."
+    },
+    {
+      "technique_id": "T1553.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "msdtc.exe acts as a part of Cobalt Strike while still being a valid signed and legitimate executable program."
+    },
+    {
+      "technique_id": "T1588.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1140",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The second anonymous function uses numbers, lowercase letters (from a to z), and uppercase letters (from A to Z) for obfuscation, with a few numbers and no readable words."
+    },
+    {
+      "technique_id": "T1057",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The process injection of the wabmig.exe tool is also another noteworthy technique in this operation."
+    },
+    {
+      "technique_id": "T1135",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Port 445: Remote network share SMB."
+    },
+    {
+      "technique_id": "T1584.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": "The abuse of VLC Media Player, a widely used legitimate tool, is another key feature of this attack."
+    },
+    {
+      "technique_id": "T1558.003",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The file krb.txt was created by one of the injected processes that contains Kerberos hashes for several accounts."
+    },
+    {
+      "technique_id": "T1550.003",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The file krb.txt was created by one of the injected processes that contains Kerberos hashes for several accounts."
+    },
+    {
+      "technique_id": "T1027.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": "Obfuscation methods used in the samples also show features of Gootkit loader's current activities, which will help security teams to detect this threat."
+    },
+    {
+      "technique_id": "T1608.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Our monitoring of Gootkit loader activity that uses SEO poisoning has revealed that the malicious actors behind it are actively implementing their..."
+    },
+    {
+      "technique_id": "T1071.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Adversaries may communicate using application layer protocols associated with web traffic to avoid detection/network filtering by blending in with existing traffic."
+    },
+    {
+      "technique_id": "T1584.004",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Email, endpoint, server, cloud workload, and network sources are correlated for stronger detection and greater insight into the source and spread of complex..."
+    },
+    {
+      "technique_id": "T1036.004",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The name of the target organization can be found in the names of the scheduled task that was created."
+    },
+    {
+      "technique_id": "T1003",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Given that we did not see any dumping activity in the process telemetry, the dumping process transpired in the memory; it did not introduce a new tool or an..."
+    },
+    {
+      "technique_id": "T1583.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "To this day, we continue to see a strong correlation between the word “agreement” and targeted medical domains in specific regions (confined to Australia in..."
+    }
+  ],
+  "validated": {
+    "report_name": "Gootkit Loader Actively Targets Australian Healthcare Industry",
+    "malware": [
+      {
+        "name": "Gootkit Loader",
+        "is_family": true
+      }
+    ],
+    "threat_actors": [],
+    "campaigns": [],
+    "iocs": [
+      {
+        "path": "file:hashes.'SHA-256'",
+        "value": "7c2ea97f8fff301a03f36fb6b87d08dc81e948440c87c2805b9e4622eb4e1991",
+        "belongs_to": "Gootkit Loader",
+        "evidence": "| libvlc.dll | 7c2ea97f8fff301a03f36fb6b87d08dc81e948440c87c2805b9e4622eb4e1991 | Trojan.Win64.COBEACON.SWG |"
+      },
+      {
+        "path": "file:hashes.'SHA-256'",
+        "value": "6d549cd0b623f5623bb80cc344f6b73962d76b70a7cbd40ca8f1d96df7cce047",
+        "belongs_to": "Gootkit Loader",
+        "evidence": "| Object Relations.js | 6d549cd0b623f5623bb80cc344f6b73962d76b70a7cbd40ca8f1d96df7cce047 | Tro |"
+      },
+      {
+        "path": "file:hashes.'SHA-256'",
+        "value": "a9d2a52e418f5cc9f6943db00a350a5588c11943898d3d6d275e1b636b3cd7c8",
+        "belongs_to": "Gootkit Loader",
+        "evidence": "| PSHound.ps1 | a9d2a52e418f5cc9f6943db00a350a5588c11943898d3d6d275e1b636b3cd7c8 | HackTool.PS1.BloodHound.C |"
+      },
+      {
+        "path": "file:hashes.'SHA-256'",
+        "value": "57af5c9f715d5c516e1137b6d336bff7656e1b85695fff4c83fc5a78c11fdec6",
+        "belongs_to": "Gootkit Loader",
+        "evidence": "| so.ps1 | 57af5c9f715d5c516e1137b6d336bff7656e1b85695fff4c83fc5a78c11fdec6 | Trojan.PS1.POWLOAD.TIAOENO |"
+      },
+      {
+        "path": "ipv4-addr:value",
+        "value": "193.106.191.187",
+        "belongs_to": "Gootkit Loader",
+        "evidence": "The result shows that C&C for this Cobalt Strike was 193[.]106[.]191[.]187 and spawns to dllhost.exe."
+      }
+    ],
+    "links": [],
+    "techniques": [
+      {
+        "technique_id": "T1053.005",
+        "name": "Scheduled Task",
+        "used_by": "",
+        "evidence": "Initial access: Malicious file download by SEO poisoning",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1608.006",
+        "name": "SEO Poisoning",
+        "used_by": "",
+        "evidence": "search engine optimization (SEO) poisoning for its initial access, Gootkit loader (aka Gootloader) resurfaced in a recent spate of attacks",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1027",
+        "name": "Obfuscated Files or Information",
+        "used_by": "",
+        "evidence": "Like the initial JavaScript that was executed, this newly dropped JS file is also heavily obfuscated.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1036",
+        "name": "Masquerading",
+        "used_by": "",
+        "evidence": "engine results might be contaminated to download malicious files by SEO poisoning, and legitimate tools might perform malicious behavior because",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1053",
+        "name": "Scheduled Task/Job",
+        "used_by": "",
+        "evidence": "Scheduled task → wscript.exe → cscript.exe→ PowerShell",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1136",
+        "name": "Create Account",
+        "used_by": "",
+        "evidence": "The goal of the first stage of infection is to set a scheduled task for persistence.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1598.003",
+        "name": "Spearphishing Link",
+        "used_by": "",
+        "evidence": "accessing the site, the user is presented with a screen that has been made to look like a legitimate forum,",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1592.002",
+        "name": "Software",
+        "used_by": "",
+        "evidence": "VLC Media Player is one of the most popular pieces of software with over 3.5 billion downloads for Windows alone.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1055.001",
+        "name": "Dynamic-link Library Injection",
+        "used_by": "",
+        "evidence": "This type of DLL sideloading is usually performed by a code-signed process loading an unsigned, unknown DLL.",
+        "evidence_status": "rag_fallback",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1001",
+        "name": "Data Obfuscation",
+        "used_by": "",
+        "evidence": "second anonymous function uses numbers, lowercase letters (from a to z), and uppercase letters (from A to Z) for obfuscation,",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1574.001",
+        "name": "DLL",
+        "used_by": "",
+        "evidence": "loads libvlc.dll with its function as a module related to Cobalt Strike with the DLL sideloading technique.",
+        "evidence_status": "model_window",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1027.010",
+        "name": "Command Obfuscation",
+        "used_by": "",
+        "evidence": "Like the initial JavaScript that was executed, this newly dropped JS file is also heavily obfuscated.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1027.013",
+        "name": "Encrypted/Encoded File",
+        "used_by": "",
+        "evidence": "The second anonymous function uses numbers, lowercase letters (from a to z), and uppercase letters (from A to Z) for",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1204.001",
+        "name": "Malicious Link",
+        "used_by": "",
+        "evidence": "Users are led to access the link so that the malicious ZIP file can be downloaded.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1055",
+        "name": "Process Injection",
+        "used_by": "",
+        "evidence": "the processes, particularly dllhost.exe and wabmig.exe, and found that they were spawned from the abused VLC Media Player that became",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1059.001",
+        "name": "PowerShell",
+        "used_by": "",
+        "evidence": "Scheduled task → wscript.exe → cscript.exe→ PowerShell.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1036.005",
+        "name": "Match Legitimate Resource Name or Location",
+        "used_by": "",
+        "evidence": "authors sideloaded the following malicious DLL to abuse VLC Media Player and manipulated it as a part of Cobalt Strike:",
+        "evidence_status": "model_window",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1027.009",
+        "name": "Embedded Payloads",
+        "used_by": "",
+        "evidence": "· msdtc.exe (renamed “VLC Media Player” and a legitimate file)",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1140",
+        "name": "Deobfuscate/Decode Files or Information",
+        "used_by": "",
+        "evidence": "The second anonymous function uses numbers, lowercase letters (from a to z), and uppercase letters (from A to Z) for",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1057",
+        "name": "Process Discovery",
+        "used_by": "",
+        "evidence": "The process injection of the wabmig.exe tool is also another noteworthy technique in this operation.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1135",
+        "name": "Network Share Discovery",
+        "used_by": "",
+        "evidence": "Port 445: Remote network share SMB.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1558.003",
+        "name": "Kerberoasting",
+        "used_by": "",
+        "evidence": "The file krb.txt was created by one of the injected processes that contains Kerberos hashes for several accounts.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1550.003",
+        "name": "Pass the Ticket",
+        "used_by": "",
+        "evidence": "The file krb.txt was created by one of the injected processes that contains Kerberos hashes for several accounts.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1071.001",
+        "name": "Web Protocols",
+        "used_by": "",
+        "evidence": "https://ntumatches [.]",
+        "evidence_status": "rag_fallback",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1036.004",
+        "name": "Masquerade Task or Service",
+        "used_by": "",
+        "evidence": "The name of the target organization can be found in the names of the scheduled task that was created.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1003",
+        "name": "OS Credential Dumping",
+        "used_by": "",
+        "evidence": "dumping activity in the process telemetry, the dumping process transpired in the memory; it did not introduce a new tool",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      }
+    ],
+    "source": {},
+    "dates": {}
+  },
+  "rejections": [
+    {
+      "kind": "links",
+      "item": "{\"source\": \"Gootkit Loader\", \"relationship\": \"drops\", \"target\": \"Cobalt Strike\", \"evidence\": \"The legitimate file, msdtc.exe (which is VLC Media Player renamed) loads libvlc.dll with its function as a",
+      "reason": "link endpoint missing, unknown, or identical"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1204.002\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"Initial access: Malicious file download by SEO poisoning As previously reported by Red Canary, the malicious ZIP file name and the JavaScript (",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1059.007\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"Adversaries may abuse various implementations of JavaScript for execution.\"}",
+      "reason": "evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1587.001\", \"supported\": true, \"used_by\": \"Gootkit Loader\", \"evidence\": \"Malware Gootkit Loader Actively Targets Australian Healthcare Industry\"}",
+      "reason": "T1587.001 requires evidence of developing or acquiring the capability; naming or using malware/tools is insufficient"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1588.001\", \"supported\": true, \"used_by\": \"Gootkit Loader\", \"evidence\": \"Malware Gootkit Loader Actively Targets Australian Healthcare Industry\"}",
+      "reason": "T1588.001 requires evidence of developing or acquiring the capability; naming or using malware/tools is insufficient"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1036.006\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"We can see that the ZIP file and JS file names contained keywords separated by a space or an underscore, with five random numbers for the ZIP a",
+      "reason": "T1036.006 applies only to Linux, macOS; the report only describes Windows"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1569\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"The abuse of VLC Media Player, a legitimate product that was also used by APT10.\"}",
+      "reason": "evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1102\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"A process launched from a scheduled task runs a PowerShell script and retrieves files for subsequent engagement from the server that abused WordPre",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1584.006\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"Sites that direct users to download malicious files due to SEO poisoning look like legitimate WordPress sites that have been compromised and ab",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1083\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"The samples we examined targeted the keywords “hospital”, “health”, “medical”, and “enterprise agreement”, paired with Australian city names.\"}",
+      "reason": "T1083 (File and Directory Discovery) requires evidence naming its defining mechanism"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1553.002\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"msdtc.exe acts as a part of Cobalt Strike while still being a valid signed and legitimate executable program.\"}",
+      "reason": "evidence does not contain the literal utility/interpreter required by T1553.002 (Code Signing)"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1608.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"Our monitoring of Gootkit loader activity that uses SEO poisoning has revealed that the malicious actors behind it are actively implementing th",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1584.004\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"Email, endpoint, server, cloud workload, and network sources are correlated for stronger detection and greater insight into the source and spre",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1583.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"To this day, we continue to see a strong correlation between the word “agreement” and targeted medical domains in specific regions (confined to",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    }
+  ],
+  "adjustments": [
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"7c2ea97f8fff301a03f36fb6b87d08dc81e948440c87c2805b9e4622eb4e1991\", \"belongs_to\": \"Gootkit Loader\", \"evidence\": \"The file name libvlc.dll (sha256: 7c2ea97f8fff301a03f36fb6b87d08dc81e948440c8",
+      "action": "IOC kept; evidence normalized from report"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"7c2ea97f8fff301a03f36fb6b87d08dc81e948440c87c2805b9e4622eb4e1991\", \"belongs_to\": \"Gootkit Loader\", \"evidence\": \"The file name libvlc.dll (sha256: 7c2ea97f8fff301a03f36fb6b87d08dc81e948440c8",
+      "action": "IOC kept; ungrounded belongs_to removed"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"6d549cd0b623f5623bb80cc344f6b73962d76b70a7cbd40ca8f1d96df7cce047\", \"belongs_to\": \"Gootkit Loader\", \"evidence\": \"The file name Object Relations.js (sha256: 6d549cd0b623f5623bb80cc344f6b73962",
+      "action": "IOC kept; evidence normalized from report"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"6d549cd0b623f5623bb80cc344f6b73962d76b70a7cbd40ca8f1d96df7cce047\", \"belongs_to\": \"Gootkit Loader\", \"evidence\": \"The file name Object Relations.js (sha256: 6d549cd0b623f5623bb80cc344f6b73962",
+      "action": "IOC kept; ungrounded belongs_to removed"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"a9d2a52e418f5cc9f6943db00a350a5588c11943898d3d6d275e1b636b3cd7c8\", \"belongs_to\": \"Gootkit Loader\", \"evidence\": \"The file name PSHound.ps1 (sha256: a9d2a52e418f5cc9f6943db00a350a5588c1194389",
+      "action": "IOC kept; evidence normalized from report"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"a9d2a52e418f5cc9f6943db00a350a5588c11943898d3d6d275e1b636b3cd7c8\", \"belongs_to\": \"Gootkit Loader\", \"evidence\": \"The file name PSHound.ps1 (sha256: a9d2a52e418f5cc9f6943db00a350a5588c1194389",
+      "action": "IOC kept; ungrounded belongs_to removed"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"57af5c9f715d5c516e1137b6d336bff7656e1b85695fff4c83fc5a78c11fdec6\", \"belongs_to\": \"Gootkit Loader\", \"evidence\": \"The file name soo.ps1 (sha256: 57af5c9f715d5c516e1137b6d336bff7656e1b85695fff",
+      "action": "IOC kept; evidence normalized from report"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"57af5c9f715d5c516e1137b6d336bff7656e1b85695fff4c83fc5a78c11fdec6\", \"belongs_to\": \"Gootkit Loader\", \"evidence\": \"The file name soo.ps1 (sha256: 57af5c9f715d5c516e1137b6d336bff7656e1b85695fff",
+      "action": "IOC kept; ungrounded belongs_to removed"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"193.106.191.187\"}",
+      "action": "IOC added: the report presents it as an IoC (IoC table / C&C context) but the model omitted it"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"7c2ea97f8fff301a03f36fb6b87d08dc81e948440c87c2805b9e4622eb4e1991\"}",
+      "action": "IOC linked to Gootkit Loader: the report names a single malware"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"6d549cd0b623f5623bb80cc344f6b73962d76b70a7cbd40ca8f1d96df7cce047\"}",
+      "action": "IOC linked to Gootkit Loader: the report names a single malware"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"a9d2a52e418f5cc9f6943db00a350a5588c11943898d3d6d275e1b636b3cd7c8\"}",
+      "action": "IOC linked to Gootkit Loader: the report names a single malware"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"57af5c9f715d5c516e1137b6d336bff7656e1b85695fff4c83fc5a78c11fdec6\"}",
+      "action": "IOC linked to Gootkit Loader: the report names a single malware"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"193.106.191.187\"}",
+      "action": "IOC linked to Gootkit Loader: the report names a single malware"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1608.006\", \"original_evidence_words\": 30}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1036\", \"original_evidence_words\": 25}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1036.006\", \"original_evidence_words\": 48}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1598.003\", \"original_evidence_words\": 26}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1055.001\", \"model_evidence\": \"The legitimate file, msdtc.exe (which is VLC Media Player renamed) loads libvlc.dll with its function as a module related to Cobalt Strike with the DLL sideloading technique.\"}",
+      "action": "technique kept; non-verbatim model evidence replaced with this candidate's exact grounded retrieval_evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1001\", \"original_evidence_words\": 29}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1574.001\", \"model_evidence\": \"msdtc.exe (renamed “VLC Media Player” and a legitimate file) loads libvlc.dll with its function as a module related to Cobalt Strike with the DLL sideloading technique.\"}",
+      "action": "technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1027.013\", \"original_evidence_words\": 29}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1055\", \"original_evidence_words\": 47}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1036.005\", \"model_evidence\": \"The malware authors sideloaded the following malicious DLL to abuse VLC Media Player and manipulated it as a part of Cobalt Strike: · msdtc.exe (renamed “VLC...\"}",
+      "action": "technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1140\", \"original_evidence_words\": 29}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1071.001\", \"model_evidence\": \"Adversaries may communicate using application layer protocols associated with web traffic to avoid detection/network filtering by blending in with existing traffic.\"}",
+      "action": "technique kept; non-verbatim model evidence replaced with this candidate's exact grounded retrieval_evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1003\", \"original_evidence_words\": 29}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    }
+  ],
+  "candidates": 50,
+  "candidate_details": {
+    "T1053.005": {
+      "name": "Scheduled Task",
+      "definition": "Adversaries may abuse the Windows Task Scheduler to perform task scheduling for initial or recurring execution of malicious code. There are multiple ways to access the Task Scheduler in Windows.",
+      "retrieval_evidence": "Scheduled task → wscript.exe → cscript.exe→ PowerShell.",
+      "via": "both",
+      "matched_chunk": 29,
+      "matched_field": "name",
+      "similarity": 0.998,
+      "report_passages": []
+    },
+    "T1608.006": {
+      "name": "SEO Poisoning",
+      "definition": "Adversaries may poison mechanisms that influence search engine optimization (SEO) to further lure staged capabilities towards potential victims.",
+      "retrieval_evidence": "Known for using search engine optimization (SEO) poisoning for its initial access, Gootkit loader (aka Gootloader) resurfaced in a recent spate of attacks on...",
+      "via": "direct",
+      "matched_chunk": 2,
+      "matched_field": "name",
+      "similarity": 0.997,
+      "report_passages": []
+    },
+    "T1027": {
+      "name": "Obfuscated Files or Information",
+      "definition": "Adversaries may attempt to make an executable or file difficult to discover or analyze by encrypting, encoding, or otherwise obfuscating its contents on the system or in transit.",
+      "retrieval_evidence": "Like the initial JavaScript that was executed, this newly dropped JS file is also heavily obfuscated.",
+      "via": "both",
+      "matched_chunk": 26,
+      "matched_field": "description",
+      "similarity": 0.995,
+      "report_passages": []
+    },
+    "T1204.002": {
+      "name": "Malicious File",
+      "definition": "An adversary may rely upon a user opening a malicious file in order to gain execution. Users may be subjected to social engineering to get them to open a file that will lead to code execution.",
+      "retrieval_evidence": "...analysis Initial access: Malicious file download by SEO poisoning As previously reported by Red Canary, the malicious ZIP file name and the JavaScript (JS) file...",
+      "via": "both",
+      "matched_chunk": 12,
+      "matched_field": "name",
+      "similarity": 0.991,
+      "report_passages": []
+    },
+    "T1036": {
+      "name": "Masquerading",
+      "definition": "Adversaries may attempt to manipulate features of their artifacts to make them appear legitimate or benign to users and/or security tools.",
+      "retrieval_evidence": "...results might be contaminated to download malicious files by SEO poisoning, and legitimate tools might perform malicious behavior because they have been abused.",
+      "via": "direct",
+      "matched_chunk": 47,
+      "matched_field": "description",
+      "similarity": 0.991,
+      "report_passages": []
+    },
+    "T1059.007": {
+      "name": "JavaScript",
+      "definition": "Adversaries may abuse various implementations of JavaScript for execution.",
+      "retrieval_evidence": "Here is the execution chain of the script:",
+      "via": "both",
+      "matched_chunk": 28,
+      "matched_field": "tactics",
+      "similarity": 0.975,
+      "report_passages": []
+    },
+    "T1587.001": {
+      "name": "Malware",
+      "definition": "Adversaries may develop malware and malware components that can be used during targeting.",
+      "retrieval_evidence": "Malware Gootkit Loader Actively Targets Australian Healthcare Industry: We analyzed the infection routine used in recent Gootkit loader attacks on the...",
+      "via": "both",
+      "matched_chunk": 1,
+      "matched_field": "name",
+      "similarity": 0.887,
+      "report_passages": []
+    },
+    "T1588.001": {
+      "name": "Malware",
+      "definition": "Adversaries may buy, steal, or download malware that can be used during targeting. Malicious software can include payloads, droppers, post-compromise tools, backdoors, packers, and C2 protocols.",
+      "retrieval_evidence": "Malware Gootkit Loader Actively Targets Australian Healthcare Industry: We analyzed the infection routine used in recent Gootkit loader attacks on the...",
+      "via": "both",
+      "matched_chunk": 1,
+      "matched_field": "name",
+      "similarity": 0.887,
+      "report_passages": []
+    },
+    "T1059.002": {
+      "name": "AppleScript",
+      "definition": "Adversaries may abuse AppleScript for execution. AppleScript is a macOS scripting language designed to control applications and parts of the OS via inter-application messages called AppleEvents.",
+      "retrieval_evidence": "Here is the execution chain of the script:",
+      "via": "direct",
+      "matched_chunk": 28,
+      "matched_field": "tactics",
+      "similarity": 0.852,
+      "report_passages": []
+    },
+    "T1053": {
+      "name": "Scheduled Task/Job",
+      "definition": "Adversaries may abuse task scheduling functionality to facilitate initial or recurring execution of malicious code.",
+      "retrieval_evidence": "Scheduled task → wscript.exe → cscript.exe→ PowerShell.",
+      "via": "direct",
+      "matched_chunk": 29,
+      "matched_field": "name",
+      "similarity": 0.816,
+      "report_passages": []
+    },
+    "T1036.006": {
+      "name": "Space after Filename",
+      "definition": "Adversaries can hide a program's true filetype by changing the extension of a file.",
+      "retrieval_evidence": "We can see that the ZIP file and JS file names contained keywords separated by a space or an underscore, with five random numbers for the ZIP and three or five...",
+      "via": "direct",
+      "matched_chunk": 15,
+      "matched_field": "name",
+      "similarity": 0.735,
+      "report_passages": []
+    },
+    "T1569": {
+      "name": "System Services",
+      "definition": "Adversaries may abuse system services or daemons to execute commands or programs. Adversaries can execute malicious content by interacting with or creating services either locally or remotely.",
+      "retrieval_evidence": "For security teams: When adversaries abuse a legitimate tool, the techniques they use can vary, but the malicious code must be prepared, loaded, and run.",
+      "via": "direct",
+      "matched_chunk": 52,
+      "matched_field": "description",
+      "similarity": 0.68,
+      "report_passages": []
+    },
+    "T1136": {
+      "name": "Create Account",
+      "definition": "Adversaries may create an account to maintain access to victim systems.",
+      "retrieval_evidence": "First stage of infection: Setting a scheduled task for persistence The goal of the first stage of infection is to set a scheduled task for persistence.",
+      "via": "direct",
+      "matched_chunk": 24,
+      "matched_field": "tactics",
+      "similarity": 0.674,
+      "report_passages": []
+    },
+    "T1598.003": {
+      "name": "Spearphishing Link",
+      "definition": "Adversaries may send spearphishing messages with a malicious link to elicit sensitive information that can be used during targeting.",
+      "retrieval_evidence": "...the URL of a contaminated search result, and once they access the counterfeit forum screen, they find that it displays SEO content when they access the same URL...",
+      "via": "direct",
+      "matched_chunk": 20,
+      "matched_field": "description",
+      "similarity": 0.661,
+      "report_passages": []
+    },
+    "T1562.001": {
+      "name": "Disable or Modify Tools",
+      "definition": "Adversaries may modify and/or disable security tools to avoid possible detection of their malware/tools and activities.",
+      "retrieval_evidence": "For security teams: When adversaries abuse a legitimate tool, the techniques they use can vary, but the malicious code must be prepared, loaded, and run.",
+      "via": "direct",
+      "matched_chunk": 52,
+      "matched_field": "description",
+      "similarity": 0.637,
+      "report_passages": []
+    },
+    "T1102": {
+      "name": "Web Service",
+      "definition": "Adversaries may use an existing, legitimate external Web service as a means for relaying data to/from a compromised system.",
+      "retrieval_evidence": "net/xmlrpc.php.",
+      "via": "direct",
+      "matched_chunk": 68,
+      "matched_field": "name",
+      "similarity": 0.591,
+      "report_passages": []
+    },
+    "T1592.002": {
+      "name": "Software",
+      "definition": "Adversaries may gather information about the victim's host software that can be used during targeting.",
+      "retrieval_evidence": "VLC Media Player is one of the most popular pieces of software with over 3.5 billion downloads for Windows alone.",
+      "via": "direct",
+      "matched_chunk": 9,
+      "matched_field": "name",
+      "similarity": 0.586,
+      "report_passages": []
+    },
+    "T1055.001": {
+      "name": "Dynamic-link Library Injection",
+      "definition": "Adversaries may inject dynamic-link libraries (DLLs) into processes in order to evade process-based defenses as well as possibly elevate privileges.",
+      "retrieval_evidence": "This type of DLL sideloading is usually performed by a code-signed process loading an unsigned, unknown DLL.",
+      "via": "both",
+      "matched_chunk": 54,
+      "matched_field": "description",
+      "similarity": 0.551,
+      "report_passages": []
+    },
+    "T1001": {
+      "name": "Data Obfuscation",
+      "definition": "Adversaries may obfuscate command and control traffic to make it more difficult to detect.",
+      "retrieval_evidence": "The third anonymous function uses mainly lowercase letters (from a to z) and uppercase letters (from A to Z) for obfuscation.",
+      "via": "direct",
+      "matched_chunk": 23,
+      "matched_field": "name",
+      "similarity": 0.533,
+      "report_passages": []
+    },
+    "T1574.001": {
+      "name": "DLL",
+      "definition": "Adversaries may abuse dynamic-link library files (DLLs) in order to achieve persistence, escalate privileges, and evade defenses.",
+      "retrieval_evidence": "...following malicious DLL to abuse VLC Media Player and manipulated it as a part of Cobalt Strike: · msdtc.exe (renamed “VLC Media Player” and a legitimate file).",
+      "via": "relationship",
+      "matched_chunk": 10,
+      "matched_field": "relationship.description",
+      "similarity": 1.0,
+      "report_passages": []
+    },
+    "T1027.010": {
+      "name": "Command Obfuscation",
+      "definition": "Adversaries may obfuscate content during command execution to impede detection.",
+      "retrieval_evidence": "Like the initial JavaScript that was executed, this newly dropped JS file is also heavily obfuscated.",
+      "via": "relationship",
+      "matched_chunk": 26,
+      "matched_field": "relationship.description",
+      "similarity": 1.0,
+      "report_passages": []
+    },
+    "T1584.006": {
+      "name": "Web Services",
+      "definition": "Adversaries may compromise access to third-party web services that can be used during targeting.",
+      "retrieval_evidence": "Evasion: Sites that direct users to download malicious files due to SEO poisoning look like legitimate WordPress sites that have been compromised and abused.",
+      "via": "relationship",
+      "matched_chunk": 18,
+      "matched_field": "relationship.description",
+      "similarity": 0.999,
+      "report_passages": []
+    },
+    "T1027.013": {
+      "name": "Encrypted/Encoded File",
+      "definition": "Adversaries may encrypt or encode files to obfuscate strings, bytes, and other specific patterns to impede detection.",
+      "retrieval_evidence": "Users are led to access the link so that the malicious ZIP file can be downloaded.",
+      "via": "relationship",
+      "matched_chunk": 14,
+      "matched_field": "relationship.description",
+      "similarity": 0.998,
+      "report_passages": []
+    },
+    "T1204.001": {
+      "name": "Malicious Link",
+      "definition": "An adversary may rely upon a user clicking a malicious link in order to gain execution. Users may be subjected to social engineering to get them to click on a link that will lead to code execution.",
+      "retrieval_evidence": "Users are led to access the link so that the malicious ZIP file can be downloaded.",
+      "via": "relationship",
+      "matched_chunk": 14,
+      "matched_field": "relationship.description",
+      "similarity": 0.997,
+      "report_passages": []
+    },
+    "T1055": {
+      "name": "Process Injection",
+      "definition": "Adversaries may inject code into processes in order to evade process-based defenses as well as possibly elevate privileges.",
+      "retrieval_evidence": "...the processes, particularly dllhost.exe and wabmig.exe, and found that they were spawned from the abused VLC Media Player that became the host to malicious code...",
+      "via": "relationship",
+      "matched_chunk": 38,
+      "matched_field": "relationship.description",
+      "similarity": 0.997,
+      "report_passages": []
+    },
+    "T1518.001": {
+      "name": "Security Software Discovery",
+      "definition": "Adversaries may attempt to get a listing of security software, configurations, defensive tools, and sensors that are installed on a system or in a cloud environment.",
+      "retrieval_evidence": "Legitimate tools themselves might be difficult to detect, but traditional antivirus software can detect the files containing malicious code, while extended...",
+      "via": "relationship",
+      "matched_chunk": 53,
+      "matched_field": "relationship.description",
+      "similarity": 0.997,
+      "report_passages": []
+    },
+    "T1055.012": {
+      "name": "Process Hollowing",
+      "definition": "Adversaries may inject malicious code into suspended and hollowed processes in order to evade process-based defenses.",
+      "retrieval_evidence": "...spawned from the abused VLC Media Player that became the host to malicious code execution through process injection and then became a beacon for Cobalt Strike...",
+      "via": "relationship",
+      "matched_chunk": 38,
+      "matched_field": "relationship.description",
+      "similarity": 0.997,
+      "report_passages": []
+    },
+    "T1027.015": {
+      "name": "Compression",
+      "definition": "Adversaries may use compression to obfuscate their payloads or files.",
+      "retrieval_evidence": "After the user downloads the malicious ZIP file and the JS inside it is executed, a scheduled task is created and executed in the flow as shown in Figure 4.",
+      "via": "relationship",
+      "matched_chunk": 25,
+      "matched_field": "relationship.description",
+      "similarity": 0.996,
+      "report_passages": []
+    },
+    "T1059.001": {
+      "name": "PowerShell",
+      "definition": "Adversaries may abuse PowerShell commands and scripts for execution. PowerShell is a powerful interactive command-line interface and scripting environment included in the Windows operating system.",
+      "retrieval_evidence": "Scheduled task → wscript.exe → cscript.exe→ PowerShell.",
+      "via": "relationship",
+      "matched_chunk": 29,
+      "matched_field": "relationship.description",
+      "similarity": 0.996,
+      "report_passages": []
+    },
+    "T1036.005": {
+      "name": "Match Legitimate Resource Name or Location",
+      "definition": "Adversaries may match or approximate the name or location of legitimate files, Registry keys, or other resources when naming/placing them.",
+      "retrieval_evidence": "The malware authors sideloaded the following malicious DLL to abuse VLC Media Player and manipulated it as a part of Cobalt Strike: · msdtc.exe (renamed “VLC...",
+      "via": "relationship",
+      "matched_chunk": 10,
+      "matched_field": "relationship.description",
+      "similarity": 0.994,
+      "report_passages": []
+    },
+    "T1027.009": {
+      "name": "Embedded Payloads",
+      "definition": "Adversaries may embed payloads within other files to conceal malicious content from defenses.",
+      "retrieval_evidence": "...following malicious DLL to abuse VLC Media Player and manipulated it as a part of Cobalt Strike: · msdtc.exe (renamed “VLC Media Player” and a legitimate file).",
+      "via": "relationship",
+      "matched_chunk": 10,
+      "matched_field": "relationship.description",
+      "similarity": 0.991,
+      "report_passages": []
+    },
+    "T1046": {
+      "name": "Network Service Discovery",
+      "definition": "Adversaries may attempt to get a listing of services running on remote hosts and local network infrastructure devices, including those that may be vulnerable to remote software exploitation.",
+      "retrieval_evidence": "Security recommendations For targeted industries: As noted in this blog, Gootkit loader is currently targeting the Australian healthcare industry in addition to...",
+      "via": "relationship",
+      "matched_chunk": 50,
+      "matched_field": "relationship.description",
+      "similarity": 0.986,
+      "report_passages": []
+    },
+    "T1083": {
+      "name": "File and Directory Discovery",
+      "definition": "Adversaries may enumerate files and directories or may search in specific locations of a host or network share for certain information within a file system.",
+      "retrieval_evidence": "...analysis Initial access: Malicious file download by SEO poisoning As previously reported by Red Canary, the malicious ZIP file name and the JavaScript (JS) file...",
+      "via": "relationship",
+      "matched_chunk": 12,
+      "matched_field": "relationship.description",
+      "similarity": 0.984,
+      "report_passages": []
+    },
+    "T1016": {
+      "name": "System Network Configuration Discovery",
+      "definition": "Adversaries may look for details about the network configuration and settings, such as IP and/or MAC addresses, of systems they access or through information discovery of remote systems.",
+      "retrieval_evidence": "Security recommendations For targeted industries: As noted in this blog, Gootkit loader is currently targeting the Australian healthcare industry in addition to...",
+      "via": "relationship",
+      "matched_chunk": 50,
+      "matched_field": "relationship.description",
+      "similarity": 0.981,
+      "report_passages": []
+    },
+    "T1113": {
+      "name": "Screen Capture",
+      "definition": "Adversaries may attempt to take screen captures of the desktop to gather information over the course of an operation.",
+      "retrieval_evidence": "...the targeted legal sector and the Australian healthcare industry that their search results might be poisoned and training them by showing them the screenshots...",
+      "via": "relationship",
+      "matched_chunk": 51,
+      "matched_field": "relationship.description",
+      "similarity": 0.979,
+      "report_passages": []
+    },
+    "T1553.002": {
+      "name": "Code Signing",
+      "definition": "Adversaries may create, acquire, or steal code signing materials to sign their malware or tools.",
+      "retrieval_evidence": "From this point onward, msdtc.exe acts as a part of Cobalt Strike while still being a valid signed and legitimate executable program.",
+      "via": "relationship",
+      "matched_chunk": 36,
+      "matched_field": "relationship.description",
+      "similarity": 0.972,
+      "report_passages": []
+    },
+    "T1588.002": {
+      "name": "Tool",
+      "definition": "Adversaries may buy, steal, or download software tools that can be used during targeting. Tools can be open or closed source, free or commercial.",
+      "retrieval_evidence": "PSHound.ps1: Detected as HackTool.PS1.BloodHound.C for SharpHound and executed via Cobalt Strike.",
+      "via": "relationship",
+      "matched_chunk": 40,
+      "matched_field": "relationship.description",
+      "similarity": 0.97,
+      "report_passages": []
+    },
+    "T1140": {
+      "name": "Deobfuscate/Decode Files or Information",
+      "definition": "Adversaries may use Obfuscated Files or Information to hide artifacts of an intrusion from analysis.",
+      "retrieval_evidence": "Figure 8 shows a part of the malicious JS file.",
+      "via": "relationship",
+      "matched_chunk": 22,
+      "matched_field": "relationship.description",
+      "similarity": 0.948,
+      "report_passages": []
+    },
+    "T1057": {
+      "name": "Process Discovery",
+      "definition": "Adversaries may attempt to get information about running processes on a system.",
+      "retrieval_evidence": "The process injection of the wabmig.exe tool is also another noteworthy technique in this operation.",
+      "via": "relationship",
+      "matched_chunk": 55,
+      "matched_field": "relationship.description",
+      "similarity": 0.947,
+      "report_passages": []
+    },
+    "T1135": {
+      "name": "Network Share Discovery",
+      "definition": "Adversaries may look for folders and drives shared on remote systems as a means of identifying sources of information to gather as a precursor for Collection and to identify potential systems of...",
+      "retrieval_evidence": "Port 445: Remote network share SMB.",
+      "via": "relationship",
+      "matched_chunk": 41,
+      "matched_field": "relationship.description",
+      "similarity": 0.939,
+      "report_passages": []
+    },
+    "T1584.001": {
+      "name": "Domains",
+      "definition": "Adversaries may hijack domains and/or subdomains that can be used during targeting.",
+      "retrieval_evidence": "Abuse of VLC Media Player: The abuse of VLC Media Player, a widely used legitimate tool, is another key feature of this attack.",
+      "via": "relationship",
+      "matched_chunk": 8,
+      "matched_field": "relationship.description",
+      "similarity": 0.939,
+      "report_passages": []
+    },
+    "T1558.003": {
+      "name": "Kerberoasting",
+      "definition": "Adversaries may abuse a valid Kerberos ticket-granting ticket (TGT) or sniff network traffic to obtain a ticket-granting service (TGS) ticket that may be vulnerable to Brute Force.",
+      "retrieval_evidence": "Credential access The file krb.txt was created by one of the injected processes that contains Kerberos hashes for several accounts.",
+      "via": "relationship",
+      "matched_chunk": 42,
+      "matched_field": "relationship.description",
+      "similarity": 0.938,
+      "report_passages": []
+    },
+    "T1550.003": {
+      "name": "Pass the Ticket",
+      "definition": "Adversaries may “pass the ticket” using stolen Kerberos tickets to move laterally within an environment, bypassing normal system access controls.",
+      "retrieval_evidence": "Credential access The file krb.txt was created by one of the injected processes that contains Kerberos hashes for several accounts.",
+      "via": "relationship",
+      "matched_chunk": 42,
+      "matched_field": "relationship.description",
+      "similarity": 0.913,
+      "report_passages": []
+    },
+    "T1027.002": {
+      "name": "Software Packing",
+      "definition": "Adversaries may perform software packing or virtual machine software protection to conceal their code. Software packing is a method of compressing or encrypting an executable.",
+      "retrieval_evidence": "The obfuscation methods used in the samples also show features of Gootkit loader's current activities, which will help security teams to detect this threat.",
+      "via": "relationship",
+      "matched_chunk": 21,
+      "matched_field": "relationship.description",
+      "similarity": 0.883,
+      "report_passages": []
+    },
+    "T1608.001": {
+      "name": "Upload Malware",
+      "definition": "Adversaries may upload malware to third-party or adversary controlled infrastructure to make it accessible during targeting.",
+      "retrieval_evidence": "Conclusion: Our monitoring of Gootkit loader activity that uses SEO poisoning has revealed that the malicious actors behind it are actively implementing their...",
+      "via": "relationship",
+      "matched_chunk": 44,
+      "matched_field": "relationship.description",
+      "similarity": 0.872,
+      "report_passages": []
+    },
+    "T1071.001": {
+      "name": "Web Protocols",
+      "definition": "Adversaries may communicate using application layer protocols associated with web traffic to avoid detection/network filtering by blending in with existing traffic.",
+      "retrieval_evidence": "https://ntumatches [.]",
+      "via": "relationship",
+      "matched_chunk": 81,
+      "matched_field": "relationship.description",
+      "similarity": 0.862,
+      "report_passages": []
+    },
+    "T1584.004": {
+      "name": "Server",
+      "definition": "Adversaries may compromise third-party servers that can be used during targeting. Use of servers allows an adversary to stage, launch, and execute an operation.",
+      "retrieval_evidence": "Email, endpoint, server, cloud workload, and network sources are correlated for stronger detection and greater insight into the source and spread of complex...",
+      "via": "relationship",
+      "matched_chunk": 63,
+      "matched_field": "relationship.description",
+      "similarity": 0.859,
+      "report_passages": []
+    },
+    "T1036.004": {
+      "name": "Masquerade Task or Service",
+      "definition": "Adversaries may attempt to manipulate the name of a task or service to make it appear legitimate or benign.",
+      "retrieval_evidence": "The name of the target organization can be found in the names of the scheduled task that was created.",
+      "via": "relationship",
+      "matched_chunk": 16,
+      "matched_field": "relationship.description",
+      "similarity": 0.851,
+      "report_passages": []
+    },
+    "T1003": {
+      "name": "OS Credential Dumping",
+      "definition": "Adversaries may attempt to dump credentials to obtain account login and credential material, normally in the form of a hash or a clear text password.",
+      "retrieval_evidence": "Given that we did not see any dumping activity in the process telemetry, the dumping process transpired in the memory; it did not introduce a new tool or an...",
+      "via": "relationship",
+      "matched_chunk": 43,
+      "matched_field": "relationship.description",
+      "similarity": 0.846,
+      "report_passages": []
+    },
+    "T1583.001": {
+      "name": "Domains",
+      "definition": "Adversaries may acquire domains that can be used during targeting. Domain names are the human readable names used to represent one or more IP addresses.",
+      "retrieval_evidence": "To this day, we continue to see a strong correlation between the word “agreement” and targeted medical domains in specific regions (confined to Australia in...",
+      "via": "relationship",
+      "matched_chunk": 17,
+      "matched_field": "relationship.description",
+      "similarity": 0.833,
+      "report_passages": []
+    }
+  },
+  "raw_supported": 39,
+  "accepted_supported": 26,
+  "batch_stats": {
+    "batch_size": 5,
+    "batch_count": 10,
+    "batches": [
+      {
+        "batch": 1,
+        "candidate_ids": [
+          "T1053.005",
+          "T1608.006",
+          "T1027",
+          "T1204.002",
+          "T1036"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 2,
+        "candidate_ids": [
+          "T1059.007",
+          "T1587.001",
+          "T1588.001",
+          "T1059.002",
+          "T1053"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 3,
+        "candidate_ids": [
+          "T1036.006",
+          "T1569",
+          "T1136",
+          "T1598.003",
+          "T1562.001"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 4,
+        "candidate_ids": [
+          "T1102",
+          "T1592.002",
+          "T1055.001",
+          "T1001",
+          "T1574.001"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 5,
+        "candidate_ids": [
+          "T1027.010",
+          "T1584.006",
+          "T1027.013",
+          "T1204.001",
+          "T1055"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 6,
+        "candidate_ids": [
+          "T1518.001",
+          "T1055.012",
+          "T1027.015",
+          "T1059.001",
+          "T1036.005"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 7,
+        "candidate_ids": [
+          "T1027.009",
+          "T1046",
+          "T1083",
+          "T1016",
+          "T1113"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 8,
+        "candidate_ids": [
+          "T1553.002",
+          "T1588.002",
+          "T1140",
+          "T1057",
+          "T1135"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 9,
+        "candidate_ids": [
+          "T1584.001",
+          "T1558.003",
+          "T1550.003",
+          "T1027.002",
+          "T1608.001"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 10,
+        "candidate_ids": [
+          "T1071.001",
+          "T1584.004",
+          "T1036.004",
+          "T1003",
+          "T1583.001"
+        ],
+        "attempts": 1,
+        "issues": []
+      }
+    ]
+  }
+}

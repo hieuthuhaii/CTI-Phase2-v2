@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1547.009",
+      "evidence": "Once RustyBuer is dropped, it establishes persistence by using a shortcut (.LNK) file which runs at startup.",
+      "shows": "establishes persistence by using a shortcut file which runs at startup",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1566.001",
+      "evidence": "The campaigns generally used DHL-themed phishing emails to distribute malicious Word or Excel documents.",
+      "shows": "send spearphishing emails with a malicious attachment in an attempt to gain access to victim systems",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1036",
+      "evidence": "The emails purported to be from DHL Support. They contained a link to a malicious Microsoft Word or Excel document download that used macros to drop the new malware variant.",
+      "shows": "attempt to manipulate features of their artifacts to make them appear legitimate or benign to users and/or security tools",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1566.002",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1105",
+      "evidence": "RustyBuer and the original Buer loader have been observed as a first-stage loader for additional payloads including Cobalt Strike and multiple ransomware... ",
+      "shows": "transfer tools or other files from an external system into a compromised environment",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

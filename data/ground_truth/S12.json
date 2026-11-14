@@ -1,0 +1,110 @@
+{
+  "report_id": "S12",
+  "source_file": "sample_loader/BazarLoader Adds Compromised Installers, ISO to Arrival and Delivery Vectors.txt",
+  "title": "BazarLoader via compromised installers and ISO files (Trend Micro)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "Short report; trojanized VLC/TeamViewer installers, ISO with LNK + DLL, injection into Edge.",
+  "strict_gt": [
+    {
+      "technique_id": "T1204.002",
+      "name": "User Execution: Malicious File",
+      "evidence": [
+        {
+          "text": "As the installers load, it drops and executes a BazarLoader executable.",
+          "source_lines": [
+            5
+          ]
+        },
+        {
+          "text": "The LNK file uses a folder icon to deceive the user into double clicking the icon, enabling the file to run the enclosed BazarLoader DLL file.",
+          "source_lines": [
+            8
+          ]
+        }
+      ],
+      "reason": "User runs installer / LNK."
+    },
+    {
+      "technique_id": "T1036",
+      "name": "Masquerading",
+      "evidence": [
+        {
+          "text": "The LNK file uses a folder icon to deceive the user into double clicking the icon",
+          "source_lines": [
+            8
+          ]
+        }
+      ],
+      "reason": "LNK disguised as folder."
+    },
+    {
+      "technique_id": "T1055",
+      "name": "Process Injection",
+      "evidence": [
+        {
+          "text": "injects a copy of itself into a new suspended MS Edge process",
+          "source_lines": [
+            6
+          ]
+        },
+        {
+          "text": "then proceeds to spawn a suspended MS Edge process to inject itself into it",
+          "source_lines": [
+            9
+          ]
+        }
+      ],
+      "reason": "Injection into Edge."
+    },
+    {
+      "technique_id": "T1218.011",
+      "name": "System Binary Proxy Execution: Rundll32",
+      "evidence": [
+        {
+          "text": "Rundll32.exe loads the malicious DLL and communicates with the C&C server",
+          "source_lines": [
+            9
+          ]
+        }
+      ],
+      "reason": "rundll32 runs the DLL."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1195.002",
+      "name": "Supply Chain Compromise: Compromise Software Supply Chain",
+      "evidence": [
+        {
+          "text": "we found compromised versions of VLC and TeamViewer packages bundled with BazarLoader",
+          "source_lines": [
+            4
+          ]
+        }
+      ],
+      "reason": "Trojanized installers; delivery not identified."
+    },
+    {
+      "technique_id": "T1055.012",
+      "name": "Process Injection: Process Hollowing",
+      "evidence": [
+        {
+          "text": "injects a copy of itself into a new suspended MS Edge process",
+          "source_lines": [
+            6
+          ]
+        }
+      ],
+      "reason": "Suspended process; hollowing not stated."
+    }
+  ]
+}

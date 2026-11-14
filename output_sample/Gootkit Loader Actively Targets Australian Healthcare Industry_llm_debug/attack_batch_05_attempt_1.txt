@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1027.010",
+      "evidence": "Like the initial JavaScript that was executed, this newly dropped JS file is also heavily obfuscated.",
+      "shows": "Obfuscation of content during command execution",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1584.006",
+      "evidence": "Sites that direct users to download malicious files due to SEO poisoning look like legitimate WordPress sites that have been compromised and abused.",
+      "shows": "Compromise access to third-party web services",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1027.013",
+      "evidence": "The second anonymous function uses numbers, lowercase letters (from a to z), and uppercase letters (from A to Z) for obfuscation, with a few numbers and no readable words.",
+      "shows": "Encryption or encoding of strings, bytes, and other specific patterns",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1204.001",
+      "evidence": "Users are led to access the link so that the malicious ZIP file can be downloaded.",
+      "shows": "Reliance on a user clicking a malicious link",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1055",
+      "evidence": "We took a closer look at the processes, particularly dllhost.exe and wabmig.exe, and found that they were spawned from the abused VLC Media Player that became the host to malicious code execution through process injection and then became a beacon for Cobalt Strike and its subsequent activities.",
+      "shows": "Injection of code into processes",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

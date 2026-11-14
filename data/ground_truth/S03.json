@@ -1,0 +1,280 @@
+{
+  "report_id": "S03",
+  "source_file": "sample_loader/Hunting for A New Stealthy Universal Rootkit Loader.txt",
+  "title": "WHQL-signed universal rootkit loader (Trend Micro)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "Kernel rootkit report: signed driver, DGA C2, in-memory driver loading, registry storage, Defender tampering, traffic redirection.",
+  "strict_gt": [
+    {
+      "technique_id": "T1014",
+      "name": "Rootkit",
+      "evidence": [
+        {
+          "text": "this turned out to be a novel piece of a signed rootkit",
+          "source_lines": [
+            1
+          ]
+        }
+      ],
+      "reason": "Kernel rootkit."
+    },
+    {
+      "technique_id": "T1553.002",
+      "name": "Subvert Trust Controls: Code Signing",
+      "evidence": [
+        {
+          "text": "abusing WHQL to have a valid signature on a malicious driver",
+          "source_lines": [
+            8
+          ]
+        }
+      ],
+      "reason": "Malicious driver signed via WHQL."
+    },
+    {
+      "technique_id": "T1027.002",
+      "name": "Obfuscated Files or Information: Software Packing",
+      "evidence": [
+        {
+          "text": "some samples obfuscated with VMProtect",
+          "source_lines": [
+            24
+          ]
+        }
+      ],
+      "reason": "VMProtect-protected samples."
+    },
+    {
+      "technique_id": "T1112",
+      "name": "Modify Registry",
+      "evidence": [
+        {
+          "text": "the driver disables the User Account Control (UAC) and Secure Desktop mode by editing the registry",
+          "source_lines": [
+            27
+          ]
+        }
+      ],
+      "reason": "Registry modification."
+    },
+    {
+      "technique_id": "T1568.002",
+      "name": "Dynamic Resolution: Domain Generation Algorithms",
+      "evidence": [
+        {
+          "text": "It uses a Domain Generating Algorithm (DGA) algorithm to generate different domains",
+          "source_lines": [
+            30
+          ]
+        }
+      ],
+      "reason": "DGA."
+    },
+    {
+      "technique_id": "T1008",
+      "name": "Fallback Channels",
+      "evidence": [
+        {
+          "text": "If it fails to resolve an address, it connects directly to fallout IPs that are hard coded inside the driver.",
+          "source_lines": [
+            30
+          ]
+        }
+      ],
+      "reason": "Fallback IPs."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "The first-stage driver connects to C&C sever to download second-stage driver",
+          "source_lines": [
+            43
+          ]
+        }
+      ],
+      "reason": "Downloads plug-ins."
+    },
+    {
+      "technique_id": "T1140",
+      "name": "Deobfuscate/Decode Files or Information",
+      "evidence": [
+        {
+          "text": "It decodes and decrypts the received data",
+          "source_lines": [
+            33
+          ]
+        }
+      ],
+      "reason": "Decodes/decrypts received plug-ins."
+    },
+    {
+      "technique_id": "T1620",
+      "name": "Reflective Code Loading",
+      "evidence": [
+        {
+          "text": "It loads the received kernel drivers to the memory directly without writing it to the disk",
+          "source_lines": [
+            34
+          ]
+        }
+      ],
+      "reason": "Loads drivers from memory."
+    },
+    {
+      "technique_id": "T1027.011",
+      "name": "Obfuscated Files or Information: Fileless Storage",
+      "evidence": [
+        {
+          "text": "writes them to registry path “\\Registry\\Machine\\Software\\PtMyMem”",
+          "source_lines": [
+            39
+          ]
+        }
+      ],
+      "reason": "Driver stored in the registry."
+    },
+    {
+      "technique_id": "T1070.004",
+      "name": "Indicator Removal: File Deletion",
+      "evidence": [
+        {
+          "text": "After that, it deletes the file “C:\\WINDOWS\\System32\\drivers\\687ae09e.sys” from the disk",
+          "source_lines": [
+            39
+          ]
+        }
+      ],
+      "reason": "Deletes the driver file."
+    },
+    {
+      "technique_id": "T1543.003",
+      "name": "Create or Modify System Process: Windows Service",
+      "evidence": [
+        {
+          "text": "it creates a service with the name “BaohuName” that will run when the system starts again",
+          "source_lines": [
+            41
+          ]
+        }
+      ],
+      "reason": "Service for persistence."
+    },
+    {
+      "technique_id": "T1562.001",
+      "name": "Impair Defenses: Disable or Modify Tools",
+      "evidence": [
+        {
+          "text": "The main objective of this driver is to stop Windows Defender software.",
+          "source_lines": [
+            49
+          ]
+        }
+      ],
+      "reason": "Disables Defender."
+    },
+    {
+      "technique_id": "T1546.012",
+      "name": "Event Triggered Execution: Image File Execution Options Injection",
+      "evidence": [
+        {
+          "text": "adds an entry for all Windows Defender processes in the “Image File Execution Options” registry",
+          "source_lines": [
+            50
+          ]
+        }
+      ],
+      "reason": "IFEO entries."
+    },
+    {
+      "technique_id": "T1557",
+      "name": "Adversary-in-the-Middle",
+      "evidence": [
+        {
+          "text": "redirecting web browsing traffic to a remote proxy machine",
+          "source_lines": [
+            52
+          ]
+        }
+      ],
+      "reason": "Victim traffic redirected through attacker proxy."
+    },
+    {
+      "technique_id": "T1553.004",
+      "name": "Subvert Trust Controls: Install Root Certificate",
+      "evidence": [
+        {
+          "text": "they both have the capability to install a custom root certificate to redirect HTTPS traffic",
+          "source_lines": [
+            91
+          ]
+        }
+      ],
+      "reason": "Installs root certificate."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1548.002",
+      "name": "Abuse Elevation Control Mechanism: Bypass User Account Control",
+      "evidence": [
+        {
+          "text": "disables the User Account Control (UAC) and Secure Desktop mode",
+          "source_lines": [
+            27
+          ]
+        }
+      ],
+      "reason": "UAC disabled; bypass not described."
+    },
+    {
+      "technique_id": "T1095",
+      "name": "Non-Application Layer Protocol",
+      "evidence": [
+        {
+          "text": "creates a TCP socket for communication",
+          "source_lines": [
+            30
+          ]
+        }
+      ],
+      "reason": "Raw TCP from kernel; protocol not detailed."
+    },
+    {
+      "technique_id": "T1185",
+      "name": "Browser Session Hijacking",
+      "evidence": [
+        {
+          "text": "it injects a JavaScript inside the browser that, based on the URL, might redirect it to another server",
+          "source_lines": [
+            53
+          ]
+        }
+      ],
+      "reason": "Browser script injection for redirection."
+    },
+    {
+      "technique_id": "T1195.002",
+      "name": "Supply Chain Compromise: Compromise Software Supply Chain",
+      "evidence": [
+        {
+          "text": "One of the suspected entry points for these infections was a trojanized Chinese game",
+          "source_lines": [
+            93
+          ]
+        }
+      ],
+      "reason": "Suspected only."
+    }
+  ]
+}

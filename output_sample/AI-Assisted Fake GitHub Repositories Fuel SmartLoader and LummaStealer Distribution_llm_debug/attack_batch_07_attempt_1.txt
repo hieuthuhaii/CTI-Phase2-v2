@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1059.003",
+      "evidence": "cmd /c copy /bc..\ntemp.xls + ..\n",
+      "shows": "execution of commands through the Windows command shell",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1027.010",
+      "evidence": "obfuscated Lua scripts that execute harmful payloads upon extraction",
+      "shows": "obfuscation of content during command execution",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1027",
+      "evidence": "obfuscated Lua scripts that execute harmful payloads upon extraction",
+      "shows": "obfuscation of content during command execution",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1027.015",
+      "evidence": "obfuscated Lua scripts that execute harmful payloads upon extraction",
+      "shows": "compression of content during command execution",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1204.001",
+      "evidence": "primary goal of these repositories is to lure users into unknowingly downloading ZIP files that contain the SmartLoader payload",
+      "shows": "reliance on a user clicking a malicious link",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

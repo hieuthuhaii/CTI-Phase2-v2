@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1110.001",
+      "evidence": "pairs cycled match the standard top-100 SSH brute-force wordlists circulated in commodity-bot ecosystems (no targeting indicators observed; the same lists hit...",
+      "shows": "Adversaries guess passwords to attempt access to accounts",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1016",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1071",
+      "evidence": "Observed patterns: ```text contains: chattr -iae + /var/tmp/.update-logs contains: chattr -iae + ~/.ssh/authorized_keys contains: rm -rf + /dev/shm/rete...",
+      "shows": "Adversaries may communicate using OSI application layer protocols to avoid detection/network filtering by blending in with existing traffic",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1564",
+      "evidence": "contains: chattr -iae + /var/tmp/.update-logs contains: chattr -iae + ~/.ssh/authorized_keys contains: rm -rf + /dev/shm/rete...",
+      "shows": "Adversaries may attempt to hide artifacts associated with their behaviors to evade detection",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1574.001",
+      "evidence": "The third binary in the loader/payload pair (`3069a28...`) has not been indexed in any public malware database as of the report date; it may represent a variant...",
+      "shows": "Adversaries may abuse dynamic-link library files (DLLs) in order to achieve persistence, escalate privileges, and evade defenses",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

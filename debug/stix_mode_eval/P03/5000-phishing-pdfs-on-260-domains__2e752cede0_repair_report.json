@@ -1,0 +1,53 @@
+{
+  "valid": false,
+  "repaired": false,
+  "used_llm": false,
+  "llm_attempts": 0,
+  "actions": [],
+  "warnings": [
+    "Deterministic repair was insufficient. LLM repair was not enabled."
+  ],
+  "validation": {
+    "valid": false,
+    "file": null,
+    "allow_custom": true,
+    "schema_valid": true,
+    "integrity_valid": true,
+    "project_rules_valid": true,
+    "stix2_valid": false,
+    "patterns_valid": true,
+    "object_count": 1,
+    "indicator_count": 0,
+    "relationship_count": 0,
+    "errors": [
+      {
+        "layer": "stix2-library",
+        "severity": "error",
+        "message": "InvalidValueError: Invalid value for Bundle 'objects': No values for required properties for Report: (object_refs).",
+        "path": "$",
+        "code": "STIX2_PARSE"
+      }
+    ],
+    "warnings": []
+  },
+  "bundle": {
+    "type": "bundle",
+    "id": "bundle--ef32be11-3173-5514-8015-a99271409244",
+    "spec_version": "2.1",
+    "objects": [
+      {
+        "type": "report",
+        "id": "report--6f752d0f-0e40-5f2a-9ba7-9ba3ca979e98",
+        "spec_version": "2.1",
+        "created": "2026-11-03T18:30:42Z",
+        "modified": "2026-11-03T18:30:42Z",
+        "published": "2026-11-03T18:30:42Z",
+        "report_types": [
+          "threat-report"
+        ],
+        "object_refs": [],
+        "name": "CTI Threat Report"
+      }
+    ]
+  }
+}

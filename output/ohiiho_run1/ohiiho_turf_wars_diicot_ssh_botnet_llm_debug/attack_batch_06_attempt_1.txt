@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1552.003",
+      "evidence": "history -c; rm -rf .bash_history ~/.bash_history",
+      "shows": "clears shell history",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1027.005",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1070.004",
+      "evidence": "rm -rf + /dev/shm/rete*",
+      "shows": "deletes files",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1553.002",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1588.002",
+      "evidence": "/tmp/cache, 5d900d297bd3a299b9a1f22dfeef5fedb6192dce0f03f0494aff9c27a384fa70, 3069a2807dba34d1411de1150161047080cf630c106b6c406166a89b649f809d",
+      "shows": "deploys malware",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1656",
+      "evidence": "The first campaign – named Campaign Trio – took place between February and March 2025 by mimicking i4tools, Youdao, and DeepSeek",
+      "shows": "brand impersonation",
+      "supported": true,
+      "used_by": "Dragon Breath"
+    },
+    {
+      "technique_id": "T1489",
+      "evidence": "RONINGLOADER tries to elevate its privileges by using the runas command and scans a list of running processes",
+      "shows": "elevate privileges using runas command",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1583.001",
+      "evidence": "the first campaign – named Campaign Trio – took place between February and March 2025 by mimicking i4tools, Youdao, and DeepSeek across over 2,000 domains",
+      "shows": "acquire domains",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1584.001",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1218.010",
+      "evidence": "The end goal of the loader is to inject a rogue DLL into \"regsvr32.exe\"",
+      "shows": "abuse Regsvr32.exe to proxy execution of malicious code",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

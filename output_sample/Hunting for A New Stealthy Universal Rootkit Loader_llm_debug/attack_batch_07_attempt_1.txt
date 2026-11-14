@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1543.002",
+      "evidence": "The shutdown routine will read itself from registry, write itself back to disk, and creates a service that starts the next time the system reboots.",
+      "shows": "Systemd Service",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1548.002",
+      "evidence": "Then, the driver disables the User Account Control (UAC) and Secure Desktop mode by editing the registry and initializes Winsock Kernel (WSK) objects for initiating a network activity with the C&C server (Figure 13).",
+      "shows": "Bypass User Account Control",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1057",
+      "evidence": "Then, the driver checks whether the binary compilation is a debug build or a release, as shown in Figure 12.",
+      "shows": "Process Discovery",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1529",
+      "evidence": "The shutdown routine will read itself from registry, write itself back to disk, and creates a service that starts the next time the system reboots.",
+      "shows": "System Shutdown/Reboot",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1489",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    }
+  ]
+}

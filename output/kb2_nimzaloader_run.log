@@ -1,0 +1,802 @@
+
+============================================================================
+CTI PHASE-2 NORMALIZATION / VALIDATION / REPAIR PIPELINE
+============================================================================
+Reports           : 1
+Output            : H:\CTI-Phase2-v2\output
+Schema            : H:\CTI-Phase2-v2\schemas\stix_lite_schema.json
+ATT&CK            : H:\CTI-Phase2-v2\enterprise-attack-18.1.json
+Profile           : final (rag=multigran, reranker=BAAI/bge-reranker-base)
+RAG top_k         : 3
+stix2 mode        : thesis-compatible allow_custom=True
+Repair            : deterministic only
+
+============================================================================
+PROCESSING: kb2_nimzaloader.txt
+============================================================================
+
+[1] Loading CTI report...
+[OK] Characters: 10425
+
+[2] Extracting entities...
+{
+  "domains": [
+    "www.proofpoint.com",
+    "centralbancshares.com",
+    "gariloy.com",
+    "liqui-technik.com"
+  ],
+  "ips": [],
+  "urls": [
+    "https://www.proofpoint.com/uk/blog/threat-insight/nimzaloader-ta800s-new-initial-access-malware",
+    "https://centralbancshares.com",
+    "https://gariloy.com",
+    "https://liqui-technik.com",
+    "http://liqui-technik.com/about/disassociation/better-known"
+  ],
+  "hashes": {
+    "md5": [],
+    "sha1": [],
+    "sha256": [
+      "540c91d46a1aa2bb306f9cc15b93bdab6c4784047d64b95561cf2759368d3d1d",
+      "e8cbd40fda2500cd496b55df43402d8ed077b8cd965701a205c17f2b0389fce1",
+      "52bbe09c7150ea66269c71bac8d0237fb0e6b0cae4ca63ab19807c310d6a1a0b"
+    ]
+  },
+  "registry_keys": [],
+  "file_names": [
+    "cmd.exe",
+    "powershell.exe"
+  ],
+  "defanged_forms": {
+    "centralbancshares.com": [
+      "centralbancshares\\.com"
+    ],
+    "gariloy.com": [
+      "gariloy\\.com"
+    ],
+    "liqui-technik.com": [
+      "liqui-technik\\.com"
+    ],
+    "https://centralbancshares.com": [
+      "hxxps://centralbancshares\\.com"
+    ],
+    "https://gariloy.com": [
+      "hxxps://gariloy\\.com"
+    ],
+    "https://liqui-technik.com": [
+      "hxxps://liqui-technik\\.com"
+    ],
+    "http://liqui-technik.com/about/disassociation/better-known": [
+      "hxxp://liqui-technik\\.com/about/disassociation/better-known"
+    ]
+  }
+}
+
+[3] Retrieving MITRE ATT&CK context (top_k=3)...
+[RAG] Loading embedding model...
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 2453.20it/s]
+[RAG] Loading Chroma DB...
+[RAG] Loading original MITRE ATT&CK objects...
+[RAG] Ready.
+[RERANK] Loading cross-encoder: BAAI/bge-reranker-base
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:   8%|▊         | 16/201 [00:00<00:01, 135.65it/s]Loading weights:  15%|█▍        | 30/201 [00:00<00:01, 123.17it/s]Loading weights:  22%|██▏       | 44/201 [00:00<00:01, 128.08it/s]Loading weights:  30%|██▉       | 60/201 [00:00<00:01, 134.94it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 431.24it/s]
+
+========== RAG CONTEXT ==========
+[RAG GROUNDING RULES]
+ATT&CK entries below are retrieval CANDIDATES; similarity is not evidence.
+Create an attack-pattern only if the ORIGINAL CTI REPORT itself shows the behaviour. Never create threat actors, malware, tools or campaigns from this context.
+via=direct: the report text matched the technique's own definition. via=relationship: it matched an ATT&CK procedure example that uses the technique (weaker, contextual). source_name is masked on purpose.
+
+[ATTACK PATTERNS]
+{"type":"attack-pattern","technique_id":"T1036.012","name":"Browser Fingerprint","via":"direct","matched_chunk":31,"matched_field":"description","similarity":0.996,"evidence":"server_public_key.","definition":"Adversaries may attempt to blend in with legitimate traffic by spoofing browser and system attributes like operating system, system language, platform, user-agent string, resolution, time zone, etc...."}
+{"type":"attack-pattern","technique_id":"T1583.004","name":"Server","via":"direct","matched_chunk":31,"matched_field":"name","similarity":0.992,"evidence":"server_public_key.","definition":"Adversaries may buy, lease, rent, or obtain physical servers that can be used during targeting. Use of servers allows an adversary to stage, launch, and execute an operation."}
+{"type":"attack-pattern","technique_id":"T1584.004","name":"Server","via":"direct","matched_chunk":31,"matched_field":"name","similarity":0.992,"evidence":"server_public_key.","definition":"Adversaries may compromise third-party servers that can be used during targeting. Use of servers allows an adversary to stage, launch, and execute an operation."}
+{"type":"attack-pattern","technique_id":"T1587.001","name":"Malware","via":"both","matched_chunk":11,"matched_field":"name","similarity":0.974,"evidence":"Makes use of JSON in C&C communications.","definition":"Adversaries may develop malware and malware components that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1588.001","name":"Malware","via":"both","matched_chunk":11,"matched_field":"name","similarity":0.974,"evidence":"Makes use of JSON in C&C communications.","definition":"Adversaries may buy, steal, or download malware that can be used during targeting. Malicious software can include payloads, droppers, post-compromise tools, backdoors, packers, and C2 protocols."}
+{"type":"attack-pattern","technique_id":"T1568.002","name":"Domain Generation Algorithms","via":"direct","matched_chunk":10,"matched_field":"description","similarity":0.972,"evidence":"Doesn’t use a domain generation algorithm (DGA).","definition":"Adversaries may make use of Domain Generation Algorithms (DGAs) to dynamically identify a destination domain for command and control traffic rather than relying on a list of static IP addresses or..."}
+{"type":"attack-pattern","technique_id":"T1606.001","name":"Web Cookies","via":"direct","matched_chunk":22,"matched_field":"name","similarity":0.912,"evidence":"Cookie:.","definition":"Adversaries may forge web cookies that can be used to gain access to web applications or Internet services."}
+{"type":"attack-pattern","technique_id":"T1572","name":"Protocol Tunneling","via":"direct","matched_chunk":36,"matched_field":"tactics","similarity":0.89,"evidence":"Command and Control: C&C is HTTPS based.","definition":"Adversaries may tunnel network communications to and from a victim system within a separate protocol to avoid detection/network filtering and/or enable access to otherwise unreachable systems."}
+{"type":"attack-pattern","technique_id":"T1550.004","name":"Web Session Cookie","via":"direct","matched_chunk":22,"matched_field":"name","similarity":0.875,"evidence":"Cookie:.","definition":"Adversaries can use stolen session cookies to authenticate to web applications and services."}
+{"type":"attack-pattern","technique_id":"T1608.001","name":"Upload Malware","via":"direct","matched_chunk":15,"matched_field":"name","similarity":0.83,"evidence":"Malware Analysis: The sample with a SHA-256 hash of 540c91d46a1aa2bb306f9cc15b93bdab6c4784047d64b95561cf2759368d3d1d was reverse engineered for this analysis.","definition":"Adversaries may upload malware to third-party or adversary controlled infrastructure to make it accessible during targeting."}
+{"type":"attack-pattern","technique_id":"T1134.005","name":"SID-History Injection","via":"both","matched_chunk":48,"matched_field":"name","similarity":0.81,"evidence":"An example command request looks like Figure 6: Figure 6: Example command request In the command request, the Cookie header “SID” value changes to a bot...","definition":"Adversaries may use SID-History Injection to escalate privileges and bypass access controls. The Windows security identifier (SID) is a unique value that identifies a user or group account."}
+{"type":"attack-pattern","technique_id":"T1053.002","name":"At","via":"direct","matched_chunk":25,"matched_field":"name","similarity":0.805,"evidence":"\\r\\n.","definition":"Adversaries may abuse the at utility to perform task scheduling for initial or recurring execution of malicious code."}
+{"type":"attack-pattern","technique_id":"T1090","name":"Proxy","via":"direct","matched_chunk":51,"matched_field":"tactics","similarity":0.782,"evidence":"type – command.","definition":"Adversaries may use a connection proxy to direct network traffic between systems or act as an intermediary for network communications to a command and control server to avoid direct connections to..."}
+{"type":"attack-pattern","technique_id":"T1059.006","name":"Python","via":"both","matched_chunk":8,"matched_field":"name","similarity":0.74,"evidence":"Written in a completely different programming language.","definition":"Adversaries may abuse Python commands and scripts for execution. Python is a very popular scripting/programming language, with capabilities to perform many functions."}
+{"type":"attack-pattern","technique_id":"T1573.001","name":"Symmetric Cryptography","via":"both","matched_chunk":10,"matched_field":"description","similarity":0.636,"evidence":"Doesn’t use the same RC4 using dates as the key command and control (C&C) response decryption.","definition":"Adversaries may employ a known symmetric encryption algorithm to conceal command and control traffic rather than relying on any inherent protections provided by a communication protocol."}
+{"type":"attack-pattern","technique_id":"T1071.004","name":"DNS","via":"direct","matched_chunk":51,"matched_field":"tactics","similarity":0.616,"evidence":"type – command.","definition":"Adversaries may communicate using the Domain Name System (DNS) application layer protocol to avoid detection/network filtering by blending in with existing traffic."}
+{"type":"attack-pattern","technique_id":"T1132.001","name":"Standard Encoding","via":"both","matched_chunk":51,"matched_field":"tactics","similarity":0.51,"evidence":"type – command.","definition":"Adversaries may encode data with a standard data encoding system to make the content of command and control traffic more difficult to detect."}
+{"type":"attack-pattern","technique_id":"T1048.001","name":"Exfiltration Over Symmetric Encrypted Non-C2 Protocol","via":"direct","matched_chunk":10,"matched_field":"description","similarity":0.506,"evidence":"Doesn’t use the same RC4 using dates as the key command and control (C&C) response decryption.","definition":"Adversaries may steal data by exfiltrating it over a symmetrically encrypted network protocol other than that of the existing command and control channel."}
+{"type":"attack-pattern","technique_id":"T1059.001","name":"PowerShell","via":"relationship","matched_chunk":54,"matched_field":"relationship.description","similarity":1.0,"evidence":"powershell - execute powershell.exe command.","definition":"Adversaries may abuse PowerShell commands and scripts for execution. PowerShell is a powerful interactive command-line interface and scripting environment included in the Windows operating system."}
+{"type":"attack-pattern","technique_id":"T1027.013","name":"Encrypted/Encoded File","via":"relationship","matched_chunk":17,"matched_field":"relationship.description","similarity":1.0,"evidence":"...strings String Encryption: Most of the strings used by the malware are encrypted when stored by using an XOR-based algorithm and a single key per string.","definition":"Adversaries may encrypt or encode files to obfuscate strings, bytes, and other specific patterns to impede detection."}
+{"type":"attack-pattern","technique_id":"T1055.003","name":"Thread Execution Hijacking","via":"relationship","matched_chunk":55,"matched_field":"relationship.description","similarity":0.999,"evidence":"shellcode - inject shellcode into a process as a thread.","definition":"Adversaries may inject malicious code into hijacked processes in order to evade process-based defenses as well as possibly elevate privileges."}
+{"type":"attack-pattern","technique_id":"T1140","name":"Deobfuscate/Decode Files or Information","via":"relationship","matched_chunk":39,"matched_field":"relationship.description","similarity":0.998,"evidence":"The C&C response can be decrypted by using this data along with some of the encrypted strings from the malware and some primitives from the Monocypher crypto...","definition":"Adversaries may use Obfuscated Files or Information to hide artifacts of an intrusion from analysis."}
+{"type":"attack-pattern","technique_id":"T1027","name":"Obfuscated Files or Information","via":"relationship","matched_chunk":17,"matched_field":"relationship.description","similarity":0.998,"evidence":"...strings String Encryption: Most of the strings used by the malware are encrypted when stored by using an XOR-based algorithm and a single key per string.","definition":"Adversaries may attempt to make an executable or file difficult to discover or analyze by encrypting, encoding, or otherwise obfuscating its contents on the system or in transit."}
+{"type":"attack-pattern","technique_id":"T1095","name":"Non-Application Layer Protocol","via":"relationship","matched_chunk":11,"matched_field":"relationship.description","similarity":0.996,"evidence":"Makes use of JSON in C&C communications.","definition":"Adversaries may use an OSI non-application layer protocol for communication between host and C2 server or among infected hosts within a network. The list of possible protocols is extensive."}
+{"type":"attack-pattern","technique_id":"T1124","name":"System Time Discovery","via":"relationship","matched_chunk":32,"matched_field":"relationship.description","similarity":0.996,"evidence":"Expiration Date: One of the encrypted strings is a Unix epoch timestamp and is used as an expiration date for the malware.","definition":"An adversary may gather the system time and/or time zone settings from a local or remote system."}
+{"type":"attack-pattern","technique_id":"T1055","name":"Process Injection","via":"relationship","matched_chunk":55,"matched_field":"relationship.description","similarity":0.995,"evidence":"shellcode - inject shellcode into a process as a thread.","definition":"Adversaries may inject code into processes in order to evade process-based defenses as well as possibly elevate privileges."}
+{"type":"attack-pattern","technique_id":"T1027.007","name":"Dynamic API Resolution","via":"relationship","matched_chunk":17,"matched_field":"relationship.description","similarity":0.995,"evidence":"...strings String Encryption: Most of the strings used by the malware are encrypted when stored by using an XOR-based algorithm and a single key per string.","definition":"Adversaries may obfuscate then dynamically resolve API functions called by their malware in order to conceal malicious functionalities and impair defensive analysis."}
+{"type":"attack-pattern","technique_id":"T1071.001","name":"Web Protocols","via":"relationship","matched_chunk":36,"matched_field":"relationship.description","similarity":0.994,"evidence":"Command and Control: C&C is HTTPS based.","definition":"Adversaries may communicate using application layer protocols associated with web traffic to avoid detection/network filtering by blending in with existing traffic."}
+{"type":"attack-pattern","technique_id":"T1566.002","name":"Spearphishing Link","via":"relationship","matched_chunk":13,"matched_field":"relationship.description","similarity":0.992,"evidence":"The messages contained links, which in some cases were shortened links, purporting to be a link to a PDF preview, but instead linked to GetResponse (an email...","definition":"Adversaries may send spearphishing emails with a malicious link in an attempt to gain access to victim systems. Spearphishing with a link is a specific variant of spearphishing."}
+{"type":"attack-pattern","technique_id":"T1573","name":"Encrypted Channel","via":"relationship","matched_chunk":37,"matched_field":"relationship.description","similarity":0.99,"evidence":"The initial beacon is called a “handshake” by the malware and an example looks like Figure 4: Figure 4: Example handshake request and response Encryption: The...","definition":"Adversaries may employ an encryption algorithm to conceal command and control traffic rather than relying on any inherent protections provided by a communication protocol."}
+{"type":"attack-pattern","technique_id":"T1070.006","name":"Timestomp","via":"relationship","matched_chunk":32,"matched_field":"relationship.description","similarity":0.985,"evidence":"Expiration Date: One of the encrypted strings is a Unix epoch timestamp and is used as an expiration date for the malware.","definition":"Adversaries may modify file time attributes to hide new files or changes to existing files."}
+{"type":"attack-pattern","technique_id":"T1560.001","name":"Archive via Utility","via":"relationship","matched_chunk":50,"matched_field":"relationship.description","similarity":0.984,"evidence":"job – base64 encoded job details.","definition":"Adversaries may use utilities to compress and/or encrypt collected data prior to exfiltration."}
+{"type":"attack-pattern","technique_id":"T1204.002","name":"Malicious File","via":"relationship","matched_chunk":61,"matched_field":"relationship.description","similarity":0.98,"evidence":"There has been some evidence suggesting NimzaLoader is being used to download and execute Cobalt Strike as its secondary payload, but it is unclear whether this...","definition":"An adversary may rely upon a user opening a malicious file in order to gain execution. Users may be subjected to social engineering to get them to open a file that will lead to code execution."}
+{"type":"attack-pattern","technique_id":"T1588.002","name":"Tool","via":"relationship","matched_chunk":62,"matched_field":"relationship.description","similarity":0.98,"evidence":"TA800 continues to integrate different tactics into their campaigns, with the latest campaigns delivering Cobalt strike directly.","definition":"Adversaries may buy, steal, or download software tools that can be used during targeting. Tools can be open or closed source, free or commercial."}
+{"type":"attack-pattern","technique_id":"T1047","name":"Windows Management Instrumentation","via":"relationship","matched_chunk":54,"matched_field":"relationship.description","similarity":0.975,"evidence":"powershell - execute powershell.exe command.","definition":"Adversaries may abuse Windows Management Instrumentation (WMI) to execute malicious commands and payloads."}
+{"type":"attack-pattern","technique_id":"T1036","name":"Masquerading","via":"relationship","matched_chunk":13,"matched_field":"relationship.description","similarity":0.971,"evidence":"The landing pages contained links to the “PDF” which was the NimzaLoader executable hosted on Slack and used a fake Adobe icon in an attempt to fool the user.","definition":"Adversaries may attempt to manipulate features of their artifacts to make them appear legitimate or benign to users and/or security tools."}
+{"type":"attack-pattern","technique_id":"T1059.003","name":"Windows Command Shell","via":"relationship","matched_chunk":53,"matched_field":"relationship.description","similarity":0.971,"evidence":"Commands: The following commands have been identified in NimzaLoader: cmd - execute cmd.exe command.","definition":"Adversaries may abuse the Windows command shell for execution. The Windows command shell (cmd) is the primary command prompt on Windows systems."}
+{"type":"attack-pattern","technique_id":"T1090.001","name":"Internal Proxy","via":"relationship","matched_chunk":44,"matched_field":"relationship.description","similarity":0.97,"evidence":"The key shared between the malware and C&C server via the key exchange will be used for future C&C communications.","definition":"Adversaries may use an internal proxy to direct command and control traffic between two or more systems in a compromised environment."}
+{"type":"attack-pattern","technique_id":"T1620","name":"Reflective Code Loading","via":"relationship","matched_chunk":55,"matched_field":"relationship.description","similarity":0.935,"evidence":"shellcode - inject shellcode into a process as a thread.","definition":"Adversaries may reflectively load code into a process in order to conceal the execution of malicious payloads."}
+{"type":"attack-pattern","technique_id":"T1055.012","name":"Process Hollowing","via":"relationship","matched_chunk":59,"matched_field":"relationship.description","similarity":0.926,"evidence":"...C2s were already down, but a public malware sandbox run seems to show it receiving a “powershell” command that ultimately delivered a Cobalt Strike beacon.","definition":"Adversaries may inject malicious code into suspended and hollowed processes in order to evade process-based defenses."}
+{"type":"attack-pattern","technique_id":"T1574.001","name":"DLL","via":"relationship","matched_chunk":6,"matched_field":"relationship.description","similarity":0.85,"evidence":"There has been some initial analysis of the malware on Twitter indicating that it may just be another variant of BazaLoader, of which there are many variants.","definition":"Adversaries may abuse dynamic-link library files (DLLs) in order to achieve persistence, escalate privileges, and evade defenses."}
+{"type":"attack-pattern","technique_id":"T1055.001","name":"Dynamic-link Library Injection","via":"relationship","matched_chunk":56,"matched_field":"relationship.description","similarity":0.832,"evidence":"prog - program to inject shellcode into.","definition":"Adversaries may inject dynamic-link libraries (DLLs) into processes in order to evade process-based defenses as well as possibly elevate privileges."}
+{"type":"attack-pattern","technique_id":"T1027.002","name":"Software Packing","via":"relationship","matched_chunk":5,"matched_field":"relationship.description","similarity":0.802,"evidence":"Malware written in Nim are rare in the threat landscape.","definition":"Adversaries may perform software packing or virtual machine software protection to conceal their code. Software packing is a method of compressing or encrypting an executable."}
+{"type":"attack-pattern","technique_id":"T1573.002","name":"Asymmetric Cryptography","via":"relationship","matched_chunk":36,"matched_field":"relationship.description","similarity":0.791,"evidence":"Command and Control: C&C is HTTPS based.","definition":"Adversaries may employ a known asymmetric encryption algorithm to conceal command and control traffic rather than relying on any inherent protections provided by a communication protocol."}
+{"type":"attack-pattern","technique_id":"T1059.007","name":"JavaScript","via":"relationship","matched_chunk":40,"matched_field":"relationship.description","similarity":0.763,"evidence":"Once decrypted the response contains a JSON object that looks like Figure 5: Figure 5: Example handshake response JSON object It contains the following pieces:...","definition":"Adversaries may abuse various implementations of JavaScript for execution."}
+{"type":"attack-pattern","technique_id":"T1132","name":"Data Encoding","via":"relationship","matched_chunk":33,"matched_field":"relationship.description","similarity":0.684,"evidence":"Configuration: The C&C URLs are stored as encrypted strings and in the analyzed sample were the following:","definition":"Adversaries may encode data to make the content of command and control traffic more difficult to detect. Command and control (C2) information can be encoded using a standard data encoding system."}
+{"type":"attack-pattern","technique_id":"T1027.010","name":"Command Obfuscation","via":"relationship","matched_chunk":50,"matched_field":"relationship.description","similarity":0.64,"evidence":"job – base64 encoded job details.","definition":"Adversaries may obfuscate content during command execution to impede detection."}
+{"type":"attack-pattern","technique_id":"T1106","name":"Native API","via":"relationship","matched_chunk":4,"matched_field":"relationship.description","similarity":0.63,"evidence":"This actor has predominantly used BazaLoader since April of 2020, but on February 3rd, 2021 they distributed a new malware we are calling NimzaLoader.","definition":"Adversaries may interact with the native OS application programming interface (API) to execute behaviors."}
+
+[RELATIONSHIPS]
+[]
+
+[4] Generating INITIAL STIX draft...
+[EXTRACT] ATT&CK candidates=48 | batch_size=5 | batches=10
+[LLM] metadata extraction | prompt_chars=15360
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 15360 characters (~3841 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=446
+[OLLAMA] streaming... elapsed=60s | received_chars=906
+[OLLAMA] streaming... elapsed=90s | received_chars=1530
+[OLLAMA] prompt_tokens=4075 | generated_tokens=739 | done_reason=stop
+[OLLAMA] total=279.7s (model load 26.8s) | prompt 145.1s @ 28 tok/s | generation 107.6s @ 6.9 tok/s
+[OLLAMA] stream_chunks=739 | stream_elapsed=107.55s
+[META] accepted: malware=1 actors=1 campaigns=0 iocs=5 links=1
+[LLM] ATT&CK batch 1/10 attempt 1/2 candidates=5 | prompt_chars=17408
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 17408 characters (~4353 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=665
+[OLLAMA] prompt_tokens=4364 | generated_tokens=269 | done_reason=stop
+[OLLAMA] total=82.1s (model load 0.0s) | prompt 42.8s @ 102 tok/s | generation 39.1s @ 6.9 tok/s
+[OLLAMA] stream_chunks=269 | stream_elapsed=39.16s
+[ATT&CK] batch 1/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 2/10 attempt 1/2 candidates=5 | prompt_chars=17473
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 17473 characters (~4369 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=298
+[OLLAMA] streaming... elapsed=60s | received_chars=883
+[OLLAMA] prompt_tokens=4399 | generated_tokens=357 | done_reason=stop
+[OLLAMA] total=213.8s (model load 0.0s) | prompt 144.2s @ 31 tok/s | generation 69.5s @ 5.1 tok/s
+[OLLAMA] stream_chunks=357 | stream_elapsed=69.55s
+[ATT&CK] batch 2/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 3/10 attempt 1/2 candidates=5 | prompt_chars=17640
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 17640 characters (~4411 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=772
+[OLLAMA] prompt_tokens=4384 | generated_tokens=342 | done_reason=stop
+[OLLAMA] total=85.8s (model load 0.0s) | prompt 35.5s @ 124 tok/s | generation 50.1s @ 6.8 tok/s
+[OLLAMA] stream_chunks=342 | stream_elapsed=50.16s
+[ATT&CK] batch 3/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 4/10 attempt 1/2 candidates=5 | prompt_chars=17667
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 17667 characters (~4417 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=709
+[OLLAMA] prompt_tokens=4387 | generated_tokens=371 | done_reason=stop
+[OLLAMA] total=91.6s (model load 0.0s) | prompt 37.2s @ 118 tok/s | generation 54.3s @ 6.8 tok/s
+[OLLAMA] stream_chunks=371 | stream_elapsed=54.36s
+[ATT&CK] batch 4/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 5/10 attempt 1/2 candidates=5 | prompt_chars=17892
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 17892 characters (~4474 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=788
+[OLLAMA] prompt_tokens=4399 | generated_tokens=349 | done_reason=stop
+[OLLAMA] total=89.8s (model load 0.0s) | prompt 38.0s @ 116 tok/s | generation 51.7s @ 6.8 tok/s
+[OLLAMA] stream_chunks=349 | stream_elapsed=51.7s
+[ATT&CK] batch 5/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 6/10 attempt 1/2 candidates=5 | prompt_chars=17981
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 17981 characters (~4496 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=779
+[OLLAMA] prompt_tokens=4426 | generated_tokens=385 | done_reason=stop
+[OLLAMA] total=96.8s (model load 0.0s) | prompt 39.4s @ 112 tok/s | generation 57.3s @ 6.7 tok/s
+[OLLAMA] stream_chunks=385 | stream_elapsed=57.3s
+[ATT&CK] batch 6/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 7/10 attempt 1/2 candidates=5 | prompt_chars=17727
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 17727 characters (~4432 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=778
+[OLLAMA] prompt_tokens=4390 | generated_tokens=377 | done_reason=stop
+[OLLAMA] total=94.8s (model load 0.0s) | prompt 38.8s @ 113 tok/s | generation 55.9s @ 6.8 tok/s
+[OLLAMA] stream_chunks=377 | stream_elapsed=55.88s
+[ATT&CK] batch 7/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 8/10 attempt 1/2 candidates=5 | prompt_chars=17836
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 17836 characters (~4460 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=810
+[OLLAMA] prompt_tokens=4404 | generated_tokens=389 | done_reason=stop
+[OLLAMA] total=97.9s (model load 0.0s) | prompt 40.5s @ 109 tok/s | generation 57.2s @ 6.8 tok/s
+[OLLAMA] stream_chunks=389 | stream_elapsed=57.2s
+[ATT&CK] batch 8/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 9/10 attempt 1/2 candidates=5 | prompt_chars=17786
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 17786 characters (~4447 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=606
+[OLLAMA] streaming... elapsed=60s | received_chars=1376
+[OLLAMA] prompt_tokens=4392 | generated_tokens=408 | done_reason=stop
+[OLLAMA] total=100.3s (model load 0.0s) | prompt 39.7s @ 111 tok/s | generation 60.4s @ 6.7 tok/s
+[OLLAMA] stream_chunks=408 | stream_elapsed=60.48s
+[ATT&CK] batch 9/10 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 10/10 attempt 1/2 candidates=3 | prompt_chars=16797
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 16797 characters (~4200 tokens estimated)
+[OLLAMA] prompt_tokens=4164 | generated_tokens=184 | done_reason=stop
+[OLLAMA] total=64.6s (model load 0.0s) | prompt 38.0s @ 110 tok/s | generation 26.4s @ 7.0 tok/s
+[OLLAMA] stream_chunks=184 | stream_elapsed=26.45s
+[ATT&CK] batch 10/10 attempt 1: accepted=3/3 | remaining=0
+[OK] extraction details saved: output\kb2_nimzaloader_llm_debug\last_extraction.json
+[EXTRACT] ATT&CK evaluated=48/48 | model_supported=31 | accepted_supported=23
+[DRAFT] objects by type: attack-pattern=23, indicator=5, malware=1, relationship=2, report=1, threat-actor=1
+[ADJUST] iocs: IOC kept; ungrounded belongs_to removed | {"value": "540c91d46a1aa2bb306f9cc15b93bdab6c4784047d64b95561cf2759368d3d1d", "belongs_to": "NimzaLoader", "evidence": "The sample with a SHA-256 hash of 540c91d46a1aa2bb306f9cc15b93bdab6c4784047d64b9
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "52bbe09c7150ea66269c71bac8d0237fb0e6b0cae4ca63ab19807c310d6a1a0b", "belongs_to": "NimzaLoader", "evidence": "The sample with a SHA-256 hash of 52bbe09c7150ea66269c71bac8d0237fb0e6b0cae4ca63
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "gariloy.com", "belongs_to": "", "evidence": "The C&C URLs are stored as encrypted strings and in the analyzed sample were the following: - hxxps://gariloy\\.com"}
+[ADJUST] iocs: IOC kept; evidence normalized from report | {"value": "liqui-technik.com", "belongs_to": "", "evidence": "The C&C URLs are stored as encrypted strings and in the analyzed sample were the following: - hxxps://liqui-technik\\.com"}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1048.001", "original_evidence_words": 23}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1027.013", "original_evidence_words": 23}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1140", "original_evidence_words": 27}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1027", "original_evidence_words": 23}
+[ADJUST] technique_decisions: technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used | {"technique_id": "T1124", "model_evidence": "Expiration Date: One of the encrypted strings is a Unix epoch timestamp and is used as an expiration date for the malware."}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1566.002", "original_evidence_words": 27}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1036", "original_evidence_words": 29}
+[ADJUST] technique_decisions: technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used | {"technique_id": "T1059.003", "model_evidence": "Commands: The following commands have been identified in NimzaLoader: cmd - execute cmd.exe command."}
+[REJECT] iocs: hex string is not described as a file hash in the report (no SHA/MD5/hash context) | {"value": "e8cbd40fda2500cd496b55df43402d8ed077b8cd965701a205c17f2b0389fce1", "belongs_to": "", "evidence": "One of the encrypted strings is a Unix epoch timestamp and is used as an expiration date fo
+[REJECT] technique_decisions: T1588.001 requires evidence of developing or acquiring the capability; naming or using malware/tools is insufficient | {"technique_id": "T1588.001", "supported": true, "used_by": "", "evidence": "Makes use of JSON in C&C communications."}
+[REJECT] technique_decisions: evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1606.001", "supported": true, "used_by": "", "evidence": "Cookie:;"}
+[REJECT] technique_decisions: evidence does not contain the literal utility/interpreter required by T1608.001 (Upload Malware) | {"technique_id": "T1608.001", "supported": true, "used_by": "", "evidence": "The sample with a SHA-256 hash of 540c91d46a1aa2bb306f9cc15b93bdab6c4784047d64b95561cf2759368d3d1d was reverse engineered for this analysis."}
+[REJECT] technique_decisions: evidence does not contain the literal utility/interpreter required by T1071.004 (DNS) | {"technique_id": "T1071.004", "supported": true, "used_by": "", "evidence": "hxxps://centralbancshares\\.com"}
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1204.002", "supported": true, "used_by": "", "evidence": "There has been some evidence suggesting NimzaLoader is being used to download and execute Cobalt Strike as its secondary payload, but it is unc
+[REJECT] technique_decisions: evidence does not contain the literal utility/interpreter required by T1588.002 (Tool) | {"technique_id": "T1588.002", "supported": true, "used_by": "TA800", "evidence": "TA800 continues to integrate different tactics into their campaigns, with the latest campaigns delivering Cobalt strike directly."}
+[REJECT] technique_decisions: T1574.001 requires DLL hijacking/load-path abuse; merely downloading or executing a DLL is insufficient | {"technique_id": "T1574.001", "supported": true, "used_by": "", "evidence": "NimzaLoader was developed using the Nim programming language."}
+[REJECT] technique_decisions: T1055.001 requires DLL injection/loading into a process; merely loading, executing, replacing, or mentioning a DLL is insufficient | {"technique_id": "T1055.001", "supported": true, "used_by": "", "evidence": "The sample with a SHA-256 hash of 540c91d46a1aa2bb306f9cc15b93bdab6c4784047d64b95561cf2759368d3d1d was reverse engineered for this analysis."}
+
+========== INITIAL STIX DRAFT ==========
+{
+  "type": "bundle",
+  "id": "bundle--tmp-0",
+  "spec_version": "2.1",
+  "objects": [
+    {
+      "type": "report",
+      "id": "report--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-20T18:30:25Z",
+      "modified": "2026-10-20T18:30:25Z",
+      "name": "NimzaLoader: TA800's New Initial Access Malware",
+      "published": "2026-10-20T18:30:25Z",
+      "report_types": [
+        "threat-report"
+      ],
+      "object_refs": []
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-20T18:30:25Z",
+      "modified": "2026-10-20T18:30:25Z",
+      "name": "NimzaLoader",
+      "is_family": false
+    },
+    {
+      "type": "threat-actor",
+      "id": "threat-actor--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-20T18:30:25Z",
+      "modified": "2026-10-20T18:30:25Z",
+      "name": "TA800"
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-20T18:30:25Z",
+      "modified": "2026-10-20T18:30:25Z",
+      "name": "Browser Fingerprint",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1036.012",
+          "url": "https://attack.mitre.org/techniques/T1036/012/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-2",
+      "spec_version": "2.1",
+      "created": "2026-10-20T18:30:25Z",
+      "modified": "2026-10-20T18:30:25Z",
+      "name": "Protocol Tunneling",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1572",
+          "url": "https://attack.mitre.org/techniques/T1572/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-3",
+      "spec_version": "2.1",
+      "created": "2026-10-20T18:30:25Z",
+      "modified": "2026-10-20T18:30:25Z",
+      "name": "Standard Encoding",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1132.001",
+          "url": "https://attack.mitre.org/techniques/T1132/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-4",
+      "spec_version": "2.1",
+      "created": "2026-10-20T18:30:25Z",
+      "modified": "2026-10-20T18:30:25Z",
+      "name": "Exfiltration Over Symmetric Encrypted Non-C2 Protocol",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1048.001",
+          "url": "https://attack.mitre.org/techniques/T1048/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-5",
+      "spec_version": "2.1",
+      "created": "2026-10-20T18:30:25Z",
+      "modified": "2026-10-20T18:30:25Z",
+      "name": "PowerShell",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1059.001",
+          "url": "https://attack.mitre.org/techniques/T1059/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-6",
+      "spec_version": "2.1",
+      "created": "2026-10-20T18:30:25Z",
+      "modified": "2026-10-20T18:30:25Z",
+      "name": "Encrypted/Encoded File",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1027.013",
+          "url": "https://attack.mitre.org/techniques/T1027/013/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-7",
+      "spec_version": "2.1",
+      "created": "2026-10-20T18:30:25Z",
+      "modified": "2026-10-20T18:30:25Z",
+      "name": "Thread Execution Hijacking",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1055.003",
+          "url": "https://attack.mitre.org/techniques/T1055/003/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-8",
+      "spec_version": "2.1",
+      "created": "2026-10-20T18:30:25Z",
+      "modified": "2026-10-20T18:30:25Z",
+      "name": "Deobfuscate/Decode Files or Information",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1140",
+          "url": "https://attack.mitre.org/techniques/T1140/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-9",
+      "spec_version": "2.1",
+      "created": "2026-10-20T18:30:25Z",
+      "modified": "2026-10-20T18:30:25Z",
+      "name": "Obfuscated Files or Information",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1027",
+          "url": "https://attack.mitre.org/techniques/T1027/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-10",
+      "spec_version": "2.1",
+      "created": "2026-10-20T18:30:25Z",
+      "modified": "2026-10-20T18:30:25Z",
+      "name": "Non-Application Layer Protocol",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1095",
+          "url": "https://attack.mitre.org/techniques/T1095/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-11",
+      "spec_version": "2.1",
+      "created": "2026-10-20T18:30:25Z",
+      "modified": "2026-10-20T18:30:25Z",
+      "name": "System Time Discovery",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1124",
+          "url": "https://attack.mitre.org/techniques/T1124/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-12",
+      "spec_version": "2.1",
+      "created": "2026-10-20T18:30:25Z",
+      "modified": "2026-10-20T18:30:25Z",
+      "name": "Process Injection",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1055",
+          "url": "https://attack.mitre.org/techniques/T1055/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-13",
+      "spec_version": "2.1",
+      "created": "2026-10-20T18:30:25Z",
+      "modified": "2026-10-20T18:30:25Z",
+      "name": "Web Protocols",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1071.001",
+          "url": "https://attack.mitre.org/techniques/T1071/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-14",
+      "spec_version": "2.1",
+      "created": "2026-10-20T18:30:25Z",
+      "modified": "2026-10-20T18:30:25Z",
+      "name": "Spearphishing Link",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1566.002",
+          "url": "https://attack.mitre.org/techniques/T1566/002/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-15",
+      "spec_version": "2.1",
+      "created": "2026-10-20T18:30:25Z",
+      "modified": "2026-10-20T18:30:25Z",
+      "name": "Encrypted Channel",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1573",
+          "url": "https://attack.mitre.org/techniques/T1573/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-16",
+      "spec_version": "2.1",
+      "created": "2026-10-20T18:30:25Z",
+      "modified": "2026-10-20T18:30:25Z",
+      "name": "Timestomp",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1070.006",
+          "url": "https://attack.mitre.org/techniques/T1070/006/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-17",
+      "spec_version": "2.1",
+      "created": "2026-10-20T18:30:25Z",
+      "modified": "2026-10-20T18:30:25Z",
+      "name": "Windows Management Instrumentation",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1047",
+          "url": "https://attack.mitre.org/techniques/T1047/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-18",
+      "spec_version": "2.1",
+      "created": "2026-10-20T18:30:25Z",
+      "modified": "2026-10-20T18:30:25Z",
+      "name": "Masquerading",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1036",
+          "url": "https://attack.mitre.org/techniques/T1036/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-19",
+      "spec_version": "2.1",
+      "created": "2026-10-20T18:30:25Z",
+      "modified": "2026-10-20T18:30:25Z",
+      "name": "Windows Command Shell",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1059.003",
+          "url": "https://attack.mitre.org/techniques/T1059/003/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-20",
+      "spec_version": "2.1",
+      "created": "2026-10-20T18:30:25Z",
+      "modified": "2026-10-20T18:30:25Z",
+      "name": "Internal Proxy",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1090.001",
+          "url": "https://attack.mitre.org/techniques/T1090/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-21",
+      "spec_version": "2.1",
+      "created": "2026-10-20T18:30:25Z",
+      "modified": "2026-10-20T18:30:25Z",
+      "name": "Reflective Code Loading",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1620",
+          "url": "https://attack.mitre.org/techniques/T1620/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-22",
+      "spec_version": "2.1",
+      "created": "2026-10-20T18:30:25Z",
+      "modified": "2026-10-20T18:30:25Z",
+      "name": "Data Encoding",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1132",
+          "url": "https://attack.mitre.org/techniques/T1132/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--tmp-23",
+      "spec_version": "2.1",
+      "created": "2026-10-20T18:30:25Z",
+      "modified": "2026-10-20T18:30:25Z",
+      "name": "Command Obfuscation",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1027.010",
+          "url": "https://attack.mitre.org/techniques/T1027/010/"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-20T18:30:25Z",
+      "modified": "2026-10-20T18:30:25Z",
+      "name": "file: 540c91d46a1aa2bb306f9cc15b93bdab6c4784047d64b95561cf2759368d3d1d",
+      "pattern": "[file:hashes.'SHA-256' = '540c91d46a1aa2bb306f9cc15b93bdab6c4784047d64b95561cf2759368d3d1d']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-20T18:30:25Z",
+      "indicator_types": [
+        "malicious-activity"
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-2",
+      "spec_version": "2.1",
+      "created": "2026-10-20T18:30:25Z",
+      "modified": "2026-10-20T18:30:25Z",
+      "name": "file: 52bbe09c7150ea66269c71bac8d0237fb0e6b0cae4ca63ab19807c310d6a1a0b",
+      "pattern": "[file:hashes.'SHA-256' = '52bbe09c7150ea66269c71bac8d0237fb0e6b0cae4ca63ab19807c310d6a1a0b']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-20T18:30:25Z",
+      "indicator_types": [
+        "malicious-activity"
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-3",
+      "spec_version": "2.1",
+      "created": "2026-10-20T18:30:25Z",
+      "modified": "2026-10-20T18:30:25Z",
+      "name": "domain-name: centralbancshares.com",
+      "pattern": "[domain-name:value = 'centralbancshares.com']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-20T18:30:25Z",
+      "indicator_types": [
+        "malicious-activity"
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-4",
+      "spec_version": "2.1",
+      "created": "2026-10-20T18:30:25Z",
+      "modified": "2026-10-20T18:30:25Z",
+      "name": "domain-name: gariloy.com",
+      "pattern": "[domain-name:value = 'gariloy.com']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-20T18:30:25Z",
+      "indicator_types": [
+        "malicious-activity"
+      ]
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--tmp-5",
+      "spec_version": "2.1",
+      "created": "2026-10-20T18:30:25Z",
+      "modified": "2026-10-20T18:30:25Z",
+      "name": "domain-name: liqui-technik.com",
+      "pattern": "[domain-name:value = 'liqui-technik.com']",
+      "pattern_type": "stix",
+      "valid_from": "2026-10-20T18:30:25Z",
+      "indicator_types": [
+        "malicious-activity"
+      ]
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-10-20T18:30:25Z",
+      "modified": "2026-10-20T18:30:25Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--tmp-2",
+      "target_ref": "malware--tmp-1"
+    },
+    {
+      "type": "relationship",
+      "id": "relationship--tmp-2",
+      "spec_version": "2.1",
+      "created": "2026-10-20T18:30:25Z",
+      "modified": "2026-10-20T18:30:25Z",
+      "relationship_type": "uses",
+      "source_ref": "threat-actor--tmp-1",
+      "target_ref": "malware--tmp-1"
+    }
+  ]
+}
+
+[5] Assigning deterministic UUIDv5 IDs and rewriting references...
+========== ID MAPPING ==========
+report--tmp-1 -> report--791ea958-24ff-5d0e-8bed-6508244da195 [replaced]
+malware--tmp-1 -> malware--81c0af84-c3ba-5c0e-92ac-acfe9b74b1bd [replaced]
+threat-actor--tmp-1 -> threat-actor--fb773ab1-4dc9-560b-8b6a-1264a4b3ef9a [replaced]
+attack-pattern--tmp-1 -> attack-pattern--f622ffc5-083a-5dfd-8a76-3f277c52637d [replaced]
+attack-pattern--tmp-2 -> attack-pattern--88a368a4-cdb0-5b4a-9d50-bbd73e2225a5 [replaced]
+attack-pattern--tmp-3 -> attack-pattern--d89815c1-9665-5275-9d83-d960bf2c9a63 [replaced]
+attack-pattern--tmp-4 -> attack-pattern--3c851a71-1c8c-51c8-9685-49b597cf4d71 [replaced]
+attack-pattern--tmp-5 -> attack-pattern--dd4ad494-d3bb-53f4-9f32-9972f6c563a3 [replaced]
+attack-pattern--tmp-6 -> attack-pattern--3f306108-ae06-5de3-a965-8914082c2af6 [replaced]
+attack-pattern--tmp-7 -> attack-pattern--edb3dba4-fd6a-5f0b-9587-523d045514eb [replaced]
+attack-pattern--tmp-8 -> attack-pattern--dde01b3b-a55d-59bf-89f2-b7d61ed3d422 [replaced]
+attack-pattern--tmp-9 -> attack-pattern--2568814f-d50b-58d3-a5d4-4fa7f32fbcc7 [replaced]
+attack-pattern--tmp-10 -> attack-pattern--8c32d9ed-bab7-5f60-a4d8-10ab43bb1bb7 [replaced]
+attack-pattern--tmp-11 -> attack-pattern--c26830aa-4b98-5bf3-b6e3-9cbb12c2e749 [replaced]
+attack-pattern--tmp-12 -> attack-pattern--9f618e90-d070-5d29-af5e-c5c5b1aab05c [replaced]
+attack-pattern--tmp-13 -> attack-pattern--3377f691-62d0-50e7-ae7c-6480fb756ddd [replaced]
+attack-pattern--tmp-14 -> attack-pattern--12458b9e-6112-512e-9a45-b5cc60618cd7 [replaced]
+attack-pattern--tmp-15 -> attack-pattern--a84f0afc-167b-5942-b22d-cf917e19476b [replaced]
+attack-pattern--tmp-16 -> attack-pattern--fb1c3fc1-9bdf-52d9-a621-2919c9ece365 [replaced]
+attack-pattern--tmp-17 -> attack-pattern--36f281cd-6fe1-5239-92cc-b4a79c41357a [replaced]
+attack-pattern--tmp-18 -> attack-pattern--9f059af0-5cf4-567c-ac02-7551f4264226 [replaced]
+attack-pattern--tmp-19 -> attack-pattern--6207e7ec-476d-5aef-b125-9554516b1c89 [replaced]
+attack-pattern--tmp-20 -> attack-pattern--75e23d35-4fa8-5672-8d1f-69727629d891 [replaced]
+attack-pattern--tmp-21 -> attack-pattern--8c742015-bdde-51ef-b7dd-4e06eabe7fe8 [replaced]
+attack-pattern--tmp-22 -> attack-pattern--8331c483-d5f4-5712-8f7e-fdf1c45b017e [replaced]
+attack-pattern--tmp-23 -> attack-pattern--239ab0f9-70e0-5b04-98c5-8cbef613a525 [replaced]
+indicator--tmp-1 -> indicator--ec58e012-dfbb-590f-898a-7faac4185e12 [replaced]
+indicator--tmp-2 -> indicator--d3780287-3c27-5279-814d-7c5b37a16021 [replaced]
+indicator--tmp-3 -> indicator--bacd70c0-ebef-52a1-bddb-62759c1b8f53 [replaced]
+indicator--tmp-4 -> indicator--afa3cdfa-2442-5d7d-95c6-3359d18df9e5 [replaced]
+indicator--tmp-5 -> indicator--f4073214-9421-53b3-96ae-e9b35fb36341 [replaced]
+relationship--tmp-1 -> relationship--3cb7b731-fafd-5cdc-aa00-b83faec16bda [replaced]
+relationship--tmp-2 -> relationship--acb1465f-b1e2-54fe-be73-b7b694a0d481 [replaced]
+
+[6] Running deterministic normalization/post-processing...
+Normalization changes:
+  [FIX] report--791ea958-24ff-5d0e-8bed-6508244da195: rebuilt object_refs with 32 non-report object IDs.
+
+[7] Running layered STIX validation...
+
+========== INITIAL VALIDATION ==========
+Overall       : VALID
+Golden Schema : PASS
+ID / Refs     : PASS
+Project Rules : PASS
+stix2 Library : PASS (allow_custom=True)
+Patterns      : PASS
+
+[8] Validation passed directly; finalizing STIX...
+[OK] VALID_DIRECT: H:\CTI-Phase2-v2\output\kb2_nimzaloader_stix.json
+
+============================================================================
+PIPELINE SUMMARY
+============================================================================
+TOTAL REPORTS                 : 1
+VALID DIRECT                  : 1
+VALID REPAIRED                : 0
+  ├─ deterministic            : 0
+  └─ with LLM                 : 0
+INVALID FINAL                 : 0
+PIPELINE FAILED               : 0
+SUCCESSFUL OUTPUTS            : 1
+OVERALL SUCCESS RATE          : 100.00%
+VALIDATION SUCCESS RATE       : 100.00%
+[OK] Summary saved: H:\CTI-Phase2-v2\output\kb2_nimzaloader_summary.json

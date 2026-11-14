@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1553.002",
+      "evidence": "Rewriting the malware could be an effort by threat actors to evade current detections.",
+      "shows": "create, acquire, or steal code signing materials to sign their malware or tools",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1489",
+      "evidence": "Commands from December 14, 2020 version.",
+      "shows": "stop or disable services on a system",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1071.001",
+      "evidence": "Its C&C used HTTPS requests with base64-encoded data: Figure 2.",
+      "shows": "communicate using application layer protocols associated with web traffic",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1082",
+      "evidence": "Example system information (formatted and trimmed for readability) from June 8, 2021 C++ version.",
+      "shows": "get detailed information about the operating system and hardware",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1059.005",
+      "evidence": "The VBS downloader would then download JSSLoader.",
+      "shows": "abuse Visual Basic (VB) for execution",
+      "supported": false,
+      "used_by": ""
+    }
+  ]
+}

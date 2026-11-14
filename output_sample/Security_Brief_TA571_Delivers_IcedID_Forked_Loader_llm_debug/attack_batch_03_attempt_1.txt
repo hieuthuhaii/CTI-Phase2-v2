@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1033",
+      "evidence": "This is to ensure only specifically targeted users receive the malware, and to bypass automated sandboxing or researcher activity.",
+      "shows": "System Owner/User Discovery",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1555.003",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1204.002",
+      "evidence": "The zip file contained a VBS script and a benign text file. The VBS script, if double clicked by the user, ran an embedded IcedID Forked loader with regsvr32.",
+      "shows": "A user opening a malicious file in order to gain execution",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1486",
+      "evidence": "Proofpoint assesses with high confidence that TA571 infections can lead to ransomware.",
+      "shows": "encrypt data on target systems or on large numbers of systems in a network to interrupt availability to system and network resources",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1608.001",
+      "evidence": "TA571 regularly uses 404 TDS in campaigns to deliver malware, including AsyncRAT, NetSupport, and DarkGate.",
+      "shows": "upload malware to third-party or adversary controlled infrastructure to make it accessible during targeting",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

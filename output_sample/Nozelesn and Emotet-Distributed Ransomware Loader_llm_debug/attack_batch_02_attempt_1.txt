@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1059.001",
+      "evidence": "PowerShell.exe was spawned. This connected to various IP addresses and eventually created another file in the system named 942.exe.",
+      "shows": "adversaries may abuse PowerShell commands and scripts for execution",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1204.002",
+      "evidence": "Emotet-related campaign hashes include 942.exe and indexerneutral.exe.",
+      "shows": "users may be subjected to social engineering to get them to open a file that will lead to code execution",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1027.009",
+      "evidence": "It also created two files with random filenames (as shown in our initial set of indicators in Table 1), which we identified as the secondary payload.",
+      "shows": "adversaries may embed payloads within other files to conceal malicious content from defenses",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1583.004",
+      "evidence": "Emotet was successfully copied and executed to S01 via administrative share.",
+      "shows": "adversaries may buy, lease, rent, or obtain physical servers that can be used during targeting",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1584.004",
+      "evidence": "Emotet was successfully copied and executed to S01 via administrative share.",
+      "shows": "adversaries may compromise third-party servers that can be used during targeting",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

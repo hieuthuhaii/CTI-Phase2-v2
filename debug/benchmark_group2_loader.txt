@@ -1,0 +1,72 @@
+[RAG] Loading embedding model...
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 2358.80it/s]
+[RERANK] Loading cross-encoder: BAAI/bge-reranker-base
+[RAG] Loading Chroma DB...
+[RAG] Loading original MITRE ATT&CK objects...
+[RAG] Ready.
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:   6%|▋         | 13/201 [00:00<00:01, 117.14it/s]Loading weights:  12%|█▏        | 25/201 [00:00<00:01, 104.29it/s]Loading weights:  24%|██▍       | 48/201 [00:00<00:01, 151.18it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 550.89it/s]
+[REPORT] S01 Batloader Malware Abuses Legitimate Tools, Uses Obfuscated JavaScript Files in Q4 2022 Attacks.txt  chunks=67 strict=19
+    baseline    cand= 37 pool= 65 omitted= 28 candRec=13/19 aligned=3 matched=2 22.9s
+    mg_all_floor0 cand= 38 pool= 52 omitted= 14 candRec=13/19 aligned=8 matched=6 1070.2s
+[REPORT] S02 Gootkit Loader Actively Targets Australian Healthcare Industry.txt  chunks=87 strict=15
+    baseline    cand= 36 pool= 87 omitted= 51 candRec=6/15 aligned=3 matched=1 22.8s
+    mg_all_floor0 cand= 38 pool= 59 omitted= 21 candRec=9/15 aligned=8 matched=2 1288.7s
+[REPORT] S03 Hunting for A New Stealthy Universal Rootkit Loader.txt  chunks=63 strict=16
+    baseline    cand= 39 pool= 75 omitted= 36 candRec=4/16 aligned=1 matched=0 22.3s
+    mg_all_floor0 cand= 38 pool= 53 omitted= 15 candRec=8/16 aligned=7 matched=4 1023.7s
+[REPORT] S04 NetDooka Framework Distributed via PrivateLoader Malware as Part of Pay-Per-Install Service.txt  chunks=96 strict=19
+    baseline    cand= 40 pool= 78 omitted= 38 candRec=9/19 aligned=6 matched=1 32.6s
+    mg_all_floor0 cand= 34 pool= 45 omitted= 11 candRec=10/19 aligned=6 matched=2 1099.9s
+[REPORT] S05 New_Variant_of_Buer_Loader_Written_in_Rust.txt  chunks=50 strict=16
+    baseline    cand= 35 pool= 74 omitted= 39 candRec=8/16 aligned=7 matched=5 16.2s
+    mg_all_floor0 cand= 41 pool= 58 omitted= 17 candRec=11/16 aligned=7 matched=3 657.2s
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (401 > 256). Running this sequence through the model will result in indexing errors
+[REPORT] S06 Nozelesn and Emotet-Distributed Ransomware Loader.txt  chunks=47 strict=11
+    baseline    cand= 33 pool= 55 omitted= 22 candRec=8/11 aligned=4 matched=2 15.9s
+    mg_all_floor0 cand= 35 pool= 46 omitted= 11 candRec=6/11 aligned=5 matched=3 802.5s
+[REPORT] S07 r00264__phase_1__securitycom__spyder_loader_malware_seen_in_recent_campaign_targeting_organizations_in_hong_kong.txt  chunks=63 strict=8
+    baseline    cand= 42 pool= 50 omitted=  8 candRec=3/8 aligned=1 matched=0 21.1s
+    mg_all_floor0 cand= 29 pool= 29 omitted=  0 candRec=6/8 aligned=3 matched=3 650.1s
+[REPORT] S08 TA416_Goes_to_Ground_and_Returns_with_a_Golang_PlugX_Malware_Loader.txt  chunks=37 strict=8
+    baseline    cand= 35 pool= 47 omitted= 12 candRec=7/8 aligned=4 matched=1 12.5s
+    mg_all_floor0 cand= 35 pool= 40 omitted=  5 candRec=7/8 aligned=4 matched=2 539.6s
+[REPORT] S09 URSNIF, EMOTET, DRIDEX and BitPaymer Linked by Loader.txt  chunks=24 strict=4
+    baseline    cand= 29 pool= 29 omitted=  0 candRec=3/4 aligned=2 matched=1 8.0s
+    mg_all_floor0 cand= 31 pool= 31 omitted=  0 candRec=3/4 aligned=3 matched=3 385.5s
+[REPORT] S10 ZLoader_Loads_Again_New_ZLoader_Variant_Returns.txt  chunks=62 strict=17
+    baseline    cand= 34 pool= 65 omitted= 31 candRec=10/17 aligned=8 matched=5 20.1s
+    mg_all_floor0 cand= 38 pool= 56 omitted= 18 candRec=10/17 aligned=8 matched=5 840.4s
+
+CrossEncoder: BAAI/bge-reranker-base
+Per report: aligned_any / strict GT   (candidates in brackets)
+report       chunks  GT    baseline mg_all_floo
+S01              67  19   3/19 (37)   8/19 (38)
+S02              87  15   3/15 (36)   8/15 (38)
+S03              63  16   1/16 (39)   7/16 (38)
+S04              96  19   6/19 (40)   6/19 (34)
+S05              50  16   7/16 (35)   7/16 (41)
+S06              47  11   4/11 (33)   5/11 (35)
+S07              63   8    1/8 (42)    3/8 (29)
+S08              37   8    4/8 (35)    4/8 (35)
+S09              24   4    2/4 (29)    3/4 (31)
+S10              62  17   8/17 (34)   8/17 (38)
+
+Positive reports scored: 10, strict GT: 133
+Macro Candidate Recall                 56.2%       65.1%
+Macro Evidence-Aligned Recall          31.3%       47.0%
+Micro Candidate Recall                 53.4%       62.4%
+Micro Evidence-Aligned Recall          29.3%       44.4%
+Micro matched-chunk aligned            13.5%       24.8%
+Micro pool recall (no budget)          74.4%       74.4%
+Micro pool aligned (no budget)         37.6%       50.4%
+Mean candidates / report                36.0        35.7
+Total omitted by budget                  265         112
+REVIEW techniques retrieved                9          19
+Total retrieval seconds                  194        8358
+N01 candidates (neg. control)              -           -
+
+Missed strict techniques (not aligned) per config:
+  [baseline] 94: S01:T1583.008, S01:T1608.006, S01:T1204.002, S01:T1027.001, S01:T1082, S01:T1033, S01:T1553.002, S01:T1027, S01:T1140, S01:T1105, S01:T1218.007, S01:T1059.001, S01:T1059.007, S01:T1059.006, S01:T1036.005, S01:T1219, S02:T1608.006, S02:T1584.004, S02:T1204.002, S02:T1059.001, S02:T1105, S02:T1027, S02:T1027.001, S02:T1036.005, S02:T1036.003, S02:T1055, S02:T1087.002, S02:T1558.003, S03:T1553.002, S03:T1027.002, S03:T1112, S03:T1568.002, S03:T1008, S03:T1105, S03:T1140, S03:T1620, S03:T1027.011, S03:T1070.004, S03:T1543.003, S03:T1562.001, S03:T1546.012, S03:T1557, S03:T1553.004, S04:T1204.002, S04:T1497.001, S04:T1140, S04:T1518.001, S04:T1562.001, S04:T1564.003, S04:T1053.005, S04:T1082, S04:T1113, S04:T1056.001, S04:T1498, S04:T1123, S04:T1125, S05:T1566.001, S05:T1566.002, S05:T1656, S05:T1218.011, S05:T1547.009, S05:T1614.001, S05:T1573.001, S05:T1132.001, S05:T1082, S06:T1059.005, S06:T1059.001, S06:T1105, S06:T1055, S06:T1021.002, S06:T1570, S06:T1036.008, S07:T1027.013, S07:T1480.001, S07:T1140, S07:T1489, S07:T1027, S07:T1070.004, S07:T1543.003, S08:T1672, S08:T1574.001, S08:T1027.013, S08:T1071.001, S09:T1140, S09:T1056.001, S10:T1204.002, S10:T1059.005, S10:T1105, S10:T1027.007, S10:T1027.016, S10:T1140, S10:T1573.001, S10:T1219, S10:T1005
+  [mg_all_floor0] 74: S01:T1583.008, S01:T1027.001, S01:T1082, S01:T1033, S01:T1553.002, S01:T1027, S01:T1140, S01:T1218.007, S01:T1059.003, S01:T1036.005, S01:T1219, S02:T1584.004, S02:T1204.002, S02:T1105, S02:T1027.001, S02:T1036.003, S02:T1087.002, S02:T1558.003, S03:T1027.002, S03:T1008, S03:T1105, S03:T1140, S03:T1620, S03:T1027.011, S03:T1562.001, S03:T1546.012, S03:T1557, S04:T1204.002, S04:T1105, S04:T1497.001, S04:T1140, S04:T1518.001, S04:T1562.001, S04:T1564.003, S04:T1543.003, S04:T1095, S04:T1113, S04:T1498, S04:T1123, S04:T1125, S05:T1566.002, S05:T1656, S05:T1059.005, S05:T1547.001, S05:T1614.001, S05:T1573.001, S05:T1132.001, S05:T1082, S05:T1033, S06:T1566.002, S06:T1059.005, S06:T1105, S06:T1055, S06:T1021.002, S06:T1036.008, S07:T1027.013, S07:T1480.001, S07:T1140, S07:T1027, S07:T1543.003, S08:T1574.001, S08:T1027.013, S08:T1620, S08:T1071.001, S09:T1140, S10:T1566.001, S10:T1204.002, S10:T1059.005, S10:T1105, S10:T1027, S10:T1027.007, S10:T1027.016, S10:T1140, S10:T1573.001
+
+[OK] JSON saved: H:\CTI-Phase2-v2\debug\benchmark_group2_loader.json

@@ -1,0 +1,221 @@
+{
+  "report_id": "S20",
+  "source_file": "sample_loader/r00389__phase_6__unknown__phantomvai_loader_delivers_a_range_of_infostealers.txt",
+  "title": "PhantomVAI Loader / Katz Stealer (Palo Alto Networks Unit 42)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "Phishing attachment, obfuscated JS/VBS, encoded PowerShell, steganography, VM checks, process hollowing.",
+  "strict_gt": [
+    {
+      "technique_id": "T1566.001",
+      "name": "Phishing: Spearphishing Attachment",
+      "evidence": [
+        {
+          "text": "The infection chain starts with a phishing email that contains a malicious attachment.",
+          "source_lines": [
+            9
+          ]
+        }
+      ],
+      "reason": "Phishing attachment."
+    },
+    {
+      "technique_id": "T1204.002",
+      "name": "User Execution: Malicious File",
+      "evidence": [
+        {
+          "text": "to trick the targeted users into opening the malicious attachment",
+          "source_lines": [
+            10
+          ]
+        }
+      ],
+      "reason": "User opens attachment."
+    },
+    {
+      "technique_id": "T1059.007",
+      "name": "Command and Scripting Interpreter: JavaScript",
+      "evidence": [
+        {
+          "text": "The phishing email attachments are archived JavaScript or VBS files.",
+          "source_lines": [
+            11
+          ]
+        }
+      ],
+      "reason": "JavaScript."
+    },
+    {
+      "technique_id": "T1059.005",
+      "name": "Command and Scripting Interpreter: Visual Basic",
+      "evidence": [
+        {
+          "text": "The phishing email attachments are archived JavaScript or VBS files.",
+          "source_lines": [
+            11
+          ]
+        }
+      ],
+      "reason": "VBS."
+    },
+    {
+      "technique_id": "T1027",
+      "name": "Obfuscated Files or Information",
+      "evidence": [
+        {
+          "text": "Threat actors obfuscate these scripts in an attempt to bypass detections.",
+          "source_lines": [
+            11
+          ]
+        }
+      ],
+      "reason": "Obfuscated scripts."
+    },
+    {
+      "technique_id": "T1059.001",
+      "name": "Command and Scripting Interpreter: PowerShell",
+      "evidence": [
+        {
+          "text": "The script embeds a Base64-encoded PowerShell script and executes it",
+          "source_lines": [
+            12
+          ]
+        }
+      ],
+      "reason": "PowerShell."
+    },
+    {
+      "technique_id": "T1027.010",
+      "name": "Obfuscated Files or Information: Command Obfuscation",
+      "evidence": [
+        {
+          "text": "The script embeds a Base64-encoded PowerShell script and executes it",
+          "source_lines": [
+            12
+          ]
+        }
+      ],
+      "reason": "Encoded command."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "The decoded PowerShell script downloads and loads the next stage of the infection.",
+          "source_lines": [
+            13
+          ]
+        },
+        {
+          "text": "PhantomVAI Loader downloads the payload from the URL specified as a command-line parameter",
+          "source_lines": [
+            21
+          ]
+        }
+      ],
+      "reason": "Downloads stages."
+    },
+    {
+      "technique_id": "T1027.003",
+      "name": "Obfuscated Files or Information: Steganography",
+      "evidence": [
+        {
+          "text": "The PowerShell script downloads a GIF or other image file that conceals the loader payload.",
+          "source_lines": [
+            14
+          ]
+        }
+      ],
+      "reason": "Steganography."
+    },
+    {
+      "technique_id": "T1140",
+      "name": "Deobfuscate/Decode Files or Information",
+      "evidence": [
+        {
+          "text": "the PowerShell script decodes the text and loads the DLL",
+          "source_lines": [
+            16
+          ]
+        }
+      ],
+      "reason": "Decodes the DLL."
+    },
+    {
+      "technique_id": "T1497.001",
+      "name": "Virtualization/Sandbox Evasion: System Checks",
+      "evidence": [
+        {
+          "text": "it performs checks to determine whether it is running on a virtual machine",
+          "source_lines": [
+            19
+          ]
+        }
+      ],
+      "reason": "VM checks."
+    },
+    {
+      "technique_id": "T1055.012",
+      "name": "Process Injection: Process Hollowing",
+      "evidence": [
+        {
+          "text": "using the process hollowing technique",
+          "source_lines": [
+            21
+          ]
+        }
+      ],
+      "reason": "Process hollowing."
+    },
+    {
+      "technique_id": "T1614.001",
+      "name": "System Location Discovery: System Language Discovery",
+      "evidence": [
+        {
+          "text": "and compares it to a hardcoded list of country codes by using the following APIs:",
+          "source_lines": [
+            25
+          ]
+        }
+      ],
+      "reason": "Language check."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1620",
+      "name": "Reflective Code Loading",
+      "evidence": [
+        {
+          "text": "the PowerShell script decodes the text and loads the DLL",
+          "source_lines": [
+            16
+          ]
+        }
+      ],
+      "reason": "Reflective load implied."
+    },
+    {
+      "technique_id": "T1480",
+      "name": "Execution Guardrails",
+      "evidence": [
+        {
+          "text": "If it finds a match, Katz Stealer stops executing.",
+          "source_lines": [
+            26
+          ]
+        }
+      ],
+      "reason": "CIS check as guardrail."
+    }
+  ]
+}

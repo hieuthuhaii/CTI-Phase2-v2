@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1584.001",
+      "evidence": "The abuse of VLC Media Player, a widely used legitimate tool, is another key feature of this attack.",
+      "shows": "Adversaries may hijack domains and/or subdomains that can be used during targeting.",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1558.003",
+      "evidence": "The file krb.txt was created by one of the injected processes that contains Kerberos hashes for several accounts.",
+      "shows": "Adversaries may abuse a valid Kerberos ticket-granting ticket (TGT) or sniff network traffic to obtain a ticket-granting service (TGS) ticket that may be vulnerable to Brute Force.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1550.003",
+      "evidence": "The file krb.txt was created by one of the injected processes that contains Kerberos hashes for several accounts.",
+      "shows": "Adversaries may “pass the ticket” using stolen Kerberos tickets to move laterally within an environment, bypassing normal system access controls.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1027.002",
+      "evidence": "Obfuscation methods used in the samples also show features of Gootkit loader's current activities, which will help security teams to detect this threat.",
+      "shows": "Adversaries may perform software packing or virtual machine software protection to conceal their code. Software packing is a method of compressing or encrypting an executable.",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1608.001",
+      "evidence": "Our monitoring of Gootkit loader activity that uses SEO poisoning has revealed that the malicious actors behind it are actively implementing their...",
+      "shows": "Adversaries may upload malware to third-party or adversary controlled infrastructure to make it accessible during targeting.",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

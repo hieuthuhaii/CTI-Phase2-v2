@@ -1,0 +1,888 @@
+{
+  "meta_form": {
+    "report_name": "Connections Between EMOTET, URSNIF, DRIDEX, and BitPaymer",
+    "malware": [
+      {
+        "name": "URSNIF",
+        "is_family": false
+      },
+      {
+        "name": "DRIDEX",
+        "is_family": false
+      },
+      {
+        "name": "EMOTET",
+        "is_family": false
+      },
+      {
+        "name": "BitPaymer",
+        "is_family": false
+      }
+    ],
+    "threat_actors": [],
+    "campaigns": [],
+    "iocs": [
+      {
+        "value": "9d38a0220b2dfb353fc34d03079f2ba2c7de1d4a234f6a2b06365bfc1870cd89",
+        "belongs_to": "URSNIF",
+        "evidence": "SHA256 of URSNIF"
+      },
+      {
+        "value": "cbd130b4b714c9bb0a62e45b2e07f3ab20a6db3abd1899aa3ec21f402d25779e",
+        "belongs_to": "DRIDEX",
+        "evidence": "SHA256 of DRIDEX"
+      },
+      {
+        "value": "0a47f5b274e803754ce84ebd66599eb35795fb851f55062ff042e73e2b9d5763",
+        "belongs_to": "EMOTET",
+        "evidence": "SHA256 of EMOTET"
+      },
+      {
+        "value": "d693c33dd550529f3634e3c7e53d82df70c9d4fbd0c339dbc1849ada9e539ea2",
+        "belongs_to": "BitPaymer",
+        "evidence": "SHA256 of BitPaymer"
+      }
+    ],
+    "links": [
+      {
+        "source": "EMOTET",
+        "relationship": "drops",
+        "target": "URSNIF",
+        "evidence": "Other publications have also mentioned observing obfuscation techniques between EMOTET and URSNIF/GOZI-ISFB."
+      },
+      {
+        "source": "DRIDEX",
+        "relationship": "drops",
+        "target": "BitPaymer",
+        "evidence": "Security researchers later published evidence that not only was DRIDEX dropping BitPaymer, but that it also came from the same cybercriminal group."
+      }
+    ]
+  },
+  "meta_error": "",
+  "decisions": [
+    {
+      "technique_id": "T1587.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "EMOTET."
+    },
+    {
+      "technique_id": "T1588.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Malware | SHA256 |: | URSNIF | 9d38a0220b2dfb353fc34d03079f2ba2c7de1d4a234f6a2b06365bfc1870cd89 |"
+    },
+    {
+      "technique_id": "T1586",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1588.006",
+      "supported": true,
+      "used_by": "",
+      "evidence": "exploit known, unknown, or undisclosed vulnerabilities"
+    },
+    {
+      "technique_id": "T1583.006",
+      "supported": true,
+      "used_by": "",
+      "evidence": "register for web services"
+    },
+    {
+      "technique_id": "T1213.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1555.003",
+      "supported": true,
+      "used_by": "URSNIF / GOZI-ISFB",
+      "evidence": "features a keylogger, and steals credentials stored in browsers and applications."
+    },
+    {
+      "technique_id": "T1056.001",
+      "supported": true,
+      "used_by": "URSNIF / GOZI-ISFB",
+      "evidence": "features a keylogger, and steals credentials stored in browsers and applications."
+    },
+    {
+      "technique_id": "T1566.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1027.013",
+      "supported": true,
+      "used_by": "",
+      "evidence": "We compared the disassembled codes from the samples we had and noticed the encrypted payload address and size placed into the decryption procedure located at..."
+    },
+    {
+      "technique_id": "T1185",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Another banking trojan that targets banking and financial institutions, the cybercriminals behind it use various methods and techniques to steal personal information and credentials through malicious attachments and HTML injections."
+    },
+    {
+      "technique_id": "T1204.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Trend Micro™ Deep Discovery™ has an email inspection layer that can protect enterprises by detecting malicious attachments and URLs."
+    },
+    {
+      "technique_id": "T1027.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "While the first figure of the disassembled PE packers had small differences in their arithmetic operations’ instructions, we found that the four payload decryption procedures were identical in data structures’ overview on the way they decrypted the actual PE payloads."
+    },
+    {
+      "technique_id": "T1021.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "This ransomware was used to target medical institutions via remote desktop protocol and other email-related techniques, momentarily shutting down routine services for a high ransom."
+    },
+    {
+      "technique_id": "T1056.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1057",
+      "supported": true,
+      "used_by": "",
+      "evidence": "This spyware monitors traffic, features a keylogger, and steals credentials stored in browsers and applications."
+    },
+    {
+      "technique_id": "T1105",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Discovered by Trend Micro in 2014, this malware acts as a loader for payloads such as Gootkit, ZeusPanda, IcedID, TrickBot, and DRIDEX for critical attacks."
+    },
+    {
+      "technique_id": "T1569.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": "Discovered by Trend Micro in 2014, this malware acts as a loader for payloads such as Gootkit, ZeusPanda, IcedID, TrickBot, and DRIDEX for critical attacks."
+    },
+    {
+      "technique_id": "T1135",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1027.005",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Indicators of Compromise"
+    },
+    {
+      "technique_id": "T1543.003",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1584.005",
+      "supported": true,
+      "used_by": "EMOTET",
+      "evidence": "In our history of monitoring botnets and the underground organizations who make and/or use them, the cybercriminals behind EMOTET may be sharing to collaborate..."
+    },
+    {
+      "technique_id": "T1204.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1217",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1005",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1583.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": "Alliances like these could lead to more destructive malware deployments in the future."
+    },
+    {
+      "technique_id": "T1071.003",
+      "supported": false,
+      "used_by": "",
+      "evidence": "Regular education awareness sessions and reminders for employees can help protect the enterprise from attacks and intrusions from malicious emails and URLs."
+    },
+    {
+      "technique_id": "T1588.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "During our analysis, we found evidence that the malware families identified had shared loaders: the overview of the payload decryption procedure, and the loaders’ internal data structure."
+    },
+    {
+      "technique_id": "T1027.009",
+      "supported": false,
+      "used_by": "",
+      "evidence": "The malware creators of GOZI admitted to its creation and distribution, and was sentenced in 2015 and 2016."
+    },
+    {
+      "technique_id": "T1598.003",
+      "supported": false,
+      "used_by": "",
+      "evidence": "Regular education awareness sessions and reminders for employees can help protect the enterprise from attacks and intrusions from malicious emails and URLs."
+    },
+    {
+      "technique_id": "T1082",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    }
+  ],
+  "validated": {
+    "report_name": "Connections Between EMOTET, URSNIF, DRIDEX, and BitPaymer",
+    "malware": [
+      {
+        "name": "URSNIF",
+        "is_family": false
+      },
+      {
+        "name": "DRIDEX",
+        "is_family": false
+      },
+      {
+        "name": "EMOTET",
+        "is_family": false
+      },
+      {
+        "name": "BitPaymer",
+        "is_family": false
+      }
+    ],
+    "threat_actors": [],
+    "campaigns": [],
+    "iocs": [
+      {
+        "path": "file:hashes.'SHA-256'",
+        "value": "9d38a0220b2dfb353fc34d03079f2ba2c7de1d4a234f6a2b06365bfc1870cd89",
+        "belongs_to": "URSNIF",
+        "evidence": "| URSNIF | 9d38a0220b2dfb353fc34d03079f2ba2c7de1d4a234f6a2b06365bfc1870cd89 |"
+      },
+      {
+        "path": "file:hashes.'SHA-256'",
+        "value": "cbd130b4b714c9bb0a62e45b2e07f3ab20a6db3abd1899aa3ec21f402d25779e",
+        "belongs_to": "DRIDEX",
+        "evidence": "| DRIDEX | cbd130b4b714c9bb0a62e45b2e07f3ab20a6db3abd1899aa3ec21f402d25779e |"
+      },
+      {
+        "path": "file:hashes.'SHA-256'",
+        "value": "0a47f5b274e803754ce84ebd66599eb35795fb851f55062ff042e73e2b9d5763",
+        "belongs_to": "EMOTET",
+        "evidence": "| EMOTET | 0a47f5b274e803754ce84ebd66599eb35795fb851f55062ff042e73e2b9d5763 |"
+      },
+      {
+        "path": "file:hashes.'SHA-256'",
+        "value": "d693c33dd550529f3634e3c7e53d82df70c9d4fbd0c339dbc1849ada9e539ea2",
+        "belongs_to": "BitPaymer",
+        "evidence": "| BitPaymer | d693c33dd550529f3634e3c7e53d82df70c9d4fbd0c339dbc1849ada9e539ea2 |"
+      }
+    ],
+    "links": [
+      {
+        "source": "EMOTET",
+        "target": "URSNIF",
+        "relationship": "drops",
+        "evidence": "Other publications have also mentioned observing obfuscation techniques between EMOTET and URSNIF/GOZI-ISFB.",
+        "source_type": "malware",
+        "target_type": "malware"
+      },
+      {
+        "source": "DRIDEX",
+        "target": "BitPaymer",
+        "relationship": "drops",
+        "evidence": "Security researchers later published evidence that not only was DRIDEX dropping BitPaymer, but that it also came from the same",
+        "source_type": "malware",
+        "target_type": "malware"
+      }
+    ],
+    "techniques": [
+      {
+        "technique_id": "T1588.006",
+        "name": "Vulnerabilities",
+        "used_by": "",
+        "evidence": "exploit known, unknown, or undisclosed vulnerabilities",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1555.003",
+        "name": "Credentials from Web Browsers",
+        "used_by": "",
+        "evidence": "features a keylogger, and steals credentials stored in browsers and applications.",
+        "evidence_status": "model",
+        "attribution": "dropped: used_by is not a validated named entity"
+      },
+      {
+        "technique_id": "T1056.001",
+        "name": "Keylogging",
+        "used_by": "",
+        "evidence": "features a keylogger, and steals credentials stored in browsers and applications.",
+        "evidence_status": "model",
+        "attribution": "dropped: used_by is not a validated named entity"
+      },
+      {
+        "technique_id": "T1027.013",
+        "name": "Encrypted/Encoded File",
+        "used_by": "",
+        "evidence": "disassembled codes from the samples we had and noticed the encrypted payload address and size placed into the decryption procedure",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1185",
+        "name": "Browser Session Hijacking",
+        "used_by": "",
+        "evidence": "trojan that targets banking and financial institutions, the cybercriminals behind it use various methods and techniques to steal personal information",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1027.002",
+        "name": "Software Packing",
+        "used_by": "",
+        "evidence": "While the first figure of the disassembled PE packers had small differences in their arithmetic operations’ instructions, we found that",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1021.001",
+        "name": "Remote Desktop Protocol",
+        "used_by": "",
+        "evidence": "This ransomware was used to target medical institutions via remote desktop protocol and other email-related techniques, momentarily shutting down routine",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1057",
+        "name": "Process Discovery",
+        "used_by": "",
+        "evidence": "This spyware monitors traffic, features a keylogger, and steals credentials stored in browsers and applications.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1027.005",
+        "name": "Indicator Removal from Tools",
+        "used_by": "",
+        "evidence": "Indicators of Compromise",
+        "evidence_status": "model",
+        "attribution": "none"
+      }
+    ],
+    "source": {},
+    "dates": {}
+  },
+  "rejections": [
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1587.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"EMOTET.\"}",
+      "reason": "evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1588.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"Malware | SHA256 |: | URSNIF | 9d38a0220b2dfb353fc34d03079f2ba2c7de1d4a234f6a2b06365bfc1870cd89 |\"}",
+      "reason": "evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1583.006\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"register for web services\"}",
+      "reason": "evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1204.002\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"Trend Micro™ Deep Discovery™ has an email inspection layer that can protect enterprises by detecting malicious attachments and URLs.\"}",
+      "reason": "T1204.002 requires user-driven execution of a malicious file; the mere presence or automatic execution of a file is insufficient"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1105\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"Discovered by Trend Micro in 2014, this malware acts as a loader for payloads such as Gootkit, ZeusPanda, IcedID, TrickBot, and DRIDEX for critical",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1584.005\", \"supported\": true, \"used_by\": \"EMOTET\", \"evidence\": \"In our history of monitoring botnets and the underground organizations who make and/or use them, the cybercriminals behind EMOTET may be ",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1588.002\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"During our analysis, we found evidence that the malware families identified had shared loaders: the overview of the payload decryption procedur",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    }
+  ],
+  "adjustments": [
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"9d38a0220b2dfb353fc34d03079f2ba2c7de1d4a234f6a2b06365bfc1870cd89\", \"belongs_to\": \"URSNIF\", \"evidence\": \"SHA256 of URSNIF\"}",
+      "action": "IOC kept; evidence normalized from report"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"cbd130b4b714c9bb0a62e45b2e07f3ab20a6db3abd1899aa3ec21f402d25779e\", \"belongs_to\": \"DRIDEX\", \"evidence\": \"SHA256 of DRIDEX\"}",
+      "action": "IOC kept; evidence normalized from report"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"0a47f5b274e803754ce84ebd66599eb35795fb851f55062ff042e73e2b9d5763\", \"belongs_to\": \"EMOTET\", \"evidence\": \"SHA256 of EMOTET\"}",
+      "action": "IOC kept; evidence normalized from report"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"d693c33dd550529f3634e3c7e53d82df70c9d4fbd0c339dbc1849ada9e539ea2\", \"belongs_to\": \"BitPaymer\", \"evidence\": \"SHA256 of BitPaymer\"}",
+      "action": "IOC kept; evidence normalized from report"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"DRIDEX\", \"relationship\": \"drops\", \"target\": \"BitPaymer\", \"evidence\": \"Security researchers later published evidence that not only was DRIDEX dropping BitPaymer, but that it also came from ",
+      "action": "link kept; evidence shortened to a <=20-word verbatim span"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1555.003\", \"used_by\": \"URSNIF / GOZI-ISFB\"}",
+      "action": "technique kept; dropped: used_by is not a validated named entity"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1056.001\", \"used_by\": \"URSNIF / GOZI-ISFB\"}",
+      "action": "technique kept; dropped: used_by is not a validated named entity"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1027.013\", \"original_evidence_words\": 25}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1185\", \"original_evidence_words\": 30}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1027.002\", \"original_evidence_words\": 40}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1021.001\", \"original_evidence_words\": 25}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    }
+  ],
+  "candidates": 31,
+  "candidate_details": {
+    "T1587.001": {
+      "name": "Malware",
+      "definition": "Adversaries may develop malware and malware components that can be used during targeting.",
+      "retrieval_evidence": "EMOTET.",
+      "via": "both",
+      "matched_chunk": 7,
+      "matched_field": "name",
+      "similarity": 0.974,
+      "report_passages": []
+    },
+    "T1588.001": {
+      "name": "Malware",
+      "definition": "Adversaries may buy, steal, or download malware that can be used during targeting. Malicious software can include payloads, droppers, post-compromise tools, backdoors, packers, and C2 protocols.",
+      "retrieval_evidence": "Malware | SHA256 |: | URSNIF | 9d38a0220b2dfb353fc34d03079f2ba2c7de1d4a234f6a2b06365bfc1870cd89 |",
+      "via": "both",
+      "matched_chunk": 22,
+      "matched_field": "name",
+      "similarity": 0.967,
+      "report_passages": []
+    },
+    "T1586": {
+      "name": "Compromise Accounts",
+      "definition": "Adversaries may compromise accounts with services that can be used during targeting. For operations incorporating social engineering, the utilization of an online persona may be important.",
+      "retrieval_evidence": "Indicators of Compromise",
+      "via": "direct",
+      "matched_chunk": 21,
+      "matched_field": "name",
+      "similarity": 0.877,
+      "report_passages": []
+    },
+    "T1588.006": {
+      "name": "Vulnerabilities",
+      "definition": "Adversaries may acquire information about vulnerabilities that can be used during targeting.",
+      "retrieval_evidence": "...sandboxing, XGen security can secure systems against modern threats that bypass traditional controls; exploit known, unknown, or undisclosed vulnerabilities;...",
+      "via": "direct",
+      "matched_chunk": 20,
+      "matched_field": "name",
+      "similarity": 0.853,
+      "report_passages": []
+    },
+    "T1583.006": {
+      "name": "Web Services",
+      "definition": "Adversaries may register for web services that can be used during targeting.",
+      "retrieval_evidence": "With capabilities like web/URL filtering, behavioral analysis, and custom sandboxing, XGen security can secure systems against modern threats that bypass...",
+      "via": "direct",
+      "matched_chunk": 20,
+      "matched_field": "name",
+      "similarity": 0.762,
+      "report_passages": []
+    },
+    "T1213.002": {
+      "name": "Sharepoint",
+      "definition": "Adversaries may leverage the SharePoint repository as a source to mine valuable information.",
+      "retrieval_evidence": "Background and details In order to have a better understanding of the significance of these connections, here’s a summarized background of each malware family:...",
+      "via": "direct",
+      "matched_chunk": 3,
+      "matched_field": "description",
+      "similarity": 0.535,
+      "report_passages": []
+    },
+    "T1555.003": {
+      "name": "Credentials from Web Browsers",
+      "definition": "Adversaries may acquire credentials from web browsers by reading files specific to the target browser.",
+      "retrieval_evidence": "This spyware monitors traffic, features a keylogger, and steals credentials stored in browsers and applications.",
+      "via": "relationship",
+      "matched_chunk": 4,
+      "matched_field": "relationship.description",
+      "similarity": 0.999,
+      "report_passages": []
+    },
+    "T1056.001": {
+      "name": "Keylogging",
+      "definition": "Adversaries may log user keystrokes to intercept credentials as the user types them.",
+      "retrieval_evidence": "This spyware monitors traffic, features a keylogger, and steals credentials stored in browsers and applications.",
+      "via": "relationship",
+      "matched_chunk": 4,
+      "matched_field": "relationship.description",
+      "similarity": 0.999,
+      "report_passages": []
+    },
+    "T1566.001": {
+      "name": "Spearphishing Attachment",
+      "definition": "Adversaries may send spearphishing emails with a malicious attachment in an attempt to gain access to victim systems. Spearphishing attachment is a specific variant of spearphishing.",
+      "retrieval_evidence": "Trend Micro™ Deep Discovery™ has an email inspection layer that can protect enterprises by detecting malicious attachments and URLs.",
+      "via": "relationship",
+      "matched_chunk": 19,
+      "matched_field": "relationship.description",
+      "similarity": 0.997,
+      "report_passages": []
+    },
+    "T1027.013": {
+      "name": "Encrypted/Encoded File",
+      "definition": "Adversaries may encrypt or encode files to obfuscate strings, bytes, and other specific patterns to impede detection.",
+      "retrieval_evidence": "We compared the disassembled codes from the samples we had and noticed the encrypted payload address and size placed into the decryption procedure located at...",
+      "via": "relationship",
+      "matched_chunk": 12,
+      "matched_field": "relationship.description",
+      "similarity": 0.995,
+      "report_passages": []
+    },
+    "T1185": {
+      "name": "Browser Session Hijacking",
+      "definition": "Adversaries may take advantage of security vulnerabilities and inherent functionality in browser software to change content, modify user-behaviors, and intercept information as part of various...",
+      "retrieval_evidence": "...banking trojan that targets banking and financial institutions, the cybercriminals behind it use various methods and techniques to steal personal information...",
+      "via": "relationship",
+      "matched_chunk": 6,
+      "matched_field": "relationship.description",
+      "similarity": 0.993,
+      "report_passages": []
+    },
+    "T1204.002": {
+      "name": "Malicious File",
+      "definition": "An adversary may rely upon a user opening a malicious file in order to gain execution. Users may be subjected to social engineering to get them to open a file that will lead to code execution.",
+      "retrieval_evidence": "Trend Micro™ Deep Discovery™ has an email inspection layer that can protect enterprises by detecting malicious attachments and URLs.",
+      "via": "relationship",
+      "matched_chunk": 19,
+      "matched_field": "relationship.description",
+      "similarity": 0.992,
+      "report_passages": []
+    },
+    "T1027.002": {
+      "name": "Software Packing",
+      "definition": "Adversaries may perform software packing or virtual machine software protection to conceal their code. Software packing is a method of compressing or encrypting an executable.",
+      "retrieval_evidence": "While the first figure of the disassembled PE packers had small differences in their arithmetic operations’ instructions, we found that the four payload...",
+      "via": "relationship",
+      "matched_chunk": 10,
+      "matched_field": "relationship.description",
+      "similarity": 0.991,
+      "report_passages": []
+    },
+    "T1021.001": {
+      "name": "Remote Desktop Protocol",
+      "definition": "Adversaries may use Valid Accounts to log into a computer using the Remote Desktop Protocol (RDP). The adversary may then perform actions as the logged-on user.",
+      "retrieval_evidence": "This ransomware was used to target medical institutions via remote desktop protocol and other email-related techniques, momentarily shutting down routine...",
+      "via": "relationship",
+      "matched_chunk": 9,
+      "matched_field": "relationship.description",
+      "similarity": 0.99,
+      "report_passages": []
+    },
+    "T1056.002": {
+      "name": "GUI Input Capture",
+      "definition": "Adversaries may mimic common operating system GUI components to prompt users for credentials with a seemingly legitimate prompt.",
+      "retrieval_evidence": "Another banking trojan that targets banking and financial institutions, the cybercriminals behind it use various methods and techniques to steal personal...",
+      "via": "relationship",
+      "matched_chunk": 6,
+      "matched_field": "relationship.description",
+      "similarity": 0.986,
+      "report_passages": []
+    },
+    "T1057": {
+      "name": "Process Discovery",
+      "definition": "Adversaries may attempt to get information about running processes on a system.",
+      "retrieval_evidence": "This spyware monitors traffic, features a keylogger, and steals credentials stored in browsers and applications.",
+      "via": "relationship",
+      "matched_chunk": 4,
+      "matched_field": "relationship.description",
+      "similarity": 0.981,
+      "report_passages": []
+    },
+    "T1105": {
+      "name": "Ingress Tool Transfer",
+      "definition": "Adversaries may transfer tools or other files from an external system into a compromised environment.",
+      "retrieval_evidence": "Discovered by Trend Micro in 2014, this malware acts as a loader for payloads such as Gootkit, ZeusPanda, IcedID, TrickBot, and DRIDEX for critical attacks.",
+      "via": "relationship",
+      "matched_chunk": 7,
+      "matched_field": "relationship.description",
+      "similarity": 0.981,
+      "report_passages": []
+    },
+    "T1569.002": {
+      "name": "Service Execution",
+      "definition": "Adversaries may abuse the Windows service control manager to execute malicious commands or payloads.",
+      "retrieval_evidence": "Discovered by Trend Micro in 2014, this malware acts as a loader for payloads such as Gootkit, ZeusPanda, IcedID, TrickBot, and DRIDEX for critical attacks.",
+      "via": "relationship",
+      "matched_chunk": 7,
+      "matched_field": "relationship.description",
+      "similarity": 0.975,
+      "report_passages": []
+    },
+    "T1135": {
+      "name": "Network Share Discovery",
+      "definition": "Adversaries may look for folders and drives shared on remote systems as a means of identifying sources of information to gather as a precursor for Collection and to identify potential systems of...",
+      "retrieval_evidence": "During our analysis, we found evidence that the malware families identified had shared loaders: the overview of the payload decryption procedure, and the...",
+      "via": "relationship",
+      "matched_chunk": 10,
+      "matched_field": "relationship.description",
+      "similarity": 0.96,
+      "report_passages": []
+    },
+    "T1027.005": {
+      "name": "Indicator Removal from Tools",
+      "definition": "Adversaries may remove indicators from tools if they believe their malicious tool was detected, quarantined, or otherwise curtailed.",
+      "retrieval_evidence": "Indicators of Compromise",
+      "via": "relationship",
+      "matched_chunk": 21,
+      "matched_field": "relationship.description",
+      "similarity": 0.905,
+      "report_passages": []
+    },
+    "T1543.003": {
+      "name": "Windows Service",
+      "definition": "Adversaries may create or modify Windows services to repeatedly execute malicious payloads as part of persistence.",
+      "retrieval_evidence": "...controls; exploit known, unknown, or undisclosed vulnerabilities; either steal or encrypt personally identifiable data; or conduct malicious cryptocurrency...",
+      "via": "relationship",
+      "matched_chunk": 20,
+      "matched_field": "relationship.description",
+      "similarity": 0.868,
+      "report_passages": []
+    },
+    "T1584.005": {
+      "name": "Botnet",
+      "definition": "Adversaries may compromise numerous third-party systems to form a botnet that can be used during targeting.",
+      "retrieval_evidence": "In our history of monitoring botnets and the underground organizations who make and/or use them, the cybercriminals behind EMOTET may be sharing to collaborate...",
+      "via": "relationship",
+      "matched_chunk": 16,
+      "matched_field": "relationship.description",
+      "similarity": 0.839,
+      "report_passages": []
+    },
+    "T1204.001": {
+      "name": "Malicious Link",
+      "definition": "An adversary may rely upon a user clicking a malicious link in order to gain execution. Users may be subjected to social engineering to get them to click on a link that will lead to code execution.",
+      "retrieval_evidence": "Installing and updating a multi-layered protection and solution in preventing online banking threats can go a long way in securing businesses.",
+      "via": "relationship",
+      "matched_chunk": 18,
+      "matched_field": "relationship.description",
+      "similarity": 0.833,
+      "report_passages": []
+    },
+    "T1217": {
+      "name": "Browser Information Discovery",
+      "definition": "Adversaries may enumerate information about browsers to learn more about compromised environments.",
+      "retrieval_evidence": "Installing and updating a multi-layered protection and solution in preventing online banking threats can go a long way in securing businesses.",
+      "via": "relationship",
+      "matched_chunk": 18,
+      "matched_field": "relationship.description",
+      "similarity": 0.815,
+      "report_passages": []
+    },
+    "T1005": {
+      "name": "Data from Local System",
+      "definition": "Adversaries may search local system sources, such as file systems, configuration files, local databases, virtual machine files, or process memory, to find files of interest and sensitive data prior...",
+      "retrieval_evidence": "Data structure used by the shared loader.",
+      "via": "relationship",
+      "matched_chunk": 14,
+      "matched_field": "relationship.description",
+      "similarity": 0.794,
+      "report_passages": []
+    },
+    "T1583.001": {
+      "name": "Domains",
+      "definition": "Adversaries may acquire domains that can be used during targeting. Domain names are the human readable names used to represent one or more IP addresses.",
+      "retrieval_evidence": "More than ever, it is important for organizations to heighten cybersecurity preventive measures, such as establishing policies and procedures for handling...",
+      "via": "relationship",
+      "matched_chunk": 17,
+      "matched_field": "relationship.description",
+      "similarity": 0.78,
+      "report_passages": []
+    },
+    "T1071.003": {
+      "name": "Mail Protocols",
+      "definition": "Adversaries may communicate using application layer protocols associated with electronic mail delivery to avoid detection/network filtering by blending in with existing traffic.",
+      "retrieval_evidence": "Regular education awareness sessions and reminders for employees can help protect the enterprise from attacks and intrusions from malicious emails and URLs.",
+      "via": "relationship",
+      "matched_chunk": 17,
+      "matched_field": "relationship.description",
+      "similarity": 0.779,
+      "report_passages": []
+    },
+    "T1588.002": {
+      "name": "Tool",
+      "definition": "Adversaries may buy, steal, or download software tools that can be used during targeting. Tools can be open or closed source, free or commercial.",
+      "retrieval_evidence": "Installing and updating a multi-layered protection and solution in preventing online banking threats can go a long way in securing businesses.",
+      "via": "relationship",
+      "matched_chunk": 18,
+      "matched_field": "relationship.description",
+      "similarity": 0.755,
+      "report_passages": []
+    },
+    "T1027.009": {
+      "name": "Embedded Payloads",
+      "definition": "Adversaries may embed payloads within other files to conceal malicious content from defenses.",
+      "retrieval_evidence": "Overview of identical structures of payloads’ loader decryption procedures.",
+      "via": "relationship",
+      "matched_chunk": 11,
+      "matched_field": "relationship.description",
+      "similarity": 0.703,
+      "report_passages": []
+    },
+    "T1598.003": {
+      "name": "Spearphishing Link",
+      "definition": "Adversaries may send spearphishing messages with a malicious link to elicit sensitive information that can be used during targeting.",
+      "retrieval_evidence": "Regular education awareness sessions and reminders for employees can help protect the enterprise from attacks and intrusions from malicious emails and URLs.",
+      "via": "relationship",
+      "matched_chunk": 17,
+      "matched_field": "relationship.description",
+      "similarity": 0.651,
+      "report_passages": []
+    },
+    "T1082": {
+      "name": "System Information Discovery",
+      "definition": "An adversary may attempt to get detailed information about the operating system and hardware, including version, patches, hotfixes, service packs, and architecture.",
+      "retrieval_evidence": "Malware | SHA256 |: | URSNIF | 9d38a0220b2dfb353fc34d03079f2ba2c7de1d4a234f6a2b06365bfc1870cd89 |",
+      "via": "relationship",
+      "matched_chunk": 22,
+      "matched_field": "relationship.description",
+      "similarity": 0.503,
+      "report_passages": []
+    }
+  },
+  "raw_supported": 16,
+  "accepted_supported": 9,
+  "batch_stats": {
+    "batch_size": 5,
+    "batch_count": 7,
+    "batches": [
+      {
+        "batch": 1,
+        "candidate_ids": [
+          "T1587.001",
+          "T1588.001",
+          "T1586",
+          "T1588.006",
+          "T1583.006"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 2,
+        "candidate_ids": [
+          "T1213.002",
+          "T1555.003",
+          "T1056.001",
+          "T1566.001",
+          "T1027.013"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 3,
+        "candidate_ids": [
+          "T1185",
+          "T1204.002",
+          "T1027.002",
+          "T1021.001",
+          "T1056.002"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 4,
+        "candidate_ids": [
+          "T1057",
+          "T1105",
+          "T1569.002",
+          "T1135",
+          "T1027.005"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 5,
+        "candidate_ids": [
+          "T1543.003",
+          "T1584.005",
+          "T1204.001",
+          "T1217",
+          "T1005"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 6,
+        "candidate_ids": [
+          "T1583.001",
+          "T1071.003",
+          "T1588.002",
+          "T1027.009",
+          "T1598.003"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 7,
+        "candidate_ids": [
+          "T1082"
+        ],
+        "attempts": 1,
+        "issues": []
+      }
+    ]
+  }
+}

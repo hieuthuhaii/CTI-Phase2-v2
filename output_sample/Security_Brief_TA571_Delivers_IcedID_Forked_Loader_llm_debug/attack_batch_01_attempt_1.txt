@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1587.001",
+      "evidence": "TA571 regularly uses 404 TDS in campaigns to deliver malware, including AsyncRAT, NetSupport, and DarkGate.",
+      "shows": "adversaries may develop malware and malware components",
+      "supported": true,
+      "used_by": "TA571"
+    },
+    {
+      "technique_id": "T1588.001",
+      "evidence": "TA571 regularly uses 404 TDS in campaigns to deliver malware, including AsyncRAT, NetSupport, and DarkGate.",
+      "shows": "adversaries may buy, steal, or download malware",
+      "supported": true,
+      "used_by": "TA571"
+    },
+    {
+      "technique_id": "T1218.010",
+      "evidence": "The VBS script, if double clicked by the user, ran an embedded IcedID Forked loader with regsvr32.",
+      "shows": "adversaries may abuse Regsvr32.exe to proxy execution of malicious code",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1665",
+      "evidence": "These gates, which are intermediary URLs, will filter traffic based on IP and geo-fencing.",
+      "shows": "adversaries may manipulate network traffic in order to hide and evade detection of their C2 infrastructure",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1204.001",
+      "evidence": "TA571 is a spam distributor, and this actor sends high volume spam email campaigns to deliver and install a variety malware for their cybercriminal customers, depending on the subsequent operator’s objectives.",
+      "shows": "an adversary may rely upon a user clicking a malicious link in order to gain execution",
+      "supported": true,
+      "used_by": "TA571"
+    }
+  ]
+}

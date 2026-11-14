@@ -1,0 +1,27 @@
+{
+  "report_name": "TA571 Delivering Forked IcedID in Two Campaigns",
+  "malware": [{"name": "Forked IcedID", "is_family": false}],
+  "threat_actors": [{"name": "TA571"}],
+  "campaigns": [{"name": "Campaign on 11 October 2023"}, {"name": "Campaign on 18 October 2023"}],
+  "iocs": [],
+  "links": [
+    {
+      "source": "TA571",
+      "relationship": "uses",
+      "target": "Forked IcedID",
+      "evidence": "Proofpoint researchers identified TA571 delivering the Forked variant of IcedID in two campaigns on 11 and 18 October 2023."
+    },
+    {
+      "source": "TA571",
+      "relationship": "uses",
+      "target": "404 TDS",
+      "evidence": "TA571 regularly uses 404 TDS in campaigns to deliver malware, including AsyncRAT, NetSupport, and DarkGate."
+    },
+    {
+      "source": "404 TDS",
+      "relationship": "delivers",
+      "target": "malware",
+      "evidence": "404 TDS is an application used to route web traffic through operator-controlled servers. They can be used by threat actors to redirect traffic to malware downloads."
+    }
+  ]
+}

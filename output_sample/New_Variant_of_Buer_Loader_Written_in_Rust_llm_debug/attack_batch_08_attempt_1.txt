@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1027.002",
+      "evidence": "Rewriting the malware in Rust can enable the threat actor to better evade existing Buer detection capabilities.",
+      "shows": "software packing or virtual machine software protection to conceal their code",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1005",
+      "evidence": "Checks locale to make sure the malware is not running in specific countries (Figure 8).",
+      "shows": "search local system sources to find files of interest and sensitive data",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1569.002",
+      "evidence": "This is known as “access-as-a-service.”",
+      "shows": "abuse the Windows service control manager to execute malicious commands or payloads",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1082",
+      "evidence": "data consisting of: Bot ID (SHA-256 hex digest of various system parameters such as hardware profile GUID and name, computer name, volume serial number, and...",
+      "shows": "attempt to get detailed information about the operating system and hardware",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1007",
+      "evidence": "This is known as “access-as-a-service.”",
+      "shows": "gather information about registered local system services",
+      "supported": false,
+      "used_by": ""
+    }
+  ]
+}

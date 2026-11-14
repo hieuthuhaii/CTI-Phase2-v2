@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1568.002",
+      "evidence": "Doesn’t use a domain generation algorithm (DGA).",
+      "shows": "Does not use domain generation algorithm",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1606.001",
+      "evidence": "Cookie:;",
+      "shows": "Uses web cookies",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1572",
+      "evidence": "C&C is HTTPS based.",
+      "shows": "Uses HTTPS for command and control",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1550.004",
+      "evidence": "Cookie:;",
+      "shows": "Uses web cookies",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1608.001",
+      "evidence": "The sample with a SHA-256 hash of 540c91d46a1aa2bb306f9cc15b93bdab6c4784047d64b95561cf2759368d3d1d was reverse engineered for this analysis.",
+      "shows": "Uploads malware",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

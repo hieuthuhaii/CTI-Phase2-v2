@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1057",
+      "evidence": "user_execute – download and execute.",
+      "shows": "get information about running processes on a system",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1070.004",
+      "evidence": "user_execute – download and execute.",
+      "shows": "delete files left behind by the actions of their intrusion activity",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1059.001",
+      "evidence": "Commands to execute.",
+      "shows": "abuse PowerShell commands and scripts for execution",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1550.002",
+      "evidence": "user_passwords_get – steal passwords.",
+      "shows": "pass the hash using stolen password hashes to move laterally within an environment",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1056.001",
+      "evidence": "user_passwords_get – steal passwords.",
+      "shows": "log user keystrokes to intercept credentials as the user types them",
+      "supported": false,
+      "used_by": ""
+    }
+  ]
+}

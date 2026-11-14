@@ -1,0 +1,176 @@
+{
+  "report_id": "S06",
+  "source_file": "sample_loader/Nozelesn and Emotet-Distributed Ransomware Loader.txt",
+  "title": "Emotet distributing Nymaim and Nozelesn (Trend Micro MDR)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "Incident investigation: phishing, macro/PowerShell download, injection, admin-share spread, ransomware.",
+  "strict_gt": [
+    {
+      "technique_id": "T1566.001",
+      "name": "Phishing: Spearphishing Attachment",
+      "evidence": [
+        {
+          "text": "The typical Emotet infection chain begins with a spam email that contains a malicious document as an attachment.",
+          "source_lines": [
+            67
+          ]
+        }
+      ],
+      "reason": "Malicious attachment."
+    },
+    {
+      "technique_id": "T1566.002",
+      "name": "Phishing: Spearphishing Link",
+      "evidence": [
+        {
+          "text": "Another variation of the Emotet-related spam campaign contains a link to an XML file.",
+          "source_lines": [
+            67
+          ]
+        }
+      ],
+      "reason": "Link variant."
+    },
+    {
+      "technique_id": "T1204.002",
+      "name": "User Execution: Malicious File",
+      "evidence": [
+        {
+          "text": "the malicious document file was opened in Microsoft Word",
+          "source_lines": [
+            15
+          ]
+        }
+      ],
+      "reason": "User opened the document."
+    },
+    {
+      "technique_id": "T1059.005",
+      "name": "Command and Scripting Interpreter: Visual Basic",
+      "evidence": [
+        {
+          "text": "Once the attachment is opened, a macro executes then eventually calls PowerShell",
+          "source_lines": [
+            67
+          ]
+        }
+      ],
+      "reason": "Macro execution."
+    },
+    {
+      "technique_id": "T1059.001",
+      "name": "Command and Scripting Interpreter: PowerShell",
+      "evidence": [
+        {
+          "text": "Immediately after the malicious document was opened, PowerShell.exe was spawned.",
+          "source_lines": [
+            15
+          ]
+        }
+      ],
+      "reason": "PowerShell."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "This connected to various IP addresses and eventually created another file in the system named 942.exe.",
+          "source_lines": [
+            15
+          ]
+        }
+      ],
+      "reason": "Downloads payloads."
+    },
+    {
+      "technique_id": "T1055",
+      "name": "Process Injection",
+      "evidence": [
+        {
+          "text": "It remained memory-resident through explorer.exe process injection.",
+          "source_lines": [
+            17
+          ]
+        }
+      ],
+      "reason": "Process injection into explorer.exe."
+    },
+    {
+      "technique_id": "T1021.002",
+      "name": "Remote Services: SMB/Windows Admin Shares",
+      "evidence": [
+        {
+          "text": "A copy of indexerneutral.exe was being distributed as [8-digits].exe to \\\\{host}\\ADMIN$\\.",
+          "source_lines": [
+            27
+          ]
+        }
+      ],
+      "reason": "ADMIN$ share."
+    },
+    {
+      "technique_id": "T1570",
+      "name": "Lateral Tool Transfer",
+      "evidence": [
+        {
+          "text": "Emotet’s ability to copy itself into multiple machines within the network via administrative share",
+          "source_lines": [
+            27
+          ]
+        }
+      ],
+      "reason": "Copies itself to other hosts."
+    },
+    {
+      "technique_id": "T1486",
+      "name": "Data Encrypted for Impact",
+      "evidence": [
+        {
+          "text": "encrypted files with the file extension “.nozelesn” and included a ransom note",
+          "source_lines": [
+            26
+          ]
+        }
+      ],
+      "reason": "Ransomware encryption."
+    },
+    {
+      "technique_id": "T1036.008",
+      "name": "Masquerading: Masquerade File Type",
+      "evidence": [
+        {
+          "text": "XML files disguised as Word documents",
+          "source_lines": [
+            67
+          ]
+        }
+      ],
+      "reason": "XML disguised as Word document."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1620",
+      "name": "Reflective Code Loading",
+      "evidence": [
+        {
+          "text": "used fileless execution to load the ransomware to the machine’s memory",
+          "source_lines": [
+            26
+          ]
+        }
+      ],
+      "reason": "Suspected only."
+    }
+  ]
+}

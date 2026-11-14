@@ -1,0 +1,53 @@
+{
+  "valid": false,
+  "repaired": false,
+  "used_llm": false,
+  "llm_attempts": 0,
+  "actions": [],
+  "warnings": [
+    "Deterministic repair was insufficient. LLM repair was not enabled."
+  ],
+  "validation": {
+    "valid": false,
+    "file": null,
+    "allow_custom": true,
+    "schema_valid": true,
+    "integrity_valid": true,
+    "project_rules_valid": true,
+    "stix2_valid": false,
+    "patterns_valid": true,
+    "object_count": 1,
+    "indicator_count": 0,
+    "relationship_count": 0,
+    "errors": [
+      {
+        "layer": "stix2-library",
+        "severity": "error",
+        "message": "InvalidValueError: Invalid value for Bundle 'objects': No values for required properties for Report: (object_refs).",
+        "path": "$",
+        "code": "STIX2_PARSE"
+      }
+    ],
+    "warnings": []
+  },
+  "bundle": {
+    "type": "bundle",
+    "id": "bundle--133a1543-17e9-5ec6-a524-d190759ea822",
+    "spec_version": "2.1",
+    "objects": [
+      {
+        "type": "report",
+        "id": "report--9c369d4b-1c63-5206-8628-a3dde57f96ae",
+        "spec_version": "2.1",
+        "created": "2026-11-03T18:14:16Z",
+        "modified": "2026-11-03T18:14:16Z",
+        "name": "Large-scale malware campaign leveraging TrueSight driver",
+        "published": "2026-11-03T18:14:16Z",
+        "report_types": [
+          "threat-report"
+        ],
+        "object_refs": []
+      }
+    ]
+  }
+}

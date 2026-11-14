@@ -1,0 +1,33 @@
+{
+  "report_name": "WikiLoader Malware Analysis",
+  "malware": [{"name": "WikiLoader", "is_family": false}],
+  "threat_actors": [{"name": "TA544"}, {"name": "TA551"}],
+  "campaigns": [{"name": "TA544 - 27 December 2022"}, {"name": "TA544 - 8 February 2023"}, {"name": "TA551 - 31 March 2023"}, {"name": "TA544 - 11 July 2023"}],
+  "iocs": [
+    {
+      "value": "Wikipedia.com",
+      "belongs_to": "WikiLoader",
+      "evidence": "The loader makes an HTTPS request to Wikipedia.com and checks that the response has the string “The Free” in the contents (Figure 15)."
+    }
+  ],
+  "links": [
+    {
+      "source": "TA544",
+      "relationship": "uses",
+      "target": "WikiLoader",
+      "evidence": "Proofpoint researchers observed a high-volume malicious email campaign targeting companies in Italy, which began with emails containing a Microsoft Excel attachment spoofing the Italian Revenue Agency. The Microsoft Excel attachments contained characteristic VBA macros which, if enabled by the recipient, would download and execute a new unidentified downloader that Proofpoint researchers eventually dubbed WikiLoader. This campaign was attributed to TA544."
+    },
+    {
+      "source": "TA551",
+      "relationship": "uses",
+      "target": "WikiLoader",
+      "evidence": "On 31 March 2023, Proofpoint observed WikiLoader delivered by TA551 using OneNote attachments containing embedded executables."
+    },
+    {
+      "source": "WikiLoader",
+      "relationship": "drops",
+      "target": "Ursnif",
+      "evidence": "The most notable WikiLoader campaigns were observed on 27 December 2022, 8 February 2023, and 11 July 2023, as described below. WikiLoader has been observed installing Ursnif as a follow-on payload."
+    }
+  ]
+}

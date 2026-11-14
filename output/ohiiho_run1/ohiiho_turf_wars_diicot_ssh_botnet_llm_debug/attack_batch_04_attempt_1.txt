@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1563.001",
+      "evidence": "The eviction script that precedes each install maps the contested-infrastructure reality: Diicot self-eviction, XMRig, CNRig, Rete, and Kinsing artifacts competing on the same pools of exposed servers.",
+      "shows": "Adversaries may hijack a legitimate user's SSH session to move laterally within an environment.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1543.003",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1133",
+      "evidence": "The eviction script that precedes each install maps the contested-infrastructure reality: Diicot self-eviction, XMRig, CNRig, Rete, and Kinsing artifacts competing on the same pools of exposed servers.",
+      "shows": "Adversaries may leverage external-facing remote services to initially access and/or persist within a network.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1059.003",
+      "evidence": "The same 13 IPs generated 19,742 password attempts against the honeypot during this window, of which 189 succeeded — a 0.96% conversion rate.",
+      "shows": "Adversaries may abuse the Windows command shell for execution.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1057",
+      "evidence": "Each session runs the same semicolon-separated one-liner in four moves: strip immutable and append-only attributes left by prior installs, wipe competitor and prior-install paths, kill competing miner processes, then clear the crontab and recreate its own working directory.",
+      "shows": "Adversaries may attempt to get information about running processes on a system.",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

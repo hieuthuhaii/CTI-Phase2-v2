@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1569.002",
+      "evidence": "executes a BazarLoader executable",
+      "shows": "Service Execution",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1005",
+      "evidence": "searches local system sources",
+      "shows": "Data from Local System",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1030",
+      "evidence": "exfiltrate data in fixed size chunks",
+      "shows": "Data Transfer Size Limits",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1566.002",
+      "evidence": "send spearphishing emails with a malicious link",
+      "shows": "Spearphishing Link",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1027.009",
+      "evidence": "DLL and LNK files contained inside execute the BazarLoader DLL",
+      "shows": "Embedded Payloads",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

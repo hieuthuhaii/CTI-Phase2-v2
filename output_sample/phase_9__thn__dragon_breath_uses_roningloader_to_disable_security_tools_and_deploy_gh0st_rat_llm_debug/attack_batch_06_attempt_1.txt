@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1218.007",
+      "evidence": "The MSI installer, in this case, also runs an embedded Visual Basic Script that's responsible for decrypting and launching the final payload by means of DLL side-loading.",
+      "shows": "Adversaries may abuse msiexec.exe to proxy execution of malicious payloads.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1553.002",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1140",
+      "evidence": "The MSI installer, in this case, also runs an embedded Visual Basic Script that's responsible for decrypting and launching the final payload by means of DLL side-loading.",
+      "shows": "Adversaries may use Obfuscated Files or Information to hide artifacts of an intrusion from analysis.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1102",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1566",
+      "evidence": "Dragon Breath, also known as APT-Q-27 and Golden Eye, was previously highlighted by Sophos in May 2023 in connection with a campaign that leveraged a technique... ",
+      "shows": "Adversaries may send phishing messages to gain access to victim systems. All forms of phishing are electronically delivered social engineering. Phishing can be targeted, known as spearphishing.",
+      "supported": true,
+      "used_by": "Dragon Breath"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1106",
+      "evidence": "The malware uses indirect syscalls in an attempt to evade endpoint detection and response (EDR) solutions and sandbox hooks.",
+      "shows": "uses indirect syscalls to evade EDR",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1027.015",
+      "evidence": "The campaign spoofed an Italian courier service and contained VBA macro enabled Excel documents that, if enabled by the recipient, would lead to the installation of WikiLoader which subsequently downloaded Ursnif.",
+      "shows": "uses compression to obfuscate payloads",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1082",
+      "evidence": "The loader makes an HTTPS request to Wikipedia.com and checks that the response has the string “The Free” in the contents.",
+      "shows": "gathers system information via network requests",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1078",
+      "evidence": "The malware uses multiple mechanisms to evade detection and analysis.",
+      "shows": "abuses valid accounts to gain initial access",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1016",
+      "evidence": "In later versions of this upstream PHP, host information is gathered and sent via HTTP cookies.",
+      "shows": "discovered network configuration via HTTP cookies",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

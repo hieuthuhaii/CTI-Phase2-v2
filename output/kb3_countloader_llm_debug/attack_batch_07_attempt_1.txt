@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1083",
+      "evidence": "Targeted file types are exe , pdf , doc and docx.",
+      "shows": "File and Directory Discovery",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1071.001",
+      "evidence": "It starts by fetching the C2 server address, which it gets by a technique called EtherHiding, where the C2 server address is fetched from Ethereum blockchain.",
+      "shows": "Web Protocols",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1569.002",
+      "evidence": "The CountLoader is capable of running many types of executable files, In this campaign, it deploys a separate execution...",
+      "shows": "Service Execution",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1008",
+      "evidence": "Researchers successfully sinkholed malware communication using a backup C2 domain, enabling visibility into the campaign’s infrastructure and infected hosts.",
+      "shows": "Fallback Channels",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1027.002",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    }
+  ]
+}

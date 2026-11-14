@@ -1,0 +1,935 @@
+
+============================================================================
+CTI PHASE-2 NORMALIZATION / VALIDATION / REPAIR PIPELINE
+============================================================================
+Reports           : 1
+Output            : H:\CTI-Phase2-v2\output_sample
+Schema            : H:\CTI-Phase2-v2\schemas\stix_lite_schema.json
+ATT&CK            : H:\CTI-Phase2-v2\enterprise-attack-18.1.json
+Profile           : final (rag=multigran, reranker=BAAI/bge-reranker-base)
+RAG top_k         : 3
+stix2 mode        : thesis-compatible allow_custom=True
+Repair            : deterministic only
+
+============================================================================
+PROCESSING: JSSLoader_Recoded_and_Reloaded.txt
+============================================================================
+
+[1] Loading CTI report...
+[OK] Characters: 7836
+
+[2] Extracting entities...
+{
+  "domains": [],
+  "ips": [],
+  "urls": [],
+  "hashes": {
+    "md5": [],
+    "sha1": [],
+    "sha256": []
+  },
+  "registry_keys": [],
+  "file_names": [],
+  "defanged_forms": {}
+}
+
+[3] Retrieving MITRE ATT&CK context (top_k=3)...
+[RAG] Loading embedding model...
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 3234.84it/s]
+[RERANK] Loading cross-encoder: BAAI/bge-reranker-base
+[RAG] Loading Chroma DB...
+[RAG] Loading original MITRE ATT&CK objects...
+[RAG] Ready.
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:  13%|█▎        | 27/201 [00:00<00:00, 242.12it/s]Loading weights:  30%|██▉       | 60/201 [00:00<00:00, 280.58it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 742.62it/s]
+
+========== RAG CONTEXT ==========
+[RAG GROUNDING RULES]
+ATT&CK entries below are retrieval CANDIDATES; similarity is not evidence.
+Create an attack-pattern only if the ORIGINAL CTI REPORT itself shows the behaviour. Never create threat actors, malware, tools or campaigns from this context.
+via=direct: the report text matched the technique's own definition. via=relationship: it matched an ATT&CK procedure example that uses the technique (weaker, contextual). source_name is masked on purpose.
+
+[ATTACK PATTERNS]
+{"type":"attack-pattern","technique_id":"T1587.001","name":"Malware","via":"both","matched_chunk":8,"matched_field":"name","similarity":0.972,"evidence":"2019 Version of JSSLoader (.NET) JSSLoader is an initial access malware that was written in .NET and was named after its “JSS” namespace and “jssAdmin” command...","definition":"Adversaries may develop malware and malware components that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1588.001","name":"Malware","via":"direct","matched_chunk":17,"matched_field":"name","similarity":0.954,"evidence":"June 2021 JSSLoader (C++): In June 2021, email campaigns resumed, but the JSSLoader malware had been redeveloped from using the .NET programming language to C++...","definition":"Adversaries may buy, steal, or download malware that can be used during targeting. Malicious software can include payloads, droppers, post-compromise tools, backdoors, packers, and C2 protocols."}
+{"type":"attack-pattern","technique_id":"T1070.010","name":"Relocate Malware","via":"direct","matched_chunk":33,"matched_field":"name","similarity":0.884,"evidence":"With the redevelopment of the malware into C++, which was possibly done to evade current detections and make analysis more difficult, Proofpoint researchers...","definition":"Once a payload is delivered, adversaries may reproduce copies of the same malware on the victim system to remove evidence of their presence and/or avoid defenses."}
+{"type":"attack-pattern","technique_id":"T1586.002","name":"Email Accounts","via":"relationship","matched_chunk":26,"matched_field":"relationship.description","similarity":0.996,"evidence":"The threat actor used a likely compromised account for an email marketing service to send the malicious emails that purported to be invoices and contained URLs...","definition":"Adversaries may compromise email accounts that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1566.002","name":"Spearphishing Link","via":"relationship","matched_chunk":26,"matched_field":"relationship.description","similarity":0.995,"evidence":"The threat actor used a likely compromised account for an email marketing service to send the malicious emails that purported to be invoices and contained URLs...","definition":"Adversaries may send spearphishing emails with a malicious link in an attempt to gain access to victim systems. Spearphishing with a link is a specific variant of spearphishing."}
+{"type":"attack-pattern","technique_id":"T1518","name":"Software Discovery","via":"relationship","matched_chunk":33,"matched_field":"relationship.description","similarity":0.993,"evidence":"...malware into C++, which was possibly done to evade current detections and make analysis more difficult, Proofpoint researchers have not seen the .NET version in...","definition":"Adversaries may attempt to get a listing of software and software versions that are installed on a system or in a cloud environment."}
+{"type":"attack-pattern","technique_id":"T1059.007","name":"JavaScript","via":"relationship","matched_chunk":8,"matched_field":"relationship.description","similarity":0.988,"evidence":"2019 Version of JSSLoader (.NET) JSSLoader is an initial access malware that was written in .NET and was named after its “JSS” namespace and “jssAdmin” command...","definition":"Adversaries may abuse various implementations of JavaScript for execution."}
+{"type":"attack-pattern","technique_id":"T1027.013","name":"Encrypted/Encoded File","via":"relationship","matched_chunk":8,"matched_field":"relationship.description","similarity":0.984,"evidence":"2019 Version of JSSLoader (.NET) JSSLoader is an initial access malware that was written in .NET and was named after its “JSS” namespace and “jssAdmin” command...","definition":"Adversaries may encrypt or encode files to obfuscate strings, bytes, and other specific patterns to impede detection."}
+{"type":"attack-pattern","technique_id":"T1204.001","name":"Malicious Link","via":"relationship","matched_chunk":26,"matched_field":"relationship.description","similarity":0.981,"evidence":"The TDS would direct the user to the download another file, a VBS downloader, hosted on SharePoint.","definition":"An adversary may rely upon a user clicking a malicious link in order to gain execution. Users may be subjected to social engineering to get them to click on a link that will lead to code execution."}
+{"type":"attack-pattern","technique_id":"T1132.001","name":"Standard Encoding","via":"relationship","matched_chunk":9,"matched_field":"relationship.description","similarity":0.974,"evidence":"Its C&C used HTTPS requests with base64-encoded data: Figure 2.","definition":"Adversaries may encode data with a standard data encoding system to make the content of command and control traffic more difficult to detect."}
+{"type":"attack-pattern","technique_id":"T1105","name":"Ingress Tool Transfer","via":"relationship","matched_chunk":27,"matched_field":"relationship.description","similarity":0.972,"evidence":"The VBS downloader would then download JSSLoader.","definition":"Adversaries may transfer tools or other files from an external system into a compromised environment."}
+{"type":"attack-pattern","technique_id":"T1566.001","name":"Spearphishing Attachment","via":"relationship","matched_chunk":17,"matched_field":"relationship.description","similarity":0.958,"evidence":"June 2021 JSSLoader (C++): In June 2021, email campaigns resumed, but the JSSLoader malware had been redeveloped from using the .NET programming language to C++...","definition":"Adversaries may send spearphishing emails with a malicious attachment in an attempt to gain access to victim systems. Spearphishing attachment is a specific variant of spearphishing."}
+{"type":"attack-pattern","technique_id":"T1055","name":"Process Injection","via":"relationship","matched_chunk":3,"matched_field":"relationship.description","similarity":0.943,"evidence":"This version of the malware loader was rewritten from .NET to the C++ programming language.","definition":"Adversaries may inject code into processes in order to evade process-based defenses as well as possibly elevate privileges."}
+{"type":"attack-pattern","technique_id":"T1027.002","name":"Software Packing","via":"relationship","matched_chunk":33,"matched_field":"relationship.description","similarity":0.94,"evidence":"...of the malware into C++, which was possibly done to evade current detections and make analysis more difficult, Proofpoint researchers have not seen the .NET...","definition":"Adversaries may perform software packing or virtual machine software protection to conceal their code. Software packing is a method of compressing or encrypting an executable."}
+{"type":"attack-pattern","technique_id":"T1059.003","name":"Windows Command Shell","via":"relationship","matched_chunk":16,"matched_field":"relationship.description","similarity":0.938,"evidence":"Commands from December 14, 2020 version.","definition":"Adversaries may abuse the Windows command shell for execution. The Windows command shell (cmd) is the primary command prompt on Windows systems."}
+{"type":"attack-pattern","technique_id":"T1553.002","name":"Code Signing","via":"relationship","matched_chunk":1,"matched_field":"relationship.description","similarity":0.933,"evidence":"Rewriting the malware could be an effort by threat actors to evade current detections.","definition":"Adversaries may create, acquire, or steal code signing materials to sign their malware or tools."}
+{"type":"attack-pattern","technique_id":"T1489","name":"Service Stop","via":"relationship","matched_chunk":16,"matched_field":"relationship.description","similarity":0.932,"evidence":"Commands from December 14, 2020 version.","definition":"Adversaries may stop or disable services on a system to render those services unavailable to legitimate users."}
+{"type":"attack-pattern","technique_id":"T1071.001","name":"Web Protocols","via":"relationship","matched_chunk":9,"matched_field":"relationship.description","similarity":0.851,"evidence":"Its C&C used HTTPS requests with base64-encoded data: Figure 2.","definition":"Adversaries may communicate using application layer protocols associated with web traffic to avoid detection/network filtering by blending in with existing traffic."}
+{"type":"attack-pattern","technique_id":"T1082","name":"System Information Discovery","via":"relationship","matched_chunk":20,"matched_field":"relationship.description","similarity":0.847,"evidence":"Example system information (formatted and trimmed for readability) from June 8, 2021 C++ version.","definition":"An adversary may attempt to get detailed information about the operating system and hardware, including version, patches, hotfixes, service packs, and architecture."}
+{"type":"attack-pattern","technique_id":"T1059.005","name":"Visual Basic","via":"relationship","matched_chunk":27,"matched_field":"relationship.description","similarity":0.821,"evidence":"The VBS downloader would then download JSSLoader.","definition":"Adversaries may abuse Visual Basic (VB) for execution."}
+{"type":"attack-pattern","technique_id":"T1132","name":"Data Encoding","via":"relationship","matched_chunk":9,"matched_field":"relationship.description","similarity":0.803,"evidence":"Its C&C used HTTPS requests with base64-encoded data: Figure 2.","definition":"Adversaries may encode data to make the content of command and control traffic more difficult to detect. Command and control (C2) information can be encoded using a standard data encoding system."}
+{"type":"attack-pattern","technique_id":"T1583.001","name":"Domains","via":"relationship","matched_chunk":25,"matched_field":"relationship.description","similarity":0.781,"evidence":"The following sections describe and compare the original campaigns observed by Proofpoint in 2019 to the June 2021 campaigns.","definition":"Adversaries may acquire domains that can be used during targeting. Domain names are the human readable names used to represent one or more IP addresses."}
+{"type":"attack-pattern","technique_id":"T1589.002","name":"Email Addresses","via":"relationship","matched_chunk":29,"matched_field":"relationship.description","similarity":0.743,"evidence":"June 2021 Campaign Example: On June 8, 2021, Proofpoint analysts observed a TA543 campaign spoofing UPS branding (Figure 10).","definition":"Adversaries may gather email addresses that can be used during targeting. Even if internal instances exist, organizations may have public-facing email infrastructure and addresses for employees."}
+{"type":"attack-pattern","technique_id":"T1114.001","name":"Local Email Collection","via":"relationship","matched_chunk":24,"matched_field":"relationship.description","similarity":0.743,"evidence":"A typical campaign contains thousands of email messages and targets several hundred organizations.","definition":"Adversaries may target user email on local systems to collect sensitive information. Files containing email data can be acquired from a user’s local system, such as Outlook storage or cache files."}
+{"type":"attack-pattern","technique_id":"T1543.003","name":"Windows Service","via":"relationship","matched_chunk":19,"matched_field":"relationship.description","similarity":0.647,"evidence":"It sets up “registry run” persistence using a value name of “AppJSSLoader” and has similar style of system information beacon as the later .NET versions: Figure...","definition":"Adversaries may create or modify Windows services to repeatedly execute malicious payloads as part of persistence."}
+{"type":"attack-pattern","technique_id":"T1574.001","name":"DLL","via":"relationship","matched_chunk":6,"matched_field":"relationship.description","similarity":0.602,"evidence":"Fast forward nearly two years and Proofpoint has now identified this latest variant of the malware loader written in C++.","definition":"Adversaries may abuse dynamic-link library files (DLLs) in order to achieve persistence, escalate privileges, and evade defenses."}
+{"type":"attack-pattern","technique_id":"T1570","name":"Lateral Tool Transfer","via":"relationship","matched_chunk":30,"matched_field":"relationship.description","similarity":0.568,"evidence":"In turn, the landing linked to the download of a Windows Scripting File (WSF) hosted on SharePoint.","definition":"Adversaries may transfer tools or other files between systems in a compromised environment."}
+{"type":"attack-pattern","technique_id":"T1005","name":"Data from Local System","via":"relationship","matched_chunk":23,"matched_field":"relationship.description","similarity":0.565,"evidence":"Most of the campaigns were attributed to the threat actor tracked by Proofpoint as TA543.","definition":"Adversaries may search local system sources, such as file systems, configuration files, local databases, virtual machine files, or process memory, to find files of interest and sensitive data prior..."}
+
+[RELATIONSHIPS]
+[]
+
+[4] Generating INITIAL STIX draft...
+[EXTRACT] ATT&CK candidates=28 | batch_size=5 | batches=6
+[LLM] metadata extraction | prompt_chars=12211
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 12211 characters (~3053 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=667
+[OLLAMA] streaming... elapsed=60s | received_chars=1300
+[OLLAMA] prompt_tokens=2861 | generated_tokens=470 | done_reason=stop
+[OLLAMA] total=81.9s (model load 0.0s) | prompt 19.5s @ 147 tok/s | generation 62.2s @ 7.6 tok/s
+[OLLAMA] stream_chunks=470 | stream_elapsed=62.17s
+[META] accepted: malware=1 actors=1 campaigns=0 iocs=0 links=0
+[LLM] ATT&CK batch 1/6 attempt 1/2 candidates=5 | prompt_chars=15434
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 15434 characters (~3859 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=790
+[OLLAMA] streaming... elapsed=60s | received_chars=1723
+[OLLAMA] prompt_tokens=3569 | generated_tokens=472 | done_reason=stop
+[OLLAMA] total=94.8s (model load 0.0s) | prompt 28.8s @ 124 tok/s | generation 65.8s @ 7.2 tok/s
+[OLLAMA] stream_chunks=472 | stream_elapsed=65.83s
+[ATT&CK] batch 1/6 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 2/6 attempt 1/2 candidates=5 | prompt_chars=15330
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 15330 characters (~3833 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=835
+[OLLAMA] streaming... elapsed=60s | received_chars=1599
+[OLLAMA] prompt_tokens=3532 | generated_tokens=496 | done_reason=stop
+[OLLAMA] total=98.5s (model load 0.0s) | prompt 28.7s @ 123 tok/s | generation 69.7s @ 7.1 tok/s
+[OLLAMA] stream_chunks=496 | stream_elapsed=69.67s
+[ATT&CK] batch 2/6 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 3/6 attempt 1/2 candidates=5 | prompt_chars=15258
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 15258 characters (~3815 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=728
+[OLLAMA] prompt_tokens=3496 | generated_tokens=395 | done_reason=stop
+[OLLAMA] total=84.0s (model load 0.0s) | prompt 27.7s @ 126 tok/s | generation 56.2s @ 7.0 tok/s
+[OLLAMA] stream_chunks=395 | stream_elapsed=56.17s
+[ATT&CK] batch 3/6 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 4/6 attempt 1/2 candidates=5 | prompt_chars=14929
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 14929 characters (~3733 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=817
+[OLLAMA] prompt_tokens=3424 | generated_tokens=362 | done_reason=stop
+[OLLAMA] total=76.7s (model load 0.0s) | prompt 27.0s @ 127 tok/s | generation 49.6s @ 7.3 tok/s
+[OLLAMA] stream_chunks=362 | stream_elapsed=49.66s
+[ATT&CK] batch 4/6 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 5/6 attempt 1/2 candidates=5 | prompt_chars=15435
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 15435 characters (~3859 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=751
+[OLLAMA] prompt_tokens=3534 | generated_tokens=409 | done_reason=stop
+[OLLAMA] total=85.6s (model load 0.0s) | prompt 28.7s @ 123 tok/s | generation 56.8s @ 7.2 tok/s
+[OLLAMA] stream_chunks=409 | stream_elapsed=56.84s
+[ATT&CK] batch 5/6 attempt 1: accepted=5/5 | remaining=0
+[LLM] ATT&CK batch 6/6 attempt 1/2 candidates=3 | prompt_chars=14273
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 14273 characters (~3569 tokens estimated)
+[OLLAMA] prompt_tokens=3247 | generated_tokens=207 | done_reason=stop
+[OLLAMA] total=54.2s (model load 0.0s) | prompt 26.0s @ 125 tok/s | generation 28.0s @ 7.4 tok/s
+[OLLAMA] stream_chunks=207 | stream_elapsed=28.03s
+[ATT&CK] batch 6/6 attempt 1: accepted=3/3 | remaining=0
+[OK] extraction details saved: H:\CTI-Phase2-v2\debug\last_extraction.json
+[EXTRACT] ATT&CK evaluated=28/28 | model_supported=15 | accepted_supported=10
+[DRAFT] objects by type: attack-pattern=10, identity=1, malware=1, marking-definition=1, report=1, threat-actor=1
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1586.002", "original_evidence_words": 26}
+[ADJUST] technique_decisions: technique kept; dropped: evidence does not name TA543 | {"technique_id": "T1586.002", "used_by": "TA543"}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1566.002", "original_evidence_words": 26}
+[ADJUST] technique_decisions: technique kept; dropped: evidence does not name TA543 | {"technique_id": "T1566.002", "used_by": "TA543"}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1566.001", "original_evidence_words": 21}
+[ADJUST] technique_decisions: technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence | {"technique_id": "T1027.002", "original_evidence_words": 25}
+[REJECT] campaigns: name does not occur in report with exact spelling | {"name": "TA543 campaigns using JSSLoader"}
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "2033072", "belongs_to": "JSSLoader", "evidence": "ET Signatures 2033072 - ET TROJAN FIN7 JSSLoader Variant Activity (POST)"}
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "2033074", "belongs_to": "JSSLoader", "evidence": "ET Signatures 2033074 - ET TROJAN FIN7 JSSLoader Variant Activity (GET)"}
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "2838606", "belongs_to": "JSSLoader", "evidence": "ET Signatures 2838606 - ETPRO TROJAN Win32/jssLoader CnC Activity"}
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "2838607", "belongs_to": "JSSLoader", "evidence": "ET Signatures 2838607 - ETPRO TROJAN Win32/jssLoader CnC Checkin"}
+[REJECT] iocs: value is not an extracted domain/IP/URL/hash | {"value": "2842028", "belongs_to": "JSSLoader", "evidence": "ET Signatures 2842028 - ETPRO TROJAN JSSLoader CnC Host Checkin"}
+[REJECT] links: evidence exceeds 20 words and no <=20-word verbatim span names both endpoints | {"source": "TA543", "relationship": "uses", "target": "JSSLoader", "evidence": "JSSLoader appears to be exclusive to several threat actors. In fact, Proofpoint has only observed two actors using it si
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1587.001", "supported": true, "used_by": "", "evidence": "JSSLoader is an initial access malware that was written in .NET and was named after its “JSS” namespace and “jssAdmin” command and control (C&C
+[REJECT] technique_decisions: T1105 requires an inbound file/tool transfer (download/fetch/retrieve/transfer/pull); a distribution site, URL mention, or generic deployment statement alone is insufficient | {"technique_id": "T1105", "supported": true, "used_by": "", "evidence": "JSSLoader returned in June 2021 campaigns rewritten from the .NET programming language to C++."}
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1059.003", "supported": true, "used_by": "", "evidence": "The C++ version of JSSLoader analyzed here is from a June 8, 2021 email-based campaign. It sets up “registry run” persistence using a value nam
+[REJECT] technique_decisions: long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards | {"technique_id": "T1543.003", "supported": true, "used_by": "", "evidence": "It sets up “registry run” persistence using a value name of “AppJSSLoader” and has similar style of system information beacon as the later .NET
+[REJECT] technique_decisions: T1574.001 requires DLL hijacking/load-path abuse; merely downloading or executing a DLL is insufficient | {"technique_id": "T1574.001", "supported": true, "used_by": "", "evidence": "Fast forward nearly two years and Proofpoint has now identified this latest variant of the malware loader written in C++."}
+
+========== INITIAL STIX DRAFT ==========
+{
+  "type": "bundle",
+  "id": "bundle--tmp-0",
+  "spec_version": "2.1",
+  "objects": [
+    {
+      "type": "report",
+      "id": "report--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-11-14T02:36:57Z",
+      "modified": "2026-11-14T02:36:57Z",
+      "name": "JSSLoader Malware Analysis and Campaign Details",
+      "published": "2021-06-08T00:00:00Z",
+      "report_types": [
+        "threat-report"
+      ],
+      "object_refs": []
+    },
+    {
+      "type": "malware",
+      "id": "malware--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-11-14T02:36:57Z",
+      "modified": "2026-11-14T02:36:57Z",
+      "name": "JSSLoader",
+      "is_family": true
+    },
+    {
+      "type": "threat-actor",
+      "id": "threat-actor--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-11-14T02:36:57Z",
+      "modified": "2026-11-14T02:36:57Z",
+      "name": "TA543"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--3dc8c101-d4db-4f4d-8150-1b5a76ca5f1b",
+      "created": "2020-10-01T01:20:53.104Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1586/002",
+          "external_id": "T1586.002"
+        },
+        {
+          "source_name": "AnonHBGary",
+          "description": "Bright, P. (2011, February 15). Anonymous speaks: the inside story of the HBGary hack. Retrieved March 9, 2017.",
+          "url": "https://arstechnica.com/tech-policy/2011/02/anonymous-speaks-the-inside-story-of-the-hbgary-hack/"
+        },
+        {
+          "source_name": "Microsoft DEV-0537",
+          "description": "Microsoft. (2022, March 22). DEV-0537 criminal actor targeting organizations for data exfiltration and destruction. Retrieved March 23, 2022.",
+          "url": "https://www.microsoft.com/security/blog/2022/03/22/dev-0537-criminal-actor-targeting-organizations-for-data-exfiltration-and-destruction/"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:48:41.309Z",
+      "name": "Email Accounts",
+      "description": "Adversaries may compromise email accounts that can be used during targeting. Adversaries can use compromised email accounts to further their operations, such as leveraging them to conduct [Phishing for Information](https://attack.mitre.org/techniques/T1598), [Phishing](https://attack.mitre.org/techniques/T1566), or large-scale spam email campaigns. Utilizing an existing persona with a compromised email account may engender a level of trust in a potential victim if they have a relationship with, or knowledge of, the compromised persona. Compromised email accounts can also be used in the acquisition of infrastructure (ex: [Domains](https://attack.mitre.org/techniques/T1583/001)).\n\nA variety of methods exist for compromising email accounts, such as gathering credentials via [Phishing for Information](https://attack.mitre.org/techniques/T1598), purchasing credentials from third-party sites, brute forcing credentials (ex: password reuse from breach credential dumps), or paying employees, suppliers or business partners for access to credentials.(Citation: AnonHBGary)(Citation: Microsoft DEV-0537) Prior to compromising email accounts, adversaries may conduct Reconnaissance to inform decisions about which accounts to compromise to further their operation. Adversaries may target compromising well-known email accounts or domains from which malicious spam or [Phishing](https://attack.mitre.org/techniques/T1566) emails may evade reputation-based email filtering rules.\n\nAdversaries can use a compromised email account to hijack existing email threads with targets of interest.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "resource-development"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_contributors": [
+        "Tristan Bennett, Seamless Intelligence",
+        "Bryan Onel"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": true,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "PRE"
+      ],
+      "x_mitre_version": "1.1"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--2b742742-28c3-4e1b-bab7-8350d6300fa7",
+      "created": "2020-03-02T19:15:44.182Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1566/002",
+          "external_id": "T1566.002"
+        },
+        {
+          "source_name": "ACSC Email Spoofing",
+          "description": "Australian Cyber Security Centre. (2012, December). Mitigating Spoofed Emails Using Sender Policy Framework. Retrieved November 17, 2024.",
+          "url": "https://web.archive.org/web/20210708014107/https://www.cyber.gov.au/sites/default/files/2019-03/spoof_email_sender_policy_framework.pdf"
+        },
+        {
+          "source_name": "CISA IDN ST05-016",
+          "description": "CISA. (2019, September 27). Security Tip (ST05-016): Understanding Internationalized Domain Names. Retrieved October 20, 2020.",
+          "url": "https://us-cert.cisa.gov/ncas/tips/ST05-016"
+        },
+        {
+          "source_name": "Trend Micro Pawn Storm OAuth 2017",
+          "description": "Hacquebord, F.. (2017, April 25). Pawn Storm Abuses Open Authentication in Advanced Social Engineering Attacks. Retrieved October 4, 2019.",
+          "url": "https://blog.trendmicro.com/trendlabs-security-intelligence/pawn-storm-abuses-open-authentication-advanced-social-engineering-attacks"
+        },
+        {
+          "source_name": "Netskope Device Code Phishing 2021",
+          "description": "Jenko Hwong. (2021, August 10). New Phishing Attacks Exploiting OAuth Authorization Flows (Part 1). Retrieved March 19, 2024.",
+          "url": "https://www.netskope.com/blog/new-phishing-attacks-exploiting-oauth-authorization-flows-part-1"
+        },
+        {
+          "source_name": "Microsoft OAuth 2.0 Consent Phishing 2021",
+          "description": "Microsoft 365 Defender Threat Intelligence Team. (2021, June 14). Microsoft delivers comprehensive solution to battle rise in consent phishing emails. Retrieved December 13, 2021.",
+          "url": "https://www.microsoft.com/security/blog/2021/07/14/microsoft-delivers-comprehensive-solution-to-battle-rise-in-consent-phishing-emails/"
+        },
+        {
+          "source_name": "Microsoft Anti Spoofing",
+          "description": "Microsoft. (2020, October 13). Anti-spoofing protection in EOP. Retrieved October 19, 2020.",
+          "url": "https://docs.microsoft.com/en-us/microsoft-365/security/office-365-security/anti-spoofing-protection?view=o365-worldwide"
+        },
+        {
+          "source_name": "Mandiant URL Obfuscation 2023",
+          "description": "Nick Simonian. (2023, May 22). Don't @ Me: URL Obfuscation Through Schema Abuse. Retrieved August 4, 2023.",
+          "url": "https://www.mandiant.com/resources/blog/url-obfuscation-schema-abuse"
+        },
+        {
+          "source_name": "Optiv Device Code Phishing 2021",
+          "description": "Optiv. (2021, August 17). Microsoft 365 OAuth Device Code Flow and Phishing. Retrieved March 19, 2024.",
+          "url": "https://www.optiv.com/insights/source-zero/blog/microsoft-365-oauth-device-code-flow-and-phishing"
+        },
+        {
+          "source_name": "SecureWorks Device Code Phishing 2021",
+          "description": "SecureWorks Counter Threat Unit Research Team. (2021, June 3). OAuth’S Device Code Flow Abused in Phishing Attacks. Retrieved March 19, 2024.",
+          "url": "https://www.secureworks.com/blog/oauths-device-code-flow-abused-in-phishing-attacks"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:48:34.123Z",
+      "name": "Spearphishing Link",
+      "description": "Adversaries may send spearphishing emails with a malicious link in an attempt to gain access to victim systems. Spearphishing with a link is a specific variant of spearphishing. It is different from other forms of spearphishing in that it employs the use of links to download malware contained in email, instead of attaching malicious files to the email itself, to avoid defenses that may inspect email attachments. Spearphishing may also involve social engineering techniques, such as posing as a trusted source.\n\nAll forms of spearphishing are electronically delivered social engineering targeted at a specific individual, company, or industry. In this case, the malicious emails contain links. Generally, the links will be accompanied by social engineering text and require the user to actively click or copy and paste a URL into a browser, leveraging [User Execution](https://attack.mitre.org/techniques/T1204). The visited website may compromise the web browser using an exploit, or the user will be prompted to download applications, documents, zip files, or even executables depending on the pretext for the email in the first place.\n\nAdversaries may also include links that are intended to interact directly with an email reader, including embedded images intended to exploit the end system directly. Additionally, adversaries may use seemingly benign links that abuse special characters to mimic legitimate websites (known as an \"IDN homograph attack\").(Citation: CISA IDN ST05-016) URLs may also be obfuscated by taking advantage of quirks in the URL schema, such as the acceptance of integer- or hexadecimal-based hostname formats and the automatic discarding of text before an “@” symbol: for example, `hxxp://google.com@1157586937`.(Citation: Mandiant URL Obfuscation 2023)\n\nAdversaries may also utilize links to perform consent phishing/spearphishing campaigns to [Steal Application Access Token](https://attack.mitre.org/techniques/T1528)s that grant immediate access to the victim environment. For example, a user may be lured into granting adversaries permissions/access via a malicious OAuth 2.0 request URL that when accepted by the user provide permissions/access for malicious applications.(Citation: Trend Micro Pawn Storm OAuth 2017)(Citation: Microsoft OAuth 2.0 Consent Phishing 2021) These stolen access tokens allow the adversary to perform various actions on behalf of the user via API calls.(Citation: Microsoft OAuth 2.0 Consent Phishing 2021)\n\nSimilarly, malicious links may also target device-based authorization, such as OAuth 2.0 device authorization grant flow which is typically used to authenticate devices without UIs/browsers. Known as “device code phishing,” an adversary may send a link that directs the victim to a malicious authorization page where the user is tricked into entering a code/credentials that produces a device token.(Citation: SecureWorks Device Code Phishing 2021)(Citation: Netskope Device Code Phishing 2021)(Citation: Optiv Device Code Phishing 2021)",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "initial-access"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_contributors": [
+        "Philip Winther",
+        "Shailesh Tiwary (Indian Army)",
+        "Mark Wee",
+        "Jeff Sakowicz, Microsoft Identity Developer Platform Services (IDPM Services)",
+        "Saisha Agrawal, Microsoft Threat Intelligent Center (MSTIC)",
+        "Kobi Haimovich, CardinalOps",
+        "Menachem Goldstein"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": true,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "Identity Provider",
+        "Linux",
+        "macOS",
+        "Office Suite",
+        "SaaS",
+        "Windows"
+      ],
+      "x_mitre_version": "2.8"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--ef67e13e-5598-4adc-bdb2-998225874fa9",
+      "created": "2020-03-11T14:43:31.706Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1204/001",
+          "external_id": "T1204.001"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:49:35.144Z",
+      "name": "Malicious Link",
+      "description": "An adversary may rely upon a user clicking a malicious link in order to gain execution. Users may be subjected to social engineering to get them to click on a link that will lead to code execution. This user action will typically be observed as follow-on behavior from [Spearphishing Link](https://attack.mitre.org/techniques/T1566/002). Clicking on a link may also lead to other execution techniques such as exploitation of a browser or application vulnerability via [Exploitation for Client Execution](https://attack.mitre.org/techniques/T1203). Links may also lead users to download files that require execution via [Malicious File](https://attack.mitre.org/techniques/T1204/002).",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "execution"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": true,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "x_mitre_version": "1.2",
+      "x_mitre_remote_support": false
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--04fd5427-79c7-44ea-ae13-11b24778ff1c",
+      "created": "2020-03-14T23:36:52.095Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1132/001",
+          "external_id": "T1132.001"
+        },
+        {
+          "source_name": "University of Birmingham C2",
+          "description": "Gardiner, J.,  Cova, M., Nagaraja, S. (2014, February). Command & Control Understanding, Denying and Detecting. Retrieved April 20, 2016.",
+          "url": "https://arxiv.org/ftp/arxiv/papers/1408/1408.1136.pdf"
+        },
+        {
+          "source_name": "Wikipedia Binary-to-text Encoding",
+          "description": "Wikipedia. (2016, December 26). Binary-to-text encoding. Retrieved March 1, 2017.",
+          "url": "https://en.wikipedia.org/wiki/Binary-to-text_encoding"
+        },
+        {
+          "source_name": "Wikipedia Character Encoding",
+          "description": "Wikipedia. (2017, February 19). Character Encoding. Retrieved March 1, 2017.",
+          "url": "https://en.wikipedia.org/wiki/Character_encoding"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:48:20.938Z",
+      "name": "Standard Encoding",
+      "description": "Adversaries may encode data with a standard data encoding system to make the content of command and control traffic more difficult to detect. Command and control (C2) information can be encoded using a standard data encoding system that adheres to existing protocol specifications. Common data encoding schemes include ASCII, Unicode, hexadecimal, Base64, and MIME.(Citation: Wikipedia Binary-to-text Encoding)(Citation: Wikipedia Character Encoding) Some data encoding systems may also result in data compression, such as gzip.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "command-and-control"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": true,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "ESXi",
+        "Linux",
+        "Windows",
+        "macOS"
+      ],
+      "x_mitre_version": "1.1"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--2e34237d-8574-43f6-aace-ae2915de8597",
+      "created": "2020-03-02T19:05:18.137Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1566/001",
+          "external_id": "T1566.001"
+        },
+        {
+          "source_name": "ACSC Email Spoofing",
+          "description": "Australian Cyber Security Centre. (2012, December). Mitigating Spoofed Emails Using Sender Policy Framework. Retrieved November 17, 2024.",
+          "url": "https://web.archive.org/web/20210708014107/https://www.cyber.gov.au/sites/default/files/2019-03/spoof_email_sender_policy_framework.pdf"
+        },
+        {
+          "source_name": "Unit 42 DarkHydrus July 2018",
+          "description": "Falcone, R., et al. (2018, July 27). New Threat Actor Group DarkHydrus Targets Middle East Government. Retrieved August 2, 2018.",
+          "url": "https://researchcenter.paloaltonetworks.com/2018/07/unit42-new-threat-actor-group-darkhydrus-targets-middle-east-government/"
+        },
+        {
+          "source_name": "Microsoft Anti Spoofing",
+          "description": "Microsoft. (2020, October 13). Anti-spoofing protection in EOP. Retrieved October 19, 2020.",
+          "url": "https://docs.microsoft.com/en-us/microsoft-365/security/office-365-security/anti-spoofing-protection?view=o365-worldwide"
+        },
+        {
+          "source_name": "Elastic - Koadiac Detection with EQL",
+          "description": "Stepanic, D.. (2020, January 13). Embracing offensive tooling: Building detections against Koadic using EQL. Retrieved November 17, 2024.",
+          "url": "https://www.elastic.co/security-labs/embracing-offensive-tooling-building-detections-against-koadic-using-eql"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:48:35.522Z",
+      "name": "Spearphishing Attachment",
+      "description": "Adversaries may send spearphishing emails with a malicious attachment in an attempt to gain access to victim systems. Spearphishing attachment is a specific variant of spearphishing. Spearphishing attachment is different from other forms of spearphishing in that it employs the use of malware attached to an email. All forms of spearphishing are electronically delivered social engineering targeted at a specific individual, company, or industry. In this scenario, adversaries attach a file to the spearphishing email and usually rely upon [User Execution](https://attack.mitre.org/techniques/T1204) to gain execution.(Citation: Unit 42 DarkHydrus July 2018) Spearphishing may also involve social engineering techniques, such as posing as a trusted source.\n\nThere are many options for the attachment such as Microsoft Office documents, executables, PDFs, or archived files. Upon opening the attachment (and potentially clicking past protections), the adversary's payload exploits a vulnerability or directly executes on the user's system. The text of the spearphishing email usually tries to give a plausible reason why the file should be opened, and may explain how to bypass system protections in order to do so. The email may also contain instructions on how to decrypt an attachment, such as a zip file password, in order to evade email boundary defenses. Adversaries frequently manipulate file extensions and icons in order to make attached executables appear to be document files, or files exploiting one application appear to be a file for a different one. ",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "initial-access"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_contributors": [
+        "Philip Winther"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": true,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "x_mitre_version": "2.2"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--deb98323-e13f-4b0c-8d94-175379069062",
+      "created": "2020-02-05T14:17:46.686Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1027/002",
+          "external_id": "T1027.002"
+        },
+        {
+          "source_name": "Awesome Executable Packing",
+          "description": "Alexandre D'Hondt. (n.d.). Awesome Executable Packing. Retrieved March 11, 2022.",
+          "url": "https://github.com/dhondta/awesome-executable-packing"
+        },
+        {
+          "source_name": "ESET FinFisher Jan 2018",
+          "description": "Kafka, F. (2018, January). ESET's Guide to Deobfuscating and Devirtualizing FinFisher. Retrieved August 12, 2019.",
+          "url": "https://www.welivesecurity.com/wp-content/uploads/2018/01/WP-FinFisher.pdf"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:49:29.503Z",
+      "name": "Software Packing",
+      "description": "Adversaries may perform software packing or virtual machine software protection to conceal their code. Software packing is a method of compressing or encrypting an executable. Packing an executable changes the file signature in an attempt to avoid signature-based detection. Most decompression techniques decompress the executable code in memory. Virtual machine software protection translates an executable's original code into a special format that only a special virtual machine can run. A virtual machine is then called to run this code.(Citation: ESET FinFisher Jan 2018) \n\nUtilities used to perform software packing are called packers. Example packers are MPRESS and UPX. A more comprehensive list of known packers is available, but adversaries may create their own packing techniques that do not leave the same artifacts as well-known packers to evade defenses.(Citation: Awesome Executable Packing)  ",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "defense-evasion"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_contributors": [
+        "Filip Kafka, ESET"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": true,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "x_mitre_version": "1.3"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161",
+      "created": "2020-03-15T16:13:46.151Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1071/001",
+          "external_id": "T1071.001"
+        },
+        {
+          "source_name": "CrowdStrike Putter Panda",
+          "description": "Crowdstrike Global Intelligence Team. (2014, June 9). CrowdStrike Intelligence Report: Putter Panda. Retrieved January 22, 2016.",
+          "url": "http://cdn0.vox-cdn.com/assets/4589853/crowdstrike-intelligence-report-putter-panda.original.pdf"
+        },
+        {
+          "source_name": "University of Birmingham C2",
+          "description": "Gardiner, J.,  Cova, M., Nagaraja, S. (2014, February). Command & Control Understanding, Denying and Detecting. Retrieved April 20, 2016.",
+          "url": "https://arxiv.org/ftp/arxiv/papers/1408/1408.1136.pdf"
+        },
+        {
+          "source_name": "Brazking-Websockets",
+          "description": "Shahar Tavor. (n.d.). BrazKing Android Malware Upgraded and Targeting Brazilian Banks. Retrieved March 24, 2023.",
+          "url": "https://securityintelligence.com/posts/brazking-android-malware-upgraded-targeting-brazilian-banks/"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:49:29.591Z",
+      "name": "Web Protocols",
+      "description": "Adversaries may communicate using application layer protocols associated with web traffic to avoid detection/network filtering by blending in with existing traffic. Commands to the remote system, and often the results of those commands, will be embedded within the protocol traffic between the client and server. \n\nProtocols such as HTTP/S(Citation: CrowdStrike Putter Panda) and WebSocket(Citation: Brazking-Websockets) that carry web traffic may be very common in environments. HTTP/S packets have many fields and headers in which data can be concealed. An adversary may abuse these protocols to communicate with systems under their control within a victim network while also mimicking normal, expected traffic. ",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "command-and-control"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.3.0",
+      "x_mitre_contributors": [
+        "TruKno",
+        "Don Le, Stifel Financial"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": true,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "ESXi",
+        "Linux",
+        "macOS",
+        "Network Devices",
+        "Windows"
+      ],
+      "x_mitre_version": "1.5"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--354a7f88-63fb-41b5-a801-ce3b377b36f1",
+      "created": "2017-05-31T21:31:04.307Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1082",
+          "external_id": "T1082"
+        },
+        {
+          "source_name": "Amazon Describe Instance",
+          "description": "Amazon. (n.d.). describe-instance-information. Retrieved March 3, 2020.",
+          "url": "https://docs.aws.amazon.com/cli/latest/reference/ssm/describe-instance-information.html"
+        },
+        {
+          "source_name": "Google Instances Resource",
+          "description": "Google. (n.d.). Rest Resource: instance. Retrieved March 3, 2020.",
+          "url": "https://cloud.google.com/compute/docs/reference/rest/v1/instances"
+        },
+        {
+          "source_name": "Varonis",
+          "description": "Jason Hill. (2023, February 8). VMware ESXi in the Line of Ransomware Fire. Retrieved March 26, 2025.",
+          "url": "https://www.varonis.com/blog/vmware-esxi-in-the-line-of-ransomware-fire"
+        },
+        {
+          "source_name": "Crowdstrike Hypervisor Jackpotting Pt 2 2021",
+          "description": "Michael Dawson. (2021, August 30). Hypervisor Jackpotting, Part 2: eCrime Actors Increase Targeting of ESXi Servers with Ransomware. Retrieved March 26, 2025.",
+          "url": "https://www.crowdstrike.com/en-us/blog/hypervisor-jackpotting-ecrime-actors-increase-targeting-of-esxi-servers/"
+        },
+        {
+          "source_name": "Microsoft Virutal Machine API",
+          "description": "Microsoft. (2019, March 1). Virtual Machines - Get. Retrieved October 8, 2019.",
+          "url": "https://docs.microsoft.com/en-us/rest/api/compute/virtualmachines/get"
+        },
+        {
+          "source_name": "20 macOS Common Tools and Techniques",
+          "description": "Phil Stokes. (2021, February 16). 20 Common Tools & Techniques Used by macOS Threat Actors & Malware. Retrieved August 23, 2021.",
+          "url": "https://labs.sentinelone.com/20-common-tools-techniques-used-by-macos-threat-actors-malware/"
+        },
+        {
+          "source_name": "OSX.FairyTale",
+          "description": "Phile Stokes. (2018, September 20). On the Trail of OSX.FairyTale | Adware Playing at Malware. Retrieved August 24, 2021.",
+          "url": "https://www.sentinelone.com/blog/trail-osx-fairytale-adware-playing-malware/"
+        },
+        {
+          "source_name": "US-CERT-TA18-106A",
+          "description": "US-CERT. (2018, April 20). Alert (TA18-106A) Russian State-Sponsored Cyber Actors Targeting Network Infrastructure Devices. Retrieved October 19, 2020.",
+          "url": "https://www.us-cert.gov/ncas/alerts/TA18-106A"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:48:38.277Z",
+      "name": "System Information Discovery",
+      "description": "An adversary may attempt to get detailed information about the operating system and hardware, including version, patches, hotfixes, service packs, and architecture. Adversaries may use this information to shape follow-on behaviors, including whether or not the adversary fully infects the target and/or attempts specific actions. This behavior is distinct from [Local Storage Discovery](https://attack.mitre.org/techniques/T1680) which is an adversary's discovery of local drive, disks and/or volumes.\n\nTools such as [Systeminfo](https://attack.mitre.org/software/S0096) can be used to gather detailed system information. If running with privileged access, a breakdown of system data can be gathered through the <code>systemsetup</code> configuration tool on macOS. Adversaries may leverage a [Network Device CLI](https://attack.mitre.org/techniques/T1059/008) on network devices to gather detailed system information (e.g. <code>show version</code>).(Citation: US-CERT-TA18-106A) On ESXi servers, threat actors may gather system information from various esxcli utilities, such as `system hostname get` and `system version get`.(Citation: Crowdstrike Hypervisor Jackpotting Pt 2 2021)(Citation: Varonis)\n\nInfrastructure as a Service (IaaS) cloud providers such as AWS, GCP, and Azure allow access to instance and virtual machine information via APIs. Successful authenticated API calls can return data such as the operating system platform and status of a particular instance or the model view of a virtual machine.(Citation: Amazon Describe Instance)(Citation: Google Instances Resource)(Citation: Microsoft Virutal Machine API)\n\n[System Information Discovery](https://attack.mitre.org/techniques/T1082) combined with information gathered from other forms of discovery and reconnaissance can drive payload development and concealment.(Citation: OSX.FairyTale)(Citation: 20 macOS Common Tools and Techniques) ",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "discovery"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.3.0",
+      "x_mitre_contributors": [
+        "Maril Vernon @shewhohacks",
+        "Praetorian",
+        "Austin Clark, @c2defense"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": false,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "ESXi",
+        "IaaS",
+        "Linux",
+        "macOS",
+        "Network Devices",
+        "Windows"
+      ],
+      "x_mitre_version": "3.0"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--cc7b8c4e-9be0-47ca-b0bb-83915ec3ee2f",
+      "created": "2017-05-31T21:31:43.540Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1132",
+          "external_id": "T1132"
+        },
+        {
+          "source_name": "University of Birmingham C2",
+          "description": "Gardiner, J.,  Cova, M., Nagaraja, S. (2014, February). Command & Control Understanding, Denying and Detecting. Retrieved April 20, 2016.",
+          "url": "https://arxiv.org/ftp/arxiv/papers/1408/1408.1136.pdf"
+        },
+        {
+          "source_name": "Wikipedia Binary-to-text Encoding",
+          "description": "Wikipedia. (2016, December 26). Binary-to-text encoding. Retrieved March 1, 2017.",
+          "url": "https://en.wikipedia.org/wiki/Binary-to-text_encoding"
+        },
+        {
+          "source_name": "Wikipedia Character Encoding",
+          "description": "Wikipedia. (2017, February 19). Character Encoding. Retrieved March 1, 2017.",
+          "url": "https://en.wikipedia.org/wiki/Character_encoding"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:49:23.915Z",
+      "name": "Data Encoding",
+      "description": "Adversaries may encode data to make the content of command and control traffic more difficult to detect. Command and control (C2) information can be encoded using a standard data encoding system. Use of data encoding may adhere to existing protocol specifications and includes use of ASCII, Unicode, Base64, MIME, or other binary-to-text and character encoding systems.(Citation: Wikipedia Binary-to-text Encoding) (Citation: Wikipedia Character Encoding) Some data encoding systems may also result in data compression, such as gzip.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "command-and-control"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_contributors": [
+        "Itzik Kotler, SafeBreach"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": false,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "Linux",
+        "macOS",
+        "Windows",
+        "ESXi"
+      ],
+      "x_mitre_version": "1.3"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--bf90d72c-c00b-45e3-b3aa-68560560d4c5",
+      "created": "2020-03-11T21:01:00.959Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "revoked": false,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1570",
+          "external_id": "T1570"
+        },
+        {
+          "source_name": "Dropbox Malware Sync",
+          "description": "David Talbot. (2013, August 21). Dropbox and Similar Services Can Sync Malware. Retrieved May 31, 2023.",
+          "url": "https://www.technologyreview.com/2013/08/21/83143/dropbox-and-similar-services-can-sync-malware/"
+        },
+        {
+          "source_name": "Unit42 LockerGoga 2019",
+          "description": "Harbison, M. (2019, March 26). Born This Way? Origins of LockerGoga. Retrieved April 16, 2019.",
+          "url": "https://unit42.paloaltonetworks.com/born-this-way-origins-of-lockergoga/"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "modified": "2025-10-24T17:49:19.137Z",
+      "name": "Lateral Tool Transfer",
+      "description": "Adversaries may transfer tools or other files between systems in a compromised environment. Once brought into the victim environment (i.e., [Ingress Tool Transfer](https://attack.mitre.org/techniques/T1105)) files may then be copied from one system to another to stage adversary tools or other files over the course of an operation.\n\nAdversaries may copy files between internal victim systems to support lateral movement using inherent file sharing protocols such as file sharing over [SMB/Windows Admin Shares](https://attack.mitre.org/techniques/T1021/002) to connected network shares or with authenticated connections via [Remote Desktop Protocol](https://attack.mitre.org/techniques/T1021/001).(Citation: Unit42 LockerGoga 2019)\n\nFiles can also be transferred using native or otherwise present tools on the victim system, such as scp, rsync, curl, sftp, and [ftp](https://attack.mitre.org/software/S0095). In some cases, adversaries may be able to leverage [Web Service](https://attack.mitre.org/techniques/T1102)s such as Dropbox or OneDrive to copy files from one machine to another via shared, automatically synced folders.(Citation: Dropbox Malware Sync)",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "lateral-movement"
+        }
+      ],
+      "x_mitre_attack_spec_version": "3.2.0",
+      "x_mitre_contributors": [
+        "Shailesh Tiwary (Indian Army)"
+      ],
+      "x_mitre_deprecated": false,
+      "x_mitre_detection": "",
+      "x_mitre_domains": [
+        "enterprise-attack"
+      ],
+      "x_mitre_is_subtechnique": false,
+      "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "x_mitre_platforms": [
+        "ESXi",
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "x_mitre_version": "1.4"
+    },
+    {
+      "modified": "2025-03-19T15:00:40.855Z",
+      "name": "The MITRE Corporation",
+      "description": "",
+      "identity_class": "organization",
+      "type": "identity",
+      "spec_version": "2.1",
+      "id": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "created": "2017-06-01T00:00:00.000Z",
+      "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+      ],
+      "x_mitre_attack_spec_version": "3.2.0"
+    },
+    {
+      "definition": {
+        "statement": "Copyright 2015-2025, The MITRE Corporation. MITRE ATT&CK and ATT&CK are registered trademarks of The MITRE Corporation."
+      },
+      "id": "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168",
+      "type": "marking-definition",
+      "spec_version": "2.1",
+      "created": "2017-06-01T00:00:00.000Z",
+      "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+      "definition_type": "statement"
+    }
+  ]
+}
+
+[5] Assigning deterministic UUIDv5 IDs and rewriting references...
+========== ID MAPPING ==========
+report--tmp-1 -> report--56292f6f-2453-5d8f-b16e-0cee536e80b9 [replaced]
+malware--tmp-1 -> malware--284bae76-c0f1-5bd8-aa3c-bf952fe940ba [replaced]
+threat-actor--tmp-1 -> threat-actor--82d69f56-a4c8-5642-9e3c-f88052dd11f9 [replaced]
+attack-pattern--3dc8c101-d4db-4f4d-8150-1b5a76ca5f1b -> attack-pattern--3dc8c101-d4db-4f4d-8150-1b5a76ca5f1b [preserved]
+attack-pattern--2b742742-28c3-4e1b-bab7-8350d6300fa7 -> attack-pattern--2b742742-28c3-4e1b-bab7-8350d6300fa7 [preserved]
+attack-pattern--ef67e13e-5598-4adc-bdb2-998225874fa9 -> attack-pattern--ef67e13e-5598-4adc-bdb2-998225874fa9 [preserved]
+attack-pattern--04fd5427-79c7-44ea-ae13-11b24778ff1c -> attack-pattern--04fd5427-79c7-44ea-ae13-11b24778ff1c [preserved]
+attack-pattern--2e34237d-8574-43f6-aace-ae2915de8597 -> attack-pattern--2e34237d-8574-43f6-aace-ae2915de8597 [preserved]
+attack-pattern--deb98323-e13f-4b0c-8d94-175379069062 -> attack-pattern--deb98323-e13f-4b0c-8d94-175379069062 [preserved]
+attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161 -> attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161 [preserved]
+attack-pattern--354a7f88-63fb-41b5-a801-ce3b377b36f1 -> attack-pattern--354a7f88-63fb-41b5-a801-ce3b377b36f1 [preserved]
+attack-pattern--cc7b8c4e-9be0-47ca-b0bb-83915ec3ee2f -> attack-pattern--cc7b8c4e-9be0-47ca-b0bb-83915ec3ee2f [preserved]
+attack-pattern--bf90d72c-c00b-45e3-b3aa-68560560d4c5 -> attack-pattern--bf90d72c-c00b-45e3-b3aa-68560560d4c5 [preserved]
+identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5 -> identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5 [preserved]
+marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168 -> marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168 [preserved]
+
+[6] Running deterministic normalization/post-processing...
+Normalization changes:
+  [FIX] attack-pattern--3dc8c101-d4db-4f4d-8150-1b5a76ca5f1b: normalized/filled created.
+  [FIX] attack-pattern--3dc8c101-d4db-4f4d-8150-1b5a76ca5f1b: normalized/filled modified.
+  [FIX] attack-pattern--2b742742-28c3-4e1b-bab7-8350d6300fa7: normalized/filled created.
+  [FIX] attack-pattern--2b742742-28c3-4e1b-bab7-8350d6300fa7: normalized/filled modified.
+  [FIX] attack-pattern--ef67e13e-5598-4adc-bdb2-998225874fa9: normalized/filled created.
+  [FIX] attack-pattern--ef67e13e-5598-4adc-bdb2-998225874fa9: normalized/filled modified.
+  [FIX] attack-pattern--04fd5427-79c7-44ea-ae13-11b24778ff1c: normalized/filled created.
+  [FIX] attack-pattern--04fd5427-79c7-44ea-ae13-11b24778ff1c: normalized/filled modified.
+  [FIX] attack-pattern--2e34237d-8574-43f6-aace-ae2915de8597: normalized/filled created.
+  [FIX] attack-pattern--2e34237d-8574-43f6-aace-ae2915de8597: normalized/filled modified.
+  [FIX] attack-pattern--deb98323-e13f-4b0c-8d94-175379069062: normalized/filled created.
+  [FIX] attack-pattern--deb98323-e13f-4b0c-8d94-175379069062: normalized/filled modified.
+  [FIX] attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161: normalized/filled created.
+  [FIX] attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161: normalized/filled modified.
+  [FIX] attack-pattern--354a7f88-63fb-41b5-a801-ce3b377b36f1: normalized/filled created.
+  [FIX] attack-pattern--354a7f88-63fb-41b5-a801-ce3b377b36f1: normalized/filled modified.
+  [FIX] attack-pattern--cc7b8c4e-9be0-47ca-b0bb-83915ec3ee2f: normalized/filled created.
+  [FIX] attack-pattern--cc7b8c4e-9be0-47ca-b0bb-83915ec3ee2f: normalized/filled modified.
+  [FIX] attack-pattern--bf90d72c-c00b-45e3-b3aa-68560560d4c5: normalized/filled created.
+  [FIX] attack-pattern--bf90d72c-c00b-45e3-b3aa-68560560d4c5: normalized/filled modified.
+  [FIX] identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5: normalized/filled created.
+  [FIX] identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5: normalized/filled modified.
+  [FIX] marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168: normalized/filled created.
+  [FIX] report--56292f6f-2453-5d8f-b16e-0cee536e80b9: rebuilt object_refs with 13 non-report object IDs.
+
+[7] Running layered STIX validation...
+
+========== INITIAL VALIDATION ==========
+Overall       : VALID
+Golden Schema : PASS
+ID / Refs     : PASS
+Project Rules : PASS
+stix2 Library : PASS (allow_custom=True)
+Patterns      : PASS
+
+[8] Validation passed directly; finalizing STIX...
+[OK] VALID_DIRECT: H:\CTI-Phase2-v2\output_sample\JSSLoader_Recoded_and_Reloaded_stix.json
+
+============================================================================
+PIPELINE SUMMARY
+============================================================================
+TOTAL REPORTS                 : 1
+VALID DIRECT                  : 1
+VALID REPAIRED                : 0
+  ├─ deterministic            : 0
+  └─ with LLM                 : 0
+INVALID FINAL                 : 0
+PIPELINE FAILED               : 0
+SUCCESSFUL OUTPUTS            : 1
+OVERALL SUCCESS RATE          : 100.00%
+VALIDATION SUCCESS RATE       : 100.00%
+[OK] Summary saved: H:\CTI-Phase2-v2\output_sample\pipeline_summary.json

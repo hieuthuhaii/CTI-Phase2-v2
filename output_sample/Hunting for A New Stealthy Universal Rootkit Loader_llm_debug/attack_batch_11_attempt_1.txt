@@ -1,0 +1,25 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1036.008",
+      "evidence": "The newly signed rootkit shares numerous functions that are identical to those found in FiveSys, such as hooking the file system functions, and the pre-create mini-filter function (Figure 44).",
+      "shows": "hooking the file system functions, and the pre-create mini-filter function",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1614",
+      "evidence": "It uses a Domain Generating Algorithm (DGA) algorithm to generate different domains (Figure 16). If it fails to resolve an address, it connects directly to fallout IPs that are hard coded inside the driver. It connects to the driver on port 80 and creates a TCP socket for communication.",
+      "shows": "communicates with a C2 server using a DGA algorithm",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1547.006",
+      "evidence": "The driver first checks if there is another instance on the driver loaded to memory (Figure 9) by trying to open the symbolic name “\\\\.\\ea971b87”, which is created by the driver during initialization.",
+      "shows": "automatically executes programs on system boot",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

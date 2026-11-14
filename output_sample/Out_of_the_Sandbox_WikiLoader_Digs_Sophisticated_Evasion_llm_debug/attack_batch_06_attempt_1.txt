@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1560.001",
+      "evidence": "The response page has a comment containing the string “gmail” followed by base64 encoded text (Figure 18).",
+      "shows": "Adversaries may use utilities to compress and/or encrypt collected data prior to exfiltration.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1055.003",
+      "evidence": "The newly created thread is started in a suspended state and a flag is passed to hide the thread from a debugger.",
+      "shows": "Adversaries may inject malicious code into hijacked processes in order to evade process-based defenses as well as possibly elevate privileges.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1055",
+      "evidence": "The newly created thread is started in a suspended state and a flag is passed to hide the thread from a debugger.",
+      "shows": "Adversaries may inject code into processes in order to evade process-based defenses as well as possibly elevate privileges.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1007",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1041",
+      "evidence": "additional changes to the actively developed malware in the protocol used for reaching compromised webhosts, exfiltration of host information via HTTP cookies,...",
+      "shows": "Adversaries may steal data by exfiltrating it over an existing command and control channel.",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

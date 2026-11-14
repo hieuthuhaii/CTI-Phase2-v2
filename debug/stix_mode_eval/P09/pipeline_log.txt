@@ -1,0 +1,159 @@
+
+============================================================================
+CTI PHASE-2 NORMALIZATION / VALIDATION / REPAIR PIPELINE
+============================================================================
+Reports           : 1
+Output            : H:\CTI-Phase2-v2\debug\stix_mode_eval\P09
+Schema            : H:\CTI-Phase2-v2\schemas\stix_lite_schema.json
+ATT&CK            : H:\CTI-Phase2-v2\enterprise-attack-18.1.json
+Profile           : final (rag=multigran, reranker=BAAI/bge-reranker-base)
+RAG top_k         : 3
+stix2 mode        : thesis-compatible allow_custom=True
+Repair            : deterministic only
+
+============================================================================
+PROCESSING: chinese-hackers-exploit-trimble__db7f35ae25.txt
+============================================================================
+
+[1] Loading CTI report...
+[OK] Characters: 2248
+
+[2] Extracting entities...
+{
+  "domains": [],
+  "ips": [],
+  "urls": [],
+  "hashes": {
+    "md5": [],
+    "sha1": [],
+    "sha256": []
+  },
+  "registry_keys": [],
+  "file_names": [],
+  "defanged_forms": {}
+}
+
+[3] Retrieving MITRE ATT&CK context (top_k=3)...
+[RAG] Loading embedding model...
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 2644.50it/s]
+[RERANK] Loading cross-encoder: BAAI/bge-reranker-base
+[RAG] Loading Chroma DB...
+[RAG] Loading original MITRE ATT&CK objects...
+[RAG] Ready.
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:   5%|▍         | 10/201 [00:00<00:02, 90.69it/s]Loading weights:  12%|█▏        | 24/201 [00:00<00:01, 110.69it/s]Loading weights:  23%|██▎       | 47/201 [00:00<00:00, 156.96it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 471.67it/s]
+
+========== RAG CONTEXT ==========
+[RAG GROUNDING RULES]
+ATT&CK entries below are retrieval CANDIDATES; similarity is not evidence.
+Create an attack-pattern only if the ORIGINAL CTI REPORT itself shows the behaviour. Never create threat actors, malware, tools or campaigns from this context.
+via=direct: the report text matched the technique's own definition. via=relationship: it matched an ATT&CK procedure example that uses the technique (weaker, contextual). source_name is masked on purpose.
+
+[ATTACK PATTERNS]
+{"type":"attack-pattern","technique_id":"T1588.006","name":"Vulnerabilities","via":"direct","matched_chunk":3,"matched_field":"name","similarity":0.749,"evidence":"The vulnerability, since patched, was added to the Known Exploited Vulnerabilities (KEV) catalog by the U.S.","definition":"Adversaries may acquire information about vulnerabilities that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1505.003","name":"Web Shell","via":"relationship","matched_chunk":5,"matched_field":"relationship.description","similarity":0.999,"evidence":"...Cityworks application results in the threat actors conducting preliminary reconnaissance to identify and fingerprint the server, and then dropping web shells...","definition":"Adversaries may backdoor web servers with web shells to establish persistent access to systems."}
+{"type":"attack-pattern","technique_id":"T1083","name":"File and Directory Discovery","via":"relationship","matched_chunk":6,"matched_field":"relationship.description","similarity":0.997,"evidence":"\"UAT-6382 enumerated multiple directories on servers of interest to identify files of interest to them and then staged them in directories where they had...","definition":"Adversaries may enumerate files and directories or may search in specific locations of a host or network share for certain information within a file system."}
+{"type":"attack-pattern","technique_id":"T1584.004","name":"Server","via":"relationship","matched_chunk":5,"matched_field":"relationship.description","similarity":0.996,"evidence":"...Cityworks application results in the threat actors conducting preliminary reconnaissance to identify and fingerprint the server, and then dropping web shells...","definition":"Adversaries may compromise third-party servers that can be used during targeting. Use of servers allows an adversary to stage, launch, and execute an operation."}
+{"type":"attack-pattern","technique_id":"T1005","name":"Data from Local System","via":"relationship","matched_chunk":6,"matched_field":"relationship.description","similarity":0.995,"evidence":"\"UAT-6382 downloaded and deployed multiple backdoors on compromised systems via PowerShell.\"","definition":"Adversaries may search local system sources, such as file systems, configuration files, local databases, virtual machine files, or process memory, to find files of interest and sensitive data prior..."}
+{"type":"attack-pattern","technique_id":"T1588.002","name":"Tool","via":"relationship","matched_chunk":4,"matched_field":"relationship.description","similarity":0.99,"evidence":"...to indicators of compromise (IoCs) released by Trimble, the vulnerability has been exploited to deliver a Rust-based loader that launches Cobalt Strike and a...","definition":"Adversaries may buy, steal, or download software tools that can be used during targeting. Tools can be open or closed source, free or commercial."}
+{"type":"attack-pattern","technique_id":"T1608.001","name":"Upload Malware","via":"relationship","matched_chunk":5,"matched_field":"relationship.description","similarity":0.989,"evidence":"...Cityworks application results in the threat actors conducting preliminary reconnaissance to identify and fingerprint the server, and then dropping web shells...","definition":"Adversaries may upload malware to third-party or adversary controlled infrastructure to make it accessible during targeting."}
+{"type":"attack-pattern","technique_id":"T1059.001","name":"PowerShell","via":"relationship","matched_chunk":6,"matched_field":"relationship.description","similarity":0.986,"evidence":"\"UAT-6382 downloaded and deployed multiple backdoors on compromised systems via PowerShell.\"","definition":"Adversaries may abuse PowerShell commands and scripts for execution. PowerShell is a powerful interactive command-line interface and scripting environment included in the Windows operating system."}
+{"type":"attack-pattern","technique_id":"T1204.002","name":"Malicious File","via":"relationship","matched_chunk":4,"matched_field":"relationship.description","similarity":0.974,"evidence":"...to indicators of compromise (IoCs) released by Trimble, the vulnerability has been exploited to deliver a Rust-based loader that launches Cobalt Strike and a...","definition":"An adversary may rely upon a user opening a malicious file in order to gain execution. Users may be subjected to social engineering to get them to open a file that will lead to code execution."}
+{"type":"attack-pattern","technique_id":"T1588.005","name":"Exploits","via":"relationship","matched_chunk":1,"matched_field":"relationship.description","similarity":0.966,"evidence":"A Chinese-speaking threat actor tracked as UAT-6382 has been linked to the exploitation of a now-patched remote-code-execution vulnerability in Trimble...","definition":"Adversaries may buy, steal, or download exploits that can be used during targeting."}
+{"type":"attack-pattern","technique_id":"T1203","name":"Exploitation for Client Execution","via":"relationship","matched_chunk":1,"matched_field":"relationship.description","similarity":0.961,"evidence":"\"UAT-6382 successfully exploited CVE-2025-0944, conducted reconnaissance, and rapidly deployed a variety of web shells and custom-made malware to maintain...","definition":"Adversaries may exploit software vulnerabilities in client applications to execute code. Vulnerabilities can exist in software due to unsecure coding practices that can lead to unanticipated behavior."}
+{"type":"attack-pattern","technique_id":"T1105","name":"Ingress Tool Transfer","via":"relationship","matched_chunk":4,"matched_field":"relationship.description","similarity":0.932,"evidence":"...to indicators of compromise (IoCs) released by Trimble, the vulnerability has been exploited to deliver a Rust-based loader that launches Cobalt Strike and a...","definition":"Adversaries may transfer tools or other files from an external system into a compromised environment."}
+
+[RELATIONSHIPS]
+[]
+
+[4] Generating INITIAL STIX draft...
+[OLLAMA] model=qwen2.5:7b | timeout=900s | num_ctx=24576 | num_predict=5000 | json_mode=True | stream=True
+[OLLAMA] Prompt size: 27662 characters (~6916 tokens estimated)
+[OLLAMA] streaming... elapsed=30s | received_chars=240
+[OLLAMA] prompt_tokens=5696 | generated_tokens=186 | done_reason=stop
+[OLLAMA] total=326.8s (model load 0.0s) | prompt 269.5s @ 21 tok/s | generation 56.9s @ 3.3 tok/s
+[OLLAMA] stream_chunks=186 | stream_elapsed=56.94s
+[DRAFT] objects by type: report=1
+
+========== INITIAL STIX DRAFT ==========
+{
+  "type": "bundle",
+  "id": "bundle--tmp-0",
+  "spec_version": "2.1",
+  "objects": [
+    {
+      "type": "report",
+      "id": "report--tmp-1",
+      "spec_version": "2.1",
+      "created": "2026-11-03T19:53:33Z",
+      "modified": "2026-11-03T19:53:33Z",
+      "name": "UAT-6382 Exploitation of Trimble Cityworks Vulnerability",
+      "published": "2026-11-03T19:53:33Z",
+      "report_types": [
+        "threat-report"
+      ],
+      "object_refs": []
+    }
+  ]
+}
+
+[5] Assigning deterministic UUIDv5 IDs and rewriting references...
+========== ID MAPPING ==========
+report--tmp-1 -> report--b6740eb6-b09a-5970-8c25-d0bc70ed3833 [replaced]
+
+[6] Running deterministic normalization/post-processing...
+
+[7] Running layered STIX validation...
+
+========== INITIAL VALIDATION ==========
+Overall       : INVALID
+Golden Schema : PASS
+ID / Refs     : PASS
+Project Rules : PASS
+stix2 Library : FAIL (allow_custom=True)
+Patterns      : PASS
+Errors:
+  - stix2-library [STIX2_PARSE] $: InvalidValueError: Invalid value for Bundle 'objects': No values for required properties for Report: (object_refs).
+
+[8] Initial validation failed; running controlled repair...
+Repair mode:
+  deterministic : enabled
+  LLM           : disabled
+
+========== REPAIR ACTIONS ==========
+[INFO] No repair mutation was accepted.
+
+========== REPAIR WARNINGS ==========
+[WARN] Deterministic repair was insufficient. LLM repair was not enabled.
+
+[9] Independently validating repaired candidate...
+
+========== FINAL VALIDATION ==========
+Overall       : INVALID
+Golden Schema : PASS
+ID / Refs     : PASS
+Project Rules : PASS
+stix2 Library : FAIL (allow_custom=True)
+Patterns      : PASS
+Errors:
+  - stix2-library [STIX2_PARSE] $: InvalidValueError: Invalid value for Bundle 'objects': No values for required properties for Report: (object_refs).
+
+[10] Finalizing pipeline result...
+[INVALID_FINAL] Repair did not produce a technically valid STIX bundle.
+[INFO] Repaired candidate : H:\CTI-Phase2-v2\debug\stix_mode_eval\P09\chinese-hackers-exploit-trimble__db7f35ae25_repaired.json
+[INFO] Repair report      : H:\CTI-Phase2-v2\debug\stix_mode_eval\P09\chinese-hackers-exploit-trimble__db7f35ae25_repair_report.json
+[INFO] Validation report  : H:\CTI-Phase2-v2\debug\stix_mode_eval\P09\chinese-hackers-exploit-trimble__db7f35ae25_validation_final.json
+
+============================================================================
+PIPELINE SUMMARY
+============================================================================
+TOTAL REPORTS                 : 1
+VALID DIRECT                  : 0
+VALID REPAIRED                : 0
+  ├─ deterministic            : 0
+  └─ with LLM                 : 0
+INVALID FINAL                 : 1
+PIPELINE FAILED               : 0
+SUCCESSFUL OUTPUTS            : 0
+OVERALL SUCCESS RATE          : 0.00%
+VALIDATION SUCCESS RATE       : 0.00%
+[OK] Summary saved: H:\CTI-Phase2-v2\debug\stix_mode_eval\P09\pipeline_summary.json

@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1090",
+      "evidence": "Trend Micro Apex One™ employs behavior analysis to protect systems against malicious scripts, injection, ransomware, and memory and browser attacks related to fileless threats from initial access, execution,...",
+      "shows": "protects against malicious scripts and injection",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1497.001",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1218.005",
+      "evidence": "Rundll32.exe loads the malicious DLL and communicates with the C&C server, then proceeds to spawn a suspended MS Edge process to inject itself into it.",
+      "shows": "loads malicious DLL and communicates with C&C server",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1055",
+      "evidence": "Rundll32.exe loads the malicious DLL and communicates with the C&C server, then proceeds to spawn a suspended MS Edge process to inject itself into it.",
+      "shows": "injects code into processes",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1105",
+      "evidence": "During one of our monitoring routines, we found compromised versions of VLC and TeamViewer packages bundled with BazarLoader.",
+      "shows": "transfers tools or other files from an external system",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

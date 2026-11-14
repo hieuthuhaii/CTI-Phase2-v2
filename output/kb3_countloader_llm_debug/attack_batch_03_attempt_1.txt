@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1221",
+      "evidence": "The script then attempts to contact C2 servers, iterating through the list in reverse order.",
+      "shows": "Adversaries may create or modify references in user document templates to conceal malicious code or force authentication attempts.",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1053.005",
+      "evidence": "To maintain persistence on the infected system, the malware creates a scheduled task if one does not already exist.",
+      "shows": "Adversaries may abuse the Windows Task Scheduler to perform task scheduling for initial or recurring execution of malicious code.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1218.005",
+      "evidence": "The loader is executed using mshta.exe, a legitimate Windows utility often abused by malware to run scripts.",
+      "shows": "Adversaries may abuse mshta.exe to proxy execution of malicious .hta files and Javascript or VBScript through a trusted Windows utility.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1565.002",
+      "evidence": "The final payload is executed under the process systeminfo.exe. In this campaign, the deployed payload was identified as a cryptocurrency clipper malware, which monitors clipboard activity and replaces copied cryptocurrency wallet addresses with attacker controlled addresses.",
+      "shows": "Adversaries may alter data en route to storage or other systems in order to manipulate external outcomes or hide activity, thus threatening the integrity of the data.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1091",
+      "evidence": "The malware also spreads through USB drives, with approximately 9,000 infections attributed to removable media.",
+      "shows": "Adversaries may move onto systems, possibly those on disconnected or air-gapped networks, by copying malware to removable media and taking advantage of Autorun features when the media is inserted.",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

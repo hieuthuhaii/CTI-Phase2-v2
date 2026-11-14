@@ -2487,7 +2487,30 @@ def parse_meta_output(raw: str, parse_json: Callable[[str], Dict[str, Any]]) -> 
     if isinstance(salvaged, dict) and any(key in salvaged for key in META_KEYS):
         salvaged["_salvaged"] = True
         return salvaged
+    # The model sometimes answers with bare IoC lists in the shape of the extracted-entities
+    # view ({"domains": [...], "sha256": [...]}) instead of the form.  Read those values as its
+    # proposed IoCs; validate_metadata still checks every one like any model-proposed IoC.
+    for candidate in (parsed, salvaged):
+        lists = ioc_lists_as_form(candidate)
+        if lists:
+            lists["_salvaged"] = True
+            return lists
     raise ValueError("metadata output holds no metadata form (truncated or malformed JSON)")
+
+
+IOC_LIST_KEYS = ("domains", "ips", "urls", "md5", "sha1", "sha256")
+
+
+def ioc_lists_as_form(obj: Any) -> Optional[Dict[str, Any]]:
+    """{"domains": [...], "ips": [...], ...} -> a metadata form holding only those IoCs."""
+    if not isinstance(obj, dict) or not any(isinstance(obj.get(key), list) for key in IOC_LIST_KEYS):
+        return None
+    values = [str(v).strip() for key in IOC_LIST_KEYS for v in (obj.get(key) or []) if isinstance(v, (str, int))]
+    values = [v for v in values if v]
+    if not values:
+        return None
+    return {"report_name": "", "malware": [], "threat_actors": [], "campaigns": [],
+            "iocs": [{"value": v} for v in values], "links": []}
 
 
 def evaluate_attack_batches(

@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1608.001",
+      "evidence": "However, during our analysis we noticed that it was missing the code obfuscation, string encryption, and a few other advanced features of the original ZLoader.",
+      "shows": "Upload malware to third-party infrastructure",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1047",
+      "evidence": "ZLoader employs several anti-analysis mechanisms to make it more difficult to detect and reverse engineer. These include junk code, constant obfuscation, Windows API function hashing, encrypted strings, and C&C blacklisting.",
+      "shows": "Abuse WMI to execute malicious commands and payloads",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1027.016",
+      "evidence": "ZLoader employs several anti-analysis mechanisms to make it more difficult to detect and reverse engineer. These include junk code, constant obfuscation, Windows API function hashing, encrypted strings, and C&C blacklisting.",
+      "shows": "Use junk code to obfuscate malware functionality",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1132",
+      "evidence": "The last request we’ll look at is the configuration update request—this is generally known as the “DynamicConfig” in Zeus’ parlance. It uses a BinStorage containing the items from Table 5:",
+      "shows": "Encode data for C2 traffic",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1583.001",
+      "evidence": "Starting in version 1.1.22.0 (March 2020) a backup domain generation algorithm (DGA) was added. If ZLoader is unable to connect to the C&Cs from the BaseConfig or DynamicConfig it will generate 32 “.com” domains to try.",
+      "shows": "Acquire domains for C2",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

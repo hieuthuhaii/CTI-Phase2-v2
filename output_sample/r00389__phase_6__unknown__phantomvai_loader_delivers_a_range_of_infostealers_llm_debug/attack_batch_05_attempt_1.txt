@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1546.003",
+      "evidence": "PhantomVAI Loader uses one or all of the following methods to create persistence: PhantomVAI Loader downloads the payload from the URL specified as a...",
+      "shows": "downloads and loads the next stage of the infection",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1140",
+      "evidence": "Threat actors obfuscate these scripts in an attempt to bypass detections.",
+      "shows": "obfuscates scripts to bypass detections",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1543.003",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1560.001",
+      "evidence": "Next, the script extracts the Base64 data by searching for specific strings that represent the start and end of the encoded text.",
+      "shows": "extracts Base64 data from encoded text",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1218.013",
+      "evidence": "PhantomVAI Loader injects the payload into the Microsoft Build...",
+      "shows": "injects payload into a target process",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

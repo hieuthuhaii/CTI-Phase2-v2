@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1071.001",
+      "evidence": "The PowerShell script invokes a method called VAI within PhantomVAI Loader and provides it with several parameters.",
+      "shows": "adversaries may communicate using application layer protocols associated with web traffic",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1059.005",
+      "evidence": "The phishing email attachments are archived JavaScript or VBS files.",
+      "shows": "adversaries may abuse Visual Basic (VB) for execution",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1586.002",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1480",
+      "evidence": "PhantomVAI Loader performs checks to determine whether it is running on a virtual machine, as the code below shows.",
+      "shows": "adversaries may use execution guardrails to constrain execution or actions",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1132.001",
+      "evidence": "The text is a Base64-encoded DLL file.",
+      "shows": "adversaries may encode data with a standard data encoding system",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

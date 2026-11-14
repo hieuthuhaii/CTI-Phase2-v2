@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1562.001",
+      "evidence": "Rewriting the malware in Rust can enable the threat actor to better evade existing Buer detections that are based on features of the malware written in C.",
+      "shows": "modify and/or disable security tools",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1574.001",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1560.001",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1140",
+      "evidence": "These request parameters are encrypted. They can be decrypted by: Base64 decoding",
+      "shows": "deobfuscate/decode files or information",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1008",
+      "evidence": "The malware authors have programmed it in a way that it should maintain compatibility with existing Buer backend C2 servers and panels.",
+      "shows": "use fallback channels",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1589.002",
+      "evidence": "The emails contained password-protected Excel sheets (Figure 12).",
+      "shows": "Gather email addresses that can be used during targeting",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1030",
+      "evidence": "Random data (20-bytes).",
+      "shows": "Exfiltrate data in fixed size chunks",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1560.003",
+      "evidence": "It is only RC4 encrypted using the key from the BaseConfig.",
+      "shows": "Compress or encrypt data using a custom method",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1518",
+      "evidence": "From June 2016 to February 2018, a banking malware known as ZLoader (also known as DELoader or Terdot) spread in the wild.",
+      "shows": "Attempt to get a listing of software and software versions",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1027.007",
+      "evidence": "Another anti-analysis mechanism is Windows API (Application Programming Interface) function hashing.",
+      "shows": "Obfuscate then dynamically resolve API functions called by their malware",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

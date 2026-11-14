@@ -1,25 +1,33 @@
 {
   "meta_form": {
-    "report_name": "CountLoader and GachiLoader Campaigns",
+    "report_name": "CastleLoader Malware Infects 469 Devices",
     "malware": [
       {
-        "name": "CountLoader 3.2",
+        "name": "CastleLoader",
         "is_family": false
       },
       {
-        "name": "ACR Stealer",
+        "name": "DeerStealer",
         "is_family": false
       },
       {
-        "name": "GachiLoader",
+        "name": "RedLine",
         "is_family": false
       },
       {
-        "name": "Kidkadi",
+        "name": "StealC",
         "is_family": false
       },
       {
-        "name": "Rhadamanthys",
+        "name": "NetSupport RAT",
+        "is_family": false
+      },
+      {
+        "name": "SectopRAT",
+        "is_family": false
+      },
+      {
+        "name": "Hijack Loader",
         "is_family": false
       }
     ],
@@ -27,657 +35,790 @@
     "campaigns": [],
     "iocs": [
       {
-        "value": "mshta.exe",
-        "belongs_to": "CountLoader 3.2",
-        "evidence": "The malware creates a scheduled task that mimics Google by using the name \"GoogleTaskSystem136.0.7023.12\" along with an identifier-like string. It's configured to run every 30 minutes for 10 years by invoking \"mshta.exe\" with a fallback domain."
-      },
-      {
-        "value": "cmd.exe /c start /b mshta.exe <URL>",
-        "belongs_to": "CountLoader 3.2",
-        "evidence": "If the service is detected, the persistence command is tweaked to \"cmd.exe /c start /b mshta.exe <URL>\"."
-      },
-      {
-        "value": "Setup.exe",
-        "belongs_to": "CountLoader 3.2",
-        "evidence": "Present within the ZIP file is a renamed legitimate Python interpreter (\"Setup.exe\") that has been configured to execute a malicious command to retrieve CountLoader 3.2 from a remote server using \"mshta.exe.\""
+        "value": "https://thehackernews.com/2025/07/castleloader-malware-infects-469.html",
+        "belongs_to": "CastleLoader",
+        "evidence": "URL: https://thehackernews.com/2025/07/castleloader-malware-infects-469.html"
       }
     ],
     "links": [
       {
-        "source": "CountLoader 3.2",
+        "source": "CastleLoader",
         "relationship": "drops",
-        "target": "ACR Stealer",
-        "evidence": "The final payload deployed by the CountLoader is an information stealer known as ACR Stealer, which is equipped to harvest sensitive data from infected hosts."
+        "target": "DeerStealer",
+        "evidence": "CastleLoader's modular structure allows it to act as both a delivery mechanism and a staging utility, enabling threat actors to separate initial infection from payload deployment."
       },
       {
-        "source": "GachiLoader",
+        "source": "CastleLoader",
         "relationship": "drops",
-        "target": "Kidkadi",
-        "evidence": "One variant of GachiLoader deploys a second-stage malware, Kidkadi, that implements a novel technique for Portable Executable (PE) injection."
+        "target": "RedLine",
+        "evidence": "CastleLoader's modular structure allows it to act as both a delivery mechanism and a staging utility, enabling threat actors to separate initial infection from payload deployment."
       },
       {
-        "source": "GachiLoader",
+        "source": "CastleLoader",
         "relationship": "drops",
-        "target": "Rhadamanthys",
-        "evidence": "In at least one case, GachiLoader has served as a conduit for the Rhadamanthys information stealer malware."
+        "target": "StealC",
+        "evidence": "CastleLoader's modular structure allows it to act as both a delivery mechanism and a staging utility, enabling threat actors to separate initial infection from payload deployment."
+      },
+      {
+        "source": "CastleLoader",
+        "relationship": "drops",
+        "target": "NetSupport RAT",
+        "evidence": "CastleLoader's modular structure allows it to act as both a delivery mechanism and a staging utility, enabling threat actors to separate initial infection from payload deployment."
+      },
+      {
+        "source": "CastleLoader",
+        "relationship": "drops",
+        "target": "SectopRAT",
+        "evidence": "CastleLoader's modular structure allows it to act as both a delivery mechanism and a staging utility, enabling threat actors to separate initial infection from payload deployment."
+      },
+      {
+        "source": "CastleLoader",
+        "relationship": "drops",
+        "target": "Hijack Loader",
+        "evidence": "CastleLoader's modular structure allows it to act as both a delivery mechanism and a staging utility, enabling threat actors to separate initial infection from payload deployment."
       }
     ]
   },
+  "meta_error": "",
   "decisions": [
     {
-      "technique_id": "T1218.011",
+      "technique_id": "T1587.001",
       "supported": true,
       "used_by": "",
-      "evidence": "Download a DLL from a provided URL and run it via \"rundll32.exe\"."
+      "evidence": "\"It employs dead code injection and packing techniques to hinder analysis,\" the company said."
     },
     {
-      "technique_id": "T1053.005",
+      "technique_id": "T1588.001",
       "supported": true,
       "used_by": "",
-      "evidence": "To establish persistence, the malware creates a scheduled task that mimics Google by using the name \"GoogleTaskSystem136.0.7023.12\""
+      "evidence": "CastleLoader Malware Infects 469 Devices Using Fake GitHub Repos and ClickFix Phishing"
     },
     {
-      "technique_id": "T1218.005",
+      "technique_id": "T1027.009",
       "supported": true,
       "used_by": "",
-      "evidence": "spread via removable media by creating malicious shortcuts (LNK) next to their hidden original counterparts that, when launched, execute the original file and run the malware via \"mshta.exe\""
+      "evidence": "CastleLoader payloads are distributed as portable executables containing an embedded shellcode, which then invokes the main module of the loader that, in turn,..."
     },
     {
-      "technique_id": "T1548.002",
+      "technique_id": "T1656",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Combined with PowerShell abuse, GitHub impersonation, and dynamic unpacking, CastleLoader reflects a growing trend in stealth-first malware loaders that operate..."
+    },
+    {
+      "technique_id": "T1027.016",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"It employs dead code injection and packing techniques to hinder analysis,\" the company said."
+    },
+    {
+      "technique_id": "T1608.006",
+      "supported": true,
+      "used_by": "",
+      "evidence": "CastleLoader (aka CastleBot) to also deliver MonsterV2 (aka Aurotun Stealer) and WARMCOOKIE (aka BadSpace) via (Fixed spelling) SEO poisoning and GitHub..."
+    },
+    {
+      "technique_id": "T1005",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Information gathered from the infected machine allows operators to easily filter victims, manage ongoing infections and deploy malware to high-value targets..."
+    },
+    {
+      "technique_id": "T1059.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Combined with PowerShell abuse, GitHub impersonation, and dynamic unpacking, CastleLoader reflects a growing trend in stealth-first malware loaders that operate..."
+    },
+    {
+      "technique_id": "T1082",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Information gathered from the infected machine allows operators to easily filter victims, manage ongoing infections and deploy malware to high-value targets..."
+    },
+    {
+      "technique_id": "T1583.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Victims are directed to the bogus domains through Google searches, at which point they are served pages containing fake error messages and CAPTCHA verification..."
+    },
+    {
+      "technique_id": "T1583.006",
+      "supported": true,
+      "used_by": "CastleLoader",
+      "evidence": "Alternatively, CastleLoader leverages fake GitHub repositories mimicking legitimate tools as a distribution vector, causing users who unknowingly download them..."
+    },
+    {
+      "technique_id": "T1105",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Attacks distributing the malware have relied on the prevalent ClickFix technique on domains posing as software development libraries, videoconferencing..."
+    },
+    {
+      "technique_id": "T1007",
       "supported": false,
       "used_by": "",
-      "evidence": ""
+      "evidence": "Information gathered from the infected machine allows operators to easily filter victims, manage ongoing infections and deploy malware to high-value targets..."
     },
     {
-      "technique_id": "T1218.007",
+      "technique_id": "T1204.004",
       "supported": true,
       "used_by": "",
-      "evidence": "Spread via removable media by creating malicious shortcuts (LNK) next to their hidden original counterparts that, when launched, execute the original file and run the malware via \"mshta.exe\""
+      "evidence": "Attacks distributing the malware have relied on the prevalent ClickFix technique on domains posing as software development libraries, videoconferencing..."
     },
     {
       "technique_id": "T1102",
-      "supported": true,
-      "used_by": "",
-      "evidence": "Download an executable from a provided URL and execute it"
-    },
-    {
-      "technique_id": "T1106",
       "supported": false,
       "used_by": "",
-      "evidence": ""
+      "evidence": "Victims are directed to the bogus domains through Google searches, at which point they are served pages containing fake error messages and CAPTCHA verification..."
     },
     {
-      "technique_id": "T1091",
+      "technique_id": "T1027.002",
       "supported": true,
       "used_by": "",
-      "evidence": "spread via removable media by creating malicious shortcuts (LNK)"
+      "evidence": "\"It employs dead code injection and packing techniques to hinder analysis,\" the company said."
     },
     {
-      "technique_id": "T1204.002",
-      "supported": true,
-      "used_by": "",
-      "evidence": "execute a remote PowerShell payload in memory"
-    },
-    {
-      "technique_id": "T1055.002",
+      "technique_id": "T1057",
       "supported": false,
       "used_by": "",
-      "evidence": ""
+      "evidence": "\"Once inside, CastleBot runs through a three-stage process: a stager/downloader, a loader and a core backdoor, which requests a set of tasks from its command and control (C2) server."
     },
     {
-      "technique_id": "T1036.005",
-      "supported": false,
-      "used_by": "",
-      "evidence": ""
-    },
-    {
-      "technique_id": "T1055.001",
+      "technique_id": "T1104",
       "supported": true,
-      "used_by": "GachiLoader",
-      "evidence": "\"This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload.\""
+      "used_by": "",
+      "evidence": "\"The C2 panel demonstrates operational capabilities typically associated with malware-as-a-service (MaaS) offerings, suggesting the operators have experience in cybercriminal infrastructure development.\""
     },
     {
-      "technique_id": "T1569.002",
+      "technique_id": "T1071.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"Once inside, CastleBot runs through a three-stage process: a stager/downloader, a loader and a core backdoor, which requests a set of tasks from its command and control (C2) server."
+    },
+    {
+      "technique_id": "T1055",
+      "supported": true,
+      "used_by": "",
+      "evidence": "\"CastleLoader payloads are distributed as portable executables containing an embedded shellcode, which then invokes the main module of the loader that, in turn, connects to the C2 server in order to fetch and execute the next-stage malware.\""
+    },
+    {
+      "technique_id": "T1008",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Since May 2025, CastleLoader campaigns have leveraged seven distinct C2 servers, with over 1,634 infection attempts recorded during the time period."
+    },
+    {
+      "technique_id": "T1036",
+      "supported": true,
+      "used_by": "",
+      "evidence": "CastleLoader Malware Infects 469 Devices Using Fake GitHub Repos and ClickFix Phishing"
+    },
+    {
+      "technique_id": "T1102.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Since May 2025, CastleLoader campaigns have leveraged seven distinct C2 servers, with over 1,634 infection attempts recorded during the time period."
+    },
+    {
+      "technique_id": "T1584.004",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Since May 2025, CastleLoader campaigns have leveraged seven distinct C2 servers, with over 1,634 infection attempts recorded during the time period."
+    },
+    {
+      "technique_id": "T1090.001",
       "supported": false,
       "used_by": "",
       "evidence": ""
     },
     {
       "technique_id": "T1059.003",
-      "supported": false,
-      "used_by": "",
-      "evidence": ""
-    },
-    {
-      "technique_id": "T1574.001",
-      "supported": true,
-      "used_by": "GachiLoader",
-      "evidence": "\"This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload.\""
-    },
-    {
-      "technique_id": "T1543.003",
       "supported": true,
       "used_by": "",
-      "evidence": "It also checks if CrowdStrike's Falcon security tool is installed on the host by querying the antivirus list via Windows Management Instrumentation (WMI)."
-    },
-    {
-      "technique_id": "T1059.001",
-      "supported": true,
-      "used_by": "",
-      "evidence": "Execute a remote PowerShell payload in memory."
-    },
-    {
-      "technique_id": "T1105",
-      "supported": true,
-      "used_by": "",
-      "evidence": "present within the ZIP file is a renamed legitimate Python interpreter ("
-    },
-    {
-      "technique_id": "T1070.009",
-      "supported": true,
-      "used_by": "",
-      "evidence": "Remove a scheduled task used by the loader."
-    },
-    {
-      "technique_id": "T1055",
-      "supported": false,
-      "used_by": "",
-      "evidence": ""
-    },
-    {
-      "technique_id": "T1070.004",
-      "supported": false,
-      "used_by": "",
-      "evidence": ""
-    },
-    {
-      "technique_id": "T1125",
-      "supported": false,
-      "used_by": "",
-      "evidence": ""
-    },
-    {
-      "technique_id": "T1140",
-      "supported": false,
-      "used_by": "",
-      "evidence": ""
-    },
-    {
-      "technique_id": "T1189",
-      "supported": false,
-      "used_by": "",
-      "evidence": ""
-    },
-    {
-      "technique_id": "T1059.007",
-      "supported": true,
-      "used_by": "GachiLoader",
-      "evidence": "\"Check Point disclosed details of a new, heavily obfuscated JavaScript malware loader dubbed GachiLoader that's written in Node.js.\""
-    },
-    {
-      "technique_id": "T1027.003",
-      "supported": false,
-      "used_by": "",
-      "evidence": ""
-    },
-    {
-      "technique_id": "T1584.008",
-      "supported": false,
-      "used_by": "",
-      "evidence": ""
-    },
-    {
-      "technique_id": "T1020",
-      "supported": false,
-      "used_by": "",
-      "evidence": ""
-    },
-    {
-      "technique_id": "T1584",
-      "supported": true,
-      "used_by": "",
-      "evidence": "These videos were uploaded from 39 compromised accounts, with the first video dating back to December 22, 2024."
+      "evidence": "\"After unpacking itself at runtime, it connects to a C2 (command-and-control) server, downloads target modules, and executes them.\""
     }
   ],
   "validated": {
-    "report_name": "CountLoader and GachiLoader Campaigns",
+    "report_name": "CastleLoader Malware Infects 469 Devices",
     "malware": [
       {
-        "name": "CountLoader 3.2",
-        "is_family": false
+        "name": "CastleLoader",
+        "is_family": true
       },
       {
-        "name": "ACR Stealer",
-        "is_family": false
+        "name": "DeerStealer",
+        "is_family": true
       },
       {
-        "name": "GachiLoader",
-        "is_family": false
+        "name": "RedLine",
+        "is_family": true
       },
       {
-        "name": "Kidkadi",
-        "is_family": false
+        "name": "StealC",
+        "is_family": true
       },
       {
-        "name": "Rhadamanthys",
-        "is_family": false
+        "name": "NetSupport RAT",
+        "is_family": true
+      },
+      {
+        "name": "SectopRAT",
+        "is_family": true
+      },
+      {
+        "name": "Hijack Loader",
+        "is_family": true
       }
     ],
     "threat_actors": [],
     "campaigns": [],
     "iocs": [],
-    "links": [
-      {
-        "source": "GachiLoader",
-        "target": "Kidkadi",
-        "relationship": "drops",
-        "evidence": "One variant of GachiLoader deploys a second-stage malware, Kidkadi, that implements a novel technique for Portable Executable (PE) injection.",
-        "source_type": "malware",
-        "target_type": "malware"
-      },
-      {
-        "source": "GachiLoader",
-        "target": "Rhadamanthys",
-        "relationship": "drops",
-        "evidence": "In at least one case, GachiLoader has served as a conduit for the Rhadamanthys information stealer malware.",
-        "source_type": "malware",
-        "target_type": "malware"
-      }
-    ],
+    "links": [],
     "techniques": [
       {
-        "technique_id": "T1218.011",
-        "name": "Rundll32",
+        "technique_id": "T1587.001",
+        "name": "Malware",
         "used_by": "",
-        "evidence": "Download a DLL from a provided URL and run it via \"rundll32.exe\".",
+        "evidence": "\"It employs dead code injection and packing techniques to hinder analysis,\" the company said.",
         "evidence_status": "model",
         "attribution": "none"
       },
       {
-        "technique_id": "T1053.005",
-        "name": "Scheduled Task",
+        "technique_id": "T1027.009",
+        "name": "Embedded Payloads",
         "used_by": "",
-        "evidence": "To establish persistence, the malware creates a scheduled task that mimics Google by using the name \"GoogleTaskSystem136.0.7023.12\"",
-        "evidence_status": "model",
-        "attribution": "none"
-      },
-      {
-        "technique_id": "T1218.005",
-        "name": "Mshta",
-        "used_by": "",
-        "evidence": "(LNK) next to their hidden original counterparts that, when launched, execute the original file and run the malware via \"mshta.exe\"",
+        "evidence": "CastleLoader payloads are distributed as portable executables containing an embedded shellcode, which then invokes the main module of the loader",
         "evidence_status": "model_trimmed",
         "attribution": "none"
       },
       {
-        "technique_id": "T1091",
-        "name": "Replication Through Removable Media",
+        "technique_id": "T1656",
+        "name": "Impersonation",
         "used_by": "",
-        "evidence": "spread via removable media by creating malicious shortcuts (LNK)",
+        "evidence": "Combined with PowerShell abuse, GitHub impersonation, and dynamic unpacking, CastleLoader reflects a growing trend in stealth-first malware loaders that operate...",
         "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1027.016",
+        "name": "Junk Code Insertion",
+        "used_by": "",
+        "evidence": "\"It employs dead code injection and packing techniques to hinder analysis,\" the company said.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1608.006",
+        "name": "SEO Poisoning",
+        "used_by": "",
+        "evidence": "CastleLoader (aka CastleBot) to also deliver MonsterV2 (aka Aurotun Stealer) and WARMCOOKIE (aka BadSpace) via (Fixed spelling) SEO poisoning and",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1005",
+        "name": "Data from Local System",
+        "used_by": "",
+        "evidence": "Information gathered from the infected machine allows operators to easily filter victims, manage ongoing infections and deploy malware to high-value",
+        "evidence_status": "model_trimmed",
         "attribution": "none"
       },
       {
         "technique_id": "T1059.001",
         "name": "PowerShell",
         "used_by": "",
-        "evidence": "Execute a remote PowerShell payload in memory.",
+        "evidence": "Combined with PowerShell abuse, GitHub impersonation, and dynamic unpacking, CastleLoader reflects a growing trend in stealth-first malware loaders that operate...",
         "evidence_status": "model",
         "attribution": "none"
       },
       {
-        "technique_id": "T1070.009",
-        "name": "Clear Persistence",
+        "technique_id": "T1082",
+        "name": "System Information Discovery",
         "used_by": "",
-        "evidence": "Remove a scheduled task used by the loader.",
+        "evidence": "Information gathered from the infected machine allows operators to easily filter victims, manage ongoing infections and deploy malware to high-value",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1204.004",
+        "name": "Malicious Copy and Paste",
+        "used_by": "",
+        "evidence": "Attacks distributing the malware have relied on the prevalent ClickFix technique on domains posing as software development libraries, videoconferencing...",
         "evidence_status": "model",
         "attribution": "none"
       },
       {
-        "technique_id": "T1059.007",
-        "name": "JavaScript",
-        "used_by": "GachiLoader",
-        "evidence": "Check Point disclosed details of a new, heavily obfuscated JavaScript malware loader dubbed GachiLoader that's written in Node.js.",
+        "technique_id": "T1027.002",
+        "name": "Software Packing",
+        "used_by": "",
+        "evidence": "\"It employs dead code injection and packing techniques to hinder analysis,\" the company said.",
         "evidence_status": "model",
-        "attribution": "stated"
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1104",
+        "name": "Multi-Stage Channels",
+        "used_by": "",
+        "evidence": "The C2 panel demonstrates operational capabilities typically associated with malware-as-a-service (MaaS) offerings, suggesting the operators have experience in cybercriminal infrastructure",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1071.001",
+        "name": "Web Protocols",
+        "used_by": "",
+        "evidence": "CastleBot runs through a three-stage process: a stager/downloader, a loader and a core backdoor, which requests a set of tasks",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1055",
+        "name": "Process Injection",
+        "used_by": "",
+        "evidence": "shellcode, which then invokes the main module of the loader that, in turn, connects to the C2 server in order",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1008",
+        "name": "Fallback Channels",
+        "used_by": "",
+        "evidence": "Since May 2025, CastleLoader campaigns have leveraged seven distinct C2 servers, with over 1,634 infection attempts recorded during the time",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1036",
+        "name": "Masquerading",
+        "used_by": "",
+        "evidence": "CastleLoader Malware Infects 469 Devices Using Fake GitHub Repos and ClickFix Phishing",
+        "evidence_status": "model",
+        "attribution": "none"
       }
-    ]
+    ],
+    "source": {
+      "url": "https://thehackernews.com/2025/07/castleloader-malware-infects-469.html",
+      "name": "thehackernews.com"
+    },
+    "dates": {
+      "published": "2025-08-09T00:00:00Z",
+      "published_source": "latest-date-in-text"
+    }
   },
   "rejections": [
     {
       "kind": "iocs",
-      "item": "{\"value\": \"mshta.exe\", \"belongs_to\": \"CountLoader 3.2\", \"evidence\": \"The malware creates a scheduled task that mimics Google by using the name \\\"GoogleTaskSystem136.0.7023.12\\\" along with an identifie",
-      "reason": "value is not an extracted domain/IP/URL/hash"
-    },
-    {
-      "kind": "iocs",
-      "item": "{\"value\": \"cmd.exe /c start /b mshta.exe <URL>\", \"belongs_to\": \"CountLoader 3.2\", \"evidence\": \"If the service is detected, the persistence command is tweaked to \\\"cmd.exe /c start /b mshta.exe <URL>\\\"",
-      "reason": "value is not an extracted domain/IP/URL/hash"
-    },
-    {
-      "kind": "iocs",
-      "item": "{\"value\": \"Setup.exe\", \"belongs_to\": \"CountLoader 3.2\", \"evidence\": \"Present within the ZIP file is a renamed legitimate Python interpreter (\\\"Setup.exe\\\") that has been configured to execute a malici",
-      "reason": "value is not an extracted domain/IP/URL/hash"
+      "item": "{\"value\": \"https://thehackernews.com/2025/07/castleloader-malware-infects-469.html\", \"belongs_to\": \"CastleLoader\", \"evidence\": \"URL: https://thehackernews.com/2025/07/castleloader-malware-infects-469.",
+      "reason": "the report publisher's own domain/URL is not an IOC"
     },
     {
       "kind": "links",
-      "item": "{\"source\": \"CountLoader 3.2\", \"relationship\": \"drops\", \"target\": \"ACR Stealer\", \"evidence\": \"The final payload deployed by the CountLoader is an information stealer known as ACR Stealer, which is equi",
-      "reason": "evidence exceeds 20 words"
+      "item": "{\"source\": \"CastleLoader\", \"relationship\": \"drops\", \"target\": \"DeerStealer\", \"evidence\": \"CastleLoader's modular structure allows it to act as both a delivery mechanism and a staging utility, enabling",
+      "reason": "evidence exceeds 20 words and no <=20-word verbatim span names both endpoints"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"CastleLoader\", \"relationship\": \"drops\", \"target\": \"RedLine\", \"evidence\": \"CastleLoader's modular structure allows it to act as both a delivery mechanism and a staging utility, enabling thr",
+      "reason": "evidence exceeds 20 words and no <=20-word verbatim span names both endpoints"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"CastleLoader\", \"relationship\": \"drops\", \"target\": \"StealC\", \"evidence\": \"CastleLoader's modular structure allows it to act as both a delivery mechanism and a staging utility, enabling thre",
+      "reason": "evidence exceeds 20 words and no <=20-word verbatim span names both endpoints"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"CastleLoader\", \"relationship\": \"drops\", \"target\": \"NetSupport RAT\", \"evidence\": \"CastleLoader's modular structure allows it to act as both a delivery mechanism and a staging utility, enabl",
+      "reason": "evidence exceeds 20 words and no <=20-word verbatim span names both endpoints"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"CastleLoader\", \"relationship\": \"drops\", \"target\": \"SectopRAT\", \"evidence\": \"CastleLoader's modular structure allows it to act as both a delivery mechanism and a staging utility, enabling t",
+      "reason": "evidence exceeds 20 words and no <=20-word verbatim span names both endpoints"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"CastleLoader\", \"relationship\": \"drops\", \"target\": \"Hijack Loader\", \"evidence\": \"CastleLoader's modular structure allows it to act as both a delivery mechanism and a staging utility, enabli",
+      "reason": "evidence exceeds 20 words and no <=20-word verbatim span names both endpoints"
     },
     {
       "kind": "technique_decisions",
-      "item": "{\"technique_id\": \"T1218.007\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"Spread via removable media by creating malicious shortcuts (LNK) next to their hidden original counterparts that, when launched, execute the or",
+      "item": "{\"technique_id\": \"T1588.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"CastleLoader Malware Infects 469 Devices Using Fake GitHub Repos and ClickFix Phishing\"}",
+      "reason": "T1588.001 requires evidence of developing or acquiring the capability; naming or using malware/tools is insufficient"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1583.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"Victims are directed to the bogus domains through Google searches, at which point they are served pages containing fake error messages and CAPT",
       "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
     },
     {
       "kind": "technique_decisions",
-      "item": "{\"technique_id\": \"T1102\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"Download an executable from a provided URL and execute it\"}",
-      "reason": "T1102 requires use of an external web service for C2/relay/communications; a URL, remote server, or ordinary download alone is insufficient"
+      "item": "{\"technique_id\": \"T1583.006\", \"supported\": true, \"used_by\": \"CastleLoader\", \"evidence\": \"Alternatively, CastleLoader leverages fake GitHub repositories mimicking legitimate tools as a distribution vector, causing users w",
+      "reason": "T1583 requires the adversary buying/renting/registering/setting up infrastructure; contacting or using a server is insufficient"
     },
     {
       "kind": "technique_decisions",
-      "item": "{\"technique_id\": \"T1204.002\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"execute a remote PowerShell payload in memory\"}",
-      "reason": "evidence does not contain the literal utility/interpreter required by T1204.002 (Malicious File)"
+      "item": "{\"technique_id\": \"T1105\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"Attacks distributing the malware have relied on the prevalent ClickFix technique on domains posing as software development libraries, videoconferen",
+      "reason": "T1105 requires an inbound file/tool transfer (download/fetch/retrieve/transfer/pull); a distribution site, URL mention, or generic deployment statement alone is insufficient"
     },
     {
       "kind": "technique_decisions",
-      "item": "{\"technique_id\": \"T1055.001\", \"supported\": true, \"used_by\": \"GachiLoader\", \"evidence\": \"\\\"This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload.\\\"\"",
-      "reason": "T1055.001 requires DLL injection/loading into a process; merely loading, executing, replacing, or mentioning a DLL is insufficient"
-    },
-    {
-      "kind": "technique_decisions",
-      "item": "{\"technique_id\": \"T1574.001\", \"supported\": true, \"used_by\": \"GachiLoader\", \"evidence\": \"\\\"This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload.\\\"\"",
-      "reason": "T1574.001 requires DLL hijacking/load-path abuse; merely downloading or executing a DLL is insufficient"
-    },
-    {
-      "kind": "technique_decisions",
-      "item": "{\"technique_id\": \"T1543.003\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"It also checks if CrowdStrike's Falcon security tool is installed on the host by querying the antivirus list via Windows Management Instrumenta",
+      "item": "{\"technique_id\": \"T1102.002\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"Since May 2025, CastleLoader campaigns have leveraged seven distinct C2 servers, with over 1,634 infection attempts recorded during the time pe",
       "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
     },
     {
       "kind": "technique_decisions",
-      "item": "{\"technique_id\": \"T1105\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"present within the ZIP file is a renamed legitimate Python interpreter (\"}",
-      "reason": "T1105 requires an inbound file/tool transfer from an external or remote source; a distribution site, URL mention, or generic deployment statement alone is insufficient"
+      "item": "{\"technique_id\": \"T1584.004\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"Since May 2025, CastleLoader campaigns have leveraged seven distinct C2 servers, with over 1,634 infection attempts recorded during the time pe",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
     },
     {
       "kind": "technique_decisions",
-      "item": "{\"technique_id\": \"T1584\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"These videos were uploaded from 39 compromised accounts, with the first video dating back to December 22, 2024.\"}",
-      "reason": "T1584 requires compromise/control of third-party infrastructure; compromised accounts or uploaded videos alone are insufficient"
+      "item": "{\"technique_id\": \"T1059.003\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"\\\"After unpacking itself at runtime, it connects to a C2 (command-and-control) server, downloads target modules, and executes them.\\\"\"}",
+      "reason": "T1059.003 (Windows Command Shell) requires evidence naming its defining mechanism"
     }
   ],
   "adjustments": [
     {
+      "kind": "malware",
+      "item": "{\"name\": \"CastleLoader\", \"is_family\": false}",
+      "action": "is_family set to True: report describes it as a family/variant/fork/class"
+    },
+    {
+      "kind": "malware",
+      "item": "{\"name\": \"DeerStealer\", \"is_family\": false}",
+      "action": "is_family set to True: report describes it as a family/variant/fork/class"
+    },
+    {
+      "kind": "malware",
+      "item": "{\"name\": \"RedLine\", \"is_family\": false}",
+      "action": "is_family set to True: named malware with no instance/binary statement in the report"
+    },
+    {
+      "kind": "malware",
+      "item": "{\"name\": \"StealC\", \"is_family\": false}",
+      "action": "is_family set to True: named malware with no instance/binary statement in the report"
+    },
+    {
+      "kind": "malware",
+      "item": "{\"name\": \"NetSupport RAT\", \"is_family\": false}",
+      "action": "is_family set to True: named malware with no instance/binary statement in the report"
+    },
+    {
+      "kind": "malware",
+      "item": "{\"name\": \"SectopRAT\", \"is_family\": false}",
+      "action": "is_family set to True: named malware with no instance/binary statement in the report"
+    },
+    {
+      "kind": "malware",
+      "item": "{\"name\": \"Hijack Loader\", \"is_family\": false}",
+      "action": "is_family set to True: report describes it as a family/variant/fork/class"
+    },
+    {
       "kind": "technique_decisions",
-      "item": "{\"technique_id\": \"T1218.005\", \"original_evidence_words\": 28}",
+      "item": "{\"technique_id\": \"T1027.009\", \"original_evidence_words\": 23}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1608.006\", \"original_evidence_words\": 21}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1005\", \"original_evidence_words\": 21}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1082\", \"original_evidence_words\": 21}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1104\", \"original_evidence_words\": 21}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1071.001\", \"original_evidence_words\": 29}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1055\", \"original_evidence_words\": 37}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1008\", \"original_evidence_words\": 21}",
       "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
     }
   ],
-  "candidates": 29,
+  "candidates": 26,
   "candidate_details": {
-    "T1218.011": {
-      "name": "Rundll32",
-      "definition": "Adversaries may abuse rundll32.exe to proxy execution of malicious code.",
-      "retrieval_evidence": "Download a DLL from a provided URL and run it via \"rundll32.exe\".",
-      "via": "both",
-      "matched_chunk": 9,
+    "T1587.001": {
+      "name": "Malware",
+      "definition": "Adversaries may develop malware and malware components that can be used during targeting.",
+      "retrieval_evidence": "CastleLoader Malware Infects 469 Devices Using Fake GitHub Repos and ClickFix Phishing: 2025-07-24T20:43:00+05:30 Cybersecurity researchers have shed light on a...",
+      "via": "direct",
+      "matched_chunk": 2,
       "matched_field": "name",
-      "similarity": 0.586
+      "similarity": 0.996,
+      "report_passages": []
     },
-    "T1053.005": {
-      "name": "Scheduled Task",
-      "definition": "Adversaries may abuse the Windows Task Scheduler to perform task scheduling for initial or recurring execution of malicious code. There are multiple ways to access the Task Scheduler in Windows.",
-      "retrieval_evidence": "To establish persistence, the malware creates a scheduled task that mimics Google by using the name \"GoogleTaskSystem136.0.7023.12\" along with an...",
-      "via": "relationship",
-      "matched_chunk": 4,
-      "matched_field": "relationship.description",
-      "similarity": 0.77
+    "T1588.001": {
+      "name": "Malware",
+      "definition": "Adversaries may buy, steal, or download malware that can be used during targeting. Malicious software can include payloads, droppers, post-compromise tools, backdoors, packers, and C2 protocols.",
+      "retrieval_evidence": "CastleLoader Malware Infects 469 Devices Using Fake GitHub Repos and ClickFix Phishing: 2025-07-24T20:43:00+05:30 Cybersecurity researchers have shed light on a...",
+      "via": "direct",
+      "matched_chunk": 2,
+      "matched_field": "name",
+      "similarity": 0.996,
+      "report_passages": []
     },
-    "T1218.005": {
-      "name": "Mshta",
-      "definition": "Adversaries may abuse mshta.exe to proxy execution of malicious .hta files and Javascript or VBScript through a trusted Windows utility.",
-      "retrieval_evidence": "...creating malicious shortcuts (LNK) next to their hidden original counterparts that, when launched, execute the original file and run the malware via \"mshta.exe\"...",
-      "via": "relationship",
-      "matched_chunk": 11,
-      "matched_field": "relationship.description",
-      "similarity": 0.763
-    },
-    "T1548.002": {
-      "name": "Bypass User Account Control",
-      "definition": "Adversaries may bypass UAC mechanisms to elevate process privileges on system.",
-      "retrieval_evidence": "In the event the execution fails, it attempts to start itself with admin privileges, which, in turn, triggers a User Account Control (UAC) prompt.",
-      "via": "relationship",
-      "matched_chunk": 19,
-      "matched_field": "relationship.description",
-      "similarity": 0.751
-    },
-    "T1218.007": {
-      "name": "Msiexec",
-      "definition": "Adversaries may abuse msiexec.exe to proxy execution of malicious payloads.",
-      "retrieval_evidence": "Spread via removable media by creating malicious shortcuts (LNK) next to their hidden original counterparts that, when launched, execute the original file and...",
-      "via": "relationship",
-      "matched_chunk": 11,
-      "matched_field": "relationship.description",
-      "similarity": 0.75
-    },
-    "T1102": {
-      "name": "Web Service",
-      "definition": "Adversaries may use an existing, legitimate external Web service as a means for relaying data to/from a compromised system.",
-      "retrieval_evidence": "The newest version of the malware adds capabilities to propagate via removable USB drives and execute the malware directly in memory via \"mshta.exe\" or...",
-      "via": "relationship",
-      "matched_chunk": 7,
-      "matched_field": "relationship.description",
-      "similarity": 0.75
-    },
-    "T1106": {
-      "name": "Native API",
-      "definition": "Adversaries may interact with the native OS application programming interface (API) to execute behaviors.",
-      "retrieval_evidence": "Spread via removable media by creating malicious shortcuts (LNK) next to their hidden original counterparts that, when launched, execute the original file and...",
-      "via": "relationship",
-      "matched_chunk": 11,
-      "matched_field": "relationship.description",
-      "similarity": 0.741
-    },
-    "T1091": {
-      "name": "Replication Through Removable Media",
-      "definition": "Adversaries may move onto systems, possibly those on disconnected or air-gapped networks, by copying malware to removable media and taking advantage of Autorun features when the media is inserted...",
-      "retrieval_evidence": "The newest version of the malware adds capabilities to propagate via removable USB drives and execute the malware directly in memory via \"mshta.exe\" or...",
-      "via": "relationship",
-      "matched_chunk": 7,
-      "matched_field": "relationship.description",
-      "similarity": 0.741
-    },
-    "T1204.002": {
-      "name": "Malicious File",
-      "definition": "An adversary may rely upon a user opening a malicious file in order to gain execution. Users may be subjected to social engineering to get them to open a file that will lead to code execution.",
-      "retrieval_evidence": "...MediaFire link hosting a malicious ZIP archive, which contains an encrypted ZIP file and a Microsoft Word document with the password to open the second archive.",
-      "via": "relationship",
-      "matched_chunk": 3,
-      "matched_field": "relationship.description",
-      "similarity": 0.699
-    },
-    "T1055.002": {
-      "name": "Portable Executable Injection",
-      "definition": "Adversaries may inject portable executables (PE) into processes in order to evade process-based defenses as well as possibly elevate privileges.",
-      "retrieval_evidence": "In the event the execution fails, it attempts to start itself with admin privileges, which, in turn, triggers a User Account Control (UAC) prompt.",
-      "via": "relationship",
-      "matched_chunk": 19,
-      "matched_field": "relationship.description",
-      "similarity": 0.697
-    },
-    "T1036.005": {
-      "name": "Match Legitimate Resource Name or Location",
-      "definition": "Adversaries may match or approximate the name or location of legitimate files, Registry keys, or other resources when naming/placing them.",
-      "retrieval_evidence": "The latest attack chain begins when unsuspecting users attempt to download cracked versions of legitimate software like Microsoft Word, which causes them to be...",
-      "via": "relationship",
-      "matched_chunk": 3,
-      "matched_field": "relationship.description",
-      "similarity": 0.679
-    },
-    "T1055.001": {
-      "name": "Dynamic-link Library Injection",
-      "definition": "Adversaries may inject dynamic-link libraries (DLLs) into processes in order to evade process-based defenses as well as possibly elevate privileges.",
-      "retrieval_evidence": "\"This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload.\"",
-      "via": "relationship",
-      "matched_chunk": 15,
-      "matched_field": "relationship.description",
-      "similarity": 0.655
-    },
-    "T1569.002": {
-      "name": "Service Execution",
-      "definition": "Adversaries may abuse the Windows service control manager to execute malicious commands or payloads.",
-      "retrieval_evidence": "In the last phase, the malware attempts to kill \"SecHealthUI.exe,\" a process associated with Microsoft Defender, and configures Defender exclusions to avoid the...",
-      "via": "relationship",
-      "matched_chunk": 20,
-      "matched_field": "relationship.description",
-      "similarity": 0.653
-    },
-    "T1059.003": {
-      "name": "Windows Command Shell",
-      "definition": "Adversaries may abuse the Windows command shell for execution. The Windows command shell (cmd) is the primary command prompt on Windows systems.",
-      "retrieval_evidence": "...phase, the malware attempts to kill \"SecHealthUI.exe,\" a process associated with Microsoft Defender, and configures Defender exclusions to avoid the security...",
-      "via": "relationship",
-      "matched_chunk": 20,
-      "matched_field": "relationship.description",
-      "similarity": 0.652
-    },
-    "T1574.001": {
-      "name": "DLL",
-      "definition": "Adversaries may abuse dynamic-link library files (DLLs) in order to achieve persistence, escalate privileges, and evade defenses.",
-      "retrieval_evidence": "\"This technique loads a legitimate DLL and abuses Vectored Exception Handling to replace it on-the-fly with a malicious payload.\"",
-      "via": "relationship",
-      "matched_chunk": 15,
-      "matched_field": "relationship.description",
-      "similarity": 0.645
-    },
-    "T1543.003": {
-      "name": "Windows Service",
-      "definition": "Adversaries may create or modify Windows services to repeatedly execute malicious payloads as part of persistence.",
-      "retrieval_evidence": "It also checks if CrowdStrike's Falcon security tool is installed on the host by querying the antivirus list via Windows Management Instrumentation (WMI).",
-      "via": "relationship",
+    "T1027.009": {
+      "name": "Embedded Payloads",
+      "definition": "Adversaries may embed payloads within other files to conceal malicious content from defenses.",
+      "retrieval_evidence": "CastleLoader payloads are distributed as portable executables containing an embedded shellcode, which then invokes the main module of the loader that, in turn,...",
+      "via": "direct",
       "matched_chunk": 5,
+      "matched_field": "name",
+      "similarity": 0.984,
+      "report_passages": []
+    },
+    "T1656": {
+      "name": "Impersonation",
+      "definition": "Adversaries may impersonate a trusted person or organization in order to persuade and trick a target into performing some action on their behalf.",
+      "retrieval_evidence": "Combined with PowerShell abuse, GitHub impersonation, and dynamic unpacking, CastleLoader reflects a growing trend in stealth-first malware loaders that operate...",
+      "via": "direct",
+      "matched_chunk": 11,
+      "matched_field": "name",
+      "similarity": 0.959,
+      "report_passages": []
+    },
+    "T1027.016": {
+      "name": "Junk Code Insertion",
+      "definition": "Adversaries may use junk code / dead code to obfuscate a malware’s functionality. Junk code is code that either does not execute, or if it does execute, does not change the functionality of the code.",
+      "retrieval_evidence": "\"It employs dead code injection and packing techniques to hinder analysis,\" the company said.",
+      "via": "direct",
+      "matched_chunk": 3,
+      "matched_field": "description",
+      "similarity": 0.821,
+      "report_passages": []
+    },
+    "T1608.006": {
+      "name": "SEO Poisoning",
+      "definition": "Adversaries may poison mechanisms that influence search engine optimization (SEO) to further lure staged capabilities towards potential victims.",
+      "retrieval_evidence": "...CastleLoader (aka CastleBot) to also deliver MonsterV2 (aka Aurotun Stealer) and WARMCOOKIE (aka BadSpace) via (Fixed spelling) SEO poisoning and GitHub...",
+      "via": "direct",
+      "matched_chunk": 13,
+      "matched_field": "description",
+      "similarity": 0.771,
+      "report_passages": []
+    },
+    "T1005": {
+      "name": "Data from Local System",
+      "definition": "Adversaries may search local system sources, such as file systems, configuration files, local databases, virtual machine files, or process memory, to find files of interest and sensitive data prior...",
+      "retrieval_evidence": "Information gathered from the infected machine allows operators to easily filter victims, manage ongoing infections and deploy malware to high-value targets...",
+      "via": "relationship",
+      "matched_chunk": 15,
       "matched_field": "relationship.description",
-      "similarity": 0.632
+      "similarity": 0.999,
+      "report_passages": []
     },
     "T1059.001": {
       "name": "PowerShell",
       "definition": "Adversaries may abuse PowerShell commands and scripts for execution. PowerShell is a powerful interactive command-line interface and scripting environment included in the Windows operating system.",
-      "retrieval_evidence": "Execute a remote PowerShell payload in memory.",
+      "retrieval_evidence": "Combined with PowerShell abuse, GitHub impersonation, and dynamic unpacking, CastleLoader reflects a growing trend in stealth-first malware loaders that operate...",
       "via": "relationship",
-      "matched_chunk": 12,
+      "matched_chunk": 11,
       "matched_field": "relationship.description",
-      "similarity": 0.63
+      "similarity": 0.999,
+      "report_passages": []
+    },
+    "T1082": {
+      "name": "System Information Discovery",
+      "definition": "An adversary may attempt to get detailed information about the operating system and hardware, including version, patches, hotfixes, service packs, and architecture.",
+      "retrieval_evidence": "Information gathered from the infected machine allows operators to easily filter victims, manage ongoing infections and deploy malware to high-value targets...",
+      "via": "relationship",
+      "matched_chunk": 15,
+      "matched_field": "relationship.description",
+      "similarity": 0.999,
+      "report_passages": []
+    },
+    "T1583.001": {
+      "name": "Domains",
+      "definition": "Adversaries may acquire domains that can be used during targeting. Domain names are the human readable names used to represent one or more IP addresses.",
+      "retrieval_evidence": "Victims are directed to the bogus domains through Google searches, at which point they are served pages containing fake error messages and CAPTCHA verification...",
+      "via": "relationship",
+      "matched_chunk": 6,
+      "matched_field": "relationship.description",
+      "similarity": 0.998,
+      "report_passages": []
+    },
+    "T1583.006": {
+      "name": "Web Services",
+      "definition": "Adversaries may register for web services that can be used during targeting.",
+      "retrieval_evidence": "Alternatively, CastleLoader leverages fake GitHub repositories mimicking legitimate tools as a distribution vector, causing users who unknowingly download them...",
+      "via": "relationship",
+      "matched_chunk": 7,
+      "matched_field": "relationship.description",
+      "similarity": 0.998,
+      "report_passages": []
     },
     "T1105": {
       "name": "Ingress Tool Transfer",
       "definition": "Adversaries may transfer tools or other files from an external system into a compromised environment.",
-      "retrieval_evidence": "...details of a new campaign that has used cracked software distribution sites as a distribution vector for a new version of a modular and stealthy loader known as...",
+      "retrieval_evidence": "...distributed as portable executables containing an embedded shellcode, which then invokes the main module of the loader that, in turn, connects to the C2 server...",
       "via": "relationship",
-      "matched_chunk": 1,
+      "matched_chunk": 5,
       "matched_field": "relationship.description",
-      "similarity": 0.617
+      "similarity": 0.998,
+      "report_passages": []
     },
-    "T1070.009": {
-      "name": "Clear Persistence",
-      "definition": "Adversaries may clear artifacts associated with previously established persistence on a host system to remove evidence of their activity.",
-      "retrieval_evidence": "Remove a scheduled task used by the loader.",
+    "T1007": {
+      "name": "System Service Discovery",
+      "definition": "Adversaries may try to gather information about registered local system services.",
+      "retrieval_evidence": "Information gathered from the infected machine allows operators to easily filter victims, manage ongoing infections and deploy malware to high-value targets...",
       "via": "relationship",
-      "matched_chunk": 10,
+      "matched_chunk": 15,
       "matched_field": "relationship.description",
-      "similarity": 0.608
+      "similarity": 0.998,
+      "report_passages": []
+    },
+    "T1204.004": {
+      "name": "Malicious Copy and Paste",
+      "definition": "An adversary may rely upon a user copying and pasting code in order to gain execution.",
+      "retrieval_evidence": "Attacks distributing the malware have relied on the prevalent ClickFix technique on domains posing as software development libraries, videoconferencing...",
+      "via": "relationship",
+      "matched_chunk": 6,
+      "matched_field": "relationship.description",
+      "similarity": 0.997,
+      "report_passages": []
+    },
+    "T1102": {
+      "name": "Web Service",
+      "definition": "Adversaries may use an existing, legitimate external Web service as a means for relaying data to/from a compromised system.",
+      "retrieval_evidence": "Victims are directed to the bogus domains through Google searches, at which point they are served pages containing fake error messages and CAPTCHA verification...",
+      "via": "relationship",
+      "matched_chunk": 6,
+      "matched_field": "relationship.description",
+      "similarity": 0.993,
+      "report_passages": []
+    },
+    "T1027.002": {
+      "name": "Software Packing",
+      "definition": "Adversaries may perform software packing or virtual machine software protection to conceal their code. Software packing is a method of compressing or encrypting an executable.",
+      "retrieval_evidence": "\"It employs dead code injection and packing techniques to hinder analysis,\" the company said.",
+      "via": "relationship",
+      "matched_chunk": 3,
+      "matched_field": "relationship.description",
+      "similarity": 0.986,
+      "report_passages": []
+    },
+    "T1057": {
+      "name": "Process Discovery",
+      "definition": "Adversaries may attempt to get information about running processes on a system.",
+      "retrieval_evidence": "\"Once inside, CastleBot runs through a three-stage process: a stager/downloader, a loader and a core backdoor, which requests a set of tasks from its command...",
+      "via": "relationship",
+      "matched_chunk": 14,
+      "matched_field": "relationship.description",
+      "similarity": 0.962,
+      "report_passages": []
+    },
+    "T1104": {
+      "name": "Multi-Stage Channels",
+      "definition": "Adversaries may create multiple stages for command and control that are employed under different conditions or for certain functions.",
+      "retrieval_evidence": "...capabilities typically associated with malware-as-a-service (MaaS) offerings, suggesting the operators have experience in cybercriminal infrastructure...",
+      "via": "relationship",
+      "matched_chunk": 12,
+      "matched_field": "relationship.description",
+      "similarity": 0.961,
+      "report_passages": []
+    },
+    "T1071.001": {
+      "name": "Web Protocols",
+      "definition": "Adversaries may communicate using application layer protocols associated with web traffic to avoid detection/network filtering by blending in with existing traffic.",
+      "retrieval_evidence": "...runs through a three-stage process: a stager/downloader, a loader and a core backdoor, which requests a set of tasks from its command and control (C2) server.",
+      "via": "relationship",
+      "matched_chunk": 14,
+      "matched_field": "relationship.description",
+      "similarity": 0.958,
+      "report_passages": []
     },
     "T1055": {
       "name": "Process Injection",
       "definition": "Adversaries may inject code into processes in order to evade process-based defenses as well as possibly elevate privileges.",
-      "retrieval_evidence": "Like other loaders, GachiLoader is used to deploy additional payloads to an infected machine, while simultaneously performing a series of anti-analysis checks...",
+      "retrieval_evidence": "...the wild earlier this year, has been used to distribute DeerStealer , RedLine , StealC , NetSupport RAT , SectopRAT , and even other loaders like Hijack Loader...",
       "via": "relationship",
-      "matched_chunk": 18,
+      "matched_chunk": 3,
       "matched_field": "relationship.description",
-      "similarity": 0.604
+      "similarity": 0.951,
+      "report_passages": []
     },
-    "T1070.004": {
-      "name": "File Deletion",
-      "definition": "Adversaries may delete files left behind by the actions of their intrusion activity.",
-      "retrieval_evidence": "Download an MSI installer package and install it.",
+    "T1008": {
+      "name": "Fallback Channels",
+      "definition": "Adversaries may use fallback or alternate communication channels if the primary channel is compromised or inaccessible in order to maintain reliable command and control and to avoid data transfer...",
+      "retrieval_evidence": "\"Its sophisticated anti-analysis techniques and multi-stage infection process highlight its effectiveness as a primary distribution mechanism in the current...",
       "via": "relationship",
-      "matched_chunk": 9,
+      "matched_chunk": 12,
       "matched_field": "relationship.description",
-      "similarity": 0.599
+      "similarity": 0.937,
+      "report_passages": []
     },
-    "T1125": {
-      "name": "Video Capture",
-      "definition": "An adversary can leverage a computer's peripheral devices (e.g., integrated cameras or webcams) or applications (e.g., video call services) to capture video recordings for the purpose of gathering...",
-      "retrieval_evidence": "A majority of these videos have since been taken down by Google.",
-      "via": "relationship",
-      "matched_chunk": 17,
-      "matched_field": "relationship.description",
-      "similarity": 0.567
-    },
-    "T1140": {
-      "name": "Deobfuscate/Decode Files or Information",
-      "definition": "Adversaries may use Obfuscated Files or Information to hide artifacts of an intrusion from analysis.",
-      "retrieval_evidence": "\"This campaign highlights CountLoader's ongoing evolution and increased sophistication, reinforcing the need for proactive detection and layered defense...",
+    "T1036": {
+      "name": "Masquerading",
+      "definition": "Adversaries may attempt to manipulate features of their artifacts to make them appear legitimate or benign to users and/or security tools.",
+      "retrieval_evidence": "...MonsterV2 (aka Aurotun Stealer) and WARMCOOKIE (aka BadSpace) via (Fixed spelling) SEO poisoning and GitHub repositories impersonating legitimate software.",
       "via": "relationship",
       "matched_chunk": 13,
       "matched_field": "relationship.description",
-      "similarity": 0.567
+      "similarity": 0.933,
+      "report_passages": []
     },
-    "T1189": {
-      "name": "Drive-by Compromise",
-      "definition": "Adversaries may gain access to a system through a user visiting a website over the normal course of browsing.",
-      "retrieval_evidence": "A majority of these videos have since been taken down by Google.",
+    "T1102.002": {
+      "name": "Bidirectional Communication",
+      "definition": "Adversaries may use an existing, legitimate external Web service as a means for sending commands to and receiving output from a compromised system over the Web service channel.",
+      "retrieval_evidence": "\"Its sophisticated anti-analysis techniques and multi-stage infection process highlight its effectiveness as a primary distribution mechanism in the current...",
       "via": "relationship",
-      "matched_chunk": 17,
+      "matched_chunk": 12,
       "matched_field": "relationship.description",
-      "similarity": 0.537
+      "similarity": 0.927,
+      "report_passages": []
     },
-    "T1059.007": {
-      "name": "JavaScript",
-      "definition": "Adversaries may abuse various implementations of JavaScript for execution.",
-      "retrieval_evidence": "...The disclosure comes as Check Point disclosed details of a new, heavily obfuscated JavaScript malware loader dubbed GachiLoader that's written in Node.js.",
+    "T1584.004": {
+      "name": "Server",
+      "definition": "Adversaries may compromise third-party servers that can be used during targeting. Use of servers allows an adversary to stage, launch, and execute an operation.",
+      "retrieval_evidence": "Since May 2025, CastleLoader campaigns have leveraged seven distinct C2 servers, with over 1,634 infection attempts recorded during the time period.",
       "via": "relationship",
-      "matched_chunk": 14,
+      "matched_chunk": 9,
       "matched_field": "relationship.description",
-      "similarity": 0.501
+      "similarity": 0.881,
+      "report_passages": []
     },
-    "T1027.003": {
-      "name": "Steganography",
-      "definition": "Adversaries may use steganography techniques in order to prevent the detection of hidden information.",
-      "retrieval_evidence": "YouTube Ghost Network Delivers GachiLoader: The disclosure comes as Check Point disclosed details of a new, heavily obfuscated JavaScript malware loader dubbed...",
+    "T1090.001": {
+      "name": "Internal Proxy",
+      "definition": "Adversaries may use an internal proxy to direct command and control traffic between two or more systems in a compromised environment.",
+      "retrieval_evidence": "Analysis of its C2 infrastructure and its web-based panel—which is used to oversee and manage the infections – shows that as many as 469 devices were...",
       "via": "relationship",
-      "matched_chunk": 14,
+      "matched_chunk": 10,
       "matched_field": "relationship.description",
-      "similarity": 0.493
+      "similarity": 0.767,
+      "report_passages": []
     },
-    "T1584.008": {
-      "name": "Network Devices",
-      "definition": "Adversaries may compromise third-party network devices that can be used during targeting.",
-      "retrieval_evidence": "These videos were uploaded from 39 compromised accounts, with the first video dating back to December 22, 2024.",
+    "T1059.003": {
+      "name": "Windows Command Shell",
+      "definition": "Adversaries may abuse the Windows command shell for execution. The Windows command shell (cmd) is the primary command prompt on Windows systems.",
+      "retrieval_evidence": "\"After unpacking itself at runtime, it connects to a C2 (command-and-control) server, downloads target modules, and executes them.\"",
       "via": "relationship",
-      "matched_chunk": 16,
+      "matched_chunk": 4,
       "matched_field": "relationship.description",
-      "similarity": 0.464
-    },
-    "T1020": {
-      "name": "Automated Exfiltration",
-      "definition": "Adversaries may exfiltrate data, such as sensitive documents, through the use of automated processing after being gathered during Collection.",
-      "retrieval_evidence": "As many as 100 YouTube videos have been flagged as part of the campaign, amassing approximately 220,000 views.",
-      "via": "relationship",
-      "matched_chunk": 16,
-      "matched_field": "relationship.description",
-      "similarity": 0.418
-    },
-    "T1584": {
-      "name": "Compromise Infrastructure",
-      "definition": "Adversaries may compromise third-party infrastructure that can be used during targeting.",
-      "retrieval_evidence": "These videos were uploaded from 39 compromised accounts, with the first video dating back to December 22, 2024.",
-      "via": "relationship",
-      "matched_chunk": 16,
-      "matched_field": "relationship.description",
-      "similarity": 0.404
+      "similarity": 0.558,
+      "report_passages": []
     }
   },
-  "raw_supported": 15,
-  "accepted_supported": 7,
+  "raw_supported": 22,
+  "accepted_supported": 15,
   "batch_stats": {
     "batch_size": 5,
     "batch_count": 6,
@@ -685,11 +826,11 @@
       {
         "batch": 1,
         "candidate_ids": [
-          "T1218.011",
-          "T1053.005",
-          "T1218.005",
-          "T1548.002",
-          "T1218.007"
+          "T1587.001",
+          "T1588.001",
+          "T1027.009",
+          "T1656",
+          "T1027.016"
         ],
         "attempts": 1,
         "issues": []
@@ -697,11 +838,11 @@
       {
         "batch": 2,
         "candidate_ids": [
-          "T1102",
-          "T1106",
-          "T1091",
-          "T1204.002",
-          "T1055.002"
+          "T1608.006",
+          "T1005",
+          "T1059.001",
+          "T1082",
+          "T1583.001"
         ],
         "attempts": 1,
         "issues": []
@@ -709,11 +850,11 @@
       {
         "batch": 3,
         "candidate_ids": [
-          "T1036.005",
-          "T1055.001",
-          "T1569.002",
-          "T1059.003",
-          "T1574.001"
+          "T1583.006",
+          "T1105",
+          "T1007",
+          "T1204.004",
+          "T1102"
         ],
         "attempts": 1,
         "issues": []
@@ -721,23 +862,23 @@
       {
         "batch": 4,
         "candidate_ids": [
-          "T1543.003",
-          "T1059.001",
-          "T1105",
-          "T1070.009",
+          "T1027.002",
+          "T1057",
+          "T1104",
+          "T1071.001",
           "T1055"
         ],
-        "attempts": 2,
+        "attempts": 1,
         "issues": []
       },
       {
         "batch": 5,
         "candidate_ids": [
-          "T1070.004",
-          "T1125",
-          "T1140",
-          "T1189",
-          "T1059.007"
+          "T1008",
+          "T1036",
+          "T1102.002",
+          "T1584.004",
+          "T1090.001"
         ],
         "attempts": 1,
         "issues": []
@@ -745,10 +886,7 @@
       {
         "batch": 6,
         "candidate_ids": [
-          "T1027.003",
-          "T1584.008",
-          "T1020",
-          "T1584"
+          "T1059.003"
         ],
         "attempts": 1,
         "issues": []

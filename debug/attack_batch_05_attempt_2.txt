@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1112",
+      "evidence": "disables the User Account Control (UAC) and Secure Desktop mode by editing the registry and initializes Winsock Kernel (WSK) objects for initiating a network...",
+      "shows": "disables the User Account Control (UAC) and Secure Desktop mode by editing the registry",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1562.001",
+      "evidence": "disables the anti-spyware detection from the registry key “HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows Defender” (Figure 30)",
+      "shows": "disables the anti-spyware detection from the registry",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1027",
+      "evidence": "We observed a pattern of having some samples obfuscated with VMProtect and newer samples with more functionality signed later without any obfuscation, which... ",
+      "shows": "obfuscates the contents of the files",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1070.004",
+      "evidence": "After that, it deletes the file “C:\\WINDOWS\\System32\\drivers\\687ae09e.sys” from the disk (Figure 29).",
+      "shows": "deletes files from the disk",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1569.002",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "report_name": "BazarLoader Campaigns and Delivery Mechanisms",
+  "malware": [{"name": "BazarLoader", "is_family": true}],
+  "threat_actors": [],
+  "campaigns": [],
+  "iocs": [],
+  "links": [
+    {
+      "source": "BazarLoader",
+      "relationship": "drops",
+      "target": "vlc-3.0.16-win3..2.tmp",
+      "evidence": "During one of our monitoring routines, we found compromised versions of VLC and TeamViewer packages bundled with BazarLoader. While the initial delivery mechanism has yet to be identified, it’s possible that the use of these packages are part of a wider social engineering technique to deceive users into downloading and implementing the compromised installers."
+    },
+    {
+      "source": "BazarLoader",
+      "relationship": "drops",
+      "target": "ste.exe",
+      "evidence": "Trend Micro Vision One, we tracked the installer creating a process, “vlc-3.0.16-win3..2.tmp,” after executing ste.exe, which copies the latter executable to the disk and executes it."
+    },
+    {
+      "source": "BazarLoader",
+      "relationship": "drops",
+      "target": "msedge.exe",
+      "evidence": "It then connects with the command and control (C&C) server and injects a copy of itself into a new suspended MS Edge process."
+    },
+    {
+      "source": "BazarLoader",
+      "relationship": "drops",
+      "target": "EnterDLL",
+      "evidence": "Meanwhile, we also found a delivery mechanism abusing ISO files, wherein DLL and LNK files contained inside execute the BazarLoader DLL in it. The LNK file uses a folder icon to deceive the user into double clicking the icon, enabling the file to run the enclosed BazarLoader DLL file. It then calls the export function “EnterDLL,” a function that BazarLoader has used recently."
+    },
+    {
+      "source": "BazarLoader",
+      "relationship": "drops",
+      "target": "msedge.exe",
+      "evidence": "Rundll32.exe loads the malicious DLL and communicates with the C&C server, then proceeds to spawn a suspended MS Edge process to inject itself into it."
+    }
+  ]
+}

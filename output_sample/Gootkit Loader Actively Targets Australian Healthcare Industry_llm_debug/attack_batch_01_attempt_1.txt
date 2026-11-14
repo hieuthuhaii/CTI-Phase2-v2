@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1053.005",
+      "evidence": "Initial access: Malicious file download by SEO poisoning",
+      "shows": "Adversaries may abuse the Windows Task Scheduler to perform task scheduling for initial or recurring execution of malicious code.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1608.006",
+      "evidence": "Known for using search engine optimization (SEO) poisoning for its initial access, Gootkit loader (aka Gootloader) resurfaced in a recent spate of attacks on organizations in the Australian healthcare industry.",
+      "shows": "Adversaries may poison mechanisms that influence search engine optimization (SEO) to further lure staged capabilities towards potential victims.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1027",
+      "evidence": "Like the initial JavaScript that was executed, this newly dropped JS file is also heavily obfuscated.",
+      "shows": "Adversaries may attempt to make an executable or file difficult to discover or analyze by encrypting, encoding, or otherwise obfuscating its contents on the system or in transit.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1204.002",
+      "evidence": "Initial access: Malicious file download by SEO poisoning As previously reported by Red Canary, the malicious ZIP file name and the JavaScript (JS) file...",
+      "shows": "An adversary may rely upon a user opening a malicious file in order to gain execution. Users may be subjected to social engineering to get them to open a file that will lead to code execution.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1036",
+      "evidence": "search engine results might be contaminated to download malicious files by SEO poisoning, and legitimate tools might perform malicious behavior because they have been abused.",
+      "shows": "Adversaries may attempt to manipulate features of their artifacts to make them appear legitimate or benign to users and/or security tools.",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1583.001",
+      "evidence": "hell1-kitty[.]cc was used by attackers, we were able to register hell10-kitty[.]cc and were able to gain insights into the campaign.",
+      "shows": "adversaries acquire domains",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1568.002",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1559.001",
+      "evidence": "For persistence, it creates a scheduled task which executes “mshata.exe {domain}/{name}“ every 60 minutes.",
+      "shows": "adversaries use the Windows Component Object Model (COM) for local code execution",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1090",
+      "evidence": "Sinkholing: Sinkholing is a defensive technique in which researchers take control of malicious domains or infrastructure used by malware.",
+      "shows": "adversaries use a connection proxy to direct network traffic",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1104",
+      "evidence": "CountLoader is a multistage malware loader that uses obfuscated JavaScript and trusted Windows utilities to deliver additional payloads.",
+      "shows": "adversaries create multiple stages for command and control",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

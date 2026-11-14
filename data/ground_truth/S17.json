@@ -1,0 +1,214 @@
+{
+  "report_id": "S17",
+  "source_file": "sample_loader/phase_5__thn__castleloader_malware_infects_469_devices_using_fake_github_repos_and_clickfix_phishing.txt",
+  "title": "CastleLoader / CastleBot (The Hacker News, PRODAFT and IBM X-Force)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "News article; ClickFix, fake GitHub repos, packing and dead code, SEO poisoning.",
+  "strict_gt": [
+    {
+      "technique_id": "T1204.004",
+      "name": "User Execution: Malicious Copy and Paste",
+      "evidence": [
+        {
+          "text": "tricking users into copying and executing PowerShell commands that activate the infection chain",
+          "source_lines": [
+            13
+          ]
+        }
+      ],
+      "reason": "ClickFix."
+    },
+    {
+      "technique_id": "T1059.001",
+      "name": "Command and Scripting Interpreter: PowerShell",
+      "evidence": [
+        {
+          "text": "tricking users into copying and executing PowerShell commands that activate the infection chain",
+          "source_lines": [
+            13
+          ]
+        }
+      ],
+      "reason": "PowerShell."
+    },
+    {
+      "technique_id": "T1027.002",
+      "name": "Obfuscated Files or Information: Software Packing",
+      "evidence": [
+        {
+          "text": "It employs dead code injection and packing techniques to hinder analysis",
+          "source_lines": [
+            10
+          ]
+        }
+      ],
+      "reason": "Packing."
+    },
+    {
+      "technique_id": "T1027.016",
+      "name": "Obfuscated Files or Information: Junk Code Insertion",
+      "evidence": [
+        {
+          "text": "It employs dead code injection and packing techniques to hinder analysis",
+          "source_lines": [
+            10
+          ]
+        }
+      ],
+      "reason": "Dead code injection."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "downloads target modules, and executes them",
+          "source_lines": [
+            10
+          ]
+        },
+        {
+          "text": "connects to the C2 server in order to fetch and execute the next-stage malware",
+          "source_lines": [
+            12
+          ]
+        }
+      ],
+      "reason": "Next stage download."
+    },
+    {
+      "technique_id": "T1027.009",
+      "name": "Obfuscated Files or Information: Embedded Payloads",
+      "evidence": [
+        {
+          "text": "CastleLoader payloads are distributed as portable executables containing an embedded shellcode",
+          "source_lines": [
+            12
+          ]
+        }
+      ],
+      "reason": "Embedded shellcode."
+    },
+    {
+      "technique_id": "T1608.001",
+      "name": "Stage Capabilities: Upload Malware",
+      "evidence": [
+        {
+          "text": "CastleLoader leverages fake GitHub repositories mimicking legitimate tools as a distribution vector",
+          "source_lines": [
+            15
+          ]
+        }
+      ],
+      "reason": "Malware staged on GitHub."
+    },
+    {
+      "technique_id": "T1608.006",
+      "name": "Stage Capabilities: SEO Poisoning",
+      "evidence": [
+        {
+          "text": "Victims are directed to the bogus domains through Google searches",
+          "source_lines": [
+            14
+          ]
+        },
+        {
+          "text": "SEO poisoning and GitHub repositories impersonating legitimate software",
+          "source_lines": [
+            24
+          ]
+        }
+      ],
+      "reason": "SEO poisoning."
+    },
+    {
+      "technique_id": "T1497",
+      "name": "Virtualization/Sandbox Evasion",
+      "evidence": [
+        {
+          "text": "Researchers also observed elements of anti-sandboxing and obfuscation",
+          "source_lines": [
+            20
+          ]
+        }
+      ],
+      "reason": "Anti-sandbox."
+    },
+    {
+      "technique_id": "T1204.002",
+      "name": "User Execution: Malicious File",
+      "evidence": [
+        {
+          "text": "luring unsuspecting users into launching the infection themselves",
+          "source_lines": [
+            25
+          ]
+        }
+      ],
+      "reason": "User runs trojanized installer."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1036",
+      "name": "Masquerading",
+      "evidence": [
+        {
+          "text": "fake GitHub repositories opened under the names of legitimate applications",
+          "source_lines": [
+            8
+          ]
+        }
+      ],
+      "reason": "Lure naming."
+    },
+    {
+      "technique_id": "T1583.001",
+      "name": "Acquire Infrastructure: Domains",
+      "evidence": [
+        {
+          "text": "domains posing as software development libraries, videoconferencing platforms, browser update notifications",
+          "source_lines": [
+            13
+          ]
+        }
+      ],
+      "reason": "Registration not stated."
+    },
+    {
+      "technique_id": "T1140",
+      "name": "Deobfuscate/Decode Files or Information",
+      "evidence": [
+        {
+          "text": "After unpacking itself at runtime",
+          "source_lines": [
+            10
+          ]
+        }
+      ],
+      "reason": "Part of packing."
+    },
+    {
+      "technique_id": "T1082",
+      "name": "System Information Discovery",
+      "evidence": [
+        {
+          "text": "Information gathered from the infected machine allows operators to easily filter victims",
+          "source_lines": [
+            26
+          ]
+        }
+      ],
+      "reason": "Content not detailed."
+    }
+  ]
+}

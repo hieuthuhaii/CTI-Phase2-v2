@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1548.002",
+      "evidence": "Once all security processes have been killed on the infected host, RONINGLOADER runs batch scripts to bypass User Account Control (UAC) and create firewall...",
+      "shows": "bypass UAC mechanisms to elevate process privileges on system",
+      "supported": true,
+      "used_by": "Dragon Breath"
+    },
+    {
+      "technique_id": "T1574.001",
+      "evidence": "The end goal of the loader is to inject a rogue DLL into \"regsvr32.exe,\" a legitimate Windows binary, to conceal its activity and launch a next-stage payload...",
+      "shows": "abuse dynamic-link library files (DLLs) in order to achieve persistence, escalate privileges, and evade defenses",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1055",
+      "evidence": "The malware then proceeds to terminate those identified processes. In the event the identified process is associated with Qihoo 360 Total Security (e.g., \"360tray.exe\", \"360Safe.exe\", or \"ZhuDongFangYu.exe\"), it takes a different approach. This step involves the following sequence of actions - Block all network communication by changing the firewall",
+      "shows": "inject code into processes in order to evade process-based defenses as well as possibly elevate privileges",
+      "supported": true,
+      "used_by": "Dragon Breath"
+    },
+    {
+      "technique_id": "T1112",
+      "evidence": "The malware has also been observed using two techniques documented earlier this year by security researcher Zero Salarium that abuse PPL and the Windows Error Reporting (\"WerFaultSecure.exe\") system (aka EDR-Freeze) to disable Microsoft Defender Antivirus.",
+      "shows": "interact with the Windows Registry as part of a variety of other techniques to aid in defense evasion, persistence, and execution",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1218.011",
+      "evidence": "The end goal of the loader is to inject a rogue DLL into \"regsvr32.exe,\" a legitimate Windows binary, to conceal its activity and launch a next-stage payload...",
+      "shows": "abuse rundll32.exe to proxy execution of malicious code",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

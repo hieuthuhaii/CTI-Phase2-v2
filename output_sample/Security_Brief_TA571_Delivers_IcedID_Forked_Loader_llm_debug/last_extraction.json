@@ -1,0 +1,582 @@
+{
+  "meta_form": {
+    "report_name": "TA571 Delivering Forked IcedID in Two Campaigns",
+    "malware": [
+      {
+        "name": "Forked IcedID",
+        "is_family": false
+      }
+    ],
+    "threat_actors": [
+      {
+        "name": "TA571"
+      }
+    ],
+    "campaigns": [
+      {
+        "name": "Campaign on 11 October 2023"
+      },
+      {
+        "name": "Campaign on 18 October 2023"
+      }
+    ],
+    "iocs": [],
+    "links": [
+      {
+        "source": "TA571",
+        "relationship": "uses",
+        "target": "Forked IcedID",
+        "evidence": "Proofpoint researchers identified TA571 delivering the Forked variant of IcedID in two campaigns on 11 and 18 October 2023."
+      },
+      {
+        "source": "TA571",
+        "relationship": "uses",
+        "target": "404 TDS",
+        "evidence": "TA571 regularly uses 404 TDS in campaigns to deliver malware, including AsyncRAT, NetSupport, and DarkGate."
+      },
+      {
+        "source": "404 TDS",
+        "relationship": "delivers",
+        "target": "malware",
+        "evidence": "404 TDS is an application used to route web traffic through operator-controlled servers. They can be used by threat actors to redirect traffic to malware downloads."
+      }
+    ]
+  },
+  "meta_error": "",
+  "decisions": [
+    {
+      "technique_id": "T1587.001",
+      "supported": true,
+      "used_by": "TA571",
+      "evidence": "TA571 regularly uses 404 TDS in campaigns to deliver malware, including AsyncRAT, NetSupport, and DarkGate."
+    },
+    {
+      "technique_id": "T1588.001",
+      "supported": true,
+      "used_by": "TA571",
+      "evidence": "TA571 regularly uses 404 TDS in campaigns to deliver malware, including AsyncRAT, NetSupport, and DarkGate."
+    },
+    {
+      "technique_id": "T1218.010",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The VBS script, if double clicked by the user, ran an embedded IcedID Forked loader with regsvr32."
+    },
+    {
+      "technique_id": "T1665",
+      "supported": true,
+      "used_by": "",
+      "evidence": "These gates, which are intermediary URLs, will filter traffic based on IP and geo-fencing."
+    },
+    {
+      "technique_id": "T1204.001",
+      "supported": true,
+      "used_by": "TA571",
+      "evidence": "TA571 is a spam distributor, and this actor sends high volume spam email campaigns to deliver and install a variety malware for their cybercriminal customers, depending on the subsequent operator’s objectives."
+    },
+    {
+      "technique_id": "T1566.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Emails in the campaigns purported to be replies to existing threads."
+    },
+    {
+      "technique_id": "T1566.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1055.003",
+      "supported": true,
+      "used_by": "",
+      "evidence": "This is known as thread hijacking."
+    },
+    {
+      "technique_id": "T1589.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Emails in the campaigns purported to be replies to existing threads."
+    },
+    {
+      "technique_id": "T1586.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1033",
+      "supported": true,
+      "used_by": "",
+      "evidence": "This is to ensure only specifically targeted users receive the malware, and to bypass automated sandboxing or researcher activity."
+    },
+    {
+      "technique_id": "T1555.003",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1204.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The zip file contained a VBS script and a benign text file. The VBS script, if double clicked by the user, ran an embedded IcedID Forked loader with regsvr32."
+    },
+    {
+      "technique_id": "T1486",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Proofpoint assesses with high confidence that TA571 infections can lead to ransomware."
+    },
+    {
+      "technique_id": "T1608.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "TA571 regularly uses 404 TDS in campaigns to deliver malware, including AsyncRAT, NetSupport, and DarkGate."
+    },
+    {
+      "technique_id": "T1584.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": "A traffic distribution system (TDS) is an application used to route web traffic through operator-controlled servers."
+    },
+    {
+      "technique_id": "T1505.003",
+      "supported": false,
+      "used_by": "",
+      "evidence": "A traffic distribution system (TDS) is an application used to route web traffic through operator-controlled servers."
+    },
+    {
+      "technique_id": "T1553.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1059.005",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The VBS script, if double clicked by the user, ran an embedded IcedID Forked loader with regsvr32."
+    },
+    {
+      "technique_id": "T1027.013",
+      "supported": false,
+      "used_by": "",
+      "evidence": "The emails contained 404 TDS URLs linking to the download of a password-protected zip archive with the password listed in the email."
+    }
+  ],
+  "validated": {
+    "report_name": "TA571 Delivering Forked IcedID in Two Campaigns",
+    "malware": [
+      {
+        "name": "Forked IcedID",
+        "is_family": true
+      }
+    ],
+    "threat_actors": [
+      {
+        "name": "TA571"
+      }
+    ],
+    "campaigns": [],
+    "iocs": [],
+    "links": [],
+    "techniques": [
+      {
+        "technique_id": "T1218.010",
+        "name": "Regsvr32",
+        "used_by": "",
+        "evidence": "The VBS script, if double clicked by the user, ran an embedded IcedID Forked loader with regsvr32.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1665",
+        "name": "Hide Infrastructure",
+        "used_by": "",
+        "evidence": "These gates, which are intermediary URLs, will filter traffic based on IP and geo-fencing.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1204.001",
+        "name": "Malicious Link",
+        "used_by": "TA571",
+        "evidence": "TA571 is a spam distributor, and this actor sends high volume spam email campaigns to deliver and install a variety",
+        "evidence_status": "model_trimmed",
+        "attribution": "stated"
+      },
+      {
+        "technique_id": "T1566.002",
+        "name": "Spearphishing Link",
+        "used_by": "",
+        "evidence": "Emails in the campaigns purported to be replies to existing threads.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1055.003",
+        "name": "Thread Execution Hijacking",
+        "used_by": "",
+        "evidence": "This is known as thread hijacking.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1589.002",
+        "name": "Email Addresses",
+        "used_by": "",
+        "evidence": "Emails in the campaigns purported to be replies to existing threads.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1033",
+        "name": "System Owner/User Discovery",
+        "used_by": "",
+        "evidence": "This is to ensure only specifically targeted users receive the malware, and to bypass automated sandboxing or researcher activity.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1486",
+        "name": "Data Encrypted for Impact",
+        "used_by": "",
+        "evidence": "Proofpoint assesses with high confidence that TA571 infections can lead to ransomware.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1059.005",
+        "name": "Visual Basic",
+        "used_by": "",
+        "evidence": "The VBS script, if double clicked by the user, ran an embedded IcedID Forked loader with regsvr32.",
+        "evidence_status": "model",
+        "attribution": "none"
+      }
+    ],
+    "source": {},
+    "dates": {
+      "published": "2023-10-18T00:00:00Z",
+      "published_source": "latest-date-in-text"
+    }
+  },
+  "rejections": [
+    {
+      "kind": "campaigns",
+      "item": "{\"name\": \"Campaign on 11 October 2023\"}",
+      "reason": "name does not occur in report with exact spelling"
+    },
+    {
+      "kind": "campaigns",
+      "item": "{\"name\": \"Campaign on 18 October 2023\"}",
+      "reason": "name does not occur in report with exact spelling"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"TA571\", \"relationship\": \"uses\", \"target\": \"Forked IcedID\", \"evidence\": \"Proofpoint researchers identified TA571 delivering the Forked variant of IcedID in two campaigns on 11 and 18 Octobe",
+      "reason": "evidence does not name both endpoints"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"TA571\", \"relationship\": \"uses\", \"target\": \"404 TDS\", \"evidence\": \"TA571 regularly uses 404 TDS in campaigns to deliver malware, including AsyncRAT, NetSupport, and DarkGate.\"}",
+      "reason": "link endpoint missing, unknown, or identical"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"404 TDS\", \"relationship\": \"delivers\", \"target\": \"malware\", \"evidence\": \"404 TDS is an application used to route web traffic through operator-controlled servers. They can be used by threat ",
+      "reason": "link endpoint missing, unknown, or identical"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1587.001\", \"supported\": true, \"used_by\": \"TA571\", \"evidence\": \"TA571 regularly uses 404 TDS in campaigns to deliver malware, including AsyncRAT, NetSupport, and DarkGate.\"}",
+      "reason": "T1587.001 requires evidence of developing or acquiring the capability; naming or using malware/tools is insufficient"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1588.001\", \"supported\": true, \"used_by\": \"TA571\", \"evidence\": \"TA571 regularly uses 404 TDS in campaigns to deliver malware, including AsyncRAT, NetSupport, and DarkGate.\"}",
+      "reason": "T1588.001 requires evidence of developing or acquiring the capability; naming or using malware/tools is insufficient"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1204.002\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"The zip file contained a VBS script and a benign text file. The VBS script, if double clicked by the user, ran an embedded IcedID Forked loader",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1608.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"TA571 regularly uses 404 TDS in campaigns to deliver malware, including AsyncRAT, NetSupport, and DarkGate.\"}",
+      "reason": "evidence does not contain the literal utility/interpreter required by T1608.001 (Upload Malware)"
+    }
+  ],
+  "adjustments": [
+    {
+      "kind": "malware",
+      "item": "{\"name\": \"Forked IcedID\", \"is_family\": false}",
+      "action": "is_family set to True: report describes it as a family/variant/fork/class"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1204.001\", \"original_evidence_words\": 31}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    }
+  ],
+  "candidates": 20,
+  "candidate_details": {
+    "T1587.001": {
+      "name": "Malware",
+      "definition": "Adversaries may develop malware and malware components that can be used during targeting.",
+      "retrieval_evidence": "TA571 regularly uses 404 TDS in campaigns to deliver malware, including AsyncRAT, NetSupport, and DarkGate.",
+      "via": "direct",
+      "matched_chunk": 8,
+      "matched_field": "name",
+      "similarity": 0.971,
+      "report_passages": []
+    },
+    "T1588.001": {
+      "name": "Malware",
+      "definition": "Adversaries may buy, steal, or download malware that can be used during targeting. Malicious software can include payloads, droppers, post-compromise tools, backdoors, packers, and C2 protocols.",
+      "retrieval_evidence": "TA571 regularly uses 404 TDS in campaigns to deliver malware, including AsyncRAT, NetSupport, and DarkGate.",
+      "via": "direct",
+      "matched_chunk": 8,
+      "matched_field": "name",
+      "similarity": 0.971,
+      "report_passages": []
+    },
+    "T1218.010": {
+      "name": "Regsvr32",
+      "definition": "Adversaries may abuse Regsvr32.exe to proxy execution of malicious code.",
+      "retrieval_evidence": "The VBS script, if double clicked by the user, ran an embedded IcedID Forked loader with regsvr32.",
+      "via": "direct",
+      "matched_chunk": 5,
+      "matched_field": "name",
+      "similarity": 0.885,
+      "report_passages": []
+    },
+    "T1665": {
+      "name": "Hide Infrastructure",
+      "definition": "Adversaries may manipulate network traffic in order to hide and evade detection of their C2 infrastructure.",
+      "retrieval_evidence": "These gates, which are intermediary URLs, will filter traffic based on IP and geo-fencing.",
+      "via": "direct",
+      "matched_chunk": 13,
+      "matched_field": "description",
+      "similarity": 0.879,
+      "report_passages": []
+    },
+    "T1204.001": {
+      "name": "Malicious Link",
+      "definition": "An adversary may rely upon a user clicking a malicious link in order to gain execution. Users may be subjected to social engineering to get them to click on a link that will lead to code execution.",
+      "retrieval_evidence": "Attribution: TA571 is a spam distributor, and this actor sends high volume spam email campaigns to deliver and install a variety malware for their cybercriminal...",
+      "via": "relationship",
+      "matched_chunk": 10,
+      "matched_field": "relationship.description",
+      "similarity": 0.997,
+      "report_passages": []
+    },
+    "T1566.002": {
+      "name": "Spearphishing Link",
+      "definition": "Adversaries may send spearphishing emails with a malicious link in an attempt to gain access to victim systems. Spearphishing with a link is a specific variant of spearphishing.",
+      "retrieval_evidence": "Attribution: TA571 is a spam distributor, and this actor sends high volume spam email campaigns to deliver and install a variety malware for their cybercriminal...",
+      "via": "relationship",
+      "matched_chunk": 10,
+      "matched_field": "relationship.description",
+      "similarity": 0.984,
+      "report_passages": []
+    },
+    "T1566.001": {
+      "name": "Spearphishing Attachment",
+      "definition": "Adversaries may send spearphishing emails with a malicious attachment in an attempt to gain access to victim systems. Spearphishing attachment is a specific variant of spearphishing.",
+      "retrieval_evidence": "Proofpoint assesses 404 TDS is likely shared or sold to other actors due to its involvement in a variety of unrelated phishing and malware campaigns.",
+      "via": "relationship",
+      "matched_chunk": 10,
+      "matched_field": "relationship.description",
+      "similarity": 0.984,
+      "report_passages": []
+    },
+    "T1055.003": {
+      "name": "Thread Execution Hijacking",
+      "definition": "Adversaries may inject malicious code into hijacked processes in order to evade process-based defenses as well as possibly elevate privileges.",
+      "retrieval_evidence": "This is known as thread hijacking.",
+      "via": "relationship",
+      "matched_chunk": 2,
+      "matched_field": "relationship.description",
+      "similarity": 0.971,
+      "report_passages": []
+    },
+    "T1589.002": {
+      "name": "Email Addresses",
+      "definition": "Adversaries may gather email addresses that can be used during targeting. Even if internal instances exist, organizations may have public-facing email infrastructure and addresses for employees.",
+      "retrieval_evidence": "Emails in the campaigns purported to be replies to existing threads.",
+      "via": "relationship",
+      "matched_chunk": 2,
+      "matched_field": "relationship.description",
+      "similarity": 0.969,
+      "report_passages": []
+    },
+    "T1586.002": {
+      "name": "Email Accounts",
+      "definition": "Adversaries may compromise email accounts that can be used during targeting.",
+      "retrieval_evidence": "Emails in the campaigns purported to be replies to existing threads.",
+      "via": "relationship",
+      "matched_chunk": 2,
+      "matched_field": "relationship.description",
+      "similarity": 0.966,
+      "report_passages": []
+    },
+    "T1033": {
+      "name": "System Owner/User Discovery",
+      "definition": "Adversaries may attempt to identify the primary user, currently logged in user, set of users that commonly uses a system, or whether a user is actively using the system.",
+      "retrieval_evidence": "This is to ensure only specifically targeted users receive the malware, and to bypass automated sandboxing or researcher activity.",
+      "via": "relationship",
+      "matched_chunk": 14,
+      "matched_field": "relationship.description",
+      "similarity": 0.964,
+      "report_passages": []
+    },
+    "T1555.003": {
+      "name": "Credentials from Web Browsers",
+      "definition": "Adversaries may acquire credentials from web browsers by reading files specific to the target browser.",
+      "retrieval_evidence": "A traffic distribution system (TDS) is an application used to route web traffic through operator-controlled servers.",
+      "via": "relationship",
+      "matched_chunk": 9,
+      "matched_field": "relationship.description",
+      "similarity": 0.94,
+      "report_passages": []
+    },
+    "T1204.002": {
+      "name": "Malicious File",
+      "definition": "An adversary may rely upon a user opening a malicious file in order to gain execution. Users may be subjected to social engineering to get them to open a file that will lead to code execution.",
+      "retrieval_evidence": "A key difference between the original IcedID variant and the Forked variant was the removal of banking functionality.",
+      "via": "relationship",
+      "matched_chunk": 7,
+      "matched_field": "relationship.description",
+      "similarity": 0.859,
+      "report_passages": []
+    },
+    "T1486": {
+      "name": "Data Encrypted for Impact",
+      "definition": "Adversaries may encrypt data on target systems or on large numbers of systems in a network to interrupt availability to system and network resources.",
+      "retrieval_evidence": "...to pivot the malware away from typical banking trojan and banking fraud activity to focus on payload delivery, which likely includes prioritizing ransomware...",
+      "via": "relationship",
+      "matched_chunk": 7,
+      "matched_field": "relationship.description",
+      "similarity": 0.844,
+      "report_passages": []
+    },
+    "T1608.001": {
+      "name": "Upload Malware",
+      "definition": "Adversaries may upload malware to third-party or adversary controlled infrastructure to make it accessible during targeting.",
+      "retrieval_evidence": "TA571 regularly uses 404 TDS in campaigns to deliver malware, including AsyncRAT, NetSupport, and DarkGate.",
+      "via": "relationship",
+      "matched_chunk": 8,
+      "matched_field": "relationship.description",
+      "similarity": 0.837,
+      "report_passages": []
+    },
+    "T1584.001": {
+      "name": "Domains",
+      "definition": "Adversaries may hijack domains and/or subdomains that can be used during targeting.",
+      "retrieval_evidence": "A traffic distribution system (TDS) is an application used to route web traffic through operator-controlled servers.",
+      "via": "relationship",
+      "matched_chunk": 9,
+      "matched_field": "relationship.description",
+      "similarity": 0.823,
+      "report_passages": []
+    },
+    "T1505.003": {
+      "name": "Web Shell",
+      "definition": "Adversaries may backdoor web servers with web shells to establish persistent access to systems.",
+      "retrieval_evidence": "A traffic distribution system (TDS) is an application used to route web traffic through operator-controlled servers.",
+      "via": "relationship",
+      "matched_chunk": 9,
+      "matched_field": "relationship.description",
+      "similarity": 0.776,
+      "report_passages": []
+    },
+    "T1553.002": {
+      "name": "Code Signing",
+      "definition": "Adversaries may create, acquire, or steal code signing materials to sign their malware or tools.",
+      "retrieval_evidence": "This is to ensure only specifically targeted users receive the malware, and to bypass automated sandboxing or researcher activity.",
+      "via": "relationship",
+      "matched_chunk": 14,
+      "matched_field": "relationship.description",
+      "similarity": 0.76,
+      "report_passages": []
+    },
+    "T1059.005": {
+      "name": "Visual Basic",
+      "definition": "Adversaries may abuse Visual Basic (VB) for execution.",
+      "retrieval_evidence": "The VBS script, if double clicked by the user, ran an embedded IcedID Forked loader with regsvr32.",
+      "via": "relationship",
+      "matched_chunk": 5,
+      "matched_field": "relationship.description",
+      "similarity": 0.6,
+      "report_passages": []
+    },
+    "T1027.013": {
+      "name": "Encrypted/Encoded File",
+      "definition": "Adversaries may encrypt or encode files to obfuscate strings, bytes, and other specific patterns to impede detection.",
+      "retrieval_evidence": "The emails contained 404 TDS URLs linking to the download of a password-protected zip archive with the password listed in the email.",
+      "via": "relationship",
+      "matched_chunk": 3,
+      "matched_field": "relationship.description",
+      "similarity": 0.542,
+      "report_passages": []
+    }
+  },
+  "raw_supported": 13,
+  "accepted_supported": 9,
+  "batch_stats": {
+    "batch_size": 5,
+    "batch_count": 4,
+    "batches": [
+      {
+        "batch": 1,
+        "candidate_ids": [
+          "T1587.001",
+          "T1588.001",
+          "T1218.010",
+          "T1665",
+          "T1204.001"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 2,
+        "candidate_ids": [
+          "T1566.002",
+          "T1566.001",
+          "T1055.003",
+          "T1589.002",
+          "T1586.002"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 3,
+        "candidate_ids": [
+          "T1033",
+          "T1555.003",
+          "T1204.002",
+          "T1486",
+          "T1608.001"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 4,
+        "candidate_ids": [
+          "T1584.001",
+          "T1505.003",
+          "T1553.002",
+          "T1059.005",
+          "T1027.013"
+        ],
+        "attempts": 1,
+        "issues": []
+      }
+    ]
+  }
+}

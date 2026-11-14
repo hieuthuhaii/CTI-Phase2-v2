@@ -1,0 +1,913 @@
+{
+  "meta_form": {
+    "report_name": "Dragon Breath Uses RONINGLOADER to Disable Security Tools and Deploy Gh0st RAT",
+    "malware": [
+      {
+        "name": "Gh0st RAT",
+        "is_family": false
+      }
+    ],
+    "threat_actors": [
+      {
+        "name": "Dragon Breath"
+      },
+      {
+        "name": "APT-Q-27"
+      },
+      {
+        "name": "Golden Eye"
+      }
+    ],
+    "campaigns": [
+      {
+        "name": "Campaign Trio"
+      },
+      {
+        "name": "Campaign Chorus"
+      }
+    ],
+    "iocs": [
+      {
+        "value": "https://thehackernews.com/2025/11/dragon-breath-uses-roningloader-to.html",
+        "belongs_to": "",
+        "evidence": "URL: https://thehackernews.com/2025/11/dragon-breath-uses-roningloader-to.html [Source: thehackernews]"
+      }
+    ],
+    "links": [
+      {
+        "source": "Dragon Breath",
+        "relationship": "uses",
+        "target": "RONINGLOADER",
+        "evidence": "\"The threat actor known as Dragon Breath has been observed making use of a multi-stage loader codenamed RONINGLOADER\""
+      },
+      {
+        "source": "Dragon Breath",
+        "relationship": "uses",
+        "target": "Gh0st RAT",
+        "evidence": "\"The malware then proceeds to terminate those identified processes. In the event the identified process is associated with Qihoo 360 Total Security (e.g., \"360tray.exe,\" \"360Safe.exe,\" or \"ZhuDongFangYu.exe\"), it takes a different approach. This step involves the following sequence of actions - Block all network communication by changing the firewall Inject shellcode into the process (vssvc.exe) associated with the Volume Shadow Copy (VSS) service, but not before granting itself the SeDebugPrivilege token Start the VSS service and get its process ID Inject shellcode into the VSS service process using the technique called PoolParty Load and make use of a signed driver named “ollama.sys” to terminate the three processes by means of a temporary service called “xererre1” Restore the firewall settings For other security processes, the loader directly writes the driver to disk and creates a temporary service called “ollama” to load the driver, perform process termination, and stop and delete the service. Once all security processes have been killed on the infected host, RONINGLOADER runs batch scripts to bypass User Account Control (UAC) and create firewall rules to block inbound and outbound connections associated with Qihoo 360 security software. The end goal of the loader is to inject a rogue DLL into “regsvr32.exe,” a legitimate Windows binary, to conceal its activity and launch a next-stage payload into another legitimate, high-privilege system process like “trustedinstaller.exe” or “elevation_service.exe.” The final malware deployed is a modified version of Gh0st RAT."
+      },
+      {
+        "source": "Campaign Trio",
+        "relationship": "uses",
+        "target": "Gh0st RAT",
+        "evidence": "\"The disclosure comes as Palo Alto Networks Unit 42 said it identified two interconnected malware campaigns that have employed “large-scale brand impersonation” to deliver Gh0st RAT to Chinese-speaking users.\""
+      },
+      {
+        "source": "Campaign Chorus",
+        "relationship": "uses",
+        "target": "Gh0st RAT",
+        "evidence": "\"While the first campaign – named Campaign Trio – took place between February and March 2025 by mimicking i4tools, Youdao, and DeepSeek across over 2,000 domains, the second campaign, detected in May 2025, is said to have been more sophisticated, impersonating more than 40 applications, including QQ Music and Sogou browser. The second wave has been codenamed Campaign Chorus.\""
+      }
+    ]
+  },
+  "meta_error": "",
+  "decisions": [
+    {
+      "technique_id": "T1656",
+      "supported": true,
+      "used_by": "Dragon Breath",
+      "evidence": "The first campaign – named Campaign Trio – took place between February and March 2025 by mimicking i4tools, Youdao, and DeepSeek"
+    },
+    {
+      "technique_id": "T1489",
+      "supported": true,
+      "used_by": "",
+      "evidence": "RONINGLOADER tries to elevate its privileges by using the runas command and scans a list of running processes"
+    },
+    {
+      "technique_id": "T1583.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "the first campaign – named Campaign Trio – took place between February and March 2025 by mimicking i4tools, Youdao, and DeepSeek across over 2,000 domains"
+    },
+    {
+      "technique_id": "T1584.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1218.010",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The end goal of the loader is to inject a rogue DLL into \"regsvr32.exe\""
+    },
+    {
+      "technique_id": "T1070.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "clear Windows Event logs,..."
+    },
+    {
+      "technique_id": "T1562.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "disable Microsoft Defender Antivirus."
+    },
+    {
+      "technique_id": "T1057",
+      "supported": true,
+      "used_by": "",
+      "evidence": "terminates those identified processes."
+    },
+    {
+      "technique_id": "T1543.003",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1027.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "trojanized NSIS installers for trusted applications act as a launchpad for two more embedded NSIS..."
+    },
+    {
+      "technique_id": "T1548.002",
+      "supported": true,
+      "used_by": "Dragon Breath",
+      "evidence": "Once all security processes have been killed on the infected host, RONINGLOADER runs batch scripts to bypass User Account Control (UAC) and create firewall..."
+    },
+    {
+      "technique_id": "T1574.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The end goal of the loader is to inject a rogue DLL into \"regsvr32.exe,\" a legitimate Windows binary, to conceal its activity and launch a next-stage payload..."
+    },
+    {
+      "technique_id": "T1055",
+      "supported": true,
+      "used_by": "Dragon Breath",
+      "evidence": "The malware then proceeds to terminate those identified processes. In the event the identified process is associated with Qihoo 360 Total Security (e.g., \"360tray.exe\", \"360Safe.exe\", or \"ZhuDongFangYu.exe\"), it takes a different approach. This step involves the following sequence of actions - Block all network communication by changing the firewall"
+    },
+    {
+      "technique_id": "T1112",
+      "supported": false,
+      "used_by": "",
+      "evidence": "The malware has also been observed using two techniques documented earlier this year by security researcher Zero Salarium that abuse PPL and the Windows Error Reporting (\"WerFaultSecure.exe\") system (aka EDR-Freeze) to disable Microsoft Defender Antivirus."
+    },
+    {
+      "technique_id": "T1218.011",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The end goal of the loader is to inject a rogue DLL into \"regsvr32.exe,\" a legitimate Windows binary, to conceal its activity and launch a next-stage payload..."
+    },
+    {
+      "technique_id": "T1588.001",
+      "supported": true,
+      "used_by": "Dragon Breath",
+      "evidence": "The threat actor known as Dragon Breath has been observed making use of a multi-stage loader codenamed RONINGLOADER to deliver a modified variant of a remote access trojan called Gh0st RAT."
+    },
+    {
+      "technique_id": "T1560.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": "The campaign, which is primarily aimed at Chinese-speaking users, employs trojanized NSIS installers masquerading as legitimate like Google Chrome and Microsoft Teams, according to Elastic Security Labs."
+    },
+    {
+      "technique_id": "T1007",
+      "supported": false,
+      "used_by": "",
+      "evidence": "This involves delivering a DLL and an encrypted file (\"tp.png\"), with the former used to read the contents of the supposed PNG image and extract shellcode..."
+    },
+    {
+      "technique_id": "T1036.004",
+      "supported": false,
+      "used_by": "",
+      "evidence": "The malware has also been observed using two techniques documented earlier this year by security researcher Zero Salarium that abuse PPL and the Windows Error Reporting (\"WerFaultSecure.exe\") system (aka EDR-Freeze) to disable Microsoft Defender Antivirus."
+    },
+    {
+      "technique_id": "T1569.002",
+      "supported": true,
+      "used_by": "Dragon Breath",
+      "evidence": "Once all security processes have been killed on the infected host, RONINGLOADER runs batch scripts to bypass User Account Control (UAC) and create firewall rules to block inbound and outbound connections associated with Qihoo 360 security software."
+    },
+    {
+      "technique_id": "T1518",
+      "supported": true,
+      "used_by": "",
+      "evidence": "clears Windows Event logs, download and execute files from provided URLs"
+    },
+    {
+      "technique_id": "T1036.005",
+      "supported": true,
+      "used_by": "",
+      "evidence": "masquerading as legitimate like Google Chrome and Microsoft Teams"
+    },
+    {
+      "technique_id": "T1195.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "trojanized NSIS installers for trusted applications act as a launchpad"
+    },
+    {
+      "technique_id": "T1027.010",
+      "supported": false,
+      "used_by": "",
+      "evidence": "terminates those identified processes"
+    },
+    {
+      "technique_id": "T1518.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "scans a list of running processes for hard-coded antivirus-related solutions"
+    },
+    {
+      "technique_id": "T1218.007",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The MSI installer, in this case, also runs an embedded Visual Basic Script that's responsible for decrypting and launching the final payload by means of DLL side-loading."
+    },
+    {
+      "technique_id": "T1553.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1140",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The MSI installer, in this case, also runs an embedded Visual Basic Script that's responsible for decrypting and launching the final payload by means of DLL side-loading."
+    },
+    {
+      "technique_id": "T1102",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1566",
+      "supported": true,
+      "used_by": "Dragon Breath",
+      "evidence": "Dragon Breath, also known as APT-Q-27 and Golden Eye, was previously highlighted by Sophos in May 2023 in connection with a campaign that leveraged a technique..."
+    }
+  ],
+  "validated": {
+    "report_name": "Dragon Breath Uses RONINGLOADER to Disable Security Tools and Deploy Gh0st RAT",
+    "malware": [
+      {
+        "name": "Gh0st RAT",
+        "is_family": true
+      }
+    ],
+    "threat_actors": [
+      {
+        "name": "Dragon Breath",
+        "aliases": [
+          "APT-Q-27",
+          "Golden Eye"
+        ]
+      }
+    ],
+    "campaigns": [
+      {
+        "name": "Campaign Trio"
+      },
+      {
+        "name": "Campaign Chorus"
+      }
+    ],
+    "iocs": [],
+    "links": [],
+    "techniques": [
+      {
+        "technique_id": "T1656",
+        "name": "Impersonation",
+        "used_by": "",
+        "evidence": "first campaign – named Campaign Trio – took place between February and March 2025 by mimicking i4tools, Youdao, and DeepSeek",
+        "evidence_status": "model_trimmed",
+        "attribution": "dropped: evidence does not name Dragon Breath"
+      },
+      {
+        "technique_id": "T1489",
+        "name": "Service Stop",
+        "used_by": "",
+        "evidence": "tries to elevate its privileges by using the runas command and scans a list of running processes",
+        "evidence_status": "model_window",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1218.010",
+        "name": "Regsvr32",
+        "used_by": "",
+        "evidence": "The end goal of the loader is to inject a rogue DLL into \"regsvr32.exe\"",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1070.001",
+        "name": "Clear Windows Event Logs",
+        "used_by": "",
+        "evidence": "clear Windows Event logs,...",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1562.001",
+        "name": "Disable or Modify Tools",
+        "used_by": "",
+        "evidence": "disable Microsoft Defender Antivirus.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1057",
+        "name": "Process Discovery",
+        "used_by": "",
+        "evidence": "The malware then proceeds to terminate those identified processes.",
+        "evidence_status": "rag_fallback",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1027.002",
+        "name": "Software Packing",
+        "used_by": "",
+        "evidence": "NSIS installers for trusted applications act as a launchpad for two more embedded NSIS...",
+        "evidence_status": "model_window",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1548.002",
+        "name": "Bypass User Account Control",
+        "used_by": "",
+        "evidence": "Once all security processes have been killed on the infected host, RONINGLOADER runs batch scripts to bypass User Account Control",
+        "evidence_status": "model_trimmed",
+        "attribution": "dropped: evidence does not name Dragon Breath"
+      },
+      {
+        "technique_id": "T1055",
+        "name": "Process Injection",
+        "used_by": "",
+        "evidence": "The malware then proceeds to terminate those identified processes. In the event the identified process is associated with Qihoo 360",
+        "evidence_status": "model_window",
+        "attribution": "dropped: evidence does not name Dragon Breath"
+      },
+      {
+        "technique_id": "T1518",
+        "name": "Software Discovery",
+        "used_by": "",
+        "evidence": "Windows Event logs, download and execute files from provided URLs",
+        "evidence_status": "model_window",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1036.005",
+        "name": "Match Legitimate Resource Name or Location",
+        "used_by": "",
+        "evidence": "masquerading as legitimate like Google Chrome and Microsoft Teams",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1195.002",
+        "name": "Compromise Software Supply Chain",
+        "used_by": "",
+        "evidence": "NSIS installers for trusted applications act as a launchpad",
+        "evidence_status": "model_window",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1518.001",
+        "name": "Security Software Discovery",
+        "used_by": "",
+        "evidence": "scans a list of running processes for hard-coded antivirus-related solutions",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1140",
+        "name": "Deobfuscate/Decode Files or Information",
+        "used_by": "",
+        "evidence": "MSI installer, in this case, also runs an embedded Visual Basic Script that's responsible for decrypting and launching the final",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      }
+    ],
+    "source": {
+      "url": "https://thehackernews.com/2025/11/dragon-breath-uses-roningloader-to.html",
+      "name": "thehackernews.com"
+    },
+    "dates": {
+      "published": "2025-11-17T00:00:00Z",
+      "published_source": "latest-date-in-text"
+    }
+  },
+  "rejections": [
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"https://thehackernews.com/2025/11/dragon-breath-uses-roningloader-to.html\", \"belongs_to\": \"\", \"evidence\": \"URL: https://thehackernews.com/2025/11/dragon-breath-uses-roningloader-to.html [So",
+      "reason": "the report publisher's own domain/URL is not an IOC"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"Dragon Breath\", \"relationship\": \"uses\", \"target\": \"RONINGLOADER\", \"evidence\": \"\\\"The threat actor known as Dragon Breath has been observed making use of a multi-stage loader codenamed RONI",
+      "reason": "link endpoint missing, unknown, or identical"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"Dragon Breath\", \"relationship\": \"uses\", \"target\": \"Gh0st RAT\", \"evidence\": \"\\\"The malware then proceeds to terminate those identified processes. In the event the identified process is asso",
+      "reason": "evidence is not a verbatim report passage"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"Campaign Trio\", \"relationship\": \"uses\", \"target\": \"Gh0st RAT\", \"evidence\": \"\\\"The disclosure comes as Palo Alto Networks Unit 42 said it identified two interconnected malware campaigns tha",
+      "reason": "evidence exceeds 20 words and no <=20-word verbatim span names both endpoints"
+    },
+    {
+      "kind": "links",
+      "item": "{\"source\": \"Campaign Chorus\", \"relationship\": \"uses\", \"target\": \"Gh0st RAT\", \"evidence\": \"\\\"While the first campaign – named Campaign Trio – took place between February and March 2025 by mimicking i4t",
+      "reason": "evidence exceeds 20 words and no <=20-word verbatim span names both endpoints"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1583.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"the first campaign – named Campaign Trio – took place between February and March 2025 by mimicking i4tools, Youdao, and DeepSeek across over 2,",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1574.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"The end goal of the loader is to inject a rogue DLL into \\\"regsvr32.exe,\\\" a legitimate Windows binary, to conceal its activity and launch a ne",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1218.011\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"The end goal of the loader is to inject a rogue DLL into \\\"regsvr32.exe,\\\" a legitimate Windows binary, to conceal its activity and launch a ne",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1588.001\", \"supported\": true, \"used_by\": \"Dragon Breath\", \"evidence\": \"The threat actor known as Dragon Breath has been observed making use of a multi-stage loader codenamed RONINGLOADER to deliver a m",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1569.002\", \"supported\": true, \"used_by\": \"Dragon Breath\", \"evidence\": \"Once all security processes have been killed on the infected host, RONINGLOADER runs batch scripts to bypass User Account Control ",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1218.007\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"The MSI installer, in this case, also runs an embedded Visual Basic Script that's responsible for decrypting and launching the final payload by",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1566\", \"supported\": true, \"used_by\": \"Dragon Breath\", \"evidence\": \"Dragon Breath, also known as APT-Q-27 and Golden Eye, was previously highlighted by Sophos in May 2023 in connection with a campaign t",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    }
+  ],
+  "adjustments": [
+    {
+      "kind": "malware",
+      "item": "{\"name\": \"Gh0st RAT\", \"is_family\": false}",
+      "action": "is_family set to True: report describes it as a family/variant/fork/class"
+    },
+    {
+      "kind": "threat_actors",
+      "item": "{\"name\": \"Dragon Breath\", \"aliases\": [\"APT-Q-27\", \"Golden Eye\"]}",
+      "action": "aliases merged: the report states one is also known as the other"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1656\", \"original_evidence_words\": 21}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1656\", \"used_by\": \"Dragon Breath\"}",
+      "action": "technique kept; dropped: evidence does not name Dragon Breath"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1489\", \"model_evidence\": \"RONINGLOADER tries to elevate its privileges by using the runas command and scans a list of running processes\"}",
+      "action": "technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1057\", \"model_evidence\": \"terminates those identified processes.\"}",
+      "action": "technique kept; non-verbatim model evidence replaced with this candidate's exact grounded retrieval_evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1027.002\", \"model_evidence\": \"trojanized NSIS installers for trusted applications act as a launchpad for two more embedded NSIS...\"}",
+      "action": "technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1548.002\", \"original_evidence_words\": 24}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1548.002\", \"used_by\": \"Dragon Breath\"}",
+      "action": "technique kept; dropped: evidence does not name Dragon Breath"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1055\", \"model_evidence\": \"The malware then proceeds to terminate those identified processes. In the event the identified process is associated with Qihoo 360 Total Security (e.g., \\\"360tray.exe\\\", \\\"360Safe.exe\\\", or \\\"ZhuDongFangYu.exe\\\"), it takes a different approach. This step involves the following sequence of actions - Block all network communication by changing the firewall\"}",
+      "action": "technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1055\", \"used_by\": \"Dragon Breath\"}",
+      "action": "technique kept; dropped: evidence does not name Dragon Breath"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1518\", \"model_evidence\": \"clears Windows Event logs, download and execute files from provided URLs\"}",
+      "action": "technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1195.002\", \"model_evidence\": \"trojanized NSIS installers for trusted applications act as a launchpad\"}",
+      "action": "technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1140\", \"original_evidence_words\": 27}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    }
+  ],
+  "candidates": 30,
+  "candidate_details": {
+    "T1656": {
+      "name": "Impersonation",
+      "definition": "Adversaries may impersonate a trusted person or organization in order to persuade and trick a target into performing some action on their behalf.",
+      "retrieval_evidence": "While the first campaign – named Campaign Trio – took place between February and March 2025 by mimicking i4tools, Youdao, and DeepSeek across over 2,000...",
+      "via": "direct",
+      "matched_chunk": 13,
+      "matched_field": "name",
+      "similarity": 0.972,
+      "report_passages": []
+    },
+    "T1489": {
+      "name": "Service Stop",
+      "definition": "Adversaries may stop or disable services on a system to render those services unavailable to legitimate users.",
+      "retrieval_evidence": "...writes the driver to disk and creates a temporary service called \"ollama\" to load the driver, perform process termination, and stop and delete the service.",
+      "via": "both",
+      "matched_chunk": 8,
+      "matched_field": "name",
+      "similarity": 0.964,
+      "report_passages": []
+    },
+    "T1583.001": {
+      "name": "Domains",
+      "definition": "Adversaries may acquire domains that can be used during targeting. Domain names are the human readable names used to represent one or more IP addresses.",
+      "retrieval_evidence": "...the first campaign – named Campaign Trio – took place between February and March 2025 by mimicking i4tools, Youdao, and DeepSeek across over 2,000 domains, the...",
+      "via": "both",
+      "matched_chunk": 13,
+      "matched_field": "name",
+      "similarity": 0.634,
+      "report_passages": []
+    },
+    "T1584.001": {
+      "name": "Domains",
+      "definition": "Adversaries may hijack domains and/or subdomains that can be used during targeting.",
+      "retrieval_evidence": "...the first campaign – named Campaign Trio – took place between February and March 2025 by mimicking i4tools, Youdao, and DeepSeek across over 2,000 domains, the...",
+      "via": "both",
+      "matched_chunk": 13,
+      "matched_field": "name",
+      "similarity": 0.634,
+      "report_passages": []
+    },
+    "T1218.010": {
+      "name": "Regsvr32",
+      "definition": "Adversaries may abuse Regsvr32.exe to proxy execution of malicious code.",
+      "retrieval_evidence": "The end goal of the loader is to inject a rogue DLL into \"regsvr32.exe,\" a legitimate Windows binary, to conceal its activity and launch a next-stage payload...",
+      "via": "relationship",
+      "matched_chunk": 10,
+      "matched_field": "relationship.description",
+      "similarity": 1.0,
+      "report_passages": []
+    },
+    "T1070.001": {
+      "name": "Clear Windows Event Logs",
+      "definition": "Adversaries may clear Windows Event Logs to hide the activity of an intrusion. Windows Event Logs are a record of a computer's alerts and notifications.",
+      "retrieval_evidence": "...is designed to communicate with a remote server to fetch additional instructions that allow it to configure Windows Registry keys, clear Windows Event logs,...",
+      "via": "relationship",
+      "matched_chunk": 11,
+      "matched_field": "relationship.description",
+      "similarity": 0.999,
+      "report_passages": []
+    },
+    "T1562.001": {
+      "name": "Disable or Modify Tools",
+      "definition": "Adversaries may modify and/or disable security tools to avoid possible detection of their malware/tools and activities.",
+      "retrieval_evidence": "...researcher Zero Salarium that abuse PPL and the Windows Error Reporting (\"WerFaultSecure.exe\") system (aka EDR-Freeze ) to disable Microsoft Defender Antivirus.",
+      "via": "relationship",
+      "matched_chunk": 9,
+      "matched_field": "relationship.description",
+      "similarity": 0.999,
+      "report_passages": []
+    },
+    "T1057": {
+      "name": "Process Discovery",
+      "definition": "Adversaries may attempt to get information about running processes on a system.",
+      "retrieval_evidence": "The malware then proceeds to terminate those identified processes.",
+      "via": "relationship",
+      "matched_chunk": 7,
+      "matched_field": "relationship.description",
+      "similarity": 0.999,
+      "report_passages": []
+    },
+    "T1543.003": {
+      "name": "Windows Service",
+      "definition": "Adversaries may create or modify Windows services to repeatedly execute malicious payloads as part of persistence.",
+      "retrieval_evidence": "The malware then proceeds to terminate those identified processes.",
+      "via": "relationship",
+      "matched_chunk": 7,
+      "matched_field": "relationship.description",
+      "similarity": 0.999,
+      "report_passages": []
+    },
+    "T1027.002": {
+      "name": "Software Packing",
+      "definition": "Adversaries may perform software packing or virtual machine software protection to conceal their code. Software packing is a method of compressing or encrypting an executable.",
+      "retrieval_evidence": "In the latest campaign documented by Elastic Security Labs, the malicious NSIS installers for trusted applications act as a launchpad for two more embedded NSIS...",
+      "via": "relationship",
+      "matched_chunk": 5,
+      "matched_field": "relationship.description",
+      "similarity": 0.999,
+      "report_passages": []
+    },
+    "T1548.002": {
+      "name": "Bypass User Account Control",
+      "definition": "Adversaries may bypass UAC mechanisms to elevate process privileges on system.",
+      "retrieval_evidence": "Once all security processes have been killed on the infected host, RONINGLOADER runs batch scripts to bypass User Account Control (UAC) and create firewall...",
+      "via": "relationship",
+      "matched_chunk": 8,
+      "matched_field": "relationship.description",
+      "similarity": 0.998,
+      "report_passages": []
+    },
+    "T1574.001": {
+      "name": "DLL",
+      "definition": "Adversaries may abuse dynamic-link library files (DLLs) in order to achieve persistence, escalate privileges, and evade defenses.",
+      "retrieval_evidence": "...and Golden Eye, was previously highlighted by Sophos in May 2023 in connection with a campaign that leveraged a technique called double-dip DLL side-loading in...",
+      "via": "relationship",
+      "matched_chunk": 4,
+      "matched_field": "relationship.description",
+      "similarity": 0.998,
+      "report_passages": []
+    },
+    "T1055": {
+      "name": "Process Injection",
+      "definition": "Adversaries may inject code into processes in order to evade process-based defenses as well as possibly elevate privileges.",
+      "retrieval_evidence": "...clear Windows Event logs, download and execute files from provided URLs, alter clipboard data, run commands via \"cmd.exe,\" inject shellcode into \"svchost.exe,\"...",
+      "via": "relationship",
+      "matched_chunk": 11,
+      "matched_field": "relationship.description",
+      "similarity": 0.996,
+      "report_passages": []
+    },
+    "T1112": {
+      "name": "Modify Registry",
+      "definition": "Adversaries may interact with the Windows Registry as part of a variety of other techniques to aid in defense evasion, persistence, and execution.",
+      "retrieval_evidence": "The trojan is designed to communicate with a remote server to fetch additional instructions that allow it to configure Windows Registry keys, clear Windows...",
+      "via": "relationship",
+      "matched_chunk": 11,
+      "matched_field": "relationship.description",
+      "similarity": 0.994,
+      "report_passages": []
+    },
+    "T1218.011": {
+      "name": "Rundll32",
+      "definition": "Adversaries may abuse rundll32.exe to proxy execution of malicious code.",
+      "retrieval_evidence": "The end goal of the loader is to inject a rogue DLL into \"regsvr32.exe,\" a legitimate Windows binary, to conceal its activity and launch a next-stage payload...",
+      "via": "relationship",
+      "matched_chunk": 10,
+      "matched_field": "relationship.description",
+      "similarity": 0.993,
+      "report_passages": []
+    },
+    "T1588.001": {
+      "name": "Malware",
+      "definition": "Adversaries may buy, steal, or download malware that can be used during targeting. Malicious software can include payloads, droppers, post-compromise tools, backdoors, packers, and C2 protocols.",
+      "retrieval_evidence": "...Breath has been observed making use of a multi-stage loader codenamed RONINGLOADER to deliver a modified variant of a remote access trojan called Gh0st RAT.",
+      "via": "relationship",
+      "matched_chunk": 2,
+      "matched_field": "relationship.description",
+      "similarity": 0.993,
+      "report_passages": []
+    },
+    "T1560.001": {
+      "name": "Archive via Utility",
+      "definition": "Adversaries may use utilities to compress and/or encrypt collected data prior to exfiltration.",
+      "retrieval_evidence": "...demographic of Chinese speakers, but also employs an \"intricate and elusive\" infection chain using intermediary redirection domains to fetch the ZIP archives...",
+      "via": "relationship",
+      "matched_chunk": 15,
+      "matched_field": "relationship.description",
+      "similarity": 0.991,
+      "report_passages": []
+    },
+    "T1007": {
+      "name": "System Service Discovery",
+      "definition": "Adversaries may try to gather information about registered local system services.",
+      "retrieval_evidence": "This involves delivering a DLL and an encrypted file (\"tp.png\"), with the former used to read the contents of the supposed PNG image and extract shellcode...",
+      "via": "relationship",
+      "matched_chunk": 6,
+      "matched_field": "relationship.description",
+      "similarity": 0.989,
+      "report_passages": []
+    },
+    "T1036.004": {
+      "name": "Masquerade Task or Service",
+      "definition": "Adversaries may attempt to manipulate the name of a task or service to make it appear legitimate or benign.",
+      "retrieval_evidence": "...has also been observed using two techniques documented earlier this year by security researcher Zero Salarium that abuse PPL and the Windows Error Reporting...",
+      "via": "relationship",
+      "matched_chunk": 9,
+      "matched_field": "relationship.description",
+      "similarity": 0.985,
+      "report_passages": []
+    },
+    "T1569.002": {
+      "name": "Service Execution",
+      "definition": "Adversaries may abuse the Windows service control manager to execute malicious commands or payloads.",
+      "retrieval_evidence": "...writes the driver to disk and creates a temporary service called \"ollama\" to load the driver, perform process termination, and stop and delete the service.",
+      "via": "relationship",
+      "matched_chunk": 8,
+      "matched_field": "relationship.description",
+      "similarity": 0.981,
+      "report_passages": []
+    },
+    "T1518": {
+      "name": "Software Discovery",
+      "definition": "Adversaries may attempt to get a listing of software and software versions that are installed on a system or in a cloud environment.",
+      "retrieval_evidence": "...the first campaign to the second, the adversary advanced from simple droppers to complex, multi-stage infection chains that misuse legitimate, signed software...",
+      "via": "relationship",
+      "matched_chunk": 14,
+      "matched_field": "relationship.description",
+      "similarity": 0.98,
+      "report_passages": []
+    },
+    "T1036.005": {
+      "name": "Match Legitimate Resource Name or Location",
+      "definition": "Adversaries may match or approximate the name or location of legitimate files, Registry keys, or other resources when naming/placing them.",
+      "retrieval_evidence": "...applications act as a launchpad for two more embedded NSIS installers, one of which (\"letsvpnlatest.exe\") is benign and installs the legitimate software.",
+      "via": "relationship",
+      "matched_chunk": 5,
+      "matched_field": "relationship.description",
+      "similarity": 0.973,
+      "report_passages": []
+    },
+    "T1195.002": {
+      "name": "Compromise Software Supply Chain",
+      "definition": "Adversaries may manipulate application software prior to receipt by a final consumer for the purpose of data or system compromise.",
+      "retrieval_evidence": "...campaign documented by Elastic Security Labs, the malicious NSIS installers for trusted applications act as a launchpad for two more embedded NSIS installers,...",
+      "via": "relationship",
+      "matched_chunk": 5,
+      "matched_field": "relationship.description",
+      "similarity": 0.963,
+      "report_passages": []
+    },
+    "T1027.010": {
+      "name": "Command Obfuscation",
+      "definition": "Adversaries may obfuscate content during command execution to impede detection.",
+      "retrieval_evidence": "Brand Impersonation Campaigns Target Chinese Speakers with Gh0st RAT: The disclosure comes as Palo Alto Networks Unit 42 said it identified two interconnected...",
+      "via": "relationship",
+      "matched_chunk": 12,
+      "matched_field": "relationship.description",
+      "similarity": 0.962,
+      "report_passages": []
+    },
+    "T1518.001": {
+      "name": "Security Software Discovery",
+      "definition": "Adversaries may attempt to get a listing of security software, configurations, defensive tools, and sensors that are installed on a system or in a cloud environment.",
+      "retrieval_evidence": "...privileges by using the runas command and scans a list of running processes for hard-coded antivirus-related solutions, such as Microsoft Defender Antivirus,...",
+      "via": "relationship",
+      "matched_chunk": 6,
+      "matched_field": "relationship.description",
+      "similarity": 0.941,
+      "report_passages": []
+    },
+    "T1218.007": {
+      "name": "Msiexec",
+      "definition": "Adversaries may abuse msiexec.exe to proxy execution of malicious payloads.",
+      "retrieval_evidence": "The MSI installer, in this case, also runs an embedded Visual Basic Script that's responsible for decrypting and launching the final payload by means of DLL...",
+      "via": "relationship",
+      "matched_chunk": 16,
+      "matched_field": "relationship.description",
+      "similarity": 0.898,
+      "report_passages": []
+    },
+    "T1553.002": {
+      "name": "Code Signing",
+      "definition": "Adversaries may create, acquire, or steal code signing materials to sign their malware or tools.",
+      "retrieval_evidence": "\"From the first campaign to the second, the adversary advanced from simple droppers to complex, multi-stage infection chains that misuse legitimate, signed...",
+      "via": "relationship",
+      "matched_chunk": 14,
+      "matched_field": "relationship.description",
+      "similarity": 0.885,
+      "report_passages": []
+    },
+    "T1140": {
+      "name": "Deobfuscate/Decode Files or Information",
+      "definition": "Adversaries may use Obfuscated Files or Information to hide artifacts of an intrusion from analysis.",
+      "retrieval_evidence": "The MSI installer, in this case, also runs an embedded Visual Basic Script that's responsible for decrypting and launching the final payload by means of DLL...",
+      "via": "relationship",
+      "matched_chunk": 16,
+      "matched_field": "relationship.description",
+      "similarity": 0.871,
+      "report_passages": []
+    },
+    "T1102": {
+      "name": "Web Service",
+      "definition": "Adversaries may use an existing, legitimate external Web service as a means for relaying data to/from a compromised system.",
+      "retrieval_evidence": "The campaign, which is primarily aimed at Chinese-speaking users, employs trojanized NSIS installers masquerading as legitimate like Google Chrome and Microsoft...",
+      "via": "relationship",
+      "matched_chunk": 2,
+      "matched_field": "relationship.description",
+      "similarity": 0.838,
+      "report_passages": []
+    },
+    "T1566": {
+      "name": "Phishing",
+      "definition": "Adversaries may send phishing messages to gain access to victim systems. All forms of phishing are electronically delivered social engineering. Phishing can be targeted, known as spearphishing.",
+      "retrieval_evidence": "Dragon Breath, also known as APT-Q-27 and Golden Eye, was previously highlighted by Sophos in May 2023 in connection with a campaign that leveraged a technique...",
+      "via": "relationship",
+      "matched_chunk": 4,
+      "matched_field": "relationship.description",
+      "similarity": 0.711,
+      "report_passages": []
+    }
+  },
+  "raw_supported": 21,
+  "accepted_supported": 14,
+  "batch_stats": {
+    "batch_size": 5,
+    "batch_count": 6,
+    "batches": [
+      {
+        "batch": 1,
+        "candidate_ids": [
+          "T1656",
+          "T1489",
+          "T1583.001",
+          "T1584.001",
+          "T1218.010"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 2,
+        "candidate_ids": [
+          "T1070.001",
+          "T1562.001",
+          "T1057",
+          "T1543.003",
+          "T1027.002"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 3,
+        "candidate_ids": [
+          "T1548.002",
+          "T1574.001",
+          "T1055",
+          "T1112",
+          "T1218.011"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 4,
+        "candidate_ids": [
+          "T1588.001",
+          "T1560.001",
+          "T1007",
+          "T1036.004",
+          "T1569.002"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 5,
+        "candidate_ids": [
+          "T1518",
+          "T1036.005",
+          "T1195.002",
+          "T1027.010",
+          "T1518.001"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 6,
+        "candidate_ids": [
+          "T1218.007",
+          "T1553.002",
+          "T1140",
+          "T1102",
+          "T1566"
+        ],
+        "attempts": 1,
+        "issues": []
+      }
+    ]
+  }
+}

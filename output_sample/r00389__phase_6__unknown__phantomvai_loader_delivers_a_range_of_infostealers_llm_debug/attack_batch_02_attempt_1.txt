@@ -1,0 +1,39 @@
+{
+  "technique_decisions": [
+    {
+      "technique_id": "T1574.001",
+      "evidence": "The text is an encoded DLL.",
+      "shows": "Adversaries may abuse dynamic-link library files (DLLs) in order to achieve persistence, escalate privileges, and evade defenses.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1673",
+      "evidence": "When PhantomVAI Loader is executed, it performs checks to determine whether it is running on a virtual machine,...",
+      "shows": "An adversary may attempt to enumerate running virtual machines (VMs) after gaining access to a host or hypervisor.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1598",
+      "evidence": "The emails contain themes like sales, payments and legal actions to trick the targeted users into opening the malicious attachment.",
+      "shows": "Adversaries may send phishing messages to elicit sensitive information that can be used during targeting.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1204.004",
+      "evidence": "",
+      "shows": "",
+      "supported": false,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1620",
+      "evidence": "The PowerShell script downloads a GIF or other image file that conceals the loader payload.",
+      "shows": "Adversaries may reflectively load code into a process in order to conceal the execution of malicious payloads.",
+      "supported": true,
+      "used_by": ""
+    }
+  ]
+}

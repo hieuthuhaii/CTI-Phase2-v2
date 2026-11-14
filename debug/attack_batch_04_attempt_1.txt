@@ -1,24 +1,39 @@
 {
   "technique_decisions": [
     {
-      "technique_id": "T1543.003",
+      "technique_id": "T1027.002",
+      "evidence": "\"It employs dead code injection and packing techniques to hinder analysis,\" the company said.",
+      "shows": "Adversaries may perform software packing or virtual machine software protection to conceal their code.",
       "supported": true,
-      "used_by": "",
-      "evidence": "It also checks if CrowdStrike's Falcon security tool is installed on the host by querying the antivirus list via Windows Management Instrumentation (WMI)."
+      "used_by": ""
     },
     {
-      "technique_id": "T1059.001",
-      "supported": true,
-      "used_by": "",
-      "evidence": "Execute a remote PowerShell payload in memory."
+      "technique_id": "T1057",
+      "evidence": "\"Once inside, CastleBot runs through a three-stage process: a stager/downloader, a loader and a core backdoor, which requests a set of tasks from its command and control (C2) server.",
+      "shows": "Adversaries may attempt to get information about running processes on a system.",
+      "supported": false,
+      "used_by": ""
     },
     {
-      "technique_id": "T1105",
+      "technique_id": "T1104",
+      "evidence": "\"The C2 panel demonstrates operational capabilities typically associated with malware-as-a-service (MaaS) offerings, suggesting the operators have experience in cybercriminal infrastructure development.\"",
+      "shows": "Adversaries may create multiple stages for command and control that are employed under different conditions or for certain functions.",
       "supported": true,
-      "used_by": "",
-      "evidence": "present within the ZIP file is a renamed legitimate Python interpreter ("  
-    
-    
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1071.001",
+      "evidence": "\"Once inside, CastleBot runs through a three-stage process: a stager/downloader, a loader and a core backdoor, which requests a set of tasks from its command and control (C2) server.",
+      "shows": "Adversaries may communicate using application layer protocols associated with web traffic to avoid detection/network filtering by blending in with existing traffic.",
+      "supported": true,
+      "used_by": ""
+    },
+    {
+      "technique_id": "T1055",
+      "evidence": "\"CastleLoader payloads are distributed as portable executables containing an embedded shellcode, which then invokes the main module of the loader that, in turn, connects to the C2 server in order to fetch and execute the next-stage malware.\"",
+      "shows": "Adversaries may inject code into processes in order to evade process-based defenses as well as possibly elevate privileges.",
+      "supported": true,
+      "used_by": ""
     }
   ]
 }

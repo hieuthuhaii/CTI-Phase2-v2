@@ -1,0 +1,53 @@
+{
+  "valid": false,
+  "repaired": false,
+  "used_llm": false,
+  "llm_attempts": 0,
+  "actions": [],
+  "warnings": [
+    "Deterministic repair was insufficient. LLM repair was not enabled."
+  ],
+  "validation": {
+    "valid": false,
+    "file": null,
+    "allow_custom": true,
+    "schema_valid": true,
+    "integrity_valid": true,
+    "project_rules_valid": true,
+    "stix2_valid": false,
+    "patterns_valid": true,
+    "object_count": 1,
+    "indicator_count": 0,
+    "relationship_count": 0,
+    "errors": [
+      {
+        "layer": "stix2-library",
+        "severity": "error",
+        "message": "InvalidValueError: Invalid value for Bundle 'objects': No values for required properties for Report: (object_refs).",
+        "path": "$",
+        "code": "STIX2_PARSE"
+      }
+    ],
+    "warnings": []
+  },
+  "bundle": {
+    "type": "bundle",
+    "id": "bundle--ea319428-af8b-5a62-aa86-3410f0c91c86",
+    "spec_version": "2.1",
+    "objects": [
+      {
+        "type": "report",
+        "id": "report--f28275e5-8b49-52fd-8544-cbd0b6ad07b4",
+        "spec_version": "2.1",
+        "created": "2026-11-03T20:19:31Z",
+        "modified": "2026-11-03T20:19:31Z",
+        "name": "CrowdStrike Threat Intelligence Maturity Journey",
+        "published": "2026-11-03T20:19:31Z",
+        "report_types": [
+          "threat-report"
+        ],
+        "object_refs": []
+      }
+    ]
+  }
+}

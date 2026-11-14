@@ -1,0 +1,1677 @@
+{
+  "meta_form": {
+    "report_name": "Newly Discovered Signed Rootkit",
+    "malware": [
+      {
+        "name": "FiveSys",
+        "is_family": false
+      },
+      {
+        "name": "signed rootkit",
+        "is_family": false
+      }
+    ],
+    "threat_actors": [
+      "unknown threat actor",
+      "FiveSys"
+    ],
+    "campaigns": [],
+    "iocs": [
+      {
+        "value": "4dpyplftay8g90qb7l.kkvgsytcw4hsn3g0nc5r.xyz",
+        "belongs_to": "",
+        "evidence": "It uses a Domain Generating Algorithm (DGA) algorithm to generate different domains (Figure 16)."
+      },
+      {
+        "value": "nt32vn1-redyf.gj2oydber4xfa6c.com",
+        "belongs_to": "",
+        "evidence": "It connects directly to fallout IPs that are hard coded inside the driver. It connects to the driver on port 80 and creates a TCP socket for communication."
+      },
+      {
+        "value": "ybqjb6.ady4111523.com",
+        "belongs_to": "",
+        "evidence": "It connects directly to fallout IPs that are hard coded inside the driver. It connects to the driver on port 80 and creates a TCP socket for communication."
+      },
+      {
+        "value": "www.68chuanqi.com",
+        "belongs_to": "",
+        "evidence": "Here are some of the monitored domains:"
+      },
+      {
+        "value": "www.ooyy.com",
+        "belongs_to": "",
+        "evidence": "Here are some of the monitored domains:"
+      },
+      {
+        "value": "www.v8cq.com",
+        "belongs_to": "",
+        "evidence": "Here are some of the monitored domains:"
+      },
+      {
+        "value": "www.bairimen.com",
+        "belongs_to": "",
+        "evidence": "Here are some of the monitored domains:"
+      },
+      {
+        "value": "www.980cq.cn",
+        "belongs_to": "",
+        "evidence": "Here are some of the monitored domains:"
+      },
+      {
+        "value": "www.baidu.com",
+        "belongs_to": "",
+        "evidence": "It also excludes the following domains (Figure 42):"
+      },
+      {
+        "value": "e.so.com",
+        "belongs_to": "",
+        "evidence": "It also excludes the following domains (Figure 42):"
+      },
+      {
+        "value": "www.sogou.com",
+        "belongs_to": "",
+        "evidence": "It also excludes the following domains (Figure 42):"
+      },
+      {
+        "value": "Angdao.com.cn",
+        "belongs_to": "",
+        "evidence": "Based on this, we believe that the attacker is optimizing their filter mechanism to reduce noise."
+      },
+      {
+        "value": "www.newsensation.com.cn",
+        "belongs_to": "",
+        "evidence": "Based on this, we believe that the attacker is optimizing their filter mechanism to reduce noise."
+      },
+      {
+        "value": "103.45.162.204",
+        "belongs_to": "",
+        "evidence": "HTTP were now redirected to: 103.45[.]162[.]204:10252;"
+      },
+      {
+        "value": "103.45.162.217",
+        "belongs_to": "",
+        "evidence": "HTTPS were now redirected to: 103.45[.]162[.]217:10252;"
+      }
+    ],
+    "links": [
+      {
+        "source": "unknown threat actor",
+        "relationship": "attributed-to",
+        "target": "FiveSys",
+        "evidence": "Upon analysis, we have discovered that the drivers and the well-known FiveSys rootkit exhibit numerous similarities in terms of functionality, code similarity, infrastructure, and victimology."
+      }
+    ]
+  },
+  "meta_error": "",
+  "decisions": [
+    {
+      "technique_id": "T1059.007",
+      "supported": true,
+      "used_by": "",
+      "evidence": "It uses a Domain Generating Algorithm (DGA) algorithm to generate different domains (Figure 16)."
+    },
+    {
+      "technique_id": "T1562",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Malicious actors will continue to use rootkits to hide malicious code from security tools, impair defenses, and fly under the radar for long periods of time."
+    },
+    {
+      "technique_id": "T1014",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The purpose of the FiveSys rootkit is to monitor and redirect web traffic, but this functionality has evolved and can now be found in the newly signed rootkit,..."
+    },
+    {
+      "technique_id": "T1568.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "It uses a Domain Generating Algorithm (DGA) algorithm to generate different domains (Figure 16)."
+    },
+    {
+      "technique_id": "T1587.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "We will also provide technical details on this newly discovered malware that comes as a standalone kernel driver signed directly by Microsoft, which is an evolving attack vector that has been frequently appearing in today’s malware landscape."
+    },
+    {
+      "technique_id": "T1588.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Both the FiveSys rootkit and the second stage of the signed rootkit are functionality focused on redirecting web browsing traffic to a custom proxy server controlled by the attacker."
+    },
+    {
+      "technique_id": "T1553.004",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Both the FiveSys rootkit and the second stage of the signed rootkit are functionality focused on redirecting web browsing traffic to a custom proxy server controlled by the attacker. Additionally, they both have the capability to install a custom root certificate to redirect HTTPS traffic."
+    },
+    {
+      "technique_id": "T1566.003",
+      "supported": false,
+      "used_by": "",
+      "evidence": "The main objective of this driver is to stop Windows Defender software. It first disables the anti-spyware detection from the registry key “HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows Defender” (Figure 30), disables the “SecurityHealthService” service (Figure 31), and stops antivirus checks (Figure 32)."
+    },
+    {
+      "technique_id": "T1583.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Here are some of the monitored domains: Angdao[.]com[.]cn."
+    },
+    {
+      "technique_id": "T1584.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Here are some of the monitored domains: Angdao[.]com[.]cn."
+    },
+    {
+      "technique_id": "T1592.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Adversaries may gather information about the victim's host software that can be used during targeting."
+    },
+    {
+      "technique_id": "T1204.003",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1583.004",
+      "supported": false,
+      "used_by": "",
+      "evidence": "Then, it periodically connects to the C&C server to get configuration."
+    },
+    {
+      "technique_id": "T1584.004",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Then, it periodically connects to the C&C server to get configuration."
+    },
+    {
+      "technique_id": "T1090",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Proxy plug-in This plug-in is responsible for installing a proxy on the machine and redirecting web browsing traffic to a remote proxy machine."
+    },
+    {
+      "technique_id": "T1012",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Then, the driver disables the User Account Control (UAC) and Secure Desktop mode by editing the registry and initializes Winsock Kernel (WSK) objects for initiating a network activity with the C&C server (Figure 13)."
+    },
+    {
+      "technique_id": "T1543.003",
+      "supported": false,
+      "used_by": "",
+      "evidence": "The first-stage driver connects to C&C sever to download second-stage driver (Figure 25)."
+    },
+    {
+      "technique_id": "T1553.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Malicious actors currently use different approaches to sign their malicious kernel drivers, typically by: abusing Microsoft signing portals (Figure 3)."
+    },
+    {
+      "technique_id": "T1518.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": "The driver first checks if there is another instance on the driver loaded to memory (Figure 9) by trying to open the symbolic name “\\\\.\\ea971b87” (Figure 10)."
+    },
+    {
+      "technique_id": "T1542.003",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Bitdefender then disclosed FiveSys in October 2021, a rootkit that was mainly used to target online gamers with the main goal of credential theft and in-game-purchase hijacking (Figure 4)."
+    },
+    {
+      "technique_id": "T1112",
+      "supported": true,
+      "used_by": "",
+      "evidence": "disables the User Account Control (UAC) and Secure Desktop mode by editing the registry and initializes Winsock Kernel (WSK) objects for initiating a network..."
+    },
+    {
+      "technique_id": "T1562.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "disables the anti-spyware detection from the registry key “HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows Defender” (Figure 30)"
+    },
+    {
+      "technique_id": "T1027",
+      "supported": true,
+      "used_by": "",
+      "evidence": "We observed a pattern of having some samples obfuscated with VMProtect and newer samples with more functionality signed later without any obfuscation, which..."
+    },
+    {
+      "technique_id": "T1070.004",
+      "supported": true,
+      "used_by": "",
+      "evidence": "After that, it deletes the file “C:\\WINDOWS\\System32\\drivers\\687ae09e.sys” from the disk (Figure 29)."
+    },
+    {
+      "technique_id": "T1569.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1518",
+      "supported": false,
+      "used_by": "",
+      "evidence": "Adversaries may attempt to get a listing of software and software versions that are installed on a system or in a cloud environment."
+    },
+    {
+      "technique_id": "T1562.006",
+      "supported": true,
+      "used_by": "",
+      "evidence": "shares numerous functions that are identical to those found in FiveSys, such as hooking the file system functions, and the pre-create mini-filter function..."
+    },
+    {
+      "technique_id": "T1652",
+      "supported": false,
+      "used_by": "",
+      "evidence": "Adversaries may attempt to enumerate local device drivers on a victim host."
+    },
+    {
+      "technique_id": "T1068",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Malicious actors who are actively seeking high-privilege access to Windows operating systems use techniques that attempt to combat the increased..."
+    },
+    {
+      "technique_id": "T1106",
+      "supported": false,
+      "used_by": "",
+      "evidence": "Adversaries may interact with the native OS application programming interface (API) to execute behaviors."
+    },
+    {
+      "technique_id": "T1543.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The shutdown routine will read itself from registry, write itself back to disk, and creates a service that starts the next time the system reboots."
+    },
+    {
+      "technique_id": "T1548.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Then, the driver disables the User Account Control (UAC) and Secure Desktop mode by editing the registry and initializes Winsock Kernel (WSK) objects for initiating a network activity with the C&C server (Figure 13)."
+    },
+    {
+      "technique_id": "T1057",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Then, the driver checks whether the binary compilation is a debug build or a release, as shown in Figure 12."
+    },
+    {
+      "technique_id": "T1529",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The shutdown routine will read itself from registry, write itself back to disk, and creates a service that starts the next time the system reboots."
+    },
+    {
+      "technique_id": "T1489",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1680",
+      "supported": true,
+      "used_by": "",
+      "evidence": "If the URL is one of the domains that is being monitored, it will redirect the traffic to the following addresses: HTTP will be redirected to..."
+    },
+    {
+      "technique_id": "T1497.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Using leaked and stolen certificates."
+    },
+    {
+      "technique_id": "T1071.001",
+      "supported": false,
+      "used_by": "",
+      "evidence": "It initiates all the communication from the kernel space using WSK, a kernel-mode Network Programming Interface (NPI)."
+    },
+    {
+      "technique_id": "T1588.004",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Using leaked and stolen certificates."
+    },
+    {
+      "technique_id": "T1059.003",
+      "supported": true,
+      "used_by": "",
+      "evidence": "start is “C:\\\\Users\\\\Administrator\\\\Desktop\\\\111111111.exe,” which indicates that these plug-ins are customized, and the threat actor is actively developing new..."
+    },
+    {
+      "technique_id": "T1059.002",
+      "supported": false,
+      "used_by": "",
+      "evidence": "It uses a Domain Generating Algorithm (DGA) algorithm to generate different domains (Figure 16)."
+    },
+    {
+      "technique_id": "T1087.002",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Here are some of the monitored domains: Angdao[.]com[.]cn."
+    },
+    {
+      "technique_id": "T1588.003",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Using leaked and stolen certificates."
+    },
+    {
+      "technique_id": "T1485",
+      "supported": true,
+      "used_by": "",
+      "evidence": "It deletes the file “C:\\Users\\Administrator\\Desktop\\111111111.exe” from the disk (Figure 37)."
+    },
+    {
+      "technique_id": "T1059.004",
+      "supported": false,
+      "used_by": "",
+      "evidence": ""
+    },
+    {
+      "technique_id": "T1036",
+      "supported": true,
+      "used_by": "",
+      "evidence": "It decodes and decrypts the received data (Figure 20)."
+    },
+    {
+      "technique_id": "T1047",
+      "supported": true,
+      "used_by": "",
+      "evidence": "With WSK, kernel-mode software modules can perform network I/O operations using the same socket programming concepts that are supported by user-mode Winsock2 (Figure 15)."
+    },
+    {
+      "technique_id": "T1140",
+      "supported": true,
+      "used_by": "",
+      "evidence": "It decodes and decrypts the received data (Figure 20)."
+    },
+    {
+      "technique_id": "T1027.001",
+      "supported": true,
+      "used_by": "",
+      "evidence": "Only Chinese systems have reported instances of FiveSys infections, just like the newly discovered drivers that our sensors have detected exclusively within... (Figure 44)."
+    },
+    {
+      "technique_id": "T1105",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The first stage alongside the second stage (the plug-in downloaded from the C&C server) work together as part of the attackers’ self-protection and persistence... (Figure 25)."
+    },
+    {
+      "technique_id": "T1036.008",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The newly signed rootkit shares numerous functions that are identical to those found in FiveSys, such as hooking the file system functions, and the pre-create mini-filter function (Figure 44)."
+    },
+    {
+      "technique_id": "T1614",
+      "supported": true,
+      "used_by": "",
+      "evidence": "It uses a Domain Generating Algorithm (DGA) algorithm to generate different domains (Figure 16). If it fails to resolve an address, it connects directly to fallout IPs that are hard coded inside the driver. It connects to the driver on port 80 and creates a TCP socket for communication."
+    },
+    {
+      "technique_id": "T1547.006",
+      "supported": true,
+      "used_by": "",
+      "evidence": "The driver first checks if there is another instance on the driver loaded to memory (Figure 9) by trying to open the symbolic name “\\\\.\\ea971b87”, which is created by the driver during initialization."
+    }
+  ],
+  "validated": {
+    "report_name": "Newly Discovered Signed Rootkit",
+    "malware": [
+      {
+        "name": "FiveSys",
+        "is_family": false
+      },
+      {
+        "name": "signed rootkit",
+        "is_family": false
+      }
+    ],
+    "threat_actors": [
+      {
+        "name": "unknown threat actor"
+      }
+    ],
+    "campaigns": [],
+    "iocs": [
+      {
+        "path": "domain-name:value",
+        "value": "4dpyplftay8g90qb7l.kkvgsytcw4hsn3g0nc5r.xyz",
+        "belongs_to": "",
+        "evidence": "It first edits the Windows proxy configuration “hxxp[:]//4dpyplftay8g90qb7l.kkvgsytcw4hsn3g0nc5r[.]xyz:17654/api/pac/PacReback?key=10252”."
+      },
+      {
+        "path": "domain-name:value",
+        "value": "nt32vn1-redyf.gj2oydber4xfa6c.com",
+        "belongs_to": "",
+        "evidence": "- HTTP will be redirected to “nt32vn1-redyf[.]gj2oydber4xfa6c[.]com[:]10385”"
+      },
+      {
+        "path": "domain-name:value",
+        "value": "ybqjb6.ady4111523.com",
+        "belongs_to": "",
+        "evidence": "- HTTPS will be redirected to “ybqjb6[.]ady4111523[.]com[:]10385”"
+      },
+      {
+        "path": "domain-name:value",
+        "value": "www.68chuanqi.com",
+        "belongs_to": "",
+        "evidence": "- www[.]68chuanqi[.]com"
+      },
+      {
+        "path": "domain-name:value",
+        "value": "www.ooyy.com",
+        "belongs_to": "",
+        "evidence": "- www[.]ooyy[.]com"
+      },
+      {
+        "path": "domain-name:value",
+        "value": "www.v8cq.com",
+        "belongs_to": "",
+        "evidence": "- www[.]v8cq[.]com"
+      },
+      {
+        "path": "domain-name:value",
+        "value": "www.bairimen.com",
+        "belongs_to": "",
+        "evidence": "- www[.]bairimen[.]com"
+      },
+      {
+        "path": "domain-name:value",
+        "value": "www.980cq.cn",
+        "belongs_to": "",
+        "evidence": "- www[.]980cq[.]cn"
+      },
+      {
+        "path": "domain-name:value",
+        "value": "www.baidu.com",
+        "belongs_to": "",
+        "evidence": "- www[.]baidu[.]com"
+      },
+      {
+        "path": "domain-name:value",
+        "value": "e.so.com",
+        "belongs_to": "",
+        "evidence": "- e[.]so[.]com"
+      },
+      {
+        "path": "domain-name:value",
+        "value": "www.sogou.com",
+        "belongs_to": "",
+        "evidence": "- www[.]sogou[.]com"
+      },
+      {
+        "path": "domain-name:value",
+        "value": "Angdao.com.cn",
+        "belongs_to": "",
+        "evidence": "- Angdao[.]com[.]cn"
+      },
+      {
+        "path": "domain-name:value",
+        "value": "www.newsensation.com.cn",
+        "belongs_to": "",
+        "evidence": "- www[.]newsensation.com[.]cn"
+      },
+      {
+        "path": "ipv4-addr:value",
+        "value": "103.45.162.204",
+        "belongs_to": "",
+        "evidence": "HTTP were now redirected to: 103.45[.]162[.]204:10252;"
+      },
+      {
+        "path": "ipv4-addr:value",
+        "value": "103.45.162.217",
+        "belongs_to": "",
+        "evidence": "HTTPS were now redirected to: 103.45[.]162[.]217:10252;"
+      }
+    ],
+    "links": [],
+    "techniques": [
+      {
+        "technique_id": "T1562",
+        "name": "Impair Defenses",
+        "used_by": "",
+        "evidence": "rootkits to hide malicious code from security tools, impair defenses, and fly under the radar for long periods of time.",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1014",
+        "name": "Rootkit",
+        "used_by": "",
+        "evidence": "monitor and redirect web traffic, but this functionality has evolved and can now be found in the newly signed rootkit,...",
+        "evidence_status": "model_window",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1568.002",
+        "name": "Domain Generation Algorithms",
+        "used_by": "",
+        "evidence": "It uses a Domain Generating Algorithm (DGA) algorithm to generate different domains (Figure 16).",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1553.004",
+        "name": "Install Root Certificate",
+        "used_by": "",
+        "evidence": "server controlled by the attacker. Additionally, they both have the capability to install a custom root certificate to redirect HTTPS",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1090",
+        "name": "Proxy",
+        "used_by": "",
+        "evidence": "plug-in This plug-in is responsible for installing a proxy on the machine and redirecting web browsing traffic to a remote",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1012",
+        "name": "Query Registry",
+        "used_by": "",
+        "evidence": "Then, the driver disables the User Account Control (UAC) and Secure Desktop mode by editing the registry and initializes Winsock",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1553.002",
+        "name": "Code Signing",
+        "used_by": "",
+        "evidence": "Abusing Microsoft signing portals",
+        "evidence_status": "list_item",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1112",
+        "name": "Modify Registry",
+        "used_by": "",
+        "evidence": "disables the User Account Control (UAC) and Secure Desktop mode by editing the registry and initializes Winsock Kernel (WSK) objects",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1562.001",
+        "name": "Disable or Modify Tools",
+        "used_by": "",
+        "evidence": "disables the anti-spyware detection from the registry key",
+        "evidence_status": "model_window",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1027",
+        "name": "Obfuscated Files or Information",
+        "used_by": "",
+        "evidence": "We observed a pattern of having some samples obfuscated with VMProtect and newer samples with more functionality signed later without",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1070.004",
+        "name": "File Deletion",
+        "used_by": "",
+        "evidence": "After that, it deletes the file “C:\\WINDOWS\\System32\\drivers\\687ae09e.sys” from the disk (Figure 29).",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1562.006",
+        "name": "Indicator Blocking",
+        "used_by": "",
+        "evidence": "functions that are identical to those found in FiveSys, such as hooking the file system functions, and the pre-create mini-filter",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1068",
+        "name": "Exploitation for Privilege Escalation",
+        "used_by": "",
+        "evidence": "Malicious actors who are actively seeking high-privilege access to Windows operating systems use techniques that attempt to combat the increased...",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1548.002",
+        "name": "Bypass User Account Control",
+        "used_by": "",
+        "evidence": "driver disables the User Account Control (UAC) and Secure Desktop mode by editing the registry and initializes Winsock Kernel (WSK)",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1057",
+        "name": "Process Discovery",
+        "used_by": "",
+        "evidence": "Then, the driver checks whether the binary compilation is a debug build or a release, as shown in Figure 12.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1529",
+        "name": "System Shutdown/Reboot",
+        "used_by": "",
+        "evidence": "shutdown routine will read itself from registry, write itself back to disk, and creates a service that starts the next",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1680",
+        "name": "Local Storage Discovery",
+        "used_by": "",
+        "evidence": "If the URL is one of the domains that is being monitored, it will redirect the traffic to the following",
+        "evidence_status": "model_window",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1588.004",
+        "name": "Digital Certificates",
+        "used_by": "",
+        "evidence": "Using leaked and stolen certificates.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1087.002",
+        "name": "Domain Account",
+        "used_by": "",
+        "evidence": "www[.]68chuanqi[.]com",
+        "evidence_status": "list_item",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1588.003",
+        "name": "Code Signing Certificates",
+        "used_by": "",
+        "evidence": "Using leaked and stolen certificates.",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1036",
+        "name": "Masquerading",
+        "used_by": "",
+        "evidence": "It decodes and decrypts the received data (Figure 20).",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1047",
+        "name": "Windows Management Instrumentation",
+        "used_by": "",
+        "evidence": "WSK, kernel-mode software modules can perform network I/O operations using the same socket programming concepts that are supported by user-mode",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1140",
+        "name": "Deobfuscate/Decode Files or Information",
+        "used_by": "",
+        "evidence": "It decodes and decrypts the received data (Figure 20).",
+        "evidence_status": "model",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1027.001",
+        "name": "Binary Padding",
+        "used_by": "",
+        "evidence": "Only Chinese systems have reported instances of FiveSys infections, just like the newly discovered drivers that our sensors have detected",
+        "evidence_status": "model_window",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1105",
+        "name": "Ingress Tool Transfer",
+        "used_by": "",
+        "evidence": "stage alongside the second stage (the plug-in downloaded from the C&C server) work together as part of the attackers’ self-protection",
+        "evidence_status": "model_window",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1036.008",
+        "name": "Masquerade File Type",
+        "used_by": "",
+        "evidence": "The newly signed rootkit shares numerous functions that are identical to those found in FiveSys, such as hooking the file",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      },
+      {
+        "technique_id": "T1614",
+        "name": "System Location Discovery",
+        "used_by": "",
+        "evidence": "It uses a Domain Generating Algorithm (DGA) algorithm to generate different domains (Figure 16). If it fails to resolve an",
+        "evidence_status": "model_trimmed",
+        "attribution": "none"
+      }
+    ],
+    "source": {},
+    "dates": {
+      "published": "2023-05-31T00:00:00Z",
+      "published_source": "latest-date-in-text",
+      "observed": "2023-01-06T00:00:00Z"
+    }
+  },
+  "rejections": [
+    {
+      "kind": "links",
+      "item": "{\"source\": \"unknown threat actor\", \"relationship\": \"attributed-to\", \"target\": \"FiveSys\", \"evidence\": \"Upon analysis, we have discovered that the drivers and the well-known FiveSys rootkit exhibit nume",
+      "reason": "'attributed-to' not allowed for threat-actor -> malware"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1059.007\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"It uses a Domain Generating Algorithm (DGA) algorithm to generate different domains (Figure 16).\"}",
+      "reason": "evidence does not contain the literal utility/interpreter required by T1059.007 (JavaScript)"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1587.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"We will also provide technical details on this newly discovered malware that comes as a standalone kernel driver signed directly by Microsoft, ",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1588.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"Both the FiveSys rootkit and the second stage of the signed rootkit are functionality focused on redirecting web browsing traffic to a custom p",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1583.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"Here are some of the monitored domains: Angdao[.]com[.]cn.\"}",
+      "reason": "evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1584.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"Here are some of the monitored domains: Angdao[.]com[.]cn.\"}",
+      "reason": "evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1592.002\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"Adversaries may gather information about the victim's host software that can be used during targeting.\"}",
+      "reason": "evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1584.004\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"Then, it periodically connects to the C&C server to get configuration.\"}",
+      "reason": "T1584 requires compromise/control of third-party infrastructure; compromised accounts or uploaded videos alone are insufficient"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1542.003\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"Bitdefender then disclosed FiveSys in October 2021, a rootkit that was mainly used to target online gamers with the main goal of credential the",
+      "reason": "long/non-verbatim model evidence could not be canonicalized to a grounded <=20-word passage; candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1543.002\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"The shutdown routine will read itself from registry, write itself back to disk, and creates a service that starts the next time the system rebo",
+      "reason": "T1543.002 applies only to Linux; the report only describes Windows"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1497.001\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"Using leaked and stolen certificates.\"}",
+      "reason": "evidence does not contain the literal utility/interpreter required by T1497.001 (System Checks)"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1059.003\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"start is “C:\\\\\\\\Users\\\\\\\\Administrator\\\\\\\\Desktop\\\\\\\\111111111.exe,” which indicates that these plug-ins are customized, and the threat actor i",
+      "reason": "T1059.003 (Windows Command Shell) requires evidence naming its defining mechanism"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1485\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"It deletes the file “C:\\\\Users\\\\Administrator\\\\Desktop\\\\111111111.exe” from the disk (Figure 37).\"}",
+      "reason": "evidence is not a verbatim report passage and candidate retrieval_evidence was absent, truncated, non-verbatim, or failed technique guards"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1547.006\", \"supported\": true, \"used_by\": \"\", \"evidence\": \"The driver first checks if there is another instance on the driver loaded to memory (Figure 9) by trying to open the symbolic name “\\\\\\\\.\\\\ea97",
+      "reason": "T1547.006 applies only to Linux, macOS; the report only describes Windows"
+    }
+  ],
+  "adjustments": [
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"4dpyplftay8g90qb7l.kkvgsytcw4hsn3g0nc5r.xyz\", \"belongs_to\": \"\", \"evidence\": \"It uses a Domain Generating Algorithm (DGA) algorithm to generate different domains (Figure 16).\"}",
+      "action": "IOC kept; evidence normalized from report"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"nt32vn1-redyf.gj2oydber4xfa6c.com\", \"belongs_to\": \"\", \"evidence\": \"It connects directly to fallout IPs that are hard coded inside the driver. It connects to the driver on port 80 and create",
+      "action": "IOC kept; evidence normalized from report"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"ybqjb6.ady4111523.com\", \"belongs_to\": \"\", \"evidence\": \"It connects directly to fallout IPs that are hard coded inside the driver. It connects to the driver on port 80 and creates a TCP sock",
+      "action": "IOC kept; evidence normalized from report"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"www.68chuanqi.com\", \"belongs_to\": \"\", \"evidence\": \"Here are some of the monitored domains:\"}",
+      "action": "IOC kept; evidence normalized from report"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"www.ooyy.com\", \"belongs_to\": \"\", \"evidence\": \"Here are some of the monitored domains:\"}",
+      "action": "IOC kept; evidence normalized from report"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"www.v8cq.com\", \"belongs_to\": \"\", \"evidence\": \"Here are some of the monitored domains:\"}",
+      "action": "IOC kept; evidence normalized from report"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"www.bairimen.com\", \"belongs_to\": \"\", \"evidence\": \"Here are some of the monitored domains:\"}",
+      "action": "IOC kept; evidence normalized from report"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"www.980cq.cn\", \"belongs_to\": \"\", \"evidence\": \"Here are some of the monitored domains:\"}",
+      "action": "IOC kept; evidence normalized from report"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"www.baidu.com\", \"belongs_to\": \"\", \"evidence\": \"It also excludes the following domains (Figure 42):\"}",
+      "action": "IOC kept; evidence normalized from report"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"e.so.com\", \"belongs_to\": \"\", \"evidence\": \"It also excludes the following domains (Figure 42):\"}",
+      "action": "IOC kept; evidence normalized from report"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"www.sogou.com\", \"belongs_to\": \"\", \"evidence\": \"It also excludes the following domains (Figure 42):\"}",
+      "action": "IOC kept; evidence normalized from report"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"Angdao.com.cn\", \"belongs_to\": \"\", \"evidence\": \"Based on this, we believe that the attacker is optimizing their filter mechanism to reduce noise.\"}",
+      "action": "IOC kept; evidence normalized from report"
+    },
+    {
+      "kind": "iocs",
+      "item": "{\"value\": \"www.newsensation.com.cn\", \"belongs_to\": \"\", \"evidence\": \"Based on this, we believe that the attacker is optimizing their filter mechanism to reduce noise.\"}",
+      "action": "IOC kept; evidence normalized from report"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1562\", \"original_evidence_words\": 26}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1014\", \"model_evidence\": \"The purpose of the FiveSys rootkit is to monitor and redirect web traffic, but this functionality has evolved and can now be found in the newly signed rootkit,...\"}",
+      "action": "technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1553.004\", \"original_evidence_words\": 45}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1090\", \"original_evidence_words\": 23}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1012\", \"original_evidence_words\": 34}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1553.002\", \"model_evidence\": \"Malicious actors currently use different approaches to sign their malicious kernel drivers, typically by: abusing Microsoft signing portals (Figure 3).\"}",
+      "action": "technique kept; model evidence introduces a list -> the list item showing the technique is used as evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1112\", \"original_evidence_words\": 24}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1562.001\", \"model_evidence\": \"disables the anti-spyware detection from the registry key “HKEY_LOCAL_MACHINE\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows Defender” (Figure 30)\"}",
+      "action": "technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1027\", \"original_evidence_words\": 23}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1562.006\", \"original_evidence_words\": 23}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1543.002\", \"original_evidence_words\": 25}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1548.002\", \"original_evidence_words\": 34}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1529\", \"original_evidence_words\": 25}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1680\", \"model_evidence\": \"If the URL is one of the domains that is being monitored, it will redirect the traffic to the following addresses: HTTP will be redirected to...\"}",
+      "action": "technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1087.002\", \"model_evidence\": \"Here are some of the monitored domains: Angdao[.]com[.]cn.\"}",
+      "action": "technique kept; model evidence introduces a list -> the list item showing the technique is used as evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1047\", \"original_evidence_words\": 24}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1027.001\", \"model_evidence\": \"Only Chinese systems have reported instances of FiveSys infections, just like the newly discovered drivers that our sensors have detected exclusively within... (Figure 44).\"}",
+      "action": "technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1105\", \"model_evidence\": \"The first stage alongside the second stage (the plug-in downloaded from the C&C server) work together as part of the attackers’ self-protection and persistence... (Figure 25).\"}",
+      "action": "technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1036.008\", \"original_evidence_words\": 29}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1614\", \"original_evidence_words\": 49}",
+      "action": "technique kept; evidence shortened to a <=20-word contiguous verbatim span from the model-provided report evidence"
+    },
+    {
+      "kind": "technique_decisions",
+      "item": "{\"technique_id\": \"T1547.006\", \"model_evidence\": \"The driver first checks if there is another instance on the driver loaded to memory (Figure 9) by trying to open the symbolic name “\\\\\\\\.\\\\ea971b87”, which is created by the driver during initialization.\"}",
+      "action": "technique kept; model evidence was not verbatim as a whole -> its longest verbatim contiguous window is used"
+    }
+  ],
+  "candidates": 53,
+  "candidate_details": {
+    "T1059.007": {
+      "name": "JavaScript",
+      "definition": "Adversaries may abuse various implementations of JavaScript for execution.",
+      "retrieval_evidence": ".edu/.",
+      "via": "both",
+      "matched_chunk": 50,
+      "matched_field": "name",
+      "similarity": 0.999,
+      "report_passages": []
+    },
+    "T1562": {
+      "name": "Impair Defenses",
+      "definition": "Adversaries may maliciously modify components of a victim environment in order to hinder or disable defensive mechanisms.",
+      "retrieval_evidence": "Malicious actors will continue to use rootkits to hide malicious code from security tools, impair defenses, and fly under the radar for long periods of time.",
+      "via": "direct",
+      "matched_chunk": 61,
+      "matched_field": "name",
+      "similarity": 0.998,
+      "report_passages": []
+    },
+    "T1014": {
+      "name": "Rootkit",
+      "definition": "Adversaries may use rootkits to hide the presence of programs, files, network connections, services, drivers, and other system components.",
+      "retrieval_evidence": "...purpose of the FiveSys rootkit is to monitor and redirect web traffic, but this functionality has evolved and can now be found in the newly signed rootkit,...",
+      "via": "both",
+      "matched_chunk": 58,
+      "matched_field": "name",
+      "similarity": 0.996,
+      "report_passages": []
+    },
+    "T1568.002": {
+      "name": "Domain Generation Algorithms",
+      "definition": "Adversaries may make use of Domain Generation Algorithms (DGAs) to dynamically identify a destination domain for command and control traffic rather than relying on a list of static IP addresses or...",
+      "retrieval_evidence": "It uses a Domain Generating Algorithm (DGA) algorithm to generate different domains (Figure 16).",
+      "via": "direct",
+      "matched_chunk": 21,
+      "matched_field": "description",
+      "similarity": 0.995,
+      "report_passages": []
+    },
+    "T1587.001": {
+      "name": "Malware",
+      "definition": "Adversaries may develop malware and malware components that can be used during targeting.",
+      "retrieval_evidence": "We will also provide technical details on this newly discovered malware that comes as a standalone kernel driver signed directly by Microsoft, which is an...",
+      "via": "both",
+      "matched_chunk": 8,
+      "matched_field": "name",
+      "similarity": 0.979,
+      "report_passages": []
+    },
+    "T1588.001": {
+      "name": "Malware",
+      "definition": "Adversaries may buy, steal, or download malware that can be used during targeting. Malicious software can include payloads, droppers, post-compromise tools, backdoors, packers, and C2 protocols.",
+      "retrieval_evidence": "We will also provide technical details on this newly discovered malware that comes as a standalone kernel driver signed directly by Microsoft, which is an...",
+      "via": "both",
+      "matched_chunk": 8,
+      "matched_field": "name",
+      "similarity": 0.979,
+      "report_passages": []
+    },
+    "T1553.004": {
+      "name": "Install Root Certificate",
+      "definition": "Adversaries may install a root certificate on a compromised system to avoid warnings when connecting to adversary controlled web servers.",
+      "retrieval_evidence": "Additionally, they both have the capability to install a custom root certificate to redirect HTTPS traffic.",
+      "via": "direct",
+      "matched_chunk": 57,
+      "matched_field": "name",
+      "similarity": 0.934,
+      "report_passages": []
+    },
+    "T1566.003": {
+      "name": "Spearphishing via Service",
+      "definition": "Adversaries may send spearphishing messages via third-party services in an attempt to gain access to victim systems. Spearphishing via service is a specific variant of spearphishing.",
+      "retrieval_evidence": "Using underground services.",
+      "via": "direct",
+      "matched_chunk": 7,
+      "matched_field": "name",
+      "similarity": 0.834,
+      "report_passages": []
+    },
+    "T1583.001": {
+      "name": "Domains",
+      "definition": "Adversaries may acquire domains that can be used during targeting. Domain names are the human readable names used to represent one or more IP addresses.",
+      "retrieval_evidence": "Here are some of the monitored domains: Angdao[.]com[.]cn.",
+      "via": "direct",
+      "matched_chunk": 54,
+      "matched_field": "name",
+      "similarity": 0.833,
+      "report_passages": []
+    },
+    "T1584.001": {
+      "name": "Domains",
+      "definition": "Adversaries may hijack domains and/or subdomains that can be used during targeting.",
+      "retrieval_evidence": "Here are some of the monitored domains: Angdao[.]com[.]cn.",
+      "via": "direct",
+      "matched_chunk": 54,
+      "matched_field": "name",
+      "similarity": 0.833,
+      "report_passages": []
+    },
+    "T1592.002": {
+      "name": "Software",
+      "definition": "Adversaries may gather information about the victim's host software that can be used during targeting.",
+      "retrieval_evidence": ".edu/.",
+      "via": "direct",
+      "matched_chunk": 50,
+      "matched_field": "name",
+      "similarity": 0.818,
+      "report_passages": []
+    },
+    "T1204.003": {
+      "name": "Malicious Image",
+      "definition": "Adversaries may rely on a user running a malicious image to facilitate execution.",
+      "retrieval_evidence": ".css.",
+      "via": "direct",
+      "matched_chunk": 51,
+      "matched_field": "name",
+      "similarity": 0.562,
+      "report_passages": []
+    },
+    "T1583.004": {
+      "name": "Server",
+      "definition": "Adversaries may buy, lease, rent, or obtain physical servers that can be used during targeting. Use of servers allows an adversary to stage, launch, and execute an operation.",
+      "retrieval_evidence": "Then, it periodically connects to the C&C server to get configuration.",
+      "via": "direct",
+      "matched_chunk": 22,
+      "matched_field": "name",
+      "similarity": 0.547,
+      "report_passages": []
+    },
+    "T1584.004": {
+      "name": "Server",
+      "definition": "Adversaries may compromise third-party servers that can be used during targeting. Use of servers allows an adversary to stage, launch, and execute an operation.",
+      "retrieval_evidence": "Then, it periodically connects to the C&C server to get configuration.",
+      "via": "direct",
+      "matched_chunk": 22,
+      "matched_field": "name",
+      "similarity": 0.547,
+      "report_passages": []
+    },
+    "T1090": {
+      "name": "Proxy",
+      "definition": "Adversaries may use a connection proxy to direct network traffic between systems or act as an intermediary for network communications to a command and control server to avoid direct connections to...",
+      "retrieval_evidence": "Proxy plug-in This plug-in is responsible for installing a proxy on the machine and redirecting web browsing traffic to a remote proxy machine.",
+      "via": "relationship",
+      "matched_chunk": 37,
+      "matched_field": "relationship.description",
+      "similarity": 0.997,
+      "report_passages": []
+    },
+    "T1012": {
+      "name": "Query Registry",
+      "definition": "Adversaries may interact with the Windows Registry to gather information about the system, configuration, and installed software.",
+      "retrieval_evidence": "It also checks the registry key “\\Registry\\Machine\\Software\\PtMyMem” if it presents, then it iterates on all its subkeys and decodes the data, writing it to the...",
+      "via": "relationship",
+      "matched_chunk": 29,
+      "matched_field": "relationship.description",
+      "similarity": 0.996,
+      "report_passages": []
+    },
+    "T1543.003": {
+      "name": "Windows Service",
+      "definition": "Adversaries may create or modify Windows services to repeatedly execute malicious payloads as part of persistence.",
+      "retrieval_evidence": "Conclusion: Malicious actors who are actively seeking high-privilege access to Windows operating systems use techniques that attempt to combat the increased...",
+      "via": "relationship",
+      "matched_chunk": 60,
+      "matched_field": "relationship.description",
+      "similarity": 0.996,
+      "report_passages": []
+    },
+    "T1553.002": {
+      "name": "Code Signing",
+      "definition": "Adversaries may create, acquire, or steal code signing materials to sign their malware or tools.",
+      "retrieval_evidence": "Back then, the volume of signed drivers with at least one detection was much smaller, also the threat actor did not favor it because of the higher development...",
+      "via": "relationship",
+      "matched_chunk": 11,
+      "matched_field": "relationship.description",
+      "similarity": 0.994,
+      "report_passages": []
+    },
+    "T1518.001": {
+      "name": "Security Software Discovery",
+      "definition": "Adversaries may attempt to get a listing of security software, configurations, defensive tools, and sensors that are installed on a system or in a cloud environment.",
+      "retrieval_evidence": "Their signed driver’s signature being revoked or otherwise.",
+      "via": "relationship",
+      "matched_chunk": 13,
+      "matched_field": "relationship.description",
+      "similarity": 0.994,
+      "report_passages": []
+    },
+    "T1542.003": {
+      "name": "Bootkit",
+      "definition": "Adversaries may use bootkits to persist on systems.",
+      "retrieval_evidence": "Bitdefender then disclosed FiveSys in October 2021, a rootkit that was mainly used to target online gamers with the main goal of credential theft and...",
+      "via": "relationship",
+      "matched_chunk": 10,
+      "matched_field": "relationship.description",
+      "similarity": 0.993,
+      "report_passages": []
+    },
+    "T1112": {
+      "name": "Modify Registry",
+      "definition": "Adversaries may interact with the Windows Registry as part of a variety of other techniques to aid in defense evasion, persistence, and execution.",
+      "retrieval_evidence": "...disables the User Account Control (UAC) and Secure Desktop mode by editing the registry and initializes Winsock Kernel (WSK) objects for initiating a network...",
+      "via": "relationship",
+      "matched_chunk": 19,
+      "matched_field": "relationship.description",
+      "similarity": 0.992,
+      "report_passages": []
+    },
+    "T1562.001": {
+      "name": "Disable or Modify Tools",
+      "definition": "Adversaries may modify and/or disable security tools to avoid possible detection of their malware/tools and activities.",
+      "retrieval_evidence": "It first disables the anti-spyware detection from the registry key “HKEY_LOCAL_MACHINE\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows Defender” (Figure 30), disables...",
+      "via": "relationship",
+      "matched_chunk": 35,
+      "matched_field": "relationship.description",
+      "similarity": 0.992,
+      "report_passages": []
+    },
+    "T1027": {
+      "name": "Obfuscated Files or Information",
+      "definition": "Adversaries may attempt to make an executable or file difficult to discover or analyze by encrypting, encoding, or otherwise obfuscating its contents on the system or in transit.",
+      "retrieval_evidence": "We observed a pattern of having some samples obfuscated with VMProtect and newer samples with more functionality signed later without any obfuscation, which...",
+      "via": "relationship",
+      "matched_chunk": 15,
+      "matched_field": "relationship.description",
+      "similarity": 0.99,
+      "report_passages": []
+    },
+    "T1070.004": {
+      "name": "File Deletion",
+      "definition": "Adversaries may delete files left behind by the actions of their intrusion activity.",
+      "retrieval_evidence": "After that, it deletes the file “C:\\WINDOWS\\System32\\drivers\\687ae09e.sys” from the disk (Figure 29).",
+      "via": "relationship",
+      "matched_chunk": 28,
+      "matched_field": "relationship.description",
+      "similarity": 0.987,
+      "report_passages": []
+    },
+    "T1569.002": {
+      "name": "Service Execution",
+      "definition": "Adversaries may abuse the Windows service control manager to execute malicious commands or payloads.",
+      "retrieval_evidence": "Their malware seems to have passed through the Windows Hardware Quality Labs (WHQL) process for getting a valid signature.",
+      "via": "relationship",
+      "matched_chunk": 2,
+      "matched_field": "relationship.description",
+      "similarity": 0.982,
+      "report_passages": []
+    },
+    "T1518": {
+      "name": "Software Discovery",
+      "definition": "Adversaries may attempt to get a listing of software and software versions that are installed on a system or in a cloud environment.",
+      "retrieval_evidence": "In one of our recent threat hunting investigations, we came across an interesting new threat activity cluster that we initially thought was a false positive...",
+      "via": "relationship",
+      "matched_chunk": 1,
+      "matched_field": "relationship.description",
+      "similarity": 0.981,
+      "report_passages": []
+    },
+    "T1562.006": {
+      "name": "Indicator Blocking",
+      "definition": "An adversary may attempt to block indicators or events typically captured by sensors from being gathered and analyzed.",
+      "retrieval_evidence": "...shares numerous functions that are identical to those found in FiveSys, such as hooking the file system functions, and the pre-create mini-filter function...",
+      "via": "relationship",
+      "matched_chunk": 58,
+      "matched_field": "relationship.description",
+      "similarity": 0.977,
+      "report_passages": []
+    },
+    "T1652": {
+      "name": "Device Driver Discovery",
+      "definition": "Adversaries may attempt to enumerate local device drivers on a victim host.",
+      "retrieval_evidence": "Their signed driver’s signature being revoked or otherwise.",
+      "via": "relationship",
+      "matched_chunk": 13,
+      "matched_field": "relationship.description",
+      "similarity": 0.97,
+      "report_passages": []
+    },
+    "T1068": {
+      "name": "Exploitation for Privilege Escalation",
+      "definition": "Adversaries may exploit software vulnerabilities in an attempt to elevate privileges.",
+      "retrieval_evidence": "Conclusion: Malicious actors who are actively seeking high-privilege access to Windows operating systems use techniques that attempt to combat the increased...",
+      "via": "relationship",
+      "matched_chunk": 60,
+      "matched_field": "relationship.description",
+      "similarity": 0.963,
+      "report_passages": []
+    },
+    "T1106": {
+      "name": "Native API",
+      "definition": "Adversaries may interact with the native OS application programming interface (API) to execute behaviors.",
+      "retrieval_evidence": "This malicious actor originates from China and their main victims are the gaming sector in China.",
+      "via": "relationship",
+      "matched_chunk": 2,
+      "matched_field": "relationship.description",
+      "similarity": 0.96,
+      "report_passages": []
+    },
+    "T1543.002": {
+      "name": "Systemd Service",
+      "definition": "Adversaries may create or modify systemd services to repeatedly execute malicious payloads as part of persistence.",
+      "retrieval_evidence": "Achieving persistence The first-stage shutdown notification function checks if a kernel plug-in has been received and loaded in memory from the C&C server for...",
+      "via": "relationship",
+      "matched_chunk": 29,
+      "matched_field": "relationship.description",
+      "similarity": 0.95,
+      "report_passages": []
+    },
+    "T1548.002": {
+      "name": "Bypass User Account Control",
+      "definition": "Adversaries may bypass UAC mechanisms to elevate process privileges on system.",
+      "retrieval_evidence": "Then, the driver disables the User Account Control (UAC) and Secure Desktop mode by editing the registry and initializes Winsock Kernel (WSK) objects for...",
+      "via": "relationship",
+      "matched_chunk": 19,
+      "matched_field": "relationship.description",
+      "similarity": 0.94,
+      "report_passages": []
+    },
+    "T1057": {
+      "name": "Process Discovery",
+      "definition": "Adversaries may attempt to get information about running processes on a system.",
+      "retrieval_evidence": "Then, the driver checks whether the binary compilation is a debug build or a release, as shown in Figure 12.",
+      "via": "relationship",
+      "matched_chunk": 18,
+      "matched_field": "relationship.description",
+      "similarity": 0.933,
+      "report_passages": []
+    },
+    "T1529": {
+      "name": "System Shutdown/Reboot",
+      "definition": "Adversaries may shutdown/reboot systems to interrupt access to, or aid in the destruction of, those systems.",
+      "retrieval_evidence": "The shutdown routine will read itself from registry, write itself back to disk, and creates a service that starts the next time the system reboots.",
+      "via": "relationship",
+      "matched_chunk": 34,
+      "matched_field": "relationship.description",
+      "similarity": 0.923,
+      "report_passages": []
+    },
+    "T1489": {
+      "name": "Service Stop",
+      "definition": "Adversaries may stop or disable services on a system to render those services unavailable to legitimate users.",
+      "retrieval_evidence": "...key “HKEY_LOCAL_MACHINE\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows Defender” (Figure 30), disables the “SecurityHealthService” service (Figure 31), and stops...",
+      "via": "relationship",
+      "matched_chunk": 35,
+      "matched_field": "relationship.description",
+      "similarity": 0.911,
+      "report_passages": []
+    },
+    "T1680": {
+      "name": "Local Storage Discovery",
+      "definition": "Adversaries may enumerate local drives, disks, and/or volumes and their attributes like total or free space and volume serial number.",
+      "retrieval_evidence": "Hence, there is no need to sign these second-stage variants.",
+      "via": "relationship",
+      "matched_chunk": 27,
+      "matched_field": "relationship.description",
+      "similarity": 0.888,
+      "report_passages": []
+    },
+    "T1497.001": {
+      "name": "System Checks",
+      "definition": "Adversaries may employ various system checks to detect and avoid virtualization and analysis environments.",
+      "retrieval_evidence": "Most of the samples are “Microsoft Windows Hardware Compatibility Publisher”-signed drivers.",
+      "via": "relationship",
+      "matched_chunk": 15,
+      "matched_field": "relationship.description",
+      "similarity": 0.88,
+      "report_passages": []
+    },
+    "T1071.001": {
+      "name": "Web Protocols",
+      "definition": "Adversaries may communicate using application layer protocols associated with web traffic to avoid detection/network filtering by blending in with existing traffic.",
+      "retrieval_evidence": "If the URL is one of the domains that is being monitored, it will redirect the traffic to the following addresses: HTTP will be redirected to...",
+      "via": "relationship",
+      "matched_chunk": 42,
+      "matched_field": "relationship.description",
+      "similarity": 0.856,
+      "report_passages": []
+    },
+    "T1588.004": {
+      "name": "Digital Certificates",
+      "definition": "Adversaries may buy and/or steal SSL/TLS certificates that can be used during targeting. SSL/TLS certificates are designed to instill trust.",
+      "retrieval_evidence": "Using leaked and stolen certificates.",
+      "via": "relationship",
+      "matched_chunk": 6,
+      "matched_field": "relationship.description",
+      "similarity": 0.829,
+      "report_passages": []
+    },
+    "T1059.003": {
+      "name": "Windows Command Shell",
+      "definition": "Adversaries may abuse the Windows command shell for execution. The Windows command shell (cmd) is the primary command prompt on Windows systems.",
+      "retrieval_evidence": "...start is “C:\\\\Users\\\\Administrator\\\\Desktop\\\\111111111.exe,” which indicates that these plug-ins are customized, and the threat actor is actively developing new...",
+      "via": "relationship",
+      "matched_chunk": 36,
+      "matched_field": "relationship.description",
+      "similarity": 0.828,
+      "report_passages": []
+    },
+    "T1059.002": {
+      "name": "AppleScript",
+      "definition": "Adversaries may abuse AppleScript for execution. AppleScript is a macOS scripting language designed to control applications and parts of the OS via inter-application messages called AppleEvents.",
+      "retrieval_evidence": "Then, it injects a JavaScript inside the browser that, based on the URL, might redirect it to another server (Figure 40).",
+      "via": "relationship",
+      "matched_chunk": 38,
+      "matched_field": "relationship.description",
+      "similarity": 0.814,
+      "report_passages": []
+    },
+    "T1087.002": {
+      "name": "Domain Account",
+      "definition": "Adversaries may attempt to get a listing of domain accounts.",
+      "retrieval_evidence": "Here are some of the monitored domains: Angdao[.]com[.]cn.",
+      "via": "relationship",
+      "matched_chunk": 54,
+      "matched_field": "relationship.description",
+      "similarity": 0.774,
+      "report_passages": []
+    },
+    "T1588.003": {
+      "name": "Code Signing Certificates",
+      "definition": "Adversaries may buy and/or steal code signing certificates that can be used during targeting.",
+      "retrieval_evidence": "Using leaked and stolen certificates.",
+      "via": "relationship",
+      "matched_chunk": 6,
+      "matched_field": "relationship.description",
+      "similarity": 0.772,
+      "report_passages": []
+    },
+    "T1485": {
+      "name": "Data Destruction",
+      "definition": "Adversaries may destroy data and files on specific systems or in large numbers on a network to interrupt availability to systems, services, and network resources.",
+      "retrieval_evidence": "Then, it divides the data into chunks of memory and writes them to registry path “\\Registry\\Machine\\Software\\PtMyMem” alongside its size and MD5 (Figures 27 and...",
+      "via": "relationship",
+      "matched_chunk": 28,
+      "matched_field": "relationship.description",
+      "similarity": 0.758,
+      "report_passages": []
+    },
+    "T1059.004": {
+      "name": "Unix Shell",
+      "definition": "Adversaries may abuse Unix shell commands and scripts for execution.",
+      "retrieval_evidence": "This means that the main danger involving these kinds of rootkits lies in their ability to hide complex targeted attacks that will be used early in the kill...",
+      "via": "relationship",
+      "matched_chunk": 63,
+      "matched_field": "relationship.description",
+      "similarity": 0.743,
+      "report_passages": []
+    },
+    "T1036": {
+      "name": "Masquerading",
+      "definition": "Adversaries may attempt to manipulate features of their artifacts to make them appear legitimate or benign to users and/or security tools.",
+      "retrieval_evidence": ".jpg.",
+      "via": "relationship",
+      "matched_chunk": 51,
+      "matched_field": "relationship.description",
+      "similarity": 0.719,
+      "report_passages": []
+    },
+    "T1047": {
+      "name": "Windows Management Instrumentation",
+      "definition": "Adversaries may abuse Windows Management Instrumentation (WMI) to execute malicious commands and payloads.",
+      "retrieval_evidence": "With WSK, kernel-mode software modules can perform network I/O operations using the same socket programming concepts that are supported by user-mode Winsock2...",
+      "via": "relationship",
+      "matched_chunk": 20,
+      "matched_field": "relationship.description",
+      "similarity": 0.657,
+      "report_passages": []
+    },
+    "T1140": {
+      "name": "Deobfuscate/Decode Files or Information",
+      "definition": "Adversaries may use Obfuscated Files or Information to hide artifacts of an intrusion from analysis.",
+      "retrieval_evidence": "It decodes and decrypts the received data (Figure 20).",
+      "via": "relationship",
+      "matched_chunk": 24,
+      "matched_field": "relationship.description",
+      "similarity": 0.626,
+      "report_passages": []
+    },
+    "T1027.001": {
+      "name": "Binary Padding",
+      "definition": "Adversaries may use binary padding to add junk data and change the on-disk representation of malware.",
+      "retrieval_evidence": "Only Chinese systems have reported instances of FiveSys infections, just like the newly discovered drivers that our sensors have detected exclusively within...",
+      "via": "relationship",
+      "matched_chunk": 59,
+      "matched_field": "relationship.description",
+      "similarity": 0.608,
+      "report_passages": []
+    },
+    "T1105": {
+      "name": "Ingress Tool Transfer",
+      "definition": "Adversaries may transfer tools or other files from an external system into a compromised environment.",
+      "retrieval_evidence": "The first stage alongside the second stage (the plug-in downloaded from the C&C server) work together as part of the attackers’ self-protection and persistence...",
+      "via": "relationship",
+      "matched_chunk": 30,
+      "matched_field": "relationship.description",
+      "similarity": 0.605,
+      "report_passages": []
+    },
+    "T1036.008": {
+      "name": "Masquerade File Type",
+      "definition": "Adversaries may masquerade malicious payloads as legitimate files through changes to the payload's formatting, including the file’s signature, extension, icon, and contents.",
+      "retrieval_evidence": ".jpg.",
+      "via": "relationship",
+      "matched_chunk": 51,
+      "matched_field": "relationship.description",
+      "similarity": 0.595,
+      "report_passages": []
+    },
+    "T1614": {
+      "name": "System Location Discovery",
+      "definition": "Adversaries may gather information in an attempt to calculate the geographical location of a victim host.",
+      "retrieval_evidence": "Historical WHCP abuses: Figure 4 shows a timeline for the reported abuses for Windows Hardware Compatibility Program (WHCP) that led to compromises of the...",
+      "via": "relationship",
+      "matched_chunk": 9,
+      "matched_field": "relationship.description",
+      "similarity": 0.585,
+      "report_passages": []
+    },
+    "T1547.006": {
+      "name": "Kernel Modules and Extensions",
+      "definition": "Adversaries may modify the kernel to automatically execute programs on system boot. Loadable Kernel Modules (LKMs) are pieces of code that can be loaded and unloaded into the kernel upon demand.",
+      "retrieval_evidence": "Both the FiveSys rootkit and the second stage of the signed rootkit are functionality focused on redirecting web browsing traffic to a custom proxy server...",
+      "via": "relationship",
+      "matched_chunk": 57,
+      "matched_field": "relationship.description",
+      "similarity": 0.507,
+      "report_passages": []
+    }
+  },
+  "raw_supported": 40,
+  "accepted_supported": 27,
+  "batch_stats": {
+    "batch_size": 5,
+    "batch_count": 11,
+    "batches": [
+      {
+        "batch": 1,
+        "candidate_ids": [
+          "T1059.007",
+          "T1562",
+          "T1014",
+          "T1568.002",
+          "T1587.001"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 2,
+        "candidate_ids": [
+          "T1588.001",
+          "T1553.004",
+          "T1566.003",
+          "T1583.001",
+          "T1584.001"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 3,
+        "candidate_ids": [
+          "T1592.002",
+          "T1204.003",
+          "T1583.004",
+          "T1584.004",
+          "T1090"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 4,
+        "candidate_ids": [
+          "T1012",
+          "T1543.003",
+          "T1553.002",
+          "T1518.001",
+          "T1542.003"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 5,
+        "candidate_ids": [
+          "T1112",
+          "T1562.001",
+          "T1027",
+          "T1070.004",
+          "T1569.002"
+        ],
+        "attempts": 2,
+        "issues": []
+      },
+      {
+        "batch": 6,
+        "candidate_ids": [
+          "T1518",
+          "T1562.006",
+          "T1652",
+          "T1068",
+          "T1106"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 7,
+        "candidate_ids": [
+          "T1543.002",
+          "T1548.002",
+          "T1057",
+          "T1529",
+          "T1489"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 8,
+        "candidate_ids": [
+          "T1680",
+          "T1497.001",
+          "T1071.001",
+          "T1588.004",
+          "T1059.003"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 9,
+        "candidate_ids": [
+          "T1059.002",
+          "T1087.002",
+          "T1588.003",
+          "T1485",
+          "T1059.004"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 10,
+        "candidate_ids": [
+          "T1036",
+          "T1047",
+          "T1140",
+          "T1027.001",
+          "T1105"
+        ],
+        "attempts": 1,
+        "issues": []
+      },
+      {
+        "batch": 11,
+        "candidate_ids": [
+          "T1036.008",
+          "T1614",
+          "T1547.006"
+        ],
+        "attempts": 1,
+        "issues": []
+      }
+    ]
+  }
+}
