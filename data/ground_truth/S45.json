@@ -1,0 +1,371 @@
+{
+  "report_id": "S45",
+  "source_file": "sample_loader/Raspberry Robin Malware Targets Telecom, Governments.txt",
+  "title": "Raspberry Robin USB worm with layered packing and fake payload (Trend Micro)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "USB LNK arrival, msiexec download, UAC bypass via ICM calibration, Tor client injection.",
+  "strict_gt": [
+    {
+      "technique_id": "T1091",
+      "name": "Replication Through Removable Media",
+      "evidence": [
+        {
+          "text": "Once the user connects the infected USB to the system, Raspberry Robin initially arrives as a shortcut or LNK file.",
+          "source_lines": [
+            7
+          ]
+        }
+      ],
+      "reason": "Removable media."
+    },
+    {
+      "technique_id": "T1204.002",
+      "name": "User Execution: Malicious File",
+      "evidence": [
+        {
+          "text": "When the LNK file is double-clicked, the Windows Shell",
+          "source_lines": [
+            8
+          ]
+        }
+      ],
+      "reason": "User opens the LNK."
+    },
+    {
+      "technique_id": "T1059.003",
+      "name": "Command and Scripting Interpreter: Windows Command Shell",
+      "evidence": [
+        {
+          "text": "Cmd.exe then interprets anything after the switch /c as a command and executes it",
+          "source_lines": [
+            8
+          ]
+        }
+      ],
+      "reason": "cmd.exe."
+    },
+    {
+      "technique_id": "T1218.007",
+      "name": "System Binary Proxy Execution: Msiexec",
+      "evidence": [
+        {
+          "text": "The LNK file contains a command line that runs a legitimate executable to download a Windows Installer (MSI) package.",
+          "source_lines": [
+            7
+          ]
+        }
+      ],
+      "reason": "Msiexec."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "The malware is downloaded, treats the downloaded data as an MSI (Windows Installer) file",
+          "source_lines": [
+            9
+          ]
+        }
+      ],
+      "reason": "Download."
+    },
+    {
+      "technique_id": "T1027.002",
+      "name": "Obfuscated Files or Information: Software Packing",
+      "evidence": [
+        {
+          "text": "main malware itself is packed multiple times, with each layer heavily obfuscated",
+          "source_lines": [
+            15
+          ]
+        }
+      ],
+      "reason": "Multi-layer packing."
+    },
+    {
+      "technique_id": "T1027",
+      "name": "Obfuscated Files or Information",
+      "evidence": [
+        {
+          "text": "Another obfuscation technique used to hide the main malware obfuscates the call to other subroutines.",
+          "source_lines": [
+            18
+          ]
+        }
+      ],
+      "reason": "Code obfuscation."
+    },
+    {
+      "technique_id": "T1497",
+      "name": "Virtualization/Sandbox Evasion",
+      "evidence": [
+        {
+          "text": "it loads the fake payload once it detects sandboxing tools to evade security and analytics tools",
+          "source_lines": [
+            4
+          ]
+        }
+      ],
+      "reason": "Sandbox detection."
+    },
+    {
+      "technique_id": "T1090.003",
+      "name": "Proxy: Multi-hop Proxy",
+      "evidence": [
+        {
+          "text": "subsequently connects to the Tor network",
+          "source_lines": [
+            4
+          ]
+        }
+      ],
+      "reason": "Tor."
+    },
+    {
+      "technique_id": "T1112",
+      "name": "Modify Registry",
+      "evidence": [
+        {
+          "text": "it proceeds to write the string value",
+          "source_lines": [
+            32
+          ]
+        }
+      ],
+      "reason": "Registry infection marker."
+    },
+    {
+      "technique_id": "T1082",
+      "name": "System Information Discovery",
+      "evidence": [
+        {
+          "text": "then gathers system information: the computer name, current username, processor brand, and display device names",
+          "source_lines": [
+            32
+          ]
+        }
+      ],
+      "reason": "System information."
+    },
+    {
+      "technique_id": "T1033",
+      "name": "System Owner/User Discovery",
+      "evidence": [
+        {
+          "text": "then gathers system information: the computer name, current username, processor brand, and display device names",
+          "source_lines": [
+            32
+          ]
+        }
+      ],
+      "reason": "Current user."
+    },
+    {
+      "technique_id": "T1573.001",
+      "name": "Encrypted Channel: Symmetric Cryptography",
+      "evidence": [
+        {
+          "text": "the data is encrypted using RC4 with a hard-coded key",
+          "source_lines": [
+            32
+          ]
+        }
+      ],
+      "reason": "RC4."
+    },
+    {
+      "technique_id": "T1071.001",
+      "name": "Application Layer Protocol: Web Protocols",
+      "evidence": [
+        {
+          "text": "The system information is then appended to the URL",
+          "source_lines": [
+            32
+          ]
+        }
+      ],
+      "reason": "HTTP."
+    },
+    {
+      "technique_id": "T1547.001",
+      "name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
+      "evidence": [
+        {
+          "text": "It also sets the following registry entry to enable its automatic execution at system startup.",
+          "source_lines": [
+            55
+          ]
+        }
+      ],
+      "reason": "RunOnce keys."
+    },
+    {
+      "technique_id": "T1548.002",
+      "name": "Abuse Elevation Control Mechanism: Bypass User Account Control",
+      "evidence": [
+        {
+          "text": "it executes the dropped copy as Administrator using a UAC (User Account Control) bypass technique",
+          "source_lines": [
+            62
+          ]
+        }
+      ],
+      "reason": "UAC bypass."
+    },
+    {
+      "technique_id": "T1518.001",
+      "name": "Software Discovery: Security Software Discovery",
+      "evidence": [
+        {
+          "text": "It first checks whether atcuf32.dll, aswhook.dll, and avp.exe are loaded in the system.",
+          "source_lines": [
+            63
+          ]
+        }
+      ],
+      "reason": "Security product check."
+    },
+    {
+      "technique_id": "T1218.011",
+      "name": "System Binary Proxy Execution: Rundll32",
+      "evidence": [
+        {
+          "text": "rundll32.exe SHELL32,ShellExec_RunDLL",
+          "source_lines": [
+            64
+          ]
+        }
+      ],
+      "reason": "Rundll32."
+    },
+    {
+      "technique_id": "T1218.008",
+      "name": "System Binary Proxy Execution: Odbcconf",
+      "evidence": [
+        {
+          "text": "C:\\Windows\\system32\\ODBCCONF.EXE",
+          "source_lines": [
+            64
+          ]
+        }
+      ],
+      "reason": "Odbcconf."
+    },
+    {
+      "technique_id": "T1559.001",
+      "name": "Inter-Process Communication: Component Object Model",
+      "evidence": [
+        {
+          "text": "It then creates an elevated COM object for CMLuaUtil",
+          "source_lines": [
+            65
+          ]
+        }
+      ],
+      "reason": "Elevated COM."
+    },
+    {
+      "technique_id": "T1070",
+      "name": "Indicator Removal",
+      "evidence": [
+        {
+          "text": "Afterward, it sets the registry value DisplayCalibrator to",
+          "source_lines": [
+            68
+          ]
+        }
+      ],
+      "reason": "Restores registry value to hide activity."
+    },
+    {
+      "technique_id": "T1036.005",
+      "name": "Masquerading: Match Legitimate Resource Name or Location",
+      "evidence": [
+        {
+          "text": "the real payload randomly selects a name among these first",
+          "source_lines": [
+            109
+          ]
+        }
+      ],
+      "reason": "Legitimate process names."
+    },
+    {
+      "technique_id": "T1055.012",
+      "name": "Process Injection: Process Hollowing",
+      "evidence": [
+        {
+          "text": "It then creates a suspended process, injects the code of the Tor client, resumes the process",
+          "source_lines": [
+            113
+          ]
+        }
+      ],
+      "reason": "Process hollowing."
+    },
+    {
+      "technique_id": "T1622",
+      "name": "Debugger Evasion",
+      "evidence": [
+        {
+          "text": "anti-debugging technique using ThreadHideFromDebugger",
+          "source_lines": [
+            121
+          ]
+        }
+      ],
+      "reason": "Anti-debugging."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1047",
+      "name": "Windows Management Instrumentation",
+      "evidence": [
+        {
+          "text": "we have also seen wmic.exe used in other samples",
+          "source_lines": [
+            7
+          ]
+        }
+      ],
+      "reason": "Other samples."
+    },
+    {
+      "technique_id": "T1218.010",
+      "name": "System Binary Proxy Execution: Regsvr32",
+      "evidence": [
+        {
+          "text": "REGSVR /u /s",
+          "source_lines": [
+            57
+          ]
+        }
+      ],
+      "reason": "Regsvr in run value."
+    },
+    {
+      "technique_id": "T1016",
+      "name": "System Network Configuration Discovery",
+      "evidence": [
+        {
+          "text": "it checks if the system is linked to a domain by checking the existence of the environment variable USERDNSDOMAIN",
+          "source_lines": [
+            33
+          ]
+        }
+      ],
+      "reason": "Domain membership check in fake payload."
+    }
+  ]
+}

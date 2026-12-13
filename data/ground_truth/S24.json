@@ -1,0 +1,299 @@
+{
+  "report_id": "S24",
+  "source_file": "sample_loader/DarkGate Opens Organizations for Attack via Skype, Teams.txt",
+  "title": "DarkGate via Skype and Teams messages (Trend Micro)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "IM-delivered VBS/LNK leading to AutoIt-based DarkGate; capability list at the start.",
+  "strict_gt": [
+    {
+      "technique_id": "T1566.003",
+      "name": "Phishing: Spearphishing via Service",
+      "evidence": [
+        {
+          "text": "abusing instant messaging platforms to deliver a VBA loader script to victims",
+          "source_lines": [
+            4
+          ]
+        }
+      ],
+      "reason": "Phishing via Skype/Teams."
+    },
+    {
+      "technique_id": "T1586",
+      "name": "Compromise Accounts",
+      "evidence": [
+        {
+          "text": "The victims received a message from a compromised Skype account",
+          "source_lines": [
+            20
+          ]
+        }
+      ],
+      "reason": "Compromised account used to send."
+    },
+    {
+      "technique_id": "T1199",
+      "name": "Trusted Relationship",
+      "evidence": [
+        {
+          "text": "the threat actor abused a trusted relationship between the two organizations to deceive the recipient",
+          "source_lines": [
+            19
+          ]
+        }
+      ],
+      "reason": "Trusted supplier relationship."
+    },
+    {
+      "technique_id": "T1204.002",
+      "name": "User Execution: Malicious File",
+      "evidence": [
+        {
+          "text": "The VBA script, once executed by the victim",
+          "source_lines": [
+            21
+          ]
+        }
+      ],
+      "reason": "Victim runs the script."
+    },
+    {
+      "technique_id": "T1036.007",
+      "name": "Masquerading: Double File Extension",
+      "evidence": [
+        {
+          "text": "The spacing in the file name tricks the user into believing the file is a .PDF document while hiding the real format as www.skype[.]vbs.",
+          "source_lines": [
+            20
+          ]
+        },
+        {
+          "text": "The .ZIP file contains the following .LNK files posing as a PDF document:",
+          "source_lines": [
+            27
+          ]
+        }
+      ],
+      "reason": "Double extension."
+    },
+    {
+      "technique_id": "T1059.005",
+      "name": "Command and Scripting Interpreter: Visual Basic",
+      "evidence": [
+        {
+          "text": "detected the loading of the VBA script via its execution using the Windows native wscript.exe",
+          "source_lines": [
+            22
+          ]
+        }
+      ],
+      "reason": "VBScript via wscript."
+    },
+    {
+      "technique_id": "T1059.003",
+      "name": "Command and Scripting Interpreter: Windows Command Shell",
+      "evidence": [
+        {
+          "text": "Curl was executed via cmd.exe with the following parameters",
+          "source_lines": [
+            23
+          ]
+        }
+      ],
+      "reason": "cmd.exe."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "The script then downloads the AutoIt3 executable and .AU3 script from an external server hosting the files.",
+          "source_lines": [
+            21
+          ]
+        }
+      ],
+      "reason": "Downloads AutoIt and script."
+    },
+    {
+      "technique_id": "T1036.003",
+      "name": "Masquerading: Rename Legitimate Utilities",
+      "evidence": [
+        {
+          "text": "copies the legitimate curl.exe with same name of the directory created",
+          "source_lines": [
+            21
+          ]
+        }
+      ],
+      "reason": "Renamed curl.exe."
+    },
+    {
+      "technique_id": "T1059.010",
+      "name": "Command and Scripting Interpreter: AutoHotKey & AutoIT",
+      "evidence": [
+        {
+          "text": "DarkGate also uses a Windows-specific automation and scripting tool called AutoIt to deliver and execute its malicious capabilities.",
+          "source_lines": [
+            16
+          ]
+        }
+      ],
+      "reason": "AutoIt."
+    },
+    {
+      "technique_id": "T1027.010",
+      "name": "Obfuscated Files or Information: Command Obfuscation",
+      "evidence": [
+        {
+          "text": "the addition of obfuscation to its command lines",
+          "source_lines": [
+            17
+          ]
+        }
+      ],
+      "reason": "Command obfuscation."
+    },
+    {
+      "technique_id": "T1204.001",
+      "name": "User Execution: Malicious Link",
+      "evidence": [
+        {
+          "text": "The victim is lured to navigate the SharePoint site given and download the file",
+          "source_lines": [
+            26
+          ]
+        }
+      ],
+      "reason": "SharePoint link."
+    },
+    {
+      "technique_id": "T1140",
+      "name": "Deobfuscate/Decode Files or Information",
+      "evidence": [
+        {
+          "text": "to decrypt and execute the DarkGate payload",
+          "source_lines": [
+            40
+          ]
+        }
+      ],
+      "reason": "Decrypts the payload."
+    },
+    {
+      "technique_id": "T1055",
+      "name": "Process Injection",
+      "evidence": [
+        {
+          "text": "These are injected with shellcode to execute the DarkGate payload in memory.",
+          "source_lines": [
+            41
+          ]
+        }
+      ],
+      "reason": "Shellcode injection."
+    },
+    {
+      "technique_id": "T1547.001",
+      "name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
+      "evidence": [
+        {
+          "text": "The malware achieves persistence by dropping a randomly named LNK file to the Windows User Startup folder",
+          "source_lines": [
+            42
+          ]
+        }
+      ],
+      "reason": "Startup folder."
+    },
+    {
+      "technique_id": "T1036.005",
+      "name": "Masquerading: Match Legitimate Resource Name or Location",
+      "evidence": [
+        {
+          "text": "which helps in its attempt to masquerade itself",
+          "source_lines": [
+            50
+          ]
+        }
+      ],
+      "reason": "Intel/Adobe folders."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1497.001",
+      "name": "Virtualization/Sandbox Evasion: System Checks",
+      "evidence": [
+        {
+          "text": "The AU3 file first performs the following checks before loading the script.",
+          "source_lines": [
+            37
+          ]
+        }
+      ],
+      "reason": "Environment checks."
+    },
+    {
+      "technique_id": "T1056.001",
+      "name": "Input Capture: Keylogging",
+      "evidence": [
+        {
+          "text": "Perform keylogging",
+          "source_lines": [
+            13
+          ]
+        }
+      ],
+      "reason": "Capability list."
+    },
+    {
+      "technique_id": "T1555.003",
+      "name": "Credentials from Password Stores: Credentials from Web Browsers",
+      "evidence": [
+        {
+          "text": "Steal information from browsers",
+          "source_lines": [
+            14
+          ]
+        }
+      ],
+      "reason": "Capability list."
+    },
+    {
+      "technique_id": "T1219",
+      "name": "Remote Access Tools",
+      "evidence": [
+        {
+          "text": "Implement remote access software (such as remote desktop protocol or RDP, hidden virtual network computing or hVNC, and AnyDesk)",
+          "source_lines": [
+            11
+          ]
+        }
+      ],
+      "reason": "Capability list."
+    },
+    {
+      "technique_id": "T1496",
+      "name": "Resource Hijacking",
+      "evidence": [
+        {
+          "text": "Enable cryptocurrency mining functionality (start, stop, and configure)",
+          "source_lines": [
+            12
+          ]
+        }
+      ],
+      "reason": "Capability list."
+    }
+  ]
+}

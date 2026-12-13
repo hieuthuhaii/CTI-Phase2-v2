@@ -1,0 +1,182 @@
+{
+  "report_id": "S48",
+  "source_file": "sample_loader/TargetCompany Ransomware Abuses FUD Obfuscator Packers.txt",
+  "title": "TargetCompany ransomware and Remcos with FUD batch/PowerShell packers (Trend Micro)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "SQL server exploitation, BatCloak-style packer loader, Metasploit.",
+  "strict_gt": [
+    {
+      "technique_id": "T1190",
+      "name": "Exploit Public-Facing Application",
+      "evidence": [
+        {
+          "text": "the latest variant starts with the exploitation of vulnerable SQL servers to persistently deploy its first stage",
+          "source_lines": [
+            3
+          ]
+        }
+      ],
+      "reason": "SQL server exploitation."
+    },
+    {
+      "technique_id": "T1027.002",
+      "name": "Obfuscated Files or Information: Software Packing",
+      "evidence": [
+        {
+          "text": "these deployments are implementing fully undetectable (FUD) packers to their binaries",
+          "source_lines": [
+            1
+          ]
+        }
+      ],
+      "reason": "FUD packers."
+    },
+    {
+      "technique_id": "T1059.003",
+      "name": "Command and Scripting Interpreter: Windows Command Shell",
+      "evidence": [
+        {
+          "text": "Using a batch file as an outer layer",
+          "source_lines": [
+            14
+          ]
+        }
+      ],
+      "reason": "Batch."
+    },
+    {
+      "technique_id": "T1059.001",
+      "name": "Command and Scripting Interpreter: PowerShell",
+      "evidence": [
+        {
+          "text": "decoding and loading using PowerShell to make a LOLBins execution",
+          "source_lines": [
+            14
+          ]
+        }
+      ],
+      "reason": "PowerShell."
+    },
+    {
+      "technique_id": "T1140",
+      "name": "Deobfuscate/Decode Files or Information",
+      "evidence": [
+        {
+          "text": "decoding and loading using PowerShell",
+          "source_lines": [
+            14
+          ]
+        },
+        {
+          "text": "only used decompression to unpack the payload",
+          "source_lines": [
+            27
+          ]
+        }
+      ],
+      "reason": "Decoding."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "as it downloads and deploys the TargetCompany ransomware still wrapped in an FUD packer",
+          "source_lines": [
+            21
+          ]
+        }
+      ],
+      "reason": "Download."
+    },
+    {
+      "technique_id": "T1098.007",
+      "name": "Account Manipulation: Additional Local or Domain Groups",
+      "evidence": [
+        {
+          "text": "localgroup administrators [~redacted] /ad",
+          "source_lines": [
+            23
+          ]
+        }
+      ],
+      "reason": "Added to local administrators."
+    },
+    {
+      "technique_id": "T1071.001",
+      "name": "Application Layer Protocol: Web Protocols",
+      "evidence": [
+        {
+          "text": "commonly characterized by a connection to a command-and-control (C&C) server with a",
+          "source_lines": [
+            30
+          ]
+        }
+      ],
+      "reason": "HTTP ap.php C2."
+    },
+    {
+      "technique_id": "T1027",
+      "name": "Obfuscated Files or Information",
+      "evidence": [
+        {
+          "text": "Considering the uses for obfuscation of the different batch files",
+          "source_lines": [
+            31
+          ]
+        }
+      ],
+      "reason": "Obfuscated batch files."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1486",
+      "name": "Data Encrypted for Impact",
+      "evidence": [
+        {
+          "text": "deploys the TargetCompany ransomware",
+          "source_lines": [
+            21
+          ]
+        }
+      ],
+      "reason": "Encryption not described."
+    },
+    {
+      "technique_id": "T1136.001",
+      "name": "Create Account: Local Account",
+      "evidence": [
+        {
+          "text": "it is interesting to see it leverage Metasploit to do the following:",
+          "source_lines": [
+            16
+          ]
+        }
+      ],
+      "reason": "Local account only in a bullet list."
+    },
+    {
+      "technique_id": "T1562.001",
+      "name": "Impair Defenses: Disable or Modify Tools",
+      "evidence": [
+        {
+          "text": "it is interesting to see it leverage Metasploit to do the following:",
+          "source_lines": [
+            16
+          ]
+        }
+      ],
+      "reason": "GMER/IObit/PowerTool listed; intent not stated."
+    }
+  ]
+}

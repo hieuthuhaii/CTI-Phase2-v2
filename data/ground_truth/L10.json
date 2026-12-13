@@ -1,0 +1,148 @@
+{
+  "report_id": "L10",
+  "source_file": "sample_leak/Decoding Water Sigbin's Latest Obfuscation Tricks.txt",
+  "title": "Water Sigbin PowerShell loader delivering XMRig (Trend Micro)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": false,
+  "label_leak": true,
+  "audit_version": "v2-leak",
+  "audit_policy": {
+    "strict_gt": "Techniques listed by the report authors in their own ATT&CK mapping (lines 66-75); separate label-leak set, never pooled with P/S.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "Label-leak report: the text contains its own ATT&CK mapping.",
+  "strict_gt": [
+    {
+      "technique_id": "T1190",
+      "name": "Exploit Public-Facing Application",
+      "evidence": [
+        {
+          "text": "T1190",
+          "source_lines": [
+            66
+          ]
+        }
+      ],
+      "reason": "Listed in the report's own ATT&CK mapping"
+    },
+    {
+      "technique_id": "T1059.001",
+      "name": "Command and Scripting Interpreter: PowerShell",
+      "evidence": [
+        {
+          "text": "T1059.001",
+          "source_lines": [
+            67
+          ]
+        }
+      ],
+      "reason": "Listed in the report's own ATT&CK mapping"
+    },
+    {
+      "technique_id": "T1140",
+      "name": "Deobfuscate/Decode Files or Information",
+      "evidence": [
+        {
+          "text": "T1140",
+          "source_lines": [
+            68
+          ]
+        }
+      ],
+      "reason": "Listed in the report's own ATT&CK mapping"
+    },
+    {
+      "technique_id": "T1027.010",
+      "name": "Obfuscated Files or Information: Command Obfuscation",
+      "evidence": [
+        {
+          "text": "T1027.010",
+          "source_lines": [
+            69
+          ]
+        }
+      ],
+      "reason": "Listed in the report's own ATT&CK mapping"
+    },
+    {
+      "technique_id": "T1564.003",
+      "name": "Hide Artifacts: Hidden Window",
+      "evidence": [
+        {
+          "text": "T1564.003",
+          "source_lines": [
+            70
+          ]
+        }
+      ],
+      "reason": "Listed in the report's own ATT&CK mapping"
+    },
+    {
+      "technique_id": "T1055.002",
+      "name": "Process Injection: Portable Executable Injection",
+      "evidence": [
+        {
+          "text": "T1055.002",
+          "source_lines": [
+            71
+          ]
+        }
+      ],
+      "reason": "Listed in the report's own ATT&CK mapping"
+    },
+    {
+      "technique_id": "T1620",
+      "name": "Reflective Code Loading",
+      "evidence": [
+        {
+          "text": "T1620",
+          "source_lines": [
+            72
+          ]
+        }
+      ],
+      "reason": "Listed in the report's own ATT&CK mapping"
+    },
+    {
+      "technique_id": "T1132.001",
+      "name": "Data Encoding: Standard Encoding",
+      "evidence": [
+        {
+          "text": "T1132.001",
+          "source_lines": [
+            73
+          ]
+        }
+      ],
+      "reason": "Listed in the report's own ATT&CK mapping"
+    },
+    {
+      "technique_id": "T1071.001",
+      "name": "Application Layer Protocol: Web Protocols",
+      "evidence": [
+        {
+          "text": "T1071.001",
+          "source_lines": [
+            74
+          ]
+        }
+      ],
+      "reason": "Listed in the report's own ATT&CK mapping"
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "T1105",
+          "source_lines": [
+            75
+          ]
+        }
+      ],
+      "reason": "Listed in the report's own ATT&CK mapping"
+    }
+  ],
+  "review": []
+}

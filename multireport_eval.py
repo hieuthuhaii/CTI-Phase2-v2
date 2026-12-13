@@ -196,6 +196,9 @@ def main() -> int:
     if args.reports:
         wanted = {r.strip() for r in args.reports.split(",") if r.strip()}
         reports = [r for r in reports if r["id"] in wanted]
+        for r in reports:  # label-leak set L*: scored only when named explicitly (never pooled in a default run)
+            if r["id"].startswith("L"):
+                r["in_recall"] = True
     for report in reports:
         text = report["path"].read_text(encoding="utf-8", errors="replace")
         chunks = rag.split_cti_chunks(text, rag.SENTENCES_PER_CHUNK)
@@ -243,7 +246,7 @@ def main() -> int:
         ("Micro matched-chunk aligned", lambda s: pct(s["micro"]["aligned_matched"])),
         ("Micro pool recall (no budget)", lambda s: pct(s["micro"]["in_pool"])),
         ("Micro pool aligned (no budget)", lambda s: pct(s["micro"]["pool_aligned_any"])),
-        ("Mean candidates / report", lambda s: f"{s['candidates_mean']:.1f}"),
+        ("Mean candidates / report", lambda s: "-" if s["candidates_mean"] is None else f"{s['candidates_mean']:.1f}"),
         ("Total omitted by budget", lambda s: str(s["omitted_total"])),
         ("REVIEW techniques retrieved", lambda s: str(s["review_candidates_total"])),
         ("Total retrieval seconds", lambda s: f"{s['seconds_total']:.0f}"),

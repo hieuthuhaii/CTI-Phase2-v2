@@ -1,0 +1,449 @@
+{
+  "report_id": "S42",
+  "source_file": "sample_loader/Spring_Cleaning_with_LATRODECTUS_A_Potential_Replacement_for_ICEDID.txt",
+  "title": "LATRODECTUS loader, possible ICEDID replacement (Elastic)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "Capability report; JS/WMI/MSI delivery, anti-analysis, discovery and download-execute handlers.",
+  "strict_gt": [
+    {
+      "technique_id": "T1059.007",
+      "name": "Command and Scripting Interpreter: JavaScript",
+      "evidence": [
+        {
+          "text": "oversized JavaScript files that utilize WMI",
+          "source_lines": [
+            8
+          ]
+        }
+      ],
+      "reason": "JavaScript first stage."
+    },
+    {
+      "technique_id": "T1047",
+      "name": "Windows Management Instrumentation",
+      "evidence": [
+        {
+          "text": "oversized JavaScript files that utilize WMI",
+          "source_lines": [
+            8
+          ]
+        }
+      ],
+      "reason": "WMI invokes msiexec."
+    },
+    {
+      "technique_id": "T1218.007",
+      "name": "System Binary Proxy Execution: Msiexec",
+      "evidence": [
+        {
+          "text": "install a remotely-hosted MSI file, remotely hosted on a WEBDAV share",
+          "source_lines": [
+            8
+          ]
+        }
+      ],
+      "reason": "Msiexec remote MSI."
+    },
+    {
+      "technique_id": "T1027.002",
+      "name": "Obfuscated Files or Information: Software Packing",
+      "evidence": [
+        {
+          "text": "Our LATRODECTUS sample comes initially packed",
+          "source_lines": [
+            10
+          ]
+        }
+      ],
+      "reason": "Packed sample."
+    },
+    {
+      "technique_id": "T1036.005",
+      "name": "Masquerading: Match Legitimate Resource Name or Location",
+      "evidence": [
+        {
+          "text": "with file information masquerading as a component to Bitdefender",
+          "source_lines": [
+            10
+          ]
+        }
+      ],
+      "reason": "Masquerades as Bitdefender component."
+    },
+    {
+      "technique_id": "T1027",
+      "name": "Obfuscated Files or Information",
+      "evidence": [
+        {
+          "text": "All of the strings within LATRODECTUS are protected using a straightforward algorithm on the encrypted bytes",
+          "source_lines": [
+            13
+          ]
+        }
+      ],
+      "reason": "Encrypted strings."
+    },
+    {
+      "technique_id": "T1027.007",
+      "name": "Obfuscated Files or Information: Dynamic API Resolution",
+      "evidence": [
+        {
+          "text": "LATRODECTUS obfuscates the majority of its imports until runtime.",
+          "source_lines": [
+            22
+          ]
+        }
+      ],
+      "reason": "Runtime import resolution."
+    },
+    {
+      "technique_id": "T1622",
+      "name": "Debugger Evasion",
+      "evidence": [
+        {
+          "text": "The first monitors for a debugger by looking for the BeingDebugged flag inside the Process Environment Block (PEB).",
+          "source_lines": [
+            28
+          ]
+        }
+      ],
+      "reason": "Debugger check."
+    },
+    {
+      "technique_id": "T1497.001",
+      "name": "Virtualization/Sandbox Evasion: System Checks",
+      "evidence": [
+        {
+          "text": "In order to avoid sandboxes or virtual machines that may have a low number of active processes, two validation checks are used",
+          "source_lines": [
+            29
+          ]
+        }
+      ],
+      "reason": "Process-count sandbox check."
+    },
+    {
+      "technique_id": "T1480.002",
+      "name": "Execution Guardrails: Mutual Exclusion",
+      "evidence": [
+        {
+          "text": "as the mutex to prevent re-infection on the host",
+          "source_lines": [
+            39
+          ]
+        }
+      ],
+      "reason": "Mutex."
+    },
+    {
+      "technique_id": "T1053.005",
+      "name": "Scheduled Task/Job: Scheduled Task",
+      "evidence": [
+        {
+          "text": "LATRODECTUS sets up a scheduled task for persistence using the Windows Component Object Model (COM).",
+          "source_lines": [
+            58
+          ]
+        }
+      ],
+      "reason": "Scheduled task."
+    },
+    {
+      "technique_id": "T1070.004",
+      "name": "Indicator Removal: File Deletion",
+      "evidence": [
+        {
+          "text": "The technique allows LATRODECTUS to delete itself while the process is still running using an alternate data stream.",
+          "source_lines": [
+            61
+          ]
+        }
+      ],
+      "reason": "Self-deletion."
+    },
+    {
+      "technique_id": "T1573.001",
+      "name": "Encrypted Channel: Symmetric Cryptography",
+      "evidence": [
+        {
+          "text": "LATRODECTUS encrypts its requests using base64 and RC4 with a hardcoded password of",
+          "source_lines": [
+            65
+          ]
+        }
+      ],
+      "reason": "RC4 C2."
+    },
+    {
+      "technique_id": "T1132.001",
+      "name": "Data Encoding: Standard Encoding",
+      "evidence": [
+        {
+          "text": "LATRODECTUS encrypts its requests using base64 and RC4 with a hardcoded password of",
+          "source_lines": [
+            65
+          ]
+        }
+      ],
+      "reason": "Base64 C2."
+    },
+    {
+      "technique_id": "T1071.001",
+      "name": "Application Layer Protocol: Web Protocols",
+      "evidence": [
+        {
+          "text": "The first POST request over HTTPS that includes victim information along with configuration details",
+          "source_lines": [
+            66
+          ]
+        }
+      ],
+      "reason": "HTTPS C2."
+    },
+    {
+      "technique_id": "T1083",
+      "name": "File and Directory Discovery",
+      "evidence": [
+        {
+          "text": "This command handler will retrieve a list of the contents of the user",
+          "source_lines": [
+            82
+          ]
+        }
+      ],
+      "reason": "Desktop listing."
+    },
+    {
+      "technique_id": "T1041",
+      "name": "Exfiltration Over C2 Channel",
+      "evidence": [
+        {
+          "text": "This data will be encrypted and appended to the outbound beacon request.",
+          "source_lines": [
+            83
+          ]
+        }
+      ],
+      "reason": "Data sent over C2."
+    },
+    {
+      "technique_id": "T1057",
+      "name": "Process Discovery",
+      "evidence": [
+        {
+          "text": "collects the entire running process ancestry from the infected machine via the CreateToolhelp32Snapshot API",
+          "source_lines": [
+            86
+          ]
+        }
+      ],
+      "reason": "Process listing."
+    },
+    {
+      "technique_id": "T1059.003",
+      "name": "Command and Scripting Interpreter: Windows Command Shell",
+      "evidence": [
+        {
+          "text": "C:\\Windows\\System32\\cmd.exe /c ipconfig /all",
+          "source_lines": [
+            89
+          ]
+        }
+      ],
+      "reason": "cmd.exe."
+    },
+    {
+      "technique_id": "T1016",
+      "name": "System Network Configuration Discovery",
+      "evidence": [
+        {
+          "text": "C:\\Windows\\System32\\cmd.exe /c ipconfig /all",
+          "source_lines": [
+            89
+          ]
+        }
+      ],
+      "reason": "ipconfig."
+    },
+    {
+      "technique_id": "T1082",
+      "name": "System Information Discovery",
+      "evidence": [
+        {
+          "text": "C:\\Windows\\System32\\cmd.exe /c systeminfo",
+          "source_lines": [
+            90
+          ]
+        }
+      ],
+      "reason": "systeminfo."
+    },
+    {
+      "technique_id": "T1482",
+      "name": "Domain Trust Discovery",
+      "evidence": [
+        {
+          "text": "C:\\Windows\\System32\\cmd.exe /c nltest /domain_trusts",
+          "source_lines": [
+            91
+          ]
+        }
+      ],
+      "reason": "Domain trusts."
+    },
+    {
+      "technique_id": "T1018",
+      "name": "Remote System Discovery",
+      "evidence": [
+        {
+          "text": "C:\\Windows\\System32\\cmd.exe /c net view /all /domain",
+          "source_lines": [
+            93
+          ]
+        }
+      ],
+      "reason": "net view."
+    },
+    {
+      "technique_id": "T1069.002",
+      "name": "Permission Groups Discovery: Domain Groups",
+      "evidence": [
+        {
+          "text": "net group \"Domain Admins\" /domain",
+          "source_lines": [
+            95
+          ]
+        }
+      ],
+      "reason": "Domain groups."
+    },
+    {
+      "technique_id": "T1518.001",
+      "name": "Software Discovery: Security Software Discovery",
+      "evidence": [
+        {
+          "text": "Path AntiVirusProduct Get * /Format:List",
+          "source_lines": [
+            96
+          ]
+        }
+      ],
+      "reason": "Antivirus discovery."
+    },
+    {
+      "technique_id": "T1033",
+      "name": "System Owner/User Discovery",
+      "evidence": [
+        {
+          "text": "C:\\Windows\\System32\\cmd.exe /c whoami /groups",
+          "source_lines": [
+            99
+          ]
+        }
+      ],
+      "reason": "whoami."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "This handler downloads a PE file from the C2 server then writes the content to disk",
+          "source_lines": [
+            112
+          ]
+        }
+      ],
+      "reason": "Download and execute."
+    },
+    {
+      "technique_id": "T1218.011",
+      "name": "System Binary Proxy Execution: Rundll32",
+      "evidence": [
+        {
+          "text": "and executes the DLL using rundll32.exe.",
+          "source_lines": [
+            114
+          ]
+        }
+      ],
+      "reason": "Rundll32."
+    },
+    {
+      "technique_id": "T1620",
+      "name": "Reflective Code Loading",
+      "evidence": [
+        {
+          "text": "allocates and copies the shellcode into memory then directly calls it with a new thread pointing at the shellcode.",
+          "source_lines": [
+            116
+          ]
+        }
+      ],
+      "reason": "Shellcode run in memory."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1566",
+      "name": "Phishing",
+      "evidence": [
+        {
+          "text": "Elastic Security Labs observed an increase in email campaigns delivering LATRODECTUS",
+          "source_lines": [
+            8
+          ]
+        }
+      ],
+      "reason": "Email delivery; attachment or link not stated."
+    },
+    {
+      "technique_id": "T1027.001",
+      "name": "Obfuscated Files or Information: Binary Padding",
+      "evidence": [
+        {
+          "text": "oversized JavaScript files",
+          "source_lines": [
+            8
+          ]
+        }
+      ],
+      "reason": "Oversized scripts imply padding."
+    },
+    {
+      "technique_id": "T1564.004",
+      "name": "Hide Artifacts: NTFS File Attributes",
+      "evidence": [
+        {
+          "text": "using an alternate data stream",
+          "source_lines": [
+            61
+          ]
+        }
+      ],
+      "reason": "ADS used for self-deletion, not hiding."
+    },
+    {
+      "technique_id": "T1036.004",
+      "name": "Masquerading: Masquerade Task or Service",
+      "evidence": [
+        {
+          "text": "In our sample, the task name is hardcoded as Updater",
+          "source_lines": [
+            59
+          ]
+        }
+      ],
+      "reason": "Generic task name; intent not stated."
+    }
+  ]
+}

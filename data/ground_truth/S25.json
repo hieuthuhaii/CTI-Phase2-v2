@@ -1,0 +1,163 @@
+{
+  "report_id": "S25",
+  "source_file": "sample_loader/DTPacker__a_.NET_Packer_with_a_Curious_Password.txt",
+  "title": "DTPacker .NET packer and downloader (Proofpoint)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "Mostly decoding details of the packer stages.",
+  "strict_gt": [
+    {
+      "technique_id": "T1566.001",
+      "name": "Phishing: Spearphishing Attachment",
+      "evidence": [
+        {
+          "text": "The attachment is typically a malicious document or compressed executable",
+          "source_lines": [
+            11
+          ]
+        }
+      ],
+      "reason": "Email attachments."
+    },
+    {
+      "technique_id": "T1204.002",
+      "name": "User Execution: Malicious File",
+      "evidence": [
+        {
+          "text": "when interacted with by a user, downloads the packer executable",
+          "source_lines": [
+            11
+          ]
+        }
+      ],
+      "reason": "User opens attachment."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "The download decodes to the usual second stage which in turn decodes to Agent Tesla.",
+          "source_lines": [
+            49
+          ]
+        }
+      ],
+      "reason": "Downloader variant."
+    },
+    {
+      "technique_id": "T1027.002",
+      "name": "Obfuscated Files or Information: Software Packing",
+      "evidence": [
+        {
+          "text": "we describe a two-stage commodity .NET packer or downloader",
+          "source_lines": [
+            8
+          ]
+        }
+      ],
+      "reason": "Packer."
+    },
+    {
+      "technique_id": "T1140",
+      "name": "Deobfuscate/Decode Files or Information",
+      "evidence": [
+        {
+          "text": "Earlier versions of DTPacker used a custom XOR routine to decode the malicious content in both stages.",
+          "source_lines": [
+            14
+          ]
+        }
+      ],
+      "reason": "XOR decoding."
+    },
+    {
+      "technique_id": "T1027.013",
+      "name": "Obfuscated Files or Information: Encrypted/Encoded File",
+      "evidence": [
+        {
+          "text": "The intermediate stage is stored in a .NET resource encoded with the custom XOR routine and key",
+          "source_lines": [
+            19
+          ]
+        }
+      ],
+      "reason": "Encoded resource."
+    },
+    {
+      "technique_id": "T1027",
+      "name": "Obfuscated Files or Information",
+      "evidence": [
+        {
+          "text": "the Download URLs are stored as strings obfuscated with junk Unicode characters",
+          "source_lines": [
+            29
+          ]
+        }
+      ],
+      "reason": "String obfuscation."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1036",
+      "name": "Masquerading",
+      "evidence": [
+        {
+          "text": "The sites masqueraded as legitimate Liverpool FC and fan-related websites.",
+          "source_lines": [
+            71
+          ]
+        }
+      ],
+      "reason": "Decoy download sites."
+    },
+    {
+      "technique_id": "T1497",
+      "name": "Virtualization/Sandbox Evasion",
+      "evidence": [
+        {
+          "text": "The malware uses multiple obfuscation techniques to evade antivirus, sandboxing, and analysis.",
+          "source_lines": [
+            9
+          ]
+        }
+      ],
+      "reason": "Sandbox evasion not detailed."
+    },
+    {
+      "technique_id": "T1620",
+      "name": "Reflective Code Loading",
+      "evidence": [
+        {
+          "text": "The malware decodes an embedded or downloaded resource to a DLL which contains the malware payload, and then executes the malware.",
+          "source_lines": [
+            11
+          ]
+        }
+      ],
+      "reason": "In-memory load implied."
+    },
+    {
+      "technique_id": "T1588.001",
+      "name": "Obtain Capabilities: Malware",
+      "evidence": [
+        {
+          "text": "It is likely distributed on underground forums.",
+          "source_lines": [
+            9
+          ]
+        }
+      ],
+      "reason": "Obtained malware; speculative."
+    }
+  ]
+}

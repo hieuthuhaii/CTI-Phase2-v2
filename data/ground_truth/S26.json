@@ -1,0 +1,98 @@
+{
+  "report_id": "S26",
+  "source_file": "sample_loader/Commodity_.NET_Packers_use_Embedded_Images_to_Hide_Payloads.txt",
+  "title": "CyaX and Hectobmp .NET packers hiding payloads in images (Proofpoint)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "Packer internals only; no delivery chain.",
+  "strict_gt": [
+    {
+      "technique_id": "T1027.003",
+      "name": "Obfuscated Files or Information: Steganography",
+      "evidence": [
+        {
+          "text": "We discuss two prevalent such packers used to distribute a wide variety of malware but hiding the intended payload in images.",
+          "source_lines": [
+            3
+          ]
+        }
+      ],
+      "reason": "Payload in images."
+    },
+    {
+      "technique_id": "T1027.002",
+      "name": "Obfuscated Files or Information: Software Packing",
+      "evidence": [
+        {
+          "text": "Sometimes the intermediate executable uses an additional commodity packer such as ConfuserEx or .NET Reactor.",
+          "source_lines": [
+            13
+          ]
+        }
+      ],
+      "reason": "Packing."
+    },
+    {
+      "technique_id": "T1027.009",
+      "name": "Obfuscated Files or Information: Embedded Payloads",
+      "evidence": [
+        {
+          "text": "the .NET executable contains a square PNG image in a .NET resource",
+          "source_lines": [
+            12
+          ]
+        }
+      ],
+      "reason": "Embedded payload."
+    },
+    {
+      "technique_id": "T1140",
+      "name": "Deobfuscate/Decode Files or Information",
+      "evidence": [
+        {
+          "text": "The image can be decoded to an intermediate executable, which contains a .NET resource which in turn can be decoded to the payload.",
+          "source_lines": [
+            13
+          ]
+        }
+      ],
+      "reason": "Decoding stages."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1027.015",
+      "name": "Obfuscated Files or Information: Compression",
+      "evidence": [
+        {
+          "text": "the payload is compressed using zlib Deflate",
+          "source_lines": [
+            63
+          ]
+        }
+      ],
+      "reason": "Compression."
+    },
+    {
+      "technique_id": "T1497",
+      "name": "Virtualization/Sandbox Evasion",
+      "evidence": [
+        {
+          "text": "Most malware is distributed in \"packed\" form: typically an executable containing code to evade antivirus detection and sandboxes before extracting and executing the intended payload.",
+          "source_lines": [
+            1
+          ]
+        }
+      ],
+      "reason": "Generic statement."
+    }
+  ]
+}

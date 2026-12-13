@@ -1,0 +1,228 @@
+{
+  "report_id": "S37",
+  "source_file": "sample_loader/Call_It_What_You_Want_Threat_Actor_Delivers_Highly_Targeted_Multistage_Polyglot_Malware.txt",
+  "title": "UNK_CraftyCamel polyglot files delivering Sosano (Proofpoint)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "Compromised supplier email, polyglot PDF/HTA/ZIP chain, Go backdoor.",
+  "strict_gt": [
+    {
+      "technique_id": "T1586.002",
+      "name": "Compromise Accounts: Email Accounts",
+      "evidence": [
+        {
+          "text": "leveraged access to a compromised email account belonging to the Indian electronics company INDIC Electronics to send malicious email messages",
+          "source_lines": [
+            11
+          ]
+        }
+      ],
+      "reason": "Compromised email account."
+    },
+    {
+      "technique_id": "T1566.002",
+      "name": "Phishing: Spearphishing Link",
+      "evidence": [
+        {
+          "text": "The emails contained URLs pointing to the actor-controlled domain indicelectronics[.]net",
+          "source_lines": [
+            11
+          ]
+        }
+      ],
+      "reason": "Links in email."
+    },
+    {
+      "technique_id": "T1583.001",
+      "name": "Acquire Infrastructure: Domains",
+      "evidence": [
+        {
+          "text": "which mimics the legitimate INDIC electronics domain",
+          "source_lines": [
+            11
+          ]
+        }
+      ],
+      "reason": "Lookalike domain."
+    },
+    {
+      "technique_id": "T1036.007",
+      "name": "Masquerading: Double File Extension",
+      "evidence": [
+        {
+          "text": "the XLS file was actually an LNK file using a double extension",
+          "source_lines": [
+            15
+          ]
+        }
+      ],
+      "reason": "Double extension."
+    },
+    {
+      "technique_id": "T1027.009",
+      "name": "Obfuscated Files or Information: Embedded Payloads",
+      "evidence": [
+        {
+          "text": "the first, a PDF file appended with an HTA while the second PDF file had a ZIP archive appended",
+          "source_lines": [
+            15
+          ]
+        }
+      ],
+      "reason": "Polyglot embedded payloads."
+    },
+    {
+      "technique_id": "T1059.003",
+      "name": "Command and Scripting Interpreter: Windows Command Shell",
+      "evidence": [
+        {
+          "text": "The LNK file launches cmd[.]exe",
+          "source_lines": [
+            21
+          ]
+        }
+      ],
+      "reason": "cmd.exe."
+    },
+    {
+      "technique_id": "T1218.005",
+      "name": "System Binary Proxy Execution: Mshta",
+      "evidence": [
+        {
+          "text": "uses mshta[.]exe to execute the PDF/HTA polyglot file",
+          "source_lines": [
+            21
+          ]
+        }
+      ],
+      "reason": "Mshta."
+    },
+    {
+      "technique_id": "T1547.001",
+      "name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
+      "evidence": [
+        {
+          "text": "The HTA then writes the URL file to the registry for persistence",
+          "source_lines": [
+            23
+          ]
+        }
+      ],
+      "reason": "Registry persistence."
+    },
+    {
+      "technique_id": "T1140",
+      "name": "Deobfuscate/Decode Files or Information",
+      "evidence": [
+        {
+          "text": "Once found, the JPG gets XORed with the string",
+          "source_lines": [
+            23
+          ]
+        }
+      ],
+      "reason": "XOR decoding."
+    },
+    {
+      "technique_id": "T1027",
+      "name": "Obfuscated Files or Information",
+      "evidence": [
+        {
+          "text": "with additional, unnecessary Golang libraries to obfuscate and complicate analysis",
+          "source_lines": [
+            27
+          ]
+        }
+      ],
+      "reason": "Bloated binary."
+    },
+    {
+      "technique_id": "T1497.003",
+      "name": "Virtualization/Sandbox Evasion: Time Based Checks",
+      "evidence": [
+        {
+          "text": "This sleep routine helps the malware evade detection in automated analysis sandboxes and endpoint defenses.",
+          "source_lines": [
+            28
+          ]
+        }
+      ],
+      "reason": "Random sleep."
+    },
+    {
+      "technique_id": "T1071.001",
+      "name": "Application Layer Protocol: Web Protocols",
+      "evidence": [
+        {
+          "text": "the malware waits for further commands by periodically sending an HTTP GET request to the C2 server",
+          "source_lines": [
+            29
+          ]
+        }
+      ],
+      "reason": "HTTP C2."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "The Sosano backdoor can download and execute a next stage payload",
+          "source_lines": [
+            31
+          ]
+        }
+      ],
+      "reason": "Next stage."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1199",
+      "name": "Trusted Relationship",
+      "evidence": [
+        {
+          "text": "The malicious messages were sent from a compromised entity in a trusted business relationship with the targets",
+          "source_lines": [
+            3
+          ]
+        }
+      ],
+      "reason": "Trusted partner used for phishing."
+    },
+    {
+      "technique_id": "T1036.008",
+      "name": "Masquerading: Masquerade File Type",
+      "evidence": [
+        {
+          "text": "The executable looks for a file called",
+          "source_lines": [
+            23
+          ]
+        }
+      ],
+      "reason": "DLL stored as JPG."
+    },
+    {
+      "technique_id": "T1204.002",
+      "name": "User Execution: Malicious File",
+      "evidence": [
+        {
+          "text": "which downloaded a ZIP archive that, at first glance, contained an XLS file and two PDF files",
+          "source_lines": [
+            12
+          ]
+        }
+      ],
+      "reason": "User action implied."
+    }
+  ]
+}

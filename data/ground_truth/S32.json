@@ -1,0 +1,143 @@
+{
+  "report_id": "S32",
+  "source_file": "sample_loader/Examining Powload’s Evolution.txt",
+  "title": "Powload macro downloader with steganography (Trend Micro)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "Short report on spam macros, image steganography and region checks.",
+  "strict_gt": [
+    {
+      "technique_id": "T1566.001",
+      "name": "Phishing: Spearphishing Attachment",
+      "evidence": [
+        {
+          "text": "The attachments in the spam emails have malicious macro code embedded inside the document",
+          "source_lines": [
+            10
+          ]
+        }
+      ],
+      "reason": "Attachments."
+    },
+    {
+      "technique_id": "T1059.005",
+      "name": "Command and Scripting Interpreter: Visual Basic",
+      "evidence": [
+        {
+          "text": "have malicious macro code embedded inside the document that executes a PowerShell script",
+          "source_lines": [
+            10
+          ]
+        }
+      ],
+      "reason": "VBA macro."
+    },
+    {
+      "technique_id": "T1059.001",
+      "name": "Command and Scripting Interpreter: PowerShell",
+      "evidence": [
+        {
+          "text": "executes a PowerShell script, which downloads an image hosted online",
+          "source_lines": [
+            10
+          ]
+        }
+      ],
+      "reason": "PowerShell."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "which downloads an image hosted online",
+          "source_lines": [
+            10
+          ]
+        }
+      ],
+      "reason": "Downloads image."
+    },
+    {
+      "technique_id": "T1027.003",
+      "name": "Obfuscated Files or Information: Steganography",
+      "evidence": [
+        {
+          "text": "it uses steganography to retrieve an image containing malicious code",
+          "source_lines": [
+            9
+          ]
+        }
+      ],
+      "reason": "Steganography."
+    },
+    {
+      "technique_id": "T1204.002",
+      "name": "User Execution: Malicious File",
+      "evidence": [
+        {
+          "text": "to urge users to download and click the attachments",
+          "source_lines": [
+            13
+          ]
+        }
+      ],
+      "reason": "User opens attachment."
+    },
+    {
+      "technique_id": "T1614",
+      "name": "System Location Discovery",
+      "evidence": [
+        {
+          "text": "Others get the value of the xlCountrySetting property",
+          "source_lines": [
+            17
+          ]
+        },
+        {
+          "text": "determine the location by accessing a URL",
+          "source_lines": [
+            17
+          ]
+        }
+      ],
+      "reason": "Location discovery."
+    },
+    {
+      "technique_id": "T1480",
+      "name": "Execution Guardrails",
+      "evidence": [
+        {
+          "text": "will only execute its main routine if the xlCountrySetting is equal to 81 (Japan) or 82 (Korea)",
+          "source_lines": [
+            19
+          ]
+        }
+      ],
+      "reason": "Execution guardrail."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1586.002",
+      "name": "Compromise Accounts: Email Accounts",
+      "evidence": [
+        {
+          "text": "hijacking email accounts",
+          "source_lines": [
+            2
+          ]
+        }
+      ],
+      "reason": "Mentioned only in overview."
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "report_id": "S38",
+  "source_file": "sample_loader/Threat_Actor_Abuses_Cloudflare_Tunnels_to_Deliver_RATs.txt",
+  "title": "RAT delivery via TryCloudflare tunnels (Proofpoint)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "Email to .URL/LNK/BAT/Python chain; two campaign examples.",
+  "strict_gt": [
+    {
+      "technique_id": "T1566.002",
+      "name": "Phishing: Spearphishing Link",
+      "evidence": [
+        {
+          "text": "tax-themed messages contained URLs leading to a zipped .URL file",
+          "source_lines": [
+            19
+          ]
+        }
+      ],
+      "reason": "Links."
+    },
+    {
+      "technique_id": "T1566.001",
+      "name": "Phishing: Spearphishing Attachment",
+      "evidence": [
+        {
+          "text": "messages contained HTML attachments with a search-ms query which pointed to a LNK file",
+          "source_lines": [
+            26
+          ]
+        }
+      ],
+      "reason": "HTML attachments."
+    },
+    {
+      "technique_id": "T1204.001",
+      "name": "User Execution: Malicious Link",
+      "evidence": [
+        {
+          "text": "clicking on the malicious link",
+          "source_lines": [
+            33
+          ]
+        }
+      ],
+      "reason": "User clicks link."
+    },
+    {
+      "technique_id": "T1204.002",
+      "name": "User Execution: Malicious File",
+      "evidence": [
+        {
+          "text": "double clicking on multiple files such as the LNK or VBS files",
+          "source_lines": [
+            33
+          ]
+        }
+      ],
+      "reason": "User runs files."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "When executed, it establishes a connection to an external file share, typically via WebDAV, to download an LNK or VBS file.",
+          "source_lines": [
+            9
+          ]
+        }
+      ],
+      "reason": "WebDAV download."
+    },
+    {
+      "technique_id": "T1059.003",
+      "name": "Command and Scripting Interpreter: Windows Command Shell",
+      "evidence": [
+        {
+          "text": "the LNK/VBS executes a BAT or CMD file that downloads a Python installer package and a series of Python scripts leading to malware installation",
+          "source_lines": [
+            9
+          ]
+        }
+      ],
+      "reason": "BAT/CMD."
+    },
+    {
+      "technique_id": "T1059.006",
+      "name": "Command and Scripting Interpreter: Python",
+      "evidence": [
+        {
+          "text": "each unique Python script leading to the installation of a different malware",
+          "source_lines": [
+            10
+          ]
+        }
+      ],
+      "reason": "Python scripts."
+    },
+    {
+      "technique_id": "T1059.001",
+      "name": "Command and Scripting Interpreter: PowerShell",
+      "evidence": [
+        {
+          "text": "it led to a CMD helper script which called PowerShell to download a zipped Python package and Python scripts",
+          "source_lines": [
+            21
+          ]
+        }
+      ],
+      "reason": "PowerShell."
+    },
+    {
+      "technique_id": "T1027",
+      "name": "Obfuscated Files or Information",
+      "evidence": [
+        {
+          "text": "this changed in June when the threat actors began to incorporate obfuscation in their code",
+          "source_lines": [
+            13
+          ]
+        }
+      ],
+      "reason": "Script obfuscation."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1572",
+      "name": "Protocol Tunneling",
+      "evidence": [
+        {
+          "text": "the activity abuses the TryCloudflare feature that allows an attacker to create a one-time tunnel without creating an account",
+          "source_lines": [
+            7
+          ]
+        }
+      ],
+      "reason": "Tunnel used for staging."
+    },
+    {
+      "technique_id": "T1059.005",
+      "name": "Command and Scripting Interpreter: Visual Basic",
+      "evidence": [
+        {
+          "text": "When executed, the LNK/VBS executes a BAT or CMD file",
+          "source_lines": [
+            9
+          ]
+        }
+      ],
+      "reason": "VBS role unclear."
+    },
+    {
+      "technique_id": "T1036",
+      "name": "Masquerading",
+      "evidence": [
+        {
+          "text": "Typically in campaigns, a benign PDF is displayed to the user to appear legitimate.",
+          "source_lines": [
+            9
+          ]
+        }
+      ],
+      "reason": "Decoy PDF."
+    }
+  ]
+}

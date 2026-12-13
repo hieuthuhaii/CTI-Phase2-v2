@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-loader_spec.py - ATT&CK ground truth for the 20 loader reports S01-S20 (data/sample_loader), GT v2 policy.
+loader_spec.py - ATT&CK ground truth for the 50 loader reports S01-S50 (data/sample_loader), GT v2 policy.
 
 Labelled by Claude from the report text only, WITHOUT looking at the pipeline's ATT&CK output for these
 reports (blind to predictions). To be reviewed by the author. Each entry: technique id, list of
 (verbatim evidence span, 1-based source line), reason. Names are filled from ATT&CK 18.1 by build().
 
-    python data/ground_truth/loader_spec.py      # writes S01.json ... S20.json, manifest + summary rows
+    python data/ground_truth/loader_spec.py      # writes S01.json ... S50.json, manifest + summary rows
 """
 from __future__ import annotations
 
@@ -595,6 +595,842 @@ report("S20", "r00389__phase_6__unknown__phantomvai_loader_delivers_a_range_of_i
        [
            ("T1620", [("the PowerShell script decodes the text and loads the DLL", 16)], "Reflective load implied."),
            ("T1480", [("If it finds a match, Katz Stealer stops executing.", 26)], "CIS check as guardrail."),
+       ])
+
+
+# ---------------------------------------------------------------- third batch S21-S40 (added 2026-11-15)
+# ---------------------------------------------------------------- S21 GHOSTPULSE
+report("S21", "GHOSTPULSE_haunts_victims_using_defense_evasion_bag_o_tricks.txt",
+       "GHOSTPULSE loader via signed MSIX packages (Elastic)",
+       "Long technical analysis of a three-stage loader; delivery via MSIX, many evasion techniques.",
+       [
+           ("T1553.002", [("Elastic Security Labs has observed a campaign to compromise users with signed MSIX application packages to gain initial access.", 2)], "Signed MSIX packages."),
+           ("T1204.002", [("we suspect the users are directed to download malicious MSIX packages", 4)], "User installs the MSIX package."),
+           ("T1059.001", [("a PowerShell script is covertly used to download, decrypt, and execute GHOSTPULSE on the system.", 5)], "PowerShell stage 0."),
+           ("T1105", [("the PowerShell script downloads a GPG-encrypted file from manojsinghnegi[.]com/2.tar.gpg", 7)], "Downloads the encrypted archive."),
+           ("T1140", [("Next, the PowerShell script decrypts the file using the command-line GPG utility using the following parameters:", 9)], "GPG decryption."),
+           ("T1036.003", [("which is in reality a renamed signed gup.exe", 25)], "Renamed legitimate updater binary."),
+           ("T1574.001", [("The first stage of GHOSTPULSE is embedded within a malicious DLL that undergoes side-loading through a benign executable.", 31)], "DLL side-loading."),
+           ("T1027.013", [("an encrypted file in one example handoff.wav", 26)], "Encrypted payload file."),
+           ("T1027.007", [("utilizing the CRC32 algorithm as the API name hashing mechanism", 106)], "API hashing."),
+           ("T1055", [("Shellcode (Stage 2) contained inside the decrypted and decompressed blob of data is written to the .text section of the freshly loaded DLL and then executed.", 104)], "Module stomping."),
+           ("T1106", [("When the malware necessitates the execution of an NT API, it adds the API offset to the base address of ntdll.dll", 171)], "Direct NT API calls."),
+           ("T1547.009", [("GHOSTPULSE has the ability to establish persistence, if configured to, by generating an .lnk", 188)], "Shortcut persistence."),
+           ("T1055.013", [("GHOSTPULSE employs Process Doppelgänging, leveraging the NTFS transactions feature to inject the final payload into a new child process.", 212)], "Process Doppelganging."),
+           ("T1102.001", [("In SectopRAT samples, the malware first reaches out to Pastebin to retrieve the command and control address.", 232)], "Pastebin dead drop resolver."),
+       ],
+       [
+           ("T1036.005", [("The masquerading themes we’ve observed include installers for Chrome, Brave, Edge, Grammarly, and WebEx to highlight a few.", 4)], "Fake installers; naming not detailed."),
+           ("T1583.008", [("compromised websites, search-engine optimization (SEO) techniques, or malvertising", 4)], "Suspected delivery vectors only."),
+           ("T1027.015", [("At this stage, the data blob, which is already compressed, undergoes decompression by the malware.", 101)], "Compressed payload."),
+           ("T1055.012", [("The malware then initiates a suspended child process using the executable specified in the Stage 2 configuration", 195)], "Suspended process overwritten; hollowing-like."),
+           ("T1571", [("over TCP port 15647", 233)], "Payload C2 port."),
+       ])
+
+# ---------------------------------------------------------------- S22 Bumblebee
+report("S22", "This_isnt_Optimus_Primes_Bumblebee_but_its_Still_Transforming.txt",
+       "Bumblebee downloader (Proofpoint)",
+       "Email campaigns with ISO/LNK and capability analysis of the loader.",
+       [
+           ("T1566.002", [("Once clicked, this would link the user to the download of a zipped ISO file, hosted on OneDrive.", 15)], "Link in email."),
+           ("T1566.001", [("delivering emails that appeared to be replies to existing benign email conversations with malicious zipped ISO attachments", 29)], "Zipped ISO attachments."),
+           ("T1204.002", [("The shortcut file, if ran, executed", 39)], "User runs the LNK."),
+           ("T1218.011", [('rundll32.exe "C:\\Windows\\System32\\rundll32.exe"', 24)], "Rundll32 runs the DLL."),
+           ("T1027.013", [("The zipped ISO was password-protected", 31)], "Password-protected archive."),
+           ("T1480.002", [("a unique event is created that serves as a mutex to ensure only a single instance of the loader is running", 54)], "Single-instance mutex."),
+           ("T1047", [("The following WMI queries are executed via a COM object to gather details needed for communication:", 56)], "WMI queries."),
+           ("T1082", [("the malware begins gathering system information", 56)], "System information."),
+           ("T1033", [("the loader creates the system version string which includes the caption of a WMI query, the host's username, and the domain of the host if applicable", 61)], "Username collection."),
+           ("T1055.004", [("this loader utilizes an asynchronous procedure call (APC) injection to start the shellcode", 5)], "APC injection."),
+           ("T1055.001", [("The Dij command adds the ability to inject DLLs into the memory of other processes.", 78)], "DLL injection."),
+           ("T1105", [("Bumblebee's objective is to download and execute additional payloads.", 10)], "Downloads payloads."),
+           ("T1140", [("It takes the base64 decoded content from the server response", 75)], "Base64 decoding."),
+           ("T1559.001", [("writes it to disk at a hardcoded path and executes it via a COM object", 75)], "Execution through COM."),
+           ("T1053.005", [("A scheduled task is created that invokes the Visual Basic Script via wscript.exe.", 71)], "Scheduled task persistence."),
+           ("T1059.005", [("creating a Visual Basic Script that will load the DLL", 71)], "VBS loader script."),
+           ("T1497.001", [("Specifically, the inclusion of anti-VM and anti-sandbox checks.", 92)], "Anti-VM checks."),
+           ("T1057", [("checks current running processes against a hardcoded list of common tools used by malware analysts", 108)], "Process list check."),
+           ("T1573.001", [("The developers added RC4 via a hardcoded key to the sample which is used to encrypt the requests and decrypt the responses.", 105)], "RC4-encrypted C2."),
+       ],
+       [
+           ("T1036", [("The appearance of the opened HTML file masqueraded to look like an email containing a link to an unpaid invoice.", 17)], "HTML lure masquerading as email."),
+           ("T1071.001", [("The loader checks into the C2 every 25 seconds to retrieve commands.", 62)], "Protocol implied by User-Agent only."),
+           ("T1134", [("it prepares the process for injection by enabling debug privileges", 80)], "Debug privilege enabled."),
+           ("T1027.007", [("via a dynamically resolved NtQueueApcThread", 88)], "Dynamic API resolution."),
+           ("T1070.004", [("Sdl: uninstall loader", 68)], "Uninstall command; deletion not described."),
+       ])
+
+# ---------------------------------------------------------------- S23 Pikabot
+report("S23", "Black Basta-Affiliated Water Curupira’s Pikabot Spam Campaign.txt",
+       "Pikabot spam campaign by Water Curupira (Trend Micro)",
+       "Thread-hijacking spam, JS/IMG/PDF chains, loader anti-analysis and core module discovery.",
+       [
+           ("T1566.001", [("through spam emails containing an archive or a PDF attachment", 7)], "Malicious attachments."),
+           ("T1027.013", [("This attachment is either a password-protected archive ZIP file containing an IMG file or a PDF file.", 10)], "Password-protected archive."),
+           ("T1204.002", [("Once executed by the victim, the script will attempt to execute a series of commands using conditional execution.", 13)], "Victim runs the script."),
+           ("T1027", [("The attached archive contains a heavily obfuscated JavaScript (JS) with a file size amounting to more than 100 KB.", 13)], "Obfuscated JS."),
+           ("T1059.007", [("The JavaScript will run multiple commands in an attempt to retrieve the malicious payload from different external websites using Curl.exe", 25)], "JavaScript downloader."),
+           ("T1059.003", [("The script attempts command execution using cmd.exe.", 14)], "cmd.exe."),
+           ("T1105", [("the script employs Curl.exe to download the Pikabot payload from an external server", 14)], "Curl download."),
+           ("T1218.011", [("it uses rundll32.exe to execute the downloaded Pikabot payload", 15)], "Rundll32."),
+           ("T1036", [("an LNK file posing as a Word document", 17)], "LNK disguised as document."),
+           ("T1622", [("a shellcode that identifies if the process is being debugged by calling the Windows API NtQueryInformationProcess twice", 28)], "Debugger check."),
+           ("T1497.001", [("The DLL files loaded to detect sandboxes", 41)], "Sandbox DLL check."),
+           ("T1027.003", [("the malware loads a set of PNG images from its resources section which contains an encrypted chunk of the core module", 42)], "Payload hidden in PNG images."),
+           ("T1140", [("Once the core payload has been decrypted", 42)], "Decrypts the core module."),
+           ("T1055", [("the Pikabot injector creates a suspended process (%System%\\SearchProtocolHost) and injects the core module into it", 42)], "Injection into SearchProtocolHost."),
+           ("T1106", [("The injector uses indirect system calls to hide its injection.", 42)], "Indirect syscalls."),
+           ("T1027.007", [("Using a hash of each API", 43)], "API hashing."),
+           ("T1614.001", [("and stops its execution if the language is any of the following", 44)], "Language check."),
+           ("T1480.002", [("ensure that only one instance of itself is running by creating a hard-coded mutex", 47)], "Mutex."),
+           ("T1082", [("involves obtaining details about the victim", 48)], "System details."),
+           ("T1033", [("whoami.exe /all", 51)], "whoami."),
+           ("T1016", [("ipconfig.exe /all", 52)], "ipconfig."),
+           ("T1049", [("netstat.exe -aon", 53)], "netstat."),
+           ("T1057", [("A list of running processes on the system will also be gathered", 55)], "Process listing."),
+           ("T1041", [("Once all the information is gathered, it will be sent to one of the following IP addresses", 56)], "Sends data to C2."),
+       ],
+       [
+           ("T1585.002", [("Malicious actors send these emails using addresses (created either through new domains or free email services)", 9)], "Sender accounts created; not detailed."),
+           ("T1571", [("70[.]34[.]209[.]101:13720", 57)], "Non-standard C2 ports."),
+           ("T1055.012", [("the Pikabot injector creates a suspended process", 42)], "Suspended-process injection; hollowing not stated."),
+       ])
+
+# ---------------------------------------------------------------- S24 DarkGate
+report("S24", "DarkGate Opens Organizations for Attack via Skype, Teams.txt",
+       "DarkGate via Skype and Teams messages (Trend Micro)",
+       "IM-delivered VBS/LNK leading to AutoIt-based DarkGate; capability list at the start.",
+       [
+           ("T1566.003", [("abusing instant messaging platforms to deliver a VBA loader script to victims", 4)], "Phishing via Skype/Teams."),
+           ("T1586", [("The victims received a message from a compromised Skype account", 20)], "Compromised account used to send."),
+           ("T1199", [("the threat actor abused a trusted relationship between the two organizations to deceive the recipient", 19)], "Trusted supplier relationship."),
+           ("T1204.002", [("The VBA script, once executed by the victim", 21)], "Victim runs the script."),
+           ("T1036.007", [("The spacing in the file name tricks the user into believing the file is a .PDF document while hiding the real format as www.skype[.]vbs.", 20),
+                          ("The .ZIP file contains the following .LNK files posing as a PDF document:", 27)], "Double extension."),
+           ("T1059.005", [("detected the loading of the VBA script via its execution using the Windows native wscript.exe", 22)], "VBScript via wscript."),
+           ("T1059.003", [("Curl was executed via cmd.exe with the following parameters", 23)], "cmd.exe."),
+           ("T1105", [("The script then downloads the AutoIt3 executable and .AU3 script from an external server hosting the files.", 21)], "Downloads AutoIt and script."),
+           ("T1036.003", [("copies the legitimate curl.exe with same name of the directory created", 21)], "Renamed curl.exe."),
+           ("T1059.010", [("DarkGate also uses a Windows-specific automation and scripting tool called AutoIt to deliver and execute its malicious capabilities.", 16)], "AutoIt."),
+           ("T1027.010", [("the addition of obfuscation to its command lines", 17)], "Command obfuscation."),
+           ("T1204.001", [("The victim is lured to navigate the SharePoint site given and download the file", 26)], "SharePoint link."),
+           ("T1140", [("to decrypt and execute the DarkGate payload", 40)], "Decrypts the payload."),
+           ("T1055", [("These are injected with shellcode to execute the DarkGate payload in memory.", 41)], "Shellcode injection."),
+           ("T1547.001", [("The malware achieves persistence by dropping a randomly named LNK file to the Windows User Startup folder", 42)], "Startup folder."),
+           ("T1036.005", [("which helps in its attempt to masquerade itself", 50)], "Intel/Adobe folders."),
+       ],
+       [
+           ("T1497.001", [("The AU3 file first performs the following checks before loading the script.", 37)], "Environment checks."),
+           ("T1056.001", [("Perform keylogging", 13)], "Capability list."),
+           ("T1555.003", [("Steal information from browsers", 14)], "Capability list."),
+           ("T1219", [("Implement remote access software (such as remote desktop protocol or RDP, hidden virtual network computing or hVNC, and AnyDesk)", 11)], "Capability list."),
+           ("T1496", [("Enable cryptocurrency mining functionality (start, stop, and configure)", 12)], "Capability list."),
+       ])
+
+# ---------------------------------------------------------------- S25 DTPacker
+report("S25", "DTPacker__a_.NET_Packer_with_a_Curious_Password.txt",
+       "DTPacker .NET packer and downloader (Proofpoint)",
+       "Mostly decoding details of the packer stages.",
+       [
+           ("T1566.001", [("The attachment is typically a malicious document or compressed executable", 11)], "Email attachments."),
+           ("T1204.002", [("when interacted with by a user, downloads the packer executable", 11)], "User opens attachment."),
+           ("T1105", [("The download decodes to the usual second stage which in turn decodes to Agent Tesla.", 49)], "Downloader variant."),
+           ("T1027.002", [("we describe a two-stage commodity .NET packer or downloader", 8)], "Packer."),
+           ("T1140", [("Earlier versions of DTPacker used a custom XOR routine to decode the malicious content in both stages.", 14)], "XOR decoding."),
+           ("T1027.013", [("The intermediate stage is stored in a .NET resource encoded with the custom XOR routine and key", 19)], "Encoded resource."),
+           ("T1027", [("the Download URLs are stored as strings obfuscated with junk Unicode characters", 29)], "String obfuscation."),
+       ],
+       [
+           ("T1036", [("The sites masqueraded as legitimate Liverpool FC and fan-related websites.", 71)], "Decoy download sites."),
+           ("T1497", [("The malware uses multiple obfuscation techniques to evade antivirus, sandboxing, and analysis.", 9)], "Sandbox evasion not detailed."),
+           ("T1620", [("The malware decodes an embedded or downloaded resource to a DLL which contains the malware payload, and then executes the malware.", 11)], "In-memory load implied."),
+           ("T1588.001", [("It is likely distributed on underground forums.", 9)], "Obtained malware; speculative."),
+       ])
+
+# ---------------------------------------------------------------- S26 CyaX / Hectobmp packers
+report("S26", "Commodity_.NET_Packers_use_Embedded_Images_to_Hide_Payloads.txt",
+       "CyaX and Hectobmp .NET packers hiding payloads in images (Proofpoint)",
+       "Packer internals only; no delivery chain.",
+       [
+           ("T1027.003", [("We discuss two prevalent such packers used to distribute a wide variety of malware but hiding the intended payload in images.", 3)], "Payload in images."),
+           ("T1027.002", [("Sometimes the intermediate executable uses an additional commodity packer such as ConfuserEx or .NET Reactor.", 13)], "Packing."),
+           ("T1027.009", [("the .NET executable contains a square PNG image in a .NET resource", 12)], "Embedded payload."),
+           ("T1140", [("The image can be decoded to an intermediate executable, which contains a .NET resource which in turn can be decoded to the payload.", 13)], "Decoding stages."),
+       ],
+       [
+           ("T1027.015", [("the payload is compressed using zlib Deflate", 63)], "Compression."),
+           ("T1497", [("Most malware is distributed in \"packed\" form: typically an executable containing code to evade antivirus detection and sandboxes before extracting and executing the intended payload.", 1)], "Generic statement."),
+       ])
+
+# ---------------------------------------------------------------- S27 HCrypt
+report("S27", "Water Basilisk Uses New HCrypt Variant to Flood Victims with RAT Payloads.txt",
+       "Water Basilisk HCrypt campaign (Trend Micro)",
+       "ISO/VBS/PowerShell fileless chain loading multiple RATs.",
+       [
+           ("T1566", [("A phishing email or website tricks a user into downloading and executing the malicious ISO file that contains the initial VBScript stager", 15)], "Phishing email or site."),
+           ("T1204.002", [("tricks a user into downloading and executing the malicious ISO file", 15)], "User opens ISO."),
+           ("T1059.005", [("This file contains an obfuscated VBScript stager responsible for downloading and executing the next stage", 8)], "VBScript."),
+           ("T1059.001", [("The final stage is an obfuscated PowerShell script that contains the payloads", 9)], "PowerShell."),
+           ("T1027", [("This new variant uses a newer obfuscation mechanism compared to what has been observed in past reports.", 4)], "Obfuscation."),
+           ("T1105", [("The initial VBScript downloads and executes the next stage VBScript content via a PowerShell command in memory", 16)], "Downloads next stage."),
+           ("T1608.001", [("the attacker mostly used publicly available file hosting services such as", 7)], "Malware hosted on file sharing."),
+           ("T1584.004", [("hacked WordPress websites were used to host phishing kits", 7)], "Compromised web servers."),
+           ("T1547.001", [("adding it to the Startup path", 24)], "Startup persistence."),
+           ("T1055", [("responsible for deobfuscating, loading, and injecting payload(s) into the given hardcoded legitimate process", 26)], "Injection into legitimate process."),
+           ("T1620", [("which reflectively loads a .NET PE payload in a selected .NET legitimate process", 27)], "Reflective load."),
+           ("T1140", [("The final stage PowerShell is responsible for deobfuscating and injecting the payload", 18)], "Deobfuscation."),
+           ("T1115", [("clipboard content for Bitcoin and Ethereum addresses using regex", 30)], "Clipboard monitoring."),
+       ],
+       [
+           ("T1565", [("then replaces them with the attacker", 30)], "Clipboard address replacement."),
+           ("T1588.001", [("It is identified as a crypter-as-a-service, paid for by threat actors to load a RAT", 5)], "Purchased crypter."),
+       ])
+
+# ---------------------------------------------------------------- S28 SeroXen
+report("S28", "SeroXen Incorporates Latest BatCloak Engine Iteration.txt",
+       "SeroXen with BatCloak batch obfuscation (Trend Micro)",
+       "Obfuscated batch loader, PowerShell decryption and reflective load; builder analysis.",
+       [
+           ("T1204.002", [("the targeted user is lured into executing a batch file", 9)], "User runs batch file."),
+           ("T1059.003", [("The batch file's role is to deobfuscate the PowerShell script and execute it.", 54)], "Batch."),
+           ("T1027.010", [("Utilization of sophisticated string manipulation techniques to obfuscate the initial", 16)], "Command obfuscation."),
+           ("T1027.016", [("the incorporation of superfluous code fragments or", 21)], "Junk code."),
+           ("T1036.003", [("Copy the PowerShell executable from System32 to the current directory", 25),
+                          ("Name this copied PowerShell after the batch filename with an appended .exe", 27)], "Renamed PowerShell copy."),
+           ("T1059.001", [("Use the PowerShell command to decrypt and execute the encrypted payload", 28)], "PowerShell."),
+           ("T1140", [("The deobfuscated sequence of PowerShell commands decrypt the payload and employ an assembly reflection mechanism to reflectively load it.", 36)], "Decryption."),
+           ("T1620", [("The deobfuscated sequence of PowerShell commands decrypt the payload and employ an assembly reflection mechanism to reflectively load it.", 36)], "Reflective load."),
+           ("T1027.013", [("Next, the builder compresses the C# loader, encrypts it using AES/XOR (depending on the configuration), and encodes it in Base64.", 53)], "Encrypted payload."),
+           ("T1027.009", [("Finally, it creates a batch file and includes the encoded C# loader binary into it.", 53)], "Embedded payload."),
+           ("T1562.001", [("This technique is used to attempt evading user-land monitoring done by antivirus technologies and/or endpoint detection and response (EDR) solutions", 51)], "API unhooking."),
+           ("T1608.001", [("these malicious archives are hosted on the Discord CDN", 10)], "Discord CDN hosting."),
+       ],
+       [
+           ("T1036", [("The figure sample exhibits an obfuscated SeroXen batch payload camouflaged under the guise of a Fortnite hack.", 13)], "Game cheat lure."),
+           ("T1014", [("SeroXen is a modified version of Quasar RAT with a rootkit and other modifications", 45)], "Rootkit not described."),
+       ])
+
+# ---------------------------------------------------------------- S29 Netwalker
+report("S29", "Reflective Loading Runs Netwalker Fileless Ransomware.txt",
+       "Netwalker via reflective DLL loading in PowerShell (Trend Micro)",
+       "PowerShell loader and ransomware behaviour.",
+       [
+           ("T1059.001", [("written in PowerShell and executed directly in memory", 4)], "PowerShell."),
+           ("T1620", [("This type of threat leverages a technique called reflective dynamic-link library (DLL) injection, also referred to as reflective DLL loading.", 5)], "Reflective loading."),
+           ("T1055.001", [("The file reflectively injects a ransomware DLL into the memory of the legitimate running process explorer.exe.", 14)], "DLL injection into explorer."),
+           ("T1027", [("The script hides under multiple layers of encryption, obfuscation, and encoding techniques.", 8)], "Layered obfuscation."),
+           ("T1140", [("The top-most layer executes a base64-encoded command.", 8)], "Decoding layers."),
+           ("T1027.009", [("The ransomware is embedded in the script in hex format.", 14)], "Embedded payload."),
+           ("T1082", [("determine the environment it is running on", 17)], "Architecture check."),
+           ("T1057", [("in this case it searches for the running Windows Explorer process", 25)], "Process search."),
+           ("T1490", [("Finally, it deletes Shadow Volume Copies", 29)], "Shadow copies."),
+           ("T1486", [("after it has encrypted the data and documents of the victim", 35)], "Encryption."),
+           ("T1112", [("It adds the following registry entry.", 37)], "Registry entry."),
+           ("T1489", [("The ransomware terminates some processes and services", 41)], "Stops services."),
+           ("T1562.001", [("The ransomware also stops security software-related processes to evade detection", 50)], "Stops security software."),
+       ],
+       [
+           ("T1106", [("To successfully perform reflective injection, it first locates the API addresses of the functions it needs from kernell32.dll:", 19)], "API resolution."),
+           ("T1083", [("Netwalker mainly targets common user files during its encryption routine", 60)], "File targeting."),
+       ])
+
+# ---------------------------------------------------------------- S30 Trickbot JS
+report("S30", "Trickbot Delivered via Highly Obfuscated JS File.txt",
+       "Trickbot via obfuscated JS dropped from Word document (Trend Micro)",
+       "Spam document, JS downloader with sandbox checks, Trickbot capabilities.",
+       [
+           ("T1566.001", [("from distributed spam emails that contain a Microsoft Word document with enabled macro", 4)], "Malicious attachment."),
+           ("T1204.002", [("Once the document is clicked, it drops a heavily obfuscated JS file (JavaScript) that downloads Trickbot as its payload.", 4)], "User opens document."),
+           ("T1027", [("The script is obfuscated and contains different functions.", 10)], "Obfuscated JS."),
+           ("T1059.007", [("the JS file is already running in the background", 12)], "JavaScript."),
+           ("T1547.001", [("For persistence, the malware creates a copy of itself into the Startup folder as Shell.jse.", 14)], "Startup folder."),
+           ("T1057", [("The JS file also checks for running processes", 14)], "Process check."),
+           ("T1497.001", [("the malware assumes it to be an indicator that it is running in a virtual or sandbox environment", 15)], "Sandbox check."),
+           ("T1033", [("the malware inspects if the environment it runs in relates to specific usernames", 15)], "Username check."),
+           ("T1105", [("then checks for the file to be downloaded", 54)], "Downloads payload."),
+           ("T1140", [("The .cro file will then be decoded using certutil.exe", 54)], "Certutil decoding."),
+           ("T1082", [("Aside from stealing system information such as OS, CPU, and memory information", 56)], "System info."),
+           ("T1087", [("user accounts", 56)], "Accounts."),
+           ("T1518", [("installed programs and services", 56)], "Installed software."),
+           ("T1016", [("IP configuration; and network information (configuration, users, and domain settings)", 56)], "Network configuration."),
+           ("T1555.003", [("Browser credentials and information (Google Chrome, Internet Explorer, Microsoft Edge, and Mozilla Firefox)", 64)], "Browser credentials."),
+           ("T1018", [("The module uses LDAP queries to search for PoS information on machines with the following substrings:", 72)], "LDAP machine search."),
+           ("T1083", [("it will search for files with the following extensions in the removable and network drives", 84)], "File search."),
+           ("T1091", [("The said files will all then be deleted and replaced with a copy of the malware", 96)], "Copies itself to removable drives."),
+       ],
+       [
+           ("T1027.009", [("It does this by disguising the script through the same font color as the document background.", 8)], "Script hidden in document."),
+           ("T1539", [("Internet cookies", 70)], "Cookie theft."),
+           ("T1185", [("a proxy module that intercepts and modifies web traffic on an affected device", 83)], "Web traffic manipulation."),
+           ("T1080", [("in the removable and network drives", 84)], "Network drive files replaced."),
+           ("T1007", [("installed programs and services", 56)], "Services listed with programs."),
+       ])
+
+# ---------------------------------------------------------------- S31 LokiBot via MSI
+report("S31", "Attack Using Windows Installer Leads to LokiBot.txt",
+       "CVE-2017-11882 document leading to MSI-installed LokiBot (Trend Micro)",
+       "Short report; exploit, msiexec download, hollowing.",
+       [
+           ("T1566.001", [("The email also contains an attached document file labeled", 6)], "Attachment."),
+           ("T1203", [("However, the attachment is actually used to exploit CVE-2017-11882.", 6)], "Office exploit."),
+           ("T1218.007", [("leads to the download and installation of a malicious MSI package labeled zus.msi via Windows Installer", 9)], "msiexec."),
+           ("T1105", [("leads to the download and installation of a malicious MSI package labeled zus.msi", 9)], "Downloads MSI."),
+           ("T1059.003", [("Call cmd.exe /c msiexec /q /I", 10)], "cmd.exe."),
+           ("T1027", [("it may contain either a heavily obfuscated Microsoft Intermediate Language (MSIL) or Delphi binary file", 13)], "Obfuscated binary."),
+           ("T1055.012", [("This instance will be hollowed out and replaced with the malware payload.", 15)], "Process hollowing."),
+       ],
+       [
+           ("T1027.015", [("it provides a compression layer that file scan engines need to process and enumerate", 14)], "Compression layer."),
+       ])
+
+# ---------------------------------------------------------------- S32 Powload
+report("S32", "Examining Powload’s Evolution.txt",
+       "Powload macro downloader with steganography (Trend Micro)",
+       "Short report on spam macros, image steganography and region checks.",
+       [
+           ("T1566.001", [("The attachments in the spam emails have malicious macro code embedded inside the document", 10)], "Attachments."),
+           ("T1059.005", [("have malicious macro code embedded inside the document that executes a PowerShell script", 10)], "VBA macro."),
+           ("T1059.001", [("executes a PowerShell script, which downloads an image hosted online", 10)], "PowerShell."),
+           ("T1105", [("which downloads an image hosted online", 10)], "Downloads image."),
+           ("T1027.003", [("it uses steganography to retrieve an image containing malicious code", 9)], "Steganography."),
+           ("T1204.002", [("to urge users to download and click the attachments", 13)], "User opens attachment."),
+           ("T1614", [("Others get the value of the xlCountrySetting property", 17),
+                      ("determine the location by accessing a URL", 17)], "Location discovery."),
+           ("T1480", [("will only execute its main routine if the xlCountrySetting is equal to 81 (Japan) or 82 (Korea)", 19)], "Execution guardrail."),
+       ],
+       [
+           ("T1586.002", [("hijacking email accounts", 2)], "Mentioned only in overview."),
+       ])
+
+# ---------------------------------------------------------------- S33 bitmap resources
+report("S33", "r00315__phase_2__unknown__stealthy_net_malware_hiding_malicious_payloads_as_bitmap_resources.txt",
+       ".NET malware hiding payloads in bitmap resources (Unit 42)",
+       "Malspam with multi-stage .NET loaders; mostly unpacking analysis.",
+       [
+           ("T1566.001", [("We observed multiple waves of malspam from a campaign using email attachments", 4)], "Attachments."),
+           ("T1027.003", [("The use of bitmap resources to conceal malicious payloads is a steganography technique that is prevalent in malspam campaigns.", 25)], "Steganography."),
+           ("T1027.009", [("using bitmap resources embedded in otherwise benign 32-bit .NET applications", 6)], "Embedded payloads."),
+           ("T1140", [("Montero.dll accomplishes the deobfuscation by applying XOR encryption with subtraction", 19)], "Deobfuscation."),
+           ("T1620", [("TL.dll deobfuscates and loads the bitmap resource named rbzR as Montero.dll", 18)], "In-memory assembly load."),
+       ],
+       [
+           ("T1036", [("uses a copy of a legitimate .exe file for an application named Windows Forms OCR", 6)], "Trojanized legitimate application."),
+           ("T1048.003", [("Post-infection SMTP data exfiltration", 32)], "Heading only."),
+       ])
+
+# ---------------------------------------------------------------- S34 Nerbian RAT
+report("S34", "Nerbian_RAT_Using_COVID-19_Themes_Features_Sophisticated_Evasion_Techniques.txt",
+       "Nerbian RAT and dropper (Proofpoint)",
+       "WHO-themed macro document, Go dropper with anti-analysis, RAT C2.",
+       [
+           ("T1566.001", [("include an attached Word document containing macros", 13)], "Attachment."),
+           ("T1656", [("The emails claimed to be representing the World Health Organization (WHO) with important information regarding COVID-19.", 9)], "WHO impersonation."),
+           ("T1204.002", [("When users enable macros on this document, the document executes an embedded macro that drops a .bat file", 21)], "User enables macros."),
+           ("T1059.005", [("the document executes an embedded macro that drops a .bat file", 21)], "Macro."),
+           ("T1059.003", [("This batch file performs a PowerShell Invoke Web Request (IWR) to the URL:", 23)], "Batch."),
+           ("T1059.001", [("This batch file performs a PowerShell Invoke Web Request (IWR) to the URL:", 23)], "PowerShell IWR."),
+           ("T1105", [("It renames the downloaded file to UpdateUAV.exe, and drops it into:", 25)], "Downloads dropper."),
+           ("T1027.002", [("It is a 64-bit executable, written in Golang, 3.5MB in size, and UPX packed.", 28)], "UPX."),
+           ("T1497.001", [("The dropper will stop execution if it encounters any of the following conditions:", 49)], "Anti-VM conditions."),
+           ("T1082", [("The size of the hard disk on the system is less than a certain size.", 50)], "Disk size."),
+           ("T1047", [("The name of the hard disk, according to WMI contains one of the following strings:", 51)], "WMI query."),
+           ("T1016", [("The MAC address queried returns any of the following OUI values:", 55)], "MAC address."),
+           ("T1057", [("Any of the following reverse engineering/debugging programs are encountered in the process list:", 57)], "Process list."),
+           ("T1622", [("Uses the IsDebuggerPresent API to determine if the executable is being debugged", 63)], "Debugger check."),
+           ("T1053.005", [("the dropper will attempt to establish a scheduled task named MicrosoftMouseCoreWork to start the RAT payload hourly to establish persistence", 73)], "Scheduled task."),
+           ("T1071.001", [("Additional communication observed was a POST request to the configured C2 domains and IP addresses", 126)], "HTTP POST C2."),
+           ("T1132.001", [("All of this data is both base64 encoded and encrypted", 127)], "Base64 encoding."),
+           ("T1573.001", [("the next 24 bytes contain an AES key that can be used to decrypt the remaining data", 134)], "AES-encrypted C2 data."),
+           ("T1041", [("exfiltrated data from the victim host", 133)], "Exfiltration over C2."),
+       ],
+       [
+           ("T1497.003", [("If the time threshold is reached, the malware assumes it is being debugged, and will exit.", 61)], "Timing check."),
+           ("T1036.005", [("C:\\ProgramData\\USOShared\\MoUsoCore.exe", 72)], "Name mimics Windows update component."),
+           ("T1056.001", [("The RAT appears to have the ability to log keystrokes", 112)], "Hedged."),
+           ("T1113", [("This repo is a Go library for performing screen captures on a variety of different operating systems.", 122)], "Inferred from library."),
+           ("T1027.013", [("most of which are dictated by encrypted configuration settings in the binary itself", 78)], "Encrypted config."),
+       ])
+
+# ---------------------------------------------------------------- S35 PureRAT Foxit
+report("S35", "PureRAT Campaign Targets Job Seekers, Abuses Foxit PDF Reader for DLL Side-loading.txt",
+       "PureRAT via Foxit PDF Reader DLL side-loading (Trend Micro)",
+       "Job-themed archives, side-loading, Python shellcode loader.",
+       [
+           ("T1566.001", [("Archive files, with filenames such as Overview_of_Work_Expectations.zip", 14)], "Email archives."),
+           ("T1204.002", [("The screenshot below shows what the users see after clicking the malicious file from the archive.", 18)], "User runs file."),
+           ("T1036.003", [("The archive file from the email lure contains a renamed version of FoxitPDFReader.exe", 16),
+                          ("The python.exe was renamed as", 28)], "Renamed legitimate binaries."),
+           ("T1574.001", [("performing dynamic-link library (DLL) side-loading to gain a foothold in the system", 5)], "DLL side-loading."),
+           ("T1564.001", [("the archive file contains a malicious hidden msimg32.dll", 22)], "Hidden files."),
+           ("T1036.008", [("The document.docx file is actually a disguised 7zip executable", 24)], "Wrong file type."),
+           ("T1059.003", [("Following extraction, the batch file invokes the Python interpreter to execute the malicious Python script", 26)], "Batch."),
+           ("T1059.006", [("Following extraction, the batch file invokes the Python interpreter to execute the malicious Python script", 26)], "Python."),
+           ("T1105", [("an encoded base64 is downloaded from 196[.]251[.]86[.]145", 27)], "Download."),
+           ("T1547.001", [("It also creates an autorun registry entry to make it persistent in the system.", 28)], "Run key."),
+           ("T1620", [("stitched together by DLL side-loading, script executions, and .NET reflection loading", 21)], "Reflective .NET load."),
+       ],
+       [
+           ("T1036", [("This executable also uses the Foxit logo as its icon to look more convincing.", 16)], "Icon masquerading."),
+           ("T1140", [("an encoded base64 is downloaded from", 27)], "Decoding implied."),
+           ("T1555.003", [("The attack steals data from the user’s internet browsers.", 29)], "Browser data; type unclear."),
+           ("T1573.002", [("certificates used by PureRAT SSL as part of its secure communication", 31)], "TLS C2."),
+           ("T1027", [("obfuscation through deeply nested directory paths", 11)], "Nested paths."),
+       ])
+
+# ---------------------------------------------------------------- S36 SocGholish / BLISTER
+report("S36", "Thwarting Loaders From SocGholish to BLISTER’s LockBit Payload.txt",
+       "SocGholish and BLISTER leading to Cobalt Strike and LockBit (Trend Micro MDR)",
+       "Drive-by fake update, discovery commands, BLISTER evasion, post-exploitation.",
+       [
+           ("T1189", [("the user had unknowingly accessed a compromised legitimate website, which prompted a drive-by download of a malicious file into their system", 9)], "Drive-by."),
+           ("T1036.005", [("which masquerades as an update for the browser", 10)], "Fake browser update."),
+           ("T1027", [("The contained script here is obfuscated.", 10)], "Obfuscated JS."),
+           ("T1204.002", [("Thankfully, user execution is still required for this threat to proceed.", 10)], "User execution."),
+           ("T1059.007", [("The malware then drops an additional .js file that executes a few other discovery commands.", 20)], "JavaScript."),
+           ("T1059.003", [('cmd.exe" /C whoami /all', 19)], "cmd.exe."),
+           ("T1069.002", [('net group "domain admins" /domain', 13)], "Domain groups."),
+           ("T1087.002", [("net user victim /domain", 15)], "Domain account."),
+           ("T1482", [("nltest /domain_trusts", 16)], "Domain trusts."),
+           ("T1018", [("nltest /dclist:", 18)], "Domain controllers."),
+           ("T1033", [("whoami /all", 19)], "whoami."),
+           ("T1105", [("Finally, it downloads and executes the Cobalt Strike beacon", 20)], "Downloads beacon."),
+           ("T1497.003", [("will create a thread that will essentially put itself to sleep for 10 minutes before decrypting and executing its shell code", 33)], "Sleep delay."),
+           ("T1140", [("It then proceeds to decrypt, load, and execute the shell code", 37)], "Decrypts shellcode."),
+           ("T1036.003", [("renaming legitimate DLLs like Rundll32.exe to stay under the radar", 54)], "Renamed rundll32."),
+           ("T1218.011", [("which is the copy of the file (Rundll32.exe in this case ) that executes the sample wimgapi.dll", 36)], "Rundll32 proxy."),
+           ("T1547.001", [(r"%User Startup%\\TermSvc.lnk, which executes the aforementioned dropped copy", 36)], "Startup folder."),
+           ("T1106", [("It utilizes VirtualAlloc, VirtualProtect, and CreateThread to decrypt the shell code and execute in memory.", 37),
+                      ("Use of direct system calls to avoid hooks of the antivirus Userland", 52)], "Native API / syscalls."),
+           ("T1087", [("Account discovery", 40)], "Account discovery."),
+           ("T1550.002", [("Pass-the-hash for privilege escalation", 41)], "Pass the hash."),
+           ("T1040", [("Network sniffing of port 135", 42)], "Sniffing."),
+           ("T1555.003", [("Copying of browser login data", 43)], "Browser login data."),
+           ("T1570", [("Lateral movement via dropping Cobalt Strike copies into remote machines", 44)], "Lateral tool transfer."),
+           ("T1553.002", [("Use of valid code signing certificates to persist in the system", 51)], "Code signing."),
+           ("T1055", [("Injection of the payload into a legitimate process such as werfault.exe", 54)], "Injection."),
+           ("T1027.009", [("It can also have an embedded Cobalt Strike or BitRat payload in its resource section.", 48)], "Embedded payload."),
+           ("T1562.001", [("the threat actors dropped and executed batch scripts to stop antivirus agents (KillAV)", 59)], "KillAV."),
+           ("T1489", [("and critical services (SQL, Veeam, Exchange, and others)", 59)], "Stops services."),
+           ("T1484.001", [("The script will also update the Group Policy Object (GPO) in the machine", 59)], "GPO change."),
+           ("T1053.005", [("creates scheduled task", 59)], "Scheduled task."),
+           ("T1070.001", [("finally clear the Windows Events logs", 59)], "Clears event logs."),
+       ],
+       [
+           ("T1555.004", [("cmdkey /list", 14)], "Lists stored credentials."),
+           ("T1027.007", [("We also observed the harvesting of API functions, which are called only when needed", 38)], "API harvesting."),
+           ("T1036", [("the Cobalt Strike file was a tampered version of a legitimate DLL where an export function was modified to contain the Cobalt Strike", 32)], "Tampered legitimate DLL."),
+           ("T1486", [("the LockBit sample would ultimately be executed", 60)], "Encryption prevented."),
+       ])
+
+# ---------------------------------------------------------------- S37 Sosano polyglot
+report("S37", "Call_It_What_You_Want_Threat_Actor_Delivers_Highly_Targeted_Multistage_Polyglot_Malware.txt",
+       "UNK_CraftyCamel polyglot files delivering Sosano (Proofpoint)",
+       "Compromised supplier email, polyglot PDF/HTA/ZIP chain, Go backdoor.",
+       [
+           ("T1586.002", [("leveraged access to a compromised email account belonging to the Indian electronics company INDIC Electronics to send malicious email messages", 11)], "Compromised email account."),
+           ("T1566.002", [("The emails contained URLs pointing to the actor-controlled domain indicelectronics[.]net", 11)], "Links in email."),
+           ("T1583.001", [("which mimics the legitimate INDIC electronics domain", 11)], "Lookalike domain."),
+           ("T1036.007", [("the XLS file was actually an LNK file using a double extension", 15)], "Double extension."),
+           ("T1027.009", [("the first, a PDF file appended with an HTA while the second PDF file had a ZIP archive appended", 15)], "Polyglot embedded payloads."),
+           ("T1059.003", [("The LNK file launches cmd[.]exe", 21)], "cmd.exe."),
+           ("T1218.005", [("uses mshta[.]exe to execute the PDF/HTA polyglot file", 21)], "Mshta."),
+           ("T1547.001", [("The HTA then writes the URL file to the registry for persistence", 23)], "Registry persistence."),
+           ("T1140", [("Once found, the JPG gets XORed with the string", 23)], "XOR decoding."),
+           ("T1027", [("with additional, unnecessary Golang libraries to obfuscate and complicate analysis", 27)], "Bloated binary."),
+           ("T1497.003", [("This sleep routine helps the malware evade detection in automated analysis sandboxes and endpoint defenses.", 28)], "Random sleep."),
+           ("T1071.001", [("the malware waits for further commands by periodically sending an HTTP GET request to the C2 server", 29)], "HTTP C2."),
+           ("T1105", [("The Sosano backdoor can download and execute a next stage payload", 31)], "Next stage."),
+       ],
+       [
+           ("T1199", [("The malicious messages were sent from a compromised entity in a trusted business relationship with the targets", 3)], "Trusted partner used for phishing."),
+           ("T1036.008", [("The executable looks for a file called", 23)], "DLL stored as JPG."),
+           ("T1204.002", [("which downloaded a ZIP archive that, at first glance, contained an XLS file and two PDF files", 12)], "User action implied."),
+       ])
+
+# ---------------------------------------------------------------- S38 TryCloudflare RATs
+report("S38", "Threat_Actor_Abuses_Cloudflare_Tunnels_to_Deliver_RATs.txt",
+       "RAT delivery via TryCloudflare tunnels (Proofpoint)",
+       "Email to .URL/LNK/BAT/Python chain; two campaign examples.",
+       [
+           ("T1566.002", [("tax-themed messages contained URLs leading to a zipped .URL file", 19)], "Links."),
+           ("T1566.001", [("messages contained HTML attachments with a search-ms query which pointed to a LNK file", 26)], "HTML attachments."),
+           ("T1204.001", [("clicking on the malicious link", 33)], "User clicks link."),
+           ("T1204.002", [("double clicking on multiple files such as the LNK or VBS files", 33)], "User runs files."),
+           ("T1105", [("When executed, it establishes a connection to an external file share, typically via WebDAV, to download an LNK or VBS file.", 9)], "WebDAV download."),
+           ("T1059.003", [("the LNK/VBS executes a BAT or CMD file that downloads a Python installer package and a series of Python scripts leading to malware installation", 9)], "BAT/CMD."),
+           ("T1059.006", [("each unique Python script leading to the installation of a different malware", 10)], "Python scripts."),
+           ("T1059.001", [("it led to a CMD helper script which called PowerShell to download a zipped Python package and Python scripts", 21)], "PowerShell."),
+           ("T1027", [("this changed in June when the threat actors began to incorporate obfuscation in their code", 13)], "Script obfuscation."),
+       ],
+       [
+           ("T1572", [("the activity abuses the TryCloudflare feature that allows an attacker to create a one-time tunnel without creating an account", 7)], "Tunnel used for staging."),
+           ("T1059.005", [("When executed, the LNK/VBS executes a BAT or CMD file", 9)], "VBS role unclear."),
+           ("T1036", [("Typically in campaigns, a benign PDF is displayed to the user to appear legitimate.", 9)], "Decoy PDF."),
+       ])
+
+# ---------------------------------------------------------------- S39 Brazilian fileless banking trojan
+report("S39", "Fileless Banking Trojan Downloads Info Stealers.txt",
+       "Fileless banking trojan targeting Brazilian banks (Trend Micro)",
+       "Batch/PowerShell downloader, fake lock screen, RADMIN, browser extension.",
+       [
+           ("T1059.003", [("a fileless malware with a batch file", 1)], "Batch."),
+           ("T1105", [("to download the PowerShell codes", 6)], "Downloads code."),
+           ("T1059.001", [("The script downloads and executes the PowerShell from the URL", 7)], "PowerShell."),
+           ("T1036.005", [("the renamed files seemingly appear as valid Windows functions such as executables and image files", 6)], "Renamed to look legitimate."),
+           ("T1547.001", [("It drops .LNK files in the Startup folder", 9)], "Startup folder."),
+           ("T1529", [("forcing the system to restart after three minutes", 9)], "Forced reboot."),
+           ("T1056.002", [("It also creates a lock screen that forces the user to enter their user name and password.", 9)], "Fake credential prompt."),
+           ("T1041", [("which it sends to the command and control (C&C) server", 9)], "Credentials to C2."),
+           ("T1070.004", [("immediately hides its malicious routine by deleting all dropped and created files and folders in the Startup folder", 9)], "File deletion."),
+           ("T1114.001", [("This trojan opens Outlook to gather stored email addresses that it then sends to the C&C server.", 9)], "Local email collection."),
+           ("T1219", [("The malware also drops and installs the hack tool RADMIN", 11)], "RADMIN."),
+           ("T1112", [("It hides all its remote access activities via a configuration registry", 11)], "Registry configuration."),
+           ("T1547.009", [("it deletes all the Google .LNK files and replaces it with a malicious .LNK", 13)], "Shortcut modification."),
+           ("T1176.001", [("hiding it as Google Chrome extensions", 13)], "Browser extension."),
+           ("T1622", [("and stops if it detects open developer tools or debuggers", 13)], "Debugger check."),
+           ("T1082", [("The trojan terminates itself when the environment runs on Windows versions different or lower than 7, 8, 8.1, and 10", 14)], "OS version check."),
+       ],
+       [
+           ("T1185", [("It monitors the websites that the user visits", 13)], "Website monitoring."),
+           ("T1555.003", [("GoogleChrome Login Data", 14)], "Chrome login data library."),
+           ("T1573", [("OPENSSL for its encrypted data network transfer to C&C", 14)], "Encrypted C2."),
+       ])
+
+# ---------------------------------------------------------------- S40 MSI custom actions
+report("S40", "Abuse of Custom Actions in Windows Installer MSI.txt",
+       "Malicious MSI custom actions delivering banking malware (Trend Micro)",
+       "MSI with JS custom actions, AutoIt loader, Avira side-loading, Brazil targeting.",
+       [
+           ("T1218.007", [("Malicious actors can abuse custom actions in these files to execute malicious scripts", 3)], "Msiexec custom actions."),
+           ("T1059.007", [("We discovered JScript/VBScript codes within several samples of malicious *.msi files.", 5)], "JScript."),
+           ("T1105", [("accesses the URL", 9), ("to download files", 9)], "Downloads files."),
+           ("T1529", [("The malware can also initiate a system shutdown.", 15)], "Shutdown."),
+           ("T1140", [("It also downloads an encrypted .zip file then decrypts it by using XOR with hardcoded 0x29.", 16)], "XOR decryption."),
+           ("T1027.013", [("It also downloads an encrypted .zip file", 16)], "Encrypted archive."),
+           ("T1059.010", [("The trojan executes the freeware automation language AutoIt, with parameter of AutoIt script", 19)], "AutoIt."),
+           ("T1620", [("for loading DLL in memory and modified it for self-use", 23)], "In-memory DLL load."),
+           ("T1574.001", [("Currently, the malware downloads archives that contain multicomponent (DLL side-loading) malware.", 54)], "Side-loading."),
+           ("T1083", [("Some even check for the following folder names", 25)], "Folder checks."),
+           ("T1036.005", [("The files were disguised as Adobe Acrobat Reader DC", 30)], "Adobe disguise."),
+           ("T1566.001", [("The email contains text written in Portuguese and is written concisely, indicating an attachment and asking the recipient to treat it urgently.", 33)], "Spam attachment."),
+           ("T1036.008", [("in the said URL is, in fact, an archive when downloaded", 33)], "PNG that is an archive."),
+           ("T1614", [("The malicious payload targets Brazil and Portugal by checking country codes", 37)], "Location check."),
+       ],
+       [
+           ("T1059.005", [("From Orca MSI Editor: CustomAction contains VBScript", 48)], "VBScript in another sample."),
+           ("T1480", [("and will drop the file as an infection marker instead", 16)], "Infection marker."),
+           ("T1055", [("to load malicious code into it", 24)], "Code loaded into Avira process."),
+           ("T1553.002", [("files digitally signed by Avira", 19)], "Signed legitimate files."),
+       ])
+
+
+# ---------------------------------------------------------------- fourth batch S41-S50 (added 2026-12-02)
+# ---------------------------------------------------------------- S41 TransferLoader / TA829
+report("S41", "10_Things_I_Hate_About_Attribution_RomCom_vs._TransferLoader.txt",
+       "TA829 (RomCom) vs UNK_GreenSec TransferLoader (Proofpoint)",
+       "Two clusters sharing delivery infrastructure; both infection chains are the subject of the report.",
+       [
+           ("T1585.002", [("use the service to relay traffic to new accounts at freemail providers to then send to targets", 20)], "New freemail sender accounts."),
+           ("T1566.002", [("The email bodies commonly contain either a link, or a PDF with a link, to what the sender claims to be a resume or portfolio, hosted on an actor-controlled server.", 63)], "Phishing link."),
+           ("T1204.001", [("Upon opening the link, a series of redirectors routes real users to a landing page that spoofs OneDrive or Google Drive.", 26)], "User follows the link."),
+           ("T1204.002", [("It is invalidly signed and uses a PDF reader icon to convince the target to execute it.", 33)], "User runs the downloaded loader."),
+           ("T1036", [("Like SlipScreen, the TransferLoader executable has a PDF icon and filename consistent with the job-seeking theme.", 66)], "PDF icon and filename."),
+           ("T1553.002", [("Once the download button is clicked, a signed executable is downloaded from an IPFS webshare.", 66)], "Signed loader."),
+           ("T1027.002", [("its crypter is updated for each campaign, making static detection difficult", 33)], "Crypter."),
+           ("T1497.002", [("after an initial registry check is made to ensure the targeted computer has at least 55 recent documents", 34)], "Recent-documents check against sandboxes."),
+           ("T1012", [("after an initial registry check is made to ensure the targeted computer has at least 55 recent documents", 34)], "Registry query."),
+           ("T1480", [("The malware will only run if the strings expected remain in the filename.", 70)], "Filename guardrail."),
+           ("T1480.001", [("by encrypting follow-on payloads with keys derived from information about the victim host", 47)], "Host-keyed payload encryption."),
+           ("T1140", [("SlipScreen decrypts and loads shellcode into its own memory space", 34),
+                      ("The Base32-decoded data is then decrypted using a custom AES implementation", 73)], "Decrypts next stage."),
+           ("T1620", [("uses a shellcode loader to deploy a newer version of SingleCamper backdoor into memory", 58)], "In-memory loading."),
+           ("T1027", [("The strings are XOR-encrypted to assist obfuscation.", 69)], "Encrypted strings."),
+           ("T1027.007", [("The malware dynamically resolves API hashes from 64bit DLLs", 72)], "API hashing."),
+           ("T1105", [("The RustyClaw DLL will then beacon to the C2 server to download the DustyHammock backdoor to that file location", 38)], "Downloads the backdoor."),
+           ("T1112", [("then sets a registry key to store the path to the next-stage payload", 38)], "Registry modification."),
+           ("T1546.015", [("The set registry key will execute the DustyHammock backdoor as part of its restart, via COM hijacking.", 38)], "COM hijacking."),
+           ("T1027.011", [("split into chunks, and then written to multiple locations in the registry", 50)], "Payload stored in the registry."),
+           ("T1059.003", [("DustyHammock is a minimalist backdoor that can run commands via cmd.exe", 43)], "cmd.exe commands."),
+           ("T1016", [("which effectively operated as a wrapper for Window functions ipconfig, systeminfo, and tasklist", 45)], "ipconfig."),
+           ("T1082", [("which effectively operated as a wrapper for Window functions ipconfig, systeminfo, and tasklist", 45)], "systeminfo."),
+           ("T1057", [("which effectively operated as a wrapper for Window functions ipconfig, systeminfo, and tasklist", 45)], "tasklist."),
+           ("T1047", [("function to query WMI for information about the host", 48)], "WMI host queries."),
+           ("T1071.001", [("MeltingClaw, will send a POST request to the C2 server", 50),
+                          ("TransferLoader traffic uses custom HTTP headers", 84)], "HTTP C2."),
+           ("T1095", [("as well as a TCP-based protocol to communicate with its C2 servers", 84)], "TCP C2 protocol."),
+           ("T1070.004", [("the backdoor cleans up portions of the infection chain and deletes itself", 59)], "Self-deletion."),
+           ("T1572", [("PLINK utility to set up SSH tunnels", 27)], "SSH tunnels."),
+           ("T1583.001", [("The first-stage redirection domains for both actors were registered via Tucows", 83)], "Registered domains."),
+       ],
+       [
+           ("T1566.001", [("either directly in the body or in an attached PDF", 23)], "PDF attachment only carries the link."),
+           ("T1090", [("REM Proxy devices are likely rented to users to relay traffic.", 20)], "Relay for email sending, not C2."),
+           ("T1608.001", [("downloading additional tooling from InterPlanetary File System (IPFS)", 61)], "Tools staged on IPFS."),
+           ("T1608.005", [("a landing page that spoofs OneDrive or Google Drive", 26)], "Landing pages."),
+           ("T1036.005", [("spoofed DataFileSystemDiagnostic", 45)], "Spoofed DLL name."),
+           ("T1486", [("TransferLoader has been observed dropping Morpheus ransomware", 15)], "Ransomware follow-on; encryption not described."),
+           ("T1583.003", [("UNK_GreenSec landing pages and C2 infrastructure are typically directly hosted on Aeza servers", 84)], "Hosting; acquisition not described."),
+       ])
+
+# ---------------------------------------------------------------- S42 LATRODECTUS
+report("S42", "Spring_Cleaning_with_LATRODECTUS_A_Potential_Replacement_for_ICEDID.txt",
+       "LATRODECTUS loader, possible ICEDID replacement (Elastic)",
+       "Capability report; JS/WMI/MSI delivery, anti-analysis, discovery and download-execute handlers.",
+       [
+           ("T1059.007", [("oversized JavaScript files that utilize WMI", 8)], "JavaScript first stage."),
+           ("T1047", [("oversized JavaScript files that utilize WMI", 8)], "WMI invokes msiexec."),
+           ("T1218.007", [("install a remotely-hosted MSI file, remotely hosted on a WEBDAV share", 8)], "Msiexec remote MSI."),
+           ("T1027.002", [("Our LATRODECTUS sample comes initially packed", 10)], "Packed sample."),
+           ("T1036.005", [("with file information masquerading as a component to Bitdefender", 10)], "Masquerades as Bitdefender component."),
+           ("T1027", [("All of the strings within LATRODECTUS are protected using a straightforward algorithm on the encrypted bytes", 13)], "Encrypted strings."),
+           ("T1027.007", [("LATRODECTUS obfuscates the majority of its imports until runtime.", 22)], "Runtime import resolution."),
+           ("T1622", [("The first monitors for a debugger by looking for the BeingDebugged flag inside the Process Environment Block (PEB).", 28)], "Debugger check."),
+           ("T1497.001", [("In order to avoid sandboxes or virtual machines that may have a low number of active processes, two validation checks are used", 29)], "Process-count sandbox check."),
+           ("T1480.002", [("as the mutex to prevent re-infection on the host", 39)], "Mutex."),
+           ("T1053.005", [("LATRODECTUS sets up a scheduled task for persistence using the Windows Component Object Model (COM).", 58)], "Scheduled task."),
+           ("T1070.004", [("The technique allows LATRODECTUS to delete itself while the process is still running using an alternate data stream.", 61)], "Self-deletion."),
+           ("T1573.001", [("LATRODECTUS encrypts its requests using base64 and RC4 with a hardcoded password of", 65)], "RC4 C2."),
+           ("T1132.001", [("LATRODECTUS encrypts its requests using base64 and RC4 with a hardcoded password of", 65)], "Base64 C2."),
+           ("T1071.001", [("The first POST request over HTTPS that includes victim information along with configuration details", 66)], "HTTPS C2."),
+           ("T1083", [("This command handler will retrieve a list of the contents of the user", 82)], "Desktop listing."),
+           ("T1041", [("This data will be encrypted and appended to the outbound beacon request.", 83)], "Data sent over C2."),
+           ("T1057", [("collects the entire running process ancestry from the infected machine via the CreateToolhelp32Snapshot API", 86)], "Process listing."),
+           ("T1059.003", [("C:\\Windows\\System32\\cmd.exe /c ipconfig /all", 89)], "cmd.exe."),
+           ("T1016", [("C:\\Windows\\System32\\cmd.exe /c ipconfig /all", 89)], "ipconfig."),
+           ("T1082", [("C:\\Windows\\System32\\cmd.exe /c systeminfo", 90)], "systeminfo."),
+           ("T1482", [("C:\\Windows\\System32\\cmd.exe /c nltest /domain_trusts", 91)], "Domain trusts."),
+           ("T1018", [("C:\\Windows\\System32\\cmd.exe /c net view /all /domain", 93)], "net view."),
+           ("T1069.002", [("net group \"Domain Admins\" /domain", 95)], "Domain groups."),
+           ("T1518.001", [("Path AntiVirusProduct Get * /Format:List", 96)], "Antivirus discovery."),
+           ("T1033", [("C:\\Windows\\System32\\cmd.exe /c whoami /groups", 99)], "whoami."),
+           ("T1105", [("This handler downloads a PE file from the C2 server then writes the content to disk", 112)], "Download and execute."),
+           ("T1218.011", [("and executes the DLL using rundll32.exe.", 114)], "Rundll32."),
+           ("T1620", [("allocates and copies the shellcode into memory then directly calls it with a new thread pointing at the shellcode.", 116)], "Shellcode run in memory."),
+       ],
+       [
+           ("T1566", [("Elastic Security Labs observed an increase in email campaigns delivering LATRODECTUS", 8)], "Email delivery; attachment or link not stated."),
+           ("T1027.001", [("oversized JavaScript files", 8)], "Oversized scripts imply padding."),
+           ("T1564.004", [("using an alternate data stream", 61)], "ADS used for self-deletion, not hiding."),
+           ("T1036.004", [("In our sample, the task name is hardcoded as Updater", 59)], "Generic task name; intent not stated."),
+       ])
+
+# ---------------------------------------------------------------- S43 Amadey via GitHub
+report("S43", "phase_5__thn__hackers_use_github_repositories_to_host_amadey_malware_and_data_stealers_bypassing_filters.txt",
+       "Amadey and Emmenhtal payloads hosted on GitHub (The Hacker News)",
+       "Short news article; SquidLoader and phishing round-up are side stories (review).",
+       [
+           ("T1608.001", [("used fake GitHub accounts to host payloads, tools, and Amadey plug-ins", 8)], "Payloads staged on GitHub."),
+           ("T1105", [("downloads various custom payloads from public GitHub repositories operated by the threat actors", 9)], "Downloads payloads."),
+           ("T1059.007", [("Some of the JavaScript files present in the GitHub repositories have been found to be identical to the Emmenthal scripts", 14)], "Emmenhtal JavaScript."),
+           ("T1059.006", [("Also discovered in the GitHub repositories is a Python script that likely represents an evolution of Emmenhtal", 15)], "Python script."),
+           ("T1059.001", [("incorporating an embedded PowerShell command to download Amadey from a hard-coded IP address", 15)], "PowerShell download."),
+           ("T1082", [("Amadey can collect system information", 12)], "System information."),
+       ],
+       [
+           ("T1102", [("downloads various custom payloads from public GitHub repositories", 9)], "GitHub hosts payloads; C2 over web service not stated."),
+           ("T1585", [("used fake GitHub accounts", 8)], "Accounts created; type not detailed."),
+           ("T1555", [("such as credential theft or screenshot capture", 12)], "Plugin capability in general."),
+           ("T1113", [("such as credential theft or screenshot capture", 12)], "Plugin capability in general."),
+           ("T1566", [("an email phishing campaign that used invoice payment and billing-related lures to distribute SmokeLoader via Emmenhtal", 10)], "Related SmokeLoader campaign."),
+           ("T1497", [("anti-analysis, anti-sandbox, and anti-debug techniques", 18)], "SquidLoader side story."),
+           ("T1622", [("anti-analysis, anti-sandbox, and anti-debug techniques", 18)], "SquidLoader side story."),
+           ("T1055", [("inject the next-stage payload", 18)], "SquidLoader side story."),
+       ])
+
+# ---------------------------------------------------------------- S44 Hancitor
+report("S44", "r00181__phase_1__mandiant__hancitor_aka_chanitor_observed_using_multiple_attack_approaches_mandiant_google_cloud_blog.txt",
+       "Hancitor macro delivery approaches (FireEye/Mandiant)",
+       "Macro documents with API-callback shellcode and hidden PowerShell; Pony/Vawtrak follow-on.",
+       [
+           ("T1566.001", [("The malicious document used to deliver the Hancitor executable was observed being distributed as an attachment in email spam.", 2)], "Spam attachment."),
+           ("T1059.005", [("The attachment in these emails is a weaponized Microsoft Office document containing a malicious macro", 3)], "VBA macro."),
+           ("T1204.002", [("a typical luring mechanism is employed instructing the victim to enable macros", 5)], "User enables macros."),
+           ("T1106", [("The macro used to deliver Hancitor calls the native Windows API", 7),
+                      ("Hancitor samples may use the function EnumResourceTypesA to interpret and execute shellcode", 9)], "Native API callbacks run shellcode."),
+           ("T1059.001", [("The macro then combines fragments of code to make a PowerShell command.", 18)], "PowerShell."),
+           ("T1027.010", [("extracts malicious code fragments from within the section_header of the embedded image and combines them into a PowerShell command on the fly", 18),
+                          ("The malware authors have taken a very simple but interesting approach to obscure the PowerShell command text.", 20)], "Command obfuscation."),
+           ("T1105", [("PowerShell obtains a payload from an attacker-controlled website in a ZIP archive format", 22),
+                      ("it will communicate with an attacker-controller website to download a variant of the Pony malware", 29)], "Downloads payloads."),
+           ("T1070.004", [("the macro code deletes the archive using the", 24)], "Deletes the archive."),
+           ("T1547.001", [("creates a registry run key entry for persistence", 29)], "Run key."),
+           ("T1555.003", [("Stealing autocomplete Intelliforms data, which may include user passwords", 31),
+                          ("Accessing Mozilla saved passwords from", 35)], "Browser credentials."),
+           ("T1071.001", [("with URLs ending with ls5/gate.php instead of ls4/gate.php", 27)], "HTTP gate C2."),
+       ],
+       [
+           ("T1480", [("If this object is not found, the macro will exit without downloading additional payloads.", 12)], "Run-once lure check."),
+           ("T1036", [("The malicious macro replaces the deleted image with another that displays the text", 16)], "Decoy error message."),
+           ("T1555", [("helps to decrypt credentials from credential store", 33)], "Credential store not named."),
+           ("T1114.001", [("theft via accessing Microsoft OMI Email configuration information", 37)], "Email configuration, not mail content."),
+           ("T1012", [("registry entries related to storing Outlook Profile", 37)], "Registry read for Outlook profile."),
+       ])
+
+# ---------------------------------------------------------------- S45 Raspberry Robin
+report("S45", "Raspberry Robin Malware Targets Telecom, Governments.txt",
+       "Raspberry Robin USB worm with layered packing and fake payload (Trend Micro)",
+       "USB LNK arrival, msiexec download, UAC bypass via ICM calibration, Tor client injection.",
+       [
+           ("T1091", [("Once the user connects the infected USB to the system, Raspberry Robin initially arrives as a shortcut or LNK file.", 7)], "Removable media."),
+           ("T1204.002", [("When the LNK file is double-clicked, the Windows Shell", 8)], "User opens the LNK."),
+           ("T1059.003", [("Cmd.exe then interprets anything after the switch /c as a command and executes it", 8)], "cmd.exe."),
+           ("T1218.007", [("The LNK file contains a command line that runs a legitimate executable to download a Windows Installer (MSI) package.", 7)], "Msiexec."),
+           ("T1105", [("The malware is downloaded, treats the downloaded data as an MSI (Windows Installer) file", 9)], "Download."),
+           ("T1027.002", [("main malware itself is packed multiple times, with each layer heavily obfuscated", 15)], "Multi-layer packing."),
+           ("T1027", [("Another obfuscation technique used to hide the main malware obfuscates the call to other subroutines.", 18)], "Code obfuscation."),
+           ("T1497", [("it loads the fake payload once it detects sandboxing tools to evade security and analytics tools", 4)], "Sandbox detection."),
+           ("T1090.003", [("subsequently connects to the Tor network", 4)], "Tor."),
+           ("T1112", [("it proceeds to write the string value", 32)], "Registry infection marker."),
+           ("T1082", [("then gathers system information: the computer name, current username, processor brand, and display device names", 32)], "System information."),
+           ("T1033", [("then gathers system information: the computer name, current username, processor brand, and display device names", 32)], "Current user."),
+           ("T1573.001", [("the data is encrypted using RC4 with a hard-coded key", 32)], "RC4."),
+           ("T1071.001", [("The system information is then appended to the URL", 32)], "HTTP."),
+           ("T1547.001", [("It also sets the following registry entry to enable its automatic execution at system startup.", 55)], "RunOnce keys."),
+           ("T1548.002", [("it executes the dropped copy as Administrator using a UAC (User Account Control) bypass technique", 62)], "UAC bypass."),
+           ("T1518.001", [("It first checks whether atcuf32.dll, aswhook.dll, and avp.exe are loaded in the system.", 63)], "Security product check."),
+           ("T1218.011", [("rundll32.exe SHELL32,ShellExec_RunDLL", 64)], "Rundll32."),
+           ("T1218.008", [("C:\\Windows\\system32\\ODBCCONF.EXE", 64)], "Odbcconf."),
+           ("T1559.001", [("It then creates an elevated COM object for CMLuaUtil", 65)], "Elevated COM."),
+           ("T1070", [("Afterward, it sets the registry value DisplayCalibrator to", 68)], "Restores registry value to hide activity."),
+           ("T1036.005", [("the real payload randomly selects a name among these first", 109)], "Legitimate process names."),
+           ("T1055.012", [("It then creates a suspended process, injects the code of the Tor client, resumes the process", 113)], "Process hollowing."),
+           ("T1622", [("anti-debugging technique using ThreadHideFromDebugger", 121)], "Anti-debugging."),
+       ],
+       [
+           ("T1047", [("we have also seen wmic.exe used in other samples", 7)], "Other samples."),
+           ("T1218.010", [("REGSVR /u /s", 57)], "Regsvr in run value."),
+           ("T1016", [("it checks if the system is linked to a domain by checking the existence of the environment variable USERDNSDOMAIN", 33)], "Domain membership check in fake payload."),
+       ])
+
+# ---------------------------------------------------------------- S46 UpCrypter
+report("S46", "phase_6__thn__phishing_campaign_uses_upcrypter_in_fake_voicemail_emails_to_deliver_rat_payloads.txt",
+       "UpCrypter loader via fake voicemail emails (The Hacker News)",
+       "Short news article; Google Classroom and LOTS phishing are side stories (review).",
+       [
+           ("T1566.002", [("carefully crafted emails to deliver malicious URLs linked to convincing phishing pages", 8)], "Phishing link."),
+           ("T1204.001", [("deceive recipients into clicking on links that direct to fake landing pages", 11)], "User clicks link."),
+           ("T1204.002", [("These pages are designed to entice recipients into downloading JavaScript files that act as droppers for UpCrypter.", 8)], "User runs the JS file."),
+           ("T1059.007", [("JavaScript files that act as droppers for UpCrypter", 8)], "JavaScript dropper."),
+           ("T1027", [("The downloaded payload is a ZIP archive containing an obfuscated JavaScript file", 13)], "Obfuscated script."),
+           ("T1016.001", [("but only after confirming internet connectivity", 13)], "Connectivity check."),
+           ("T1057", [("scanning running processes for forensic tools, debuggers, or sandbox environments", 13)], "Process scan."),
+           ("T1497.001", [("scanning running processes for forensic tools, debuggers, or sandbox environments", 13),
+                          ("conducts anti-analysis and anti-virtual machine checks", 15)], "Sandbox/VM checks."),
+           ("T1105", [("which subsequently contacts an external server to fetch the next-stage malware", 13)], "Download."),
+           ("T1027.003", [("embedded within a harmless-looking image, a technique called steganography", 14)], "Steganography."),
+           ("T1059.001", [("an obfuscated PowerShell script, a DLL, and the main payload", 15)], "PowerShell."),
+           ("T1620", [("thus allowing the malware to be run without writing it to the file system", 16)], "Fileless in-memory execution."),
+       ],
+       [
+           ("T1622", [("scanning running processes for forensic tools, debuggers", 13)], "Debugger process check."),
+           ("T1656", [("fetching and embedding the domain's logo within the page content to reinforce authenticity", 12)], "Lure page imitates the victim's brand."),
+           ("T1566", [("a large-scale phishing campaign abusing Google Classroom", 18)], "Side story."),
+       ])
+
+# ---------------------------------------------------------------- S47 DanaBot v4
+report("S47", "New_Year_New_Version_of_DanaBot.txt",
+       "DanaBot version 4 (Proofpoint)",
+       "Loader/main component analysis, binary C2, warez-site bundle distribution.",
+       [
+           ("T1140", [("A loader component (EXE) decrypts, decompresses, and executes a secondary component (DLL)", 13)], "Decrypts component."),
+           ("T1070.004", [("The secondary component removes the loader and reruns itself", 15)], "Removes loader."),
+           ("T1027", [("Some strings are constructed one character at a time", 20)], "Stack strings."),
+           ("T1027.007", [("Some Windows API functions are resolved at run-time", 22)], "Runtime API resolution."),
+           ("T1547.001", [("Persistence is maintained by creating an LNK file that executes the main component in the user", 26)], "Startup folder."),
+           ("T1547.009", [("Persistence is maintained by creating an LNK file that executes the main component in the user", 26)], "LNK persistence."),
+           ("T1090.003", [("DanaBot has functionality to switch to TOR-based C&C.", 73)], "Tor C2."),
+           ("T1095", [("It is still a binary protocol using mostly TCP port 443.", 79)], "Binary TCP protocol."),
+           ("T1573.001", [("Data is encrypted with AES-256 in CBC mode using a generated session key.", 90)], "AES."),
+           ("T1573.002", [("the session key is randomly generated and encrypted with RSA", 90)], "RSA."),
+           ("T1555.003", [("The stealer component steals credentials from various software such as web browsers and File Transfer Protocol (FTP) clients.", 120),
+                          ("saved username and password values", 162)], "Browser credentials."),
+           ("T1082", [("The system information component collects system information", 120)], "System information."),
+           ("T1113", [("send arbitrary data such as an initial screenshot", 123)], "Screenshot."),
+           ("T1041", [("This command is used to send arbitrary data such as an initial screenshot and report from the stealer/system information components to the C&C server.", 123)], "Exfil over C2."),
+           ("T1105", [("File records are used to download files or modules to execute.", 130)], "Downloads modules."),
+           ("T1218.010", [("regsvr32.exe", 132)], "Regsvr32."),
+           ("T1218.011", [("rundll32.exe", 134)], "Rundll32."),
+           ("T1055", [("Process injection into secondary component using running mode 2", 138)], "Process injection."),
+           ("T1027.013", [("a password-protected archive containing the initial dropper for the malware bundle", 154)], "Password-protected archive."),
+           ("T1539", [("credit card-related information, and cookies", 162)], "Cookies."),
+           ("T1518", [("installed software", 166)], "Installed software."),
+       ],
+       [
+           ("T1059.003", [("This includes functionality such as command shell, file system access, screen/keyboard/mouse access, and SOCKS proxy.", 127)], "Version 3 panel; assumed for v4."),
+           ("T1090", [("This includes functionality such as command shell, file system access, screen/keyboard/mouse access, and SOCKS proxy.", 127)], "SOCKS proxy; assumed for v4."),
+           ("T1056.001", [("Keylogging", 145)], "Suspected module."),
+           ("T1185", [("Person-in-the-browser functionality along with web injects", 141)], "Suspected module."),
+           ("T1204.002", [("supposedly offer software keys and cracks for a free download", 151)], "Victims run warez bundles; not described."),
+           ("T1496.001", [("appears to be an AutoIT cryptocurrency miner", 171)], "Not analyzed."),
+           ("T1005", [("related to cryptocurrency wallets and exchanges", 168)], "Not confirmed."),
+       ])
+
+# ---------------------------------------------------------------- S48 TargetCompany FUD packers
+report("S48", "TargetCompany Ransomware Abuses FUD Obfuscator Packers.txt",
+       "TargetCompany ransomware and Remcos with FUD batch/PowerShell packers (Trend Micro)",
+       "SQL server exploitation, BatCloak-style packer loader, Metasploit.",
+       [
+           ("T1190", [("the latest variant starts with the exploitation of vulnerable SQL servers to persistently deploy its first stage", 3)], "SQL server exploitation."),
+           ("T1027.002", [("these deployments are implementing fully undetectable (FUD) packers to their binaries", 1)], "FUD packers."),
+           ("T1059.003", [("Using a batch file as an outer layer", 14)], "Batch."),
+           ("T1059.001", [("decoding and loading using PowerShell to make a LOLBins execution", 14)], "PowerShell."),
+           ("T1140", [("decoding and loading using PowerShell", 14), ("only used decompression to unpack the payload", 27)], "Decoding."),
+           ("T1105", [("as it downloads and deploys the TargetCompany ransomware still wrapped in an FUD packer", 21)], "Download."),
+           ("T1098.007", [("localgroup administrators [~redacted] /ad", 23)], "Added to local administrators."),
+           ("T1071.001", [("commonly characterized by a connection to a command-and-control (C&C) server with a", 30)], "HTTP ap.php C2."),
+           ("T1027", [("Considering the uses for obfuscation of the different batch files", 31)], "Obfuscated batch files."),
+       ],
+       [
+           ("T1486", [("deploys the TargetCompany ransomware", 21)], "Encryption not described."),
+           ("T1136.001", [("it is interesting to see it leverage Metasploit to do the following:", 16)], "Local account only in a bullet list."),
+           ("T1562.001", [("it is interesting to see it leverage Metasploit to do the following:", 16)], "GMER/IObit/PowerTool listed; intent not stated."),
+       ])
+
+# ---------------------------------------------------------------- S49 Emotet OneNote
+report("S49", "r00028__phase_2__talos__emotet_resumes_spam_operations_switches_to_onenote.txt",
+       "Emotet resumes spam, switches to OneNote (Cisco Talos)",
+       "Padded Word documents, then OneNote with VBScript/JavaScript downloaders.",
+       [
+           ("T1566.001", [("They typically contained an attached ZIP archive containing a Microsoft Word document.", 6),
+                          ("requested that the recipient complete the attached form", 13)], "Spam attachments."),
+           ("T1027.001", [("Emotet was leveraging heavily padded Microsoft Word documents in an attempt to evade detection.", 5)], "Padding."),
+           ("T1059.005", [("The Word documents in this campaign contained malicious VBA macros", 11),
+                          ("an embedded WSF script linked behind the view button containing malicious VBScript code is executed", 15)], "VBA/VBScript."),
+           ("T1105", [("retrieving the Emotet payload from attacker-controlled distribution servers", 11)], "Download."),
+           ("T1204.002", [("prompting the user to click inside the document to view the file", 14)], "User clicks."),
+           ("T1059.007", [("the embedded object inside of the OneNote files contained JavaScript instead of VBScript", 17)], "JavaScript."),
+           ("T1027", [("This object is a heavily obfuscated JavaScript downloader", 19)], "Obfuscated downloader."),
+       ],
+       [
+           ("T1656", [("Internal Revenue Service (IRS) and requested that the recipient complete the attached form", 13)], "IRS impersonation in the lure."),
+           ("T1036", [("the attacker has embedded a clickable object behind the lure image", 18)], "Hidden object behind lure."),
+       ])
+
+# ---------------------------------------------------------------- S50 macro shortcut hijack
+report("S50", "Malicious Macro Hijacks Desktop Shortcuts.txt",
+       "Macro hijacking desktop shortcuts to install Ammyy Admin (Trend Micro)",
+       "Macro document, LNK replacement, service, certutil decode, SMTP exfiltration.",
+       [
+           ("T1204.002", [("The content instructs the user to enable macros to open the full document.", 6)], "User enables macros."),
+           ("T1059.005", [("Once the user enables macros, it then tries to search for shortcut files on the user", 10)], "Macro."),
+           ("T1083", [("Once the user enables macros, it then tries to search for shortcut files on the user", 10)], "Shortcut search."),
+           ("T1547.009", [("which it replaces with one that points to its downloaded malware", 1)], "Shortcut modification."),
+           ("T1105", [("it downloads the malware according to its name and environment from Google Drive and GitHub", 10)], "Download."),
+           ("T1543.003", [("then starts a service called WPM Provider Host", 25)], "Windows service."),
+           ("T1036.004", [("then starts a service called WPM Provider Host", 25)], "Service named like WMI provider host."),
+           ("T1070", [("it recovers the previously replaced shortcut files in the desktop and quick launch to cover its tracks", 27)], "Restores shortcuts to cover tracks."),
+           ("T1140", [("The certutil will decode the wsvchost.key (also found in the archive) to wsvchost.exe.", 30)], "Certutil decode."),
+           ("T1219", [("Wsvchost.exe is actually Ammyy Admin 3.5, a known remote admin tool.", 30)], "Remote admin tool."),
+           ("T1059.001", [("It then runs the shell script stop_ammmyy.ps1", 32)], "PowerShell script."),
+           ("T1560.001", [("use WinRAR to compress the dump files into two files", 36)], "WinRAR archive."),
+           ("T1071.003", [("The two files are sent back to the malware actor as attachments with some system information and execution logs via SMTP.", 38)], "SMTP."),
+           ("T1048", [("The two files are sent back to the malware actor as attachments with some system information and execution logs via SMTP.", 38)], "Exfiltration by mail."),
+       ],
+       [
+           ("T1489", [("which forces whatever Ammyy processes that were already working before the attack to stop", 32)], "Stops processes, not services."),
+           ("T1074.001", [("which it places in one", 36)], "Local staging folder."),
+           ("T1608.001", [("from Google Drive and GitHub", 10)], "Payloads hosted on cloud services."),
+           ("T1082", [("with some system information and execution logs", 38)], "Content not detailed."),
        ])
 
 

@@ -1,0 +1,161 @@
+{
+  "report_id": "L02",
+  "source_file": "sample_leak/Agenda Ransomware Group Adds SmokeLoader and NETXLOADER to Their Arsenal.txt",
+  "title": "Agenda ransomware with SmokeLoader and NETXLOADER (Trend Micro)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": false,
+  "label_leak": true,
+  "audit_version": "v2-leak",
+  "audit_policy": {
+    "strict_gt": "Techniques listed by the report authors in their own ATT&CK mapping (lines 70-135); separate label-leak set, never pooled with P/S.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "Label-leak report: the text contains its own ATT&CK mapping.",
+  "strict_gt": [
+    {
+      "technique_id": "T1027",
+      "name": "Obfuscated Files or Information",
+      "evidence": [
+        {
+          "text": "T1027 - Obfuscated Files or Information",
+          "source_lines": [
+            73
+          ]
+        }
+      ],
+      "reason": "Listed in the report's own ATT&CK mapping"
+    },
+    {
+      "technique_id": "T1027.007",
+      "name": "Obfuscated Files or Information: Dynamic API Resolution",
+      "evidence": [
+        {
+          "text": "T1027.007 - Obfuscated Files or Information: Dynamic API Resolution",
+          "source_lines": [
+            76
+          ]
+        }
+      ],
+      "reason": "Listed in the report's own ATT&CK mapping"
+    },
+    {
+      "technique_id": "T1480",
+      "name": "Execution Guardrails",
+      "evidence": [
+        {
+          "text": "T1480 – Execution Guardrails",
+          "source_lines": [
+            78
+          ]
+        }
+      ],
+      "reason": "Listed in the report's own ATT&CK mapping"
+    },
+    {
+      "technique_id": "T1622",
+      "name": "Debugger Evasion",
+      "evidence": [
+        {
+          "text": "T1622 - Debugger Evasion",
+          "source_lines": [
+            82
+          ]
+        }
+      ],
+      "reason": "Listed in the report's own ATT&CK mapping"
+    },
+    {
+      "technique_id": "T1134.002",
+      "name": "Access Token Manipulation: Create Process with Token",
+      "evidence": [
+        {
+          "text": "T1134.002 - Access Token Manipulation: Create Process with Token (Can also be under Privilege Escalation)",
+          "source_lines": [
+            85
+          ]
+        }
+      ],
+      "reason": "Listed in the report's own ATT&CK mapping"
+    },
+    {
+      "technique_id": "T1497.001",
+      "name": "Virtualization/Sandbox Evasion: System Checks",
+      "evidence": [
+        {
+          "text": "T1497.001 - Virtualization/Sandbox Evasion: System Checks",
+          "source_lines": [
+            87
+          ]
+        }
+      ],
+      "reason": "Listed in the report's own ATT&CK mapping"
+    },
+    {
+      "technique_id": "T1055",
+      "name": "Process Injection",
+      "evidence": [
+        {
+          "text": "T1055 - Process Injection",
+          "source_lines": [
+            95
+          ]
+        }
+      ],
+      "reason": "Listed in the report's own ATT&CK mapping"
+    },
+    {
+      "technique_id": "T1057",
+      "name": "Process Discovery",
+      "evidence": [
+        {
+          "text": "T1057: Process Discovery",
+          "source_lines": [
+            100
+          ]
+        }
+      ],
+      "reason": "Listed in the report's own ATT&CK mapping"
+    },
+    {
+      "technique_id": "T1010",
+      "name": "Application Window Discovery",
+      "evidence": [
+        {
+          "text": "T1010: Application Window Discovery",
+          "source_lines": [
+            119
+          ]
+        }
+      ],
+      "reason": "Listed in the report's own ATT&CK mapping"
+    },
+    {
+      "technique_id": "T1071.001",
+      "name": "Application Layer Protocol: Web Protocols",
+      "evidence": [
+        {
+          "text": "T1071.001 Application Layer Protocol: Web Protocol and T1573.001 Encrypted Channel: Symmetric Cryptography",
+          "source_lines": [
+            134
+          ]
+        }
+      ],
+      "reason": "Listed in the report's own ATT&CK mapping"
+    },
+    {
+      "technique_id": "T1573.001",
+      "name": "Encrypted Channel: Symmetric Cryptography",
+      "evidence": [
+        {
+          "text": "T1071.001 Application Layer Protocol: Web Protocol and T1573.001 Encrypted Channel: Symmetric Cryptography",
+          "source_lines": [
+            134
+          ]
+        }
+      ],
+      "reason": "Listed in the report's own ATT&CK mapping"
+    }
+  ],
+  "review": []
+}

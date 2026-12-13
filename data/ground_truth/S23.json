@@ -1,0 +1,371 @@
+{
+  "report_id": "S23",
+  "source_file": "sample_loader/Black Basta-Affiliated Water Curupira’s Pikabot Spam Campaign.txt",
+  "title": "Pikabot spam campaign by Water Curupira (Trend Micro)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "Thread-hijacking spam, JS/IMG/PDF chains, loader anti-analysis and core module discovery.",
+  "strict_gt": [
+    {
+      "technique_id": "T1566.001",
+      "name": "Phishing: Spearphishing Attachment",
+      "evidence": [
+        {
+          "text": "through spam emails containing an archive or a PDF attachment",
+          "source_lines": [
+            7
+          ]
+        }
+      ],
+      "reason": "Malicious attachments."
+    },
+    {
+      "technique_id": "T1027.013",
+      "name": "Obfuscated Files or Information: Encrypted/Encoded File",
+      "evidence": [
+        {
+          "text": "This attachment is either a password-protected archive ZIP file containing an IMG file or a PDF file.",
+          "source_lines": [
+            10
+          ]
+        }
+      ],
+      "reason": "Password-protected archive."
+    },
+    {
+      "technique_id": "T1204.002",
+      "name": "User Execution: Malicious File",
+      "evidence": [
+        {
+          "text": "Once executed by the victim, the script will attempt to execute a series of commands using conditional execution.",
+          "source_lines": [
+            13
+          ]
+        }
+      ],
+      "reason": "Victim runs the script."
+    },
+    {
+      "technique_id": "T1027",
+      "name": "Obfuscated Files or Information",
+      "evidence": [
+        {
+          "text": "The attached archive contains a heavily obfuscated JavaScript (JS) with a file size amounting to more than 100 KB.",
+          "source_lines": [
+            13
+          ]
+        }
+      ],
+      "reason": "Obfuscated JS."
+    },
+    {
+      "technique_id": "T1059.007",
+      "name": "Command and Scripting Interpreter: JavaScript",
+      "evidence": [
+        {
+          "text": "The JavaScript will run multiple commands in an attempt to retrieve the malicious payload from different external websites using Curl.exe",
+          "source_lines": [
+            25
+          ]
+        }
+      ],
+      "reason": "JavaScript downloader."
+    },
+    {
+      "technique_id": "T1059.003",
+      "name": "Command and Scripting Interpreter: Windows Command Shell",
+      "evidence": [
+        {
+          "text": "The script attempts command execution using cmd.exe.",
+          "source_lines": [
+            14
+          ]
+        }
+      ],
+      "reason": "cmd.exe."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "the script employs Curl.exe to download the Pikabot payload from an external server",
+          "source_lines": [
+            14
+          ]
+        }
+      ],
+      "reason": "Curl download."
+    },
+    {
+      "technique_id": "T1218.011",
+      "name": "System Binary Proxy Execution: Rundll32",
+      "evidence": [
+        {
+          "text": "it uses rundll32.exe to execute the downloaded Pikabot payload",
+          "source_lines": [
+            15
+          ]
+        }
+      ],
+      "reason": "Rundll32."
+    },
+    {
+      "technique_id": "T1036",
+      "name": "Masquerading",
+      "evidence": [
+        {
+          "text": "an LNK file posing as a Word document",
+          "source_lines": [
+            17
+          ]
+        }
+      ],
+      "reason": "LNK disguised as document."
+    },
+    {
+      "technique_id": "T1622",
+      "name": "Debugger Evasion",
+      "evidence": [
+        {
+          "text": "a shellcode that identifies if the process is being debugged by calling the Windows API NtQueryInformationProcess twice",
+          "source_lines": [
+            28
+          ]
+        }
+      ],
+      "reason": "Debugger check."
+    },
+    {
+      "technique_id": "T1497.001",
+      "name": "Virtualization/Sandbox Evasion: System Checks",
+      "evidence": [
+        {
+          "text": "The DLL files loaded to detect sandboxes",
+          "source_lines": [
+            41
+          ]
+        }
+      ],
+      "reason": "Sandbox DLL check."
+    },
+    {
+      "technique_id": "T1027.003",
+      "name": "Obfuscated Files or Information: Steganography",
+      "evidence": [
+        {
+          "text": "the malware loads a set of PNG images from its resources section which contains an encrypted chunk of the core module",
+          "source_lines": [
+            42
+          ]
+        }
+      ],
+      "reason": "Payload hidden in PNG images."
+    },
+    {
+      "technique_id": "T1140",
+      "name": "Deobfuscate/Decode Files or Information",
+      "evidence": [
+        {
+          "text": "Once the core payload has been decrypted",
+          "source_lines": [
+            42
+          ]
+        }
+      ],
+      "reason": "Decrypts the core module."
+    },
+    {
+      "technique_id": "T1055",
+      "name": "Process Injection",
+      "evidence": [
+        {
+          "text": "the Pikabot injector creates a suspended process (%System%\\SearchProtocolHost) and injects the core module into it",
+          "source_lines": [
+            42
+          ]
+        }
+      ],
+      "reason": "Injection into SearchProtocolHost."
+    },
+    {
+      "technique_id": "T1106",
+      "name": "Native API",
+      "evidence": [
+        {
+          "text": "The injector uses indirect system calls to hide its injection.",
+          "source_lines": [
+            42
+          ]
+        }
+      ],
+      "reason": "Indirect syscalls."
+    },
+    {
+      "technique_id": "T1027.007",
+      "name": "Obfuscated Files or Information: Dynamic API Resolution",
+      "evidence": [
+        {
+          "text": "Using a hash of each API",
+          "source_lines": [
+            43
+          ]
+        }
+      ],
+      "reason": "API hashing."
+    },
+    {
+      "technique_id": "T1614.001",
+      "name": "System Location Discovery: System Language Discovery",
+      "evidence": [
+        {
+          "text": "and stops its execution if the language is any of the following",
+          "source_lines": [
+            44
+          ]
+        }
+      ],
+      "reason": "Language check."
+    },
+    {
+      "technique_id": "T1480.002",
+      "name": "Execution Guardrails: Mutual Exclusion",
+      "evidence": [
+        {
+          "text": "ensure that only one instance of itself is running by creating a hard-coded mutex",
+          "source_lines": [
+            47
+          ]
+        }
+      ],
+      "reason": "Mutex."
+    },
+    {
+      "technique_id": "T1082",
+      "name": "System Information Discovery",
+      "evidence": [
+        {
+          "text": "involves obtaining details about the victim",
+          "source_lines": [
+            48
+          ]
+        }
+      ],
+      "reason": "System details."
+    },
+    {
+      "technique_id": "T1033",
+      "name": "System Owner/User Discovery",
+      "evidence": [
+        {
+          "text": "whoami.exe /all",
+          "source_lines": [
+            51
+          ]
+        }
+      ],
+      "reason": "whoami."
+    },
+    {
+      "technique_id": "T1016",
+      "name": "System Network Configuration Discovery",
+      "evidence": [
+        {
+          "text": "ipconfig.exe /all",
+          "source_lines": [
+            52
+          ]
+        }
+      ],
+      "reason": "ipconfig."
+    },
+    {
+      "technique_id": "T1049",
+      "name": "System Network Connections Discovery",
+      "evidence": [
+        {
+          "text": "netstat.exe -aon",
+          "source_lines": [
+            53
+          ]
+        }
+      ],
+      "reason": "netstat."
+    },
+    {
+      "technique_id": "T1057",
+      "name": "Process Discovery",
+      "evidence": [
+        {
+          "text": "A list of running processes on the system will also be gathered",
+          "source_lines": [
+            55
+          ]
+        }
+      ],
+      "reason": "Process listing."
+    },
+    {
+      "technique_id": "T1041",
+      "name": "Exfiltration Over C2 Channel",
+      "evidence": [
+        {
+          "text": "Once all the information is gathered, it will be sent to one of the following IP addresses",
+          "source_lines": [
+            56
+          ]
+        }
+      ],
+      "reason": "Sends data to C2."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1585.002",
+      "name": "Establish Accounts: Email Accounts",
+      "evidence": [
+        {
+          "text": "Malicious actors send these emails using addresses (created either through new domains or free email services)",
+          "source_lines": [
+            9
+          ]
+        }
+      ],
+      "reason": "Sender accounts created; not detailed."
+    },
+    {
+      "technique_id": "T1571",
+      "name": "Non-Standard Port",
+      "evidence": [
+        {
+          "text": "70[.]34[.]209[.]101:13720",
+          "source_lines": [
+            57
+          ]
+        }
+      ],
+      "reason": "Non-standard C2 ports."
+    },
+    {
+      "technique_id": "T1055.012",
+      "name": "Process Injection: Process Hollowing",
+      "evidence": [
+        {
+          "text": "the Pikabot injector creates a suspended process",
+          "source_lines": [
+            42
+          ]
+        }
+      ],
+      "reason": "Suspended-process injection; hollowing not stated."
+    }
+  ]
+}

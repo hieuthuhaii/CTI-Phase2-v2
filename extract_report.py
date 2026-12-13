@@ -241,9 +241,10 @@ _IOC_TYPE_CELL_RE = re.compile(
 )
 IOC_CONTEXT_LINES = 3
 # The heading may carry a short qualifier: "Indicators of Compromise (IOCs) – Spyder Loader",
-# "IOCs for RustyBuer".  The qualifier holds no sentence punctuation, so prose is not a heading.
+# "IOCs for RustyBuer", "Technical Indicators", "Host and Network-based Indicators".  The qualifier holds no sentence punctuation, so prose is not a heading.
 _IOC_HEADING_RE = re.compile(
-    r"^[\s#*]*(?:indicators?\s+of\s+compromise|iocs?)(?:\s*\(\s*iocs?\s*\))?"
+    r"^[\s#*]*(?:indicators?\s+of\s+compromise|iocs?"
+    r"|(?:technical|host(?:\s+and\s+network)?(?:-based)?|network(?:-based)?)\s+indicators)(?:\s*\(\s*iocs?\s*\))?"
     r"(?:\s*[-–—:]\s*[^.!?|]{1,60}?|\s+(?:for|from|related\s+to)\s+[^.!?|]{1,60}?)?\s*:?[\s*]*$",
     re.IGNORECASE,
 )
@@ -436,6 +437,25 @@ def stated_ioc_line(report_text: str, surfaces: List[str]) -> str:
     return ""
 
 
+_HASH_TYPE_LABEL = r"\b(?:sha-?(?:1|256|512)|md5)\b(?:\s+hash(?:es)?)?\s*(?:[:=(\[–—-]\s*)?"
+
+
+def labelled_hash_line(report_text: str, surfaces: List[str]) -> str:
+    """
+    The report line that names a file hash in running text by putting its hash type
+    directly in front of it ("This sample (SHA256 <hash>) ...", "SHA-256: <hash>"), or "".
+    Such prose sample hashes are IoCs the report states even without an IoC table.
+    The label may end the previous line when the text was wrapped ("(SHA256\\n<hash>").
+    """
+    lines = (report_text or "").splitlines()
+    for index, line in _lines_with(report_text, surfaces):
+        joined = (lines[index - 1] + " " + line) if index > 0 else line
+        for surface in surfaces:
+            if re.search(_HASH_TYPE_LABEL + re.escape(surface), joined, re.IGNORECASE):
+                return line
+    return ""
+
+
 # ------------------------------------------------------------------ report dates
 _MONTHS = {m: i for i, m in enumerate(
     ("january", "february", "march", "april", "may", "june", "july", "august",
@@ -589,6 +609,29 @@ def hash_has_context(report_text: str, value: str) -> bool:
                 return True
             if in_hash_block(lines, index) or _file_next_to(line, value):
                 return True
+            if _flat_table_hash_header(lines, index):
+                return True
+    return False
+
+
+_HASH_HEADER_CELL_RE = re.compile(r"^\s*\|?\s*(?:sha-?(?:1|256|512)|md5|(?:file\s+)?hash(?:es)?)\s*\|\s*$", re.IGNORECASE)
+FLAT_TABLE_MAX_LINES = 80
+
+
+def _flat_table_hash_header(lines: List[str], index: int) -> bool:
+    """
+    A table flattened to one cell per line ("File Name |", "SHA-256 |", "a.iso |", "<hash> |"):
+    the hash cell belongs to a table whose header cells, further up the same run of cell
+    lines, include a SHA/MD5/hash column.
+    """
+    if not lines[index].rstrip().endswith("|"):
+        return False
+    for above in range(index - 1, max(index - FLAT_TABLE_MAX_LINES, -1), -1):
+        line = lines[above]
+        if "|" not in line:
+            return False
+        if _HASH_HEADER_CELL_RE.match(line):
+            return True
     return False
 
 
@@ -1285,7 +1328,9 @@ def validate_metadata(
         if original.lower() in seen_iocs:
             continue
         surfaces = [original] + [s for s in defanged_forms.get(original.casefold(), []) if s != original]
-        if not stated_ioc_line(report_text, surfaces) or researcher_controlled(report_text, surfaces):
+        stated = stated_ioc_line(report_text, surfaces) or (
+            path.startswith("file:hashes") and labelled_hash_line(report_text, surfaces))
+        if not stated or researcher_controlled(report_text, surfaces):
             continue
         if not path.startswith("file:hashes") and listed_as_non_ioc(report_text, surfaces):
             continue
@@ -2513,6 +2558,61 @@ def ioc_lists_as_form(obj: Any) -> Optional[Dict[str, Any]]:
             "iocs": [{"value": v} for v in values], "links": []}
 
 
+def _is_repeat_abort(exc: BaseException) -> bool:
+    """Ollama aborted the generation because it fell into a repetition loop."""
+    return "repeat" in str(exc).lower()
+
+
+def _decide_one_by_one(
+    *,
+    batch_no: int,
+    batch: Dict[str, Dict[str, Any]],
+    report_text: str,
+    known_entities: Dict[str, List[str]],
+    call_llm: Callable[[str], str],
+    parse_json: Callable[[str], Dict[str, Any]],
+    issues: List[str],
+) -> Dict[str, Any]:
+    """
+    A batch whose generation loops (temperature 0 loops identically on every rerun) is
+    asked again one candidate per call, which changes the prompt.  A single candidate that
+    still loops gets no model answer and is recorded as not supported.  A single answer
+    that does not parse is left out, so the caller's retry asks for it again.
+    """
+    print(
+        f"[ATT&CK] batch {batch_no}: generation looped; "
+        f"asking the {len(batch)} candidate(s) one by one"
+    )
+    decisions: List[Any] = []
+    for tid, candidate in batch.items():
+        single = {tid: candidate}
+        try:
+            if len(batch) == 1:
+                raise RuntimeError("repeat: the looping prompt already held only this candidate")
+            form = _call_json(
+                label=f"ATT&CK batch {batch_no} single {tid}",
+                prompt=build_attack_batch_prompt(
+                    report_text=report_text,
+                    known_entities=known_entities,
+                    batch=single,
+                ),
+                call_llm=call_llm,
+                parse_json=parse_json,
+                raw_path=DEBUG_DIR / f"attack_batch_{batch_no:02d}_single_{tid}.txt",
+            )
+        except RuntimeError as exc:
+            if not _is_repeat_abort(exc):
+                raise
+            issues.append(f"{tid}: generation looped, recorded as not supported")
+            decisions.append({"technique_id": tid, "supported": False, "used_by": "", "evidence": ""})
+            continue
+        except ValueError as exc:
+            issues.append(f"{tid}: {exc}")
+            continue
+        decisions.extend(_as_list(form.get("technique_decisions")))
+    return {"technique_decisions": decisions}
+
+
 def evaluate_attack_batches(
     *,
     report_text: str,
@@ -2539,17 +2639,31 @@ def evaluate_attack_batches(
                 known_entities=known_entities,
                 batch=attempt_batch,
             )
-            form = _call_json(
-                label=(
-                    f"ATT&CK batch {batch_no}/{len(batches)} "
-                    f"attempt {attempts}/{ATTACK_BATCH_RETRIES + 1} "
-                    f"candidates={len(attempt_batch)}"
-                ),
-                prompt=prompt,
-                call_llm=call_llm,
-                parse_json=parse_json,
-                raw_path=DEBUG_DIR / f"attack_batch_{batch_no:02d}_attempt_{attempts}.txt",
-            )
+            try:
+                form = _call_json(
+                    label=(
+                        f"ATT&CK batch {batch_no}/{len(batches)} "
+                        f"attempt {attempts}/{ATTACK_BATCH_RETRIES + 1} "
+                        f"candidates={len(attempt_batch)}"
+                    ),
+                    prompt=prompt,
+                    call_llm=call_llm,
+                    parse_json=parse_json,
+                    raw_path=DEBUG_DIR / f"attack_batch_{batch_no:02d}_attempt_{attempts}.txt",
+                )
+            except RuntimeError as exc:
+                if not _is_repeat_abort(exc):
+                    raise
+                issues_seen.append(f"attempt {attempts}: generation looped")
+                form = _decide_one_by_one(
+                    batch_no=batch_no,
+                    batch=attempt_batch,
+                    report_text=report_text,
+                    known_entities=known_entities,
+                    call_llm=call_llm,
+                    parse_json=parse_json,
+                    issues=issues_seen,
+                )
 
             valid, missing, issues = validate_batch_response(form, attempt_batch)
             issues_seen.extend(issues)

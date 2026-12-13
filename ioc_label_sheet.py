@@ -24,7 +24,7 @@ import re
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-from entity_extractor import refang
+from entity_extractor import extract_entities, refang
 
 BASE = Path(__file__).resolve().parent
 OUT = BASE / "data" / "ioc_gt" / "worksheet.csv"
@@ -47,6 +47,9 @@ def sets() -> List[Tuple[str, Path, Path]]:
     manifest = json.loads((BASE / "data" / "manifest.json").read_text(encoding="utf-8"))
     for r in manifest["reports"]:
         rid = r["report_id"]
+        if rid.startswith("L"):  # L set: texts in data/sample_leak, outputs in output_leak
+            out.append((rid, BASE / "data" / r["source_file"], BASE / "output_leak"))
+            continue
         if rid.startswith("S"):  # loader extension: ids come from the manifest, outputs in output_sample
             out.append((rid, BASE / "data" / r["source_file"], BASE / "output_sample"))
             continue
@@ -79,10 +82,19 @@ def norm(kind: str, value: str) -> Optional[Tuple[str, str]]:
     return None
 
 
-def from_entities(path: Path) -> List[Tuple[str, str]]:
-    if not path.exists():
-        return []
-    e = json.loads(path.read_text(encoding="utf-8"))
+def load_entities(path: Path, text: str) -> Dict:
+    """
+    The pipeline's saved regex output; when it is missing (antivirus has quarantined some
+    <stem>_entities.json files because they hold live malicious URLs) the same deterministic
+    extract_entities(report_text) call that the pipeline made is repeated in memory.
+    """
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+    print(f"[note] {path.name} missing: regex output recomputed with extract_entities")
+    return extract_entities(text)
+
+
+def from_entities(e: Dict) -> List[Tuple[str, str]]:
     vals = [("domain", d) for d in e.get("domains", [])] + [("ipv4", i) for i in e.get("ips", [])]
     vals += [("url", u) for u in e.get("urls", [])]
     for t, hs in (e.get("hashes") or {}).items():
@@ -134,12 +146,12 @@ def main() -> int:
     for rid, txt, folder in sets():
         text = txt.read_text(encoding="utf-8", errors="replace")
         stem = txt.stem
-        ent = set(from_entities(folder / f"{stem}_entities.json"))
+        ent_data = load_entities(folder / f"{stem}_entities.json", text)
+        ent = set(from_entities(ent_data))
         pipe = set(from_stix(folder / f"{stem}_stix.json"))
         lib = liberal(text)
         surfaces: Dict[Tuple[str, str], str] = {}
-        ent_file = folder / f"{stem}_entities.json"
-        dforms = json.loads(ent_file.read_text(encoding="utf-8")).get("defanged_forms", {}) if ent_file.exists() else {}
+        dforms = ent_data.get("defanged_forms", {})
         for t, v, s in lib:
             surfaces.setdefault((t, v), s)
         pool = sorted(ent | pipe | set(surfaces), key=lambda x: (x[0], x[1]))

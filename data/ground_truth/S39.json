@@ -1,0 +1,267 @@
+{
+  "report_id": "S39",
+  "source_file": "sample_loader/Fileless Banking Trojan Downloads Info Stealers.txt",
+  "title": "Fileless banking trojan targeting Brazilian banks (Trend Micro)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "Batch/PowerShell downloader, fake lock screen, RADMIN, browser extension.",
+  "strict_gt": [
+    {
+      "technique_id": "T1059.003",
+      "name": "Command and Scripting Interpreter: Windows Command Shell",
+      "evidence": [
+        {
+          "text": "a fileless malware with a batch file",
+          "source_lines": [
+            1
+          ]
+        }
+      ],
+      "reason": "Batch."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "to download the PowerShell codes",
+          "source_lines": [
+            6
+          ]
+        }
+      ],
+      "reason": "Downloads code."
+    },
+    {
+      "technique_id": "T1059.001",
+      "name": "Command and Scripting Interpreter: PowerShell",
+      "evidence": [
+        {
+          "text": "The script downloads and executes the PowerShell from the URL",
+          "source_lines": [
+            7
+          ]
+        }
+      ],
+      "reason": "PowerShell."
+    },
+    {
+      "technique_id": "T1036.005",
+      "name": "Masquerading: Match Legitimate Resource Name or Location",
+      "evidence": [
+        {
+          "text": "the renamed files seemingly appear as valid Windows functions such as executables and image files",
+          "source_lines": [
+            6
+          ]
+        }
+      ],
+      "reason": "Renamed to look legitimate."
+    },
+    {
+      "technique_id": "T1547.001",
+      "name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
+      "evidence": [
+        {
+          "text": "It drops .LNK files in the Startup folder",
+          "source_lines": [
+            9
+          ]
+        }
+      ],
+      "reason": "Startup folder."
+    },
+    {
+      "technique_id": "T1529",
+      "name": "System Shutdown/Reboot",
+      "evidence": [
+        {
+          "text": "forcing the system to restart after three minutes",
+          "source_lines": [
+            9
+          ]
+        }
+      ],
+      "reason": "Forced reboot."
+    },
+    {
+      "technique_id": "T1056.002",
+      "name": "Input Capture: GUI Input Capture",
+      "evidence": [
+        {
+          "text": "It also creates a lock screen that forces the user to enter their user name and password.",
+          "source_lines": [
+            9
+          ]
+        }
+      ],
+      "reason": "Fake credential prompt."
+    },
+    {
+      "technique_id": "T1041",
+      "name": "Exfiltration Over C2 Channel",
+      "evidence": [
+        {
+          "text": "which it sends to the command and control (C&C) server",
+          "source_lines": [
+            9
+          ]
+        }
+      ],
+      "reason": "Credentials to C2."
+    },
+    {
+      "technique_id": "T1070.004",
+      "name": "Indicator Removal: File Deletion",
+      "evidence": [
+        {
+          "text": "immediately hides its malicious routine by deleting all dropped and created files and folders in the Startup folder",
+          "source_lines": [
+            9
+          ]
+        }
+      ],
+      "reason": "File deletion."
+    },
+    {
+      "technique_id": "T1114.001",
+      "name": "Email Collection: Local Email Collection",
+      "evidence": [
+        {
+          "text": "This trojan opens Outlook to gather stored email addresses that it then sends to the C&C server.",
+          "source_lines": [
+            9
+          ]
+        }
+      ],
+      "reason": "Local email collection."
+    },
+    {
+      "technique_id": "T1219",
+      "name": "Remote Access Tools",
+      "evidence": [
+        {
+          "text": "The malware also drops and installs the hack tool RADMIN",
+          "source_lines": [
+            11
+          ]
+        }
+      ],
+      "reason": "RADMIN."
+    },
+    {
+      "technique_id": "T1112",
+      "name": "Modify Registry",
+      "evidence": [
+        {
+          "text": "It hides all its remote access activities via a configuration registry",
+          "source_lines": [
+            11
+          ]
+        }
+      ],
+      "reason": "Registry configuration."
+    },
+    {
+      "technique_id": "T1547.009",
+      "name": "Boot or Logon Autostart Execution: Shortcut Modification",
+      "evidence": [
+        {
+          "text": "it deletes all the Google .LNK files and replaces it with a malicious .LNK",
+          "source_lines": [
+            13
+          ]
+        }
+      ],
+      "reason": "Shortcut modification."
+    },
+    {
+      "technique_id": "T1176.001",
+      "name": "Software Extensions: Browser Extensions",
+      "evidence": [
+        {
+          "text": "hiding it as Google Chrome extensions",
+          "source_lines": [
+            13
+          ]
+        }
+      ],
+      "reason": "Browser extension."
+    },
+    {
+      "technique_id": "T1622",
+      "name": "Debugger Evasion",
+      "evidence": [
+        {
+          "text": "and stops if it detects open developer tools or debuggers",
+          "source_lines": [
+            13
+          ]
+        }
+      ],
+      "reason": "Debugger check."
+    },
+    {
+      "technique_id": "T1082",
+      "name": "System Information Discovery",
+      "evidence": [
+        {
+          "text": "The trojan terminates itself when the environment runs on Windows versions different or lower than 7, 8, 8.1, and 10",
+          "source_lines": [
+            14
+          ]
+        }
+      ],
+      "reason": "OS version check."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1185",
+      "name": "Browser Session Hijacking",
+      "evidence": [
+        {
+          "text": "It monitors the websites that the user visits",
+          "source_lines": [
+            13
+          ]
+        }
+      ],
+      "reason": "Website monitoring."
+    },
+    {
+      "technique_id": "T1555.003",
+      "name": "Credentials from Password Stores: Credentials from Web Browsers",
+      "evidence": [
+        {
+          "text": "GoogleChrome Login Data",
+          "source_lines": [
+            14
+          ]
+        }
+      ],
+      "reason": "Chrome login data library."
+    },
+    {
+      "technique_id": "T1573",
+      "name": "Encrypted Channel",
+      "evidence": [
+        {
+          "text": "OPENSSL for its encrypted data network transfer to C&C",
+          "source_lines": [
+            14
+          ]
+        }
+      ],
+      "reason": "Encrypted C2."
+    }
+  ]
+}

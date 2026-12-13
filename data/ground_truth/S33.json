@@ -1,0 +1,111 @@
+{
+  "report_id": "S33",
+  "source_file": "sample_loader/r00315__phase_2__unknown__stealthy_net_malware_hiding_malicious_payloads_as_bitmap_resources.txt",
+  "title": ".NET malware hiding payloads in bitmap resources (Unit 42)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "Malspam with multi-stage .NET loaders; mostly unpacking analysis.",
+  "strict_gt": [
+    {
+      "technique_id": "T1566.001",
+      "name": "Phishing: Spearphishing Attachment",
+      "evidence": [
+        {
+          "text": "We observed multiple waves of malspam from a campaign using email attachments",
+          "source_lines": [
+            4
+          ]
+        }
+      ],
+      "reason": "Attachments."
+    },
+    {
+      "technique_id": "T1027.003",
+      "name": "Obfuscated Files or Information: Steganography",
+      "evidence": [
+        {
+          "text": "The use of bitmap resources to conceal malicious payloads is a steganography technique that is prevalent in malspam campaigns.",
+          "source_lines": [
+            25
+          ]
+        }
+      ],
+      "reason": "Steganography."
+    },
+    {
+      "technique_id": "T1027.009",
+      "name": "Obfuscated Files or Information: Embedded Payloads",
+      "evidence": [
+        {
+          "text": "using bitmap resources embedded in otherwise benign 32-bit .NET applications",
+          "source_lines": [
+            6
+          ]
+        }
+      ],
+      "reason": "Embedded payloads."
+    },
+    {
+      "technique_id": "T1140",
+      "name": "Deobfuscate/Decode Files or Information",
+      "evidence": [
+        {
+          "text": "Montero.dll accomplishes the deobfuscation by applying XOR encryption with subtraction",
+          "source_lines": [
+            19
+          ]
+        }
+      ],
+      "reason": "Deobfuscation."
+    },
+    {
+      "technique_id": "T1620",
+      "name": "Reflective Code Loading",
+      "evidence": [
+        {
+          "text": "TL.dll deobfuscates and loads the bitmap resource named rbzR as Montero.dll",
+          "source_lines": [
+            18
+          ]
+        }
+      ],
+      "reason": "In-memory assembly load."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1036",
+      "name": "Masquerading",
+      "evidence": [
+        {
+          "text": "uses a copy of a legitimate .exe file for an application named Windows Forms OCR",
+          "source_lines": [
+            6
+          ]
+        }
+      ],
+      "reason": "Trojanized legitimate application."
+    },
+    {
+      "technique_id": "T1048.003",
+      "name": "Exfiltration Over Alternative Protocol: Exfiltration Over Unencrypted Non-C2 Protocol",
+      "evidence": [
+        {
+          "text": "Post-infection SMTP data exfiltration",
+          "source_lines": [
+            32
+          ]
+        }
+      ],
+      "reason": "Heading only."
+    }
+  ]
+}

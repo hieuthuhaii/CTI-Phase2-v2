@@ -1,0 +1,481 @@
+{
+  "report_id": "S36",
+  "source_file": "sample_loader/Thwarting Loaders From SocGholish to BLISTER’s LockBit Payload.txt",
+  "title": "SocGholish and BLISTER leading to Cobalt Strike and LockBit (Trend Micro MDR)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "Drive-by fake update, discovery commands, BLISTER evasion, post-exploitation.",
+  "strict_gt": [
+    {
+      "technique_id": "T1189",
+      "name": "Drive-by Compromise",
+      "evidence": [
+        {
+          "text": "the user had unknowingly accessed a compromised legitimate website, which prompted a drive-by download of a malicious file into their system",
+          "source_lines": [
+            9
+          ]
+        }
+      ],
+      "reason": "Drive-by."
+    },
+    {
+      "technique_id": "T1036.005",
+      "name": "Masquerading: Match Legitimate Resource Name or Location",
+      "evidence": [
+        {
+          "text": "which masquerades as an update for the browser",
+          "source_lines": [
+            10
+          ]
+        }
+      ],
+      "reason": "Fake browser update."
+    },
+    {
+      "technique_id": "T1027",
+      "name": "Obfuscated Files or Information",
+      "evidence": [
+        {
+          "text": "The contained script here is obfuscated.",
+          "source_lines": [
+            10
+          ]
+        }
+      ],
+      "reason": "Obfuscated JS."
+    },
+    {
+      "technique_id": "T1204.002",
+      "name": "User Execution: Malicious File",
+      "evidence": [
+        {
+          "text": "Thankfully, user execution is still required for this threat to proceed.",
+          "source_lines": [
+            10
+          ]
+        }
+      ],
+      "reason": "User execution."
+    },
+    {
+      "technique_id": "T1059.007",
+      "name": "Command and Scripting Interpreter: JavaScript",
+      "evidence": [
+        {
+          "text": "The malware then drops an additional .js file that executes a few other discovery commands.",
+          "source_lines": [
+            20
+          ]
+        }
+      ],
+      "reason": "JavaScript."
+    },
+    {
+      "technique_id": "T1059.003",
+      "name": "Command and Scripting Interpreter: Windows Command Shell",
+      "evidence": [
+        {
+          "text": "cmd.exe\" /C whoami /all",
+          "source_lines": [
+            19
+          ]
+        }
+      ],
+      "reason": "cmd.exe."
+    },
+    {
+      "technique_id": "T1069.002",
+      "name": "Permission Groups Discovery: Domain Groups",
+      "evidence": [
+        {
+          "text": "net group \"domain admins\" /domain",
+          "source_lines": [
+            13
+          ]
+        }
+      ],
+      "reason": "Domain groups."
+    },
+    {
+      "technique_id": "T1087.002",
+      "name": "Account Discovery: Domain Account",
+      "evidence": [
+        {
+          "text": "net user victim /domain",
+          "source_lines": [
+            15
+          ]
+        }
+      ],
+      "reason": "Domain account."
+    },
+    {
+      "technique_id": "T1482",
+      "name": "Domain Trust Discovery",
+      "evidence": [
+        {
+          "text": "nltest /domain_trusts",
+          "source_lines": [
+            16
+          ]
+        }
+      ],
+      "reason": "Domain trusts."
+    },
+    {
+      "technique_id": "T1018",
+      "name": "Remote System Discovery",
+      "evidence": [
+        {
+          "text": "nltest /dclist:",
+          "source_lines": [
+            18
+          ]
+        }
+      ],
+      "reason": "Domain controllers."
+    },
+    {
+      "technique_id": "T1033",
+      "name": "System Owner/User Discovery",
+      "evidence": [
+        {
+          "text": "whoami /all",
+          "source_lines": [
+            19
+          ]
+        }
+      ],
+      "reason": "whoami."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "Finally, it downloads and executes the Cobalt Strike beacon",
+          "source_lines": [
+            20
+          ]
+        }
+      ],
+      "reason": "Downloads beacon."
+    },
+    {
+      "technique_id": "T1497.003",
+      "name": "Virtualization/Sandbox Evasion: Time Based Checks",
+      "evidence": [
+        {
+          "text": "will create a thread that will essentially put itself to sleep for 10 minutes before decrypting and executing its shell code",
+          "source_lines": [
+            33
+          ]
+        }
+      ],
+      "reason": "Sleep delay."
+    },
+    {
+      "technique_id": "T1140",
+      "name": "Deobfuscate/Decode Files or Information",
+      "evidence": [
+        {
+          "text": "It then proceeds to decrypt, load, and execute the shell code",
+          "source_lines": [
+            37
+          ]
+        }
+      ],
+      "reason": "Decrypts shellcode."
+    },
+    {
+      "technique_id": "T1036.003",
+      "name": "Masquerading: Rename Legitimate Utilities",
+      "evidence": [
+        {
+          "text": "renaming legitimate DLLs like Rundll32.exe to stay under the radar",
+          "source_lines": [
+            54
+          ]
+        }
+      ],
+      "reason": "Renamed rundll32."
+    },
+    {
+      "technique_id": "T1218.011",
+      "name": "System Binary Proxy Execution: Rundll32",
+      "evidence": [
+        {
+          "text": "which is the copy of the file (Rundll32.exe in this case ) that executes the sample wimgapi.dll",
+          "source_lines": [
+            36
+          ]
+        }
+      ],
+      "reason": "Rundll32 proxy."
+    },
+    {
+      "technique_id": "T1547.001",
+      "name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
+      "evidence": [
+        {
+          "text": "%User Startup%\\\\TermSvc.lnk, which executes the aforementioned dropped copy",
+          "source_lines": [
+            36
+          ]
+        }
+      ],
+      "reason": "Startup folder."
+    },
+    {
+      "technique_id": "T1106",
+      "name": "Native API",
+      "evidence": [
+        {
+          "text": "It utilizes VirtualAlloc, VirtualProtect, and CreateThread to decrypt the shell code and execute in memory.",
+          "source_lines": [
+            37
+          ]
+        },
+        {
+          "text": "Use of direct system calls to avoid hooks of the antivirus Userland",
+          "source_lines": [
+            52
+          ]
+        }
+      ],
+      "reason": "Native API / syscalls."
+    },
+    {
+      "technique_id": "T1087",
+      "name": "Account Discovery",
+      "evidence": [
+        {
+          "text": "Account discovery",
+          "source_lines": [
+            40
+          ]
+        }
+      ],
+      "reason": "Account discovery."
+    },
+    {
+      "technique_id": "T1550.002",
+      "name": "Use Alternate Authentication Material: Pass the Hash",
+      "evidence": [
+        {
+          "text": "Pass-the-hash for privilege escalation",
+          "source_lines": [
+            41
+          ]
+        }
+      ],
+      "reason": "Pass the hash."
+    },
+    {
+      "technique_id": "T1040",
+      "name": "Network Sniffing",
+      "evidence": [
+        {
+          "text": "Network sniffing of port 135",
+          "source_lines": [
+            42
+          ]
+        }
+      ],
+      "reason": "Sniffing."
+    },
+    {
+      "technique_id": "T1555.003",
+      "name": "Credentials from Password Stores: Credentials from Web Browsers",
+      "evidence": [
+        {
+          "text": "Copying of browser login data",
+          "source_lines": [
+            43
+          ]
+        }
+      ],
+      "reason": "Browser login data."
+    },
+    {
+      "technique_id": "T1570",
+      "name": "Lateral Tool Transfer",
+      "evidence": [
+        {
+          "text": "Lateral movement via dropping Cobalt Strike copies into remote machines",
+          "source_lines": [
+            44
+          ]
+        }
+      ],
+      "reason": "Lateral tool transfer."
+    },
+    {
+      "technique_id": "T1553.002",
+      "name": "Subvert Trust Controls: Code Signing",
+      "evidence": [
+        {
+          "text": "Use of valid code signing certificates to persist in the system",
+          "source_lines": [
+            51
+          ]
+        }
+      ],
+      "reason": "Code signing."
+    },
+    {
+      "technique_id": "T1055",
+      "name": "Process Injection",
+      "evidence": [
+        {
+          "text": "Injection of the payload into a legitimate process such as werfault.exe",
+          "source_lines": [
+            54
+          ]
+        }
+      ],
+      "reason": "Injection."
+    },
+    {
+      "technique_id": "T1027.009",
+      "name": "Obfuscated Files or Information: Embedded Payloads",
+      "evidence": [
+        {
+          "text": "It can also have an embedded Cobalt Strike or BitRat payload in its resource section.",
+          "source_lines": [
+            48
+          ]
+        }
+      ],
+      "reason": "Embedded payload."
+    },
+    {
+      "technique_id": "T1562.001",
+      "name": "Impair Defenses: Disable or Modify Tools",
+      "evidence": [
+        {
+          "text": "the threat actors dropped and executed batch scripts to stop antivirus agents (KillAV)",
+          "source_lines": [
+            59
+          ]
+        }
+      ],
+      "reason": "KillAV."
+    },
+    {
+      "technique_id": "T1489",
+      "name": "Service Stop",
+      "evidence": [
+        {
+          "text": "and critical services (SQL, Veeam, Exchange, and others)",
+          "source_lines": [
+            59
+          ]
+        }
+      ],
+      "reason": "Stops services."
+    },
+    {
+      "technique_id": "T1484.001",
+      "name": "Domain or Tenant Policy Modification: Group Policy Modification",
+      "evidence": [
+        {
+          "text": "The script will also update the Group Policy Object (GPO) in the machine",
+          "source_lines": [
+            59
+          ]
+        }
+      ],
+      "reason": "GPO change."
+    },
+    {
+      "technique_id": "T1053.005",
+      "name": "Scheduled Task/Job: Scheduled Task",
+      "evidence": [
+        {
+          "text": "creates scheduled task",
+          "source_lines": [
+            59
+          ]
+        }
+      ],
+      "reason": "Scheduled task."
+    },
+    {
+      "technique_id": "T1070.001",
+      "name": "Indicator Removal: Clear Windows Event Logs",
+      "evidence": [
+        {
+          "text": "finally clear the Windows Events logs",
+          "source_lines": [
+            59
+          ]
+        }
+      ],
+      "reason": "Clears event logs."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1555.004",
+      "name": "Credentials from Password Stores: Windows Credential Manager",
+      "evidence": [
+        {
+          "text": "cmdkey /list",
+          "source_lines": [
+            14
+          ]
+        }
+      ],
+      "reason": "Lists stored credentials."
+    },
+    {
+      "technique_id": "T1027.007",
+      "name": "Obfuscated Files or Information: Dynamic API Resolution",
+      "evidence": [
+        {
+          "text": "We also observed the harvesting of API functions, which are called only when needed",
+          "source_lines": [
+            38
+          ]
+        }
+      ],
+      "reason": "API harvesting."
+    },
+    {
+      "technique_id": "T1036",
+      "name": "Masquerading",
+      "evidence": [
+        {
+          "text": "the Cobalt Strike file was a tampered version of a legitimate DLL where an export function was modified to contain the Cobalt Strike",
+          "source_lines": [
+            32
+          ]
+        }
+      ],
+      "reason": "Tampered legitimate DLL."
+    },
+    {
+      "technique_id": "T1486",
+      "name": "Data Encrypted for Impact",
+      "evidence": [
+        {
+          "text": "the LockBit sample would ultimately be executed",
+          "source_lines": [
+            60
+          ]
+        }
+      ],
+      "reason": "Encryption prevented."
+    }
+  ]
+}

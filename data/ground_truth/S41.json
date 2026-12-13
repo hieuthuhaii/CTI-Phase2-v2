@@ -1,0 +1,500 @@
+{
+  "report_id": "S41",
+  "source_file": "sample_loader/10_Things_I_Hate_About_Attribution_RomCom_vs._TransferLoader.txt",
+  "title": "TA829 (RomCom) vs UNK_GreenSec TransferLoader (Proofpoint)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "Two clusters sharing delivery infrastructure; both infection chains are the subject of the report.",
+  "strict_gt": [
+    {
+      "technique_id": "T1585.002",
+      "name": "Establish Accounts: Email Accounts",
+      "evidence": [
+        {
+          "text": "use the service to relay traffic to new accounts at freemail providers to then send to targets",
+          "source_lines": [
+            20
+          ]
+        }
+      ],
+      "reason": "New freemail sender accounts."
+    },
+    {
+      "technique_id": "T1566.002",
+      "name": "Phishing: Spearphishing Link",
+      "evidence": [
+        {
+          "text": "The email bodies commonly contain either a link, or a PDF with a link, to what the sender claims to be a resume or portfolio, hosted on an actor-controlled server.",
+          "source_lines": [
+            63
+          ]
+        }
+      ],
+      "reason": "Phishing link."
+    },
+    {
+      "technique_id": "T1204.001",
+      "name": "User Execution: Malicious Link",
+      "evidence": [
+        {
+          "text": "Upon opening the link, a series of redirectors routes real users to a landing page that spoofs OneDrive or Google Drive.",
+          "source_lines": [
+            26
+          ]
+        }
+      ],
+      "reason": "User follows the link."
+    },
+    {
+      "technique_id": "T1204.002",
+      "name": "User Execution: Malicious File",
+      "evidence": [
+        {
+          "text": "It is invalidly signed and uses a PDF reader icon to convince the target to execute it.",
+          "source_lines": [
+            33
+          ]
+        }
+      ],
+      "reason": "User runs the downloaded loader."
+    },
+    {
+      "technique_id": "T1036",
+      "name": "Masquerading",
+      "evidence": [
+        {
+          "text": "Like SlipScreen, the TransferLoader executable has a PDF icon and filename consistent with the job-seeking theme.",
+          "source_lines": [
+            66
+          ]
+        }
+      ],
+      "reason": "PDF icon and filename."
+    },
+    {
+      "technique_id": "T1553.002",
+      "name": "Subvert Trust Controls: Code Signing",
+      "evidence": [
+        {
+          "text": "Once the download button is clicked, a signed executable is downloaded from an IPFS webshare.",
+          "source_lines": [
+            66
+          ]
+        }
+      ],
+      "reason": "Signed loader."
+    },
+    {
+      "technique_id": "T1027.002",
+      "name": "Obfuscated Files or Information: Software Packing",
+      "evidence": [
+        {
+          "text": "its crypter is updated for each campaign, making static detection difficult",
+          "source_lines": [
+            33
+          ]
+        }
+      ],
+      "reason": "Crypter."
+    },
+    {
+      "technique_id": "T1497.002",
+      "name": "Virtualization/Sandbox Evasion: User Activity Based Checks",
+      "evidence": [
+        {
+          "text": "after an initial registry check is made to ensure the targeted computer has at least 55 recent documents",
+          "source_lines": [
+            34
+          ]
+        }
+      ],
+      "reason": "Recent-documents check against sandboxes."
+    },
+    {
+      "technique_id": "T1012",
+      "name": "Query Registry",
+      "evidence": [
+        {
+          "text": "after an initial registry check is made to ensure the targeted computer has at least 55 recent documents",
+          "source_lines": [
+            34
+          ]
+        }
+      ],
+      "reason": "Registry query."
+    },
+    {
+      "technique_id": "T1480",
+      "name": "Execution Guardrails",
+      "evidence": [
+        {
+          "text": "The malware will only run if the strings expected remain in the filename.",
+          "source_lines": [
+            70
+          ]
+        }
+      ],
+      "reason": "Filename guardrail."
+    },
+    {
+      "technique_id": "T1480.001",
+      "name": "Execution Guardrails: Environmental Keying",
+      "evidence": [
+        {
+          "text": "by encrypting follow-on payloads with keys derived from information about the victim host",
+          "source_lines": [
+            47
+          ]
+        }
+      ],
+      "reason": "Host-keyed payload encryption."
+    },
+    {
+      "technique_id": "T1140",
+      "name": "Deobfuscate/Decode Files or Information",
+      "evidence": [
+        {
+          "text": "SlipScreen decrypts and loads shellcode into its own memory space",
+          "source_lines": [
+            34
+          ]
+        },
+        {
+          "text": "The Base32-decoded data is then decrypted using a custom AES implementation",
+          "source_lines": [
+            73
+          ]
+        }
+      ],
+      "reason": "Decrypts next stage."
+    },
+    {
+      "technique_id": "T1620",
+      "name": "Reflective Code Loading",
+      "evidence": [
+        {
+          "text": "uses a shellcode loader to deploy a newer version of SingleCamper backdoor into memory",
+          "source_lines": [
+            58
+          ]
+        }
+      ],
+      "reason": "In-memory loading."
+    },
+    {
+      "technique_id": "T1027",
+      "name": "Obfuscated Files or Information",
+      "evidence": [
+        {
+          "text": "The strings are XOR-encrypted to assist obfuscation.",
+          "source_lines": [
+            69
+          ]
+        }
+      ],
+      "reason": "Encrypted strings."
+    },
+    {
+      "technique_id": "T1027.007",
+      "name": "Obfuscated Files or Information: Dynamic API Resolution",
+      "evidence": [
+        {
+          "text": "The malware dynamically resolves API hashes from 64bit DLLs",
+          "source_lines": [
+            72
+          ]
+        }
+      ],
+      "reason": "API hashing."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "The RustyClaw DLL will then beacon to the C2 server to download the DustyHammock backdoor to that file location",
+          "source_lines": [
+            38
+          ]
+        }
+      ],
+      "reason": "Downloads the backdoor."
+    },
+    {
+      "technique_id": "T1112",
+      "name": "Modify Registry",
+      "evidence": [
+        {
+          "text": "then sets a registry key to store the path to the next-stage payload",
+          "source_lines": [
+            38
+          ]
+        }
+      ],
+      "reason": "Registry modification."
+    },
+    {
+      "technique_id": "T1546.015",
+      "name": "Event Triggered Execution: Component Object Model Hijacking",
+      "evidence": [
+        {
+          "text": "The set registry key will execute the DustyHammock backdoor as part of its restart, via COM hijacking.",
+          "source_lines": [
+            38
+          ]
+        }
+      ],
+      "reason": "COM hijacking."
+    },
+    {
+      "technique_id": "T1027.011",
+      "name": "Obfuscated Files or Information: Fileless Storage",
+      "evidence": [
+        {
+          "text": "split into chunks, and then written to multiple locations in the registry",
+          "source_lines": [
+            50
+          ]
+        }
+      ],
+      "reason": "Payload stored in the registry."
+    },
+    {
+      "technique_id": "T1059.003",
+      "name": "Command and Scripting Interpreter: Windows Command Shell",
+      "evidence": [
+        {
+          "text": "DustyHammock is a minimalist backdoor that can run commands via cmd.exe",
+          "source_lines": [
+            43
+          ]
+        }
+      ],
+      "reason": "cmd.exe commands."
+    },
+    {
+      "technique_id": "T1016",
+      "name": "System Network Configuration Discovery",
+      "evidence": [
+        {
+          "text": "which effectively operated as a wrapper for Window functions ipconfig, systeminfo, and tasklist",
+          "source_lines": [
+            45
+          ]
+        }
+      ],
+      "reason": "ipconfig."
+    },
+    {
+      "technique_id": "T1082",
+      "name": "System Information Discovery",
+      "evidence": [
+        {
+          "text": "which effectively operated as a wrapper for Window functions ipconfig, systeminfo, and tasklist",
+          "source_lines": [
+            45
+          ]
+        }
+      ],
+      "reason": "systeminfo."
+    },
+    {
+      "technique_id": "T1057",
+      "name": "Process Discovery",
+      "evidence": [
+        {
+          "text": "which effectively operated as a wrapper for Window functions ipconfig, systeminfo, and tasklist",
+          "source_lines": [
+            45
+          ]
+        }
+      ],
+      "reason": "tasklist."
+    },
+    {
+      "technique_id": "T1047",
+      "name": "Windows Management Instrumentation",
+      "evidence": [
+        {
+          "text": "function to query WMI for information about the host",
+          "source_lines": [
+            48
+          ]
+        }
+      ],
+      "reason": "WMI host queries."
+    },
+    {
+      "technique_id": "T1071.001",
+      "name": "Application Layer Protocol: Web Protocols",
+      "evidence": [
+        {
+          "text": "MeltingClaw, will send a POST request to the C2 server",
+          "source_lines": [
+            50
+          ]
+        },
+        {
+          "text": "TransferLoader traffic uses custom HTTP headers",
+          "source_lines": [
+            84
+          ]
+        }
+      ],
+      "reason": "HTTP C2."
+    },
+    {
+      "technique_id": "T1095",
+      "name": "Non-Application Layer Protocol",
+      "evidence": [
+        {
+          "text": "as well as a TCP-based protocol to communicate with its C2 servers",
+          "source_lines": [
+            84
+          ]
+        }
+      ],
+      "reason": "TCP C2 protocol."
+    },
+    {
+      "technique_id": "T1070.004",
+      "name": "Indicator Removal: File Deletion",
+      "evidence": [
+        {
+          "text": "the backdoor cleans up portions of the infection chain and deletes itself",
+          "source_lines": [
+            59
+          ]
+        }
+      ],
+      "reason": "Self-deletion."
+    },
+    {
+      "technique_id": "T1572",
+      "name": "Protocol Tunneling",
+      "evidence": [
+        {
+          "text": "PLINK utility to set up SSH tunnels",
+          "source_lines": [
+            27
+          ]
+        }
+      ],
+      "reason": "SSH tunnels."
+    },
+    {
+      "technique_id": "T1583.001",
+      "name": "Acquire Infrastructure: Domains",
+      "evidence": [
+        {
+          "text": "The first-stage redirection domains for both actors were registered via Tucows",
+          "source_lines": [
+            83
+          ]
+        }
+      ],
+      "reason": "Registered domains."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1566.001",
+      "name": "Phishing: Spearphishing Attachment",
+      "evidence": [
+        {
+          "text": "either directly in the body or in an attached PDF",
+          "source_lines": [
+            23
+          ]
+        }
+      ],
+      "reason": "PDF attachment only carries the link."
+    },
+    {
+      "technique_id": "T1090",
+      "name": "Proxy",
+      "evidence": [
+        {
+          "text": "REM Proxy devices are likely rented to users to relay traffic.",
+          "source_lines": [
+            20
+          ]
+        }
+      ],
+      "reason": "Relay for email sending, not C2."
+    },
+    {
+      "technique_id": "T1608.001",
+      "name": "Stage Capabilities: Upload Malware",
+      "evidence": [
+        {
+          "text": "downloading additional tooling from InterPlanetary File System (IPFS)",
+          "source_lines": [
+            61
+          ]
+        }
+      ],
+      "reason": "Tools staged on IPFS."
+    },
+    {
+      "technique_id": "T1608.005",
+      "name": "Stage Capabilities: Link Target",
+      "evidence": [
+        {
+          "text": "a landing page that spoofs OneDrive or Google Drive",
+          "source_lines": [
+            26
+          ]
+        }
+      ],
+      "reason": "Landing pages."
+    },
+    {
+      "technique_id": "T1036.005",
+      "name": "Masquerading: Match Legitimate Resource Name or Location",
+      "evidence": [
+        {
+          "text": "spoofed DataFileSystemDiagnostic",
+          "source_lines": [
+            45
+          ]
+        }
+      ],
+      "reason": "Spoofed DLL name."
+    },
+    {
+      "technique_id": "T1486",
+      "name": "Data Encrypted for Impact",
+      "evidence": [
+        {
+          "text": "TransferLoader has been observed dropping Morpheus ransomware",
+          "source_lines": [
+            15
+          ]
+        }
+      ],
+      "reason": "Ransomware follow-on; encryption not described."
+    },
+    {
+      "technique_id": "T1583.003",
+      "name": "Acquire Infrastructure: Virtual Private Server",
+      "evidence": [
+        {
+          "text": "UNK_GreenSec landing pages and C2 infrastructure are typically directly hosted on Aeza servers",
+          "source_lines": [
+            84
+          ]
+        }
+      ],
+      "reason": "Hosting; acquisition not described."
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "report_id": "S43",
+  "source_file": "sample_loader/phase_5__thn__hackers_use_github_repositories_to_host_amadey_malware_and_data_stealers_bypassing_filters.txt",
+  "title": "Amadey and Emmenhtal payloads hosted on GitHub (The Hacker News)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "Short news article; SquidLoader and phishing round-up are side stories (review).",
+  "strict_gt": [
+    {
+      "technique_id": "T1608.001",
+      "name": "Stage Capabilities: Upload Malware",
+      "evidence": [
+        {
+          "text": "used fake GitHub accounts to host payloads, tools, and Amadey plug-ins",
+          "source_lines": [
+            8
+          ]
+        }
+      ],
+      "reason": "Payloads staged on GitHub."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "downloads various custom payloads from public GitHub repositories operated by the threat actors",
+          "source_lines": [
+            9
+          ]
+        }
+      ],
+      "reason": "Downloads payloads."
+    },
+    {
+      "technique_id": "T1059.007",
+      "name": "Command and Scripting Interpreter: JavaScript",
+      "evidence": [
+        {
+          "text": "Some of the JavaScript files present in the GitHub repositories have been found to be identical to the Emmenthal scripts",
+          "source_lines": [
+            14
+          ]
+        }
+      ],
+      "reason": "Emmenhtal JavaScript."
+    },
+    {
+      "technique_id": "T1059.006",
+      "name": "Command and Scripting Interpreter: Python",
+      "evidence": [
+        {
+          "text": "Also discovered in the GitHub repositories is a Python script that likely represents an evolution of Emmenhtal",
+          "source_lines": [
+            15
+          ]
+        }
+      ],
+      "reason": "Python script."
+    },
+    {
+      "technique_id": "T1059.001",
+      "name": "Command and Scripting Interpreter: PowerShell",
+      "evidence": [
+        {
+          "text": "incorporating an embedded PowerShell command to download Amadey from a hard-coded IP address",
+          "source_lines": [
+            15
+          ]
+        }
+      ],
+      "reason": "PowerShell download."
+    },
+    {
+      "technique_id": "T1082",
+      "name": "System Information Discovery",
+      "evidence": [
+        {
+          "text": "Amadey can collect system information",
+          "source_lines": [
+            12
+          ]
+        }
+      ],
+      "reason": "System information."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1102",
+      "name": "Web Service",
+      "evidence": [
+        {
+          "text": "downloads various custom payloads from public GitHub repositories",
+          "source_lines": [
+            9
+          ]
+        }
+      ],
+      "reason": "GitHub hosts payloads; C2 over web service not stated."
+    },
+    {
+      "technique_id": "T1585",
+      "name": "Establish Accounts",
+      "evidence": [
+        {
+          "text": "used fake GitHub accounts",
+          "source_lines": [
+            8
+          ]
+        }
+      ],
+      "reason": "Accounts created; type not detailed."
+    },
+    {
+      "technique_id": "T1555",
+      "name": "Credentials from Password Stores",
+      "evidence": [
+        {
+          "text": "such as credential theft or screenshot capture",
+          "source_lines": [
+            12
+          ]
+        }
+      ],
+      "reason": "Plugin capability in general."
+    },
+    {
+      "technique_id": "T1113",
+      "name": "Screen Capture",
+      "evidence": [
+        {
+          "text": "such as credential theft or screenshot capture",
+          "source_lines": [
+            12
+          ]
+        }
+      ],
+      "reason": "Plugin capability in general."
+    },
+    {
+      "technique_id": "T1566",
+      "name": "Phishing",
+      "evidence": [
+        {
+          "text": "an email phishing campaign that used invoice payment and billing-related lures to distribute SmokeLoader via Emmenhtal",
+          "source_lines": [
+            10
+          ]
+        }
+      ],
+      "reason": "Related SmokeLoader campaign."
+    },
+    {
+      "technique_id": "T1497",
+      "name": "Virtualization/Sandbox Evasion",
+      "evidence": [
+        {
+          "text": "anti-analysis, anti-sandbox, and anti-debug techniques",
+          "source_lines": [
+            18
+          ]
+        }
+      ],
+      "reason": "SquidLoader side story."
+    },
+    {
+      "technique_id": "T1622",
+      "name": "Debugger Evasion",
+      "evidence": [
+        {
+          "text": "anti-analysis, anti-sandbox, and anti-debug techniques",
+          "source_lines": [
+            18
+          ]
+        }
+      ],
+      "reason": "SquidLoader side story."
+    },
+    {
+      "technique_id": "T1055",
+      "name": "Process Injection",
+      "evidence": [
+        {
+          "text": "inject the next-stage payload",
+          "source_lines": [
+            18
+          ]
+        }
+      ],
+      "reason": "SquidLoader side story."
+    }
+  ]
+}

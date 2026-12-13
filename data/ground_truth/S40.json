@@ -1,0 +1,260 @@
+{
+  "report_id": "S40",
+  "source_file": "sample_loader/Abuse of Custom Actions in Windows Installer MSI.txt",
+  "title": "Malicious MSI custom actions delivering banking malware (Trend Micro)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "MSI with JS custom actions, AutoIt loader, Avira side-loading, Brazil targeting.",
+  "strict_gt": [
+    {
+      "technique_id": "T1218.007",
+      "name": "System Binary Proxy Execution: Msiexec",
+      "evidence": [
+        {
+          "text": "Malicious actors can abuse custom actions in these files to execute malicious scripts",
+          "source_lines": [
+            3
+          ]
+        }
+      ],
+      "reason": "Msiexec custom actions."
+    },
+    {
+      "technique_id": "T1059.007",
+      "name": "Command and Scripting Interpreter: JavaScript",
+      "evidence": [
+        {
+          "text": "We discovered JScript/VBScript codes within several samples of malicious *.msi files.",
+          "source_lines": [
+            5
+          ]
+        }
+      ],
+      "reason": "JScript."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "accesses the URL",
+          "source_lines": [
+            9
+          ]
+        },
+        {
+          "text": "to download files",
+          "source_lines": [
+            9
+          ]
+        }
+      ],
+      "reason": "Downloads files."
+    },
+    {
+      "technique_id": "T1529",
+      "name": "System Shutdown/Reboot",
+      "evidence": [
+        {
+          "text": "The malware can also initiate a system shutdown.",
+          "source_lines": [
+            15
+          ]
+        }
+      ],
+      "reason": "Shutdown."
+    },
+    {
+      "technique_id": "T1140",
+      "name": "Deobfuscate/Decode Files or Information",
+      "evidence": [
+        {
+          "text": "It also downloads an encrypted .zip file then decrypts it by using XOR with hardcoded 0x29.",
+          "source_lines": [
+            16
+          ]
+        }
+      ],
+      "reason": "XOR decryption."
+    },
+    {
+      "technique_id": "T1027.013",
+      "name": "Obfuscated Files or Information: Encrypted/Encoded File",
+      "evidence": [
+        {
+          "text": "It also downloads an encrypted .zip file",
+          "source_lines": [
+            16
+          ]
+        }
+      ],
+      "reason": "Encrypted archive."
+    },
+    {
+      "technique_id": "T1059.010",
+      "name": "Command and Scripting Interpreter: AutoHotKey & AutoIT",
+      "evidence": [
+        {
+          "text": "The trojan executes the freeware automation language AutoIt, with parameter of AutoIt script",
+          "source_lines": [
+            19
+          ]
+        }
+      ],
+      "reason": "AutoIt."
+    },
+    {
+      "technique_id": "T1620",
+      "name": "Reflective Code Loading",
+      "evidence": [
+        {
+          "text": "for loading DLL in memory and modified it for self-use",
+          "source_lines": [
+            23
+          ]
+        }
+      ],
+      "reason": "In-memory DLL load."
+    },
+    {
+      "technique_id": "T1574.001",
+      "name": "Hijack Execution Flow: DLL",
+      "evidence": [
+        {
+          "text": "Currently, the malware downloads archives that contain multicomponent (DLL side-loading) malware.",
+          "source_lines": [
+            54
+          ]
+        }
+      ],
+      "reason": "Side-loading."
+    },
+    {
+      "technique_id": "T1083",
+      "name": "File and Directory Discovery",
+      "evidence": [
+        {
+          "text": "Some even check for the following folder names",
+          "source_lines": [
+            25
+          ]
+        }
+      ],
+      "reason": "Folder checks."
+    },
+    {
+      "technique_id": "T1036.005",
+      "name": "Masquerading: Match Legitimate Resource Name or Location",
+      "evidence": [
+        {
+          "text": "The files were disguised as Adobe Acrobat Reader DC",
+          "source_lines": [
+            30
+          ]
+        }
+      ],
+      "reason": "Adobe disguise."
+    },
+    {
+      "technique_id": "T1566.001",
+      "name": "Phishing: Spearphishing Attachment",
+      "evidence": [
+        {
+          "text": "The email contains text written in Portuguese and is written concisely, indicating an attachment and asking the recipient to treat it urgently.",
+          "source_lines": [
+            33
+          ]
+        }
+      ],
+      "reason": "Spam attachment."
+    },
+    {
+      "technique_id": "T1036.008",
+      "name": "Masquerading: Masquerade File Type",
+      "evidence": [
+        {
+          "text": "in the said URL is, in fact, an archive when downloaded",
+          "source_lines": [
+            33
+          ]
+        }
+      ],
+      "reason": "PNG that is an archive."
+    },
+    {
+      "technique_id": "T1614",
+      "name": "System Location Discovery",
+      "evidence": [
+        {
+          "text": "The malicious payload targets Brazil and Portugal by checking country codes",
+          "source_lines": [
+            37
+          ]
+        }
+      ],
+      "reason": "Location check."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1059.005",
+      "name": "Command and Scripting Interpreter: Visual Basic",
+      "evidence": [
+        {
+          "text": "From Orca MSI Editor: CustomAction contains VBScript",
+          "source_lines": [
+            48
+          ]
+        }
+      ],
+      "reason": "VBScript in another sample."
+    },
+    {
+      "technique_id": "T1480",
+      "name": "Execution Guardrails",
+      "evidence": [
+        {
+          "text": "and will drop the file as an infection marker instead",
+          "source_lines": [
+            16
+          ]
+        }
+      ],
+      "reason": "Infection marker."
+    },
+    {
+      "technique_id": "T1055",
+      "name": "Process Injection",
+      "evidence": [
+        {
+          "text": "to load malicious code into it",
+          "source_lines": [
+            24
+          ]
+        }
+      ],
+      "reason": "Code loaded into Avira process."
+    },
+    {
+      "technique_id": "T1553.002",
+      "name": "Subvert Trust Controls: Code Signing",
+      "evidence": [
+        {
+          "text": "files digitally signed by Avira",
+          "source_lines": [
+            19
+          ]
+        }
+      ],
+      "reason": "Signed legitimate files."
+    }
+  ]
+}

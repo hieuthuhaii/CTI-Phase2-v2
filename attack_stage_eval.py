@@ -33,7 +33,7 @@ profiles.apply_profile("final")
 
 import extract_report as er  # noqa: E402
 import rag  # noqa: E402
-from analyze_report import extract_json_strict  # noqa: E402
+from analyze_report import extract_json_strict, normalize_entities  # noqa: E402
 from entity_extractor import extract_entities  # noqa: E402
 from multireport_eval import evidence_chunks, load_benchmark  # noqa: E402
 from validate_gt import norm  # noqa: E402
@@ -43,16 +43,54 @@ BUNDLES = Path("debug/stix_validity/benchmark")
 
 
 SAMPLE = Path("output_sample")
+LEAK = Path("output_leak")  # separate label-leak set L01-L10, never pooled with P/S
+
+
+def out_dir(rid: str) -> Path:
+    return LEAK if rid.startswith("L") else SAMPLE
 
 
 def sources(report: Dict[str, Any]):
     """(saved extraction.json, meta_output.txt, final bundle) for a benchmark (P/N) or loader (S) report."""
     rid, stem = report["id"], report["path"].stem
-    if rid.startswith("S"):
-        dbg = SAMPLE / f"{stem}_llm_debug"
-        return dbg / "last_extraction.json", dbg / "meta_output.txt", SAMPLE / f"{stem}_stix.json"
+    if rid[0] in "SL":
+        dbg = out_dir(rid) / f"{stem}_llm_debug"
+        return dbg / "last_extraction.json", dbg / "meta_output.txt", out_dir(rid) / f"{stem}_stix.json"
     files = list((BUNDLES / rid).glob("*_stix.json"))
     return SAVED / rid / "extraction.json", SAVED / rid / "meta_output.txt", (files[0] if files else None)
+
+
+def replay_raw_answers(text: str, stem: str, base: Path = SAMPLE) -> Dict[str, Any]:
+    """
+    last_extraction.json of a loader report can be missing (antivirus quarantined it: it holds live
+    IoCs).  Rebuild it in memory: run_extraction on the saved RAG context with the SAVED raw Qwen
+    answers (meta_output.txt, then attack_batch_NN_attempt_M.txt in call order) instead of Ollama.
+    Nothing is written to debug/ or output_sample/.
+    """
+    import tempfile
+    dbg = base / f"{stem}_llm_debug"
+    answers = [(dbg / "meta_output.txt").read_text(encoding="utf-8")]
+    answers += [f.read_text(encoding="utf-8") for f in sorted(dbg.glob("attack_batch_*_attempt_*.txt"))]
+    queue = list(answers)
+
+    def saved_answer(prompt: str) -> str:
+        if not queue:
+            raise RuntimeError(f"{stem}: replay asked for more answers than were saved")
+        return queue.pop(0)
+
+    old_dir, old_dump = er.DEBUG_DIR, er.EXTRACT_DUMP_FILE
+    er.DEBUG_DIR, er.EXTRACT_DUMP_FILE = Path(tempfile.mkdtemp()), ""
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            er.run_extraction(report_text=text, entities=normalize_entities(extract_entities(text)),
+                              context=(base / f"{stem}_rag.txt").read_text(encoding="utf-8"),
+                              call_llm=saved_answer, parse_json=extract_json_strict)
+    finally:
+        er.DEBUG_DIR, er.EXTRACT_DUMP_FILE = old_dir, old_dump
+    if queue:
+        raise RuntimeError(f"{stem}: {len(queue)} saved answer(s) left unused; replay is not the original run")
+    print(f"[replay] {stem}: last_extraction.json missing, rebuilt from {len(answers)} saved Qwen answers")
+    return er.get_last_extraction()
 
 
 def bundle_attack_ids(path) -> set:
@@ -75,7 +113,10 @@ def evaluate(report: Dict[str, Any]) -> Dict[str, Any]:
     gt = {t: set(evidence_chunks(s, chunks)) for t, s in report["strict"].items()}
     review = set(report["review"])
     extraction_file, meta_out, bundle_file = sources(report)
-    saved = json.loads(extraction_file.read_text(encoding="utf-8"))
+    if extraction_file.exists():
+        saved = json.loads(extraction_file.read_text(encoding="utf-8"))
+    else:
+        saved = replay_raw_answers(text, report["path"].stem, out_dir(report["id"]))
     meta_form = saved["meta_form"]
     if meta_out.exists():
         try:
@@ -118,8 +159,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, default=Path("debug/attack_eval/summary"))
     args = ap.parse_args()
-    ap_sets = {"benchmark": lambda r: not r["id"].startswith("S"), "loader": lambda r: r["id"].startswith("S"),
-               "all": lambda r: True}
+    ap_sets = {"benchmark": lambda r: r["id"][0] in "PN", "loader": lambda r: r["id"].startswith("S"),
+               "all": lambda r: r["id"][0] in "PNS", "leak": lambda r: r["id"].startswith("L")}
     rows = [evaluate(r) for r in load_benchmark(include_dev=False, dev_only=False)]
     md_all = []
     for set_name, keep in ap_sets.items():

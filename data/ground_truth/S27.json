@@ -1,0 +1,215 @@
+{
+  "report_id": "S27",
+  "source_file": "sample_loader/Water Basilisk Uses New HCrypt Variant to Flood Victims with RAT Payloads.txt",
+  "title": "Water Basilisk HCrypt campaign (Trend Micro)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "ISO/VBS/PowerShell fileless chain loading multiple RATs.",
+  "strict_gt": [
+    {
+      "technique_id": "T1566",
+      "name": "Phishing",
+      "evidence": [
+        {
+          "text": "A phishing email or website tricks a user into downloading and executing the malicious ISO file that contains the initial VBScript stager",
+          "source_lines": [
+            15
+          ]
+        }
+      ],
+      "reason": "Phishing email or site."
+    },
+    {
+      "technique_id": "T1204.002",
+      "name": "User Execution: Malicious File",
+      "evidence": [
+        {
+          "text": "tricks a user into downloading and executing the malicious ISO file",
+          "source_lines": [
+            15
+          ]
+        }
+      ],
+      "reason": "User opens ISO."
+    },
+    {
+      "technique_id": "T1059.005",
+      "name": "Command and Scripting Interpreter: Visual Basic",
+      "evidence": [
+        {
+          "text": "This file contains an obfuscated VBScript stager responsible for downloading and executing the next stage",
+          "source_lines": [
+            8
+          ]
+        }
+      ],
+      "reason": "VBScript."
+    },
+    {
+      "technique_id": "T1059.001",
+      "name": "Command and Scripting Interpreter: PowerShell",
+      "evidence": [
+        {
+          "text": "The final stage is an obfuscated PowerShell script that contains the payloads",
+          "source_lines": [
+            9
+          ]
+        }
+      ],
+      "reason": "PowerShell."
+    },
+    {
+      "technique_id": "T1027",
+      "name": "Obfuscated Files or Information",
+      "evidence": [
+        {
+          "text": "This new variant uses a newer obfuscation mechanism compared to what has been observed in past reports.",
+          "source_lines": [
+            4
+          ]
+        }
+      ],
+      "reason": "Obfuscation."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "The initial VBScript downloads and executes the next stage VBScript content via a PowerShell command in memory",
+          "source_lines": [
+            16
+          ]
+        }
+      ],
+      "reason": "Downloads next stage."
+    },
+    {
+      "technique_id": "T1608.001",
+      "name": "Stage Capabilities: Upload Malware",
+      "evidence": [
+        {
+          "text": "the attacker mostly used publicly available file hosting services such as",
+          "source_lines": [
+            7
+          ]
+        }
+      ],
+      "reason": "Malware hosted on file sharing."
+    },
+    {
+      "technique_id": "T1584.004",
+      "name": "Compromise Infrastructure: Server",
+      "evidence": [
+        {
+          "text": "hacked WordPress websites were used to host phishing kits",
+          "source_lines": [
+            7
+          ]
+        }
+      ],
+      "reason": "Compromised web servers."
+    },
+    {
+      "technique_id": "T1547.001",
+      "name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
+      "evidence": [
+        {
+          "text": "adding it to the Startup path",
+          "source_lines": [
+            24
+          ]
+        }
+      ],
+      "reason": "Startup persistence."
+    },
+    {
+      "technique_id": "T1055",
+      "name": "Process Injection",
+      "evidence": [
+        {
+          "text": "responsible for deobfuscating, loading, and injecting payload(s) into the given hardcoded legitimate process",
+          "source_lines": [
+            26
+          ]
+        }
+      ],
+      "reason": "Injection into legitimate process."
+    },
+    {
+      "technique_id": "T1620",
+      "name": "Reflective Code Loading",
+      "evidence": [
+        {
+          "text": "which reflectively loads a .NET PE payload in a selected .NET legitimate process",
+          "source_lines": [
+            27
+          ]
+        }
+      ],
+      "reason": "Reflective load."
+    },
+    {
+      "technique_id": "T1140",
+      "name": "Deobfuscate/Decode Files or Information",
+      "evidence": [
+        {
+          "text": "The final stage PowerShell is responsible for deobfuscating and injecting the payload",
+          "source_lines": [
+            18
+          ]
+        }
+      ],
+      "reason": "Deobfuscation."
+    },
+    {
+      "technique_id": "T1115",
+      "name": "Clipboard Data",
+      "evidence": [
+        {
+          "text": "clipboard content for Bitcoin and Ethereum addresses using regex",
+          "source_lines": [
+            30
+          ]
+        }
+      ],
+      "reason": "Clipboard monitoring."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1565",
+      "name": "Data Manipulation",
+      "evidence": [
+        {
+          "text": "then replaces them with the attacker",
+          "source_lines": [
+            30
+          ]
+        }
+      ],
+      "reason": "Clipboard address replacement."
+    },
+    {
+      "technique_id": "T1588.001",
+      "name": "Obtain Capabilities: Malware",
+      "evidence": [
+        {
+          "text": "It is identified as a crypter-as-a-service, paid for by threat actors to load a RAT",
+          "source_lines": [
+            5
+          ]
+        }
+      ],
+      "reason": "Purchased crypter."
+    }
+  ]
+}

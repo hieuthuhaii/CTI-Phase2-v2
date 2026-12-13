@@ -51,6 +51,11 @@ def scores(c: Dict[str, int]) -> Dict[str, Optional[float]]:
     return {"precision": p, "recall": r, "f1": f1(p, r)}
 
 
+def defang(value: str) -> str:
+    """Listed values are written defanged (hxxp, [.]): antivirus quarantines summaries holding live IoCs."""
+    return value.replace("http", "hxxp").replace(".", "[.]")
+
+
 def kind(t: str) -> str:
     return "hash" if t in ("md5", "sha1", "sha256") else t
 
@@ -95,9 +100,9 @@ def main() -> int:
     res["filter_effect"] = {
         "regex_fp_removed_by_pipeline": removed_fp,
         "regex_tp_removed_by_pipeline": len(removed_tp),
-        "examples_tp_removed": [f'{r["report_id"]} {r["type"]} {r["value"]}' for r in removed_tp][:20],
-        "gold_missed_by_regex": [f'{r["report_id"]} {r["type"]} {r["value"]}' for r in missed_by_regex],
-        "pipeline_fp": [f'{r["report_id"]} {r["type"]} {r["value"]} ({r["note"]})'
+        "examples_tp_removed": [f'{r["report_id"]} {r["type"]} {defang(r["value"])}' for r in removed_tp][:20],
+        "gold_missed_by_regex": [f'{r["report_id"]} {r["type"]} {defang(r["value"])}' for r in missed_by_regex],
+        "pipeline_fp": [f'{r["report_id"]} {r["type"]} {defang(r["value"])} ({r["note"]})'
                         for r in rows if r["in_pipeline"] == "1" and r["label"] == "0"],
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)

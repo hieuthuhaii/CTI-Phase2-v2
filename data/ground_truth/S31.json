@@ -1,0 +1,124 @@
+{
+  "report_id": "S31",
+  "source_file": "sample_loader/Attack Using Windows Installer Leads to LokiBot.txt",
+  "title": "CVE-2017-11882 document leading to MSI-installed LokiBot (Trend Micro)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "Short report; exploit, msiexec download, hollowing.",
+  "strict_gt": [
+    {
+      "technique_id": "T1566.001",
+      "name": "Phishing: Spearphishing Attachment",
+      "evidence": [
+        {
+          "text": "The email also contains an attached document file labeled",
+          "source_lines": [
+            6
+          ]
+        }
+      ],
+      "reason": "Attachment."
+    },
+    {
+      "technique_id": "T1203",
+      "name": "Exploitation for Client Execution",
+      "evidence": [
+        {
+          "text": "However, the attachment is actually used to exploit CVE-2017-11882.",
+          "source_lines": [
+            6
+          ]
+        }
+      ],
+      "reason": "Office exploit."
+    },
+    {
+      "technique_id": "T1218.007",
+      "name": "System Binary Proxy Execution: Msiexec",
+      "evidence": [
+        {
+          "text": "leads to the download and installation of a malicious MSI package labeled zus.msi via Windows Installer",
+          "source_lines": [
+            9
+          ]
+        }
+      ],
+      "reason": "msiexec."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "leads to the download and installation of a malicious MSI package labeled zus.msi",
+          "source_lines": [
+            9
+          ]
+        }
+      ],
+      "reason": "Downloads MSI."
+    },
+    {
+      "technique_id": "T1059.003",
+      "name": "Command and Scripting Interpreter: Windows Command Shell",
+      "evidence": [
+        {
+          "text": "Call cmd.exe /c msiexec /q /I",
+          "source_lines": [
+            10
+          ]
+        }
+      ],
+      "reason": "cmd.exe."
+    },
+    {
+      "technique_id": "T1027",
+      "name": "Obfuscated Files or Information",
+      "evidence": [
+        {
+          "text": "it may contain either a heavily obfuscated Microsoft Intermediate Language (MSIL) or Delphi binary file",
+          "source_lines": [
+            13
+          ]
+        }
+      ],
+      "reason": "Obfuscated binary."
+    },
+    {
+      "technique_id": "T1055.012",
+      "name": "Process Injection: Process Hollowing",
+      "evidence": [
+        {
+          "text": "This instance will be hollowed out and replaced with the malware payload.",
+          "source_lines": [
+            15
+          ]
+        }
+      ],
+      "reason": "Process hollowing."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1027.015",
+      "name": "Obfuscated Files or Information: Compression",
+      "evidence": [
+        {
+          "text": "it provides a compression layer that file scan engines need to process and enumerate",
+          "source_lines": [
+            14
+          ]
+        }
+      ],
+      "reason": "Compression layer."
+    }
+  ]
+}

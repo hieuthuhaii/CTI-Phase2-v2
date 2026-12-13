@@ -1,0 +1,319 @@
+{
+  "report_id": "S30",
+  "source_file": "sample_loader/Trickbot Delivered via Highly Obfuscated JS File.txt",
+  "title": "Trickbot via obfuscated JS dropped from Word document (Trend Micro)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "Spam document, JS downloader with sandbox checks, Trickbot capabilities.",
+  "strict_gt": [
+    {
+      "technique_id": "T1566.001",
+      "name": "Phishing: Spearphishing Attachment",
+      "evidence": [
+        {
+          "text": "from distributed spam emails that contain a Microsoft Word document with enabled macro",
+          "source_lines": [
+            4
+          ]
+        }
+      ],
+      "reason": "Malicious attachment."
+    },
+    {
+      "technique_id": "T1204.002",
+      "name": "User Execution: Malicious File",
+      "evidence": [
+        {
+          "text": "Once the document is clicked, it drops a heavily obfuscated JS file (JavaScript) that downloads Trickbot as its payload.",
+          "source_lines": [
+            4
+          ]
+        }
+      ],
+      "reason": "User opens document."
+    },
+    {
+      "technique_id": "T1027",
+      "name": "Obfuscated Files or Information",
+      "evidence": [
+        {
+          "text": "The script is obfuscated and contains different functions.",
+          "source_lines": [
+            10
+          ]
+        }
+      ],
+      "reason": "Obfuscated JS."
+    },
+    {
+      "technique_id": "T1059.007",
+      "name": "Command and Scripting Interpreter: JavaScript",
+      "evidence": [
+        {
+          "text": "the JS file is already running in the background",
+          "source_lines": [
+            12
+          ]
+        }
+      ],
+      "reason": "JavaScript."
+    },
+    {
+      "technique_id": "T1547.001",
+      "name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
+      "evidence": [
+        {
+          "text": "For persistence, the malware creates a copy of itself into the Startup folder as Shell.jse.",
+          "source_lines": [
+            14
+          ]
+        }
+      ],
+      "reason": "Startup folder."
+    },
+    {
+      "technique_id": "T1057",
+      "name": "Process Discovery",
+      "evidence": [
+        {
+          "text": "The JS file also checks for running processes",
+          "source_lines": [
+            14
+          ]
+        }
+      ],
+      "reason": "Process check."
+    },
+    {
+      "technique_id": "T1497.001",
+      "name": "Virtualization/Sandbox Evasion: System Checks",
+      "evidence": [
+        {
+          "text": "the malware assumes it to be an indicator that it is running in a virtual or sandbox environment",
+          "source_lines": [
+            15
+          ]
+        }
+      ],
+      "reason": "Sandbox check."
+    },
+    {
+      "technique_id": "T1033",
+      "name": "System Owner/User Discovery",
+      "evidence": [
+        {
+          "text": "the malware inspects if the environment it runs in relates to specific usernames",
+          "source_lines": [
+            15
+          ]
+        }
+      ],
+      "reason": "Username check."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "then checks for the file to be downloaded",
+          "source_lines": [
+            54
+          ]
+        }
+      ],
+      "reason": "Downloads payload."
+    },
+    {
+      "technique_id": "T1140",
+      "name": "Deobfuscate/Decode Files or Information",
+      "evidence": [
+        {
+          "text": "The .cro file will then be decoded using certutil.exe",
+          "source_lines": [
+            54
+          ]
+        }
+      ],
+      "reason": "Certutil decoding."
+    },
+    {
+      "technique_id": "T1082",
+      "name": "System Information Discovery",
+      "evidence": [
+        {
+          "text": "Aside from stealing system information such as OS, CPU, and memory information",
+          "source_lines": [
+            56
+          ]
+        }
+      ],
+      "reason": "System info."
+    },
+    {
+      "technique_id": "T1087",
+      "name": "Account Discovery",
+      "evidence": [
+        {
+          "text": "user accounts",
+          "source_lines": [
+            56
+          ]
+        }
+      ],
+      "reason": "Accounts."
+    },
+    {
+      "technique_id": "T1518",
+      "name": "Software Discovery",
+      "evidence": [
+        {
+          "text": "installed programs and services",
+          "source_lines": [
+            56
+          ]
+        }
+      ],
+      "reason": "Installed software."
+    },
+    {
+      "technique_id": "T1016",
+      "name": "System Network Configuration Discovery",
+      "evidence": [
+        {
+          "text": "IP configuration; and network information (configuration, users, and domain settings)",
+          "source_lines": [
+            56
+          ]
+        }
+      ],
+      "reason": "Network configuration."
+    },
+    {
+      "technique_id": "T1555.003",
+      "name": "Credentials from Password Stores: Credentials from Web Browsers",
+      "evidence": [
+        {
+          "text": "Browser credentials and information (Google Chrome, Internet Explorer, Microsoft Edge, and Mozilla Firefox)",
+          "source_lines": [
+            64
+          ]
+        }
+      ],
+      "reason": "Browser credentials."
+    },
+    {
+      "technique_id": "T1018",
+      "name": "Remote System Discovery",
+      "evidence": [
+        {
+          "text": "The module uses LDAP queries to search for PoS information on machines with the following substrings:",
+          "source_lines": [
+            72
+          ]
+        }
+      ],
+      "reason": "LDAP machine search."
+    },
+    {
+      "technique_id": "T1083",
+      "name": "File and Directory Discovery",
+      "evidence": [
+        {
+          "text": "it will search for files with the following extensions in the removable and network drives",
+          "source_lines": [
+            84
+          ]
+        }
+      ],
+      "reason": "File search."
+    },
+    {
+      "technique_id": "T1091",
+      "name": "Replication Through Removable Media",
+      "evidence": [
+        {
+          "text": "The said files will all then be deleted and replaced with a copy of the malware",
+          "source_lines": [
+            96
+          ]
+        }
+      ],
+      "reason": "Copies itself to removable drives."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1027.009",
+      "name": "Obfuscated Files or Information: Embedded Payloads",
+      "evidence": [
+        {
+          "text": "It does this by disguising the script through the same font color as the document background.",
+          "source_lines": [
+            8
+          ]
+        }
+      ],
+      "reason": "Script hidden in document."
+    },
+    {
+      "technique_id": "T1539",
+      "name": "Steal Web Session Cookie",
+      "evidence": [
+        {
+          "text": "Internet cookies",
+          "source_lines": [
+            70
+          ]
+        }
+      ],
+      "reason": "Cookie theft."
+    },
+    {
+      "technique_id": "T1185",
+      "name": "Browser Session Hijacking",
+      "evidence": [
+        {
+          "text": "a proxy module that intercepts and modifies web traffic on an affected device",
+          "source_lines": [
+            83
+          ]
+        }
+      ],
+      "reason": "Web traffic manipulation."
+    },
+    {
+      "technique_id": "T1080",
+      "name": "Taint Shared Content",
+      "evidence": [
+        {
+          "text": "in the removable and network drives",
+          "source_lines": [
+            84
+          ]
+        }
+      ],
+      "reason": "Network drive files replaced."
+    },
+    {
+      "technique_id": "T1007",
+      "name": "System Service Discovery",
+      "evidence": [
+        {
+          "text": "installed programs and services",
+          "source_lines": [
+            56
+          ]
+        }
+      ],
+      "reason": "Services listed with programs."
+    }
+  ]
+}

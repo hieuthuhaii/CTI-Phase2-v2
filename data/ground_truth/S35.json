@@ -1,0 +1,234 @@
+{
+  "report_id": "S35",
+  "source_file": "sample_loader/PureRAT Campaign Targets Job Seekers, Abuses Foxit PDF Reader for DLL Side-loading.txt",
+  "title": "PureRAT via Foxit PDF Reader DLL side-loading (Trend Micro)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "Job-themed archives, side-loading, Python shellcode loader.",
+  "strict_gt": [
+    {
+      "technique_id": "T1566.001",
+      "name": "Phishing: Spearphishing Attachment",
+      "evidence": [
+        {
+          "text": "Archive files, with filenames such as Overview_of_Work_Expectations.zip",
+          "source_lines": [
+            14
+          ]
+        }
+      ],
+      "reason": "Email archives."
+    },
+    {
+      "technique_id": "T1204.002",
+      "name": "User Execution: Malicious File",
+      "evidence": [
+        {
+          "text": "The screenshot below shows what the users see after clicking the malicious file from the archive.",
+          "source_lines": [
+            18
+          ]
+        }
+      ],
+      "reason": "User runs file."
+    },
+    {
+      "technique_id": "T1036.003",
+      "name": "Masquerading: Rename Legitimate Utilities",
+      "evidence": [
+        {
+          "text": "The archive file from the email lure contains a renamed version of FoxitPDFReader.exe",
+          "source_lines": [
+            16
+          ]
+        },
+        {
+          "text": "The python.exe was renamed as",
+          "source_lines": [
+            28
+          ]
+        }
+      ],
+      "reason": "Renamed legitimate binaries."
+    },
+    {
+      "technique_id": "T1574.001",
+      "name": "Hijack Execution Flow: DLL",
+      "evidence": [
+        {
+          "text": "performing dynamic-link library (DLL) side-loading to gain a foothold in the system",
+          "source_lines": [
+            5
+          ]
+        }
+      ],
+      "reason": "DLL side-loading."
+    },
+    {
+      "technique_id": "T1564.001",
+      "name": "Hide Artifacts: Hidden Files and Directories",
+      "evidence": [
+        {
+          "text": "the archive file contains a malicious hidden msimg32.dll",
+          "source_lines": [
+            22
+          ]
+        }
+      ],
+      "reason": "Hidden files."
+    },
+    {
+      "technique_id": "T1036.008",
+      "name": "Masquerading: Masquerade File Type",
+      "evidence": [
+        {
+          "text": "The document.docx file is actually a disguised 7zip executable",
+          "source_lines": [
+            24
+          ]
+        }
+      ],
+      "reason": "Wrong file type."
+    },
+    {
+      "technique_id": "T1059.003",
+      "name": "Command and Scripting Interpreter: Windows Command Shell",
+      "evidence": [
+        {
+          "text": "Following extraction, the batch file invokes the Python interpreter to execute the malicious Python script",
+          "source_lines": [
+            26
+          ]
+        }
+      ],
+      "reason": "Batch."
+    },
+    {
+      "technique_id": "T1059.006",
+      "name": "Command and Scripting Interpreter: Python",
+      "evidence": [
+        {
+          "text": "Following extraction, the batch file invokes the Python interpreter to execute the malicious Python script",
+          "source_lines": [
+            26
+          ]
+        }
+      ],
+      "reason": "Python."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "an encoded base64 is downloaded from 196[.]251[.]86[.]145",
+          "source_lines": [
+            27
+          ]
+        }
+      ],
+      "reason": "Download."
+    },
+    {
+      "technique_id": "T1547.001",
+      "name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
+      "evidence": [
+        {
+          "text": "It also creates an autorun registry entry to make it persistent in the system.",
+          "source_lines": [
+            28
+          ]
+        }
+      ],
+      "reason": "Run key."
+    },
+    {
+      "technique_id": "T1620",
+      "name": "Reflective Code Loading",
+      "evidence": [
+        {
+          "text": "stitched together by DLL side-loading, script executions, and .NET reflection loading",
+          "source_lines": [
+            21
+          ]
+        }
+      ],
+      "reason": "Reflective .NET load."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1036",
+      "name": "Masquerading",
+      "evidence": [
+        {
+          "text": "This executable also uses the Foxit logo as its icon to look more convincing.",
+          "source_lines": [
+            16
+          ]
+        }
+      ],
+      "reason": "Icon masquerading."
+    },
+    {
+      "technique_id": "T1140",
+      "name": "Deobfuscate/Decode Files or Information",
+      "evidence": [
+        {
+          "text": "an encoded base64 is downloaded from",
+          "source_lines": [
+            27
+          ]
+        }
+      ],
+      "reason": "Decoding implied."
+    },
+    {
+      "technique_id": "T1555.003",
+      "name": "Credentials from Password Stores: Credentials from Web Browsers",
+      "evidence": [
+        {
+          "text": "The attack steals data from the user’s internet browsers.",
+          "source_lines": [
+            29
+          ]
+        }
+      ],
+      "reason": "Browser data; type unclear."
+    },
+    {
+      "technique_id": "T1573.002",
+      "name": "Encrypted Channel: Asymmetric Cryptography",
+      "evidence": [
+        {
+          "text": "certificates used by PureRAT SSL as part of its secure communication",
+          "source_lines": [
+            31
+          ]
+        }
+      ],
+      "reason": "TLS C2."
+    },
+    {
+      "technique_id": "T1027",
+      "name": "Obfuscated Files or Information",
+      "evidence": [
+        {
+          "text": "obfuscation through deeply nested directory paths",
+          "source_lines": [
+            11
+          ]
+        }
+      ],
+      "reason": "Nested paths."
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "report_id": "S44",
+  "source_file": "sample_loader/r00181__phase_1__mandiant__hancitor_aka_chanitor_observed_using_multiple_attack_approaches_mandiant_google_cloud_blog.txt",
+  "title": "Hancitor macro delivery approaches (FireEye/Mandiant)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "Macro documents with API-callback shellcode and hidden PowerShell; Pony/Vawtrak follow-on.",
+  "strict_gt": [
+    {
+      "technique_id": "T1566.001",
+      "name": "Phishing: Spearphishing Attachment",
+      "evidence": [
+        {
+          "text": "The malicious document used to deliver the Hancitor executable was observed being distributed as an attachment in email spam.",
+          "source_lines": [
+            2
+          ]
+        }
+      ],
+      "reason": "Spam attachment."
+    },
+    {
+      "technique_id": "T1059.005",
+      "name": "Command and Scripting Interpreter: Visual Basic",
+      "evidence": [
+        {
+          "text": "The attachment in these emails is a weaponized Microsoft Office document containing a malicious macro",
+          "source_lines": [
+            3
+          ]
+        }
+      ],
+      "reason": "VBA macro."
+    },
+    {
+      "technique_id": "T1204.002",
+      "name": "User Execution: Malicious File",
+      "evidence": [
+        {
+          "text": "a typical luring mechanism is employed instructing the victim to enable macros",
+          "source_lines": [
+            5
+          ]
+        }
+      ],
+      "reason": "User enables macros."
+    },
+    {
+      "technique_id": "T1106",
+      "name": "Native API",
+      "evidence": [
+        {
+          "text": "The macro used to deliver Hancitor calls the native Windows API",
+          "source_lines": [
+            7
+          ]
+        },
+        {
+          "text": "Hancitor samples may use the function EnumResourceTypesA to interpret and execute shellcode",
+          "source_lines": [
+            9
+          ]
+        }
+      ],
+      "reason": "Native API callbacks run shellcode."
+    },
+    {
+      "technique_id": "T1059.001",
+      "name": "Command and Scripting Interpreter: PowerShell",
+      "evidence": [
+        {
+          "text": "The macro then combines fragments of code to make a PowerShell command.",
+          "source_lines": [
+            18
+          ]
+        }
+      ],
+      "reason": "PowerShell."
+    },
+    {
+      "technique_id": "T1027.010",
+      "name": "Obfuscated Files or Information: Command Obfuscation",
+      "evidence": [
+        {
+          "text": "extracts malicious code fragments from within the section_header of the embedded image and combines them into a PowerShell command on the fly",
+          "source_lines": [
+            18
+          ]
+        },
+        {
+          "text": "The malware authors have taken a very simple but interesting approach to obscure the PowerShell command text.",
+          "source_lines": [
+            20
+          ]
+        }
+      ],
+      "reason": "Command obfuscation."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "PowerShell obtains a payload from an attacker-controlled website in a ZIP archive format",
+          "source_lines": [
+            22
+          ]
+        },
+        {
+          "text": "it will communicate with an attacker-controller website to download a variant of the Pony malware",
+          "source_lines": [
+            29
+          ]
+        }
+      ],
+      "reason": "Downloads payloads."
+    },
+    {
+      "technique_id": "T1070.004",
+      "name": "Indicator Removal: File Deletion",
+      "evidence": [
+        {
+          "text": "the macro code deletes the archive using the",
+          "source_lines": [
+            24
+          ]
+        }
+      ],
+      "reason": "Deletes the archive."
+    },
+    {
+      "technique_id": "T1547.001",
+      "name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
+      "evidence": [
+        {
+          "text": "creates a registry run key entry for persistence",
+          "source_lines": [
+            29
+          ]
+        }
+      ],
+      "reason": "Run key."
+    },
+    {
+      "technique_id": "T1555.003",
+      "name": "Credentials from Password Stores: Credentials from Web Browsers",
+      "evidence": [
+        {
+          "text": "Stealing autocomplete Intelliforms data, which may include user passwords",
+          "source_lines": [
+            31
+          ]
+        },
+        {
+          "text": "Accessing Mozilla saved passwords from",
+          "source_lines": [
+            35
+          ]
+        }
+      ],
+      "reason": "Browser credentials."
+    },
+    {
+      "technique_id": "T1071.001",
+      "name": "Application Layer Protocol: Web Protocols",
+      "evidence": [
+        {
+          "text": "with URLs ending with ls5/gate.php instead of ls4/gate.php",
+          "source_lines": [
+            27
+          ]
+        }
+      ],
+      "reason": "HTTP gate C2."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1480",
+      "name": "Execution Guardrails",
+      "evidence": [
+        {
+          "text": "If this object is not found, the macro will exit without downloading additional payloads.",
+          "source_lines": [
+            12
+          ]
+        }
+      ],
+      "reason": "Run-once lure check."
+    },
+    {
+      "technique_id": "T1036",
+      "name": "Masquerading",
+      "evidence": [
+        {
+          "text": "The malicious macro replaces the deleted image with another that displays the text",
+          "source_lines": [
+            16
+          ]
+        }
+      ],
+      "reason": "Decoy error message."
+    },
+    {
+      "technique_id": "T1555",
+      "name": "Credentials from Password Stores",
+      "evidence": [
+        {
+          "text": "helps to decrypt credentials from credential store",
+          "source_lines": [
+            33
+          ]
+        }
+      ],
+      "reason": "Credential store not named."
+    },
+    {
+      "technique_id": "T1114.001",
+      "name": "Email Collection: Local Email Collection",
+      "evidence": [
+        {
+          "text": "theft via accessing Microsoft OMI Email configuration information",
+          "source_lines": [
+            37
+          ]
+        }
+      ],
+      "reason": "Email configuration, not mail content."
+    },
+    {
+      "technique_id": "T1012",
+      "name": "Query Registry",
+      "evidence": [
+        {
+          "text": "registry entries related to storing Outlook Profile",
+          "source_lines": [
+            37
+          ]
+        }
+      ],
+      "reason": "Registry read for Outlook profile."
+    }
+  ]
+}

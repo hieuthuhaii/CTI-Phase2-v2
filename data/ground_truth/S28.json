@@ -1,0 +1,208 @@
+{
+  "report_id": "S28",
+  "source_file": "sample_loader/SeroXen Incorporates Latest BatCloak Engine Iteration.txt",
+  "title": "SeroXen with BatCloak batch obfuscation (Trend Micro)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "Obfuscated batch loader, PowerShell decryption and reflective load; builder analysis.",
+  "strict_gt": [
+    {
+      "technique_id": "T1204.002",
+      "name": "User Execution: Malicious File",
+      "evidence": [
+        {
+          "text": "the targeted user is lured into executing a batch file",
+          "source_lines": [
+            9
+          ]
+        }
+      ],
+      "reason": "User runs batch file."
+    },
+    {
+      "technique_id": "T1059.003",
+      "name": "Command and Scripting Interpreter: Windows Command Shell",
+      "evidence": [
+        {
+          "text": "The batch file's role is to deobfuscate the PowerShell script and execute it.",
+          "source_lines": [
+            54
+          ]
+        }
+      ],
+      "reason": "Batch."
+    },
+    {
+      "technique_id": "T1027.010",
+      "name": "Obfuscated Files or Information: Command Obfuscation",
+      "evidence": [
+        {
+          "text": "Utilization of sophisticated string manipulation techniques to obfuscate the initial",
+          "source_lines": [
+            16
+          ]
+        }
+      ],
+      "reason": "Command obfuscation."
+    },
+    {
+      "technique_id": "T1027.016",
+      "name": "Obfuscated Files or Information: Junk Code Insertion",
+      "evidence": [
+        {
+          "text": "the incorporation of superfluous code fragments or",
+          "source_lines": [
+            21
+          ]
+        }
+      ],
+      "reason": "Junk code."
+    },
+    {
+      "technique_id": "T1036.003",
+      "name": "Masquerading: Rename Legitimate Utilities",
+      "evidence": [
+        {
+          "text": "Copy the PowerShell executable from System32 to the current directory",
+          "source_lines": [
+            25
+          ]
+        },
+        {
+          "text": "Name this copied PowerShell after the batch filename with an appended .exe",
+          "source_lines": [
+            27
+          ]
+        }
+      ],
+      "reason": "Renamed PowerShell copy."
+    },
+    {
+      "technique_id": "T1059.001",
+      "name": "Command and Scripting Interpreter: PowerShell",
+      "evidence": [
+        {
+          "text": "Use the PowerShell command to decrypt and execute the encrypted payload",
+          "source_lines": [
+            28
+          ]
+        }
+      ],
+      "reason": "PowerShell."
+    },
+    {
+      "technique_id": "T1140",
+      "name": "Deobfuscate/Decode Files or Information",
+      "evidence": [
+        {
+          "text": "The deobfuscated sequence of PowerShell commands decrypt the payload and employ an assembly reflection mechanism to reflectively load it.",
+          "source_lines": [
+            36
+          ]
+        }
+      ],
+      "reason": "Decryption."
+    },
+    {
+      "technique_id": "T1620",
+      "name": "Reflective Code Loading",
+      "evidence": [
+        {
+          "text": "The deobfuscated sequence of PowerShell commands decrypt the payload and employ an assembly reflection mechanism to reflectively load it.",
+          "source_lines": [
+            36
+          ]
+        }
+      ],
+      "reason": "Reflective load."
+    },
+    {
+      "technique_id": "T1027.013",
+      "name": "Obfuscated Files or Information: Encrypted/Encoded File",
+      "evidence": [
+        {
+          "text": "Next, the builder compresses the C# loader, encrypts it using AES/XOR (depending on the configuration), and encodes it in Base64.",
+          "source_lines": [
+            53
+          ]
+        }
+      ],
+      "reason": "Encrypted payload."
+    },
+    {
+      "technique_id": "T1027.009",
+      "name": "Obfuscated Files or Information: Embedded Payloads",
+      "evidence": [
+        {
+          "text": "Finally, it creates a batch file and includes the encoded C# loader binary into it.",
+          "source_lines": [
+            53
+          ]
+        }
+      ],
+      "reason": "Embedded payload."
+    },
+    {
+      "technique_id": "T1562.001",
+      "name": "Impair Defenses: Disable or Modify Tools",
+      "evidence": [
+        {
+          "text": "This technique is used to attempt evading user-land monitoring done by antivirus technologies and/or endpoint detection and response (EDR) solutions",
+          "source_lines": [
+            51
+          ]
+        }
+      ],
+      "reason": "API unhooking."
+    },
+    {
+      "technique_id": "T1608.001",
+      "name": "Stage Capabilities: Upload Malware",
+      "evidence": [
+        {
+          "text": "these malicious archives are hosted on the Discord CDN",
+          "source_lines": [
+            10
+          ]
+        }
+      ],
+      "reason": "Discord CDN hosting."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1036",
+      "name": "Masquerading",
+      "evidence": [
+        {
+          "text": "The figure sample exhibits an obfuscated SeroXen batch payload camouflaged under the guise of a Fortnite hack.",
+          "source_lines": [
+            13
+          ]
+        }
+      ],
+      "reason": "Game cheat lure."
+    },
+    {
+      "technique_id": "T1014",
+      "name": "Rootkit",
+      "evidence": [
+        {
+          "text": "SeroXen is a modified version of Quasar RAT with a rootkit and other modifications",
+          "source_lines": [
+            45
+          ]
+        }
+      ],
+      "reason": "Rootkit not described."
+    }
+  ]
+}

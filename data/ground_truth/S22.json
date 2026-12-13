@@ -1,0 +1,332 @@
+{
+  "report_id": "S22",
+  "source_file": "sample_loader/This_isnt_Optimus_Primes_Bumblebee_but_its_Still_Transforming.txt",
+  "title": "Bumblebee downloader (Proofpoint)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "Email campaigns with ISO/LNK and capability analysis of the loader.",
+  "strict_gt": [
+    {
+      "technique_id": "T1566.002",
+      "name": "Phishing: Spearphishing Link",
+      "evidence": [
+        {
+          "text": "Once clicked, this would link the user to the download of a zipped ISO file, hosted on OneDrive.",
+          "source_lines": [
+            15
+          ]
+        }
+      ],
+      "reason": "Link in email."
+    },
+    {
+      "technique_id": "T1566.001",
+      "name": "Phishing: Spearphishing Attachment",
+      "evidence": [
+        {
+          "text": "delivering emails that appeared to be replies to existing benign email conversations with malicious zipped ISO attachments",
+          "source_lines": [
+            29
+          ]
+        }
+      ],
+      "reason": "Zipped ISO attachments."
+    },
+    {
+      "technique_id": "T1204.002",
+      "name": "User Execution: Malicious File",
+      "evidence": [
+        {
+          "text": "The shortcut file, if ran, executed",
+          "source_lines": [
+            39
+          ]
+        }
+      ],
+      "reason": "User runs the LNK."
+    },
+    {
+      "technique_id": "T1218.011",
+      "name": "System Binary Proxy Execution: Rundll32",
+      "evidence": [
+        {
+          "text": "rundll32.exe \"C:\\Windows\\System32\\rundll32.exe\"",
+          "source_lines": [
+            24
+          ]
+        }
+      ],
+      "reason": "Rundll32 runs the DLL."
+    },
+    {
+      "technique_id": "T1027.013",
+      "name": "Obfuscated Files or Information: Encrypted/Encoded File",
+      "evidence": [
+        {
+          "text": "The zipped ISO was password-protected",
+          "source_lines": [
+            31
+          ]
+        }
+      ],
+      "reason": "Password-protected archive."
+    },
+    {
+      "technique_id": "T1480.002",
+      "name": "Execution Guardrails: Mutual Exclusion",
+      "evidence": [
+        {
+          "text": "a unique event is created that serves as a mutex to ensure only a single instance of the loader is running",
+          "source_lines": [
+            54
+          ]
+        }
+      ],
+      "reason": "Single-instance mutex."
+    },
+    {
+      "technique_id": "T1047",
+      "name": "Windows Management Instrumentation",
+      "evidence": [
+        {
+          "text": "The following WMI queries are executed via a COM object to gather details needed for communication:",
+          "source_lines": [
+            56
+          ]
+        }
+      ],
+      "reason": "WMI queries."
+    },
+    {
+      "technique_id": "T1082",
+      "name": "System Information Discovery",
+      "evidence": [
+        {
+          "text": "the malware begins gathering system information",
+          "source_lines": [
+            56
+          ]
+        }
+      ],
+      "reason": "System information."
+    },
+    {
+      "technique_id": "T1033",
+      "name": "System Owner/User Discovery",
+      "evidence": [
+        {
+          "text": "the loader creates the system version string which includes the caption of a WMI query, the host's username, and the domain of the host if applicable",
+          "source_lines": [
+            61
+          ]
+        }
+      ],
+      "reason": "Username collection."
+    },
+    {
+      "technique_id": "T1055.004",
+      "name": "Process Injection: Asynchronous Procedure Call",
+      "evidence": [
+        {
+          "text": "this loader utilizes an asynchronous procedure call (APC) injection to start the shellcode",
+          "source_lines": [
+            5
+          ]
+        }
+      ],
+      "reason": "APC injection."
+    },
+    {
+      "technique_id": "T1055.001",
+      "name": "Process Injection: Dynamic-link Library Injection",
+      "evidence": [
+        {
+          "text": "The Dij command adds the ability to inject DLLs into the memory of other processes.",
+          "source_lines": [
+            78
+          ]
+        }
+      ],
+      "reason": "DLL injection."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "Bumblebee's objective is to download and execute additional payloads.",
+          "source_lines": [
+            10
+          ]
+        }
+      ],
+      "reason": "Downloads payloads."
+    },
+    {
+      "technique_id": "T1140",
+      "name": "Deobfuscate/Decode Files or Information",
+      "evidence": [
+        {
+          "text": "It takes the base64 decoded content from the server response",
+          "source_lines": [
+            75
+          ]
+        }
+      ],
+      "reason": "Base64 decoding."
+    },
+    {
+      "technique_id": "T1559.001",
+      "name": "Inter-Process Communication: Component Object Model",
+      "evidence": [
+        {
+          "text": "writes it to disk at a hardcoded path and executes it via a COM object",
+          "source_lines": [
+            75
+          ]
+        }
+      ],
+      "reason": "Execution through COM."
+    },
+    {
+      "technique_id": "T1053.005",
+      "name": "Scheduled Task/Job: Scheduled Task",
+      "evidence": [
+        {
+          "text": "A scheduled task is created that invokes the Visual Basic Script via wscript.exe.",
+          "source_lines": [
+            71
+          ]
+        }
+      ],
+      "reason": "Scheduled task persistence."
+    },
+    {
+      "technique_id": "T1059.005",
+      "name": "Command and Scripting Interpreter: Visual Basic",
+      "evidence": [
+        {
+          "text": "creating a Visual Basic Script that will load the DLL",
+          "source_lines": [
+            71
+          ]
+        }
+      ],
+      "reason": "VBS loader script."
+    },
+    {
+      "technique_id": "T1497.001",
+      "name": "Virtualization/Sandbox Evasion: System Checks",
+      "evidence": [
+        {
+          "text": "Specifically, the inclusion of anti-VM and anti-sandbox checks.",
+          "source_lines": [
+            92
+          ]
+        }
+      ],
+      "reason": "Anti-VM checks."
+    },
+    {
+      "technique_id": "T1057",
+      "name": "Process Discovery",
+      "evidence": [
+        {
+          "text": "checks current running processes against a hardcoded list of common tools used by malware analysts",
+          "source_lines": [
+            108
+          ]
+        }
+      ],
+      "reason": "Process list check."
+    },
+    {
+      "technique_id": "T1573.001",
+      "name": "Encrypted Channel: Symmetric Cryptography",
+      "evidence": [
+        {
+          "text": "The developers added RC4 via a hardcoded key to the sample which is used to encrypt the requests and decrypt the responses.",
+          "source_lines": [
+            105
+          ]
+        }
+      ],
+      "reason": "RC4-encrypted C2."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1036",
+      "name": "Masquerading",
+      "evidence": [
+        {
+          "text": "The appearance of the opened HTML file masqueraded to look like an email containing a link to an unpaid invoice.",
+          "source_lines": [
+            17
+          ]
+        }
+      ],
+      "reason": "HTML lure masquerading as email."
+    },
+    {
+      "technique_id": "T1071.001",
+      "name": "Application Layer Protocol: Web Protocols",
+      "evidence": [
+        {
+          "text": "The loader checks into the C2 every 25 seconds to retrieve commands.",
+          "source_lines": [
+            62
+          ]
+        }
+      ],
+      "reason": "Protocol implied by User-Agent only."
+    },
+    {
+      "technique_id": "T1134",
+      "name": "Access Token Manipulation",
+      "evidence": [
+        {
+          "text": "it prepares the process for injection by enabling debug privileges",
+          "source_lines": [
+            80
+          ]
+        }
+      ],
+      "reason": "Debug privilege enabled."
+    },
+    {
+      "technique_id": "T1027.007",
+      "name": "Obfuscated Files or Information: Dynamic API Resolution",
+      "evidence": [
+        {
+          "text": "via a dynamically resolved NtQueueApcThread",
+          "source_lines": [
+            88
+          ]
+        }
+      ],
+      "reason": "Dynamic API resolution."
+    },
+    {
+      "technique_id": "T1070.004",
+      "name": "Indicator Removal: File Deletion",
+      "evidence": [
+        {
+          "text": "Sdl: uninstall loader",
+          "source_lines": [
+            68
+          ]
+        }
+      ],
+      "reason": "Uninstall command; deletion not described."
+    }
+  ]
+}

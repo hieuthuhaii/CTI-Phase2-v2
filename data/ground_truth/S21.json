@@ -1,0 +1,267 @@
+{
+  "report_id": "S21",
+  "source_file": "sample_loader/GHOSTPULSE_haunts_victims_using_defense_evasion_bag_o_tricks.txt",
+  "title": "GHOSTPULSE loader via signed MSIX packages (Elastic)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "Long technical analysis of a three-stage loader; delivery via MSIX, many evasion techniques.",
+  "strict_gt": [
+    {
+      "technique_id": "T1553.002",
+      "name": "Subvert Trust Controls: Code Signing",
+      "evidence": [
+        {
+          "text": "Elastic Security Labs has observed a campaign to compromise users with signed MSIX application packages to gain initial access.",
+          "source_lines": [
+            2
+          ]
+        }
+      ],
+      "reason": "Signed MSIX packages."
+    },
+    {
+      "technique_id": "T1204.002",
+      "name": "User Execution: Malicious File",
+      "evidence": [
+        {
+          "text": "we suspect the users are directed to download malicious MSIX packages",
+          "source_lines": [
+            4
+          ]
+        }
+      ],
+      "reason": "User installs the MSIX package."
+    },
+    {
+      "technique_id": "T1059.001",
+      "name": "Command and Scripting Interpreter: PowerShell",
+      "evidence": [
+        {
+          "text": "a PowerShell script is covertly used to download, decrypt, and execute GHOSTPULSE on the system.",
+          "source_lines": [
+            5
+          ]
+        }
+      ],
+      "reason": "PowerShell stage 0."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "the PowerShell script downloads a GPG-encrypted file from manojsinghnegi[.]com/2.tar.gpg",
+          "source_lines": [
+            7
+          ]
+        }
+      ],
+      "reason": "Downloads the encrypted archive."
+    },
+    {
+      "technique_id": "T1140",
+      "name": "Deobfuscate/Decode Files or Information",
+      "evidence": [
+        {
+          "text": "Next, the PowerShell script decrypts the file using the command-line GPG utility using the following parameters:",
+          "source_lines": [
+            9
+          ]
+        }
+      ],
+      "reason": "GPG decryption."
+    },
+    {
+      "technique_id": "T1036.003",
+      "name": "Masquerading: Rename Legitimate Utilities",
+      "evidence": [
+        {
+          "text": "which is in reality a renamed signed gup.exe",
+          "source_lines": [
+            25
+          ]
+        }
+      ],
+      "reason": "Renamed legitimate updater binary."
+    },
+    {
+      "technique_id": "T1574.001",
+      "name": "Hijack Execution Flow: DLL",
+      "evidence": [
+        {
+          "text": "The first stage of GHOSTPULSE is embedded within a malicious DLL that undergoes side-loading through a benign executable.",
+          "source_lines": [
+            31
+          ]
+        }
+      ],
+      "reason": "DLL side-loading."
+    },
+    {
+      "technique_id": "T1027.013",
+      "name": "Obfuscated Files or Information: Encrypted/Encoded File",
+      "evidence": [
+        {
+          "text": "an encrypted file in one example handoff.wav",
+          "source_lines": [
+            26
+          ]
+        }
+      ],
+      "reason": "Encrypted payload file."
+    },
+    {
+      "technique_id": "T1027.007",
+      "name": "Obfuscated Files or Information: Dynamic API Resolution",
+      "evidence": [
+        {
+          "text": "utilizing the CRC32 algorithm as the API name hashing mechanism",
+          "source_lines": [
+            106
+          ]
+        }
+      ],
+      "reason": "API hashing."
+    },
+    {
+      "technique_id": "T1055",
+      "name": "Process Injection",
+      "evidence": [
+        {
+          "text": "Shellcode (Stage 2) contained inside the decrypted and decompressed blob of data is written to the .text section of the freshly loaded DLL and then executed.",
+          "source_lines": [
+            104
+          ]
+        }
+      ],
+      "reason": "Module stomping."
+    },
+    {
+      "technique_id": "T1106",
+      "name": "Native API",
+      "evidence": [
+        {
+          "text": "When the malware necessitates the execution of an NT API, it adds the API offset to the base address of ntdll.dll",
+          "source_lines": [
+            171
+          ]
+        }
+      ],
+      "reason": "Direct NT API calls."
+    },
+    {
+      "technique_id": "T1547.009",
+      "name": "Boot or Logon Autostart Execution: Shortcut Modification",
+      "evidence": [
+        {
+          "text": "GHOSTPULSE has the ability to establish persistence, if configured to, by generating an .lnk",
+          "source_lines": [
+            188
+          ]
+        }
+      ],
+      "reason": "Shortcut persistence."
+    },
+    {
+      "technique_id": "T1055.013",
+      "name": "Process Injection: Process Doppelgänging",
+      "evidence": [
+        {
+          "text": "GHOSTPULSE employs Process Doppelgänging, leveraging the NTFS transactions feature to inject the final payload into a new child process.",
+          "source_lines": [
+            212
+          ]
+        }
+      ],
+      "reason": "Process Doppelganging."
+    },
+    {
+      "technique_id": "T1102.001",
+      "name": "Web Service: Dead Drop Resolver",
+      "evidence": [
+        {
+          "text": "In SectopRAT samples, the malware first reaches out to Pastebin to retrieve the command and control address.",
+          "source_lines": [
+            232
+          ]
+        }
+      ],
+      "reason": "Pastebin dead drop resolver."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1036.005",
+      "name": "Masquerading: Match Legitimate Resource Name or Location",
+      "evidence": [
+        {
+          "text": "The masquerading themes we’ve observed include installers for Chrome, Brave, Edge, Grammarly, and WebEx to highlight a few.",
+          "source_lines": [
+            4
+          ]
+        }
+      ],
+      "reason": "Fake installers; naming not detailed."
+    },
+    {
+      "technique_id": "T1583.008",
+      "name": "Acquire Infrastructure: Malvertising",
+      "evidence": [
+        {
+          "text": "compromised websites, search-engine optimization (SEO) techniques, or malvertising",
+          "source_lines": [
+            4
+          ]
+        }
+      ],
+      "reason": "Suspected delivery vectors only."
+    },
+    {
+      "technique_id": "T1027.015",
+      "name": "Obfuscated Files or Information: Compression",
+      "evidence": [
+        {
+          "text": "At this stage, the data blob, which is already compressed, undergoes decompression by the malware.",
+          "source_lines": [
+            101
+          ]
+        }
+      ],
+      "reason": "Compressed payload."
+    },
+    {
+      "technique_id": "T1055.012",
+      "name": "Process Injection: Process Hollowing",
+      "evidence": [
+        {
+          "text": "The malware then initiates a suspended child process using the executable specified in the Stage 2 configuration",
+          "source_lines": [
+            195
+          ]
+        }
+      ],
+      "reason": "Suspended process overwritten; hollowing-like."
+    },
+    {
+      "technique_id": "T1571",
+      "name": "Non-Standard Port",
+      "evidence": [
+        {
+          "text": "over TCP port 15647",
+          "source_lines": [
+            233
+          ]
+        }
+      ],
+      "reason": "Payload C2 port."
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "report_id": "L07",
+  "source_file": "sample_leak/Report_116.txt",
+  "title": "Media-industry intrusion with DLL search-order hijacking (Report_116)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": false,
+  "label_leak": true,
+  "audit_version": "v2-leak",
+  "audit_policy": {
+    "strict_gt": "Techniques listed by the report authors in their own ATT&CK mapping (lines 77-91); separate label-leak set, never pooled with P/S.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "Label-leak report: the text contains its own ATT&CK mapping.",
+  "strict_gt": [
+    {
+      "technique_id": "T1566.001",
+      "name": "Phishing: Spearphishing Attachment",
+      "evidence": [
+        {
+          "text": "T1566.001: Phishing: Spearphishing Attachment",
+          "source_lines": [
+            77
+          ]
+        }
+      ],
+      "reason": "Listed in the report's own ATT&CK mapping"
+    },
+    {
+      "technique_id": "T1566.003",
+      "name": "Phishing: Spearphishing via Service",
+      "evidence": [
+        {
+          "text": "T1566.003: Phishing: Spearphishing via Service",
+          "source_lines": [
+            78
+          ]
+        }
+      ],
+      "reason": "Listed in the report's own ATT&CK mapping"
+    },
+    {
+      "technique_id": "T1059.003",
+      "name": "Command and Scripting Interpreter: Windows Command Shell",
+      "evidence": [
+        {
+          "text": "T1059.003: Command and Scripting Interpreter: Windows Command Shell",
+          "source_lines": [
+            79
+          ]
+        }
+      ],
+      "reason": "Listed in the report's own ATT&CK mapping"
+    },
+    {
+      "technique_id": "T1053.005",
+      "name": "Scheduled Task/Job: Scheduled Task",
+      "evidence": [
+        {
+          "text": "T1053.005: Scheduled Task/Job: Scheduled Task",
+          "source_lines": [
+            80
+          ]
+        }
+      ],
+      "reason": "Listed in the report's own ATT&CK mapping"
+    },
+    {
+      "technique_id": "T1574.001",
+      "name": "Hijack Execution Flow: DLL",
+      "evidence": [
+        {
+          "text": "T1574.001: Hijack Execution Flow: DLL Search Order Hijacking",
+          "source_lines": [
+            81
+          ]
+        }
+      ],
+      "reason": "Listed in the report's own ATT&CK mapping"
+    },
+    {
+      "technique_id": "T1055.001",
+      "name": "Process Injection: Dynamic-link Library Injection",
+      "evidence": [
+        {
+          "text": "T1055.001: Process Injection: Dynamic-link Library Injection",
+          "source_lines": [
+            84
+          ]
+        }
+      ],
+      "reason": "Listed in the report's own ATT&CK mapping"
+    },
+    {
+      "technique_id": "T1218",
+      "name": "System Binary Proxy Execution",
+      "evidence": [
+        {
+          "text": "T1218: System Binary Proxy Execution",
+          "source_lines": [
+            85
+          ]
+        }
+      ],
+      "reason": "Listed in the report's own ATT&CK mapping"
+    },
+    {
+      "technique_id": "T1620",
+      "name": "Reflective Code Loading",
+      "evidence": [
+        {
+          "text": "T1620: Reflective Code Loading T1027.002: Obfuscated Files or Information: Software Packing",
+          "source_lines": [
+            86
+          ]
+        }
+      ],
+      "reason": "Listed in the report's own ATT&CK mapping"
+    },
+    {
+      "technique_id": "T1027.002",
+      "name": "Obfuscated Files or Information: Software Packing",
+      "evidence": [
+        {
+          "text": "T1620: Reflective Code Loading T1027.002: Obfuscated Files or Information: Software Packing",
+          "source_lines": [
+            86
+          ]
+        }
+      ],
+      "reason": "Listed in the report's own ATT&CK mapping"
+    },
+    {
+      "technique_id": "T1071.001",
+      "name": "Application Layer Protocol: Web Protocols",
+      "evidence": [
+        {
+          "text": "T1071.001: Application Layer Protocol: Web Protocols",
+          "source_lines": [
+            87
+          ]
+        }
+      ],
+      "reason": "Listed in the report's own ATT&CK mapping"
+    },
+    {
+      "technique_id": "T1071.002",
+      "name": "Application Layer Protocol: File Transfer Protocols",
+      "evidence": [
+        {
+          "text": "T1071.002: Application Layer Protocol: File Transfer Protocols",
+          "source_lines": [
+            88
+          ]
+        }
+      ],
+      "reason": "Listed in the report's own ATT&CK mapping"
+    },
+    {
+      "technique_id": "T1132.001",
+      "name": "Data Encoding: Standard Encoding",
+      "evidence": [
+        {
+          "text": "T1132.001: Data Encoding: Standard Encoding",
+          "source_lines": [
+            89
+          ]
+        }
+      ],
+      "reason": "Listed in the report's own ATT&CK mapping"
+    },
+    {
+      "technique_id": "T1573.001",
+      "name": "Encrypted Channel: Symmetric Cryptography",
+      "evidence": [
+        {
+          "text": "T1573.001: Encrypted Channel: Symmetric Encryption",
+          "source_lines": [
+            90
+          ]
+        }
+      ],
+      "reason": "Listed in the report's own ATT&CK mapping"
+    },
+    {
+      "technique_id": "T1573.002",
+      "name": "Encrypted Channel: Asymmetric Cryptography",
+      "evidence": [
+        {
+          "text": "T1573.002: Encrypted Channel: Asymmetric Encryption",
+          "source_lines": [
+            91
+          ]
+        }
+      ],
+      "reason": "Listed in the report's own ATT&CK mapping"
+    }
+  ],
+  "review": []
+}

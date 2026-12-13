@@ -1,0 +1,149 @@
+{
+  "report_id": "S49",
+  "source_file": "sample_loader/r00028__phase_2__talos__emotet_resumes_spam_operations_switches_to_onenote.txt",
+  "title": "Emotet resumes spam, switches to OneNote (Cisco Talos)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "Padded Word documents, then OneNote with VBScript/JavaScript downloaders.",
+  "strict_gt": [
+    {
+      "technique_id": "T1566.001",
+      "name": "Phishing: Spearphishing Attachment",
+      "evidence": [
+        {
+          "text": "They typically contained an attached ZIP archive containing a Microsoft Word document.",
+          "source_lines": [
+            6
+          ]
+        },
+        {
+          "text": "requested that the recipient complete the attached form",
+          "source_lines": [
+            13
+          ]
+        }
+      ],
+      "reason": "Spam attachments."
+    },
+    {
+      "technique_id": "T1027.001",
+      "name": "Obfuscated Files or Information: Binary Padding",
+      "evidence": [
+        {
+          "text": "Emotet was leveraging heavily padded Microsoft Word documents in an attempt to evade detection.",
+          "source_lines": [
+            5
+          ]
+        }
+      ],
+      "reason": "Padding."
+    },
+    {
+      "technique_id": "T1059.005",
+      "name": "Command and Scripting Interpreter: Visual Basic",
+      "evidence": [
+        {
+          "text": "The Word documents in this campaign contained malicious VBA macros",
+          "source_lines": [
+            11
+          ]
+        },
+        {
+          "text": "an embedded WSF script linked behind the view button containing malicious VBScript code is executed",
+          "source_lines": [
+            15
+          ]
+        }
+      ],
+      "reason": "VBA/VBScript."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "retrieving the Emotet payload from attacker-controlled distribution servers",
+          "source_lines": [
+            11
+          ]
+        }
+      ],
+      "reason": "Download."
+    },
+    {
+      "technique_id": "T1204.002",
+      "name": "User Execution: Malicious File",
+      "evidence": [
+        {
+          "text": "prompting the user to click inside the document to view the file",
+          "source_lines": [
+            14
+          ]
+        }
+      ],
+      "reason": "User clicks."
+    },
+    {
+      "technique_id": "T1059.007",
+      "name": "Command and Scripting Interpreter: JavaScript",
+      "evidence": [
+        {
+          "text": "the embedded object inside of the OneNote files contained JavaScript instead of VBScript",
+          "source_lines": [
+            17
+          ]
+        }
+      ],
+      "reason": "JavaScript."
+    },
+    {
+      "technique_id": "T1027",
+      "name": "Obfuscated Files or Information",
+      "evidence": [
+        {
+          "text": "This object is a heavily obfuscated JavaScript downloader",
+          "source_lines": [
+            19
+          ]
+        }
+      ],
+      "reason": "Obfuscated downloader."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1656",
+      "name": "Impersonation",
+      "evidence": [
+        {
+          "text": "Internal Revenue Service (IRS) and requested that the recipient complete the attached form",
+          "source_lines": [
+            13
+          ]
+        }
+      ],
+      "reason": "IRS impersonation in the lure."
+    },
+    {
+      "technique_id": "T1036",
+      "name": "Masquerading",
+      "evidence": [
+        {
+          "text": "the attacker has embedded a clickable object behind the lure image",
+          "source_lines": [
+            18
+          ]
+        }
+      ],
+      "reason": "Hidden object behind lure."
+    }
+  ]
+}

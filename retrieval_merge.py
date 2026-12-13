@@ -6,10 +6,11 @@ Recall@3 at labelled chunks (= multireport_eval "aligned_any"): a strict GT tech
 is among the per-chunk Top-3 techniques (after the score floor) of at least one chunk that contains one of
 its verbatim evidence spans.  Also reported: candidate recall (technique anywhere in the LLM context),
 candidates per report, runtime, and negative-control candidates.  Micro = pooled over techniques,
-macro = mean over reports.  Sets: P (benchmark), S (20 loader reports), all; exact McNemar per set.
+macro = mean over reports.  Sets: P (benchmark), S (loader reports), all; exact McNemar per set.
 
     python retrieval_merge.py debug/benchmark_group2.json debug/benchmark_group2_loader.json \
-        debug/benchmark_group2_loader2.json --out debug/attack_eval/retrieval
+        debug/benchmark_group2_loader2.json debug/benchmark_group2_loader3.json \
+        debug/benchmark_group2_loader4.json --out debug/attack_eval/retrieval
 """
 from __future__ import annotations
 
@@ -35,8 +36,10 @@ def main() -> int:
                 configs.append(c)
         for r in d["reports"]:
             reports[r["id"]] = r
-    sets = {"P (10 báo cáo cũ)": lambda i: i.startswith("P"), "S (20 báo cáo loader)": lambda i: i.startswith("S"),
-            "Gộp 30 báo cáo": lambda i: i[0] in "PS"}
+    n_p = sum(1 for i, r in reports.items() if i.startswith("P") and r.get("gt"))
+    n_s = sum(1 for i, r in reports.items() if i.startswith("S") and r.get("gt"))
+    sets = {f"P ({n_p} báo cáo cũ)": lambda i: i.startswith("P"), f"S ({n_s} báo cáo loader)": lambda i: i.startswith("S"),
+            f"Gộp {n_p + n_s} báo cáo": lambda i: i[0] in "PS"}
 
     def pct(x):
         return "–" if x is None else f"{100 * x:.1f}%"

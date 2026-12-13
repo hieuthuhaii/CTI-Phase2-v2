@@ -1,0 +1,332 @@
+{
+  "report_id": "S34",
+  "source_file": "sample_loader/Nerbian_RAT_Using_COVID-19_Themes_Features_Sophisticated_Evasion_Techniques.txt",
+  "title": "Nerbian RAT and dropper (Proofpoint)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "WHO-themed macro document, Go dropper with anti-analysis, RAT C2.",
+  "strict_gt": [
+    {
+      "technique_id": "T1566.001",
+      "name": "Phishing: Spearphishing Attachment",
+      "evidence": [
+        {
+          "text": "include an attached Word document containing macros",
+          "source_lines": [
+            13
+          ]
+        }
+      ],
+      "reason": "Attachment."
+    },
+    {
+      "technique_id": "T1656",
+      "name": "Impersonation",
+      "evidence": [
+        {
+          "text": "The emails claimed to be representing the World Health Organization (WHO) with important information regarding COVID-19.",
+          "source_lines": [
+            9
+          ]
+        }
+      ],
+      "reason": "WHO impersonation."
+    },
+    {
+      "technique_id": "T1204.002",
+      "name": "User Execution: Malicious File",
+      "evidence": [
+        {
+          "text": "When users enable macros on this document, the document executes an embedded macro that drops a .bat file",
+          "source_lines": [
+            21
+          ]
+        }
+      ],
+      "reason": "User enables macros."
+    },
+    {
+      "technique_id": "T1059.005",
+      "name": "Command and Scripting Interpreter: Visual Basic",
+      "evidence": [
+        {
+          "text": "the document executes an embedded macro that drops a .bat file",
+          "source_lines": [
+            21
+          ]
+        }
+      ],
+      "reason": "Macro."
+    },
+    {
+      "technique_id": "T1059.003",
+      "name": "Command and Scripting Interpreter: Windows Command Shell",
+      "evidence": [
+        {
+          "text": "This batch file performs a PowerShell Invoke Web Request (IWR) to the URL:",
+          "source_lines": [
+            23
+          ]
+        }
+      ],
+      "reason": "Batch."
+    },
+    {
+      "technique_id": "T1059.001",
+      "name": "Command and Scripting Interpreter: PowerShell",
+      "evidence": [
+        {
+          "text": "This batch file performs a PowerShell Invoke Web Request (IWR) to the URL:",
+          "source_lines": [
+            23
+          ]
+        }
+      ],
+      "reason": "PowerShell IWR."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "It renames the downloaded file to UpdateUAV.exe, and drops it into:",
+          "source_lines": [
+            25
+          ]
+        }
+      ],
+      "reason": "Downloads dropper."
+    },
+    {
+      "technique_id": "T1027.002",
+      "name": "Obfuscated Files or Information: Software Packing",
+      "evidence": [
+        {
+          "text": "It is a 64-bit executable, written in Golang, 3.5MB in size, and UPX packed.",
+          "source_lines": [
+            28
+          ]
+        }
+      ],
+      "reason": "UPX."
+    },
+    {
+      "technique_id": "T1497.001",
+      "name": "Virtualization/Sandbox Evasion: System Checks",
+      "evidence": [
+        {
+          "text": "The dropper will stop execution if it encounters any of the following conditions:",
+          "source_lines": [
+            49
+          ]
+        }
+      ],
+      "reason": "Anti-VM conditions."
+    },
+    {
+      "technique_id": "T1082",
+      "name": "System Information Discovery",
+      "evidence": [
+        {
+          "text": "The size of the hard disk on the system is less than a certain size.",
+          "source_lines": [
+            50
+          ]
+        }
+      ],
+      "reason": "Disk size."
+    },
+    {
+      "technique_id": "T1047",
+      "name": "Windows Management Instrumentation",
+      "evidence": [
+        {
+          "text": "The name of the hard disk, according to WMI contains one of the following strings:",
+          "source_lines": [
+            51
+          ]
+        }
+      ],
+      "reason": "WMI query."
+    },
+    {
+      "technique_id": "T1016",
+      "name": "System Network Configuration Discovery",
+      "evidence": [
+        {
+          "text": "The MAC address queried returns any of the following OUI values:",
+          "source_lines": [
+            55
+          ]
+        }
+      ],
+      "reason": "MAC address."
+    },
+    {
+      "technique_id": "T1057",
+      "name": "Process Discovery",
+      "evidence": [
+        {
+          "text": "Any of the following reverse engineering/debugging programs are encountered in the process list:",
+          "source_lines": [
+            57
+          ]
+        }
+      ],
+      "reason": "Process list."
+    },
+    {
+      "technique_id": "T1622",
+      "name": "Debugger Evasion",
+      "evidence": [
+        {
+          "text": "Uses the IsDebuggerPresent API to determine if the executable is being debugged",
+          "source_lines": [
+            63
+          ]
+        }
+      ],
+      "reason": "Debugger check."
+    },
+    {
+      "technique_id": "T1053.005",
+      "name": "Scheduled Task/Job: Scheduled Task",
+      "evidence": [
+        {
+          "text": "the dropper will attempt to establish a scheduled task named MicrosoftMouseCoreWork to start the RAT payload hourly to establish persistence",
+          "source_lines": [
+            73
+          ]
+        }
+      ],
+      "reason": "Scheduled task."
+    },
+    {
+      "technique_id": "T1071.001",
+      "name": "Application Layer Protocol: Web Protocols",
+      "evidence": [
+        {
+          "text": "Additional communication observed was a POST request to the configured C2 domains and IP addresses",
+          "source_lines": [
+            126
+          ]
+        }
+      ],
+      "reason": "HTTP POST C2."
+    },
+    {
+      "technique_id": "T1132.001",
+      "name": "Data Encoding: Standard Encoding",
+      "evidence": [
+        {
+          "text": "All of this data is both base64 encoded and encrypted",
+          "source_lines": [
+            127
+          ]
+        }
+      ],
+      "reason": "Base64 encoding."
+    },
+    {
+      "technique_id": "T1573.001",
+      "name": "Encrypted Channel: Symmetric Cryptography",
+      "evidence": [
+        {
+          "text": "the next 24 bytes contain an AES key that can be used to decrypt the remaining data",
+          "source_lines": [
+            134
+          ]
+        }
+      ],
+      "reason": "AES-encrypted C2 data."
+    },
+    {
+      "technique_id": "T1041",
+      "name": "Exfiltration Over C2 Channel",
+      "evidence": [
+        {
+          "text": "exfiltrated data from the victim host",
+          "source_lines": [
+            133
+          ]
+        }
+      ],
+      "reason": "Exfiltration over C2."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1497.003",
+      "name": "Virtualization/Sandbox Evasion: Time Based Checks",
+      "evidence": [
+        {
+          "text": "If the time threshold is reached, the malware assumes it is being debugged, and will exit.",
+          "source_lines": [
+            61
+          ]
+        }
+      ],
+      "reason": "Timing check."
+    },
+    {
+      "technique_id": "T1036.005",
+      "name": "Masquerading: Match Legitimate Resource Name or Location",
+      "evidence": [
+        {
+          "text": "C:\\ProgramData\\USOShared\\MoUsoCore.exe",
+          "source_lines": [
+            72
+          ]
+        }
+      ],
+      "reason": "Name mimics Windows update component."
+    },
+    {
+      "technique_id": "T1056.001",
+      "name": "Input Capture: Keylogging",
+      "evidence": [
+        {
+          "text": "The RAT appears to have the ability to log keystrokes",
+          "source_lines": [
+            112
+          ]
+        }
+      ],
+      "reason": "Hedged."
+    },
+    {
+      "technique_id": "T1113",
+      "name": "Screen Capture",
+      "evidence": [
+        {
+          "text": "This repo is a Go library for performing screen captures on a variety of different operating systems.",
+          "source_lines": [
+            122
+          ]
+        }
+      ],
+      "reason": "Inferred from library."
+    },
+    {
+      "technique_id": "T1027.013",
+      "name": "Obfuscated Files or Information: Encrypted/Encoded File",
+      "evidence": [
+        {
+          "text": "most of which are dictated by encrypted configuration settings in the binary itself",
+          "source_lines": [
+            78
+          ]
+        }
+      ],
+      "reason": "Encrypted config."
+    }
+  ]
+}

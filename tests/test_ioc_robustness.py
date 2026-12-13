@@ -232,6 +232,19 @@ def test_bare_ioc_lists_are_read_as_proposed_iocs():
         pass
 
 
+def test_hash_labelled_in_running_text_is_stated():
+    # DTPacker-like prose: no IoC table, the hash type stands right before the hash,
+    # sometimes at the end of the previous (wrapped) line.
+    h1, h2, key = "a" * 63 + "1", "b" * 63 + "2", "c" * 64
+    text = (f"This sample (SHA256 {h1}) is a loader.\n"
+            f"In this sample (SHA256\n{h2}), the download string is obfuscated.\n"
+            f"The hardcoded AES key is {key} in the binary.\n")
+    assert er.labelled_hash_line(text, [h1])
+    assert er.labelled_hash_line(text, [h2])
+    assert not er.labelled_hash_line(text, [key])
+    assert not er.stated_ioc_line(text, [h1])
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     failed = 0

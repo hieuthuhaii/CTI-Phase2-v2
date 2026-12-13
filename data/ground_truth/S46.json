@@ -1,0 +1,221 @@
+{
+  "report_id": "S46",
+  "source_file": "sample_loader/phase_6__thn__phishing_campaign_uses_upcrypter_in_fake_voicemail_emails_to_deliver_rat_payloads.txt",
+  "title": "UpCrypter loader via fake voicemail emails (The Hacker News)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "Short news article; Google Classroom and LOTS phishing are side stories (review).",
+  "strict_gt": [
+    {
+      "technique_id": "T1566.002",
+      "name": "Phishing: Spearphishing Link",
+      "evidence": [
+        {
+          "text": "carefully crafted emails to deliver malicious URLs linked to convincing phishing pages",
+          "source_lines": [
+            8
+          ]
+        }
+      ],
+      "reason": "Phishing link."
+    },
+    {
+      "technique_id": "T1204.001",
+      "name": "User Execution: Malicious Link",
+      "evidence": [
+        {
+          "text": "deceive recipients into clicking on links that direct to fake landing pages",
+          "source_lines": [
+            11
+          ]
+        }
+      ],
+      "reason": "User clicks link."
+    },
+    {
+      "technique_id": "T1204.002",
+      "name": "User Execution: Malicious File",
+      "evidence": [
+        {
+          "text": "These pages are designed to entice recipients into downloading JavaScript files that act as droppers for UpCrypter.",
+          "source_lines": [
+            8
+          ]
+        }
+      ],
+      "reason": "User runs the JS file."
+    },
+    {
+      "technique_id": "T1059.007",
+      "name": "Command and Scripting Interpreter: JavaScript",
+      "evidence": [
+        {
+          "text": "JavaScript files that act as droppers for UpCrypter",
+          "source_lines": [
+            8
+          ]
+        }
+      ],
+      "reason": "JavaScript dropper."
+    },
+    {
+      "technique_id": "T1027",
+      "name": "Obfuscated Files or Information",
+      "evidence": [
+        {
+          "text": "The downloaded payload is a ZIP archive containing an obfuscated JavaScript file",
+          "source_lines": [
+            13
+          ]
+        }
+      ],
+      "reason": "Obfuscated script."
+    },
+    {
+      "technique_id": "T1016.001",
+      "name": "System Network Configuration Discovery: Internet Connection Discovery",
+      "evidence": [
+        {
+          "text": "but only after confirming internet connectivity",
+          "source_lines": [
+            13
+          ]
+        }
+      ],
+      "reason": "Connectivity check."
+    },
+    {
+      "technique_id": "T1057",
+      "name": "Process Discovery",
+      "evidence": [
+        {
+          "text": "scanning running processes for forensic tools, debuggers, or sandbox environments",
+          "source_lines": [
+            13
+          ]
+        }
+      ],
+      "reason": "Process scan."
+    },
+    {
+      "technique_id": "T1497.001",
+      "name": "Virtualization/Sandbox Evasion: System Checks",
+      "evidence": [
+        {
+          "text": "scanning running processes for forensic tools, debuggers, or sandbox environments",
+          "source_lines": [
+            13
+          ]
+        },
+        {
+          "text": "conducts anti-analysis and anti-virtual machine checks",
+          "source_lines": [
+            15
+          ]
+        }
+      ],
+      "reason": "Sandbox/VM checks."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "which subsequently contacts an external server to fetch the next-stage malware",
+          "source_lines": [
+            13
+          ]
+        }
+      ],
+      "reason": "Download."
+    },
+    {
+      "technique_id": "T1027.003",
+      "name": "Obfuscated Files or Information: Steganography",
+      "evidence": [
+        {
+          "text": "embedded within a harmless-looking image, a technique called steganography",
+          "source_lines": [
+            14
+          ]
+        }
+      ],
+      "reason": "Steganography."
+    },
+    {
+      "technique_id": "T1059.001",
+      "name": "Command and Scripting Interpreter: PowerShell",
+      "evidence": [
+        {
+          "text": "an obfuscated PowerShell script, a DLL, and the main payload",
+          "source_lines": [
+            15
+          ]
+        }
+      ],
+      "reason": "PowerShell."
+    },
+    {
+      "technique_id": "T1620",
+      "name": "Reflective Code Loading",
+      "evidence": [
+        {
+          "text": "thus allowing the malware to be run without writing it to the file system",
+          "source_lines": [
+            16
+          ]
+        }
+      ],
+      "reason": "Fileless in-memory execution."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1622",
+      "name": "Debugger Evasion",
+      "evidence": [
+        {
+          "text": "scanning running processes for forensic tools, debuggers",
+          "source_lines": [
+            13
+          ]
+        }
+      ],
+      "reason": "Debugger process check."
+    },
+    {
+      "technique_id": "T1656",
+      "name": "Impersonation",
+      "evidence": [
+        {
+          "text": "fetching and embedding the domain's logo within the page content to reinforce authenticity",
+          "source_lines": [
+            12
+          ]
+        }
+      ],
+      "reason": "Lure page imitates the victim's brand."
+    },
+    {
+      "technique_id": "T1566",
+      "name": "Phishing",
+      "evidence": [
+        {
+          "text": "a large-scale phishing campaign abusing Google Classroom",
+          "source_lines": [
+            18
+          ]
+        }
+      ],
+      "reason": "Side story."
+    }
+  ]
+}

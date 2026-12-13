@@ -1,0 +1,390 @@
+{
+  "report_id": "S47",
+  "source_file": "sample_loader/New_Year_New_Version_of_DanaBot.txt",
+  "title": "DanaBot version 4 (Proofpoint)",
+  "attack_domain": "enterprise-attack",
+  "role": "positive",
+  "include_in_enterprise_recall": true,
+  "audit_version": "v2-loader",
+  "annotator": "Claude (draft, blind to pipeline ATT&CK output; to be reviewed by the author)",
+  "audit_policy": {
+    "strict_gt": "Report text itself must describe the defining ATT&CK behavior.",
+    "review": "Plausible mapping but one defining condition is missing, uncertain, or only implied.",
+    "chunk_policy": "Derive exact evidence chunks at evaluation time using the current rag.split_cti_chunks()."
+  },
+  "note": "Loader/main component analysis, binary C2, warez-site bundle distribution.",
+  "strict_gt": [
+    {
+      "technique_id": "T1140",
+      "name": "Deobfuscate/Decode Files or Information",
+      "evidence": [
+        {
+          "text": "A loader component (EXE) decrypts, decompresses, and executes a secondary component (DLL)",
+          "source_lines": [
+            13
+          ]
+        }
+      ],
+      "reason": "Decrypts component."
+    },
+    {
+      "technique_id": "T1070.004",
+      "name": "Indicator Removal: File Deletion",
+      "evidence": [
+        {
+          "text": "The secondary component removes the loader and reruns itself",
+          "source_lines": [
+            15
+          ]
+        }
+      ],
+      "reason": "Removes loader."
+    },
+    {
+      "technique_id": "T1027",
+      "name": "Obfuscated Files or Information",
+      "evidence": [
+        {
+          "text": "Some strings are constructed one character at a time",
+          "source_lines": [
+            20
+          ]
+        }
+      ],
+      "reason": "Stack strings."
+    },
+    {
+      "technique_id": "T1027.007",
+      "name": "Obfuscated Files or Information: Dynamic API Resolution",
+      "evidence": [
+        {
+          "text": "Some Windows API functions are resolved at run-time",
+          "source_lines": [
+            22
+          ]
+        }
+      ],
+      "reason": "Runtime API resolution."
+    },
+    {
+      "technique_id": "T1547.001",
+      "name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
+      "evidence": [
+        {
+          "text": "Persistence is maintained by creating an LNK file that executes the main component in the user",
+          "source_lines": [
+            26
+          ]
+        }
+      ],
+      "reason": "Startup folder."
+    },
+    {
+      "technique_id": "T1547.009",
+      "name": "Boot or Logon Autostart Execution: Shortcut Modification",
+      "evidence": [
+        {
+          "text": "Persistence is maintained by creating an LNK file that executes the main component in the user",
+          "source_lines": [
+            26
+          ]
+        }
+      ],
+      "reason": "LNK persistence."
+    },
+    {
+      "technique_id": "T1090.003",
+      "name": "Proxy: Multi-hop Proxy",
+      "evidence": [
+        {
+          "text": "DanaBot has functionality to switch to TOR-based C&C.",
+          "source_lines": [
+            73
+          ]
+        }
+      ],
+      "reason": "Tor C2."
+    },
+    {
+      "technique_id": "T1095",
+      "name": "Non-Application Layer Protocol",
+      "evidence": [
+        {
+          "text": "It is still a binary protocol using mostly TCP port 443.",
+          "source_lines": [
+            79
+          ]
+        }
+      ],
+      "reason": "Binary TCP protocol."
+    },
+    {
+      "technique_id": "T1573.001",
+      "name": "Encrypted Channel: Symmetric Cryptography",
+      "evidence": [
+        {
+          "text": "Data is encrypted with AES-256 in CBC mode using a generated session key.",
+          "source_lines": [
+            90
+          ]
+        }
+      ],
+      "reason": "AES."
+    },
+    {
+      "technique_id": "T1573.002",
+      "name": "Encrypted Channel: Asymmetric Cryptography",
+      "evidence": [
+        {
+          "text": "the session key is randomly generated and encrypted with RSA",
+          "source_lines": [
+            90
+          ]
+        }
+      ],
+      "reason": "RSA."
+    },
+    {
+      "technique_id": "T1555.003",
+      "name": "Credentials from Password Stores: Credentials from Web Browsers",
+      "evidence": [
+        {
+          "text": "The stealer component steals credentials from various software such as web browsers and File Transfer Protocol (FTP) clients.",
+          "source_lines": [
+            120
+          ]
+        },
+        {
+          "text": "saved username and password values",
+          "source_lines": [
+            162
+          ]
+        }
+      ],
+      "reason": "Browser credentials."
+    },
+    {
+      "technique_id": "T1082",
+      "name": "System Information Discovery",
+      "evidence": [
+        {
+          "text": "The system information component collects system information",
+          "source_lines": [
+            120
+          ]
+        }
+      ],
+      "reason": "System information."
+    },
+    {
+      "technique_id": "T1113",
+      "name": "Screen Capture",
+      "evidence": [
+        {
+          "text": "send arbitrary data such as an initial screenshot",
+          "source_lines": [
+            123
+          ]
+        }
+      ],
+      "reason": "Screenshot."
+    },
+    {
+      "technique_id": "T1041",
+      "name": "Exfiltration Over C2 Channel",
+      "evidence": [
+        {
+          "text": "This command is used to send arbitrary data such as an initial screenshot and report from the stealer/system information components to the C&C server.",
+          "source_lines": [
+            123
+          ]
+        }
+      ],
+      "reason": "Exfil over C2."
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "evidence": [
+        {
+          "text": "File records are used to download files or modules to execute.",
+          "source_lines": [
+            130
+          ]
+        }
+      ],
+      "reason": "Downloads modules."
+    },
+    {
+      "technique_id": "T1218.010",
+      "name": "System Binary Proxy Execution: Regsvr32",
+      "evidence": [
+        {
+          "text": "regsvr32.exe",
+          "source_lines": [
+            132
+          ]
+        }
+      ],
+      "reason": "Regsvr32."
+    },
+    {
+      "technique_id": "T1218.011",
+      "name": "System Binary Proxy Execution: Rundll32",
+      "evidence": [
+        {
+          "text": "rundll32.exe",
+          "source_lines": [
+            134
+          ]
+        }
+      ],
+      "reason": "Rundll32."
+    },
+    {
+      "technique_id": "T1055",
+      "name": "Process Injection",
+      "evidence": [
+        {
+          "text": "Process injection into secondary component using running mode 2",
+          "source_lines": [
+            138
+          ]
+        }
+      ],
+      "reason": "Process injection."
+    },
+    {
+      "technique_id": "T1027.013",
+      "name": "Obfuscated Files or Information: Encrypted/Encoded File",
+      "evidence": [
+        {
+          "text": "a password-protected archive containing the initial dropper for the malware bundle",
+          "source_lines": [
+            154
+          ]
+        }
+      ],
+      "reason": "Password-protected archive."
+    },
+    {
+      "technique_id": "T1539",
+      "name": "Steal Web Session Cookie",
+      "evidence": [
+        {
+          "text": "credit card-related information, and cookies",
+          "source_lines": [
+            162
+          ]
+        }
+      ],
+      "reason": "Cookies."
+    },
+    {
+      "technique_id": "T1518",
+      "name": "Software Discovery",
+      "evidence": [
+        {
+          "text": "installed software",
+          "source_lines": [
+            166
+          ]
+        }
+      ],
+      "reason": "Installed software."
+    }
+  ],
+  "review": [
+    {
+      "technique_id": "T1059.003",
+      "name": "Command and Scripting Interpreter: Windows Command Shell",
+      "evidence": [
+        {
+          "text": "This includes functionality such as command shell, file system access, screen/keyboard/mouse access, and SOCKS proxy.",
+          "source_lines": [
+            127
+          ]
+        }
+      ],
+      "reason": "Version 3 panel; assumed for v4."
+    },
+    {
+      "technique_id": "T1090",
+      "name": "Proxy",
+      "evidence": [
+        {
+          "text": "This includes functionality such as command shell, file system access, screen/keyboard/mouse access, and SOCKS proxy.",
+          "source_lines": [
+            127
+          ]
+        }
+      ],
+      "reason": "SOCKS proxy; assumed for v4."
+    },
+    {
+      "technique_id": "T1056.001",
+      "name": "Input Capture: Keylogging",
+      "evidence": [
+        {
+          "text": "Keylogging",
+          "source_lines": [
+            145
+          ]
+        }
+      ],
+      "reason": "Suspected module."
+    },
+    {
+      "technique_id": "T1185",
+      "name": "Browser Session Hijacking",
+      "evidence": [
+        {
+          "text": "Person-in-the-browser functionality along with web injects",
+          "source_lines": [
+            141
+          ]
+        }
+      ],
+      "reason": "Suspected module."
+    },
+    {
+      "technique_id": "T1204.002",
+      "name": "User Execution: Malicious File",
+      "evidence": [
+        {
+          "text": "supposedly offer software keys and cracks for a free download",
+          "source_lines": [
+            151
+          ]
+        }
+      ],
+      "reason": "Victims run warez bundles; not described."
+    },
+    {
+      "technique_id": "T1496.001",
+      "name": "Resource Hijacking: Compute Hijacking",
+      "evidence": [
+        {
+          "text": "appears to be an AutoIT cryptocurrency miner",
+          "source_lines": [
+            171
+          ]
+        }
+      ],
+      "reason": "Not analyzed."
+    },
+    {
+      "technique_id": "T1005",
+      "name": "Data from Local System",
+      "evidence": [
+        {
+          "text": "related to cryptocurrency wallets and exchanges",
+          "source_lines": [
+            168
+          ]
+        }
+      ],
+      "reason": "Not confirmed."
+    }
+  ]
+}

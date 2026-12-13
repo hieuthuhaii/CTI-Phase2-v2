@@ -112,7 +112,7 @@ def main() -> int:
         lines = raw.splitlines()
         text_norm = norm(raw)
         leaked = sorted(set(ATTACK_ID_RE.findall(raw)))
-        if leaked:
+        if leaked and not gt.get("label_leak"):  # L* = separate label-leak set, leak expected
             problem(f"report text contains ATT&CK ids (answer leak): {leaked}")
         chunks = split(raw) if split else None
         chunk_norm = [norm(c) for c in chunks] if chunks else None
