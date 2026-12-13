@@ -27,6 +27,7 @@ Báo cáo CTI (.txt / .json)
 
 | Đường dẫn | Nội dung |
 |---|---|
+| `crawler/` | Thu thập bài viết CTI từ RSS/sitemap và lọc bài về malware loader (xem `crawler/README.md`) |
 | `pipeline.py` | Điểm chạy chính của toàn bộ pipeline |
 | `profiles.py` | Cấu hình hệ thống: `final` (mặc định) và `baseline` |
 | `entity_extractor.py`, `extract_report.py`, `analyze_report.py` | Trích xuất thực thể/IoC, gọi LLM, các bộ kiểm tra ATT&CK |
