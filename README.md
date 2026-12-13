@@ -152,5 +152,5 @@ python tests\test_misp_ready.py
 
 ## Ghi chú
 
-- Văn bản báo cáo của S21–S50 và L01–L10 (`data/sample_loader/`, `data/sample_leak/`) chưa có trong repo; repo hiện chỉ có ground truth của các báo cáo này.
+- Báo cáo của tập S nằm trong `data/sample_loader/`, của tập L nằm trong `data/sample_leak/`; tập P nằm trực tiếp trong `data/`. Đường dẫn của từng báo cáo được ghi trong trường `source_file` của `data/manifest.json`.
 - Các báo cáo CTI trong `data/` thuộc bản quyền của các đơn vị phát hành và chỉ được dùng cho mục đích nghiên cứu.
