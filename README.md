@@ -127,7 +127,7 @@ Repo không lưu thông tin truy cập MISP (URL, API key).
 
 ## Đánh giá
 
-Danh sách báo cáo nằm trong `data/manifest.json`; nhãn ATT&CK nằm trong `data/ground_truth/` (P01–P10, S01–S50, L01–L10). Trước khi đánh giá, kiểm tra ground truth bằng `python validate_gt.py`.
+Danh sách báo cáo nằm trong `data/manifest.json`; nhãn ATT&CK nằm trong `data/ground_truth/` (P01–P10, S01–S50). Trước khi đánh giá, kiểm tra ground truth bằng `python validate_gt.py`.
 
 | Nhóm | Script | Nội dung |
 |---|---|---|
@@ -153,5 +153,5 @@ python tests\test_misp_ready.py
 
 ## Ghi chú
 
-- Báo cáo của tập S nằm trong `data/sample_loader/`, của tập L nằm trong `data/sample_leak/`; tập P nằm trực tiếp trong `data/`. Đường dẫn của từng báo cáo được ghi trong trường `source_file` của `data/manifest.json`.
+- Báo cáo S01–S50 nằm trong `data/sample_loader/`; tập P nằm trực tiếp trong `data/`. Báo cáo L01–L10 nằm trong `data/sample_leak/`: văn bản có sẵn bảng ánh xạ ATT&CK do chính tác giả báo cáo công bố, và bảng này được dùng làm nhãn. Đường dẫn của từng báo cáo được ghi trong trường `source_file` của `data/manifest.json`.
 - Các báo cáo CTI trong `data/` thuộc bản quyền của các đơn vị phát hành và chỉ được dùng cho mục đích nghiên cứu.
